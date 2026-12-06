@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for langfuse/langfuse-js
 # Repository Architecture Analysis: langfuse/langfuse-js
 
 ## Metadata
-- **SHA**: `5fb6834e381f784770969755eff391824d69b5e7`
+- **SHA**: `66752e5c5d5f6a1dd71b7c541fd67db4e5d8143b`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 1.73
-- **avg_cyclomatic_complexity**: 3.46
+- **avg_cyclomatic_complexity**: 3.49
 - **component_count**: 163
 - **dead_code_count**: 5
 - **dead_code_symbols**: 5 entry(ies)
-- **duplication_pct**: 87.1
+- **duplication_pct**: 87.38
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 740
+- **files_analyzed**: 778
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 72280
+- **loc**: 74426
 - **max_cognitive_complexity**: 126
 - **max_cyclomatic_complexity**: 40
-- **sloc**: 51926
+- **sloc**: 53428
 - **test_file_count**: 51
 
 # Architecture: langfuse/langfuse-js
 
 ## Context
 - **Repository**: `langfuse/langfuse-js`
-- **SHA**: `5fb6834e381f784770969755eff391824d69b5e7`
+- **SHA**: `66752e5c5d5f6a1dd71b7c541fd67db4e5d8143b`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -140,22 +140,22 @@ Showing top 60 representative components out of 163 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.04/100)
-- **Technical Debt Score**: 52.96
-- **Estimated Remediation Effort**: 173.91h
+- **Overall Grade**: `F` (47.00/100)
+- **Technical Debt Score**: 53.00
+- **Estimated Remediation Effort**: 178.98h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 38.16 | 0.20 | avg_cc=3.46, max_cc=40, duplication=87.10%, dead_code=5 |
-| Dependency Health | `A` | 97.69 | 0.15 | dependencies=866, outdated=0, vulnerable=40, has_lockfile=True |
+| Code Quality | `F` | 38.04 | 0.20 | avg_cc=3.49, max_cc=40, duplication=87.38%, dead_code=5 |
+| Dependency Health | `A` | 97.63 | 0.15 | dependencies=866, outdated=0, vulnerable=41, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.73, max_cognitive=126, fitness_violations=3, oversized_files=18 |
 | Pipeline Health | `F` | 58.00 | 0.15 | workflows=7, operational_antipatterns=8, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=96, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=101, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.1) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.38) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (126.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (40.0) exceeds policy threshold (20.0).
 
@@ -171,7 +171,7 @@ Showing top 60 representative components out of 163 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 866 | **Vulnerabilities**: 96 | **Secrets**: 0
+- **Dependencies Parsed**: 866 | **Vulnerabilities**: 101 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -188,6 +188,7 @@ Showing top 60 representative components out of 163 across 3 module group(s):
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `5.1.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3644-q5cj-c5c7`** `langsmith` `0.5.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-38c4-r59v-3vqw`** `markdown-it` `14.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -213,7 +214,6 @@ Showing top 60 representative components out of 163 across 3 module group(s):
 - **[MEDIUM] `GHSA-6v7q-wjvx-w8wg`** `basic-ftp` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `@vitest/mocker` `3.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@ai-sdk/anthropic` `2` (npm, `package.json`)

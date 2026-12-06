@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-terraform-aws
 # Repository Architecture Analysis: langfuse/langfuse-terraform-aws
 
 ## Metadata
-- **SHA**: `482e48aa3358569f275212aac2ae395e13d49ca7`
+- **SHA**: `79546062e5642f6418abc6df4bdfbc9fa6dcb052`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -23,16 +23,16 @@ description: Arc42 and Pipeline report for langfuse/langfuse-terraform-aws
 - **fitness_violation_count**: 0
 - **framework**: Terraform / IaC
 - **import_edges**: 0 entry(ies)
-- **loc**: 3600
+- **loc**: 3795
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 2842
+- **sloc**: 2989
 
 # Architecture: langfuse/langfuse-terraform-aws
 
 ## Context
 - **Repository**: `langfuse/langfuse-terraform-aws`
-- **SHA**: `482e48aa3358569f275212aac2ae395e13d49ca7`
+- **SHA**: `79546062e5642f6418abc6df4bdfbc9fa6dcb052`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Terraform / IaC
 

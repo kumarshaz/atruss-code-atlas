@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for argoproj/argo-helm
 # Repository Architecture Analysis: argoproj/argo-helm
 
 ## Metadata
-- **SHA**: `4cc80e4b7ca264085e942f12e1aa7af9916d8498`
+- **SHA**: `7b76ced600c2094d62e90018facd59e870b55aa4`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 3.89
 - **avg_cyclomatic_complexity**: 3.78
-- **component_count**: 303
+- **component_count**: 304
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.21
 - **file_complexities**: 5 entry(ies)
-- **files_analyzed**: 308
+- **files_analyzed**: 309
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Unknown
 - **import_edges**: 20 entry(ies)
-- **loc**: 92126
+- **loc**: 92152
 - **max_cognitive_complexity**: 16
 - **max_cyclomatic_complexity**: 11
-- **sloc**: 86356
+- **sloc**: 86377
 
 # Architecture: argoproj/argo-helm
 
 ## Context
 - **Repository**: `argoproj/argo-helm`
-- **SHA**: `4cc80e4b7ca264085e942f12e1aa7af9916d8498`
+- **SHA**: `7b76ced600c2094d62e90018facd59e870b55aa4`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -48,13 +48,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["argoproj/argo-helm (303 components)"]):::atlasRoot
-    subgraph sg_dir_0_charts_argo_cd["charts/argo-cd (161)"]
+    repo_root(["argoproj/argo-helm (304 components)"]):::atlasRoot
+    subgraph sg_dir_0_charts_argo_cd["charts/argo-cd (162)"]
       direction TB
-      dir_0_charts_argo_cd["charts/argo-cd (161)"]:::atlasCategory
+      dir_0_charts_argo_cd["charts/argo-cd (162)"]:::atlasCategory
       sub_0_0_templates["templates (135)"]:::atlasWorkflow
       dir_0_charts_argo_cd --> sub_0_0_templates
-      sub_0_1_ci["ci (24)"]:::atlasWorkflow
+      sub_0_1_ci["ci (25)"]:::atlasWorkflow
       dir_0_charts_argo_cd --> sub_0_1_ci
       sub_0_2__module_root_["(module root) (2)"]:::atlasWorkflow
       dir_0_charts_argo_cd --> sub_0_2__module_root_
@@ -112,9 +112,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 303 across 6 module group(s):
+Showing top 60 representative components out of 304 across 6 module group(s):
 
-- **Module `charts/argo-cd`** (161 components — module: 161)
+- **Module `charts/argo-cd`** (162 components — module: 162)
 - **Module `charts/argo-workflows`** (52 components — module: 52)
 - **Module `charts/argo-rollouts`** (32 components — module: 32)
 - **Module `charts/argo-events`** (21 components — module: 21)
@@ -221,8 +221,8 @@ Showing top 60 representative components out of 303 across 6 module group(s):
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `CONTRIBUTING.md:150` (`"admin.password": "$2a$***REDACTED***",`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `charts/argo-cd/values.yaml:656` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `charts/argo-cd/values.yaml:666` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `charts/argo-cd/values.yaml:661` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `charts/argo-cd/values.yaml:671` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
 - `matplotlib` `*` (PyPI, `scripts/release-analysis/requirements.txt`)

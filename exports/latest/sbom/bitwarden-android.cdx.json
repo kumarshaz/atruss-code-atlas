@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:d1a118e3-3886-4221-998e-383d3d86f75d",
+  "serialNumber": "urn:uuid:302477a3-42e0-4a5f-b3a6-9f29c20f64bb",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/bitwarden/android@2461e3bc9b0f77778ff963bb011d83e59aff8f31",
+      "bom-ref": "pkg:github/bitwarden/android@1862658f0766728c3ff9fae66ab022beb80b764d",
       "name": "bitwarden/android",
-      "version": "2461e3bc9b0f77778ff963bb011d83e59aff8f31"
+      "version": "1862658f0766728c3ff9fae66ab022beb80b764d"
     }
   },
   "components": [
@@ -333,7 +333,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/bitwarden/android@2461e3bc9b0f77778ff963bb011d83e59aff8f31",
+      "ref": "pkg:github/bitwarden/android@1862658f0766728c3ff9fae66ab022beb80b764d",
       "dependsOn": [
         "pkg:gem/abbrev@0.1.2",
         "pkg:gem/csv@3.3.7",
@@ -591,6 +591,39 @@
           "versions": [
             {
               "version": "1.27.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": ".claude/mcp/android-device-server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7cfw-w2rf-f3jc",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7cfw-w2rf-f3jc"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/fast-xml-parser@4.5.0",
+          "versions": [
+            {
+              "version": "4.5.0",
               "status": "affected"
             }
           ]

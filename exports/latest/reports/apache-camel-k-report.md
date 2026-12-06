@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/camel-k
 # Repository Architecture Analysis: apache/camel-k
 
 ## Metadata
-- **SHA**: `a12c64f68f9ca4a791f4529770f02c1a706de36a`
+- **SHA**: `af4997621bc2dabb7d9000225071dbe72eb729da`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for apache/camel-k
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 923
+- **files_analyzed**: 926
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 219071
+- **loc**: 220130
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 183001
-- **test_file_count**: 270
+- **sloc**: 183872
+- **test_file_count**: 273
 
 # Architecture: apache/camel-k
 
 ## Context
 - **Repository**: `apache/camel-k`
-- **SHA**: `a12c64f68f9ca4a791f4529770f02c1a706de36a`
+- **SHA**: `af4997621bc2dabb7d9000225071dbe72eb729da`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -50,21 +50,21 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["apache/camel-k (300 components)"]):::atlasRoot
-    subgraph sg_dir_0_pkg["pkg (152)"]
+    subgraph sg_dir_0_pkg["pkg (151)"]
       direction TB
-      dir_0_pkg["pkg (152)"]:::atlasCategory
+      dir_0_pkg["pkg (151)"]:::atlasCategory
       sub_0_0_apis["apis (132)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_0_apis
       sub_0_1_resources["resources (14)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_1_resources
-      sub_0_2_builder["builder (6)"]:::atlasWorkflow
+      sub_0_2_builder["builder (5)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_2_builder
     end
     repo_root --> dir_0_pkg
-    subgraph sg_dir_1_e2e["e2e (106)"]
+    subgraph sg_dir_1_e2e["e2e (107)"]
       direction TB
-      dir_1_e2e["e2e (106)"]:::atlasCategory
-      sub_1_0_common["common (54)"]:::atlasWorkflow
+      dir_1_e2e["e2e (107)"]:::atlasCategory
+      sub_1_0_common["common (55)"]:::atlasWorkflow
       dir_1_e2e --> sub_1_0_common
       sub_1_1_advanced["advanced (12)"]:::atlasWorkflow
       dir_1_e2e --> sub_1_1_advanced
@@ -93,8 +93,8 @@ graph TD;
 
 Showing top 60 representative components out of 300 across 5 module group(s):
 
-- **Module `pkg`** (152 components — module: 152)
-- **Module `e2e`** (106 components — module: 106)
+- **Module `pkg`** (151 components — module: 151)
+- **Module `e2e`** (107 components — module: 107)
 - **Module `install`** (28 components — module: 28)
 - **Module `helm`** (8 components — module: 8)
 - **Module `cmd`** (6 components — module: 6)

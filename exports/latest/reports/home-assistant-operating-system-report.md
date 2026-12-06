@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/operating-system
 # Repository Architecture Analysis: home-assistant/operating-system
 
 ## Metadata
-- **SHA**: `fe14669e3c4ccc013b861f4741079ef3c27fbcbd`
+- **SHA**: `719decbd152b85dfc21828366366e62626d326f7`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -16,28 +16,28 @@ description: Arc42 and Pipeline report for home-assistant/operating-system
 - **component_count**: 0
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 55.07
+- **duplication_pct**: 54.94
 - **file_complexities**: 8 entry(ies)
 - **files_analyzed**: 8
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 65 entry(ies)
-- **loc**: 8090
+- **loc**: 8095
 - **max_cognitive_complexity**: 89
 - **max_cyclomatic_complexity**: 45
-- **sloc**: 5113
+- **sloc**: 5118
 - **test_file_count**: 12
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `F` (39.53/100)
 - **Technical Debt Score**: 60.47
-- **Estimated Remediation Effort**: 79.38h
+- **Estimated Remediation Effort**: 79.36h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 41.88 | 0.20 | avg_cc=4.53, max_cc=45, duplication=55.07%, dead_code=1 |
+| Code Quality | `F` | 41.88 | 0.20 | avg_cc=4.53, max_cc=45, duplication=54.94%, dead_code=1 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=3, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `F` | 47.68 | 0.15 | avg_cognitive=6.44, max_cognitive=89, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `F` | 5.00 | 0.15 | workflows=10, operational_antipatterns=17, parallel_branches=True |
@@ -46,7 +46,7 @@ description: Arc42 and Pipeline report for home-assistant/operating-system
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (55.07) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (54.94) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (89.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (45.0) exceeds policy threshold (20.0).
 
@@ -72,7 +72,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_5ffe6c48_fb02_447e_8b67_477df7817c8f["5ffe6c48-fb02-447e-8b67-477df7817c8f"]:::atlasCategory
+        mod_b5afcfc7_bd72_42a3_9573_d848f37774bc["b5afcfc7-bd72-42a3-9573-d848f37774bc"]:::atlasCategory
         mod_tests["tests"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -95,9 +95,9 @@ flowchart LR
     job_build_yaml_build -->|DEPLOYS_TO| env_aws
     job_build_yaml_bump_version -->|DEPLOYS_TO| env_____needs_prepare_outputs_channel___
     job_build_yaml_sign -->|DEPLOYS_TO| env_aws
-    mod_5ffe6c48_fb02_447e_8b67_477df7817c8f -->|BUILT_BY| job_build_yaml_prepare
-    mod_5ffe6c48_fb02_447e_8b67_477df7817c8f -->|BUILT_BY| job_pr_checks_yml_linters
-    mod_5ffe6c48_fb02_447e_8b67_477df7817c8f -->|PACKAGED_BY| art_Dockerfile
+    mod_b5afcfc7_bd72_42a3_9573_d848f37774bc -->|BUILT_BY| job_build_yaml_prepare
+    mod_b5afcfc7_bd72_42a3_9573_d848f37774bc -->|BUILT_BY| job_pr_checks_yml_linters
+    mod_b5afcfc7_bd72_42a3_9573_d848f37774bc -->|PACKAGED_BY| art_Dockerfile
     mod_tests -->|BUILT_BY| job_test_yaml_test
     art_Dockerfile -->|BUILT_BY| job_build_yaml_prepare
     art_Dockerfile -->|BUILT_BY| job_pr_checks_yml_linters
@@ -107,9 +107,9 @@ flowchart LR
 - `build.yaml#build` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
 - `build.yaml#bump_version` (ci_job) --[DEPLOYS_TO]--> `${{ needs.prepare.outputs.channel }}` (environment)
 - `build.yaml#sign` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
-- `5ffe6c48-fb02-447e-8b67-477df7817c8f` (code_module) --[BUILT_BY]--> `build.yaml#prepare` (ci_job)
-- `5ffe6c48-fb02-447e-8b67-477df7817c8f` (code_module) --[BUILT_BY]--> `pr-checks.yml#linters` (ci_job)
-- `5ffe6c48-fb02-447e-8b67-477df7817c8f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `b5afcfc7-bd72-42a3-9573-d848f37774bc` (code_module) --[BUILT_BY]--> `build.yaml#prepare` (ci_job)
+- `b5afcfc7-bd72-42a3-9573-d848f37774bc` (code_module) --[BUILT_BY]--> `pr-checks.yml#linters` (ci_job)
+- `b5afcfc7-bd72-42a3-9573-d848f37774bc` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests` (code_module) --[BUILT_BY]--> `test.yaml#test` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `build.yaml#prepare` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `pr-checks.yml#linters` (ci_job)

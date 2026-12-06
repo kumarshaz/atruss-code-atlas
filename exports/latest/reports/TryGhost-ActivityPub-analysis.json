@@ -1,18 +1,18 @@
 {
   "repository": "TryGhost/ActivityPub",
-  "sha": "b939a6aeb7a6e203844c95384766ba7dddfaff95",
+  "sha": "52ef2fdaf164b3b50c95cb41ec192f3a12a14b2d",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 304,
-    "loc": 79683,
-    "sloc": 64605,
+    "files_analyzed": 310,
+    "loc": 83045,
+    "sloc": 67417,
     "component_count": 69,
-    "avg_cyclomatic_complexity": 3.22,
-    "max_cyclomatic_complexity": 44,
+    "avg_cyclomatic_complexity": 3.18,
+    "max_cyclomatic_complexity": 45,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.48,
+    "avg_cognitive_complexity": 2.43,
     "max_cognitive_complexity": 90,
-    "duplication_pct": 91.09,
+    "duplication_pct": 90.87,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -24,33 +24,33 @@
     "file_complexities": [
       {
         "file": "src/dispatchers.ts",
-        "loc": 1396,
-        "cyclomatic": 160,
+        "loc": 1408,
+        "cyclomatic": 159,
         "cognitive": 249
       },
       {
         "file": "src/http/api/views/account.posts.view.ts",
-        "loc": 923,
-        "cyclomatic": 100,
-        "cognitive": 133
+        "loc": 1055,
+        "cyclomatic": 121,
+        "cognitive": 150
       },
       {
         "file": "src/account/account.service.ts",
-        "loc": 1354,
-        "cyclomatic": 119,
-        "cognitive": 127
+        "loc": 1359,
+        "cyclomatic": 121,
+        "cognitive": 131
       },
       {
         "file": "src/post/post.repository.knex.ts",
-        "loc": 1158,
-        "cyclomatic": 78,
-        "cognitive": 124
+        "loc": 1167,
+        "cyclomatic": 80,
+        "cognitive": 127
       },
       {
         "file": "src/post/post.service.ts",
-        "loc": 558,
-        "cyclomatic": 65,
-        "cognitive": 82
+        "loc": 581,
+        "cyclomatic": 72,
+        "cognitive": 86
       },
       {
         "file": "src/integration/bluesky.service.ts",
@@ -66,7 +66,7 @@
       },
       {
         "file": "src/http/api/account.controller.ts",
-        "loc": 797,
+        "loc": 812,
         "cyclomatic": 81,
         "cognitive": 75
       },
@@ -90,15 +90,15 @@
       },
       {
         "file": "src/post/post.entity.ts",
-        "loc": 758,
-        "cyclomatic": 60,
-        "cognitive": 50
+        "loc": 753,
+        "cyclomatic": 58,
+        "cognitive": 48
       },
       {
         "file": "src/http/api/post.controller.ts",
-        "loc": 781,
-        "cyclomatic": 63,
-        "cognitive": 48
+        "loc": 760,
+        "cyclomatic": 60,
+        "cognitive": 44
       },
       {
         "file": "src/account/account.repository.knex.ts",
@@ -107,22 +107,22 @@
         "cognitive": 41
       },
       {
-        "file": "src/lookup-helpers.ts",
-        "loc": 333,
-        "cyclomatic": 41,
-        "cognitive": 38
-      },
-      {
         "file": "src/instrumentation.ts",
         "loc": 226,
         "cyclomatic": 26,
         "cognitive": 38
       },
       {
-        "file": "src/http/api/views/account.view.ts",
-        "loc": 467,
-        "cyclomatic": 51,
-        "cognitive": 36
+        "file": "src/lookup-helpers.ts",
+        "loc": 331,
+        "cyclomatic": 40,
+        "cognitive": 37
+      },
+      {
+        "file": "src/account/utils.ts",
+        "loc": 210,
+        "cyclomatic": 57,
+        "cognitive": 35
       },
       {
         "file": "src/mq/gcloud-pubsub-push/error-utils.ts",
@@ -132,15 +132,9 @@
       },
       {
         "file": "src/feed/feed.service.ts",
-        "loc": 706,
+        "loc": 710,
         "cyclomatic": 32,
         "cognitive": 35
-      },
-      {
-        "file": "src/configuration/registrations.ts",
-        "loc": 638,
-        "cyclomatic": 30,
-        "cognitive": 31
       },
       {
         "file": "src/site/ghost-uuid-ownership.ts",
@@ -149,14 +143,26 @@
         "cognitive": 31
       },
       {
+        "file": "src/http/api/views/account.view.ts",
+        "loc": 480,
+        "cyclomatic": 42,
+        "cognitive": 30
+      },
+      {
+        "file": "src/configuration/registrations.ts",
+        "loc": 636,
+        "cyclomatic": 29,
+        "cognitive": 30
+      },
+      {
         "file": "src/activity-handlers/move.handler.ts",
-        "loc": 359,
+        "loc": 361,
         "cyclomatic": 28,
         "cognitive": 30
       },
       {
         "file": "src/notification/notification.service.ts",
-        "loc": 540,
+        "loc": 542,
         "cyclomatic": 28,
         "cognitive": 27
       },
@@ -165,12 +171,6 @@
         "loc": 245,
         "cyclomatic": 24,
         "cognitive": 26
-      },
-      {
-        "file": "src/account/utils.ts",
-        "loc": 161,
-        "cyclomatic": 49,
-        "cognitive": 25
       }
     ],
     "import_edges": [
@@ -322,6 +322,11 @@
       {
         "source_file": "features/step_definitions/activitypub_steps.js",
         "target_symbol": "summary",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "features/step_definitions/activitypub_steps.js",
+        "target_symbol": "url",
         "confidence": 0.8
       },
       {
@@ -668,14 +673,9 @@
         "source_file": "features/step_definitions/internal_account_steps.js",
         "target_symbol": "waitForItemInFeed",
         "confidence": 1.0
-      },
-      {
-        "source_file": "features/step_definitions/jwks_cache_steps.js",
-        "target_symbol": "After",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 126,
+    "test_file_count": 131,
     "framework": "TypeScript",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -699,7 +699,7 @@
             },
             {
               "name": "Setup Biome",
-              "uses": "biomejs/setup-biome@4c91541eaada48f67d7dbd7833600ce162b68f51"
+              "uses": "biomejs/setup-biome@77af1e9ce0cc32955e83b0c3e30c28ae3b81cab7"
             },
             {
               "name": "Run Biome",
@@ -1272,7 +1272,7 @@
           "if": "always()",
           "steps": [
             {
-              "uses": "tryghost/actions/actions/slack-build@fba0696d9d263d21a6d684f1532eeecb8492f724",
+              "uses": "tryghost/actions/actions/slack-build@092d770ffc99d32483573e667d95bbd4e51ca04a",
               "if": "contains(needs.*.result, 'failure') && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "failure"
@@ -2436,7 +2436,7 @@
             },
             {
               "name": "Self-hosted Renovate",
-              "uses": "renovatebot/github-action@1376d90bcd3a4d4e7393ae762eea56ac684aee38",
+              "uses": "renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5",
               "with": {
                 "token": "${{ steps.app-token.outputs.token }}"
               },
@@ -3158,17 +3158,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 38.22,
+    "overall_score": 38.26,
     "overall_grade": "F",
-    "technical_debt_score": 61.78,
-    "remediation_hours": 99.91,
+    "technical_debt_score": 61.74,
+    "remediation_hours": 99.86,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 47.12,
+        "score": 47.28,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.22, max_cc=44, duplication=91.09%, dead_code=1"
+        "details": "avg_cc=3.18, max_cc=45, duplication=90.87%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -3182,7 +3182,7 @@
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.48, max_cognitive=90, fitness_violations=3, oversized_files=16"
+        "details": "avg_cognitive=2.43, max_cognitive=90, fitness_violations=3, oversized_files=16"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -3249,9 +3249,9 @@
     },
     {
       "name": "@biomejs/biome",
-      "version": "2.6.8",
+      "version": "2.6.9",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40biomejs/biome@2.6.8",
+      "purl": "pkg:npm/%40biomejs/biome@2.6.9",
       "manifest_file": "package.json",
       "line": 51,
       "is_direct": true,
@@ -3353,9 +3353,9 @@
     },
     {
       "name": "@vitest/coverage-v8",
-      "version": "5.1.1",
+      "version": "5.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.1",
+      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.2",
       "manifest_file": "package.json",
       "line": 59,
       "is_direct": true,
@@ -3392,9 +3392,9 @@
     },
     {
       "name": "nock",
-      "version": "15.0.6",
+      "version": "15.0.7",
       "ecosystem": "npm",
-      "purl": "pkg:npm/nock@15.0.6",
+      "purl": "pkg:npm/nock@15.0.7",
       "manifest_file": "package.json",
       "line": 62,
       "is_direct": true,
@@ -3431,9 +3431,9 @@
     },
     {
       "name": "vitest",
-      "version": "5.1.1",
+      "version": "5.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vitest@5.1.1",
+      "purl": "pkg:npm/vitest@5.1.2",
       "manifest_file": "package.json",
       "line": 65,
       "is_direct": true,
@@ -3587,9 +3587,9 @@
     },
     {
       "name": "@logtape/logtape",
-      "version": "2.4.2",
+      "version": "2.4.3",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40logtape/logtape@2.4.2",
+      "purl": "pkg:npm/%40logtape/logtape@2.4.3",
       "manifest_file": "package.json",
       "line": 79,
       "is_direct": true,
@@ -3626,9 +3626,9 @@
     },
     {
       "name": "@sentry/node",
-      "version": "11.17.0",
+      "version": "11.21.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/node@11.17.0",
+      "purl": "pkg:npm/%40sentry/node@11.21.0",
       "manifest_file": "package.json",
       "line": 82,
       "is_direct": true,
@@ -3639,9 +3639,9 @@
     },
     {
       "name": "awilix",
-      "version": "14.0.0",
+      "version": "14.0.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/awilix@14.0.0",
+      "purl": "pkg:npm/awilix@14.0.1",
       "manifest_file": "package.json",
       "line": 83,
       "is_direct": true,
@@ -3678,9 +3678,9 @@
     },
     {
       "name": "hono",
-      "version": "4.13.21",
+      "version": "4.13.23",
       "ecosystem": "npm",
-      "purl": "pkg:npm/hono@4.13.21",
+      "purl": "pkg:npm/hono@4.13.23",
       "manifest_file": "package.json",
       "line": 86,
       "is_direct": true,
@@ -3834,9 +3834,9 @@
     },
     {
       "name": "sharp",
-      "version": "0.35.5",
+      "version": "0.35.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/sharp@0.35.5",
+      "purl": "pkg:npm/sharp@0.35.6",
       "manifest_file": "package.json",
       "line": 98,
       "is_direct": true,
@@ -3904,7 +3904,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (91.09) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.87) exceeds policy threshold (15.0).",
       "source_component": "src/dispatchers.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -3930,7 +3930,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (44.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (45.0) exceeds policy threshold (20.0).",
       "source_component": "src/dispatchers.ts",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -3991,21 +3991,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "a45bdbd8-3a73-4245-9883-f4b3f2629cef",
+      "source": "5af88873-a3d3-4f9e-aa4c-77048fc825df",
       "source_type": "code_module",
       "target": "build.yml#build-main-images",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a45bdbd8-3a73-4245-9883-f4b3f2629cef",
+      "source": "5af88873-a3d3-4f9e-aa4c-77048fc825df",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "a45bdbd8-3a73-4245-9883-f4b3f2629cef",
+      "source": "5af88873-a3d3-4f9e-aa4c-77048fc825df",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

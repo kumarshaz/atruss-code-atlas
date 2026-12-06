@@ -133,7 +133,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a["b1a8c125-fc46-440a-bd74-d13525c6fb4a"]:::atlasCategory
+        mod_eeebfd84_2c31_47d2_9075_7ad3a4cc5737["eeebfd84-2c31-47d2-9075-7ad3a4cc5737"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_codeql_yml_analyze["codeql.yml#analyze"]:::atlasJob
@@ -152,25 +152,25 @@ flowchart LR
     job_release_yml_macos -->|DEPLOYS_TO| env_release_macos
     job_release_yml_windows -->|DEPLOYS_TO| env_azure
     job_release_yml_windows -->|DEPLOYS_TO| env_release_windows
-    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|BUILT_BY| job_codeql_yml_analyze
-    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|BUILT_BY| job_node_js_yml_build
-    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|BUILT_BY| job_release_yml_linux
-    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|BUILT_BY| job_release_yml_prepare
-    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|BUILT_BY| job_zizmor_yml_zizmor
-    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|DEPLOYED_BY| job_release_yml_macos
-    mod_b1a8c125_fc46_440a_bd74_d13525c6fb4a -->|DEPLOYED_BY| job_release_yml_windows
+    mod_eeebfd84_2c31_47d2_9075_7ad3a4cc5737 -->|BUILT_BY| job_codeql_yml_analyze
+    mod_eeebfd84_2c31_47d2_9075_7ad3a4cc5737 -->|BUILT_BY| job_node_js_yml_build
+    mod_eeebfd84_2c31_47d2_9075_7ad3a4cc5737 -->|BUILT_BY| job_release_yml_linux
+    mod_eeebfd84_2c31_47d2_9075_7ad3a4cc5737 -->|BUILT_BY| job_release_yml_prepare
+    mod_eeebfd84_2c31_47d2_9075_7ad3a4cc5737 -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_eeebfd84_2c31_47d2_9075_7ad3a4cc5737 -->|DEPLOYED_BY| job_release_yml_macos
+    mod_eeebfd84_2c31_47d2_9075_7ad3a4cc5737 -->|DEPLOYED_BY| job_release_yml_windows
 ```
 
 - `release.yml#macos` (ci_job) --[DEPLOYS_TO]--> `release-macos` (environment)
 - `release.yml#windows` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `release.yml#windows` (ci_job) --[DEPLOYS_TO]--> `release-windows` (environment)
-- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
-- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
-- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[BUILT_BY]--> `release.yml#linux` (ci_job)
-- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[BUILT_BY]--> `release.yml#prepare` (ci_job)
-- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
-- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[DEPLOYED_BY]--> `release.yml#macos` (ci_job)
-- `b1a8c125-fc46-440a-bd74-d13525c6fb4a` (code_module) --[DEPLOYED_BY]--> `release.yml#windows` (ci_job)
+- `eeebfd84-2c31-47d2-9075-7ad3a4cc5737` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
+- `eeebfd84-2c31-47d2-9075-7ad3a4cc5737` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
+- `eeebfd84-2c31-47d2-9075-7ad3a4cc5737` (code_module) --[BUILT_BY]--> `release.yml#linux` (ci_job)
+- `eeebfd84-2c31-47d2-9075-7ad3a4cc5737` (code_module) --[BUILT_BY]--> `release.yml#prepare` (ci_job)
+- `eeebfd84-2c31-47d2-9075-7ad3a4cc5737` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `eeebfd84-2c31-47d2-9075-7ad3a4cc5737` (code_module) --[DEPLOYED_BY]--> `release.yml#macos` (ci_job)
+- `eeebfd84-2c31-47d2-9075-7ad3a4cc5737` (code_module) --[DEPLOYED_BY]--> `release.yml#windows` (ci_job)
 
 
 ## CI/CD Pipeline Topology

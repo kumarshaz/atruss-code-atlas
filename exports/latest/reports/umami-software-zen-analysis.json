@@ -1,18 +1,18 @@
 {
   "repository": "umami-software/zen",
-  "sha": "05a14e0ab56865bbdb625f7fd20fe578733f17e7",
+  "sha": "2fa2d543e228c458e547dc5de9d713e7db609069",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 189,
-    "loc": 21073,
-    "sloc": 18921,
-    "component_count": 154,
-    "avg_cyclomatic_complexity": 2.58,
+    "loc": 21324,
+    "sloc": 19112,
+    "component_count": 155,
+    "avg_cyclomatic_complexity": 2.61,
     "max_cyclomatic_complexity": 50,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.97,
+    "avg_cognitive_complexity": 2.03,
     "max_cognitive_complexity": 88,
-    "duplication_pct": 76.51,
+    "duplication_pct": 76.1,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -33,6 +33,12 @@
         "loc": 661,
         "cyclomatic": 60,
         "cognitive": 100
+      },
+      {
+        "file": "packages/react-zen/src/components/SearchSelect.tsx",
+        "loc": 351,
+        "cyclomatic": 40,
+        "cognitive": 53
       },
       {
         "file": "packages/react-zen/src/components/ui/chart.tsx",
@@ -71,15 +77,15 @@
         "cognitive": 25
       },
       {
-        "file": "packages/react-zen/src/components/SearchSelect.tsx",
-        "loc": 229,
-        "cyclomatic": 24,
-        "cognitive": 22
-      },
-      {
         "file": "packages/react-zen/src/components/ThemeButton.tsx",
         "loc": 102,
         "cyclomatic": 16,
+        "cognitive": 21
+      },
+      {
+        "file": "packages/react-zen/src/components/ui/toggle-group.tsx",
+        "loc": 199,
+        "cyclomatic": 14,
         "cognitive": 21
       },
       {
@@ -158,12 +164,6 @@
         "file": "packages/react-zen/src/components/ui/calendar.tsx",
         "loc": 219,
         "cyclomatic": 9,
-        "cognitive": 9
-      },
-      {
-        "file": "packages/react-zen/src/components/ui/field.tsx",
-        "loc": 238,
-        "cyclomatic": 7,
         "cognitive": 9
       }
     ],
@@ -1014,6 +1014,13 @@
       "dependencies": []
     },
     {
+      "name": "SearchSelectMultipleExample",
+      "type": "UI_COMPONENT",
+      "file": "apps/docs/app/examples/SearchSelectExample.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "SearchSelectServerExample",
       "type": "UI_COMPONENT",
       "file": "apps/docs/app/examples/SearchSelectExample.tsx",
@@ -1786,31 +1793,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 42.27,
+    "overall_score": 42.26,
     "overall_grade": "F",
-    "technical_debt_score": 57.73,
-    "remediation_hours": 114.73,
+    "technical_debt_score": 57.74,
+    "remediation_hours": 123.66,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 50.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.58, max_cc=50, duplication=76.51%, dead_code=0"
+        "details": "avg_cc=2.61, max_cc=50, duplication=76.10%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=73, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=82, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.97, max_cognitive=88, fitness_violations=3, oversized_files=5"
+        "details": "avg_cognitive=2.03, max_cognitive=88, fitness_violations=3, oversized_files=5"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1821,10 +1828,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.12,
+        "score": 98.07,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1009, outdated=0, vulnerable=38, has_lockfile=True"
+        "details": "dependencies=1009, outdated=0, vulnerable=39, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2436,7 +2443,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g"
       ]
     },
     {
@@ -7613,7 +7621,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "css-select",
@@ -9330,7 +9342,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g"
       ]
     },
     {
@@ -9344,7 +9357,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ]
     },
     {
       "name": "glob",
@@ -9357,7 +9372,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ]
     },
     {
       "name": "globalthis",
@@ -11945,6 +11962,7 @@
         "GHSA-23c5-xmqv-rm74",
         "GHSA-3ppc-4f35-3m26",
         "GHSA-7r86-cg39-jmmj",
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -11959,7 +11977,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3924-r96c-gp9w"
+      ]
     },
     {
       "name": "minimatch",
@@ -15095,6 +15115,19 @@
       "line": 84
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.0",
+      "installed_version": "13.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/react-zen/package.json",
+      "line": 84
+    },
+    {
       "id": "GHSA-6g55-p6wh-862q",
       "package": "postcss",
       "purl": "pkg:npm/postcss@8.5.6",
@@ -15381,6 +15414,45 @@
       "line": 2012
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2167
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2167
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2167
+    },
+    {
       "id": "GHSA-3g3m-2fjr-6pw4",
       "package": "glob",
       "purl": "pkg:npm/glob@13.0.1",
@@ -15392,6 +15464,45 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pnpm-lock.yaml",
       "line": 2676
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.1",
+      "installed_version": "13.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2676
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@6.0.4",
+      "installed_version": "6.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2680
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@8.1.0",
+      "installed_version": "8.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2684
     },
     {
       "id": "GHSA-2883-xcg3-v3hh",
@@ -15524,6 +15635,19 @@
       "line": 3468
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.1.2",
+      "installed_version": "10.1.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3468
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.1.2",
@@ -15535,6 +15659,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pnpm-lock.yaml",
       "line": 3468
+    },
+    {
+      "id": "GHSA-3924-r96c-gp9w",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@11.0.9",
+      "installed_version": "11.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3472
     },
     {
       "id": "GHSA-23c5-xmqv-rm74",
@@ -16011,7 +16148,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (76.51) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (76.1) exceeds policy threshold (15.0).",
       "source_component": "packages/react-zen/codemods/zen-1.0.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

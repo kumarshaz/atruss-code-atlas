@@ -1,18 +1,18 @@
 {
   "repository": "bitwarden/android",
-  "sha": "2461e3bc9b0f77778ff963bb011d83e59aff8f31",
+  "sha": "1862658f0766728c3ff9fae66ab022beb80b764d",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 2662,
-    "loc": 471083,
-    "sloc": 384778,
+    "files_analyzed": 2671,
+    "loc": 473958,
+    "sloc": 387007,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 6.5,
+    "avg_cyclomatic_complexity": 6.54,
     "max_cyclomatic_complexity": 340,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.46,
     "max_cognitive_complexity": 106,
-    "duplication_pct": 95.63,
+    "duplication_pct": 95.59,
     "dead_code_count": 6,
     "dead_code_symbols": [
       {
@@ -73,21 +73,15 @@
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/auth/repository/AuthRepositoryImpl.kt",
-        "loc": 2081,
-        "cyclomatic": 221,
+        "loc": 2075,
+        "cyclomatic": 219,
         "cognitive": 67
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultViewModel.kt",
-        "loc": 3061,
-        "cyclomatic": 179,
-        "cognitive": 53
-      },
-      {
-        "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/send/addedit/AddEditSendViewModel.kt",
-        "loc": 1534,
-        "cyclomatic": 149,
-        "cognitive": 52
+        "loc": 3167,
+        "cyclomatic": 186,
+        "cognitive": 54
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/manager/VaultLockManagerImpl.kt",
@@ -96,10 +90,16 @@
         "cognitive": 52
       },
       {
+        "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/send/addedit/AddEditSendViewModel.kt",
+        "loc": 1546,
+        "cyclomatic": 153,
+        "cognitive": 50
+      },
+      {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/parser/AutofillParserImpl.kt",
-        "loc": 609,
-        "cyclomatic": 105,
-        "cognitive": 48
+        "loc": 705,
+        "cyclomatic": 119,
+        "cognitive": 49
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/item/VaultItemViewModel.kt",
@@ -115,7 +115,7 @@
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/accountsecurity/AccountSecurityScreen.kt",
-        "loc": 704,
+        "loc": 702,
         "cyclomatic": 37,
         "cognitive": 39
       },
@@ -193,8 +193,8 @@
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/platform/repository/SettingsRepositoryImpl.kt",
-        "loc": 829,
-        "cyclomatic": 132,
+        "loc": 844,
+        "cyclomatic": 137,
         "cognitive": 25
       }
     ],
@@ -700,7 +700,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 668,
+    "test_file_count": 671,
     "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -4768,24 +4768,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 31.46,
+    "overall_score": 31.42,
     "overall_grade": "F",
-    "technical_debt_score": 68.54,
-    "remediation_hours": 185.76,
+    "technical_debt_score": 68.58,
+    "remediation_hours": 186.76,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 24.0,
+        "score": 23.84,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=6.50, max_cc=340, duplication=95.63%, dead_code=6"
+        "details": "avg_cc=6.54, max_cc=340, duplication=95.59%, dead_code=6"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=16, secrets=7, pipeline_security_findings=41"
+        "details": "vulnerabilities=17, secrets=7, pipeline_security_findings=41"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4851,6 +4851,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-474x-hrwr-fgx4",
+        "GHSA-7cfw-w2rf-f3jc",
         "GHSA-8gc5-j5rx-235r",
         "GHSA-fj3w-jwp8-x2g3",
         "GHSA-gh4j-gqv2-49f6",
@@ -5114,6 +5115,19 @@
       "line": 23
     },
     {
+      "id": "GHSA-7cfw-w2rf-f3jc",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser@4.5.0",
+      "installed_version": "4.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": ".claude/mcp/android-device-server/package.json",
+      "line": 23
+    },
+    {
       "id": "GHSA-8gc5-j5rx-235r",
       "package": "fast-xml-parser",
       "purl": "pkg:npm/fast-xml-parser@4.5.0",
@@ -5315,7 +5329,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (95.63) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (95.59) exceeds policy threshold (15.0).",
       "source_component": "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/generator/GeneratorViewModel.kt",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

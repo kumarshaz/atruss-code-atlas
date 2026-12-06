@@ -1,11 +1,11 @@
 {
   "repository": "TryGhost/Ghost-CLI",
-  "sha": "00cbe4d62a4851e4dfb5c6eef8c21ee114266dd2",
+  "sha": "d44230b50365aed2720b81c96c0d5c6d665b1003",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 217,
-    "loc": 37707,
-    "sloc": 30198,
+    "loc": 37695,
+    "sloc": 30186,
     "component_count": 4,
     "avg_cyclomatic_complexity": 3.09,
     "max_cyclomatic_complexity": 25,
@@ -506,11 +506,6 @@
       },
       {
         "source_file": "extensions/nginx/acme.js",
-        "target_symbol": "node:stream",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "extensions/nginx/acme.js",
         "target_symbol": "os",
         "confidence": 0.5
       },
@@ -683,6 +678,11 @@
         "source_file": "extensions/nginx/index.js",
         "target_symbol": "process",
         "confidence": 0.8
+      },
+      {
+        "source_file": "extensions/nginx/index.js",
+        "target_symbol": "promises",
+        "confidence": 0.5
       }
     ],
     "test_file_count": 133,
@@ -709,7 +709,8 @@
             "matrix": {
               "node": [
                 "22.x",
-                "24.x"
+                "24.x",
+                "26.x"
               ]
             }
           },
@@ -728,7 +729,7 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "${{ matrix.node }}",
                 "check-latest": true,
@@ -778,7 +779,7 @@
               }
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "22.x",
                 "check-latest": true,
@@ -835,7 +836,7 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "22.x",
                 "check-latest": true,
@@ -877,7 +878,7 @@
               }
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "22.x",
                 "check-latest": true,
@@ -941,7 +942,7 @@
               }
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "22.x",
                 "check-latest": true,
@@ -1022,7 +1023,7 @@
               }
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "${{ matrix.node }}",
                 "check-latest": true,
@@ -1124,7 +1125,7 @@
               }
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "22.x",
                 "check-latest": true,
@@ -1192,7 +1193,7 @@
               }
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "22.x",
                 "check-latest": true,
@@ -1305,7 +1306,7 @@
               }
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "22.x",
                 "check-latest": true,
@@ -1718,7 +1719,7 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "24.x",
                 "registry-url": "https://registry.npmjs.org",
@@ -1870,7 +1871,7 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "24.x",
                 "cache": "pnpm"
@@ -2359,9 +2360,9 @@
     },
     {
       "name": "node-stream-zip",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/node-stream-zip@1.16.0",
+      "purl": "pkg:npm/node-stream-zip@1.17.0",
       "manifest_file": "package.json",
       "line": 61,
       "is_direct": true,
@@ -2463,9 +2464,9 @@
     },
     {
       "name": "systeminformation",
-      "version": "5.33.26",
+      "version": "5.33.31",
       "ecosystem": "npm",
-      "purl": "pkg:npm/systeminformation@5.33.26",
+      "purl": "pkg:npm/systeminformation@5.33.31",
       "manifest_file": "package.json",
       "line": 69,
       "is_direct": true,
@@ -2489,9 +2490,9 @@
     },
     {
       "name": "tar",
-      "version": "7.5.23",
+      "version": "8.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/tar@7.5.23",
+      "purl": "pkg:npm/tar@8.1.0",
       "manifest_file": "package.json",
       "line": 71,
       "is_direct": true,
@@ -2554,9 +2555,9 @@
     },
     {
       "name": "@vitest/coverage-v8",
-      "version": "5.1.1",
+      "version": "5.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.1",
+      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.2",
       "manifest_file": "package.json",
       "line": 78,
       "is_direct": true,
@@ -2580,9 +2581,9 @@
     },
     {
       "name": "nock",
-      "version": "15.0.6",
+      "version": "15.0.7",
       "ecosystem": "npm",
-      "purl": "pkg:npm/nock@15.0.6",
+      "purl": "pkg:npm/nock@15.0.7",
       "manifest_file": "package.json",
       "line": 80,
       "is_direct": true,
@@ -2658,9 +2659,9 @@
     },
     {
       "name": "vitest",
-      "version": "5.1.1",
+      "version": "5.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vitest@5.1.1",
+      "purl": "pkg:npm/vitest@5.1.2",
       "manifest_file": "package.json",
       "line": 86,
       "is_direct": true,

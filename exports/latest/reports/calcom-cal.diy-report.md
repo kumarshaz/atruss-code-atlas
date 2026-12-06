@@ -168,7 +168,7 @@ Showing top 60 representative components out of 1685 across 4 module group(s):
 
 - **Overall Grade**: `F` (28.17/100)
 - **Technical Debt Score**: 71.83
-- **Estimated Remediation Effort**: 541.12h
+- **Estimated Remediation Effort**: 548.12h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -176,7 +176,7 @@ Showing top 60 representative components out of 1685 across 4 module group(s):
 | Dependency Health | `B` | 81.77 | 0.15 | dependencies=837, outdated=0, vulnerable=54, has_lockfile=False |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.56, max_cognitive=204, fitness_violations=32, oversized_files=20 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=50, operational_antipatterns=53, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=240, secrets=15, pipeline_security_findings=59 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=247, secrets=15, pipeline_security_findings=59 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -258,7 +258,7 @@ Showing top 60 representative components out of 1685 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 837 | **Vulnerabilities**: 240 | **Secrets**: 15
+- **Dependencies Parsed**: 837 | **Vulnerabilities**: 247 | **Secrets**: 15
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `14.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -362,11 +362,11 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6ba5d48f_ea85_4180_95fe_fb53a91109cd["6ba5d48f-ea85-4180-95fe-fb53a91109cd"]:::atlasCategory
         mod_apps_api["apps/api"]:::atlasCategory
         mod_apps_api_v2["apps/api/v2"]:::atlasCategory
         mod_apps_web["apps/web"]:::atlasCategory
         mod_apps_web_test["apps/web/test"]:::atlasCategory
+        mod_b342e7e9_a1c1_4ae7_a145_2a0cda1c07b5["b342e7e9-a1c1-4ae7-a145-2a0cda1c07b5"]:::atlasCategory
         mod_packages_emails["packages/emails"]:::atlasCategory
         mod_packages_embeds_embed_core["packages/embeds/embed-core"]:::atlasCategory
         mod_packages_features["packages/features"]:::atlasCategory
@@ -395,8 +395,6 @@ flowchart LR
         job_nextjs_bundle_analysis_annotation_yml_annotate["nextjs-bundle-analysis-annotation.yml#annotate"]:::atlasJob
         job_nextjs_bundle_analysis_yml_analyze["nextjs-bundle-analysis.yml#analyze"]:::atlasJob
     end
-    mod_6ba5d48f_ea85_4180_95fe_fb53a91109cd -->|PACKAGED_BY| art_Dockerfile
-    mod_6ba5d48f_ea85_4180_95fe_fb53a91109cd -->|PACKAGED_BY| art_docker_compose_yml
     mod_apps_api -->|DEPLOYED_BY| job_draft_release_yml_draft_release
     mod_apps_api -->|PACKAGED_BY| art_Dockerfile
     mod_apps_api -->|PACKAGED_BY| art_docker_compose_yml
@@ -417,6 +415,8 @@ flowchart LR
     mod_apps_web_test -->|PACKAGED_BY| art_docker_compose_yml
     mod_apps_web_test -->|PACKAGED_BY| art_packages_emails_docker_compose_yml
     mod_apps_web_test -->|PACKAGED_BY| art_packages_prisma_docker_compose_yml
+    mod_b342e7e9_a1c1_4ae7_a145_2a0cda1c07b5 -->|PACKAGED_BY| art_Dockerfile
+    mod_b342e7e9_a1c1_4ae7_a145_2a0cda1c07b5 -->|PACKAGED_BY| art_docker_compose_yml
     mod_packages_emails -->|PACKAGED_BY| art_packages_emails_docker_compose_yml
     mod_packages_embeds_embed_core -->|PACKAGED_BY| art_Dockerfile
     mod_packages_features -->|DEPLOYED_BY| job_draft_release_yml_draft_release
@@ -437,8 +437,6 @@ flowchart LR
     art_packages_prisma_docker_compose_yml -->|BUILT_BY| job_check_prisma_migrations_yml_check_prisma_migrations
 ```
 
-- `6ba5d48f-ea85-4180-95fe-fb53a91109cd` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `6ba5d48f-ea85-4180-95fe-fb53a91109cd` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `apps/api` (code_module) --[DEPLOYED_BY]--> `draft-release.yml#draft_release` (ci_job)
 - `apps/api` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `apps/api` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
@@ -459,6 +457,8 @@ flowchart LR
 - `apps/web/test` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `apps/web/test` (code_module) --[PACKAGED_BY]--> `packages/emails/docker-compose.yml` (container)
 - `apps/web/test` (code_module) --[PACKAGED_BY]--> `packages/prisma/docker-compose.yml` (container)
+- `b342e7e9-a1c1-4ae7-a145-2a0cda1c07b5` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `b342e7e9-a1c1-4ae7-a145-2a0cda1c07b5` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `packages/emails` (code_module) --[PACKAGED_BY]--> `packages/emails/docker-compose.yml` (container)
 - `packages/embeds/embed-core` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/features` (code_module) --[DEPLOYED_BY]--> `draft-release.yml#draft_release` (ci_job)

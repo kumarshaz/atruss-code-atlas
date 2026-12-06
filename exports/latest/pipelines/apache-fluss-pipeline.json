@@ -1,8 +1,8 @@
 {
   "org": "apache",
   "repository": "fluss",
-  "sha": "60f8d54a15345afd96e768f87d7215b298b30964",
-  "analyzed_at": "2026-11-29T16:13:08Z",
+  "sha": "0258782e93be861f95b1c06031f8459fa7b6118d",
+  "analyzed_at": "2026-12-06T16:10:32Z",
   "workflows": [
     {
       "id": "ci-spark.yaml",
@@ -336,7 +336,7 @@
           "id": "rust-integration",
           "name": "rust-integration",
           "runner": "${{ needs.detect-changes.outputs.runner }}",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": [
             "detect-changes",
             "build-server-image"
@@ -519,8 +519,8 @@
           "message": "Job 'python-integration' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/client-integration.yml",
-          "start_line": 283,
-          "end_line": 283,
+          "start_line": 285,
+          "end_line": 285,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]

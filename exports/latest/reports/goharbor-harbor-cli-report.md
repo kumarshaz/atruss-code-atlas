@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for goharbor/harbor-cli
 # Repository Architecture Analysis: goharbor/harbor-cli
 
 ## Metadata
-- **SHA**: `d4db58eaaa0dfd254cd50f60c98516818d30a5ae`
+- **SHA**: `334ec1b9b67a594d311b0dff0d1aed90f34e874f`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for goharbor/harbor-cli
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 399
+- **files_analyzed**: 403
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 42988
+- **loc**: 43416
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 31777
-- **test_file_count**: 63
+- **sloc**: 32068
+- **test_file_count**: 67
 
 # Architecture: goharbor/harbor-cli
 
 ## Context
 - **Repository**: `goharbor/harbor-cli`
-- **SHA**: `d4db58eaaa0dfd254cd50f60c98516818d30a5ae`
+- **SHA**: `334ec1b9b67a594d311b0dff0d1aed90f34e874f`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -50,10 +50,10 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["goharbor/harbor-cli (254 components)"]):::atlasRoot
-    subgraph sg_dir_0_cmd["cmd (189)"]
+    subgraph sg_dir_0_cmd["cmd (190)"]
       direction TB
-      dir_0_cmd["cmd (189)"]:::atlasCategory
-      sub_0_0_harbor_root["harbor/root (187)"]:::atlasWorkflow
+      dir_0_cmd["cmd (190)"]:::atlasCategory
+      sub_0_0_harbor_root["harbor/root (188)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_0_harbor_root
       sub_0_1_harbor["harbor (1)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_1_harbor
@@ -61,17 +61,15 @@ graph TD;
       dir_0_cmd --> sub_0_2_harbor_internal
     end
     repo_root --> dir_0_cmd
-    subgraph sg_dir_1_pkg["pkg (42)"]
+    subgraph sg_dir_1_pkg["pkg (41)"]
       direction TB
-      dir_1_pkg["pkg (42)"]:::atlasCategory
-      sub_1_0_api["api (36)"]:::atlasWorkflow
+      dir_1_pkg["pkg (41)"]:::atlasCategory
+      sub_1_0_api["api (37)"]:::atlasWorkflow
       dir_1_pkg --> sub_1_0_api
       sub_1_1_config["config (3)"]:::atlasWorkflow
       dir_1_pkg --> sub_1_1_config
-      sub_1_2_errors["errors (2)"]:::atlasWorkflow
-      dir_1_pkg --> sub_1_2_errors
-      sub_1_more["+1 more submodules (1)"]:::atlasMore
-      dir_1_pkg --> sub_1_more
+      sub_1_2_constants["constants (1)"]:::atlasWorkflow
+      dir_1_pkg --> sub_1_2_constants
     end
     repo_root --> dir_1_pkg
     dir_2__dagger[".dagger (16)"]:::atlasCategory
@@ -86,8 +84,8 @@ graph TD;
 
 Showing top 60 representative components out of 254 across 5 module group(s):
 
-- **Module `cmd`** (189 components — module: 189)
-- **Module `pkg`** (42 components — module: 42)
+- **Module `cmd`** (190 components — module: 190)
+- **Module `pkg`** (41 components — module: 41)
 - **Module `.dagger`** (16 components — module: 16)
 - **Module `test`** (4 components — module: 4)
 - **Module `doc`** (3 components — module: 3)

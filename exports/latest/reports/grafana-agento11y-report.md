@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/agento11y
 # Repository Architecture Analysis: grafana/agento11y
 
 ## Metadata
-- **SHA**: `54ecda932a93c6f553d25c890fff4fb77e5f7fe2`
+- **SHA**: `bdf34dbcf7eb21a5912fa76ae5b7f977123bde7e`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for grafana/agento11y
 - **component_count**: 281
 - **dead_code_count**: 14
 - **dead_code_symbols**: 14 entry(ies)
-- **duplication_pct**: 8.31
+- **duplication_pct**: 8.23
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 765
+- **files_analyzed**: 779
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Go Service
 - **import_edges**: 100 entry(ies)
-- **loc**: 262651
+- **loc**: 265130
 - **max_cognitive_complexity**: 53
 - **max_cyclomatic_complexity**: 46
-- **sloc**: 222994
-- **test_file_count**: 645
+- **sloc**: 225148
+- **test_file_count**: 652
 
 # Architecture: grafana/agento11y
 
 ## Context
 - **Repository**: `grafana/agento11y`
-- **SHA**: `54ecda932a93c6f553d25c890fff4fb77e5f7fe2`
+- **SHA**: `bdf34dbcf7eb21a5912fa76ae5b7f977123bde7e`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -144,6 +144,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **adapter_test** (`go-frameworks/google-adk/adapter_test.go`): module
 - **agento11y-experiments-typescript** (`examples/experiments/typescript/package.json`): MODULE
 - **agento11y-promptfoo-example** (`examples/experiments/promptfoo/package.json`): MODULE
+- **agy_test** (`plugins/agento11y/internal/agents/agy/agy_test.go`): module
 - **artifact** (`go/agento11y/model/artifact.go`): module
 - **assignments** (`examples/ai-education-assistant/education-agent/app/main.py`): API_ROUTE
 - **boundary_test** (`go/otelgenai/boundary_test.go`): module
@@ -181,21 +182,20 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **content_test** (`go/otelgenai/content_test.go`): module
 - **contentcapture** (`go/agento11y/contentcapture/contentcapture.go`): module
 - **contentcapture_test** (`go/agento11y/contentcapture/contentcapture_test.go`): module
-- **context** (`go/agento11y/context.go`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (39.98/100)
-- **Technical Debt Score**: 60.02
-- **Estimated Remediation Effort**: 775.67h
+- **Overall Grade**: `F` (40.13/100)
+- **Technical Debt Score**: 59.87
+- **Estimated Remediation Effort**: 664.61h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 42.53 | 0.20 | avg_cc=3.00, max_cc=46, duplication=8.31%, dead_code=14 |
-| Dependency Health | `A` | 96.83 | 0.15 | dependencies=2839, outdated=0, vulnerable=180, has_lockfile=True |
+| Code Quality | `F` | 42.66 | 0.20 | avg_cc=3.00, max_cc=46, duplication=8.23%, dead_code=14 |
+| Dependency Health | `A` | 97.65 | 0.15 | dependencies=2739, outdated=0, vulnerable=129, has_lockfile=True |
 | Maintainability | `F` | 43.00 | 0.15 | avg_cognitive=2.89, max_cognitive=53, fitness_violations=2, oversized_files=12 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=52, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=470, secrets=109, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=359, secrets=109, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -220,13 +220,11 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2839 | **Vulnerabilities**: 470 | **Secrets**: 109
+- **Dependencies Parsed**: 2739 | **Vulnerabilities**: 359 | **Secrets**: 109
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-24c4-3p7v-29cm`** `aiohttp` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-28qf-cpwq-vmc2`** `aiohttp` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g6r-c272-w58r`** `langchain-core` `0.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2g6r-c272-w58r`** `langchain-core` `0.3.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -234,35 +232,37 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **[MEDIUM] `GHSA-2g87-pp6c-29x5`** `aiohttp` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g95-wg33-c5x2`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2jrp-274c-jhv3`** `pydantic-ai` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `7.29.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-386w-3w6q-9c53`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3cv6-jpf6-8222`** `litellm` `1.82.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.5` (fixed: `none`, REACHABLE_FROM_CI)
-- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3gh4-cghq-f8v4`** `pydantic-ai` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3gh4-cghq-f8v4`** `pydantic-ai` `1.86.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3rp8-rxj8-mvjw`** `aiohttp` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3w55-933p-8pv5`** `strands-agents` `1.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3w55-933p-8pv5`** `strands-agents` `1.36.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.21` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-42r5-vhpq-m858`** `mariadb` `3.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4487-j8r4-4g2f`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4625-4j76-fww9`** `OpenTelemetry.Exporter.OpenTelemetryProtocol` `` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4642-5mcj-2rqw`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.13` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-46wx-v44x-9hh2`** `hono` `4.13.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `5.11.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-48qf-xh34-q73r`** `mariadb` `3.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-494j-54xm-rwp3`** `aiohttp` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4g5m-c9r5-49xf`** `litellm` `1.82.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4jcj-7x88-m979`** `litellm` `1.82.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4pf9-5fpx-xmr6`** `tar` `7.5.21` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4qv8-2p9j-2685`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4v6f-7vjh-6x4m`** `strands-agents` `1.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4v6f-7vjh-6x4m`** `strands-agents` `1.36.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4w7w-5xrc-9h26`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x9p-g9wm-8q7f`** `pydantic-ai` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4x9p-g9wm-8q7f`** `pydantic-ai` `1.86.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4xpc-pv4p-pm3w`** `litellm` `1.82.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-53mr-6c8q-9789`** `litellm` `1.82.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-55wc-3pg8-jfw6`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-567q-5qvw-pf92`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-57mc-wxv7-332q`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5chr-fjjv-38qv`** `langchain-core` `0.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `dotnet/tests/Grafana.Agento11y.Tests/RedactionTests.cs:12` (`var secretToken = "glc_***REDACTED***";`)
@@ -296,8 +296,8 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go:1504` (`{name: "secret", raw: json.RawMessage(`{"token":"glc_abcdefghijklmnopqrstuvwx","api_key":"kR7f***REDACTED***"}`)},`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/fragment/fragment_test.go:159` (`const secret = "glc_***REDACTED***" // trufflehog:ignore`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:89` (`secret := "glc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:368` (`const secret = "glc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:781` (`const secret = "glc_***REDACTED***" // trufflehog:ignore`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:370` (`const secret = "glc_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:783` (`const secret = "glc_***REDACTED***" // trufflehog:ignore`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/mapper/mapper_test.go:40` (`const secret = "glc_***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/mapper/mapper_test.go:120` (`secret := "glc_***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/mapper/mapper_test.go:197` (`secret := "glc_***REDACTED***"`)
@@ -337,7 +337,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - `xunit.runner.visualstudio` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.OpenAI.Tests/Grafana.Agento11y.OpenAI.Tests.csproj`)
 - `xunit.runner.visualstudio` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Tests/Grafana.Agento11y.Tests.csproj`)
 - `xunit.v3` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Anthropic.Tests/Grafana.Agento11y.Anthropic.Tests.csproj`)
-- ... (+2809 more dependencies)
+- ... (+2709 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

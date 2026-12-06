@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/mimir
 # Repository Architecture Analysis: grafana/mimir
 
 ## Metadata
-- **SHA**: `0a49ba1d84f14b3581a41a9f02260f6df02982ae`
+- **SHA**: `6a06d24cfcf2576a260ee0bcb717536b74dc7385`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/mimir
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 1878
+- **files_analyzed**: 1895
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 726785
+- **loc**: 734305
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 586078
-- **test_file_count**: 3221
+- **sloc**: 592408
+- **test_file_count**: 3230
 
 # Architecture: grafana/mimir
 
 ## Context
 - **Repository**: `grafana/mimir`
-- **SHA**: `0a49ba1d84f14b3581a41a9f02260f6df02982ae`
+- **SHA**: `6a06d24cfcf2576a260ee0bcb717536b74dc7385`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -171,42 +171,30 @@ Showing top 60 representative components out of 306 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.37/100)
-- **Technical Debt Score**: 39.63
-- **Estimated Remediation Effort**: 67.91h
+- **Overall Grade**: `D` (60.48/100)
+- **Technical Debt Score**: 39.52
+- **Estimated Remediation Effort**: 55.88h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.13 | 0.15 | dependencies=750, outdated=0, vulnerable=13, has_lockfile=True |
+| Dependency Health | `A` | 99.87 | 0.15 | dependencies=747, outdated=0, vulnerable=2, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=48, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=14, secrets=2, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2, secrets=2, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 750 | **Vulnerabilities**: 14 | **Secrets**: 2
+- **Dependencies Parsed**: 747 | **Vulnerabilities**: 2 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-8rm2-7qqf-34qm`** `github.com/prometheus/prometheus` `1.99.0` (fixed: `none`, REACHABLE_FROM_CI)
-- **[MEDIUM] `GHSA-hjf4-fphr-2h65`** `go.opentelemetry.io/otel/sdk/log` `0.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/sdk` `1.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/sdk/log` `0.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/trace` `1.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-w34q-cm8f-9c5x`** `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc` `0.15.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-5264`** `github.com/prometheus/prometheus` `1.99.0` (fixed: `none`, REACHABLE_FROM_CI)
-- **[MEDIUM] `GO-2026-6508`** `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc` `0.15.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6615`** `go.opentelemetry.io/otel/sdk/log` `0.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6940`** `github.com/gobwas/ws` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/sdk` `1.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/sdk/log` `0.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/trace` `1.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6975`** `go.opentelemetry.io/otel` `1.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `cmd/mimir/main_test.go:369` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/sources/mimir/configure/configure-object-storage-backend.md:102` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/sources/mimir/configure/configure-object-storage-backend.md:112` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
 - `codespell` `2.4.3` (PyPI, `vendor/go.opentelemetry.io/otel/requirements.txt`)
@@ -227,19 +215,19 @@ Showing top 60 representative components out of 306 across 6 module group(s):
 - `github.com/dustin/go-humanize` `1.0.1` (golang, `go.mod`)
 - `github.com/edsrzf/mmap-go` `1.2.1-0.20241212181136-fad1cd13edbd` (golang, `go.mod`)
 - `github.com/facette/natsort` `0.0.0-20181210072756-2cd4dd1e2dcb` (golang, `go.mod`)
-- `github.com/failsafe-go/failsafe-go` `0.9.6` (golang, `go.mod`)
+- `github.com/failsafe-go/failsafe-go` `0.9.8` (golang, `go.mod`)
 - `github.com/felixge/fgprof` `0.9.5` (golang, `go.mod`)
 - `github.com/go-kit/log` `0.2.1` (golang, `go.mod`)
 - `github.com/go-kit/log` `0.2.1` (golang, `operations/mimir-mixin-tools/screenshots/go.mod`)
 - `github.com/go-logfmt/logfmt` `0.6.1` (golang, `go.mod`)
-- `github.com/go-openapi/strfmt` `0.27.4` (golang, `go.mod`)
-- `github.com/go-openapi/swag/jsonutils` `0.29.2` (golang, `go.mod`)
+- `github.com/go-openapi/strfmt` `0.27.5` (golang, `go.mod`)
+- `github.com/go-openapi/swag/jsonutils` `0.29.3` (golang, `go.mod`)
 - `github.com/gogo/protobuf` `1.3.2` (golang, `go.mod`)
 - `github.com/gogo/status` `1.1.1` (golang, `go.mod`)
 - `github.com/golang/protobuf` `1.5.4` (golang, `go.mod`)
 - `github.com/golang/snappy` `1.0.0` (golang, `go.mod`)
 - `github.com/google/go-cmp` `0.7.0` (golang, `go.mod`)
-- ... (+720 more dependencies)
+- ... (+717 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -251,7 +239,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_c6c0c4f4_9b77_4854_99d7_1113a71d9d02["c6c0c4f4-9b77-4854-99d7-1113a71d9d02"]:::atlasCategory
+        mod_01802960_30e1_496f_a3cb_f85326cf87a6["01802960-30e1-496f-a3cb-f85326cf87a6"]:::atlasCategory
         mod_cmd_metaconvert["cmd/metaconvert"]:::atlasCategory
         mod_cmd_mimir["cmd/mimir"]:::atlasCategory
         mod_cmd_mimirtool["cmd/mimirtool"]:::atlasCategory
@@ -283,13 +271,11 @@ flowchart LR
         art_development_mimir_monolithic_mode_with_swift_storage_docker_compose_yml["development/mimir-monolithic-mode-with-swift-storage/docker-compose.yml"]:::atlasWorkflow
         art_development_mimir_monolithic_mode_docker_compose_yml["development/mimir-monolithic-mode/docker-compose.yml"]:::atlasWorkflow
         art_docs_sources_mimir_get_started_play_with_grafana_mimir_docker_compose_yml["docs/sources/mimir/get-started/play-with-grafana-mimir/docker-compose.yml"]:::atlasWorkflow
-        art_jb_linux_amd64["jb-linux-amd64"]:::atlasWorkflow
         art_mimir_build_image_Dockerfile["mimir-build-image/Dockerfile"]:::atlasWorkflow
         art_operations_mimir_mixin_tools_screenshots_Dockerfile["operations/mimir-mixin-tools/screenshots/Dockerfile"]:::atlasWorkflow
         art_operations_mimir_rules_action_Dockerfile["operations/mimir-rules-action/Dockerfile"]:::atlasWorkflow
         art_packaging_deb_debian_systemd_Dockerfile["packaging/deb/debian-systemd/Dockerfile"]:::atlasWorkflow
         art_packaging_rpm_centos_systemd_Dockerfile["packaging/rpm/centos-systemd/Dockerfile"]:::atlasWorkflow
-        art_tk_linux_amd64["tk-linux-amd64"]:::atlasWorkflow
         art_tools_copyblocks_Dockerfile["tools/copyblocks/Dockerfile"]:::atlasWorkflow
         art_tools_usage_tracker_load_generator_Dockerfile["tools/usage-tracker-load-generator/Dockerfile"]:::atlasWorkflow
         art_yq_linux_amd64["yq_linux_amd64"]:::atlasWorkflow
@@ -304,12 +290,10 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_changelog_check_yml_check_changelog -->|DEPLOYS_TO| env_kubernetes
-    mod_c6c0c4f4_9b77_4854_99d7_1113a71d9d02 -->|BUILT_BY| job_compare_helm_with_jsonnet_yml_compare_manifests
-    mod_c6c0c4f4_9b77_4854_99d7_1113a71d9d02 -->|PACKAGED_BY| art_development_mimir_monolithic_mode_with_swift_storage_docker_compose_yml
-    mod_c6c0c4f4_9b77_4854_99d7_1113a71d9d02 -->|PACKAGED_BY| art_development_mimir_monolithic_mode_docker_compose_yml
-    mod_c6c0c4f4_9b77_4854_99d7_1113a71d9d02 -->|PACKAGED_BY| art_jb_linux_amd64
-    mod_c6c0c4f4_9b77_4854_99d7_1113a71d9d02 -->|PACKAGED_BY| art_tk_linux_amd64
-    mod_c6c0c4f4_9b77_4854_99d7_1113a71d9d02 -->|PACKAGED_BY| art_yq_linux_amd64
+    mod_01802960_30e1_496f_a3cb_f85326cf87a6 -->|BUILT_BY| job_compare_helm_with_jsonnet_yml_compare_manifests
+    mod_01802960_30e1_496f_a3cb_f85326cf87a6 -->|PACKAGED_BY| art_development_mimir_monolithic_mode_with_swift_storage_docker_compose_yml
+    mod_01802960_30e1_496f_a3cb_f85326cf87a6 -->|PACKAGED_BY| art_development_mimir_monolithic_mode_docker_compose_yml
+    mod_01802960_30e1_496f_a3cb_f85326cf87a6 -->|PACKAGED_BY| art_yq_linux_amd64
     mod_cmd_metaconvert -->|PACKAGED_BY| art_cmd_metaconvert_Dockerfile
     mod_cmd_mimir -->|BUILT_BY| job_test_build_deploy_yml_build_race_enabled_image
     mod_cmd_mimir -->|PACKAGED_BY| art_cmd_metaconvert_Dockerfile
@@ -359,12 +343,10 @@ flowchart LR
 ```
 
 - `changelog-check.yml#check-changelog` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `c6c0c4f4-9b77-4854-99d7-1113a71d9d02` (code_module) --[BUILT_BY]--> `compare-helm-with-jsonnet.yml#compare-manifests` (ci_job)
-- `c6c0c4f4-9b77-4854-99d7-1113a71d9d02` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode-with-swift-storage/docker-compose.yml` (container)
-- `c6c0c4f4-9b77-4854-99d7-1113a71d9d02` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode/docker-compose.yml` (container)
-- `c6c0c4f4-9b77-4854-99d7-1113a71d9d02` (code_module) --[PACKAGED_BY]--> `jb-linux-amd64` (container)
-- `c6c0c4f4-9b77-4854-99d7-1113a71d9d02` (code_module) --[PACKAGED_BY]--> `tk-linux-amd64` (container)
-- `c6c0c4f4-9b77-4854-99d7-1113a71d9d02` (code_module) --[PACKAGED_BY]--> `yq_linux_amd64` (container)
+- `01802960-30e1-496f-a3cb-f85326cf87a6` (code_module) --[BUILT_BY]--> `compare-helm-with-jsonnet.yml#compare-manifests` (ci_job)
+- `01802960-30e1-496f-a3cb-f85326cf87a6` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode-with-swift-storage/docker-compose.yml` (container)
+- `01802960-30e1-496f-a3cb-f85326cf87a6` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode/docker-compose.yml` (container)
+- `01802960-30e1-496f-a3cb-f85326cf87a6` (code_module) --[PACKAGED_BY]--> `yq_linux_amd64` (container)
 - `cmd/metaconvert` (code_module) --[PACKAGED_BY]--> `cmd/metaconvert/Dockerfile` (container)
 - `cmd/mimir` (code_module) --[BUILT_BY]--> `test-build-deploy.yml#build-race-enabled-image` (ci_job)
 - `cmd/mimir` (code_module) --[PACKAGED_BY]--> `cmd/metaconvert/Dockerfile` (container)
@@ -398,6 +380,8 @@ flowchart LR
 - `operations/compare-helm-with-jsonnet/components/config` (code_module) --[PACKAGED_BY]--> `development/mimir-ingest-storage/docker-compose.yml` (container)
 - `operations/compare-helm-with-jsonnet/components/config` (code_module) --[PACKAGED_BY]--> `development/mimir-microservices-mode/docker-compose.yml` (container)
 - `operations/compare-helm-with-jsonnet/components/config` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode-with-swift-storage/docker-compose.yml` (container)
+- `operations/compare-helm-with-jsonnet/components/config` (code_module) --[PACKAGED_BY]--> `development/mimir-monolithic-mode/docker-compose.yml` (container)
+- `operations/compare-helm-with-jsonnet/components/config` (code_module) --[PACKAGED_BY]--> `docs/sources/mimir/get-started/play-with-grafana-mimir/docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology

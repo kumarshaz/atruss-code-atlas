@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for langfuse/skills
 # Repository Architecture Analysis: langfuse/skills
 
 ## Metadata
-- **SHA**: `d3b712390e7ac647575c5c898bd24c3bdb82c227`
+- **SHA**: `efefd931f34be4107f69350d258af7f88e9b07cd`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for langfuse/skills
 
 ## Context
 - **Repository**: `langfuse/skills`
-- **SHA**: `d3b712390e7ac647575c5c898bd24c3bdb82c227`
+- **SHA**: `efefd931f34be4107f69350d258af7f88e9b07cd`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 

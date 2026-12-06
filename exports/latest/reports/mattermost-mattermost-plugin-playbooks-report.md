@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-playbook
 # Repository Architecture Analysis: mattermost/mattermost-plugin-playbooks
 
 ## Metadata
-- **SHA**: `e0717887a2f5fb4fedededcf9a1371d186fa4f48`
+- **SHA**: `b06e204b804fef1d740be2e314cb94516fad1752`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -27,13 +27,13 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-playbook
 - **max_cognitive_complexity**: 227
 - **max_cyclomatic_complexity**: 187
 - **sloc**: 101455
-- **test_file_count**: 573
+- **test_file_count**: 576
 
 # Architecture: mattermost/mattermost-plugin-playbooks
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-playbooks`
-- **SHA**: `e0717887a2f5fb4fedededcf9a1371d186fa4f48`
+- **SHA**: `b06e204b804fef1d740be2e314cb94516fad1752`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -139,17 +139,17 @@ Showing top 60 representative components out of 275 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.33/100)
-- **Technical Debt Score**: 55.67
-- **Estimated Remediation Effort**: 886.33h
+- **Overall Grade**: `F` (44.32/100)
+- **Technical Debt Score**: 55.68
+- **Estimated Remediation Effort**: 921.33h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 44.64 | 0.20 | avg_cc=3.34, max_cc=187, duplication=87.07%, dead_code=2 |
-| Dependency Health | `A` | 96.01 | 0.15 | dependencies=3170, outdated=0, vulnerable=253, has_lockfile=True |
+| Dependency Health | `A` | 95.95 | 0.15 | dependencies=3170, outdated=0, vulnerable=257, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.33, max_cognitive=227, fitness_violations=3, oversized_files=10 |
 | Pipeline Health | `F` | 33.00 | 0.15 | workflows=4, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=777, secrets=2, pipeline_security_findings=27 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=812, secrets=2, pipeline_security_findings=27 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -160,7 +160,7 @@ Showing top 60 representative components out of 275 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 3170 | **Vulnerabilities**: 777 | **Secrets**: 2
+- **Dependencies Parsed**: 3170 | **Vulnerabilities**: 812 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -187,6 +187,7 @@ Showing top 60 representative components out of 275 across 4 module group(s):
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g46-22mc-6gwp`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -202,7 +203,6 @@ Showing top 60 representative components out of 275 across 4 module group(s):
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v4p-qf9q-27wj`** `google.golang.org/grpc` `1.70.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v4p-qf9q-27wj`** `google.golang.org/grpc` `1.81.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `e2e-tests/cypress/package.json:36` (`"client-oauth2": "gith***REDACTED***",`)
@@ -219,7 +219,7 @@ Showing top 60 representative components out of 275 across 4 module group(s):
 - `github.com/google/uuid` `1.6.0` (golang, `go.mod`)
 - `github.com/gorilla/mux` `1.8.1` (golang, `go.mod`)
 - `github.com/graph-gophers/dataloader/v7` `7.1.0` (golang, `go.mod`)
-- `github.com/graph-gophers/graphql-go` `1.8.0` (golang, `go.mod`)
+- `github.com/graph-gophers/graphql-go` `1.11.2` (golang, `go.mod`)
 - `github.com/hashicorp/go-multierror` `1.1.1` (golang, `go.mod`)
 - `github.com/jmoiron/sqlx` `1.4.0` (golang, `go.mod`)
 - `github.com/lib/pq` `1.12.3` (golang, `go.mod`)

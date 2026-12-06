@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/spreed
 # Repository Architecture Analysis: nextcloud/spreed
 
 ## Metadata
-- **SHA**: `7926380592a512e9ee8ffcb90cafdde4d162e831`
+- **SHA**: `d1d6b5cf55d20b404d165afa2196a12e8eed6c75`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for nextcloud/spreed
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 899
+- **files_analyzed**: 909
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 143420
+- **loc**: 146324
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 102689
-- **test_file_count**: 442
+- **sloc**: 104877
+- **test_file_count**: 447
 
 # Architecture: nextcloud/spreed
 
 ## Context
 - **Repository**: `nextcloud/spreed`
-- **SHA**: `7926380592a512e9ee8ffcb90cafdde4d162e831`
+- **SHA**: `d1d6b5cf55d20b404d165afa2196a12e8eed6c75`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -140,31 +140,36 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.42/100)
-- **Technical Debt Score**: 39.58
-- **Estimated Remediation Effort**: 115.89h
+- **Overall Grade**: `D` (60.43/100)
+- **Technical Debt Score**: 39.57
+- **Estimated Remediation Effort**: 120.89h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.44 | 0.15 | dependencies=1256, outdated=0, vulnerable=14, has_lockfile=True |
+| Dependency Health | `A` | 99.52 | 0.15 | dependencies=1251, outdated=0, vulnerable=12, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=40, operational_antipatterns=86, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=11, secrets=3, pipeline_security_findings=19 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=3, pipeline_security_findings=19 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1256 | **Vulnerabilities**: 11 | **Secrets**: 3
+- **Dependencies Parsed**: 1251 | **Vulnerabilities**: 16 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2qf-rxjj-qqgw`** `semver` `2.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-pp7h-53gx-mx7r`** `bl` `0.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `12.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `11.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wrw9-m778-g6mc`** `bl` `0.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -206,7 +211,7 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 - `@nextcloud/files` `4.1.1` (npm, `package-lock.json`)
 - `@nextcloud/files` `4.1.1` (npm, `package.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package-lock.json`)
-- ... (+1226 more dependencies)
+- ... (+1221 more dependencies)
 
 
 ## CI/CD Pipeline Topology

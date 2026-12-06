@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for apache/fluss
 # Repository Architecture Analysis: apache/fluss
 
 ## Metadata
-- **SHA**: `60f8d54a15345afd96e768f87d7215b298b30964`
+- **SHA**: `0258782e93be861f95b1c06031f8459fa7b6118d`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.51
+- **avg_cognitive_complexity**: 1.52
 - **avg_cyclomatic_complexity**: 1.79
 - **component_count**: 440
-- **dead_code_count**: 47
-- **dead_code_symbols**: 47 entry(ies)
-- **duplication_pct**: 74.94
+- **dead_code_count**: 48
+- **dead_code_symbols**: 48 entry(ies)
+- **duplication_pct**: 74.82
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3838
+- **files_analyzed**: 3897
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 873432
+- **loc**: 893510
 - **max_cognitive_complexity**: 120
 - **max_cyclomatic_complexity**: 51
-- **sloc**: 634333
-- **test_file_count**: 1429
+- **sloc**: 650828
+- **test_file_count**: 1456
 
 # Architecture: apache/fluss
 
 ## Context
 - **Repository**: `apache/fluss`
-- **SHA**: `60f8d54a15345afd96e768f87d7215b298b30964`
+- **SHA**: `0258782e93be861f95b1c06031f8459fa7b6118d`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -53,9 +53,9 @@ graph TD;
     subgraph sg_dir_0_fluss_rust["fluss-rust (291)"]
       direction TB
       dir_0_fluss_rust["fluss-rust (291)"]:::atlasCategory
-      sub_0_0_crates["crates (218)"]:::atlasWorkflow
+      sub_0_0_crates["crates (217)"]:::atlasWorkflow
       dir_0_fluss_rust --> sub_0_0_crates
-      sub_0_1_bindings["bindings (72)"]:::atlasWorkflow
+      sub_0_1_bindings["bindings (73)"]:::atlasWorkflow
       dir_0_fluss_rust --> sub_0_1_bindings
       sub_0_2_website["website (1)"]:::atlasWorkflow
       dir_0_fluss_rust --> sub_0_2_website
@@ -155,7 +155,8 @@ Showing top 60 representative components out of 440 across 24 module group(s):
 - **admin** (`fluss-rust/bindings/elixir/native/fluss_nif/src/admin.rs`): module
 - **admin** (`fluss-rust/bindings/python/src/admin.rs`): module
 - **admin** (`fluss-rust/crates/fluss/src/client/admin.rs`): module
-- **admin** (`fluss-rust/crates/fluss/tests/integration/admin.rs`): module
+- **admin_gateway** (`fluss-rust/crates/fluss/src/client/admin_gateway.rs`): module
+- **admin_gateway** (`fluss-rust/crates/fluss/src/client/metadata/tests/admin_gateway.rs`): module
 - **admin_test** (`fluss-rust/bindings/elixir/test/integration/admin_test.exs`): module
 - **aligned_row_writer** (`fluss-rust/crates/fluss/src/row/aligned/aligned_row_writer.rs`): module
 - **alter_cluster_configs** (`fluss-rust/crates/fluss/src/rpc/message/alter_cluster_configs.rs`): module
@@ -178,37 +179,37 @@ Showing top 60 representative components out of 440 across 24 module group(s):
 - **authenticate** (`fluss-rust/crates/fluss/src/rpc/message/authenticate.rs`): module
 - **batch** (`fluss-rust/crates/fluss/src/client/write/batch.rs`): module
 - **batch_scanner** (`fluss-rust/crates/fluss/src/client/table/batch_scanner.rs`): module
-- **batch_scanner** (`fluss-rust/crates/fluss/tests/integration/batch_scanner.rs`): module
 - **binary_array** (`fluss-rust/crates/fluss/src/row/binary_array.rs`): module
 - **binary_map** (`fluss-rust/crates/fluss/src/row/binary_map.rs`): module
 - **binary_writer** (`fluss-rust/crates/fluss/src/row/binary/binary_writer.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.21/100)
-- **Technical Debt Score**: 63.79
-- **Estimated Remediation Effort**: 655.19h
+- **Overall Grade**: `F` (36.16/100)
+- **Technical Debt Score**: 63.84
+- **Estimated Remediation Effort**: 771.42h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.79, max_cc=51, duplication=74.94%, dead_code=47 |
-| Dependency Health | `A` | 94.37 | 0.15 | dependencies=1696, outdated=0, vulnerable=191, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.51, max_cognitive=120, fitness_violations=3, oversized_files=22 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.79, max_cc=51, duplication=74.82%, dead_code=48 |
+| Dependency Health | `A` | 94.09 | 0.15 | dependencies=1716, outdated=0, vulnerable=203, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.52, max_cognitive=120, fitness_violations=3, oversized_files=22 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=20, operational_antipatterns=31, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=516, secrets=1, pipeline_security_findings=23 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=632, secrets=1, pipeline_security_findings=23 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (74.94) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (74.82) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (120.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (51.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1696 | **Vulnerabilities**: 516 | **Secrets**: 1
+- **Dependencies Parsed**: 1716 | **Vulnerabilities**: 632 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `3.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-api-java` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-runtime` `1.20.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2f54-v4hm-fx73`** `org.apache.flink:flink-table-runtime` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -235,7 +236,6 @@ Showing top 60 representative components out of 440 across 24 module group(s):
 - **[MEDIUM] `GHSA-445c-vh5m-36rj`** `org.apache.logging.log4j:log4j-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-445c-vh5m-36rj`** `org.apache.logging.log4j:log4j-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-47qc-857f-7w7f`** `pyo3` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4c39-fwgj-4vq7`** `org.apache.fluss:fluss-common` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -284,7 +284,7 @@ Showing top 60 representative components out of 440 across 24 module group(s):
 - `com.qcloud:cos_api` `5.6.139` (Maven, `fluss-filesystems/fluss-fs-cos/pom.xml`)
 - `com.tencentcloudapi:tencentcloud-sdk-java-sts` `3.1.678` (Maven, `fluss-filesystems/fluss-fs-cos/pom.xml`)
 - `com.ververica:frocksdbjni` `*` (Maven, `fluss-server/pom.xml`)
-- ... (+1666 more dependencies)
+- ... (+1686 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -296,11 +296,11 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_3d6b374e_166e_43e3_a6c4_1bea632297a3["3d6b374e-166e-43e3-a6c4-1bea632297a3"]:::atlasCategory
         mod_devkit["devkit"]:::atlasCategory
         mod_docker_fluss["docker/fluss"]:::atlasCategory
         mod_docker_fluss_gateway["docker/fluss-gateway"]:::atlasCategory
         mod_docker_quickstart_flink["docker/quickstart-flink"]:::atlasCategory
+        mod_ec83c76d_1c4b_4232_b3a4_893332800d18["ec83c76d-1c4b-4232-b3a4-893332800d18"]:::atlasCategory
         mod_fluss_client["fluss-client"]:::atlasCategory
         mod_fluss_common["fluss-common"]:::atlasCategory
         mod_fluss_dist["fluss-dist"]:::atlasCategory
@@ -392,8 +392,6 @@ flowchart LR
     end
     job_helm_chart_yaml_test_helm_chart -->|DEPLOYS_TO| env_azure
     job_helm_chart_yaml_test_helm_chart -->|DEPLOYS_TO| env_kubernetes
-    mod_3d6b374e_166e_43e3_a6c4_1bea632297a3 -->|BUILT_BY| job_client_integration_yml_build_server_image
-    mod_3d6b374e_166e_43e3_a6c4_1bea632297a3 -->|BUILT_BY| job_gateway_ci_yml_container_smoke_test
     mod_devkit -->|BUILT_BY| job_devkit_smoke_yaml_smoke
     mod_devkit -->|PACKAGED_BY| art_devkit_docker_compose_yml
     mod_docker_fluss -->|BUILT_BY| job_client_integration_yml_build_server_image
@@ -435,6 +433,8 @@ flowchart LR
     mod_docker_fluss_gateway -->|PACKAGED_BY| art_docker_fluss_gateway_Dockerfile_build
     mod_docker_quickstart_flink -->|BUILT_BY| job_client_integration_yml_build_server_image
     mod_docker_quickstart_flink -->|PACKAGED_BY| art_docker_quickstart_flink_Dockerfile
+    mod_ec83c76d_1c4b_4232_b3a4_893332800d18 -->|BUILT_BY| job_client_integration_yml_build_server_image
+    mod_ec83c76d_1c4b_4232_b3a4_893332800d18 -->|BUILT_BY| job_gateway_ci_yml_container_smoke_test
     mod_fluss_client -->|BUILT_BY| job_ci_trino_yaml_build
     mod_fluss_client -->|PACKAGED_BY| art_helm_tests_sasl_existing_secret_test_yaml
     mod_fluss_client -->|PACKAGED_BY| art_helm_values_yaml
@@ -586,8 +586,6 @@ flowchart LR
 
 - `helm-chart.yaml#test-helm-chart` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `helm-chart.yaml#test-helm-chart` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `3d6b374e-166e-43e3-a6c4-1bea632297a3` (code_module) --[BUILT_BY]--> `client-integration.yml#build-server-image` (ci_job)
-- `3d6b374e-166e-43e3-a6c4-1bea632297a3` (code_module) --[BUILT_BY]--> `gateway-ci.yml#container-smoke-test` (ci_job)
 - `devkit` (code_module) --[BUILT_BY]--> `devkit-smoke.yaml#smoke` (ci_job)
 - `devkit` (code_module) --[PACKAGED_BY]--> `devkit/docker-compose.yml` (container)
 - `docker/fluss` (code_module) --[BUILT_BY]--> `client-integration.yml#build-server-image` (ci_job)
@@ -624,6 +622,8 @@ flowchart LR
 - `docker/fluss` (code_module) --[PACKAGED_BY]--> `helm/values.yaml` (iac)
 - `docker/fluss-gateway` (code_module) --[BUILT_BY]--> `client-integration.yml#build-server-image` (ci_job)
 - `docker/fluss-gateway` (code_module) --[BUILT_BY]--> `gateway-ci.yml#check-license-and-formatting` (ci_job)
+- `docker/fluss-gateway` (code_module) --[BUILT_BY]--> `gateway-ci.yml#container-smoke-test` (ci_job)
+- `docker/fluss-gateway` (code_module) --[PACKAGED_BY]--> `docker/fluss-gateway/Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

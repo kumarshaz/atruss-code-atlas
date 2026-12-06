@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/user_oidc
 # Repository Architecture Analysis: nextcloud/user_oidc
 
 ## Metadata
-- **SHA**: `decec1829cdb2bcc77baae09aa00cd23e70c59b8`
+- **SHA**: `e3efcc703ac528085e292bcb2593b96f4fcbf3c9`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for nextcloud/user_oidc
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 0 entry(ies)
-- **loc**: 12975
+- **loc**: 13013
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 9138
+- **sloc**: 9167
 - **test_file_count**: 33
 
 # Architecture: nextcloud/user_oidc
 
 ## Context
 - **Repository**: `nextcloud/user_oidc`
-- **SHA**: `decec1829cdb2bcc77baae09aa00cd23e70c59b8`
+- **SHA**: `e3efcc703ac528085e292bcb2593b96f4fcbf3c9`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -160,22 +160,22 @@ Showing top 60 representative components out of 112 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.38/100)
-- **Technical Debt Score**: 39.62
-- **Estimated Remediation Effort**: 62.91h
+- **Overall Grade**: `D` (60.36/100)
+- **Technical Debt Score**: 39.64
+- **Estimated Remediation Effort**: 66.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.20 | 0.15 | dependencies=1245, outdated=0, vulnerable=20, has_lockfile=True |
+| Dependency Health | `A` | 99.08 | 0.15 | dependencies=1245, outdated=0, vulnerable=23, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=16, operational_antipatterns=33, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=3, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=3, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1245 | **Vulnerabilities**: 15 | **Secrets**: 3
+- **Dependencies Parsed**: 1245 | **Vulnerabilities**: 19 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -185,14 +185,18 @@ Showing top 60 representative components out of 112 across 6 module group(s):
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2x45-7fc3-mxwq`** `firebase/php-jwt` `7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `4.5.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `5.10.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `4.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-477h-4r7f-fvrx`** `pbkdf2` `3.1.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7cfw-w2rf-f3jc`** `fast-xml-parser` `4.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3ch-rx76-35fx`** `vue-template-compiler` `2.7.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3ch-rx76-35fx`** `vue-template-compiler` `2.7.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-gh4j-gqv2-49f6`** `fast-xml-parser` `4.5.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qm7q-q8h9-jg8q`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:13` (`"Failed to decrypt the ID4ME provider client secret" : "ID4M***REDACTED***",`)

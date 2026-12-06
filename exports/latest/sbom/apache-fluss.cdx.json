@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:5e8bf3d7-f3ab-4e3a-966c-795f1455d31e",
+  "serialNumber": "urn:uuid:4d9bfb8a-ecbf-48f9-aa88-a69ed27268c1",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/apache/fluss@60f8d54a15345afd96e768f87d7215b298b30964",
+      "bom-ref": "pkg:github/apache/fluss@0258782e93be861f95b1c06031f8459fa7b6118d",
       "name": "apache/fluss",
-      "version": "60f8d54a15345afd96e768f87d7215b298b30964"
+      "version": "0258782e93be861f95b1c06031f8459fa7b6118d"
     }
   },
   "components": [
@@ -11143,7 +11143,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-rust/crates/fluss/Cargo.toml"
+          "value": "fluss-rust/crates/fluss-lake/Cargo.toml,fluss-rust/crates/fluss/Cargo.toml"
         }
       ]
     },
@@ -22310,7 +22310,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-server/pom.xml,fluss-test-coverage/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-server/pom.xml,fluss-spark/fluss-spark-ut/pom.xml,fluss-test-coverage/pom.xml"
         }
       ]
     },
@@ -23656,7 +23656,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-rpc/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-rpc/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -23677,7 +23677,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-rpc/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-rpc/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -23698,7 +23698,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-rpc/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-rpc/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -24947,7 +24947,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/apache/fluss@60f8d54a15345afd96e768f87d7215b298b30964",
+      "ref": "pkg:github/apache/fluss@0258782e93be861f95b1c06031f8459fa7b6118d",
       "dependsOn": [
         "pkg:cargo/anyhow@1.0",
         "pkg:cargo/arc-swap@1.9",
@@ -29827,6 +29827,39 @@
   ],
   "vulnerabilities": [
     {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-22wc-j8c9-7gxg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-2f54-v4hm-fx73",
       "source": {
         "name": "OSV",
@@ -30514,6 +30547,72 @@
       ]
     },
     {
+      "id": "GHSA-57mc-wxv7-332q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-57mc-wxv7-332q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5qxg-3g64-7g62"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-5r9g-j7jj-hw6c",
       "source": {
         "name": "OSV",
@@ -30754,6 +30853,39 @@
       ]
     },
     {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6hxh-7x44-pwfg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-6w46-j5rx-g56g",
       "source": {
         "name": "OSV",
@@ -30770,6 +30902,39 @@
           "versions": [
             {
               "version": "8.3.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6w8w-m5rc-xhvp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
               "status": "affected"
             }
           ]
@@ -30843,6 +31008,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7mx6-8qvh-pvc4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
         }
       ]
     },
@@ -30951,6 +31149,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-dist/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8f2v-28m2-26xx"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8gxc-gmm5-cjc4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
         }
       ]
     },
@@ -31140,6 +31404,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-client/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c7vg-7rqj-fjhq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
         }
       ]
     },
@@ -31342,6 +31639,72 @@
       ]
     },
     {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-cx2x-xp53-fq3w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f37p-fqrx-f498"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-f5fw-25gw-5m92",
       "source": {
         "name": "OSV",
@@ -31369,6 +31732,39 @@
       ]
     },
     {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f65c-c2qh-wf3m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-f8vc-wfc8-hxqh",
       "source": {
         "name": "OSV",
@@ -31392,6 +31788,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-filesystems/fluss-fs-gs/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fff3-xpx8-wvvv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
         }
       ]
     },
@@ -31446,6 +31875,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-server/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fmp2-7mgr-gp5h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
         }
       ]
     },
@@ -31593,6 +32055,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-common/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gqj6-5294-r46r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gqj6-5294-r46r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
         }
       ]
     },
@@ -31798,6 +32293,39 @@
       ]
     },
     {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-h4mc-mqxc-5vrm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-h588-76vg-prgj",
       "source": {
         "name": "OSV",
@@ -31821,6 +32349,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-rust/bindings/cpp/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hjx8-83j4-9x3q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
         }
       ]
     },
@@ -31879,6 +32440,72 @@
       ]
     },
     {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-j77v-qg7h-37qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jcqr-c9r9-vgjh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-jfh8-c2jp-5v3q",
       "source": {
         "name": "OSV",
@@ -31902,6 +32529,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-dist/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jw9g-h6rh-jp8v"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
         }
       ]
     },
@@ -32161,6 +32821,39 @@
       ]
     },
     {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q5j8-xrw5-8mhf"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-qcwq-55hx-v3vh",
       "source": {
         "name": "OSV",
@@ -32188,6 +32881,39 @@
       ]
     },
     {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qg3h-xpfc-449f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-qgrp-8f3v-q85p",
       "source": {
         "name": "OSV",
@@ -32211,6 +32937,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-rust/bindings/cpp/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qhq2-c99f-cqjv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
         }
       ]
     },
@@ -32497,6 +33256,39 @@
       ]
     },
     {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v72p-9mx4-gh3c"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-vc5p-v9hr-52mj",
       "source": {
         "name": "OSV",
@@ -32520,6 +33312,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-dist/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-vggp-mrgc-7g8j"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
         }
       ]
     },
@@ -32781,6 +33606,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-common/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-x3f4-g3q6-f985"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.0",
+          "versions": [
+            {
+              "version": "3.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/bindings/python/pyproject.toml"
         }
       ]
     },

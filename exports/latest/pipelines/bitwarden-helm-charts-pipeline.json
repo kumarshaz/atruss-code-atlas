@@ -1,8 +1,8 @@
 {
   "org": "bitwarden",
   "repository": "helm-charts",
-  "sha": "9140e03fdde101f42c080ff70ee05731e5247e98",
-  "analyzed_at": "2026-11-29T16:13:13Z",
+  "sha": "767a7ffae522243f609551d55330f6a2ce7d1185",
+  "analyzed_at": "2026-12-06T16:10:36Z",
   "workflows": [
     {
       "id": "_build.yml",
@@ -830,8 +830,7 @@
       "triggers": [
         "push",
         "pull_request",
-        "workflow_dispatch",
-        "workflow_call"
+        "workflow_dispatch"
       ],
       "jobs": [
         {
@@ -852,7 +851,7 @@
           "id": "test-sm-operator-kind",
           "name": "Test sm-operator chart with Kind",
           "runner": "ubuntu-24.04",
-          "steps_count": 14,
+          "steps_count": 16,
           "needs": []
         },
         {
@@ -948,8 +947,8 @@
           "message": "CRITICAL: Job 'test-sm-operator-kind' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 50,
-          "end_line": 214,
+          "start_line": 42,
+          "end_line": 220,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -959,8 +958,8 @@
           "message": "CRITICAL: Job 'test-sm-operator-selfhost-kind' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 215,
-          "end_line": 296,
+          "start_line": 221,
+          "end_line": 300,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -970,8 +969,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 50,
-          "end_line": 214,
+          "start_line": 42,
+          "end_line": 220,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -981,8 +980,8 @@
           "message": "Job 'test-sm-operator-kind' step 8 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 91,
-          "end_line": 91,
+          "start_line": 86,
+          "end_line": 86,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -992,8 +991,8 @@
           "message": "Job 'test-sm-operator-kind' step 9 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 99,
-          "end_line": 99,
+          "start_line": 95,
+          "end_line": 95,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1003,8 +1002,8 @@
           "message": "Job 'test-sm-operator-kind' step 10 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 105,
-          "end_line": 105,
+          "start_line": 102,
+          "end_line": 102,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1014,8 +1013,8 @@
           "message": "Job 'test-sm-operator-kind' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 50,
-          "end_line": 214,
+          "start_line": 42,
+          "end_line": 220,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1025,79 +1024,11 @@
           "message": "Job 'test-sm-operator-selfhost-kind' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 215,
-          "end_line": 296,
+          "start_line": 221,
+          "end_line": 300,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
-    },
-    {
-      "id": "target.yml",
-      "path": ".github/workflows/target.yml",
-      "name": "Test Helm Charts (Fork PR)",
-      "triggers": [
-        "pull_request_target"
-      ],
-      "jobs": [
-        {
-          "id": "check-run",
-          "name": "Check PR run",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        },
-        {
-          "id": "run-sm-operator-workflow",
-          "name": "SM Operator",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "check-run"
-          ]
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
-        "is_valid_dag": true,
-        "max_depth": 1
-      },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/target.yml",
-          "source_job": "check-run",
-          "target_workflow": "bitwarden/gh-actions/.github/workflows/check-run.yml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/target.yml",
-          "source_job": "run-sm-operator-workflow",
-          "target_workflow": ".github/workflows/sm-operator.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "check-run": 0.0,
-          "run-sm-operator-workflow": 0.0
-        },
-        "pagerank": {
-          "check-run": 0.350877,
-          "run-sm-operator-workflow": 0.649123
-        },
-        "downstream_impact": {
-          "check-run": [
-            "run-sm-operator-workflow"
-          ],
-          "run-sm-operator-workflow": []
-        },
-        "critical_nodes": [
-          "run-sm-operator-workflow",
-          "check-run"
-        ],
-        "max_blast_radius": 1
-      },
-      "anti_patterns": []
     },
     {
       "id": "update-versions-self-host.yml",

@@ -1,8 +1,8 @@
 {
   "org": "home-assistant",
   "repository": "frontend",
-  "sha": "55b43df5b5ab4f8913f4d0111855f129afc7ffe3",
-  "analyzed_at": "2026-11-29T16:13:06Z",
+  "sha": "e0faca3b0075fdee4a5ef51bed6c09ec2c4b52d7",
+  "analyzed_at": "2026-12-06T16:10:31Z",
   "workflows": [
     {
       "id": "actionlint.yaml",
@@ -19,10 +19,17 @@
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": []
+        },
+        {
+          "id": "zizmor",
+          "name": "Check workflow security",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -30,16 +37,20 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "actionlint": 0.0
+          "actionlint": 0.0,
+          "zizmor": 0.0
         },
         "pagerank": {
-          "actionlint": 1.0
+          "actionlint": 0.5,
+          "zizmor": 0.5
         },
         "downstream_impact": {
-          "actionlint": []
+          "actionlint": [],
+          "zizmor": []
         },
         "critical_nodes": [
-          "actionlint"
+          "actionlint",
+          "zizmor"
         ],
         "max_blast_radius": 0
       },
@@ -52,7 +63,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/actionlint.yaml",
           "start_line": 27,
-          "end_line": 42,
+          "end_line": 43,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/actionlint.yaml",
+          "start_line": 44,
+          "end_line": 61,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -998,7 +1020,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/design_preview.yaml",
           "start_line": 20,
-          "end_line": 50,
+          "end_line": 52,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1417,19 +1439,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'triage' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/labeler.yaml",
-          "start_line": 11,
-          "end_line": 38,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "lock.yaml",
@@ -1618,19 +1628,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pull-request-standards.yaml",
-          "start_line": 20,
-          "end_line": 38,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "relative-ci.yaml",

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for home-assistant/cli
 # Repository Architecture Analysis: home-assistant/cli
 
 ## Metadata
-- **SHA**: `66d704d34424eb14e9e99381d3672456e164b08a`
+- **SHA**: `f0b0f7d4319eaae5f7b82c9df0b2f3f2b29666ae`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 193
+- **component_count**: 195
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 193
+- **files_analyzed**: 195
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 11934
+- **loc**: 12790
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 9914
-- **test_file_count**: 7
+- **sloc**: 10663
+- **test_file_count**: 8
 
 # Architecture: home-assistant/cli
 
 ## Context
 - **Repository**: `home-assistant/cli`
-- **SHA**: `66d704d34424eb14e9e99381d3672456e164b08a`
+- **SHA**: `f0b0f7d4319eaae5f7b82c9df0b2f3f2b29666ae`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -49,8 +49,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["home-assistant/cli (193 components)"]):::atlasRoot
-    dir_0_cmd["cmd (178)"]:::atlasCategory
+    repo_root(["home-assistant/cli (195 components)"]):::atlasRoot
+    dir_0_cmd["cmd (180)"]:::atlasCategory
     repo_root --> dir_0_cmd
     dir_1_client["client (10)"]:::atlasCategory
     repo_root --> dir_1_client
@@ -64,9 +64,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 193 across 5 module group(s):
+Showing top 60 representative components out of 195 across 5 module group(s):
 
-- **Module `cmd`** (178 components — module: 178)
+- **Module `cmd`** (180 components — module: 180)
 - **Module `client`** (10 components — module: 10)
 - **Module `config`** (2 components — module: 2)
 - **Module `spinner`** (2 components — module: 2)
@@ -170,7 +170,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_c7cc54f8_95f2_4b14_b762_0613381ad043["c7cc54f8-95f2-4b14-b762-0613381ad043"]:::atlasCategory
+        mod_5fef245c_e494_41de_93d1_dc3dd13edd62["5fef245c-e494-41de-93d1-dc3dd13edd62"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_yml_build["build.yml#build"]:::atlasJob
@@ -179,18 +179,18 @@ flowchart LR
         job_release_drafter_yml_update_release_draft["release-drafter.yml#update_release_draft"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_c7cc54f8_95f2_4b14_b762_0613381ad043 -->|BUILT_BY| job_build_yml_build
-    mod_c7cc54f8_95f2_4b14_b762_0613381ad043 -->|BUILT_BY| job_codespell_yml_codespell
-    mod_c7cc54f8_95f2_4b14_b762_0613381ad043 -->|BUILT_BY| job_golangci_lint_yml_golangci
-    mod_c7cc54f8_95f2_4b14_b762_0613381ad043 -->|BUILT_BY| job_test_yml_test
-    mod_c7cc54f8_95f2_4b14_b762_0613381ad043 -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
+    mod_5fef245c_e494_41de_93d1_dc3dd13edd62 -->|BUILT_BY| job_build_yml_build
+    mod_5fef245c_e494_41de_93d1_dc3dd13edd62 -->|BUILT_BY| job_codespell_yml_codespell
+    mod_5fef245c_e494_41de_93d1_dc3dd13edd62 -->|BUILT_BY| job_golangci_lint_yml_golangci
+    mod_5fef245c_e494_41de_93d1_dc3dd13edd62 -->|BUILT_BY| job_test_yml_test
+    mod_5fef245c_e494_41de_93d1_dc3dd13edd62 -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
 ```
 
-- `c7cc54f8-95f2-4b14-b762-0613381ad043` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
-- `c7cc54f8-95f2-4b14-b762-0613381ad043` (code_module) --[BUILT_BY]--> `codespell.yml#codespell` (ci_job)
-- `c7cc54f8-95f2-4b14-b762-0613381ad043` (code_module) --[BUILT_BY]--> `golangci-lint.yml#golangci` (ci_job)
-- `c7cc54f8-95f2-4b14-b762-0613381ad043` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
-- `c7cc54f8-95f2-4b14-b762-0613381ad043` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
+- `5fef245c-e494-41de-93d1-dc3dd13edd62` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `5fef245c-e494-41de-93d1-dc3dd13edd62` (code_module) --[BUILT_BY]--> `codespell.yml#codespell` (ci_job)
+- `5fef245c-e494-41de-93d1-dc3dd13edd62` (code_module) --[BUILT_BY]--> `golangci-lint.yml#golangci` (ci_job)
+- `5fef245c-e494-41de-93d1-dc3dd13edd62` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `5fef245c-e494-41de-93d1-dc3dd13edd62` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
 
 
 ## CI/CD Pipeline Topology

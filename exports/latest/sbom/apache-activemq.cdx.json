@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:f5abb677-3cdd-494f-85ee-83698be1b602",
+  "serialNumber": "urn:uuid:f0a8c46d-a797-40a0-ba1d-9107c58bbcb7",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/apache/activemq@2dae41f0fceb051c684e0b2365410cbf7924d1cf",
+      "bom-ref": "pkg:github/apache/activemq@bb147a7a22cdb53d5cb3446adc60161d47120a01",
       "name": "apache/activemq",
-      "version": "2dae41f0fceb051c684e0b2365410cbf7924d1cf"
+      "version": "bb147a7a22cdb53d5cb3446adc60161d47120a01"
     }
   },
   "components": [
@@ -2723,10 +2723,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-ant@6.0.0",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-ant@6.0.1",
       "name": "org.apache.groovy:groovy-ant",
-      "version": "6.0.0",
-      "purl": "pkg:maven/org.apache.groovy/groovy-ant@6.0.0",
+      "version": "6.0.1",
+      "purl": "pkg:maven/org.apache.groovy/groovy-ant@6.0.1",
       "scope": "required",
       "properties": [
         {
@@ -2745,10 +2745,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy@6.0.0",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy@6.0.1",
       "name": "org.apache.groovy:groovy",
-      "version": "6.0.0",
-      "purl": "pkg:maven/org.apache.groovy/groovy@6.0.0",
+      "version": "6.0.1",
+      "purl": "pkg:maven/org.apache.groovy/groovy@6.0.1",
       "scope": "required",
       "properties": [
         {
@@ -4663,7 +4663,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/apache/activemq@2dae41f0fceb051c684e0b2365410cbf7924d1cf",
+      "ref": "pkg:github/apache/activemq@bb147a7a22cdb53d5cb3446adc60161d47120a01",
       "dependsOn": [
         "pkg:maven/${project.groupId}/activemq-all",
         "pkg:maven/${project.groupId}/activemq-amqp",
@@ -4793,8 +4793,8 @@
         "pkg:maven/org.apache.geronimo.specs/geronimo-atinject_1.0_spec@1.2",
         "pkg:maven/org.apache.geronimo.specs/geronimo-jacc_1.1_spec",
         "pkg:maven/org.apache.geronimo.specs/geronimo-jms_2.0_spec@1.0-alpha-2",
-        "pkg:maven/org.apache.groovy/groovy-ant@6.0.0",
-        "pkg:maven/org.apache.groovy/groovy@6.0.0",
+        "pkg:maven/org.apache.groovy/groovy-ant@6.0.1",
+        "pkg:maven/org.apache.groovy/groovy@6.0.1",
         "pkg:maven/org.apache.httpcomponents/httpclient",
         "pkg:maven/org.apache.httpcomponents/httpcore",
         "pkg:maven/org.apache.karaf.shell/org.apache.karaf.shell.console",
@@ -5400,11 +5400,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-ant@6.0.0",
+      "ref": "pkg:maven/org.apache.groovy/groovy-ant@6.0.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy@6.0.0",
+      "ref": "pkg:maven/org.apache.groovy/groovy@6.0.1",
       "dependsOn": []
     },
     {
@@ -7473,6 +7473,33 @@
         {
           "name": "atruss:manifest_file",
           "value": "activemq-karaf-itest/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-549f-4rpc-3rw9",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-549f-4rpc-3rw9"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.springframework/spring-web"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "activemq-web-console/pom.xml"
         }
       ]
     },

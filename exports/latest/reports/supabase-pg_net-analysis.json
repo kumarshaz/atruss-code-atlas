@@ -1,6 +1,6 @@
 {
   "repository": "supabase/pg_net",
-  "sha": "3c1a963dce18b2962e336a6d4a72a08918561a4b",
+  "sha": "c43d24d0b4208bd28ebee4d77b1064b4d6303a6a",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 20,
@@ -699,50 +699,11 @@
             },
             {
               "name": "Build",
-              "run": "nix-shell --argstr pgVersion \"17\" --arg cassert false --run \"xpg build\""
+              "run": "nix develop --command xpg build"
             },
             {
               "name": "Run load test",
-              "run": "nix-shell --argstr pgVersion \"17\" --arg cassert false --run \"net-loadtest ${{ matrix.params.reqs }} ${{ matrix.params.batch }}\" >> \"$GITHUB_STEP_SUMMARY\"\n"
-            }
-          ]
-        },
-        "coverage": {
-          "runs-on": "ubuntu-latest",
-          "strategy": {
-            "matrix": {
-              "pg-version": [
-                "17"
-              ]
-            }
-          },
-          "steps": [
-            {
-              "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
-            },
-            {
-              "name": "Install Nix",
-              "uses": "cachix/install-nix-action@c134e4c9e34bac6cab09cf239815f9339aaaf84e"
-            },
-            {
-              "name": "Use Cachix Cache",
-              "uses": "cachix/cachix-action@3ba601ff5bbb07c7220846facfa2cd81eeee15a1",
-              "with": {
-                "name": "nxpg",
-                "authToken": "${{ secrets.CACHIX_AUTH_TOKEN }}"
-              }
-            },
-            {
-              "name": "Coverage",
-              "run": "nix-shell --argstr pgVersion \"${{ matrix.pg-version }}\" --arg cassert false --run \"xpg -v ${{ matrix.pg-version }} coverage\""
-            },
-            {
-              "name": "Send coverage to Coveralls",
-              "uses": "coverallsapp/github-action@648a8eb78e6d50909eff900e4ec85cab4524a45b",
-              "with": {
-                "github-token": "${{ secrets.GITHUB_TOKEN }}",
-                "files": "./build-${{ matrix.pg-version }}/coverage.info"
-              }
+              "run": "nix develop --command net-loadtest ${{ matrix.params.reqs }} ${{ matrix.params.batch }} >> \"$GITHUB_STEP_SUMMARY\"\n"
             }
           ]
         },
@@ -773,7 +734,7 @@
             },
             {
               "name": "Check for diffs in pg_net.sql snapshot",
-              "run": "nix-shell --run \"git diff --exit-code ./pg_net.sql\""
+              "run": "nix develop --command git diff --exit-code ./pg_net.sql"
             }
           ]
         },
@@ -800,7 +761,7 @@
             },
             {
               "name": "Run style check",
-              "run": "nix-shell --run \"net-style-check\""
+              "run": "nix develop --command net-style-check"
             },
             {
               "name": "Enforce conventional commits",
@@ -827,14 +788,6 @@
           "environment": null
         },
         {
-          "id": "coverage",
-          "name": "coverage",
-          "runner": "ubuntu-latest",
-          "steps_count": 5,
-          "needs": [],
-          "environment": null
-        },
-        {
           "id": "validate-sql-snapshot",
           "name": "validate-sql-snapshot",
           "runner": "macos-26",
@@ -852,14 +805,13 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 5,
+        "node_count": 4,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
       },
       "findings": [
         "[LOW] NO_TIMEOUT: Job 'loadtest' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'validate-sql-snapshot' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'style' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -872,18 +824,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/main.yml",
           "start_line": 18,
-          "end_line": 45,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 46,
-          "end_line": 72,
+          "end_line": 46,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -893,8 +834,8 @@
           "message": "Job 'validate-sql-snapshot' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/main.yml",
-          "start_line": 74,
-          "end_line": 94,
+          "start_line": 47,
+          "end_line": 67,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -904,8 +845,8 @@
           "message": "Job 'style' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/main.yml",
-          "start_line": 96,
-          "end_line": 116,
+          "start_line": 69,
+          "end_line": 89,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -920,28 +861,24 @@
       "blast_radius": {
         "betweenness_centrality": {
           "common-extension-workflows": 0.0,
-          "coverage": 0.0,
           "loadtest": 0.0,
           "style": 0.0,
           "validate-sql-snapshot": 0.0
         },
         "pagerank": {
-          "common-extension-workflows": 0.2,
-          "coverage": 0.2,
-          "loadtest": 0.2,
-          "style": 0.2,
-          "validate-sql-snapshot": 0.2
+          "common-extension-workflows": 0.25,
+          "loadtest": 0.25,
+          "style": 0.25,
+          "validate-sql-snapshot": 0.25
         },
         "downstream_impact": {
           "common-extension-workflows": [],
-          "coverage": [],
           "loadtest": [],
           "style": [],
           "validate-sql-snapshot": []
         },
         "critical_nodes": [
           "common-extension-workflows",
-          "coverage",
           "loadtest",
           "style",
           "validate-sql-snapshot"
@@ -952,10 +889,10 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 86.3,
+    "overall_score": 86.75,
     "overall_grade": "B",
-    "technical_debt_score": 13.7,
-    "remediation_hours": 25.07,
+    "technical_debt_score": 13.25,
+    "remediation_hours": 24.45,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -994,10 +931,10 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 93.0,
+        "score": 96.0,
         "grade": "A",
         "weight": 0.15,
-        "details": "workflows=1, operational_antipatterns=4, parallel_branches=True"
+        "details": "workflows=1, operational_antipatterns=3, parallel_branches=True"
       }
     }
   },

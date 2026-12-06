@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for saleor/saleor-dashboard
 # Repository Architecture Analysis: saleor/saleor-dashboard
 
 ## Metadata
-- **SHA**: `3392f622ea194ad67c2e102e35bc7e28c732a2d8`
+- **SHA**: `6912f53b58ea45b516246990870afdfd8d3cbaf9`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.04
 - **avg_cyclomatic_complexity**: 2.71
-- **component_count**: 3273
+- **component_count**: 3272
 - **dead_code_count**: 29
 - **dead_code_symbols**: 29 entry(ies)
 - **duplication_pct**: 87.45
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 5153
+- **files_analyzed**: 5145
 - **fitness_passed**: False
 - **fitness_violation_count**: 49
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 707416
+- **loc**: 707509
 - **max_cognitive_complexity**: 163
 - **max_cyclomatic_complexity**: 98
-- **sloc**: 556701
-- **test_file_count**: 1123
+- **sloc**: 556813
+- **test_file_count**: 1124
 
 # Architecture: saleor/saleor-dashboard
 
 ## Context
 - **Repository**: `saleor/saleor-dashboard`
-- **SHA**: `3392f622ea194ad67c2e102e35bc7e28c732a2d8`
+- **SHA**: `6912f53b58ea45b516246990870afdfd8d3cbaf9`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,17 +49,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["saleor/saleor-dashboard (3273 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (3264)"]
+    repo_root(["saleor/saleor-dashboard (3272 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (3263)"]
       direction TB
-      dir_0_src["src (3264)"]:::atlasCategory
-      sub_0_0_components["components (863)"]:::atlasWorkflow
+      dir_0_src["src (3263)"]:::atlasCategory
+      sub_0_0_components["components (864)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_components
       sub_0_1_graphql["graphql (713)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_graphql
       sub_0_2_orders["orders (388)"]:::atlasWorkflow
       dir_0_src --> sub_0_2_orders
-      sub_0_more["+42 more submodules (1300)"]:::atlasMore
+      sub_0_more["+42 more submodules (1298)"]:::atlasMore
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
@@ -73,10 +73,10 @@ graph TD;
     repo_root --> dir_4__devcontainer
     dir_other_modules["+2 more modules (2)"]:::atlasMore
     repo_root --> dir_other_modules
-    sub_0_0_components -.->|"1450 deps"| sub_0_more
+    sub_0_0_components -.->|"1457 deps"| sub_0_more
     sub_0_2_orders -.->|"347 deps"| sub_0_more
     sub_0_0_components -.->|"345 deps"| sub_0_2_orders
-    sub_0_more -.->|"177 deps"| sub_0_0_components
+    sub_0_more -.->|"176 deps"| sub_0_0_components
     sub_0_more -.->|"72 deps"| sub_0_2_orders
     sub_0_2_orders -.->|"70 deps"| sub_0_0_components
     dir_2_testUtils -.->|"1 dep"| dir_1_e2e_legacy
@@ -85,9 +85,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 3273 across 7 module group(s):
+Showing top 60 representative components out of 3272 across 7 module group(s):
 
-- **Module `src`** (3264 components — UI_COMPONENT: 3262, DATA_ACCESS_LAYER: 2)
+- **Module `src`** (3263 components — UI_COMPONENT: 3261, DATA_ACCESS_LAYER: 2)
 - **Module `e2e-legacy`** (3 components — SERVICE: 3)
 - **Module `testUtils`** (2 components — UI_COMPONENT: 2)
 - **Module `(root)`** (1 components — MODULE: 1)
@@ -95,16 +95,16 @@ Showing top 60 representative components out of 3273 across 7 module group(s):
 - **Module `.featureFlags`** (1 components — UI_COMPONENT: 1)
 - **Module `.github`** (1 components — MODULE: 1)
 
-- **Datagrid** (`src/components/Datagrid/Datagrid.tsx`): UI_COMPONENT (deps: AppConnectionsCard, AppOverviewCard, AppPermissionsCard, AppWidgetCard, AssignListCard, AssignListRequiredMeta (+81 more))
-- **Attributes** (`src/components/Attributes/Attributes.tsx`): UI_COMPONENT (deps: AppConnectionsCard, AppOverviewCard, AppPermissionsCard, AppWidgetCard, AssignListCard, AssignListRequiredMeta (+70 more))
-- **MetadataCard** (`src/components/Metadata/MetadataCard.tsx`): UI_COMPONENT (deps: AppConnectionsCard, AppOverviewCard, AppPermissionsCard, AppWidgetCard, AssignListCard, AssignListRequiredMeta (+68 more))
-- **MetadataLoadingCard** (`src/components/Metadata/MetadataLoadingCard.tsx`): UI_COMPONENT (deps: AppConnectionsCard, AppOverviewCard, AppPermissionsCard, AppWidgetCard, AssignListCard, AssignListRequiredMeta (+67 more))
-- **All** (`src/icons/IconShowcase.stories.tsx`): UI_COMPONENT (deps: AlertExclamationIcon, Attributes, CategoryProducts, Channels, ConfigurationIcon, ConfigurationModelingIcon (+37 more))
+- **Datagrid** (`src/components/Datagrid/Datagrid.tsx`): UI_COMPONENT (deps: AppConnectionsCard, AppOverviewCard, AppPermissionsCard, AppWidgetCard, AssignListCard, AssignListRequiredMeta (+82 more))
+- **Attributes** (`src/components/Attributes/Attributes.tsx`): UI_COMPONENT (deps: AppConnectionsCard, AppOverviewCard, AppPermissionsCard, AppWidgetCard, AssignListCard, AssignListRequiredMeta (+71 more))
+- **MetadataCard** (`src/components/Metadata/MetadataCard.tsx`): UI_COMPONENT (deps: AppConnectionsCard, AppOverviewCard, AppPermissionsCard, AppWidgetCard, AssignListCard, AssignListRequiredMeta (+69 more))
+- **MetadataLoadingCard** (`src/components/Metadata/MetadataLoadingCard.tsx`): UI_COMPONENT (deps: AppConnectionsCard, AppOverviewCard, AppPermissionsCard, AppWidgetCard, AssignListCard, AssignListRequiredMeta (+68 more))
 - **Collapsed** (`src/components/Sidebar/menu/RailMenuItem.stories.tsx`): UI_COMPONENT (deps: AppWidgetExtensionItem, AttributeListItem, AvailabilityChannelItem, CategoryItem, ChannelAvailabilityItem, ChannelAvailabilityListItem (+34 more))
 - **CollapsedWithDeprecationBanner** (`src/components/Sidebar/menu/RailMenuItem.stories.tsx`): UI_COMPONENT (deps: AppWidgetExtensionItem, AttributeListItem, AvailabilityChannelItem, CategoryItem, ChannelAvailabilityItem, ChannelAvailabilityListItem (+34 more))
 - **Expanded** (`src/components/Sidebar/menu/RailMenuItem.stories.tsx`): UI_COMPONENT (deps: AppWidgetExtensionItem, AttributeListItem, AvailabilityChannelItem, CategoryItem, ChannelAvailabilityItem, ChannelAvailabilityListItem (+34 more))
 - **ExpandedWithDeprecationBanner** (`src/components/Sidebar/menu/RailMenuItem.stories.tsx`): UI_COMPONENT (deps: AppWidgetExtensionItem, AttributeListItem, AvailabilityChannelItem, CategoryItem, ChannelAvailabilityItem, ChannelAvailabilityListItem (+34 more))
 - **GroupWithOwnPage** (`src/components/Sidebar/menu/RailMenuItem.stories.tsx`): UI_COMPONENT (deps: AppWidgetExtensionItem, AttributeListItem, AvailabilityChannelItem, CategoryItem, ChannelAvailabilityItem, ChannelAvailabilityListItem (+34 more))
+- **All** (`src/icons/IconShowcase.stories.tsx`): UI_COMPONENT (deps: AlertExclamationIcon, Attributes, AttributesIcon, CategoryProducts, ConfigurationIcon, ConfigurationModelingIcon (+28 more))
 - **FeatureFlagsModal** (`src/components/Sidebar/user/FeatureFlagsModal/index.tsx`): UI_COMPONENT (deps: AttributeCreateFormContent, AttributeHeader, CommandContent, Content, ContextHeader, DeprecationBannerContent (+28 more))
 - **Menu** (`src/components/Sidebar/menu/Menu.tsx`): UI_COMPONENT (deps: AppWidgetExtensionItem, AttributeListItem, AvailabilityChannelItem, CategoryItem, ChannelAvailabilityItem, ChannelAvailabilityListItem (+28 more))
 - **Default** (`src/components/Sidebar/SidebarAppBar.stories.tsx`): UI_COMPONENT (deps: AppWidgetExtensionItem, AttributeListItem, AvailabilityChannelItem, CategoryItem, ChannelAvailabilityItem, ChannelAvailabilityListItem (+26 more))
@@ -160,15 +160,15 @@ Showing top 60 representative components out of 3273 across 7 module group(s):
 
 - **Overall Grade**: `F` (31.21/100)
 - **Technical Debt Score**: 68.79
-- **Estimated Remediation Effort**: 457.94h
+- **Estimated Remediation Effort**: 476.94h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.71, max_cc=98, duplication=87.45%, dead_code=29 |
-| Dependency Health | `A` | 98.10 | 0.15 | dependencies=2102, outdated=0, vulnerable=80, has_lockfile=True |
+| Dependency Health | `A` | 98.05 | 0.15 | dependencies=2102, outdated=0, vulnerable=82, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.04, max_cognitive=163, fitness_violations=49, oversized_files=12 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=70, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=192, secrets=0, pipeline_security_findings=17 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=211, secrets=0, pipeline_security_findings=17 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -217,7 +217,7 @@ Showing top 60 representative components out of 3273 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2102 | **Vulnerabilities**: 192 | **Secrets**: 0
+- **Dependencies Parsed**: 2102 | **Vulnerabilities**: 211 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -235,6 +235,8 @@ Showing top 60 representative components out of 3273 across 7 module group(s):
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `5.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `9.3.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -258,8 +260,6 @@ Showing top 60 representative components out of 3273 across 7 module group(s):
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5jgf-p345-68v8`** `fast-uri` `3.1.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@actions/core` `1.11.1` (npm, `.github/scripts/pnpm-lock.yaml`)
@@ -306,7 +306,7 @@ flowchart LR
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
         mod__github_scripts[".github/scripts"]:::atlasCategory
-        mod_ba06b05b_1495_406a_8a0f_b16494d6da6a["ba06b05b-1495-406a-8a0f-b16494d6da6a"]:::atlasCategory
+        mod_d5ae9a81_8ab5_4d0f_a9cf_f87c7ecc4356["d5ae9a81-8ab5-4d0f-a9cf-f87c7ecc4356"]:::atlasCategory
         mod_e2e["e2e"]:::atlasCategory
         mod_scripts["scripts"]:::atlasCategory
     end
@@ -346,7 +346,7 @@ flowchart LR
     mod__github_scripts -->|PACKAGED_BY| art__devcontainer_Dockerfile
     mod__github_scripts -->|PACKAGED_BY| art__devcontainer_docker_compose_yaml
     mod__github_scripts -->|PACKAGED_BY| art_Dockerfile
-    mod_ba06b05b_1495_406a_8a0f_b16494d6da6a -->|PACKAGED_BY| art_Dockerfile
+    mod_d5ae9a81_8ab5_4d0f_a9cf_f87c7ecc4356 -->|PACKAGED_BY| art_Dockerfile
     mod_e2e -->|BUILT_BY| job_e2e_local_yml_e2e
     mod_e2e -->|BUILT_BY| job_e2e_local_yml_summarize_failure
     mod_scripts -->|BUILT_BY| job_automation_tests_on_repository_dispatch_yml_extract_version
@@ -370,7 +370,7 @@ flowchart LR
 - `.github/scripts` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
 - `.github/scripts` (code_module) --[PACKAGED_BY]--> `.devcontainer/docker-compose.yaml` (container)
 - `.github/scripts` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `ba06b05b-1495-406a-8a0f-b16494d6da6a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `d5ae9a81-8ab5-4d0f-a9cf-f87c7ecc4356` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `e2e` (code_module) --[BUILT_BY]--> `e2e-local.yml#e2e` (ci_job)
 - `e2e` (code_module) --[BUILT_BY]--> `e2e-local.yml#summarize-failure` (ci_job)
 - `scripts` (code_module) --[BUILT_BY]--> `automation-tests-on-repository-dispatch.yml#extract-version` (ci_job)

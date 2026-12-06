@@ -26,25 +26,6 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-011",
-              "name": "EXCESSIVE_PERMISSIONS",
-              "shortDescription": {
-                "text": "Workflow grants write-all or omits least-privilege permissions."
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-              }
-            },
-            {
               "id": "ATRUSS-PIPE-012",
               "name": "NO_TIMEOUT",
               "shortDescription": {
@@ -95,70 +76,16 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-011",
-          "level": "error",
-          "message": {
-            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/sync-omnibus.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 3,
-                  "endLine": 11
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "PostHog/skills",
-            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'sync-omnibus' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/sync-omnibus.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 14,
-                  "endLine": 154
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "PostHog/skills",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (56.99) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (19.34) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "skills/omnibus/exploring-scouts/scripts/render_run_report.py",
+                  "uri": "skills/team/onboarding/posthog-customer-deep-dive/scripts/phq.py",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -178,39 +105,13 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (44.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (27.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "skills/omnibus/exploring-scouts/scripts/render_run_report.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 1
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "architecture",
-            "repository": "PostHog/skills"
-          }
-        },
-        {
-          "ruleId": "ATRUSS-ARCH-005",
-          "level": "warning",
-          "message": {
-            "text": "Repository max_cyclomatic_complexity (31.0) exceeds policy threshold (20.0)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "skills/omnibus/exploring-scouts/scripts/render_run_report.py",
+                  "uri": "skills/team/onboarding/posthog-customer-deep-dive/scripts/phq.py",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {

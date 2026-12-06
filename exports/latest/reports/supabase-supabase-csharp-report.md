@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for supabase/supabase-csharp
 # Repository Architecture Analysis: supabase/supabase-csharp
 
 ## Metadata
-- **SHA**: `092e78b9fe7f38a1e9658adb40ad09885ce8f167`
+- **SHA**: `93ad0356cc142819144ca8d3ef7b0e2f5f73b10e`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.33
-- **avg_cyclomatic_complexity**: 1.33
-- **component_count**: 44
-- **dead_code_count**: 172
+- **avg_cognitive_complexity**: 0.29
+- **avg_cyclomatic_complexity**: 1.3
+- **component_count**: 88
+- **dead_code_count**: 194
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 90.46
+- **duplication_pct**: 90.7
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1060
+- **files_analyzed**: 1322
 - **fitness_passed**: False
-- **fitness_violation_count**: 6
+- **fitness_violation_count**: 7
 - **framework**: ASP.NET Core
 - **import_edges**: 100 entry(ies)
-- **loc**: 87944
-- **max_cognitive_complexity**: 49
-- **max_cyclomatic_complexity**: 36
-- **sloc**: 62402
+- **loc**: 106211
+- **max_cognitive_complexity**: 37
+- **max_cyclomatic_complexity**: 41
+- **sloc**: 76492
 
 # Architecture: supabase/supabase-csharp
 
 ## Context
 - **Repository**: `supabase/supabase-csharp`
-- **SHA**: `092e78b9fe7f38a1e9658adb40ad09885ce8f167`
+- **SHA**: `93ad0356cc142819144ca8d3ef7b0e2f5f73b10e`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -48,108 +48,146 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/supabase-csharp (44 components)"]):::atlasRoot
-    subgraph sg_dir_0_packages["packages (40)"]
+    repo_root(["supabase/supabase-csharp (88 components)"]):::atlasRoot
+    subgraph sg_dir_0_packages["packages (46)"]
       direction TB
-      dir_0_packages["packages (40)"]:::atlasCategory
-      sub_0_0_Gotrue["Gotrue (10)"]:::atlasWorkflow
+      dir_0_packages["packages (46)"]:::atlasCategory
+      sub_0_0_Gotrue["Gotrue (11)"]:::atlasWorkflow
       dir_0_packages --> sub_0_0_Gotrue
-      sub_0_1_Supabase["Supabase (7)"]:::atlasWorkflow
-      dir_0_packages --> sub_0_1_Supabase
-      sub_0_2_Core["Core (6)"]:::atlasWorkflow
-      dir_0_packages --> sub_0_2_Core
-      sub_0_more["+6 more submodules (17)"]:::atlasMore
+      sub_0_1_Storage["Storage (9)"]:::atlasWorkflow
+      dir_0_packages --> sub_0_1_Storage
+      sub_0_2_Supabase["Supabase (7)"]:::atlasWorkflow
+      dir_0_packages --> sub_0_2_Supabase
+      sub_0_more["+7 more submodules (19)"]:::atlasMore
       dir_0_packages --> sub_0_more
     end
     repo_root --> dir_0_packages
-    dir_1_scripts["scripts (4)"]:::atlasCategory
+    subgraph sg_dir_1_scripts["scripts (42)"]
+      direction TB
+      dir_1_scripts["scripts (42)"]:::atlasCategory
+      sub_1_0_quality_gate["quality-gate (41)"]:::atlasWorkflow
+      dir_1_scripts --> sub_1_0_quality_gate
+      sub_1_1_package_smoke_test["package-smoke-test (1)"]:::atlasWorkflow
+      dir_1_scripts --> sub_1_1_package_smoke_test
+    end
     repo_root --> dir_1_scripts
-    sub_0_1_Supabase -.->|"4 deps"| sub_0_more
-    sub_0_more -.->|"4 deps"| sub_0_2_Core
-    sub_0_0_Gotrue -.->|"1 dep"| sub_0_2_Core
-    sub_0_1_Supabase -.->|"1 dep"| sub_0_0_Gotrue
-    sub_0_1_Supabase -.->|"1 dep"| sub_0_2_Core
-    sub_0_more -.->|"1 dep"| sub_0_1_Supabase
+    sub_0_2_Supabase -.->|"5 deps"| sub_0_more
+    sub_0_1_Storage -.->|"3 deps"| sub_0_more
+    sub_0_0_Gotrue -.->|"2 deps"| sub_0_more
+    sub_0_2_Supabase -.->|"1 dep"| sub_0_0_Gotrue
+    sub_0_2_Supabase -.->|"1 dep"| sub_0_1_Storage
+    sub_0_more -.->|"1 dep"| sub_0_1_Storage
+    sub_0_more -.->|"1 dep"| sub_0_2_Supabase
+    linkStyle 13 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
 ```
 
 ## Component Details
-- **CapabilityMatrix** (`packages/CapabilityMatrix/CapabilityMatrix/CapabilityMatrix.csproj`): MODULE
-- **CapabilityMatrix.Tests** (`packages/CapabilityMatrix/CapabilityMatrix.Tests/CapabilityMatrix.Tests.csproj`): MODULE (deps: CapabilityMatrix)
-- **Core** (`packages/Core/Core/Core.csproj`): MODULE
-- **Core.Tests** (`packages/Core/Core.Tests/Core.Tests.csproj`): MODULE (deps: Core)
-- **Functions** (`packages/Functions/Functions/Functions.csproj`): MODULE (deps: Core)
-- **Functions.Tests** (`packages/Functions/Functions.Tests/Functions.Tests.csproj`): MODULE (deps: Functions)
-- **Gotrue** (`packages/Gotrue/Gotrue/Gotrue.csproj`): MODULE (deps: Core)
-- **Gotrue.Tests** (`packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj`): MODULE (deps: Gotrue)
-- **Postgrest** (`packages/Postgrest/Postgrest/Postgrest.csproj`): MODULE (deps: Core)
-- **Postgrest.Tests** (`packages/Postgrest/Postgrest.Tests/Postgrest.Tests.csproj`): MODULE (deps: Postgrest)
-- **Realtime** (`packages/Realtime/Realtime/Realtime.csproj`): MODULE (deps: Core, Postgrest)
-- **Realtime.Tests** (`packages/Realtime/Realtime.Tests/Realtime.Tests.csproj`): MODULE (deps: Realtime)
-- **Storage** (`packages/Storage/Storage/Storage.csproj`): MODULE (deps: Core)
-- **Storage.Tests** (`packages/Storage/Storage.Tests/Storage.Tests.csproj`): MODULE (deps: Storage)
+
+Showing top 60 representative components out of 88 across 2 module group(s):
+
+- **Module `packages`** (46 components — SERVICE: 26, MODULE: 19, DATA_ACCESS_LAYER: 1)
+- **Module `scripts`** (42 components — MODULE: 42)
+
 - **Supabase** (`packages/Supabase/Supabase/Supabase.csproj`): MODULE (deps: Core, Functions, Gotrue, Postgrest, Realtime, Storage)
-- **Supabase.Tests** (`packages/Supabase/Supabase.Tests/Supabase.Tests.csproj`): MODULE (deps: Supabase)
+- **Core.Tests** (`packages/Core/Core.Tests/Core.Tests.csproj`): MODULE (deps: Core, Supabase.TestSupport)
+- **Functions.Tests** (`packages/Functions/Functions.Tests/Functions.Tests.csproj`): MODULE (deps: Functions, Supabase.TestSupport)
+- **Gotrue.Tests** (`packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj`): MODULE (deps: Gotrue, Supabase.TestSupport)
+- **Postgrest.Tests** (`packages/Postgrest/Postgrest.Tests/Postgrest.Tests.csproj`): MODULE (deps: Postgrest, Supabase.TestSupport)
+- **Realtime** (`packages/Realtime/Realtime/Realtime.csproj`): MODULE (deps: Core, Postgrest)
+- **Realtime.Tests** (`packages/Realtime/Realtime.Tests/Realtime.Tests.csproj`): MODULE (deps: Realtime, Supabase.TestSupport)
+- **Sample.Tests** (`scripts/quality-gate/fixtures/format-shared-project-violation/base/Sample.Tests/Sample.Tests.csproj`): MODULE (deps: Sample, Shared)
+- **Sample.Tests** (`scripts/quality-gate/fixtures/format-shared-project/base/Sample.Tests/Sample.Tests.csproj`): MODULE (deps: Sample, Shared)
+- **Storage.Tests** (`packages/Storage/Storage.Tests/Storage.Tests.csproj`): MODULE (deps: Storage, Supabase.TestSupport)
+- **Supabase.Tests** (`packages/Supabase/Supabase.Tests/Supabase.Tests.csproj`): MODULE (deps: Supabase, Supabase.TestSupport)
+- **App** (`scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/App/App/App.csproj`): MODULE (deps: Dep)
+- **App.Tests** (`scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App.Tests/App.Tests.csproj`): MODULE (deps: App)
+- **App.Tests** (`scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/App/App.Tests/App.Tests.csproj`): MODULE (deps: App)
+- **App.Tests** (`scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/App/App.Tests/App.Tests.csproj`): MODULE (deps: App)
+- **CapabilityMatrix.Tests** (`packages/CapabilityMatrix/CapabilityMatrix.Tests/CapabilityMatrix.Tests.csproj`): MODULE (deps: CapabilityMatrix)
 - **DependencyInjection** (`packages/extensions/DependencyInjection/DependencyInjection/DependencyInjection.csproj`): MODULE (deps: Supabase)
 - **DependencyInjection.Tests** (`packages/extensions/DependencyInjection/DependencyInjection.Tests/DependencyInjection.Tests.csproj`): MODULE (deps: DependencyInjection)
-- **Sample** (`scripts/quality-gate/fixtures/_base/Sample/Sample.csproj`): MODULE
+- **FailingChunkHandler** (`packages/Storage/Storage.Tests/FileBuckets/ResumableUpload/ResumableUploadLifecycleContractTests.cs`): SERVICE (deps: InFlightCountingHandler)
+- **Functions** (`packages/Functions/Functions/Functions.csproj`): MODULE (deps: Core)
+- **GatedHandler** (`packages/Gotrue/Gotrue.Tests/TokenRefresh/SessionRestoreContractTests.cs`): SERVICE (deps: UnreachableHandler)
+- **Gotrue** (`packages/Gotrue/Gotrue/Gotrue.csproj`): MODULE (deps: Core)
+- **InFlightCountingHandler** (`packages/Storage/Storage.Tests/FileBuckets/ResumableUpload/ResumableUploadLifecycleContractTests.cs`): SERVICE (deps: FailingChunkHandler)
+- **Postgrest** (`packages/Postgrest/Postgrest/Postgrest.csproj`): MODULE (deps: Core)
 - **Sample.Tests** (`scripts/quality-gate/fixtures/_base/Sample.Tests/Sample.Tests.csproj`): MODULE (deps: Sample)
-- **Sample** (`scripts/quality-gate/fixtures/fixtures-tree-ignored/overlay/scripts/quality-gate/fixtures/decoy/Sample/Sample.csproj`): MODULE
+- **Sample.Tests** (`scripts/quality-gate/fixtures/build-package-downgrade/overlay/Sample.Tests/Sample.Tests.csproj`): MODULE (deps: Sample)
 - **Sample.Tests** (`scripts/quality-gate/fixtures/fixtures-tree-ignored/overlay/scripts/quality-gate/fixtures/decoy/Sample.Tests/Sample.Tests.csproj`): MODULE (deps: Sample)
-- **SampleRepository** (`packages/CapabilityMatrix/CapabilityMatrix.Tests/SampleRepository.cs`): DATA_ACCESS_LAYER
+- **Sample.Tests** (`scripts/quality-gate/fixtures/frameworks-green/base/Sample.Tests/Sample.Tests.csproj`): MODULE (deps: Sample)
+- **Sample.Tests** (`scripts/quality-gate/fixtures/frameworks-net8-red/base/Sample.Tests/Sample.Tests.csproj`): MODULE (deps: Sample)
+- **Sample.Tests** (`scripts/quality-gate/fixtures/frameworks-test-warning/base/Sample.Tests/Sample.Tests.csproj`): MODULE (deps: Sample)
+- **Sample.Tests** (`scripts/quality-gate/fixtures/vuln-test-only/overlay/Sample.Tests/Sample.Tests.csproj`): MODULE (deps: Sample)
 - **SlowHandler** (`packages/Core/Core.Tests/Http/RetryExecutorLoggingTests.cs`): SERVICE (deps: StubHandler)
+- **Storage** (`packages/Storage/Storage/Storage.csproj`): MODULE (deps: Core)
 - **StubHandler** (`packages/Core/Core.Tests/Http/RetryExecutorLoggingTests.cs`): SERVICE (deps: SlowHandler)
-- **StubHandler** (`packages/Core/Core.Tests/Http/RetryExecutorTests.cs`): SERVICE
-- **CapturingHandler** (`packages/Core/Core.Tests/Http/TraceContextTests.cs`): SERVICE
 - **SynchronousLogoutHandler** (`packages/Gotrue/Gotrue.Tests/Authentication/SignOutLocalSessionTests.cs`): SERVICE (deps: UnreachableHandler)
 - **UnreachableHandler** (`packages/Gotrue/Gotrue.Tests/Authentication/SignOutLocalSessionTests.cs`): SERVICE (deps: SynchronousLogoutHandler)
-- **SynchronousSignInHandler** (`packages/Gotrue/Gotrue.Tests/SignInWithPasskey/SignInWithPasskeyContractTests.cs`): SERVICE
-- **SynchronousSignInHandler** (`packages/Gotrue/Gotrue.Tests/SignInWithWeb3/SignInWithWeb3ContractTests.cs`): SERVICE
-- **SynchronousSignUpHandler** (`packages/Gotrue/Gotrue.Tests/SignUp/SignUpContractTests.cs`): SERVICE
 - **UnreachableHandler** (`packages/Gotrue/Gotrue.Tests/TokenRefresh/SessionRestoreContractTests.cs`): SERVICE (deps: GatedHandler)
-- **GatedHandler** (`packages/Gotrue/Gotrue.Tests/TokenRefresh/SessionRestoreContractTests.cs`): SERVICE (deps: UnreachableHandler)
-- **SynchronousVerificationHandler** (`packages/Gotrue/Gotrue.Tests/VerifyRecoveryCode/VerifyRecoveryCodeContractTests.cs`): SERVICE
-- **VectorService** (`packages/Storage/Storage/VectorBuckets/Common/VectorService.cs`): SERVICE
-- **StubHandler** (`packages/Storage/Storage.Tests/Files/PurgeCacheCancellationTests.cs`): SERVICE
-- **StubHandler** (`packages/Storage/Storage.Tests/Files/StorageFileDownloadCancellationTests.cs`): SERVICE
-- **DefaultSupabaseSessionHandler** (`packages/Supabase/Supabase/DefaultSupabaseSessionHandler.cs`): SERVICE
-- **UnreachableHandler** (`packages/Supabase/Supabase.Tests/SupabaseClientCompositionTests.cs`): SERVICE
-- **RecordingHandler** (`packages/Supabase/Supabase.Tests/CustomHttpClient/SharedHttpClientRequestsTests.cs`): SERVICE
-- **PathRecordingHandler** (`packages/Supabase/Supabase.Tests/CustomHttpClient/SharedHttpClientStackTests.cs`): SERVICE
-- **RecordingHandler** (`packages/Supabase/Supabase.Tests/Observability/ClientInfoWiringTests.cs`): SERVICE
+- **AnswerBeforeReadingTheBodyHandler** (`packages/Storage/Storage.Tests/FileBuckets/ProgressReporting/UploadTransferProgressContractTests.cs`): SERVICE
+- **App** (`scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App/App.csproj`): MODULE
+- **App** (`scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/App/App/App.csproj`): MODULE
+- **CapabilityMatrix** (`packages/CapabilityMatrix/CapabilityMatrix/CapabilityMatrix.csproj`): MODULE
+- **CapturingHandler** (`packages/Core/Core.Tests/Http/TraceContextTests.cs`): SERVICE
+- **Core** (`packages/Core/Core/Core.csproj`): MODULE
 - **CountingHandler** (`packages/extensions/DependencyInjection/DependencyInjection.Tests/SupabaseServiceCollectionExtensionsTests.cs`): SERVICE
+- **DefaultSupabaseSessionHandler** (`packages/Supabase/Supabase/DefaultSupabaseSessionHandler.cs`): SERVICE
+- **DeferredHandler** (`packages/Gotrue/Gotrue.Tests/Sessions/PoolFreeHostTests.cs`): SERVICE
+- **Dep** (`scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/Dep/Dep/Dep.csproj`): MODULE
+- **FailingFirstChunkHandler** (`packages/Storage/Storage.Tests/FileBuckets/ResumableUpload/ResumableUploadRetryContractTests.cs`): SERVICE
+- **Inner** (`scripts/quality-gate/fixtures/format-fixture-tree-ignored/base/scripts/quality-gate/fixtures/inner/Inner/Inner.csproj`): MODULE
+- **Other** (`scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/Other/Other/Other.csproj`): MODULE
+- **PackageSmokeTest** (`scripts/package-smoke-test/PackageSmokeTest.csproj`): MODULE
+- **PathRecordingHandler** (`packages/Supabase/Supabase.Tests/CustomHttpClient/SharedHttpClientStackTests.cs`): SERVICE
+- **RecordingHandler** (`packages/Supabase/Supabase.Tests/CustomHttpClient/SharedHttpClientRequestsTests.cs`): SERVICE
+- **RecordingHandler** (`packages/Supabase/Supabase.Tests/Observability/ClientInfoWiringTests.cs`): SERVICE
+- **Sample** (`scripts/quality-gate/fixtures/_base/Sample/Sample.csproj`): MODULE
+- **Sample** (`scripts/quality-gate/fixtures/fixtures-tree-ignored/overlay/scripts/quality-gate/fixtures/decoy/Sample/Sample.csproj`): MODULE
+- **Sample** (`scripts/quality-gate/fixtures/frameworks-green/base/Sample/Sample.csproj`): MODULE
+- **Sample** (`scripts/quality-gate/fixtures/frameworks-net8-red/base/Sample/Sample.csproj`): MODULE
+- **Sample** (`scripts/quality-gate/fixtures/frameworks-test-warning/base/Sample/Sample.csproj`): MODULE
+- **Sample** (`scripts/quality-gate/fixtures/smoke-test-empty-package/base/Sample/Sample.csproj`): MODULE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (32.39/100)
-- **Technical Debt Score**: 67.61
-- **Estimated Remediation Effort**: 168.99h
+- **Overall Grade**: `F` (32.26/100)
+- **Technical Debt Score**: 67.74
+- **Estimated Remediation Effort**: 188.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.33, max_cc=36, duplication=90.46%, dead_code=172 |
-| Dependency Health | `C` | 79.92 | 0.15 | dependencies=118, outdated=0, vulnerable=12, has_lockfile=False |
-| Maintainability | `F` | 1.00 | 0.15 | avg_cognitive=0.33, max_cognitive=49, fitness_violations=6, oversized_files=8 |
-| Pipeline Health | `F` | 25.00 | 0.15 | workflows=5, operational_antipatterns=16, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=26, secrets=8, pipeline_security_findings=9 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.30, max_cc=41, duplication=90.70%, dead_code=194 |
+| Dependency Health | `B` | 80.08 | 0.15 | dependencies=193, outdated=0, vulnerable=19, has_lockfile=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.29, max_cognitive=37, fitness_violations=7, oversized_files=8 |
+| Pipeline Health | `F` | 25.00 | 0.15 | workflows=5, operational_antipatterns=19, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=32, secrets=9, pipeline_security_findings=12 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (FailingChunkHandler -> InFlightCountingHandler -> FailingChunkHandler)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GatedHandler -> UnreachableHandler -> GatedHandler)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SlowHandler -> StubHandler -> SlowHandler)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SynchronousLogoutHandler -> UnreachableHandler -> SynchronousLogoutHandler)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.46) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (49.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (36.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.7) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (37.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (41.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 118 | **Vulnerabilities**: 26 | **Secrets**: 8
+- **Dependencies Parsed**: 193 | **Vulnerabilities**: 32 | **Secrets**: 9
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-59j7-ghrg-fj52`** `System.IdentityModel.Tokens.Jwt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-59j7-ghrg-fj52`** `System.IdentityModel.Tokens.Jwt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-59j7-ghrg-fj52`** `System.IdentityModel.Tokens.Jwt` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5crp-9r3c-p9vr`** `Newtonsoft.Json` `12.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5crp-9r3c-p9vr`** `Newtonsoft.Json` `12.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5crp-9r3c-p9vr`** `Newtonsoft.Json` `12.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5crp-9r3c-p9vr`** `Newtonsoft.Json` `12.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5crp-9r3c-p9vr`** `Newtonsoft.Json` `12.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5crp-9r3c-p9vr`** `Newtonsoft.Json` `12.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8g4q-xg66-9fp4`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8g4q-xg66-9fp4`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8g4q-xg66-9fp4`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -182,6 +220,7 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/CustomHttpClient/SharedHttpClientStackTests.cs:20` (`private const string ServiceKey = "sb_s***REDACTED***";`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/PrivateChannel/SupabaseAuthPrivateChannelTests.cs:19` (`private const string PublishableKey = "sb_p***REDACTED***";`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/SupabaseClientDatabaseTests.cs:23` (`private const string ServiceKey = "sb_s***REDACTED***";`)
+- **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/TableChanges/TableChangesTests.cs:21` (`private const string ServiceKey = "sb_s***REDACTED***";`)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/Supabase/Supabase.Tests/ThirdPartyAuth/ThirdPartyAuthTests.cs:28` (`private const string PublishableKey = "sb_p***REDACTED***";`)
 
 ### Inventory Sample
@@ -206,16 +245,16 @@ graph TD;
 - `MSTest.TestAdapter` `*` (NuGet, `packages/Supabase/Supabase.Tests/Supabase.Tests.csproj`)
 - `MSTest.TestAdapter` `*` (NuGet, `packages/extensions/DependencyInjection/DependencyInjection.Tests/DependencyInjection.Tests.csproj`)
 - `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/_base/Sample.Tests/Sample.Tests.csproj`)
+- `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/build-package-downgrade/overlay/Sample.Tests/Sample.Tests.csproj`)
 - `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/fixtures-tree-ignored/overlay/scripts/quality-gate/fixtures/decoy/Sample.Tests/Sample.Tests.csproj`)
-- `MSTest.TestFramework` `*` (NuGet, `packages/CapabilityMatrix/CapabilityMatrix.Tests/CapabilityMatrix.Tests.csproj`)
-- `MSTest.TestFramework` `*` (NuGet, `packages/Core/Core.Tests/Core.Tests.csproj`)
-- `MSTest.TestFramework` `*` (NuGet, `packages/Functions/Functions.Tests/Functions.Tests.csproj`)
-- `MSTest.TestFramework` `*` (NuGet, `packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj`)
-- `MSTest.TestFramework` `*` (NuGet, `packages/Postgrest/Postgrest.Tests/Postgrest.Tests.csproj`)
-- `MSTest.TestFramework` `*` (NuGet, `packages/Realtime/Realtime.Tests/Realtime.Tests.csproj`)
-- `MSTest.TestFramework` `*` (NuGet, `packages/Storage/Storage.Tests/Storage.Tests.csproj`)
-- `MSTest.TestFramework` `*` (NuGet, `packages/Supabase/Supabase.Tests/Supabase.Tests.csproj`)
-- ... (+88 more dependencies)
+- `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App.Tests/App.Tests.csproj`)
+- `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/format-shared-project-violation/base/Sample.Tests/Sample.Tests.csproj`)
+- `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/format-shared-project/base/Sample.Tests/Sample.Tests.csproj`)
+- `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/frameworks-green/base/Sample.Tests/Sample.Tests.csproj`)
+- `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/frameworks-net8-red/base/Sample.Tests/Sample.Tests.csproj`)
+- `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/frameworks-test-warning/base/Sample.Tests/Sample.Tests.csproj`)
+- `MSTest.TestAdapter` `4.3.3` (NuGet, `scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/App/App.Tests/App.Tests.csproj`)
+- ... (+163 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -254,31 +293,19 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["supabase/supabase-csharp (5 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (2 workflows · 6 jobs)"]
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (3 workflows · 12 jobs)"]
     direction TB
-    subgraph sg_wf_0_Build_and_Test["Build and Test (4 jobs)"]
+    subgraph sg_wf_0_Build_and_Test["Build and Test (8 jobs)"]
       direction TB
       wf_0_Build_and_Test(["Trigger: Build and Test"]):::atlasWorkflow
       job_0_changes["changes"]:::atlasJob
-      job_0_build_and_test["build-and-test"]:::atlasJob
-      job_0_baseline_tightened["baseline-tightened"]:::atlasJob
+      job_0_gate_unit["gate-unit"]:::atlasJob
+      job_0_gate_e2e["gate-e2e"]:::atlasJob
       wf_0_Build_and_Test --> job_0_changes
-      job_0_changes --> job_0_build_and_test
-      wf_0_Build_and_Test --> job_0_baseline_tightened
+      job_0_changes --> job_0_gate_unit
+      job_0_changes --> job_0_gate_e2e
     end
     pipeline_root --> wf_0_Build_and_Test
-    subgraph sg_wf_2_Auto_format_master["Auto-format master (2 jobs)"]
-      direction TB
-      wf_2_Auto_format_master(["Trigger: Auto-format master"]):::atlasWorkflow
-      job_2_changes["changes"]:::atlasJob
-      job_2_format_master["format-master"]:::atlasJob
-      wf_2_Auto_format_master --> job_2_changes
-      job_2_changes --> job_2_format_master
-    end
-    pipeline_root --> wf_2_Auto_format_master
-  end
-  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (2 workflows · 4 jobs)"]
-    direction TB
     subgraph sg_wf_1_Sync_capability_matrix["Sync capability matrix (2 jobs)"]
       direction TB
       wf_1_Sync_capability_matrix(["Trigger: Sync capability matrix"]):::atlasWorkflow
@@ -297,6 +324,18 @@ graph TD;
       job_3_changes --> job_3_mutation
     end
     pipeline_root --> wf_3_Mutation
+  end
+  subgraph sg_grp_1_CI___Verification["CI & Verification (1 workflows · 2 jobs)"]
+    direction TB
+    subgraph sg_wf_2_Auto_format_master["Auto-format master (2 jobs)"]
+      direction TB
+      wf_2_Auto_format_master(["Trigger: Auto-format master"]):::atlasWorkflow
+      job_2_changes["changes"]:::atlasJob
+      job_2_format_master["format-master"]:::atlasJob
+      wf_2_Auto_format_master --> job_2_changes
+      job_2_changes --> job_2_format_master
+    end
+    pipeline_root --> wf_2_Auto_format_master
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (1 workflows · 3 jobs)"]
     direction TB

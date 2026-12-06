@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/etl
 # Repository Architecture Analysis: supabase/etl
 
 ## Metadata
-- **SHA**: `c4fc565255605c6a81538e3c93e316f59d833be4`
+- **SHA**: `76782a9399ee4345783a4cc60dc390ce1d1dee28`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for supabase/etl
 - **component_count**: 270
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 0.77
+- **duplication_pct**: 0.76
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 436
+- **files_analyzed**: 438
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 100 entry(ies)
-- **loc**: 214381
+- **loc**: 215907
 - **max_cognitive_complexity**: 44
 - **max_cyclomatic_complexity**: 60
-- **sloc**: 162678
-- **test_file_count**: 81
+- **sloc**: 163902
+- **test_file_count**: 83
 
 # Architecture: supabase/etl
 
 ## Context
 - **Repository**: `supabase/etl`
-- **SHA**: `c4fc565255605c6a81538e3c93e316f59d833be4`
+- **SHA**: `76782a9399ee4345783a4cc60dc390ce1d1dee28`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -53,9 +53,9 @@ graph TD;
     subgraph sg_dir_0_crates["crates (250)"]
       direction TB
       dir_0_crates["crates (250)"]:::atlasCategory
-      sub_0_0_etl["etl (144)"]:::atlasWorkflow
+      sub_0_0_etl["etl (145)"]:::atlasWorkflow
       dir_0_crates --> sub_0_0_etl
-      sub_0_1_etl_destinations["etl-destinations (72)"]:::atlasWorkflow
+      sub_0_1_etl_destinations["etl-destinations (71)"]:::atlasWorkflow
       dir_0_crates --> sub_0_1_etl_destinations
       sub_0_2_etl_config["etl-config (18)"]:::atlasWorkflow
       dir_0_crates --> sub_0_2_etl_config
@@ -147,17 +147,17 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.23/100)
-- **Technical Debt Score**: 51.77
-- **Estimated Remediation Effort**: 372.60h
+- **Overall Grade**: `F` (48.22/100)
+- **Technical Debt Score**: 51.78
+- **Estimated Remediation Effort**: 378.60h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 72.33 | 0.20 | avg_cc=3.38, max_cc=60, duplication=0.77%, dead_code=0 |
-| Dependency Health | `A` | 97.10 | 0.15 | dependencies=1675, outdated=0, vulnerable=97, has_lockfile=True |
+| Code Quality | `C` | 72.34 | 0.20 | avg_cc=3.38, max_cc=60, duplication=0.76%, dead_code=0 |
+| Dependency Health | `A` | 96.99 | 0.15 | dependencies=1675, outdated=0, vulnerable=101, has_lockfile=True |
 | Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=2.58, max_cognitive=44, fitness_violations=2, oversized_files=1 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=308, secrets=4, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=314, secrets=4, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -179,7 +179,7 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1675 | **Vulnerabilities**: 308 | **Secrets**: 4
+- **Dependencies Parsed**: 1675 | **Vulnerabilities**: 314 | **Secrets**: 4
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -198,6 +198,7 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3gjw-f78c-vvpw`** `tokio-postgres` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3gjw-f78c-vvpw`** `tokio-postgres` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3gjw-f78c-vvpw`** `tokio-postgres` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -218,7 +219,6 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for zulip/zulip
 # Repository Architecture Analysis: zulip/zulip
 
 ## Metadata
-- **SHA**: `5def7b482e7006ebce36b29e9931a39e8f24ae7e`
+- **SHA**: `f59fabadc7e916d5095e98b83f13a37a7aaf2adc`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -14,26 +14,26 @@ description: Arc42 and Pipeline report for zulip/zulip
 - **avg_cognitive_complexity**: 2.91
 - **avg_cyclomatic_complexity**: 2.7
 - **component_count**: 108
-- **dead_code_count**: 238
+- **dead_code_count**: 239
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 91.02
+- **duplication_pct**: 90.93
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2058
+- **files_analyzed**: 2061
 - **fitness_passed**: False
 - **fitness_violation_count**: 11
 - **framework**: Django
 - **import_edges**: 100 entry(ies)
-- **loc**: 432567
+- **loc**: 436937
 - **max_cognitive_complexity**: 959
 - **max_cyclomatic_complexity**: 350
-- **sloc**: 343833
-- **test_file_count**: 2298
+- **sloc**: 347322
+- **test_file_count**: 2299
 
 # Architecture: zulip/zulip
 
 ## Context
 - **Repository**: `zulip/zulip`
-- **SHA**: `5def7b482e7006ebce36b29e9931a39e8f24ae7e`
+- **SHA**: `f59fabadc7e916d5095e98b83f13a37a7aaf2adc`
 - **Ecosystem**: Python
 - **Framework**: Django
 
@@ -73,7 +73,7 @@ graph TD;
     repo_root --> dir_4_confirmation
     dir_other_modules["+1 more modules (1)"]:::atlasMore
     repo_root --> dir_other_modules
-    sub_0_2_views -.->|"23 deps"| sub_0_0_models
+    sub_0_2_views -.->|"24 deps"| sub_0_0_models
     dir_1_zilencer -.->|"20 deps"| sub_0_1_lib
     dir_1_zilencer -.->|"19 deps"| sub_0_0_models
     sub_0_1_lib -.->|"17 deps"| sub_0_0_models
@@ -164,15 +164,15 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 
 - **Overall Grade**: `F` (40.05/100)
 - **Technical Debt Score**: 59.95
-- **Estimated Remediation Effort**: 1028.69h
+- **Estimated Remediation Effort**: 1082.92h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.70, max_cc=350, duplication=91.02%, dead_code=238 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.70, max_cc=350, duplication=90.93%, dead_code=239 |
 | Dependency Health | `A` | 94.02 | 0.15 | dependencies=660, outdated=0, vulnerable=79, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.91, max_cognitive=959, fitness_violations=11, oversized_files=25 |
 | Pipeline Health | `D` | 63.00 | 0.15 | workflows=8, operational_antipatterns=14, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=867, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=921, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -185,7 +185,7 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Confirmation -> RealmReactivationStatus -> Confirmation)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Recipient -> Stream -> Recipient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Recipient -> Subscription -> Recipient)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (91.02) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.93) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (959.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (350.0) exceeds policy threshold (20.0).
 
@@ -194,9 +194,11 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 660 | **Vulnerabilities**: 867 | **Secrets**: 0
+- **Dependencies Parsed**: 660 | **Vulnerabilities**: 921 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.17.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-23j4-mw76-5v7h`** `scrapy` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-248v-346w-9cwc`** `certifi` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -233,10 +235,8 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 - **[MEDIUM] `GHSA-35jh-r3h4-6jhm`** `lodash` `4.17.19` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-376h-93r7-7g6f`** `astro` `7.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-37hp-765x-j95x`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.61.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-3936-cmfr-pm3m`** `black` `` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-39hc-v87j-747x`** `cryptography` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-3c93-f73f-qc9h`** `social-auth-core` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-386w-3w6q-9c53`** `filelock` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-386w-3w6q-9c53`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `PyGithub` `*` (PyPI, `pyproject.toml`)

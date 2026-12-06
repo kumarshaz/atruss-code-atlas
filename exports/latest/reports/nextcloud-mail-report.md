@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/mail
 # Repository Architecture Analysis: nextcloud/mail
 
 ## Metadata
-- **SHA**: `49b434f4e3e4044316fd11f3d6a99938ca35a31c`
+- **SHA**: `d7edf43528ccda870e3ea8aebfe3ab240f2d1e3b`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for nextcloud/mail
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 903
+- **files_analyzed**: 923
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 125854
+- **loc**: 131304
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 91378
-- **test_file_count**: 533
+- **sloc**: 95645
+- **test_file_count**: 557
 
 # Architecture: nextcloud/mail
 
 ## Context
 - **Repository**: `nextcloud/mail`
-- **SHA**: `49b434f4e3e4044316fd11f3d6a99938ca35a31c`
+- **SHA**: `d7edf43528ccda870e3ea8aebfe3ab240f2d1e3b`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -57,9 +57,9 @@ graph TD;
       dir_0_lib --> sub_0_0_Db
       sub_0_1_Controller["Controller (38)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_Controller
-      sub_0_2_Exception["Exception (34)"]:::atlasWorkflow
+      sub_0_2_Exception["Exception (35)"]:::atlasWorkflow
       dir_0_lib --> sub_0_2_Exception
-      sub_0_more["+14 more submodules (126)"]:::atlasMore
+      sub_0_more["+13 more submodules (125)"]:::atlasMore
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
@@ -102,7 +102,6 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - **AttachmentDownloadResponse** (`lib/Http/AttachmentDownloadResponse.php`): module
 - **AttachmentNotFoundException** (`lib/Exception/AttachmentNotFoundException.php`): module
 - **AutoCompleteController** (`lib/Controller/AutoCompleteController.php`): module
-- **AutoConfigController** (`lib/Controller/AutoConfigController.php`): module
 - **AvatarDownloadResponse** (`lib/Http/AvatarDownloadResponse.php`): module
 - **AvatarsController** (`lib/Controller/AvatarsController.php`): module
 - **BeforeImapClientCreated** (`lib/Events/BeforeImapClientCreated.php`): module
@@ -137,48 +136,62 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - **DeleteAccount** (`lib/Command/DeleteAccount.php`): module
 - **DeleteDuplicatedUidsJob** (`lib/BackgroundJob/DeleteDuplicatedUidsJob.php`): module
 - **DeleteProvisioning** (`lib/Command/DeleteProvisioning.php`): module
+- **DiscoveryController** (`lib/Controller/DiscoveryController.php`): module
 - **DraftMessageCreatedEvent** (`lib/Events/DraftMessageCreatedEvent.php`): module
 - **DraftSavedEvent** (`lib/Events/DraftSavedEvent.php`): module
 - **DraftsController** (`lib/Controller/DraftsController.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.46/100)
-- **Technical Debt Score**: 39.54
-- **Estimated Remediation Effort**: 105.39h
+- **Overall Grade**: `D` (60.42/100)
+- **Technical Debt Score**: 39.58
+- **Estimated Remediation Effort**: 118.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.73 | 0.15 | dependencies=1311, outdated=0, vulnerable=7, has_lockfile=True |
+| Dependency Health | `A` | 99.47 | 0.15 | dependencies=1310, outdated=0, vulnerable=14, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=55, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=4, secrets=18, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=18, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1311 | **Vulnerabilities**: 4 | **Secrets**: 18
+- **Dependencies Parsed**: 1310 | **Vulnerabilities**: 17 | **Secrets**: 18
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.51.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7cfw-w2rf-f3jc`** `fast-xml-parser` `5.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.18` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w73w-hhm4-q25p`** `node-forge` `1.4.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:575` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:578` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:980` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:998` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:999` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:573` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:576` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:978` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:996` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:997` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.js:863` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.json:861` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:992` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:990` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:996` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:994` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `src/tests/data/user@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/data/smime-certs/cn-only@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/data/smime-certs/debug@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -190,7 +203,7 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - `arthurhoaro/favicon` `2.0.1` (composer, `composer.json`)
 - `bamarni/composer-bin-plugin` `1.9.1` (composer, `composer.json`)
 - `bytestream/horde-exception` `2.2.0` (composer, `composer.json`)
-- `bytestream/horde-imap-client` `2.34.4` (composer, `composer.json`)
+- `bytestream/horde-imap-client` `2.34.5` (composer, `composer.json`)
 - `bytestream/horde-mail` `2.7.3` (composer, `composer.json`)
 - `bytestream/horde-mime` `2.14.2` (composer, `composer.json`)
 - `bytestream/horde-stream` `1.7.2` (composer, `composer.json`)
@@ -217,7 +230,7 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - `phpmailer/dkimvalidator` `0.3.1` (composer, `composer.json`)
 - `psr/log` `3.0.2` (composer, `vendor-bin/psalm-stubs/composer.json`)
 - `rubix/ml` `2.6.1` (composer, `composer.json`)
-- ... (+1281 more dependencies)
+- ... (+1280 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

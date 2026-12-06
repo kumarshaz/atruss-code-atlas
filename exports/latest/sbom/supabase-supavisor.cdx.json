@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:d5eb33c1-e482-429b-99f0-3c5cfba30c6f",
+  "serialNumber": "urn:uuid:e98464e4-cb91-4de3-9ca0-fa6c536c5fab",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/supavisor@2f91cd5c05d7cc0bc1066613f3858f9962adebbc",
+      "bom-ref": "pkg:github/supabase/supavisor@cfda85426408f8e4ce99fcd60fb9a3aa3d51e658",
       "name": "supabase/supavisor",
-      "version": "2f91cd5c05d7cc0bc1066613f3858f9962adebbc"
+      "version": "cfda85426408f8e4ce99fcd60fb9a3aa3d51e658"
     }
   },
   "components": [
@@ -3039,7 +3039,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/supavisor@2f91cd5c05d7cc0bc1066613f3858f9962adebbc",
+      "ref": "pkg:github/supabase/supavisor@cfda85426408f8e4ce99fcd60fb9a3aa3d51e658",
       "dependsOn": [
         "pkg:cargo/pg_query@6.2",
         "pkg:cargo/rustler@0.36.1",
@@ -4165,6 +4165,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@8.18.3",
+          "versions": [
+            {
+              "version": "8.18.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "test/integration/js/package-lock.json"
         }
       ]
     },

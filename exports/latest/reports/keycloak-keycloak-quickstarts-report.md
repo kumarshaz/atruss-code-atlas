@@ -142,15 +142,15 @@ graph TD;
 
 - **Overall Grade**: `D` (62.56/100)
 - **Technical Debt Score**: 37.44
-- **Estimated Remediation Effort**: 1197.91h
+- **Estimated Remediation Effort**: 1204.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.26, max_cc=7, duplication=72.74%, dead_code=0 |
-| Dependency Health | `A` | 95.09 | 0.15 | dependencies=917, outdated=0, vulnerable=90, has_lockfile=True |
+| Dependency Health | `A` | 95.04 | 0.15 | dependencies=917, outdated=0, vulnerable=91, has_lockfile=True |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=0.67, max_cognitive=9, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `D` | 63.00 | 0.15 | workflows=6, operational_antipatterns=14, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1129, secrets=8, pipeline_security_findings=12 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1136, secrets=8, pipeline_security_findings=12 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -159,7 +159,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 917 | **Vulnerabilities**: 1129 | **Secrets**: 8
+- **Dependencies Parsed**: 917 | **Vulnerabilities**: 1136 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22rm-wp4x-v5cx`** `org.keycloak:keycloak-services` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -256,7 +256,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0cff81cd_03d3_47cf_88ee_768387b98043["0cff81cd-03d3-47cf-88ee-768387b98043"]:::atlasCategory
+        mod_7618edba_11af_4cd5_bf46_a51bb3321b3d["7618edba-11af-4cd5-bf46-a51bb3321b3d"]:::atlasCategory
         mod_device["device"]:::atlasCategory
         mod_ldap_389ds_ppolicy["ldap/389ds-ppolicy"]:::atlasCategory
         mod_ldap_openldap_ppolicy["ldap/openldap-ppolicy"]:::atlasCategory
@@ -284,8 +284,8 @@ flowchart LR
         job_workflow_ci_yml_tests_traefik_passthrough["workflow-ci.yml#tests-traefik-passthrough"]:::atlasJob
         job_workflow_ci_yml_tests_traefik_reencrypt["workflow-ci.yml#tests-traefik-reencrypt"]:::atlasJob
     end
-    mod_0cff81cd_03d3_47cf_88ee_768387b98043 -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
-    mod_0cff81cd_03d3_47cf_88ee_768387b98043 -->|PACKAGED_BY| art_ldap_openldap_ppolicy_docker_compose_yml
+    mod_7618edba_11af_4cd5_bf46_a51bb3321b3d -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
+    mod_7618edba_11af_4cd5_bf46_a51bb3321b3d -->|PACKAGED_BY| art_ldap_openldap_ppolicy_docker_compose_yml
     mod_device -->|BUILT_BY| job_workflow_ci_yml_tests_device
     mod_ldap_389ds_ppolicy -->|PACKAGED_BY| art_ldap_389ds_ppolicy_Dockerfile
     mod_ldap_389ds_ppolicy -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
@@ -306,8 +306,8 @@ flowchart LR
     art_proxy_traefik_reencrypt_docker_compose_yaml -->|BUILT_BY| job_workflow_ci_yml_tests_traefik_reencrypt
 ```
 
-- `0cff81cd-03d3-47cf-88ee-768387b98043` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
-- `0cff81cd-03d3-47cf-88ee-768387b98043` (code_module) --[PACKAGED_BY]--> `ldap/openldap-ppolicy/docker-compose.yml` (container)
+- `7618edba-11af-4cd5-bf46-a51bb3321b3d` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
+- `7618edba-11af-4cd5-bf46-a51bb3321b3d` (code_module) --[PACKAGED_BY]--> `ldap/openldap-ppolicy/docker-compose.yml` (container)
 - `device` (code_module) --[BUILT_BY]--> `workflow-ci.yml#tests-device` (ci_job)
 - `ldap/389ds-ppolicy` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/Dockerfile` (container)
 - `ldap/389ds-ppolicy` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/vm
 # Repository Architecture Analysis: nextcloud/vm
 
 ## Metadata
-- **SHA**: `5d494b43dcb04be96131a3b52f6ea6d61de907ae`
+- **SHA**: `1cc6b813584a682518a5a613f5ae578960e5c8c5`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/vm
 
 ## Context
 - **Repository**: `nextcloud/vm`
-- **SHA**: `5d494b43dcb04be96131a3b52f6ea6d61de907ae`
+- **SHA**: `1cc6b813584a682518a5a613f5ae578960e5c8c5`
 - **Ecosystem**: PHP
 - **Framework**: Unknown
 

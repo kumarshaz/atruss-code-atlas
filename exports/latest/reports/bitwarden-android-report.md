@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for bitwarden/android
 # Repository Architecture Analysis: bitwarden/android
 
 ## Metadata
-- **SHA**: `2461e3bc9b0f77778ff963bb011d83e59aff8f31`
+- **SHA**: `1862658f0766728c3ff9fae66ab022beb80b764d`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.46
-- **avg_cyclomatic_complexity**: 6.5
+- **avg_cyclomatic_complexity**: 6.54
 - **component_count**: 1
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 95.63
+- **duplication_pct**: 95.59
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2662
+- **files_analyzed**: 2671
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 471083
+- **loc**: 473958
 - **max_cognitive_complexity**: 106
 - **max_cyclomatic_complexity**: 340
-- **sloc**: 384778
-- **test_file_count**: 668
+- **sloc**: 387007
+- **test_file_count**: 671
 
 # Architecture: bitwarden/android
 
 ## Context
 - **Repository**: `bitwarden/android`
-- **SHA**: `2461e3bc9b0f77778ff963bb011d83e59aff8f31`
+- **SHA**: `1862658f0766728c3ff9fae66ab022beb80b764d`
 - **Ecosystem**: Java
 - **Framework**: Unknown
 
@@ -57,28 +57,28 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.46/100)
-- **Technical Debt Score**: 68.54
-- **Estimated Remediation Effort**: 185.76h
+- **Overall Grade**: `F` (31.42/100)
+- **Technical Debt Score**: 68.58
+- **Estimated Remediation Effort**: 186.76h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 24.00 | 0.20 | avg_cc=6.50, max_cc=340, duplication=95.63%, dead_code=6 |
+| Code Quality | `F` | 23.84 | 0.20 | avg_cc=6.54, max_cc=340, duplication=95.59%, dead_code=6 |
 | Dependency Health | `C` | 70.71 | 0.15 | dependencies=14, outdated=0, vulnerable=4, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.46, max_cognitive=106, fitness_violations=3, oversized_files=19 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=21, operational_antipatterns=30, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=7, pipeline_security_findings=41 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=7, pipeline_security_findings=41 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (95.63) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (95.59) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (106.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (340.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 14 | **Vulnerabilities**: 16 | **Secrets**: 7
+- **Dependencies Parsed**: 14 | **Vulnerabilities**: 17 | **Secrets**: 7
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.27.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -87,6 +87,7 @@ graph TD;
 - **[MEDIUM] `GHSA-5xrq-8626-4rwp`** `vitest` `3.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6prh-2h8m-c8cw`** `@modelcontextprotocol/sdk` `1.27.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6qxp-vccf-f47h`** `@modelcontextprotocol/sdk` `1.27.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7cfw-w2rf-f3jc`** `fast-xml-parser` `4.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `vitest` `3.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8gc5-j5rx-235r`** `fast-xml-parser` `4.5.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-f897-62hf-6gxq`** `@modelcontextprotocol/sdk` `1.27.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)

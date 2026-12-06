@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/companion.home-assista
 # Repository Architecture Analysis: home-assistant/companion.home-assistant
 
 ## Metadata
-- **SHA**: `86dde71ed112607260aacc72f07ee1df80998555`
+- **SHA**: `55df4f7e8453ebac768dc1eede8e8308d7c3bda8`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for home-assistant/companion.home-assista
 
 ## Context
 - **Repository**: `home-assistant/companion.home-assistant`
-- **SHA**: `86dde71ed112607260aacc72f07ee1df80998555`
+- **SHA**: `55df4f7e8453ebac768dc1eede8e8308d7c3bda8`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 

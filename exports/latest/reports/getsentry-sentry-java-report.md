@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-java
 # Repository Architecture Analysis: getsentry/sentry-java
 
 ## Metadata
-- **SHA**: `a8ff28280a67d31e4586c14a5325329b31217b18`
+- **SHA**: `8468266f9f6be38669fb18cf4a2686c657a62d0c`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.76
-- **avg_cyclomatic_complexity**: 2.95
+- **avg_cognitive_complexity**: 1.78
+- **avg_cyclomatic_complexity**: 2.98
 - **component_count**: 344
-- **dead_code_count**: 80
+- **dead_code_count**: 79
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 91.12
+- **duplication_pct**: 90.96
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2383
+- **files_analyzed**: 2388
 - **fitness_passed**: False
 - **fitness_violation_count**: 53
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 380220
+- **loc**: 383031
 - **max_cognitive_complexity**: 167
 - **max_cyclomatic_complexity**: 256
-- **sloc**: 301327
-- **test_file_count**: 844
+- **sloc**: 303551
+- **test_file_count**: 847
 
 # Architecture: getsentry/sentry-java
 
 ## Context
 - **Repository**: `getsentry/sentry-java`
-- **SHA**: `a8ff28280a67d31e4586c14a5325329b31217b18`
+- **SHA**: `8468266f9f6be38669fb18cf4a2686c657a62d0c`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -193,14 +193,14 @@ Showing top 60 representative components out of 344 across 7 module group(s):
 
 - **Overall Grade**: `F` (28.74/100)
 - **Technical Debt Score**: 71.26
-- **Estimated Remediation Effort**: 405.54h
+- **Estimated Remediation Effort**: 403.76h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.95, max_cc=256, duplication=91.12%, dead_code=80 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.98, max_cc=256, duplication=90.96%, dead_code=79 |
 | Dependency Health | `B` | 81.57 | 0.15 | dependencies=175, outdated=0, vulnerable=12, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.76, max_cognitive=167, fitness_violations=53, oversized_files=21 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=36, parallel_branches=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.78, max_cognitive=167, fitness_violations=53, oversized_files=21 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=33, parallel_branches=False |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=120, secrets=0, pipeline_security_findings=29 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -431,8 +431,22 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["getsentry/sentry-java (23 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (16 workflows · 21 jobs)"]
+  subgraph sg_grp_0_CI___Verification["CI & Verification (16 workflows · 18 jobs)"]
     direction TB
+    subgraph sg_wf_0_Add_Platform_Label["Add Platform Label (1 jobs)"]
+      direction TB
+      wf_0_Add_Platform_Label(["Trigger: Add Platform Label"]):::atlasWorkflow
+      job_0_add_label["add_label"]:::atlasJob
+      wf_0_Add_Platform_Label --> job_0_add_label
+    end
+    pipeline_root --> wf_0_Add_Platform_Label
+    subgraph sg_wf_1_AGP_Matrix_Compatibility["AGP Matrix Compatibility (1 jobs)"]
+      direction TB
+      wf_1_AGP_Matrix_Compatibility(["Trigger: AGP Matrix Compatibility"]):::atlasWorkflow
+      job_1_agp_matrix_compatibility["agp-matrix-compatibility"]:::atlasJob
+      wf_1_AGP_Matrix_Compatibility --> job_1_agp_matrix_compatibility
+    end
+    pipeline_root --> wf_1_AGP_Matrix_Compatibility
     subgraph sg_wf_3_Changes_In_High_Risk_Code["Changes In High Risk Code (2 jobs)"]
       direction TB
       wf_3_Changes_In_High_Risk_Code(["Trigger: Changes In High Risk Code"]):::atlasWorkflow
@@ -442,33 +456,15 @@ graph TD;
       job_3_files_changed --> job_3_validate_high_risk_code
     end
     pipeline_root --> wf_3_Changes_In_High_Risk_Code
-    subgraph sg_wf_19_Spring_Boot_2_x_Matrix["Spring Boot 2.x Matrix (2 jobs)"]
+    subgraph sg_wf_11_UI_Tests_Critical["UI Tests Critical (2 jobs)"]
       direction TB
-      wf_19_Spring_Boot_2_x_Matrix(["Trigger: Spring Boot 2.x Matrix"]):::atlasWorkflow
-      job_19_versions["versions"]:::atlasJob
-      job_19_spring_boot_2_matrix["spring-boot-2-matrix"]:::atlasJob
-      wf_19_Spring_Boot_2_x_Matrix --> job_19_versions
-      job_19_versions --> job_19_spring_boot_2_matrix
+      wf_11_UI_Tests_Critical(["Trigger: UI Tests Critical"]):::atlasWorkflow
+      job_11_build["build"]:::atlasJob
+      job_11_run_maestro_tests["run-maestro-tests"]:::atlasJob
+      wf_11_UI_Tests_Critical --> job_11_build
+      job_11_build --> job_11_run_maestro_tests
     end
-    pipeline_root --> wf_19_Spring_Boot_2_x_Matrix
-    subgraph sg_wf_20_Spring_Boot_3_x_Matrix["Spring Boot 3.x Matrix (2 jobs)"]
-      direction TB
-      wf_20_Spring_Boot_3_x_Matrix(["Trigger: Spring Boot 3.x Matrix"]):::atlasWorkflow
-      job_20_versions["versions"]:::atlasJob
-      job_20_spring_boot_3_matrix["spring-boot-3-matrix"]:::atlasJob
-      wf_20_Spring_Boot_3_x_Matrix --> job_20_versions
-      job_20_versions --> job_20_spring_boot_3_matrix
-    end
-    pipeline_root --> wf_20_Spring_Boot_3_x_Matrix
-    subgraph sg_wf_21_Spring_Boot_4_x_Matrix["Spring Boot 4.x Matrix (2 jobs)"]
-      direction TB
-      wf_21_Spring_Boot_4_x_Matrix(["Trigger: Spring Boot 4.x Matrix"]):::atlasWorkflow
-      job_21_versions["versions"]:::atlasJob
-      job_21_spring_boot_4_matrix["spring-boot-4-matrix"]:::atlasJob
-      wf_21_Spring_Boot_4_x_Matrix --> job_21_versions
-      job_21_versions --> job_21_spring_boot_4_matrix
-    end
-    pipeline_root --> wf_21_Spring_Boot_4_x_Matrix
+    pipeline_root --> wf_11_UI_Tests_Critical
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (4 workflows · 4 jobs)"]
     direction TB

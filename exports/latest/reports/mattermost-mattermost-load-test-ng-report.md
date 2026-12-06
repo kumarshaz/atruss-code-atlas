@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-load-test-ng
 # Repository Architecture Analysis: mattermost/mattermost-load-test-ng
 
 ## Metadata
-- **SHA**: `2fb43e59cb9edddbeda00854167026c7932e1c88`
+- **SHA**: `c8f2eba0fa9d03562738222bd56cc29b80751c94`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for mattermost/mattermost-load-test-ng
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 100 entry(ies)
-- **loc**: 47717
+- **loc**: 47715
 - **max_cognitive_complexity**: 18
 - **max_cyclomatic_complexity**: 19
-- **sloc**: 37271
+- **sloc**: 37268
 - **test_file_count**: 78
 
 # Architecture: mattermost/mattermost-load-test-ng
 
 ## Context
 - **Repository**: `mattermost/mattermost-load-test-ng`
-- **SHA**: `2fb43e59cb9edddbeda00854167026c7932e1c88`
+- **SHA**: `c8f2eba0fa9d03562738222bd56cc29b80751c94`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -191,22 +191,22 @@ Showing top 60 representative components out of 220 across 16 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (70.62/100)
-- **Technical Debt Score**: 29.38
-- **Estimated Remediation Effort**: 335.44h
+- **Overall Grade**: `C` (70.59/100)
+- **Technical Debt Score**: 29.41
+- **Estimated Remediation Effort**: 347.44h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `B` | 84.42 | 0.20 | avg_cc=3.35, max_cc=19, duplication=5.45%, dead_code=0 |
-| Dependency Health | `A` | 96.22 | 0.15 | dependencies=991, outdated=0, vulnerable=75, has_lockfile=True |
+| Dependency Health | `A` | 96.06 | 0.15 | dependencies=991, outdated=0, vulnerable=78, has_lockfile=True |
 | Maintainability | `A` | 95.00 | 0.15 | avg_cognitive=2.54, max_cognitive=18, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=319, secrets=2, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=331, secrets=2, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 991 | **Vulnerabilities**: 319 | **Secrets**: 2
+- **Dependencies Parsed**: 991 | **Vulnerabilities**: 331 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -222,13 +222,16 @@ Showing top 60 representative components out of 220 across 16 module group(s):
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-32h7-7j94-8fc2`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261101083748-2b3fb21fe39e` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-32h7-7j94-8fc2`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261201094107-02f14745260f` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3487-3j7c-7gwj`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261101083748-2b3fb21fe39e` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3487-3j7c-7gwj`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261201094107-02f14745260f` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.18.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3f7j-7jwc-fxfj`** `systeminformation` `5.31.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3f7j-7jwc-fxfj`** `systeminformation` `5.30.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3g35-v53r-gpxc`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261101083748-2b3fb21fe39e` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g35-v53r-gpxc`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261201094107-02f14745260f` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `5.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -246,9 +249,6 @@ Showing top 60 representative components out of 220 across 16 module group(s):
 - **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4c8g-83qw-93j6`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4c8g-83qw-93j6`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4ghx-8jw8-p76q`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261101083748-2b3fb21fe39e` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4mh8-r7rc-xpvc`** `fastify` `5.8.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `deployment/terraform/assets/mattermost-realm.json:958` (`"secret": "qbdU***REDACTED***",`)
@@ -256,15 +256,15 @@ Showing top 60 representative components out of 220 across 16 module group(s):
 
 ### Inventory Sample
 - `github.com/Nerzal/gocloak/v13` `13.9.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2` `1.47.5` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.13` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.20.13` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs` `1.91.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/ec2` `1.343.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/lambda` `1.114.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/rds` `1.131.2` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/s3` `1.114.6` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sts` `1.51.6` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2` `1.49.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.24` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.6` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs` `1.92.5` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/ec2` `1.352.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/lambda` `1.118.3` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/rds` `1.135.1` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/s3` `1.117.1` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sts` `1.53.3` (golang, `go.mod`)
 - `github.com/blang/semver` `3.5.1+incompatible` (golang, `go.mod`)
 - `github.com/fatih/color` `1.19.0` (golang, `go.mod`)
 - `github.com/gavv/httpexpect` `2.0.0+incompatible` (golang, `go.mod`)
@@ -272,17 +272,17 @@ Showing top 60 representative components out of 220 across 16 module group(s):
 - `github.com/gocolly/colly/v2` `2.3.0` (golang, `go.mod`)
 - `github.com/gorilla/mux` `1.8.1` (golang, `go.mod`)
 - `github.com/gorilla/websocket` `1.5.3` (golang, `go.mod`)
-- `github.com/grafana/alloy/syntax` `0.1.2` (golang, `go.mod`)
-- `github.com/graph-gophers/graphql-go` `1.10.3` (golang, `go.mod`)
-- `github.com/mattermost/mattermost-plugin-agents/loadtest/controller` `0.0.0-20261016170310-68a2cd562a09` (golang, `go.mod`)
+- `github.com/grafana/alloy/syntax` `0.1.3` (golang, `go.mod`)
+- `github.com/graph-gophers/graphql-go` `1.11.2` (golang, `go.mod`)
+- `github.com/mattermost/mattermost-plugin-agents/loadtest/controller` `0.0.0-20261127203155-650fab320e65` (golang, `go.mod`)
 - `github.com/mattermost/mattermost-plugin-playbooks` `1.41.1-0.20261005142514-61d434666dca` (golang, `go.mod`)
-- `github.com/mattermost/mattermost/server/public` `0.6.1-0.20261030094055-e8d166d8fcc6` (golang, `go.mod`)
-- `github.com/mattermost/mattermost/server/v8` `8.0.0-20261101083748-2b3fb21fe39e` (golang, `go.mod`)
-- `github.com/opensearch-project/opensearch-go/v4` `4.8.1` (golang, `go.mod`)
+- `github.com/mattermost/mattermost/server/public` `0.6.2-0.20261201101743-e7d32f9da03c` (golang, `go.mod`)
+- `github.com/mattermost/mattermost/server/v8` `8.0.0-20261201094107-02f14745260f` (golang, `go.mod`)
+- `github.com/opensearch-project/opensearch-go/v4` `4.8.2` (golang, `go.mod`)
 - `github.com/pelletier/go-toml/v2` `2.4.3` (golang, `go.mod`)
-- `github.com/pkg/sftp` `1.13.12` (golang, `go.mod`)
+- `github.com/pkg/sftp` `1.13.13` (golang, `go.mod`)
 - `github.com/prometheus/client_golang` `1.25.0` (golang, `go.mod`)
-- `github.com/prometheus/common` `0.73.1` (golang, `go.mod`)
+- `github.com/prometheus/common` `0.74.0` (golang, `go.mod`)
 - `github.com/spf13/cobra` `1.10.2` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - ... (+961 more dependencies)
@@ -297,7 +297,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_49ed5508_6a64_47ee_ad01_1c0592cbbf32["49ed5508-6a64-47ee-ad01-1c0592cbbf32"]:::atlasCategory
+        mod_50435caa_f71e_421d_a10a_82efa96463e2["50435caa-f71e-421d-a10a-82efa96463e2"]:::atlasCategory
         mod_browser["browser"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -306,13 +306,13 @@ flowchart LR
         art_deployment_terraform_assets_outputs_tf["deployment/terraform/assets/outputs.tf"]:::atlasWorkflow
         art_deployment_terraform_assets_variables_tf["deployment/terraform/assets/variables.tf"]:::atlasWorkflow
     end
-    mod_49ed5508_6a64_47ee_ad01_1c0592cbbf32 -->|PACKAGED_BY| art_Dockerfile
+    mod_50435caa_f71e_421d_a10a_82efa96463e2 -->|PACKAGED_BY| art_Dockerfile
     mod_browser -->|PACKAGED_BY| art_deployment_terraform_assets_cluster_tf
     mod_browser -->|PACKAGED_BY| art_deployment_terraform_assets_outputs_tf
     mod_browser -->|PACKAGED_BY| art_deployment_terraform_assets_variables_tf
 ```
 
-- `49ed5508-6a64-47ee-ad01-1c0592cbbf32` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `50435caa-f71e-421d-a10a-82efa96463e2` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `browser` (code_module) --[PACKAGED_BY]--> `deployment/terraform/assets/cluster.tf` (iac)
 - `browser` (code_module) --[PACKAGED_BY]--> `deployment/terraform/assets/outputs.tf` (iac)
 - `browser` (code_module) --[PACKAGED_BY]--> `deployment/terraform/assets/variables.tf` (iac)

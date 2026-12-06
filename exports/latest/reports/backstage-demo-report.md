@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for backstage/demo
 # Repository Architecture Analysis: backstage/demo
 
 ## Metadata
-- **SHA**: `d0e2fdbc659445546ff2718c3a51c478f7aef232`
+- **SHA**: `2ec5db469faf9858182212707d0f998f7d2799c8`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for backstage/demo
 
 ## Context
 - **Repository**: `backstage/demo`
-- **SHA**: `d0e2fdbc659445546ff2718c3a51c478f7aef232`
+- **SHA**: `2ec5db469faf9858182212707d0f998f7d2799c8`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -100,17 +100,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (57.20/100)
-- **Technical Debt Score**: 42.80
-- **Estimated Remediation Effort**: 98.58h
+- **Overall Grade**: `F` (57.26/100)
+- **Technical Debt Score**: 42.74
+- **Estimated Remediation Effort**: 96.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.58, max_cc=6, duplication=54.42%, dead_code=0 |
-| Dependency Health | `C` | 78.33 | 0.15 | dependencies=120, outdated=0, vulnerable=16, has_lockfile=False |
+| Dependency Health | `C` | 78.75 | 0.15 | dependencies=120, outdated=0, vulnerable=15, has_lockfile=False |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.65, max_cognitive=5, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 39.00 | 0.15 | workflows=5, operational_antipatterns=8, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=62, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=60, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -125,7 +125,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 120 | **Vulnerabilities**: 62 | **Secrets**: 0
+- **Dependencies Parsed**: 120 | **Vulnerabilities**: 60 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-29gx-h2m3-xw44`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -155,7 +155,6 @@ graph TD;
 - **[MEDIUM] `GHSA-9325-vq29-gp3v`** `@backstage/plugin-search-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-95p4-vv4g-jxxm`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9ghw-48h5-v2w5`** `@backstage/plugin-proxy-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-9jcx-v3wj-wh4m`** `react-router` `6.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cm77-ch27-6w6v`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-cq7v-rfgc-5c7v`** `@backstage/backend-defaults` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-f7v3-xhm6-w245`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -168,18 +167,19 @@ graph TD;
 - **[MEDIUM] `GHSA-p75x-jh7p-ppcx`** `@backstage/plugin-techdocs-node` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-p795-mqf2-36mf`** `@backstage/plugin-kubernetes-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-pcmq-25r3-5w9v`** `@backstage/plugin-catalog-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-pvv8-8fx9-h673`** `@backstage/plugin-scaffolder-backend` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@backstage-community/plugin-badges` `1.0.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-badges-backend` `0.29.0` (npm, `packages/backend/package.json`)
-- `@backstage-community/plugin-cost-insights` `0.33.0` (npm, `packages/app/package.json`)
+- `@backstage-community/plugin-badges-backend` `0.30.0` (npm, `packages/backend/package.json`)
+- `@backstage-community/plugin-cost-insights` `0.34.0` (npm, `packages/app/package.json`)
 - `@backstage-community/plugin-explore` `1.0.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-explore-backend` `0.16.0` (npm, `packages/backend/package.json`)
+- `@backstage-community/plugin-explore-backend` `0.18.0` (npm, `packages/backend/package.json`)
 - `@backstage-community/plugin-github-actions` `1.0.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-search-backend-module-explore` `0.11.0` (npm, `packages/backend/package.json`)
+- `@backstage-community/plugin-search-backend-module-explore` `0.13.0` (npm, `packages/backend/package.json`)
 - `@backstage-community/plugin-tech-radar` `1.6.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-todo` `0.26.0` (npm, `packages/app/package.json`)
-- `@backstage-community/plugin-todo-backend` `0.27.0` (npm, `packages/backend/package.json`)
+- `@backstage-community/plugin-todo` `0.27.0` (npm, `packages/app/package.json`)
+- `@backstage-community/plugin-todo-backend` `0.28.0` (npm, `packages/backend/package.json`)
 - `@backstage/backend-defaults` `*` (npm, `packages/backend/package.json`)
 - `@backstage/backend-plugin-api` `*` (npm, `packages/backend/package.json`)
 - `@backstage/backend-plugin-api` `*` (npm, `plugins/catalog-backend-module-example-processor/package.json`)
@@ -212,7 +212,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_d913f7ac_2f03_4bc6_a7dd_84eba91e4e1b["d913f7ac-2f03-4bc6-a7dd-84eba91e4e1b"]:::atlasCategory
+        mod_6083eb63_c474_441c_8e83_34a5aac01f93["6083eb63-c474-441c-8e83-34a5aac01f93"]:::atlasCategory
         mod_open_telemetry["open-telemetry"]:::atlasCategory
         mod_packages_app["packages/app"]:::atlasCategory
         mod_packages_backend["packages/backend"]:::atlasCategory
@@ -229,16 +229,16 @@ flowchart LR
         env_github_pages["github-pages"]:::atlasTarget
     end
     job_pages_yml_deploy -->|DEPLOYS_TO| env_github_pages
-    mod_d913f7ac_2f03_4bc6_a7dd_84eba91e4e1b -->|BUILT_BY| job_pull_yml_build
-    mod_d913f7ac_2f03_4bc6_a7dd_84eba91e4e1b -->|PACKAGED_BY| art_Dockerfile
+    mod_6083eb63_c474_441c_8e83_34a5aac01f93 -->|BUILT_BY| job_pull_yml_build
+    mod_6083eb63_c474_441c_8e83_34a5aac01f93 -->|PACKAGED_BY| art_Dockerfile
     mod_open_telemetry -->|PACKAGED_BY| art_open_telemetry_docker_compose_yaml
     mod_packages_app -->|PACKAGED_BY| art_Dockerfile
     mod_packages_backend -->|PACKAGED_BY| art_Dockerfile
 ```
 
 - `pages.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `d913f7ac-2f03-4bc6-a7dd-84eba91e4e1b` (code_module) --[BUILT_BY]--> `pull.yml#build` (ci_job)
-- `d913f7ac-2f03-4bc6-a7dd-84eba91e4e1b` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `6083eb63-c474-441c-8e83-34a5aac01f93` (code_module) --[BUILT_BY]--> `pull.yml#build` (ci_job)
+- `6083eb63-c474-441c-8e83-34a5aac01f93` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `open-telemetry` (code_module) --[PACKAGED_BY]--> `open-telemetry/docker-compose.yaml` (container)
 - `packages/app` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/backend` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

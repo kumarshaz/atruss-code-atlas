@@ -1,6 +1,6 @@
 {
   "repository": "TryGhost/SDK",
-  "sha": "19327d434a99d04676f4847928f95f200fabd20c",
+  "sha": "bfade0ce2913500fcff250239e05afe8acd6a749",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 220,
@@ -711,7 +711,7 @@
               "run": "python3 - <<'PYTHON'\nimport base64\nimport hashlib\nimport io\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport re\nimport sys\nimport tarfile\nfrom urllib.request import urlopen\n\nif sys.platform != 'linux' or platform.machine() != 'x86_64':\n    raise SystemExit('This publish job requires a Linux x64 runner')\nmanager = json.loads(Path('package.json').read_text())['packageManager']\nmatch = re.fullmatch(r'pnpm@(\\d+\\.\\d+\\.\\d+)\\+sha512\\.([a-f0-9]{128})', manager)\nif match is None:\n    raise SystemExit('Expected an exact SHA-512-pinned pnpm version')\nversion, wrapper_hash = match.groups()\n\ndef download(url):\n    with urlopen(url, timeout=60) as response:\n        return response.read()\n\nwrapper = download(f'https://registry.npmjs.org/pnpm/-/pnpm-{version}.tgz')\nif hashlib.sha512(wrapper).hexdigest() != wrapper_hash:\n    raise SystemExit('pnpm wrapper integrity mismatch')\ntoolchain_lock = Path('pnpm-lock.yaml').read_text().split('\\n---\\n', 1)[0]\nentry = re.search(\n    rf\"^  '@pnpm/exe\\.linux-x64@{re.escape(version)}':\\n\"\n    r'    resolution: \\{integrity: sha512-([A-Za-z0-9+/=]+)\\}$',\n    toolchain_lock, re.MULTILINE,\n)\nif entry is None:\n    raise SystemExit('Missing native pnpm integrity in the toolchain lock')\nnative = download(f'https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-{version}.tgz')\nif hashlib.sha512(native).digest() != base64.b64decode(entry.group(1), validate=True):\n    raise SystemExit('pnpm native integrity mismatch')\ntarget = Path(os.environ['RUNNER_TEMP']) / 'verified-pnpm'\ntarget.mkdir(exist_ok=True)\nwith tarfile.open(fileobj=io.BytesIO(native), mode='r:gz') as archive:\n    member = archive.getmember('package/pnpm')\n    if not member.isfile():\n        raise SystemExit('Expected a regular native pnpm executable')\n    (target / 'pnpm').write_bytes(archive.extractfile(member).read())\n(target / 'pnpm').chmod(0o755)\nwith open(os.environ['GITHUB_PATH'], 'a') as github_path:\n    github_path.write(f'{target}\\n')\nPYTHON\n"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": 26,
                 "registry-url": "https://registry.npmjs.org",
@@ -862,7 +862,7 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "env": {
                 "FORCE_COLOR": 0
               },
@@ -888,7 +888,7 @@
               }
             },
             {
-              "uses": "tryghost/actions/actions/slack-build@092d770ffc99d32483573e667d95bbd4e51ca04a",
+              "uses": "tryghost/actions/actions/slack-build@7175649ed4bc01320b1352fda84fbd3dcb263f8a",
               "if": "failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "${{ job.status }}"
@@ -997,7 +997,7 @@
   ],
   "architecture_components": [
     {
-      "name": "8f5a9c93-ac00-4b43-a38e-728f38e684a8",
+      "name": "927979c6-4ad0-420e-9a84-af00e27b3ac1",
       "type": "MODULE",
       "file": "package.json",
       "ecosystem": "react_ts_js",
@@ -1201,9 +1201,9 @@
     },
     {
       "name": "@nx/js",
-      "version": "24.0.7",
+      "version": "24.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40nx/js@24.0.7",
+      "purl": "pkg:npm/%40nx/js@24.1.0",
       "manifest_file": "package.json",
       "line": 30,
       "is_direct": true,
@@ -1279,9 +1279,9 @@
     },
     {
       "name": "globals",
-      "version": "17.14.0",
+      "version": "17.15.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/globals@17.14.0",
+      "purl": "pkg:npm/globals@17.15.0",
       "manifest_file": "package.json",
       "line": 36,
       "is_direct": true,
@@ -1305,9 +1305,9 @@
     },
     {
       "name": "nx",
-      "version": "24.0.7",
+      "version": "24.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/nx@24.0.7",
+      "purl": "pkg:npm/nx@24.1.0",
       "manifest_file": "package.json",
       "line": 38,
       "is_direct": true,
@@ -1396,9 +1396,9 @@
     },
     {
       "name": "axios",
-      "version": "1.21.1",
+      "version": "1.22.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/axios@1.21.1",
+      "purl": "pkg:npm/axios@1.22.0",
       "manifest_file": "packages/admin-api/package.json",
       "line": 35,
       "is_direct": true,
@@ -1656,9 +1656,9 @@
     },
     {
       "name": "@babel/core",
-      "version": "7.29.13",
+      "version": "7.29.17",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40babel/core@7.29.13",
+      "purl": "pkg:npm/%40babel/core@7.29.17",
       "manifest_file": "packages/content-api/package.json",
       "line": 37,
       "is_direct": true,
@@ -1682,9 +1682,9 @@
     },
     {
       "name": "@babel/preset-env",
-      "version": "7.29.14",
+      "version": "7.29.17",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40babel/preset-env@7.29.14",
+      "purl": "pkg:npm/%40babel/preset-env@7.29.17",
       "manifest_file": "packages/content-api/package.json",
       "line": 39,
       "is_direct": true,
@@ -1695,9 +1695,9 @@
     },
     {
       "name": "@rollup/plugin-babel",
-      "version": "7.1.0",
+      "version": "7.2.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40rollup/plugin-babel@7.1.0",
+      "purl": "pkg:npm/%40rollup/plugin-babel@7.2.0",
       "manifest_file": "packages/content-api/package.json",
       "line": 40,
       "is_direct": true,
@@ -1864,9 +1864,9 @@
     },
     {
       "name": "axios",
-      "version": "1.21.1",
+      "version": "1.22.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/axios@1.21.1",
+      "purl": "pkg:npm/axios@1.22.0",
       "manifest_file": "packages/content-api/package.json",
       "line": 55,
       "is_direct": true,
@@ -1968,9 +1968,9 @@
     },
     {
       "name": "@babel/cli",
-      "version": "7.29.7",
+      "version": "7.29.17",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40babel/cli@7.29.7",
+      "purl": "pkg:npm/%40babel/cli@7.29.17",
       "manifest_file": "packages/helpers-gatsby/package.json",
       "line": 28,
       "is_direct": true,
@@ -1981,9 +1981,9 @@
     },
     {
       "name": "@babel/core",
-      "version": "7.29.13",
+      "version": "7.29.17",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40babel/core@7.29.13",
+      "purl": "pkg:npm/%40babel/core@7.29.17",
       "manifest_file": "packages/helpers-gatsby/package.json",
       "line": 29,
       "is_direct": true,
@@ -1994,9 +1994,9 @@
     },
     {
       "name": "@babel/preset-env",
-      "version": "7.29.14",
+      "version": "7.29.17",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40babel/preset-env@7.29.14",
+      "purl": "pkg:npm/%40babel/preset-env@7.29.17",
       "manifest_file": "packages/helpers-gatsby/package.json",
       "line": 30,
       "is_direct": true,
@@ -2007,9 +2007,9 @@
     },
     {
       "name": "@babel/preset-react",
-      "version": "7.29.7",
+      "version": "7.29.17",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40babel/preset-react@7.29.7",
+      "purl": "pkg:npm/%40babel/preset-react@7.29.17",
       "manifest_file": "packages/helpers-gatsby/package.json",
       "line": 31,
       "is_direct": true,
@@ -2150,9 +2150,9 @@
     },
     {
       "name": "@babel/core",
-      "version": "7.29.13",
+      "version": "7.29.17",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40babel/core@7.29.13",
+      "purl": "pkg:npm/%40babel/core@7.29.17",
       "manifest_file": "packages/helpers/package.json",
       "line": 38,
       "is_direct": true,
@@ -2176,9 +2176,9 @@
     },
     {
       "name": "@rollup/plugin-babel",
-      "version": "7.1.0",
+      "version": "7.2.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40rollup/plugin-babel@7.1.0",
+      "purl": "pkg:npm/%40rollup/plugin-babel@7.2.0",
       "manifest_file": "packages/helpers/package.json",
       "line": 40,
       "is_direct": true,
@@ -2475,9 +2475,9 @@
     },
     {
       "name": "vite",
-      "version": "8.4.0",
+      "version": "8.4.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vite@8.4.0",
+      "purl": "pkg:npm/vite@8.4.1",
       "manifest_file": "packages/referrer-parser/package.json",
       "line": 57,
       "is_direct": true,
@@ -2540,9 +2540,9 @@
     },
     {
       "name": "nock",
-      "version": "15.0.6",
+      "version": "15.0.7",
       "ecosystem": "npm",
-      "purl": "pkg:npm/nock@15.0.6",
+      "purl": "pkg:npm/nock@15.0.7",
       "manifest_file": "packages/release-utils/package.json",
       "line": 31,
       "is_direct": true,
@@ -2592,9 +2592,9 @@
     },
     {
       "name": "axios",
-      "version": "1.21.1",
+      "version": "1.22.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/axios@1.21.1",
+      "purl": "pkg:npm/axios@1.22.0",
       "manifest_file": "packages/release-utils/package.json",
       "line": 37,
       "is_direct": true,
@@ -2709,9 +2709,9 @@
     },
     {
       "name": "glob",
-      "version": "14.0.6",
+      "version": "15.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/glob@14.0.6",
+      "purl": "pkg:npm/glob@15.0.0",
       "manifest_file": "packages/schema-org/package.json",
       "line": 36,
       "is_direct": true,
@@ -3021,9 +3021,9 @@
     },
     {
       "name": "@types/lodash",
-      "version": "4.17.27",
+      "version": "4.17.28",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/lodash@4.17.27",
+      "purl": "pkg:npm/%40types/lodash@4.17.28",
       "manifest_file": "packages/url-utils/package.json",
       "line": 30,
       "is_direct": true,

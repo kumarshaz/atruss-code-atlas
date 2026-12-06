@@ -1,12 +1,12 @@
 {
   "repository": "plausible/ch",
-  "sha": "b53f4b5f40d02fa79b9ab7f372b1dde095cd1927",
+  "sha": "1e1b03561bc402606770af632be733e7d1c05bce",
   "ecosystem": "Elixir",
   "metrics": {
-    "files_analyzed": 38,
-    "loc": 12526,
-    "sloc": 9805,
-    "component_count": 38,
+    "files_analyzed": 39,
+    "loc": 12893,
+    "sloc": 10115,
+    "component_count": 39,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 28,
+    "test_file_count": 29,
     "framework": "Elixir Mix",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -91,7 +91,7 @@
               "name": "Restore deps cache",
               "uses": "actions/cache@v6",
               "with": {
-                "path": "deps\n_build\n",
+                "path": "deps",
                 "key": "test-${{ steps.beam.outputs.elixir-version }}-${{ github.head_ref || github.ref }}-${{ hashFiles('**/mix.lock') }}",
                 "restore-keys": "test-${{ steps.beam.outputs.elixir-version }}-${{ github.head_ref || github.ref }}-\ntest-${{ steps.beam.outputs.elixir-version }}-refs/heads/master-\n"
               }
@@ -180,8 +180,8 @@
           "message": "Job 'test' step 12 uses unpinned action 'crate-ci/typos@master'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 104,
-          "end_line": 104,
+          "start_line": 103,
+          "end_line": 103,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -203,7 +203,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 12,
-          "end_line": 105,
+          "end_line": 104,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -335,6 +335,12 @@
       "line": 1
     },
     {
+      "name": "error_test",
+      "type": "module",
+      "file": "test/ch/error_test.exs",
+      "line": 1
+    },
+    {
       "name": "faults_test",
       "type": "module",
       "file": "test/ch/faults_test.exs",
@@ -456,10 +462,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 71.72,
-    "overall_grade": "C",
-    "technical_debt_score": 28.28,
-    "remediation_hours": 32.07,
+    "overall_score": 83.38,
+    "overall_grade": "B",
+    "technical_debt_score": 16.62,
+    "remediation_hours": 11.16,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -470,10 +476,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 0.0,
+        "score": 50.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=20, secrets=0, pipeline_security_findings=3"
+        "details": "vulnerabilities=2, secrets=0, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -491,10 +497,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 77.78,
-        "grade": "C",
+        "score": 88.89,
+        "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=9, outdated=0, vulnerable=4, has_lockfile=False"
+        "details": "dependencies=9, outdated=0, vulnerable=2, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -508,34 +514,16 @@
   "dependencies": [
     {
       "name": "mint",
-      "version": "1.8",
+      "version": "1.11",
       "ecosystem": "hex",
-      "purl": "pkg:hex/mint@1.8",
+      "purl": "pkg:hex/mint@1.11",
       "manifest_file": "mix.exs",
       "line": 39,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "EEF-CVE-2026-48861",
-        "EEF-CVE-2026-48862",
-        "EEF-CVE-2026-49753",
-        "EEF-CVE-2026-49754",
-        "EEF-CVE-2026-56810",
-        "EEF-CVE-2026-58229",
-        "EEF-CVE-2026-59246",
-        "EEF-CVE-2026-59249",
-        "EEF-CVE-2026-82672",
-        "EEF-CVE-2026-82728",
-        "EEF-CVE-2026-91043",
-        "EEF-CVE-2026-92103",
-        "EEF-CVE-2026-94194",
-        "GHSA-2p26-p43x-fhp8",
-        "GHSA-2pg6-44cx-c49v",
-        "GHSA-g586-ccqf-7x4r",
-        "GHSA-mjqx-c6f6-7rc2"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "db_connection",
@@ -582,18 +570,16 @@
     },
     {
       "name": "ecto",
-      "version": "3.14.0",
+      "version": "3.15.0",
       "ecosystem": "hex",
-      "purl": "pkg:hex/ecto@3.14.0",
+      "purl": "pkg:hex/ecto@3.15.0",
       "manifest_file": "mix.exs",
       "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "EEF-CVE-2026-118391"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "dialyxir",
@@ -650,227 +636,6 @@
   ],
   "vulnerabilities": [
     {
-      "id": "EEF-CVE-2026-48861",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-48862",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-49753",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-49754",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-56810",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-58229",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-59246",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-59249",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-82672",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-82728",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-91043",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-92103",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "EEF-CVE-2026-94194",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "GHSA-2p26-p43x-fhp8",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "GHSA-2pg6-44cx-c49v",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "GHSA-g586-ccqf-7x4r",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
-      "id": "GHSA-mjqx-c6f6-7rc2",
-      "package": "mint",
-      "purl": "pkg:hex/mint@1.8",
-      "installed_version": "1.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 39
-    },
-    {
       "id": "EEF-CVE-2026-133555",
       "package": "db_connection",
       "purl": "pkg:hex/db_connection@2.10.1",
@@ -895,26 +660,13 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
       "line": 42
-    },
-    {
-      "id": "EEF-CVE-2026-118391",
-      "package": "ecto",
-      "purl": "pkg:hex/ecto@3.14.0",
-      "installed_version": "3.14.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "mix.exs",
-      "line": 43
     }
   ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "548bf20f-2351-4bbc-b927-c4a96b123165",
+      "source": "83ada628-9219-4767-b488-e8169f041b2a",
       "source_type": "code_module",
       "target": "ci.yml#test",
       "target_type": "ci_job",

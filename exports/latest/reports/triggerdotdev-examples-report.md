@@ -132,7 +132,7 @@ graph TD;
 
 - **Overall Grade**: `F` (42.97/100)
 - **Technical Debt Score**: 57.03
-- **Estimated Remediation Effort**: 3969.72h
+- **Estimated Remediation Effort**: 4562.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -140,7 +140,7 @@ graph TD;
 | Dependency Health | `A` | 95.50 | 0.15 | dependencies=19151, outdated=0, vulnerable=1722, has_lockfile=True |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=3.48, max_cognitive=72, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=3936, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=4529, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -151,7 +151,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 19151 | **Vulnerabilities**: 3936 | **Secrets**: 0
+- **Dependencies Parsed**: 19151 | **Vulnerabilities**: 4529 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.24.0` (fixed: `none`, UNREACHABLE_DORMANT)

@@ -813,10 +813,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 70.66,
-    "overall_grade": "C",
-    "technical_debt_score": 29.34,
-    "remediation_hours": 43.03,
+    "overall_score": 65.63,
+    "overall_grade": "D",
+    "technical_debt_score": 34.37,
+    "remediation_hours": 51.29,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -827,10 +827,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 25.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=9, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=16, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -848,10 +848,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.38,
+        "score": 99.21,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=568, outdated=0, vulnerable=7, has_lockfile=True"
+        "details": "dependencies=568, outdated=0, vulnerable=9, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4648,7 +4648,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "debug",
@@ -5026,7 +5030,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g"
       ]
     },
     {
@@ -6694,6 +6699,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -7622,7 +7628,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ]
     },
     {
       "name": "minimatch",
@@ -7986,7 +7994,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr"
+      ]
     },
     {
       "name": "y18n",
@@ -8303,7 +8313,59 @@
       "line": 4156
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4455
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4455
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4455
+    },
+    {
       "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@10.5.0",
+      "installed_version": "10.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4793
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@10.5.0",
       "installed_version": "10.5.0",
@@ -8327,6 +8389,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 6531
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 6668
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -8379,6 +8454,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 7534
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@7.2.3",
+      "installed_version": "7.2.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7545
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.21.3",
+      "installed_version": "8.21.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7945
     }
   ],
   "secrets": [],
@@ -8399,7 +8500,7 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "c4e0af51-a0c4-4ebd-b5cd-a0617b2ce0d6",
+      "source": "af882cc2-e209-491c-8c68-309ec9b3f302",
       "source_type": "code_module",
       "target": "ci.yml#checks",
       "target_type": "ci_job",

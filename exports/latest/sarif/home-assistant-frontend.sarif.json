@@ -136,7 +136,34 @@
                 },
                 "region": {
                   "startLine": 27,
-                  "endLine": 42
+                  "endLine": 43
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/actionlint.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "endLine": 61
                 }
               }
             }
@@ -1243,7 +1270,7 @@
                 },
                 "region": {
                   "startLine": 20,
-                  "endLine": 50
+                  "endLine": 52
                 }
               }
             }
@@ -1826,33 +1853,6 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'triage' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/labeler.yaml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11,
-                  "endLine": 38
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "home-assistant/frontend",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
             "text": "Job 'lock' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -1982,33 +1982,6 @@
             "category": "pipeline",
             "repository": "home-assistant/frontend",
             "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'check' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/pull-request-standards.yaml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 20,
-                  "endLine": 38
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "home-assistant/frontend",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -4454,7 +4427,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (80.23) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (80.09) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

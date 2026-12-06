@@ -1,26 +1,26 @@
 {
   "repository": "zulip/zulipbot",
-  "sha": "abb73df186108c71b457d2a7216dce488179df6a",
+  "sha": "879b79e0f9ebc2a17898c7d162dec96fcd986b41",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 38,
-    "loc": 4576,
-    "sloc": 3802,
+    "loc": 4872,
+    "sloc": 4052,
     "component_count": 2,
-    "avg_cyclomatic_complexity": 3.85,
+    "avg_cyclomatic_complexity": 3.77,
     "max_cyclomatic_complexity": 19,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.43,
-    "max_cognitive_complexity": 26,
-    "duplication_pct": 75.95,
+    "avg_cognitive_complexity": 3.29,
+    "max_cognitive_complexity": 27,
+    "duplication_pct": 76.99,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
       {
         "file": "src/events/activity.ts",
-        "loc": 214,
-        "cyclomatic": 32,
-        "cognitive": 47
+        "loc": 237,
+        "cyclomatic": 36,
+        "cognitive": 51
       },
       {
         "file": "src/commands/claim.ts",
@@ -83,12 +83,6 @@
         "cognitive": 12
       },
       {
-        "file": "src/structures/template.ts",
-        "loc": 80,
-        "cyclomatic": 9,
-        "cognitive": 11
-      },
-      {
         "file": "src/commands/remove.ts",
         "loc": 68,
         "cyclomatic": 10,
@@ -116,6 +110,12 @@
         "file": "src/events/member.ts",
         "loc": 52,
         "cyclomatic": 7,
+        "cognitive": 5
+      },
+      {
+        "file": "src/structures/template.ts",
+        "loc": 84,
+        "cyclomatic": 6,
         "cognitive": 5
       },
       {
@@ -149,14 +149,14 @@
         "cognitive": 0
       },
       {
-        "file": "test/unit/commands/claim.ts",
-        "loc": 410,
+        "file": "test/unit/events/activity.ts",
+        "loc": 511,
         "cyclomatic": 1,
         "cognitive": 0
       },
       {
-        "file": "test/unit/events/activity.ts",
-        "loc": 273,
+        "file": "test/unit/commands/claim.ts",
+        "loc": 410,
         "cyclomatic": 1,
         "cognitive": 0
       },
@@ -575,6 +575,11 @@
       },
       {
         "source_file": "src/events/activity.ts",
+        "target_symbol": "matches",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/events/activity.ts",
         "target_symbol": "parse",
         "confidence": 0.8
       },
@@ -662,11 +667,6 @@
         "source_file": "src/events/member.ts",
         "target_symbol": "Bot",
         "confidence": 1.0
-      },
-      {
-        "source_file": "src/events/member.ts",
-        "target_symbol": "EmitterWebhookEvent",
-        "confidence": 0.5
       }
     ],
     "test_file_count": 12,
@@ -916,17 +916,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 75.12,
+    "overall_score": 74.21,
     "overall_grade": "C",
-    "technical_debt_score": 24.88,
-    "remediation_hours": 29.91,
+    "technical_debt_score": 25.79,
+    "remediation_hours": 31.85,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 65.6,
+        "score": 65.92,
         "grade": "D",
         "weight": 0.2,
-        "details": "avg_cc=3.85, max_cc=19, duplication=75.95%, dead_code=0"
+        "details": "avg_cc=3.77, max_cc=19, duplication=76.99%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -937,10 +937,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 79.0,
+        "score": 72.5,
         "grade": "C",
         "weight": 0.15,
-        "details": "avg_cognitive=3.43, max_cognitive=26, fitness_violations=2, oversized_files=0"
+        "details": "avg_cognitive=3.29, max_cognitive=27, fitness_violations=2, oversized_files=1"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1234,7 +1234,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (75.95) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (76.99) exceeds policy threshold (15.0).",
       "source_component": "src/events/activity.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -1247,7 +1247,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (26.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (27.0) exceeds policy threshold (25.0).",
       "source_component": "src/events/activity.ts",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -1259,14 +1259,14 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "20705975-f06f-4997-94bb-fdb5ae79efe2",
+      "source": "0da77766-881b-47ad-97f4-42b44f940dfe",
       "source_type": "code_module",
       "target": "node.js.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "20705975-f06f-4997-94bb-fdb5ae79efe2",
+      "source": "0da77766-881b-47ad-97f4-42b44f940dfe",
       "source_type": "code_module",
       "target": "zizmor.yml#zizmor",
       "target_type": "ci_job",

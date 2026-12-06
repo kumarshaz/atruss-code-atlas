@@ -1,18 +1,18 @@
 {
   "repository": "supabase/etl",
-  "sha": "c4fc565255605c6a81538e3c93e316f59d833be4",
+  "sha": "76782a9399ee4345783a4cc60dc390ce1d1dee28",
   "ecosystem": "Rust",
   "metrics": {
-    "files_analyzed": 436,
-    "loc": 214381,
-    "sloc": 162678,
+    "files_analyzed": 438,
+    "loc": 215907,
+    "sloc": 163902,
     "component_count": 270,
     "avg_cyclomatic_complexity": 3.38,
     "max_cyclomatic_complexity": 60,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.58,
     "max_cognitive_complexity": 44,
-    "duplication_pct": 0.77,
+    "duplication_pct": 0.76,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -669,7 +669,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 81,
+    "test_file_count": 83,
     "framework": "Axum / Actix / Rocket",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -1635,8 +1635,16 @@
               "run": "bash \"$ETL_WORKSPACE/scripts/network-tests/run.sh\" test"
             },
             {
+              "name": "Test WAL TLS negotiation and classical reconnect",
+              "run": "bash \"$ETL_WORKSPACE/scripts/network-tests/run.sh\" wal-tls"
+            },
+            {
               "name": "Test fallback with IPv4 ordered first",
               "run": "bash \"$ETL_WORKSPACE/scripts/network-tests/run.sh\" ipv4-first"
+            },
+            {
+              "name": "Exercise SQLx hybrid and classical TLS",
+              "run": "bash \"$ETL_WORKSPACE/scripts/network-tests/run.sh\" sqlx-tls"
             },
             {
               "name": "Stop the isolated network fixture",
@@ -1784,7 +1792,7 @@
           "id": "hostname-connections",
           "name": "Hostname connections",
           "runner": "ubuntu-24.04",
-          "steps_count": 6,
+          "steps_count": 8,
           "needs": [],
           "environment": null
         },
@@ -4618,6 +4626,12 @@
       "line": 1
     },
     {
+      "name": "source_relay",
+      "type": "module",
+      "file": "crates/etl/src/test_utils/source_relay.rs",
+      "line": 1
+    },
+    {
       "name": "store",
       "type": "module",
       "file": "crates/etl/src/test_utils/store.rs",
@@ -5446,12 +5460,6 @@
       "line": 1
     },
     {
-      "name": "mod",
-      "type": "module",
-      "file": "crates/etl-destinations/tests/bigquery/mod.rs",
-      "line": 1
-    },
-    {
       "name": "docker-compose-multigres",
       "type": "module",
       "file": "scripts/docker/docker-compose-multigres.yaml",
@@ -5589,24 +5597,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 48.23,
+    "overall_score": 48.22,
     "overall_grade": "F",
-    "technical_debt_score": 51.77,
-    "remediation_hours": 372.6,
+    "technical_debt_score": 51.78,
+    "remediation_hours": 378.6,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 72.33,
+        "score": 72.34,
         "grade": "C",
         "weight": 0.2,
-        "details": "avg_cc=3.38, max_cc=60, duplication=0.77%, dead_code=0"
+        "details": "avg_cc=3.38, max_cc=60, duplication=0.76%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=308, secrets=4, pipeline_security_findings=11"
+        "details": "vulnerabilities=314, secrets=4, pipeline_security_findings=11"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -5624,10 +5632,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.1,
+        "score": 96.99,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1675, outdated=0, vulnerable=97, has_lockfile=True"
+        "details": "dependencies=1675, outdated=0, vulnerable=101, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -19785,7 +19793,9 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-3924-r96c-gp9w"
+      ]
     },
     {
       "name": "semver",
@@ -21046,7 +21056,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "csstype",
@@ -21826,7 +21840,10 @@
       "license": "(MPL-2.0 OR Apache-2.0)",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-hrxw-jjj6-2g2j",
+        "GHSA-qm7q-q8h9-jg8q"
+      ]
     },
     {
       "name": "dunder-proto",
@@ -31800,6 +31817,84 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/xtask/Cargo.toml",
       "line": 23
+    },
+    {
+      "id": "GHSA-3924-r96c-gp9w",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@11.0.8",
+      "installed_version": "11.0.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "site/package-lock.json",
+      "line": 3091
+    },
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "site/package-lock.json",
+      "line": 4385
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "site/package-lock.json",
+      "line": 4385
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "site/package-lock.json",
+      "line": 4385
+    },
+    {
+      "id": "GHSA-hrxw-jjj6-2g2j",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.4.17",
+      "installed_version": "3.4.17",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "site/package-lock.json",
+      "line": 5106
+    },
+    {
+      "id": "GHSA-qm7q-q8h9-jg8q",
+      "package": "dompurify",
+      "purl": "pkg:npm/dompurify@3.4.17",
+      "installed_version": "3.4.17",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "site/package-lock.json",
+      "line": 5106
     }
   ],
   "secrets": [

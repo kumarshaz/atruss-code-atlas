@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for open-runtimes/open-runtimes
 # Repository Architecture Analysis: open-runtimes/open-runtimes
 
 ## Metadata
-- **SHA**: `423f19d81568a94bd4400f7cbc22df36d5813c16`
+- **SHA**: `456def570b9346d58d5357f352470d2011891759`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for open-runtimes/open-runtimes
 - **component_count**: 102
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 65.41
+- **duplication_pct**: 65.42
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 265
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 17544
+- **loc**: 17573
 - **max_cognitive_complexity**: 103
 - **max_cyclomatic_complexity**: 69
-- **sloc**: 14557
+- **sloc**: 14577
 - **test_file_count**: 445
 
 # Architecture: open-runtimes/open-runtimes
 
 ## Context
 - **Repository**: `open-runtimes/open-runtimes`
-- **SHA**: `423f19d81568a94bd4400f7cbc22df36d5813c16`
+- **SHA**: `456def570b9346d58d5357f352470d2011891759`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -151,28 +151,28 @@ Showing top 60 representative components out of 102 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.22/100)
-- **Technical Debt Score**: 51.78
-- **Estimated Remediation Effort**: 3240.03h
+- **Overall Grade**: `F` (48.21/100)
+- **Technical Debt Score**: 51.79
+- **Estimated Remediation Effort**: 3452.03h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 31.20 | 0.20 | avg_cc=6.70, max_cc=69, duplication=65.41%, dead_code=2 |
-| Dependency Health | `A` | 96.12 | 0.15 | dependencies=7302, outdated=0, vulnerable=566, has_lockfile=True |
+| Code Quality | `F` | 31.20 | 0.20 | avg_cc=6.70, max_cc=69, duplication=65.42%, dead_code=2 |
+| Dependency Health | `A` | 96.04 | 0.15 | dependencies=7302, outdated=0, vulnerable=579, has_lockfile=True |
 | Maintainability | `F` | 47.77 | 0.15 | avg_cognitive=6.41, max_cognitive=103, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `D` | 66.00 | 0.15 | workflows=3, operational_antipatterns=10, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=3192, secrets=0, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3404, secrets=0, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (65.41) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (65.42) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (103.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (69.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 7302 | **Vulnerabilities**: 3192 | **Secrets**: 0
+- **Dependencies Parsed**: 7302 | **Vulnerabilities**: 3404 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.15.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -260,7 +260,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__github_workflows_version_audit[".github/workflows/version-audit"]:::atlasCategory
-        mod_f40fec78_ceb3_4aec_844c_f19a01294f91["f40fec78-ceb3-4aec-844c-f19a01294f91"]:::atlasCategory
+        mod_3e7790ad_f341_4ab0_b4f6_e33423ca0ba7["3e7790ad-f341-4ab0-b4f6-e33423ca0ba7"]:::atlasCategory
         mod_runtimes_bun["runtimes/bun"]:::atlasCategory
         mod_runtimes_bun_versions_latest["runtimes/bun/versions/latest"]:::atlasCategory
         mod_runtimes_cpp["runtimes/cpp"]:::atlasCategory
@@ -330,7 +330,7 @@ flowchart LR
         job_version_audit_yml_analyze_runtimes["version-audit.yml#analyze-runtimes"]:::atlasJob
     end
     mod__github_workflows_version_audit -->|BUILT_BY| job_version_audit_yml_analyze_runtimes
-    mod_f40fec78_ceb3_4aec_844c_f19a01294f91 -->|BUILT_BY| job_test_yaml_open_runtimes
+    mod_3e7790ad_f341_4ab0_b4f6_e33423ca0ba7 -->|BUILT_BY| job_test_yaml_open_runtimes
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_bun_Dockerfile
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_cpp_Dockerfile
     mod_runtimes_bun -->|PACKAGED_BY| art_runtimes_dart_Dockerfile
@@ -444,7 +444,7 @@ flowchart LR
 ```
 
 - `.github/workflows/version-audit` (code_module) --[BUILT_BY]--> `version-audit.yml#analyze-runtimes` (ci_job)
-- `f40fec78-ceb3-4aec-844c-f19a01294f91` (code_module) --[BUILT_BY]--> `test.yaml#open-runtimes` (ci_job)
+- `3e7790ad-f341-4ab0-b4f6-e33423ca0ba7` (code_module) --[BUILT_BY]--> `test.yaml#open-runtimes` (ci_job)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/bun/Dockerfile` (container)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/cpp/Dockerfile` (container)
 - `runtimes/bun` (code_module) --[PACKAGED_BY]--> `runtimes/dart/Dockerfile` (container)

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/loki
 # Repository Architecture Analysis: grafana/loki
 
 ## Metadata
-- **SHA**: `08d643947d05b3846586fe0675682097a2bc715e`
+- **SHA**: `9e3d262576e700b66a4e4c9147b68c81834c176c`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/loki
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 2658
+- **files_analyzed**: 2681
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 829249
+- **loc**: 839729
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 677639
-- **test_file_count**: 1126
+- **sloc**: 685467
+- **test_file_count**: 1141
 
 # Architecture: grafana/loki
 
 ## Context
 - **Repository**: `grafana/loki`
-- **SHA**: `08d643947d05b3846586fe0675682097a2bc715e`
+- **SHA**: `9e3d262576e700b66a4e4c9147b68c81834c176c`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -201,7 +201,7 @@ Showing top 60 representative components out of 270 across 4 module group(s):
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/sources/configure/examples/thanos-storage-configs.md:63` (`"private_key_id": "abcd***REDACTED***",`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/sources/configure/examples/thanos-storage-configs.md:64` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[HIGH] `ATRUSS-SEC-005`** at `docs/sources/setup/install/helm/reference.md:1406` (`... "test-user-2"&lt;br&gt; passwordHash: "$2y$***REDACTED***" # NGINX: generated using `htpasswd -nb...`)
+- **[HIGH] `ATRUSS-SEC-005`** at `docs/sources/setup/install/helm/reference.md:1621` (`... "test-user-2"&lt;br&gt; passwordHash: "$2y$***REDACTED***" # NGINX: generated using `htpasswd -nb...`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/sources/setup/install/tanka.md:71` (`htpasswd_contents: 'loki***REDACTED***',`)
 
 ### Inventory Sample
@@ -211,8 +211,8 @@ Showing top 60 representative components out of 270 across 4 module group(s):
 - `fluentd` `1.19.3` (gem, `clients/cmd/fluentd/docker/Gemfile`)
 - `logstash-core` `*` (gem, `clients/cmd/logstash/Gemfile`)
 - `logstash-core-plugin-api` `*` (gem, `clients/cmd/logstash/Gemfile`)
-- `webmock` `3.8` (gem, `clients/cmd/logstash/Gemfile`)
-- `cloud.google.com/go/storage` `1.71.0` (golang, `go.mod`)
+- `webmock` `4.0` (gem, `clients/cmd/logstash/Gemfile`)
+- `cloud.google.com/go/storage` `1.71.1` (golang, `go.mod`)
 - `dario.cat/mergo` `1.0.2` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.24.0` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/azidentity` `1.15.0` (golang, `go.mod`)
@@ -227,14 +227,14 @@ Showing top 60 representative components out of 270 across 4 module group(s):
 - `github.com/Workiva/go-datastructures` `1.1.8` (golang, `go.mod`)
 - `github.com/alecthomas/chroma/v2` `2.27.0` (golang, `go.mod`)
 - `github.com/alecthomas/kingpin/v2` `2.4.0` (golang, `go.mod`)
-- `github.com/alicebob/miniredis/v2` `2.40.0` (golang, `go.mod`)
+- `github.com/alicebob/miniredis/v2` `2.41.0` (golang, `go.mod`)
 - `github.com/aliyun/aliyun-oss-go-sdk` `3.0.2+incompatible` (golang, `go.mod`)
 - `github.com/aliyun/credentials-go` `1.4.14` (golang, `go.mod`)
 - `github.com/apache/arrow-go/v18` `18.9.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2` `1.48.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.21` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.3` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/s3` `1.116.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2` `1.49.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.25` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.7` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/s3` `1.117.1` (golang, `go.mod`)
 - ... (+367 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
@@ -247,7 +247,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_1039162b_5a72_482b_9564_0b9fd9d4e890["1039162b-5a72-482b-9564-0b9fd9d4e890"]:::atlasCategory
+        mod_8640e5ec_dbea_4608_89f8_0824ef596bb8["8640e5ec-dbea-4608-89f8-0824ef596bb8"]:::atlasCategory
         mod_clients_cmd_docker_driver["clients/cmd/docker-driver"]:::atlasCategory
         mod_clients_cmd_fluent_bit["clients/cmd/fluent-bit"]:::atlasCategory
         mod_clients_cmd_fluentd["clients/cmd/fluentd"]:::atlasCategory
@@ -332,8 +332,8 @@ flowchart LR
     job_helm_diff_ci_yml_helm_diff -->|DEPLOYS_TO| env_azure
     job_helm_diff_ci_yml_helm_diff -->|DEPLOYS_TO| env_kubernetes
     job_helm_diff_ci_yml_summary_diff_outputs -->|DEPLOYS_TO| env_kubernetes
-    mod_1039162b_5a72_482b_9564_0b9fd9d4e890 -->|BUILT_BY| job_querytee_images_yml_loki_query_tee_image
-    mod_1039162b_5a72_482b_9564_0b9fd9d4e890 -->|PACKAGED_BY| art_tools_dev_loki_tsdb_storage_s3_docker_compose_yml
+    mod_8640e5ec_dbea_4608_89f8_0824ef596bb8 -->|BUILT_BY| job_querytee_images_yml_loki_query_tee_image
+    mod_8640e5ec_dbea_4608_89f8_0824ef596bb8 -->|PACKAGED_BY| art_tools_dev_loki_tsdb_storage_s3_docker_compose_yml
     mod_clients_cmd_docker_driver -->|PACKAGED_BY| art_clients_cmd_docker_driver_Dockerfile
     mod_clients_cmd_docker_driver -->|PACKAGED_BY| art_clients_cmd_docker_driver_docker_compose_yaml
     mod_clients_cmd_fluent_bit -->|PACKAGED_BY| art_clients_cmd_fluent_bit_Dockerfile
@@ -510,8 +510,8 @@ flowchart LR
 - `helm-diff-ci.yml#helm-diff` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `helm-diff-ci.yml#helm-diff` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `helm-diff-ci.yml#summary-diff-outputs` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `1039162b-5a72-482b-9564-0b9fd9d4e890` (code_module) --[BUILT_BY]--> `querytee-images.yml#loki-query-tee-image` (ci_job)
-- `1039162b-5a72-482b-9564-0b9fd9d4e890` (code_module) --[PACKAGED_BY]--> `tools/dev/loki-tsdb-storage-s3/docker-compose.yml` (container)
+- `8640e5ec-dbea-4608-89f8-0824ef596bb8` (code_module) --[BUILT_BY]--> `querytee-images.yml#loki-query-tee-image` (ci_job)
+- `8640e5ec-dbea-4608-89f8-0824ef596bb8` (code_module) --[PACKAGED_BY]--> `tools/dev/loki-tsdb-storage-s3/docker-compose.yml` (container)
 - `clients/cmd/docker-driver` (code_module) --[PACKAGED_BY]--> `clients/cmd/docker-driver/Dockerfile` (container)
 - `clients/cmd/docker-driver` (code_module) --[PACKAGED_BY]--> `clients/cmd/docker-driver/docker-compose.yaml` (container)
 - `clients/cmd/fluent-bit` (code_module) --[PACKAGED_BY]--> `clients/cmd/fluent-bit/Dockerfile` (container)

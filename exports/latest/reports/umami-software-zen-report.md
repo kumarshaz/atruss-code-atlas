@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for umami-software/zen
 # Repository Architecture Analysis: umami-software/zen
 
 ## Metadata
-- **SHA**: `05a14e0ab56865bbdb625f7fd20fe578733f17e7`
+- **SHA**: `2fa2d543e228c458e547dc5de9d713e7db609069`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.97
-- **avg_cyclomatic_complexity**: 2.58
-- **component_count**: 154
+- **avg_cognitive_complexity**: 2.03
+- **avg_cyclomatic_complexity**: 2.61
+- **component_count**: 155
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 76.51
+- **duplication_pct**: 76.1
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 189
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 21073
+- **loc**: 21324
 - **max_cognitive_complexity**: 88
 - **max_cyclomatic_complexity**: 50
-- **sloc**: 18921
+- **sloc**: 19112
 
 # Architecture: umami-software/zen
 
 ## Context
 - **Repository**: `umami-software/zen`
-- **SHA**: `05a14e0ab56865bbdb625f7fd20fe578733f17e7`
+- **SHA**: `2fa2d543e228c458e547dc5de9d713e7db609069`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -48,7 +48,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["umami-software/zen (154 components)"]):::atlasRoot
+    repo_root(["umami-software/zen (155 components)"]):::atlasRoot
     subgraph sg_dir_0_packages["packages (91)"]
       direction TB
       dir_0_packages["packages (91)"]:::atlasCategory
@@ -60,10 +60,10 @@ graph TD;
       dir_0_packages --> sub_0_2_react_zen
     end
     repo_root --> dir_0_packages
-    subgraph sg_dir_1_apps["apps (62)"]
+    subgraph sg_dir_1_apps["apps (63)"]
       direction TB
-      dir_1_apps["apps (62)"]:::atlasCategory
-      sub_1_0_docs_app["docs/app (59)"]:::atlasWorkflow
+      dir_1_apps["apps (63)"]:::atlasCategory
+      sub_1_0_docs_app["docs/app (60)"]:::atlasWorkflow
       dir_1_apps --> sub_1_0_docs_app
       sub_1_1_docs_content["docs/content (2)"]:::atlasWorkflow
       dir_1_apps --> sub_1_1_docs_content
@@ -80,10 +80,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 154 across 3 module group(s):
+Showing top 60 representative components out of 155 across 3 module group(s):
 
 - **Module `packages`** (91 components — UI_COMPONENT: 90, MODULE: 1)
-- **Module `apps`** (62 components — UI_COMPONENT: 61, MODULE: 1)
+- **Module `apps`** (63 components — UI_COMPONENT: 62, MODULE: 1)
 - **Module `(root)`** (1 components — MODULE: 1)
 
 - **Dots** (`packages/react-zen/src/components/Dots.tsx`): UI_COMPONENT (deps: Box, ExampleBox, Row)
@@ -149,22 +149,22 @@ Showing top 60 representative components out of 154 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (42.27/100)
-- **Technical Debt Score**: 57.73
-- **Estimated Remediation Effort**: 114.73h
+- **Overall Grade**: `F` (42.26/100)
+- **Technical Debt Score**: 57.74
+- **Estimated Remediation Effort**: 123.66h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 50.00 | 0.20 | avg_cc=2.58, max_cc=50, duplication=76.51%, dead_code=0 |
-| Dependency Health | `A` | 98.12 | 0.15 | dependencies=1009, outdated=0, vulnerable=38, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.97, max_cognitive=88, fitness_violations=3, oversized_files=5 |
+| Code Quality | `F` | 50.00 | 0.20 | avg_cc=2.61, max_cc=50, duplication=76.10%, dead_code=0 |
+| Dependency Health | `A` | 98.07 | 0.15 | dependencies=1009, outdated=0, vulnerable=39, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.03, max_cognitive=88, fitness_violations=3, oversized_files=5 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=73, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=82, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (76.51) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (76.1) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (88.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (50.0) exceeds policy threshold (20.0).
 
@@ -174,7 +174,7 @@ Showing top 60 representative components out of 154 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1009 | **Vulnerabilities**: 73 | **Secrets**: 0
+- **Dependencies Parsed**: 1009 | **Vulnerabilities**: 82 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.47` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -185,6 +185,7 @@ Showing top 60 representative components out of 154 across 3 module group(s):
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `3.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -215,8 +216,7 @@ Showing top 60 representative components out of 154 across 3 module group(s):
 - **[MEDIUM] `GHSA-9j65-hcg3-gc64`** `toml` `3.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9qmh-m7c6-f92p`** `toml` `3.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-f23m-r3pf-42rh`** `lodash-es` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@base-ui/react` `1.8.0` (npm, `packages/react-zen/package.json`)

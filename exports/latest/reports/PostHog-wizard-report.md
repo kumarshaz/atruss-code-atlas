@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/wizard
 # Repository Architecture Analysis: PostHog/wizard
 
 ## Metadata
-- **SHA**: `ae3685bc72782495854d184f188d63ac36adb674`
+- **SHA**: `97b44e288654f998c900b07828ee236475ebf0d6`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.17
-- **avg_cyclomatic_complexity**: 3.26
-- **component_count**: 362
+- **avg_cognitive_complexity**: 2.2
+- **avg_cyclomatic_complexity**: 3.29
+- **component_count**: 366
 - **dead_code_count**: 9
 - **dead_code_symbols**: 9 entry(ies)
-- **duplication_pct**: 84.09
+- **duplication_pct**: 84.12
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1201
+- **files_analyzed**: 1213
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 191755
-- **max_cognitive_complexity**: 228
-- **max_cyclomatic_complexity**: 150
-- **sloc**: 156005
-- **test_file_count**: 444
+- **loc**: 196255
+- **max_cognitive_complexity**: 241
+- **max_cyclomatic_complexity**: 157
+- **sloc**: 160010
+- **test_file_count**: 451
 
 # Architecture: PostHog/wizard
 
 ## Context
 - **Repository**: `PostHog/wizard`
-- **SHA**: `ae3685bc72782495854d184f188d63ac36adb674`
+- **SHA**: `97b44e288654f998c900b07828ee236475ebf0d6`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,15 +49,15 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/wizard (362 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (293)"]
+    repo_root(["PostHog/wizard (366 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (297)"]
       direction TB
-      dir_0_src["src (293)"]:::atlasCategory
-      sub_0_0_tui["tui (180)"]:::atlasWorkflow
+      dir_0_src["src (297)"]:::atlasCategory
+      sub_0_0_tui["tui (177)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_tui
-      sub_0_1_shared["shared (74)"]:::atlasWorkflow
+      sub_0_1_shared["shared (78)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_shared
-      sub_0_2_services["services (20)"]:::atlasWorkflow
+      sub_0_2_services["services (23)"]:::atlasWorkflow
       dir_0_src --> sub_0_2_services
       sub_0_more["+2 more submodules (19)"]:::atlasMore
       dir_0_src --> sub_0_more
@@ -76,25 +76,28 @@ graph TD;
     repo_root --> dir_2___mocks__
     dir_3__root_["(root) (1)"]:::atlasCategory
     repo_root --> dir_3__root_
+    sub_0_2_services -.->|"24 deps"| sub_0_more
     sub_0_0_tui -.->|"1 dep"| sub_0_2_services
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 362 across 4 module group(s):
+Showing top 60 representative components out of 366 across 4 module group(s):
 
-- **Module `src`** (293 components — UI_COMPONENT: 277, SERVICE: 15, MODULE: 1)
+- **Module `src`** (297 components — UI_COMPONENT: 280, SERVICE: 16, MODULE: 1)
 - **Module `e2e-tests`** (62 components — UI_COMPONENT: 50, MODULE: 11, API_ROUTE: 1)
 - **Module `__mocks__`** (6 components — UI_COMPONENT: 6)
 - **Module `(root)`** (1 components — MODULE: 1)
 
+- **TRAITS** (`src/services/project-discovery/traits/registry.ts`): UI_COMPONENT (deps: AUTOMATABLE_VARIANTS, FRAMEWORK_REGISTRY, GO_SDK_MODULE, MANUAL_SDK_INSTALL, MANUAL_SDK_VARIANTS, POSTHOG_SDK (+5 more))
+- **TRAIT_NAMES** (`src/services/project-discovery/traits/registry.ts`): UI_COMPONENT (deps: AUTOMATABLE_VARIANTS, FRAMEWORK_REGISTRY, GO_SDK_MODULE, MANUAL_SDK_INSTALL, MANUAL_SDK_VARIANTS, POSTHOG_SDK (+5 more))
+- **VERSIONED_SDK_SKILLS_ENABLED_KEY** (`src/services/project-discovery/traits/registry.ts`): UI_COMPONENT (deps: AUTOMATABLE_VARIANTS, FRAMEWORK_REGISTRY, GO_SDK_MODULE, MANUAL_SDK_INSTALL, MANUAL_SDK_VARIANTS, POSTHOG_SDK (+5 more))
 - **PhaseVisual** (`src/tui/components/PhaseVisuals.tsx`): UI_COMPONENT (deps: CrateStack, DashboardGrid, DiffCascade, LibraryShelf, MATRIX_FADE, MatrixRain (+2 more))
 - **VisualizerTab** (`src/tui/components/PhaseVisuals.tsx`): UI_COMPONENT (deps: CrateStack, DashboardGrid, DiffCascade, LibraryShelf, MATRIX_FADE, MatrixRain (+2 more))
 - **FRAMEWORK_REGISTRY** (`src/services/frameworks/registry.ts`): UI_COMPONENT (deps: REACT_NATIVE_AGENT_CONFIG, REACT_ROUTER_AGENT_CONFIG, TANSTACK_ROUTER_AGENT_CONFIG, TANSTACK_START_AGENT_CONFIG)
 - **NOT_A_TARGET** (`src/services/detection/decisions/questions.ts`): UI_COMPONENT (deps: DECISIONS_ACCEPT_PROBABILITY, DECISIONS_AGREE_PROBABILITY, FRAMEWORK_CHOICES, NO_FRAMEWORK)
 - **PRIMARY_APP** (`src/services/detection/decisions/questions.ts`): UI_COMPONENT (deps: DECISIONS_ACCEPT_PROBABILITY, DECISIONS_AGREE_PROBABILITY, FRAMEWORK_CHOICES, NO_FRAMEWORK)
 - **QUESTIONS** (`src/services/detection/decisions/questions.ts`): UI_COMPONENT (deps: DECISIONS_ACCEPT_PROBABILITY, DECISIONS_AGREE_PROBABILITY, FRAMEWORK_CHOICES, NO_FRAMEWORK)
-- **SYMBOL_UPLOAD_CLI_FRAMEWORKS** (`src/programs/error-tracking/index.ts`): UI_COMPONENT (deps: BARE_REACT_NATIVE_REASON, FLUTTER_NO_BUILD_TARGET_REASON, SOURCE_MAPS_TARGETS)
 - **CrateStack** (`src/tui/components/visualizer/CrateStack.tsx`): UI_COMPONENT (deps: MATRIX_FADE, Panel)
 - **DashboardGrid** (`src/tui/components/visualizer/DashboardGrid.tsx`): UI_COMPONENT (deps: MATRIX_FADE, Panel)
 - **DiffCascade** (`src/tui/components/visualizer/DiffCascade.tsx`): UI_COMPONENT (deps: MATRIX_FADE, Panel)
@@ -146,33 +149,31 @@ Showing top 60 representative components out of 362 across 4 module group(s):
 - **CONTEXT_MILL_URL** (`src/shared/constants.ts`): UI_COMPONENT
 - **CardLayout** (`src/tui/primitives/CardLayout.tsx`): UI_COMPONENT
 - **ChatGptWebMCPClient** (`src/shared/mcp-clients/clients/chatgpt-web.ts`): SERVICE
-- **CheckRow** (`src/tui/programs/audit/screens/AuditChecksViewer/CheckRow.tsx`): UI_COMPONENT
-- **ClaudeCodeMCPClient** (`src/shared/mcp-clients/clients/claude-code.ts`): SERVICE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.81/100)
-- **Technical Debt Score**: 52.19
-- **Estimated Remediation Effort**: 1597.62h
+- **Overall Grade**: `F` (47.77/100)
+- **Technical Debt Score**: 52.23
+- **Estimated Remediation Effort**: 1726.13h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.96 | 0.20 | avg_cc=3.26, max_cc=150, duplication=84.09%, dead_code=9 |
-| Dependency Health | `A` | 97.45 | 0.15 | dependencies=6797, outdated=0, vulnerable=347, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.17, max_cognitive=228, fitness_violations=3, oversized_files=16 |
+| Code Quality | `F` | 30.84 | 0.20 | avg_cc=3.29, max_cc=157, duplication=84.12%, dead_code=9 |
+| Dependency Health | `A` | 97.37 | 0.15 | dependencies=6797, outdated=0, vulnerable=358, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.20, max_cognitive=241, fitness_violations=3, oversized_files=15 |
 | Pipeline Health | `C` | 73.00 | 0.15 | workflows=8, operational_antipatterns=3, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1502, secrets=13, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1628, secrets=15, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.09) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (228.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (150.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.12) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (241.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (157.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 6797 | **Vulnerabilities**: 1502 | **Secrets**: 13
+- **Dependencies Parsed**: 6797 | **Vulnerabilities**: 1628 | **Secrets**: 15
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22cc-p3c6-wpvm`** `h3` `1.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -221,8 +222,10 @@ Showing top 60 representative components out of 362 across 4 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `README.md:804` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/benchmarking.md:69` (`export WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/local-dev.md:35` (`export WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `docs/local-dev.md:293` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
+- **[HIGH] `ATRUSS-SEC-005`** at `docs/local-dev.md:307` (`WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***" \`)
 - **[HIGH] `ATRUSS-SEC-005`** at `scripts/smoke-test-ci.sh:19` (`#   export WIZARD_CI_GATEWAY_TOKEN_FILE="$HOM***REDACTED***"`)
+- **[CRITICAL] `ATRUSS-SEC-003`** at `src/agent/runner/harness/pi/__tests__/stream-stall.test.ts:528` (`'upstream closed the stream for phx_secret1234567890abcdef and sk-p***REDACTED***',`)
+- **[CRITICAL] `ATRUSS-SEC-003`** at `src/agent/runner/harness/pi/__tests__/stream-stall.test.ts:539` (`/phx_secret1234567890abcdef|sk-p***REDACTED***/,`)
 - **[CRITICAL] `ATRUSS-SEC-002`** at `src/shared/mcp-clients/__tests__/results.test.ts:95` (`"fatal: could not read from 'https://vincent:ghp_***REDACTED***@github.com/PostHog/ai-plugin.git'",`)
 - **[CRITICAL] `ATRUSS-SEC-002`** at `src/shared/mcp-clients/__tests__/results.test.ts:97` (`expect(out).not.toContain('ghp_***REDACTED***');`)
 - **[CRITICAL] `ATRUSS-SEC-002`** at `src/shared/mcp-clients/__tests__/results.test.ts:120` (`expect(redactSecrets('remote: token ghp_***REDACTED*** denied')).toBe(`)

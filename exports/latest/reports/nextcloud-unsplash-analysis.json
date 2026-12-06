@@ -784,7 +784,7 @@
     "overall_score": 59.58,
     "overall_grade": "F",
     "technical_debt_score": 40.42,
-    "remediation_hours": 96.08,
+    "remediation_hours": 97.08,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -798,7 +798,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=58, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=59, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1623,7 +1623,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-474x-hrwr-fgx4"
+        "GHSA-474x-hrwr-fgx4",
+        "GHSA-7cfw-w2rf-f3jc"
       ]
     },
     {
@@ -2891,6 +2892,19 @@
       "line": 675
     },
     {
+      "id": "GHSA-7cfw-w2rf-f3jc",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser@5.7.1",
+      "installed_version": "5.7.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 675
+    },
+    {
       "id": "GHSA-8r9p-f939-6h3c",
       "package": "follow-redirects",
       "purl": "pkg:npm/follow-redirects@1.16.0",
@@ -3195,28 +3209,28 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "960032fd-2f48-458c-a95a-e116efba7ff1",
+      "source": "4a096b3a-0c68-4c6c-ae14-120f8b2eeca7",
       "source_type": "code_module",
       "target": "playwright.yml#get-branches",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "960032fd-2f48-458c-a95a-e116efba7ff1",
+      "source": "4a096b3a-0c68-4c6c-ae14-120f8b2eeca7",
       "source_type": "code_module",
       "target": "playwright.yml#test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "960032fd-2f48-458c-a95a-e116efba7ff1",
+      "source": "4a096b3a-0c68-4c6c-ae14-120f8b2eeca7",
       "source_type": "code_module",
       "target": "appstore-build-publish.yml#build_and_publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "960032fd-2f48-458c-a95a-e116efba7ff1",
+      "source": "4a096b3a-0c68-4c6c-ae14-120f8b2eeca7",
       "source_type": "code_module",
       "target": "release-relay.yml#notify",
       "target_type": "ci_job",

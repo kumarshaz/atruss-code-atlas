@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for woodpecker-ci/woodpecker
 # Repository Architecture Analysis: woodpecker-ci/woodpecker
 
 ## Metadata
-- **SHA**: `853b29cfbfa8e63d611fe8c0c68a954112542663`
+- **SHA**: `7326d070fe79255351418fef2914199c7892c68b`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.36
-- **avg_cyclomatic_complexity**: 2.04
+- **avg_cognitive_complexity**: 1.33
+- **avg_cyclomatic_complexity**: 2.01
 - **component_count**: 266
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 2.67
+- **duplication_pct**: 2.96
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 919
+- **files_analyzed**: 928
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: Go Gin / Echo / Fiber
 - **import_edges**: 100 entry(ies)
-- **loc**: 162254
+- **loc**: 164667
 - **max_cognitive_complexity**: 22
 - **max_cyclomatic_complexity**: 28
-- **sloc**: 122201
-- **test_file_count**: 286
+- **sloc**: 124128
+- **test_file_count**: 292
 
 # Architecture: woodpecker-ci/woodpecker
 
 ## Context
 - **Repository**: `woodpecker-ci/woodpecker`
-- **SHA**: `853b29cfbfa8e63d611fe8c0c68a954112542663`
+- **SHA**: `7326d070fe79255351418fef2914199c7892c68b`
 - **Ecosystem**: Go
 - **Framework**: Go Gin / Echo / Fiber
 
@@ -184,17 +184,17 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (55.63/100)
-- **Technical Debt Score**: 44.37
-- **Estimated Remediation Effort**: 71.63h
+- **Overall Grade**: `F` (55.54/100)
+- **Technical Debt Score**: 44.46
+- **Estimated Remediation Effort**: 77.71h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `D` | 64.50 | 0.20 | avg_cc=2.04, max_cc=28, duplication=2.67%, dead_code=6 |
+| Code Quality | `D` | 64.06 | 0.20 | avg_cc=2.01, max_cc=28, duplication=2.96%, dead_code=6 |
 | Dependency Health | `B` | 83.84 | 0.15 | dependencies=301, outdated=0, vulnerable=7, has_lockfile=False |
-| Maintainability | `A` | 91.00 | 0.15 | avg_cognitive=1.36, max_cognitive=22, fitness_violations=1, oversized_files=0 |
+| Maintainability | `A` | 91.00 | 0.15 | avg_cognitive=1.33, max_cognitive=22, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=53, secrets=2, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=59, secrets=2, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -203,7 +203,7 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 301 | **Vulnerabilities**: 53 | **Secrets**: 2
+- **Dependencies Parsed**: 301 | **Vulnerabilities**: 59 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-35jp-ww65-95wh`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -226,26 +226,26 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 - **[MEDIUM] `GHSA-6chq-wfr3-2hj9`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6v9c-7cg6-27q7`** `marked` `18.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6v9c-7cg6-27q7`** `marked` `18.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7356-3q55-jvxm`** `vue-i18n` `11.3.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-777c-7fjr-54vf`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-786j-gfwp-vhm5`** `vue-i18n` `11.3.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-7q8q-rj6j-mhjq`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-83rm-6c8r-g728`** `vue-i18n` `11.3.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-898c-q2cr-xwhg`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8rc2-428q-7ww3`** `vue-i18n` `11.3.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9fr6-4gfg-395g`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.0.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9qc3-h48f-7h96`** `vue-i18n` `11.3.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c2j3-45gr-mqc4`** `dompurify` `3.4.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6gr-qvv4-5v3f`** `dompurify` `3.4.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cg2g-xh64-v4q7`** `dompurify` `3.4.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fvcv-3m26-pcqx`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-fx2h-pf6j-xcff`** `vite` `8.0.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-hfxv-24rg-xrqf`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-j5f8-grm9-p9fc`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-j8rh-479h-cp32`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-jqh4-m9w3-8hp9`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-m7pr-hjqh-92cm`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-mmx7-hfxf-jppx`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-mrv2-3pqr-j5jr`** `dompurify` `3.4.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mwf2-3pr3-8698`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/forge/forgejo/fixtures/HookTag.json:3` (`"secret": "l26U***REDACTED***",`)
@@ -275,7 +275,7 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 - `github.com/gitsight/go-vcsurl` `1.0.1` (golang, `go.mod`)
 - `github.com/go-sql-driver/mysql` `1.11.0` (golang, `go.mod`)
 - `github.com/go-viper/mapstructure/v2` `2.5.0` (golang, `go.mod`)
-- `github.com/golang-jwt/jwt/v5` `5.3.1` (golang, `go.mod`)
+- `github.com/golang-jwt/jwt/v5` `5.4.0` (golang, `go.mod`)
 - `github.com/google/go-github/v93` `93.0.0` (golang, `go.mod`)
 - `github.com/hashicorp/go-hclog` `1.6.3` (golang, `go.mod`)
 - `github.com/hashicorp/go-plugin` `1.8.0` (golang, `go.mod`)
@@ -294,7 +294,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0800a38d_650b_4d35_92bc_b95b2f9557d8["0800a38d-650b-4d35-92bc-b95b2f9557d8"]:::atlasCategory
+        mod_ae0538a5_1561_428c_abf0_c42a9f779bb1["ae0538a5-1561-428c-abf0-c42a9f779bb1"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -307,7 +307,7 @@ flowchart LR
         art_docker_Dockerfile_server_alpine_multiarch_rootless["docker/Dockerfile.server.alpine.multiarch.rootless"]:::atlasWorkflow
         art_docker_Dockerfile_server_multiarch_rootless["docker/Dockerfile.server.multiarch.rootless"]:::atlasWorkflow
     end
-    mod_0800a38d_650b_4d35_92bc_b95b2f9557d8 -->|PACKAGED_BY| art_docker_compose_example_yaml
+    mod_ae0538a5_1561_428c_abf0_c42a9f779bb1 -->|PACKAGED_BY| art_docker_compose_example_yaml
     mod_docker -->|PACKAGED_BY| art_docker_compose_example_yaml
     mod_docker -->|PACKAGED_BY| art_docker_Dockerfile_agent_alpine_multiarch
     mod_docker -->|PACKAGED_BY| art_docker_Dockerfile_agent_multiarch
@@ -318,7 +318,7 @@ flowchart LR
     mod_docker -->|PACKAGED_BY| art_docker_Dockerfile_server_multiarch_rootless
 ```
 
-- `0800a38d-650b-4d35-92bc-b95b2f9557d8` (code_module) --[PACKAGED_BY]--> `docker-compose.example.yaml` (container)
+- `ae0538a5-1561-428c-abf0-c42a9f779bb1` (code_module) --[PACKAGED_BY]--> `docker-compose.example.yaml` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker-compose.example.yaml` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile.agent.alpine.multiarch` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile.agent.multiarch` (container)

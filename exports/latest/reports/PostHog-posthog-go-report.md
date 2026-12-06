@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-go
 # Repository Architecture Analysis: PostHog/posthog-go
 
 ## Metadata
-- **SHA**: `197bb08cfb47ea1f3e37b545d2644af37dfcf688`
+- **SHA**: `e2b22ed2570020462fb13d36a296cae3db4a1425`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 235
+- **component_count**: 247
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 235
+- **files_analyzed**: 247
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 78972
+- **loc**: 86839
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 65942
-- **test_file_count**: 126
+- **sloc**: 72290
+- **test_file_count**: 137
 
 # Architecture: PostHog/posthog-go
 
 ## Context
 - **Repository**: `PostHog/posthog-go`
-- **SHA**: `197bb08cfb47ea1f3e37b545d2644af37dfcf688`
+- **SHA**: `e2b22ed2570020462fb13d36a296cae3db4a1425`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -49,8 +49,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/posthog-go (235 components)"]):::atlasRoot
-    dir_0__root_["(root) (132)"]:::atlasCategory
+    repo_root(["PostHog/posthog-go (247 components)"]):::atlasRoot
+    dir_0__root_["(root) (143)"]:::atlasCategory
     repo_root --> dir_0__root_
     subgraph sg_dir_1_posthogmcp["posthogmcp (24)"]
       direction TB
@@ -74,15 +74,15 @@ graph TD;
       dir_4_otel --> sub_4_1_example
     end
     repo_root --> dir_4_otel
-    dir_other_modules["+7 more modules (33)"]:::atlasMore
+    dir_other_modules["+7 more modules (34)"]:::atlasMore
     repo_root --> dir_other_modules
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 235 across 12 module group(s):
+Showing top 60 representative components out of 247 across 12 module group(s):
 
-- **Module `(root)`** (132 components — module: 132)
+- **Module `(root)`** (143 components — module: 143)
 - **Module `posthogmcp`** (24 components — module: 24)
 - **Module `ai`** (16 components — module: 16)
 - **Module `posthogmcpsdk`** (16 components — module: 16)
@@ -90,8 +90,8 @@ Showing top 60 representative components out of 235 across 12 module group(s):
 - **Module `posthogmcpgo`** (14 components — module: 14)
 - **Module `examples`** (7 components — module: 7)
 - **Module `extras`** (5 components — module: 5)
+- **Module `internal`** (3 components — module: 3)
 - **Module `sdk_compliance_adapter`** (3 components — module: 3)
-- **Module `internal`** (2 components — module: 2)
 - **Module `cmd`** (1 components — module: 1)
 - **Module `testdata`** (1 components — module: 1)
 
@@ -137,6 +137,8 @@ Showing top 60 representative components out of 235 across 12 module group(s):
 - **conversation_test** (`posthogmcpsdk/conversation_test.go`): module
 - **datasets** (`ai/evaluations/datasets.go`): module
 - **declarations** (`ai/evaluations/declarations.go`): module
+- **disable** (`disable.go`): module
+- **disable_test** (`disable_test.go`): module
 - **disabled** (`posthogmcpsdk/disabled.go`): module
 - **doc** (`otel/doc.go`): module
 - **doc** (`posthogmcp/doc.go`): module
@@ -147,14 +149,12 @@ Showing top 60 representative components out of 235 across 12 module group(s):
 - **emails** (`emails.go`): module
 - **emails_attachments** (`emails_attachments.go`): module
 - **emails_attachments_test** (`emails_attachments_test.go`): module
+- **emails_batch** (`emails_batch.go`): module
+- **emails_batch_test** (`emails_batch_test.go`): module
 - **emails_error** (`emails_error.go`): module
 - **emails_fakes_test** (`emails_fakes_test.go`): module
+- **emails_scheduled_test** (`emails_scheduled_test.go`): module
 - **emails_test** (`emails_test.go`): module
-- **eof_test** (`extras/eof_test.go`): module
-- **error** (`error.go`): module
-- **error_test** (`error_test.go`): module
-- **error_tracking** (`error_tracking.go`): module
-- **error_tracking** (`examples/error_tracking.go`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -234,9 +234,9 @@ Showing top 60 representative components out of 235 across 12 module group(s):
 - `github.com/modelcontextprotocol/go-sdk` `1.6.1` (golang, `posthogmcpsdk/go.mod`)
 - `github.com/orian/flakyhttp` `0.1.1` (golang, `go.mod`)
 - `github.com/posthog/posthog-go/posthogmcpsdk/v2` `2.0.0` (golang, `posthogmcpgo/go.mod`)
-- `github.com/posthog/posthog-go/v2` `2.6.0` (golang, `otel/go.mod`)
-- `github.com/posthog/posthog-go/v2` `2.6.0` (golang, `posthogmcpgo/go.mod`)
-- `github.com/posthog/posthog-go/v2` `2.6.0` (golang, `posthogmcpsdk/go.mod`)
+- `github.com/posthog/posthog-go/v2` `2.14.0` (golang, `otel/go.mod`)
+- `github.com/posthog/posthog-go/v2` `2.14.0` (golang, `posthogmcpgo/go.mod`)
+- `github.com/posthog/posthog-go/v2` `2.14.0` (golang, `posthogmcpsdk/go.mod`)
 - `github.com/stretchr/testify` `1.11.1` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.11.1` (golang, `posthogmcpgo/go.mod`)
 - `github.com/stretchr/testify` `1.11.1` (golang, `posthogmcpsdk/go.mod`)
@@ -262,7 +262,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0b086a86_712e_40d8_8511_38d0b0acb25f["0b086a86-712e-40d8-8511-38d0b0acb25f"]:::atlasCategory
+        mod_c25033c9_24d6_4352_80bb_c45ac2740ba1["c25033c9-24d6-4352-80bb-c45ac2740ba1"]:::atlasCategory
         mod_otel["otel"]:::atlasCategory
         mod_posthogmcpgo["posthogmcpgo"]:::atlasCategory
         mod_posthogmcpsdk["posthogmcpsdk"]:::atlasCategory
@@ -286,7 +286,7 @@ flowchart LR
         env_Release["Release"]:::atlasTarget
     end
     job_release_yml_release -->|DEPLOYS_TO| env_Release
-    mod_0b086a86_712e_40d8_8511_38d0b0acb25f -->|BUILT_BY| job_sdk_compliance_yml_compliance
+    mod_c25033c9_24d6_4352_80bb_c45ac2740ba1 -->|BUILT_BY| job_sdk_compliance_yml_compliance
     mod_otel -->|BUILT_BY| job_fmt_yml_otel_fmt_tidy
     mod_otel -->|BUILT_BY| job_unit_tests_yml_otel_bridge
     mod_otel -->|DEPLOYED_BY| job_release_yml_release
@@ -304,7 +304,7 @@ flowchart LR
 ```
 
 - `release.yml#release` (ci_job) --[DEPLOYS_TO]--> `Release` (environment)
-- `0b086a86-712e-40d8-8511-38d0b0acb25f` (code_module) --[BUILT_BY]--> `sdk-compliance.yml#compliance` (ci_job)
+- `c25033c9-24d6-4352-80bb-c45ac2740ba1` (code_module) --[BUILT_BY]--> `sdk-compliance.yml#compliance` (ci_job)
 - `otel` (code_module) --[BUILT_BY]--> `fmt.yml#otel-fmt-tidy` (ci_job)
 - `otel` (code_module) --[BUILT_BY]--> `unit-tests.yml#otel-bridge` (ci_job)
 - `otel` (code_module) --[DEPLOYED_BY]--> `release.yml#release` (ci_job)

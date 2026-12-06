@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/symbolic
 # Repository Architecture Analysis: getsentry/symbolic
 
 ## Metadata
-- **SHA**: `f82ff64957fa225611a488771b9727276d8ba061`
+- **SHA**: `845218e4772063835db66ee1f5a28e23321eaf94`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for getsentry/symbolic
 - **component_count**: 134
 - **dead_code_count**: 4
 - **dead_code_symbols**: 4 entry(ies)
-- **duplication_pct**: 3.26
+- **duplication_pct**: 3.24
 - **file_complexities**: 21 entry(ies)
 - **files_analyzed**: 153
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Rust Cargo
 - **import_edges**: 100 entry(ies)
-- **loc**: 51971
+- **loc**: 52222
 - **max_cognitive_complexity**: 15
 - **max_cyclomatic_complexity**: 8
-- **sloc**: 35596
+- **sloc**: 35775
 - **test_file_count**: 371
 
 # Architecture: getsentry/symbolic
 
 ## Context
 - **Repository**: `getsentry/symbolic`
-- **SHA**: `f82ff64957fa225611a488771b9727276d8ba061`
+- **SHA**: `845218e4772063835db66ee1f5a28e23321eaf94`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -186,17 +186,17 @@ Showing top 60 representative components out of 134 across 14 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (57.64/100)
-- **Technical Debt Score**: 42.36
-- **Estimated Remediation Effort**: 131.74h
+- **Overall Grade**: `F` (57.66/100)
+- **Technical Debt Score**: 42.34
+- **Estimated Remediation Effort**: 130.73h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `B` | 87.11 | 0.20 | avg_cc=1.52, max_cc=8, duplication=3.26%, dead_code=4 |
-| Dependency Health | `A` | 96.13 | 0.15 | dependencies=543, outdated=0, vulnerable=42, has_lockfile=True |
+| Code Quality | `B` | 87.14 | 0.20 | avg_cc=1.52, max_cc=8, duplication=3.24%, dead_code=4 |
+| Dependency Health | `A` | 96.22 | 0.15 | dependencies=543, outdated=0, vulnerable=41, has_lockfile=True |
 | Maintainability | `A` | 95.00 | 0.15 | avg_cognitive=0.93, max_cognitive=15, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `F` | 7.00 | 0.15 | workflows=6, operational_antipatterns=22, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=92, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=91, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -227,7 +227,7 @@ Showing top 60 representative components out of 134 across 14 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 543 | **Vulnerabilities**: 92 | **Secrets**: 0
+- **Dependencies Parsed**: 543 | **Vulnerabilities**: 91 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)

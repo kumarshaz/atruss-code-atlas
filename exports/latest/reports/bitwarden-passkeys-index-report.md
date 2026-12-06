@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for bitwarden/passkeys-index
 # Repository Architecture Analysis: bitwarden/passkeys-index
 
 ## Metadata
-- **SHA**: `25acc4a1560d18dbbf205701d614441349f48378`
+- **SHA**: `02d7522283e0d5f633e09e7723750313f68c1fed`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.64
-- **avg_cyclomatic_complexity**: 1.91
+- **avg_cognitive_complexity**: 1.75
+- **avg_cyclomatic_complexity**: 2.0
 - **component_count**: 2
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 35.31
-- **file_complexities**: 7 entry(ies)
-- **files_analyzed**: 7
+- **duplication_pct**: 28.57
+- **file_complexities**: 8 entry(ies)
+- **files_analyzed**: 8
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: Astro
-- **import_edges**: 10 entry(ies)
-- **loc**: 151
+- **import_edges**: 13 entry(ies)
+- **loc**: 197
 - **max_cognitive_complexity**: 9
 - **max_cyclomatic_complexity**: 6
-- **sloc**: 132
+- **sloc**: 161
 
 # Architecture: bitwarden/passkeys-index
 
 ## Context
 - **Repository**: `bitwarden/passkeys-index`
-- **SHA**: `25acc4a1560d18dbbf205701d614441349f48378`
+- **SHA**: `02d7522283e0d5f633e09e7723750313f68c1fed`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Astro
 
@@ -58,45 +58,71 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (72.97/100)
-- **Technical Debt Score**: 27.03
-- **Estimated Remediation Effort**: 22.82h
+- **Overall Grade**: `D` (67.43/100)
+- **Technical Debt Score**: 32.57
+- **Estimated Remediation Effort**: 28.86h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.91, max_cc=6, duplication=35.31%, dead_code=0 |
-| Dependency Health | `B` | 80.45 | 0.15 | dependencies=11, outdated=0, vulnerable=1, has_lockfile=False |
-| Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.64, max_cognitive=9, fitness_violations=1, oversized_files=0 |
+| Code Quality | `C` | 75.00 | 0.20 | avg_cc=2.00, max_cc=6, duplication=28.57%, dead_code=0 |
+| Dependency Health | `A` | 99.54 | 0.15 | dependencies=653, outdated=0, vulnerable=6, has_lockfile=True |
+| Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.75, max_cognitive=9, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `C` | 76.00 | 0.15 | workflows=1, operational_antipatterns=4, parallel_branches=False |
-| Security | `C` | 72.00 | 0.20 | vulnerabilities=4, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 30.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (35.31) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (28.57) exceeds policy threshold (15.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 11 | **Vulnerabilities**: 4 | **Secrets**: 0
+- **Dependencies Parsed**: 653 | **Vulnerabilities**: 10 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-98hj-9722-w3j8`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-98hj-9722-w3j8`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-grv7-fg5c-xmjg`** `braces` `3.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mh32-jxcr-mh9f`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mh32-jxcr-mh9f`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-mpr7-6m5w-76rw`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mpr7-6m5w-76rw`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-r3h5-4585-7x3w`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-r3h5-4585-7x3w`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
+- `@astrojs/check` `0.9.10` (npm, `package-lock.json`)
 - `@astrojs/check` `0.9.10` (npm, `package.json`)
+- `@astrojs/mdx` `7.0.5` (npm, `package-lock.json`)
 - `@astrojs/mdx` `7.0.5` (npm, `package.json`)
+- `@fontsource/dm-sans` `5.1.0` (npm, `package-lock.json`)
 - `@fontsource/dm-sans` `5.1.0` (npm, `package.json`)
+- `astro` `7.2.8` (npm, `package-lock.json`)
 - `astro` `7.2.8` (npm, `package.json`)
+- `astro-seo` `0.8.4` (npm, `package-lock.json`)
 - `astro-seo` `0.8.4` (npm, `package.json`)
+- `autoprefixer` `10.5.4` (npm, `package-lock.json`)
 - `autoprefixer` `10.5.4` (npm, `package.json`)
+- `classnames` `2.5.1` (npm, `package-lock.json`)
 - `classnames` `2.5.1` (npm, `package.json`)
+- `isomorphic-dompurify` `4.8.0` (npm, `package-lock.json`)
+- `isomorphic-dompurify` `4.8.0` (npm, `package.json`)
+- `marked` `15.0.4` (npm, `package-lock.json`)
 - `marked` `15.0.4` (npm, `package.json`)
+- `postcss` `8.5.25` (npm, `package-lock.json`)
 - `postcss` `8.5.25` (npm, `package.json`)
+- `prettier` `3.10.1` (npm, `package-lock.json`)
+- `prettier` `3.10.1` (npm, `package.json`)
+- `tailwindcss` `3.4.17` (npm, `package-lock.json`)
 - `tailwindcss` `3.4.17` (npm, `package.json`)
+- `typescript` `5.7.2` (npm, `package-lock.json`)
 - `typescript` `5.7.2` (npm, `package.json`)
+- `@alloc/quick-lru` `5.3.0` (npm, `package-lock.json`)
+- `@astrojs/astro2tsx` `0.1.4` (npm, `package-lock.json`)
+- `@astrojs/check` `0.5.10` (npm, `package-lock.json`)
+- `@astrojs/compiler-binding` `0.4.1` (npm, `package-lock.json`)
+- ... (+623 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -108,7 +134,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_00d31c50_b324_4b24_a2bf_ad312913f0ae["00d31c50-b324-4b24-a2bf-ad312913f0ae"]:::atlasCategory
+        mod_bd94f70f_5b53_406b_8ebe_baef8daec143["bd94f70f-5b53-406b-8ebe-baef8daec143"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_deploy_yml_build["deploy.yml#build"]:::atlasJob
@@ -118,13 +144,13 @@ flowchart LR
         env_github_pages["github-pages"]:::atlasTarget
     end
     job_deploy_yml_deploy -->|DEPLOYS_TO| env_github_pages
-    mod_00d31c50_b324_4b24_a2bf_ad312913f0ae -->|BUILT_BY| job_deploy_yml_build
-    mod_00d31c50_b324_4b24_a2bf_ad312913f0ae -->|DEPLOYED_BY| job_deploy_yml_deploy
+    mod_bd94f70f_5b53_406b_8ebe_baef8daec143 -->|BUILT_BY| job_deploy_yml_build
+    mod_bd94f70f_5b53_406b_8ebe_baef8daec143 -->|DEPLOYED_BY| job_deploy_yml_deploy
 ```
 
 - `deploy.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `00d31c50-b324-4b24-a2bf-ad312913f0ae` (code_module) --[BUILT_BY]--> `deploy.yml#build` (ci_job)
-- `00d31c50-b324-4b24-a2bf-ad312913f0ae` (code_module) --[DEPLOYED_BY]--> `deploy.yml#deploy` (ci_job)
+- `bd94f70f-5b53-406b-8ebe-baef8daec143` (code_module) --[BUILT_BY]--> `deploy.yml#build` (ci_job)
+- `bd94f70f-5b53-406b-8ebe-baef8daec143` (code_module) --[DEPLOYED_BY]--> `deploy.yml#deploy` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -64,17 +64,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (70.66/100)
-- **Technical Debt Score**: 29.34
-- **Estimated Remediation Effort**: 43.03h
+- **Overall Grade**: `D` (65.63/100)
+- **Technical Debt Score**: 34.37
+- **Estimated Remediation Effort**: 51.29h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 73.00 | 0.20 | avg_cc=1.38, max_cc=9, duplication=77.23%, dead_code=1 |
-| Dependency Health | `A` | 99.38 | 0.15 | dependencies=568, outdated=0, vulnerable=7, has_lockfile=True |
+| Dependency Health | `A` | 99.21 | 0.15 | dependencies=568, outdated=0, vulnerable=9, has_lockfile=True |
 | Maintainability | `C` | 74.00 | 0.15 | avg_cognitive=0.38, max_cognitive=7, fitness_violations=1, oversized_files=5 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 25.00 | 0.20 | vulnerabilities=9, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -83,18 +83,25 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 568 | **Vulnerabilities**: 9 | **Secrets**: 0
+- **Dependencies Parsed**: 568 | **Vulnerabilities**: 16 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `2.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `2.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@babel/core` `8.0.1` (npm, `package-lock.json`)
@@ -139,15 +146,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_c4e0af51_a0c4_4ebd_b5cd_a0617b2ce0d6["c4e0af51-a0c4-4ebd-b5cd-a0617b2ce0d6"]:::atlasCategory
+        mod_af882cc2_e209_491c_8c68_309ec9b3f302["af882cc2-e209-491c-8c68-309ec9b3f302"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_checks["ci.yml#checks"]:::atlasJob
     end
-    mod_c4e0af51_a0c4_4ebd_b5cd_a0617b2ce0d6 -->|BUILT_BY| job_ci_yml_checks
+    mod_af882cc2_e209_491c_8c68_309ec9b3f302 -->|BUILT_BY| job_ci_yml_checks
 ```
 
-- `c4e0af51-a0c4-4ebd-b5cd-a0617b2ce0d6` (code_module) --[BUILT_BY]--> `ci.yml#checks` (ci_job)
+- `af882cc2-e209-491c-8c68-309ec9b3f302` (code_module) --[BUILT_BY]--> `ci.yml#checks` (ci_job)
 
 
 ## CI/CD Pipeline Topology

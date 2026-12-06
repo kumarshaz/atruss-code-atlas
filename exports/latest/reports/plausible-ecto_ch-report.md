@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/ecto_ch
 # Repository Architecture Analysis: plausible/ecto_ch
 
 ## Metadata
-- **SHA**: `a2083c6c3832f170181e6a22ba4a92769cbd7944`
+- **SHA**: `1c083f5a64e8cac289bb2464f0a762ee3a9ee8ff`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for plausible/ecto_ch
 - **fitness_violation_count**: 0
 - **framework**: Elixir Mix
 - **import_edges**: 0 entry(ies)
-- **loc**: 16725
+- **loc**: 16766
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 13022
+- **sloc**: 13057
 - **test_file_count**: 42
 
 # Architecture: plausible/ecto_ch
 
 ## Context
 - **Repository**: `plausible/ecto_ch`
-- **SHA**: `a2083c6c3832f170181e6a22ba4a92769cbd7944`
+- **SHA**: `1c083f5a64e8cac289bb2464f0a762ee3a9ee8ff`
 - **Ecosystem**: Elixir
 - **Framework**: Elixir Mix
 
@@ -157,7 +157,7 @@ graph TD;
 - `benchee` `1.1` (hex, `mix.exs`)
 - `ch` `0.9.0` (hex, `mix.exs`)
 - `dialyxir` `1.2` (hex, `mix.exs`)
-- `ecto_sql` `3.14.0` (hex, `mix.exs`)
+- `ecto_sql` `3.15.0` (hex, `mix.exs`)
 - `ex_doc` `0.0.0` (hex, `mix.exs`)
 - `rexbug` `1.0` (hex, `mix.exs`)
 - `tz` `0.28.1` (hex, `mix.exs`)
@@ -172,15 +172,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_40ca7b5f_556b_4986_8f76_a908e4e53b67["40ca7b5f-556b-4986-8f76-a908e4e53b67"]:::atlasCategory
+        mod_d3bff2f0_cab8_424d_bf11_6bf576722a9e["d3bff2f0-cab8-424d-bf11-6bf576722a9e"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
     end
-    mod_40ca7b5f_556b_4986_8f76_a908e4e53b67 -->|BUILT_BY| job_ci_yml_test
+    mod_d3bff2f0_cab8_424d_bf11_6bf576722a9e -->|BUILT_BY| job_ci_yml_test
 ```
 
-- `40ca7b5f-556b-4986-8f76-a908e4e53b67` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
+- `d3bff2f0-cab8-424d-bf11-6bf576722a9e` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology

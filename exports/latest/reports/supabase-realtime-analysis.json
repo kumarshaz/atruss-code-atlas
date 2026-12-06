@@ -1,18 +1,18 @@
 {
   "repository": "supabase/realtime",
-  "sha": "ccb1bf8c47e34fc3d29710935972244d2437086d",
+  "sha": "d9a1eccd22b720fd008bb969f46fa353942ca55a",
   "ecosystem": "Elixir",
   "metrics": {
-    "files_analyzed": 723,
-    "loc": 152145,
-    "sloc": 117051,
+    "files_analyzed": 741,
+    "loc": 157624,
+    "sloc": 120923,
     "component_count": 253,
     "avg_cyclomatic_complexity": 3.89,
     "max_cyclomatic_complexity": 30,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.5,
     "max_cognitive_complexity": 38,
-    "duplication_pct": 1.98,
+    "duplication_pct": 1.91,
     "dead_code_count": 12,
     "dead_code_symbols": [
       {
@@ -730,7 +730,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 445,
+    "test_file_count": 453,
     "framework": "Phoenix",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -4081,7 +4081,7 @@
       "path": ".github/workflows/semantic_title.yml",
       "name": "Semantic title",
       "triggers": [
-        "pull_request_target"
+        "pull_request"
       ],
       "jobs": {
         "check": {
@@ -5345,6 +5345,12 @@
       "line": 1
     },
     {
+      "name": "presence_scale",
+      "type": "module",
+      "file": "dev/bench/presence_scale.exs",
+      "line": 1
+    },
+    {
       "name": "region_set_cache",
       "type": "module",
       "file": "dev/bench/region_set_cache.exs",
@@ -5366,6 +5372,24 @@
       "name": "report",
       "type": "module",
       "file": "dev/bench/presence/report.exs",
+      "line": 1
+    },
+    {
+      "name": "node",
+      "type": "module",
+      "file": "dev/bench/presence_scale/node.exs",
+      "line": 1
+    },
+    {
+      "name": "plan",
+      "type": "module",
+      "file": "dev/bench/presence_scale/plan.exs",
+      "line": 1
+    },
+    {
+      "name": "report",
+      "type": "module",
+      "file": "dev/bench/presence_scale/report.exs",
       "line": 1
     },
     {
@@ -5831,6 +5855,12 @@
       "line": 1
     },
     {
+      "name": "metrics",
+      "type": "module",
+      "file": "lib/realtime/broadcast/metrics.ex",
+      "line": 1
+    },
+    {
       "name": "cache",
       "type": "module",
       "file": "lib/realtime/feature_flags/cache.ex",
@@ -5852,6 +5882,12 @@
       "name": "region_rings",
       "type": "module",
       "file": "lib/realtime/gen_rpc/pub_sub/region_rings.ex",
+      "line": 1
+    },
+    {
+      "name": "logflare_formatter",
+      "type": "module",
+      "file": "lib/realtime/logger/logflare_formatter.ex",
       "line": 1
     },
     {
@@ -5930,6 +5966,12 @@
       "name": "partitioned_tables",
       "type": "module",
       "file": "lib/realtime/monitoring/peep/partitioned_tables.ex",
+      "line": 1
+    },
+    {
+      "name": "broadcast_delivery",
+      "type": "module",
+      "file": "lib/realtime/monitoring/prom_ex/plugins/broadcast_delivery.ex",
       "line": 1
     },
     {
@@ -6719,48 +6761,6 @@
       "line": 1
     },
     {
-      "name": "20260527120000_add_select_columns_to_subscriptions",
-      "type": "module",
-      "file": "lib/realtime/tenants/repo/migrations/20260527120000_add_select_columns_to_subscriptions.ex",
-      "line": 1
-    },
-    {
-      "name": "20260528120000_wal2json_escape_special_chars",
-      "type": "module",
-      "file": "lib/realtime/tenants/repo/migrations/20260528120000_wal2json_escape_special_chars.ex",
-      "line": 1
-    },
-    {
-      "name": "20260603120000_add_send_binary_function",
-      "type": "module",
-      "file": "lib/realtime/tenants/repo/migrations/20260603120000_add_send_binary_function.ex",
-      "line": 1
-    },
-    {
-      "name": "20260605120000_rename_broadcast_send_warning",
-      "type": "module",
-      "file": "lib/realtime/tenants/repo/migrations/20260605120000_rename_broadcast_send_warning.ex",
-      "line": 1
-    },
-    {
-      "name": "20260606110000_subscription_check_filters_use_pg_attribute",
-      "type": "module",
-      "file": "lib/realtime/tenants/repo/migrations/20260606110000_subscription_check_filters_use_pg_attribute.ex",
-      "line": 1
-    },
-    {
-      "name": "20260616120000_add_postgrest_filter_ops",
-      "type": "module",
-      "file": "lib/realtime/tenants/repo/migrations/20260616120000_add_postgrest_filter_ops.ex",
-      "line": 1
-    },
-    {
-      "name": "20260624120000_revert_postgrest_filter_ops",
-      "type": "module",
-      "file": "lib/realtime/tenants/repo/migrations/20260624120000_revert_postgrest_filter_ops.ex",
-      "line": 1
-    },
-    {
       "name": "assets",
       "type": "MODULE",
       "file": "assets/package.json",
@@ -6782,17 +6782,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 43.13,
+    "overall_score": 43.15,
     "overall_grade": "F",
-    "technical_debt_score": 56.87,
-    "remediation_hours": 213.61,
+    "technical_debt_score": 56.85,
+    "remediation_hours": 213.59,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 50.97,
+        "score": 51.08,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.89, max_cc=30, duplication=1.98%, dead_code=12"
+        "details": "avg_cc=3.89, max_cc=30, duplication=1.91%, dead_code=12"
       },
       "security": {
         "name": "Security",
@@ -7341,9 +7341,9 @@
     },
     {
       "name": "@supabase/realtime-js",
-      "version": "2.119.2",
+      "version": "2.120.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/realtime-js@2.119.2",
+      "purl": "pkg:npm/%40supabase/realtime-js@2.120.0",
       "manifest_file": "assets/package-lock.json",
       "line": 667,
       "is_direct": true,
@@ -7406,9 +7406,9 @@
     },
     {
       "name": "@supabase/realtime-js",
-      "version": "2.119.2",
+      "version": "2.120.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/realtime-js@2.119.2",
+      "purl": "pkg:npm/%40supabase/realtime-js@2.120.0",
       "manifest_file": "assets/package.json",
       "line": 9,
       "is_direct": true,
@@ -8521,9 +8521,9 @@
     },
     {
       "name": "@supabase/supabase-js",
-      "version": "2.119.2",
+      "version": "2.120.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40supabase/supabase-js@2.119.2",
+      "purl": "pkg:npm/%40supabase/supabase-js@2.120.0",
       "manifest_file": "test/e2e/package.json",
       "line": 11,
       "is_direct": true,
@@ -9256,42 +9256,42 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "406e9c8f-ad41-4b64-8162-43842303f089",
+      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
       "source_type": "code_module",
       "target": "packaging.yml#docker_arm_build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "406e9c8f-ad41-4b64-8162-43842303f089",
+      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
       "source_type": "code_module",
       "target": "packaging.yml#docker_x86_build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "406e9c8f-ad41-4b64-8162-43842303f089",
+      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
       "source_type": "code_module",
       "target": "manual_prod_build.yml#docker_arm_release",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "406e9c8f-ad41-4b64-8162-43842303f089",
+      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
       "source_type": "code_module",
       "target": "prod_build.yml#docker_arm_release",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "406e9c8f-ad41-4b64-8162-43842303f089",
+      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
       "source_type": "code_module",
       "target": "prod_build.yml#docker_x86_release",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "406e9c8f-ad41-4b64-8162-43842303f089",
+      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

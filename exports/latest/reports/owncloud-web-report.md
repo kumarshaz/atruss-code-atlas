@@ -80,7 +80,7 @@ graph TD;
 ```
 
 ## Component Details
-- **4ddf23ec-2865-445e-8b57-061a51a40e1a** (`package.json`): MODULE
+- **84f22639-f921-4f88-ae79-304fed632216** (`package.json`): MODULE
 - **@ownclouders/babel-preset** (`packages/babel-preset/package.json`): MODULE
 - **@ownclouders/design-system** (`packages/design-system/package.json`): MODULE
 - **@ownclouders/eslint-config** (`packages/eslint-config/package.json`): MODULE
@@ -137,17 +137,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (40.16/100)
-- **Technical Debt Score**: 59.84
-- **Estimated Remediation Effort**: 430.90h
+- **Overall Grade**: `F` (40.15/100)
+- **Technical Debt Score**: 59.85
+- **Estimated Remediation Effort**: 451.90h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.29, max_cc=40, duplication=87.21%, dead_code=20 |
-| Dependency Health | `A` | 96.75 | 0.15 | dependencies=1782, outdated=0, vulnerable=116, has_lockfile=True |
+| Dependency Health | `A` | 96.69 | 0.15 | dependencies=1782, outdated=0, vulnerable=118, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.94, max_cognitive=105, fitness_violations=3, oversized_files=8 |
 | Pipeline Health | `F` | 24.00 | 0.15 | workflows=10, operational_antipatterns=10, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=359, secrets=1, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=380, secrets=1, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -185,7 +185,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1782 | **Vulnerabilities**: 359 | **Secrets**: 1
+- **Dependencies Parsed**: 1782 | **Vulnerabilities**: 380 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `5.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -215,6 +215,7 @@ graph TD;
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `4.12.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `5.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.18.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-38c4-r59v-3vqw`** `markdown-it` `14.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.99.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -227,7 +228,6 @@ graph TD;
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `9.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `dev/docker/ocis.idp.config.yaml:30` (`secret: UBnt***REDACTED***`)
@@ -275,7 +275,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_4ddf23ec_2865_445e_8b57_061a51a40e1a["4ddf23ec-2865-445e-8b57-061a51a40e1a"]:::atlasCategory
+        mod_84f22639_f921_4f88_ae79_304fed632216["84f22639-f921-4f88-ae79-304fed632216"]:::atlasCategory
         mod_deployments_examples_ocis_web["deployments/examples/ocis_web"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
         mod_packages_web_app_external["packages/web-app-external"]:::atlasCategory
@@ -291,8 +291,8 @@ flowchart LR
         job__e2e_yml_e2e["_e2e.yml#e2e"]:::atlasJob
         job_release_docker_yml_docker["release-docker.yml#docker"]:::atlasJob
     end
-    mod_4ddf23ec_2865_445e_8b57_061a51a40e1a -->|BUILT_BY| job_release_docker_yml_docker
-    mod_4ddf23ec_2865_445e_8b57_061a51a40e1a -->|PACKAGED_BY| art_docker_compose_yml
+    mod_84f22639_f921_4f88_ae79_304fed632216 -->|BUILT_BY| job_release_docker_yml_docker
+    mod_84f22639_f921_4f88_ae79_304fed632216 -->|PACKAGED_BY| art_docker_compose_yml
     mod_deployments_examples_ocis_web -->|PACKAGED_BY| art_deployments_examples_ocis_web_docker_compose_yml
     mod_deployments_examples_ocis_web -->|PACKAGED_BY| art_deployments_examples_ocis_web_monitoring_tracing_docker_compose_additions_yml
     mod_docker -->|PACKAGED_BY| art_deployments_examples_ocis_web_docker_compose_yml
@@ -303,8 +303,8 @@ flowchart LR
     art_docker_Dockerfile -->|BUILT_BY| job_release_docker_yml_docker
 ```
 
-- `4ddf23ec-2865-445e-8b57-061a51a40e1a` (code_module) --[BUILT_BY]--> `release-docker.yml#docker` (ci_job)
-- `4ddf23ec-2865-445e-8b57-061a51a40e1a` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `84f22639-f921-4f88-ae79-304fed632216` (code_module) --[BUILT_BY]--> `release-docker.yml#docker` (ci_job)
+- `84f22639-f921-4f88-ae79-304fed632216` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `deployments/examples/ocis_web` (code_module) --[PACKAGED_BY]--> `deployments/examples/ocis_web/docker-compose.yml` (container)
 - `deployments/examples/ocis_web` (code_module) --[PACKAGED_BY]--> `deployments/examples/ocis_web/monitoring_tracing/docker-compose-additions.yml` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `deployments/examples/ocis_web/docker-compose.yml` (container)

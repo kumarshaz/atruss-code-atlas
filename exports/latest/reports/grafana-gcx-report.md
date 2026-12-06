@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/gcx
 # Repository Architecture Analysis: grafana/gcx
 
 ## Metadata
-- **SHA**: `52c3f57eca10a47ca6874889c546ecd68cd9021d`
+- **SHA**: `e1ce3bca134687ea14b1a6d5c8c267872a8aef51`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/gcx
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 2042
+- **files_analyzed**: 2113
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 438183
+- **loc**: 461426
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 356024
-- **test_file_count**: 1038
+- **sloc**: 376635
+- **test_file_count**: 1076
 
 # Architecture: grafana/gcx
 
 ## Context
 - **Repository**: `grafana/gcx`
-- **SHA**: `52c3f57eca10a47ca6874889c546ecd68cd9021d`
+- **SHA**: `e1ce3bca134687ea14b1a6d5c8c267872a8aef51`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -139,14 +139,14 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 
 - **Overall Grade**: `C` (77.05/100)
 - **Technical Debt Score**: 22.95
-- **Estimated Remediation Effort**: 23.24h
+- **Estimated Remediation Effort**: 27.74h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=167, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=19, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=10, operational_antipatterns=24, parallel_branches=True |
 | Security | `A` | 94.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -197,7 +197,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_04d7caeb_72c7_4840_8438_59667e08ad03["04d7caeb-72c7-4840-8438-59667e08ad03"]:::atlasCategory
+        mod_6f82e4a6_0252_47e0_8240_4a3775678a81["6f82e4a6-0252-47e0-8240-4a3775678a81"]:::atlasCategory
         mod_experimental_sandbox["experimental/sandbox"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -210,9 +210,9 @@ flowchart LR
         job_publish_gcx_wasm_yaml_publish["publish-gcx-wasm.yaml#publish"]:::atlasJob
         job_sandbox_yaml_sandbox["sandbox.yaml#sandbox"]:::atlasJob
     end
-    mod_04d7caeb_72c7_4840_8438_59667e08ad03 -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
-    mod_04d7caeb_72c7_4840_8438_59667e08ad03 -->|PACKAGED_BY| art_Dockerfile
-    mod_04d7caeb_72c7_4840_8438_59667e08ad03 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_6f82e4a6_0252_47e0_8240_4a3775678a81 -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
+    mod_6f82e4a6_0252_47e0_8240_4a3775678a81 -->|PACKAGED_BY| art_Dockerfile
+    mod_6f82e4a6_0252_47e0_8240_4a3775678a81 -->|PACKAGED_BY| art_docker_compose_yml
     mod_experimental_sandbox -->|BUILT_BY| job_publish_gcx_wasm_yaml_build
     mod_experimental_sandbox -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
     mod_experimental_sandbox -->|BUILT_BY| job_sandbox_yaml_sandbox
@@ -220,9 +220,9 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
 ```
 
-- `04d7caeb-72c7-4840-8438-59667e08ad03` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
-- `04d7caeb-72c7-4840-8438-59667e08ad03` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `04d7caeb-72c7-4840-8438-59667e08ad03` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `6f82e4a6-0252-47e0-8240-4a3775678a81` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
+- `6f82e4a6-0252-47e0-8240-4a3775678a81` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `6f82e4a6-0252-47e0-8240-4a3775678a81` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#build` (ci_job)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `sandbox.yaml#sandbox` (ci_job)
@@ -242,51 +242,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/gcx (9 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Release___Deploy["Release & Deploy (5 workflows · 7 jobs)"]
-    direction TB
-    subgraph sg_wf_3_Deploy_pr_preview["Deploy pr preview (1 jobs)"]
-      direction TB
-      wf_3_Deploy_pr_preview(["Trigger: Deploy pr preview"]):::atlasWorkflow
-      job_3_deploy_pr_preview["deploy-pr-preview"]:::atlasJob
-      wf_3_Deploy_pr_preview --> job_3_deploy_pr_preview
-    end
-    pipeline_root --> wf_3_Deploy_pr_preview
-    subgraph sg_wf_4_Publish_gcx_wasm["Publish gcx.wasm (3 jobs)"]
-      direction TB
-      wf_4_Publish_gcx_wasm(["Trigger: Publish gcx.wasm"]):::atlasWorkflow
-      job_4_build["build"]:::atlasJob
-      job_4_precompile["precompile"]:::atlasJob
-      job_4_publish["publish"]:::atlasJob
-      wf_4_Publish_gcx_wasm --> job_4_build
-      job_4_build --> job_4_precompile
-      job_4_build --> job_4_publish
-      job_4_precompile --> job_4_publish
-    end
-    pipeline_root --> wf_4_Publish_gcx_wasm
-    subgraph sg_wf_5_Publish_Homebrew_Formula["Publish Homebrew Formula (1 jobs)"]
-      direction TB
-      wf_5_Publish_Homebrew_Formula(["Trigger: Publish Homebrew Formula"]):::atlasWorkflow
-      job_5_publish["publish"]:::atlasJob
-      wf_5_Publish_Homebrew_Formula --> job_5_publish
-    end
-    pipeline_root --> wf_5_Publish_Homebrew_Formula
-    subgraph sg_wf_6_Release["Release (1 jobs)"]
-      direction TB
-      wf_6_Release(["Trigger: Release"]):::atlasWorkflow
-      job_6_release["release"]:::atlasJob
-      wf_6_Release --> job_6_release
-    end
-    pipeline_root --> wf_6_Release
-    subgraph sg_wf_8_Windows_release_smoke["Windows release smoke (1 jobs)"]
-      direction TB
-      wf_8_Windows_release_smoke(["Trigger: Windows release smoke"]):::atlasWorkflow
-      job_8_smoke["smoke"]:::atlasJob
-      wf_8_Windows_release_smoke --> job_8_smoke
-    end
-    pipeline_root --> wf_8_Windows_release_smoke
-  end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (4 workflows · 8 jobs)"]
+  pipeline_root(["grafana/gcx (10 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (5 workflows · 9 jobs)"]
     direction TB
     subgraph sg_wf_0_CI["CI (5 jobs)"]
       direction TB
@@ -313,12 +270,66 @@ graph TD;
       wf_2_Claude_Code --> job_2_claude
     end
     pipeline_root --> wf_2_Claude_Code
-    subgraph sg_wf_7_Sandbox["Sandbox (1 jobs)"]
+    subgraph sg_wf_4_PR_body["PR body (1 jobs)"]
       direction TB
-      wf_7_Sandbox(["Trigger: Sandbox"]):::atlasWorkflow
-      job_7_sandbox["sandbox"]:::atlasJob
-      wf_7_Sandbox --> job_7_sandbox
+      wf_4_PR_body(["Trigger: PR body"]):::atlasWorkflow
+      job_4_pr_body["pr-body"]:::atlasJob
+      wf_4_PR_body --> job_4_pr_body
     end
-    pipeline_root --> wf_7_Sandbox
+    pipeline_root --> wf_4_PR_body
+    subgraph sg_wf_8_Sandbox["Sandbox (1 jobs)"]
+      direction TB
+      wf_8_Sandbox(["Trigger: Sandbox"]):::atlasWorkflow
+      job_8_sandbox["sandbox"]:::atlasJob
+      wf_8_Sandbox --> job_8_sandbox
+    end
+    pipeline_root --> wf_8_Sandbox
+  end
+  subgraph sg_grp_1_Release___Deploy["Release & Deploy (5 workflows · 9 jobs)"]
+    direction TB
+    subgraph sg_wf_3_Deploy_pr_preview["Deploy pr preview (1 jobs)"]
+      direction TB
+      wf_3_Deploy_pr_preview(["Trigger: Deploy pr preview"]):::atlasWorkflow
+      job_3_deploy_pr_preview["deploy-pr-preview"]:::atlasJob
+      wf_3_Deploy_pr_preview --> job_3_deploy_pr_preview
+    end
+    pipeline_root --> wf_3_Deploy_pr_preview
+    subgraph sg_wf_5_Publish_gcx_wasm["Publish gcx.wasm (3 jobs)"]
+      direction TB
+      wf_5_Publish_gcx_wasm(["Trigger: Publish gcx.wasm"]):::atlasWorkflow
+      job_5_build["build"]:::atlasJob
+      job_5_precompile["precompile"]:::atlasJob
+      job_5_publish["publish"]:::atlasJob
+      wf_5_Publish_gcx_wasm --> job_5_build
+      job_5_build --> job_5_precompile
+      job_5_build --> job_5_publish
+      job_5_precompile --> job_5_publish
+    end
+    pipeline_root --> wf_5_Publish_gcx_wasm
+    subgraph sg_wf_6_Publish_Homebrew_Formula["Publish Homebrew Formula (1 jobs)"]
+      direction TB
+      wf_6_Publish_Homebrew_Formula(["Trigger: Publish Homebrew Formula"]):::atlasWorkflow
+      job_6_publish["publish"]:::atlasJob
+      wf_6_Publish_Homebrew_Formula --> job_6_publish
+    end
+    pipeline_root --> wf_6_Publish_Homebrew_Formula
+    subgraph sg_wf_7_Release["Release (3 jobs)"]
+      direction TB
+      wf_7_Release(["Trigger: Release"]):::atlasWorkflow
+      job_7_release["release"]:::atlasJob
+      job_7_packslip["packslip"]:::atlasJob
+      job_7_publish_packslip["publish-packslip"]:::atlasJob
+      wf_7_Release --> job_7_release
+      job_7_release --> job_7_packslip
+      job_7_packslip --> job_7_publish_packslip
+    end
+    pipeline_root --> wf_7_Release
+    subgraph sg_wf_9_Windows_release_smoke["Windows release smoke (1 jobs)"]
+      direction TB
+      wf_9_Windows_release_smoke(["Trigger: Windows release smoke"]):::atlasWorkflow
+      job_9_smoke["smoke"]:::atlasJob
+      wf_9_Windows_release_smoke --> job_9_smoke
+    end
+    pipeline_root --> wf_9_Windows_release_smoke
   end
 ```

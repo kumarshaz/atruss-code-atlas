@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-go
 # Repository Architecture Analysis: getsentry/sentry-go
 
 ## Metadata
-- **SHA**: `a09c1a6a8be29c7fd66ac60a8de966114339e2bf`
+- **SHA**: `3d9041a1acaf43ce5a4cabd958811e21ee52d4bb`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 235
+- **component_count**: 234
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 235
+- **files_analyzed**: 234
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Gin / Echo / Fiber
 - **import_edges**: 0 entry(ies)
-- **loc**: 49286
+- **loc**: 49176
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 40611
-- **test_file_count**: 92
+- **sloc**: 40527
+- **test_file_count**: 91
 
 # Architecture: getsentry/sentry-go
 
 ## Context
 - **Repository**: `getsentry/sentry-go`
-- **SHA**: `a09c1a6a8be29c7fd66ac60a8de966114339e2bf`
+- **SHA**: `3d9041a1acaf43ce5a4cabd958811e21ee52d4bb`
 - **Ecosystem**: Go
 - **Framework**: Go Gin / Echo / Fiber
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/sentry-go (235 components)"]):::atlasRoot
+    repo_root(["getsentry/sentry-go (234 components)"]):::atlasRoot
     dir_0__root_["(root) (63)"]:::atlasCategory
     repo_root --> dir_0__root_
     subgraph sg_dir_1_internal["internal (55)"]
@@ -89,13 +89,13 @@ graph TD;
     repo_root --> dir_3_sql
     dir_4_protocol["protocol (7)"]:::atlasCategory
     repo_root --> dir_4_protocol
-    dir_other_modules["+19 more modules (62)"]:::atlasMore
+    dir_other_modules["+19 more modules (61)"]:::atlasMore
     repo_root --> dir_other_modules
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 235 across 24 module group(s):
+Showing top 60 representative components out of 234 across 24 module group(s):
 
 - **Module `(root)`** (63 components — module: 63)
 - **Module `internal`** (55 components — module: 55)
@@ -103,8 +103,8 @@ Showing top 60 representative components out of 235 across 24 module group(s):
 - **Module `sql`** (18 components — module: 18)
 - **Module `protocol`** (7 components — module: 7)
 - **Module `attribute`** (6 components — module: 6)
-- **Module `otel`** (6 components — module: 6)
 - **Module `grpc`** (5 components — module: 5)
+- **Module `otel`** (5 components — module: 5)
 - **Module `report`** (5 components — module: 5)
 - **Module `slog`** (5 components — module: 5)
 - **Module `crosstest`** (4 components — module: 4)

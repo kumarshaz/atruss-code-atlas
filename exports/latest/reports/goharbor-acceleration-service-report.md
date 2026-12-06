@@ -222,7 +222,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_025e8ee9_56fb_4072_a42c_6be805a8bb91["025e8ee9-56fb-4072-a42c-6be805a8bb91"]:::atlasCategory
+        mod_ac6db7ff_adea_40f4_9640_a01c25cc2814["ac6db7ff-adea-40f4-9640-a01c25cc2814"]:::atlasCategory
         mod_script_release["script/release"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -231,12 +231,12 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_release_yml_build_image["release.yml#build_image"]:::atlasJob
     end
-    mod_025e8ee9_56fb_4072_a42c_6be805a8bb91 -->|BUILT_BY| job_release_yml_build_image
+    mod_ac6db7ff_adea_40f4_9640_a01c25cc2814 -->|BUILT_BY| job_release_yml_build_image
     mod_script_release -->|PACKAGED_BY| art_script_release_Dockerfile
     art_script_release_Dockerfile -->|BUILT_BY| job_release_yml_build_image
 ```
 
-- `025e8ee9-56fb-4072-a42c-6be805a8bb91` (code_module) --[BUILT_BY]--> `release.yml#build_image` (ci_job)
+- `ac6db7ff-adea-40f4-9640-a01c25cc2814` (code_module) --[BUILT_BY]--> `release.yml#build_image` (ci_job)
 - `script/release` (code_module) --[PACKAGED_BY]--> `script/release/Dockerfile` (container)
 - `script/release/Dockerfile` (container) --[BUILT_BY]--> `release.yml#build_image` (ci_job)
 

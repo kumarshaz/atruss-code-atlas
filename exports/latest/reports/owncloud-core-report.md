@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for owncloud/core
 # Repository Architecture Analysis: owncloud/core
 
 ## Metadata
-- **SHA**: `e9be7f457430ac136ab82c90b0bf46f1c6dbda39`
+- **SHA**: `b6eee2c70b1e79a88fd01b0d3e507a7a2bf33ea7`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for owncloud/core
 
 ## Context
 - **Repository**: `owncloud/core`
-- **SHA**: `e9be7f457430ac136ab82c90b0bf46f1c6dbda39`
+- **SHA**: `b6eee2c70b1e79a88fd01b0d3e507a7a2bf33ea7`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -138,7 +138,7 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 
 - **Overall Grade**: `C` (70.70/100)
 - **Technical Debt Score**: 29.30
-- **Estimated Remediation Effort**: 45.83h
+- **Estimated Remediation Effort**: 46.83h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -146,12 +146,12 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=55, outdated=0, vulnerable=11, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 78.00 | 0.15 | workflows=12, operational_antipatterns=9, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=22, secrets=2, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=23, secrets=2, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 55 | **Vulnerabilities**: 22 | **Secrets**: 2
+- **Dependencies Parsed**: 55 | **Vulnerabilities**: 23 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2x45-7fc3-mxwq`** `firebase/php-jwt` `7.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -175,6 +175,7 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wm3w-8rrp-j577`** `guzzlehttp/guzzle` `7.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wm3w-8rrp-j577`** `guzzlehttp/guzzle` `7.15` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xqw3-x93m-887x`** `symfony/routing` `7.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-xx3c-qf5g-hc39`** `symfony/mailer` `7.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)

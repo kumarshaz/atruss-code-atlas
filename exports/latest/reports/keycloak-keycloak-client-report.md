@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-client
 # Repository Architecture Analysis: keycloak/keycloak-client
 
 ## Metadata
-- **SHA**: `4e8dc2a47cbf9151830c080c9ee07f2dc13fe8d2`
+- **SHA**: `0c9ed28159b6d0416e4cbd59940e6e0a22566def`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-client
 
 ## Context
 - **Repository**: `keycloak/keycloak-client`
-- **SHA**: `4e8dc2a47cbf9151830c080c9ee07f2dc13fe8d2`
+- **SHA**: `0c9ed28159b6d0416e4cbd59940e6e0a22566def`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 

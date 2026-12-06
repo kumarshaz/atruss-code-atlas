@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-helm
 # Repository Architecture Analysis: mattermost/mattermost-helm
 
 ## Metadata
-- **SHA**: `3936e8accf5036f43166f3e34541863b2774286b`
+- **SHA**: `d80a96729e11ddb34e9589f289e52ef475d920e9`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-helm
 
 ## Context
 - **Repository**: `mattermost/mattermost-helm`
-- **SHA**: `3936e8accf5036f43166f3e34541863b2774286b`
+- **SHA**: `d80a96729e11ddb34e9589f289e52ef475d920e9`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 

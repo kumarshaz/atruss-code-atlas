@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-dotnet
 # Repository Architecture Analysis: getsentry/sentry-dotnet
 
 ## Metadata
-- **SHA**: `a00b02587b41a5145f0a7523ce8ab1b6174a2d80`
+- **SHA**: `b30a1993ee33cdb70eca6f6fd60eac03bd6325c5`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.66
-- **avg_cyclomatic_complexity**: 1.62
+- **avg_cyclomatic_complexity**: 1.63
 - **component_count**: 157
-- **dead_code_count**: 511
+- **dead_code_count**: 516
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 88.77
+- **duplication_pct**: 88.79
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1406
+- **files_analyzed**: 1420
 - **fitness_passed**: False
 - **fitness_violation_count**: 5
 - **framework**: ASP.NET Core
 - **import_edges**: 100 entry(ies)
-- **loc**: 164497
+- **loc**: 166304
 - **max_cognitive_complexity**: 41
-- **max_cyclomatic_complexity**: 52
-- **sloc**: 120201
-- **test_file_count**: 849
+- **max_cyclomatic_complexity**: 53
+- **sloc**: 121465
+- **test_file_count**: 854
 
 # Architecture: getsentry/sentry-dotnet
 
 ## Context
 - **Repository**: `getsentry/sentry-dotnet`
-- **SHA**: `a00b02587b41a5145f0a7523ce8ab1b6174a2d80`
+- **SHA**: `b30a1993ee33cdb70eca6f6fd60eac03bd6325c5`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -180,14 +180,14 @@ Showing top 60 representative components out of 157 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (30.88/100)
-- **Technical Debt Score**: 69.12
-- **Estimated Remediation Effort**: 257.28h
+- **Overall Grade**: `F` (30.87/100)
+- **Technical Debt Score**: 69.13
+- **Estimated Remediation Effort**: 258.54h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.62, max_cc=52, duplication=88.77%, dead_code=511 |
-| Dependency Health | `B` | 82.86 | 0.15 | dependencies=257, outdated=0, vulnerable=11, has_lockfile=False |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.63, max_cc=53, duplication=88.79%, dead_code=516 |
+| Dependency Health | `B` | 82.83 | 0.15 | dependencies=253, outdated=0, vulnerable=11, has_lockfile=False |
 | Maintainability | `F` | 13.00 | 0.15 | avg_cognitive=0.66, max_cognitive=41, fitness_violations=5, oversized_files=14 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=34, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=6, pipeline_security_findings=20 |
@@ -197,13 +197,13 @@ Showing top 60 representative components out of 157 across 5 module group(s):
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (BlazorSentryIntegration -> SentryCircuitHandler -> BlazorSentryIntegration)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (TransactionController -> VersionController -> TransactionController)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.77) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.79) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (41.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (52.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (53.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 257 | **Vulnerabilities**: 3 | **Secrets**: 6
+- **Dependencies Parsed**: 253 | **Vulnerabilities**: 3 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-4625-4j76-fww9`** `OpenTelemetry.Exporter.OpenTelemetryProtocol` `1.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -249,7 +249,7 @@ Showing top 60 representative components out of 157 across 5 module group(s):
 - `GraphQL` `7.6.0` (NuGet, `samples/Sentry.Samples.GraphQL.Server/Sentry.Samples.GraphQL.Server.csproj`)
 - `GraphQL.Client` `6.0.0` (NuGet, `samples/Sentry.Samples.GraphQL.Client.Http/Sentry.Samples.GraphQL.Client.Http.csproj`)
 - `GraphQL.Client` `6.0.0` (NuGet, `samples/Sentry.Samples.GraphQL.Server/Sentry.Samples.GraphQL.Server.csproj`)
-- ... (+227 more dependencies)
+- ... (+223 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

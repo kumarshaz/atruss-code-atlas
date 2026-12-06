@@ -1,12 +1,12 @@
 {
   "repository": "langfuse/langfuse-k8s",
-  "sha": "1e562801ea52e1be1db1df0e4f3142d4f5160dda",
+  "sha": "4cfe9d89e3348cfda85b4fc0443389c0af8849a5",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
-    "files_analyzed": 73,
-    "loc": 8797,
-    "sloc": 7700,
-    "component_count": 73,
+    "files_analyzed": 75,
+    "loc": 8944,
+    "sloc": 7833,
+    "component_count": 75,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 42,
+    "test_file_count": 44,
     "framework": "Helm Chart",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -554,7 +554,7 @@
             },
             {
               "name": "Run zizmor",
-              "uses": "zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd",
+              "uses": "zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1",
               "with": {
                 "advanced-security": "${{ github.event_name == 'push' && 'true' || 'false' }}",
                 "min-severity": "low"
@@ -825,6 +825,12 @@
       "line": 1
     },
     {
+      "name": "clickhouse-annotations_test",
+      "type": "module",
+      "file": "charts/langfuse/tests/clickhouse-annotations_test.yaml",
+      "line": 1
+    },
+    {
       "name": "clickhouse-cluster_test",
       "type": "module",
       "file": "charts/langfuse/tests/clickhouse-cluster_test.yaml",
@@ -996,6 +1002,12 @@
       "name": "worker-liveness-probe_test",
       "type": "module",
       "file": "charts/langfuse/tests/worker-liveness-probe_test.yaml",
+      "line": 1
+    },
+    {
+      "name": "worker-readiness-probe_test",
+      "type": "module",
+      "file": "charts/langfuse/tests/worker-readiness-probe_test.yaml",
       "line": 1
     },
     {

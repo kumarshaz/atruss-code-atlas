@@ -153,17 +153,17 @@ Showing top 60 representative components out of 102 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.28/100)
-- **Technical Debt Score**: 52.72
-- **Estimated Remediation Effort**: 206.01h
+- **Overall Grade**: `F` (47.24/100)
+- **Technical Debt Score**: 52.76
+- **Estimated Remediation Effort**: 231.02h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 45.40 | 0.20 | avg_cc=3.15, max_cc=47, duplication=61.66%, dead_code=2 |
-| Dependency Health | `A` | 97.67 | 0.15 | dependencies=1204, outdated=0, vulnerable=56, has_lockfile=True |
+| Dependency Health | `A` | 97.43 | 0.15 | dependencies=1204, outdated=0, vulnerable=62, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.58, max_cognitive=100, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 30.00 | 0.15 | workflows=6, operational_antipatterns=10, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=159, secrets=0, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=184, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -174,7 +174,7 @@ Showing top 60 representative components out of 102 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1204 | **Vulnerabilities**: 159 | **Secrets**: 0
+- **Dependencies Parsed**: 1204 | **Vulnerabilities**: 184 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jq-vg5j-6vgg`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -195,6 +195,8 @@ Showing top 60 representative components out of 102 across 4 module group(s):
 - **[MEDIUM] `GHSA-2w6w-674q-4c4q`** `handlebars` `4.7.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.18.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.103.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -215,8 +217,6 @@ Showing top 60 representative components out of 102 across 4 module group(s):
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.18.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5c6j-r48x-rmvq`** `serialize-javascript` `1.9.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5fg8-2547-mr8q`** `xmldom` `0.1.31` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@babel/core` `7.21.3` (npm, `package.json`)
@@ -261,7 +261,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_77fce15e_ec57_4962_8da5_5eb515af1669["77fce15e-ec57-4962-8da5-5eb515af1669"]:::atlasCategory
+        mod_25c7cebb_5e0b_47b9_a713_c7dd1b500ac2["25c7cebb-5e0b-47b9-a713-c7dd1b500ac2"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_docs_yml_build_docs["build-docs.yml#build-docs"]:::atlasJob
@@ -271,20 +271,20 @@ flowchart LR
         job_npm_publish_yml_publish["npm-publish.yml#publish"]:::atlasJob
         job_stale_yml_stale["stale.yml#stale"]:::atlasJob
     end
-    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|BUILT_BY| job_build_docs_yml_build_docs
-    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|BUILT_BY| job_build_v1_yml_build
-    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|BUILT_BY| job_dependabot_reviewer_yml_review
-    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|BUILT_BY| job_stale_yml_stale
-    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|DEPLOYED_BY| job_npm_publish_v1_yml_publish
-    mod_77fce15e_ec57_4962_8da5_5eb515af1669 -->|DEPLOYED_BY| job_npm_publish_yml_publish
+    mod_25c7cebb_5e0b_47b9_a713_c7dd1b500ac2 -->|BUILT_BY| job_build_docs_yml_build_docs
+    mod_25c7cebb_5e0b_47b9_a713_c7dd1b500ac2 -->|BUILT_BY| job_build_v1_yml_build
+    mod_25c7cebb_5e0b_47b9_a713_c7dd1b500ac2 -->|BUILT_BY| job_dependabot_reviewer_yml_review
+    mod_25c7cebb_5e0b_47b9_a713_c7dd1b500ac2 -->|BUILT_BY| job_stale_yml_stale
+    mod_25c7cebb_5e0b_47b9_a713_c7dd1b500ac2 -->|DEPLOYED_BY| job_npm_publish_v1_yml_publish
+    mod_25c7cebb_5e0b_47b9_a713_c7dd1b500ac2 -->|DEPLOYED_BY| job_npm_publish_yml_publish
 ```
 
-- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[BUILT_BY]--> `build-docs.yml#build-docs` (ci_job)
-- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[BUILT_BY]--> `build-v1.yml#build` (ci_job)
-- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[BUILT_BY]--> `dependabot-reviewer.yml#review` (ci_job)
-- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
-- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[DEPLOYED_BY]--> `npm-publish-v1.yml#publish` (ci_job)
-- `77fce15e-ec57-4962-8da5-5eb515af1669` (code_module) --[DEPLOYED_BY]--> `npm-publish.yml#publish` (ci_job)
+- `25c7cebb-5e0b-47b9-a713-c7dd1b500ac2` (code_module) --[BUILT_BY]--> `build-docs.yml#build-docs` (ci_job)
+- `25c7cebb-5e0b-47b9-a713-c7dd1b500ac2` (code_module) --[BUILT_BY]--> `build-v1.yml#build` (ci_job)
+- `25c7cebb-5e0b-47b9-a713-c7dd1b500ac2` (code_module) --[BUILT_BY]--> `dependabot-reviewer.yml#review` (ci_job)
+- `25c7cebb-5e0b-47b9-a713-c7dd1b500ac2` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
+- `25c7cebb-5e0b-47b9-a713-c7dd1b500ac2` (code_module) --[DEPLOYED_BY]--> `npm-publish-v1.yml#publish` (ci_job)
+- `25c7cebb-5e0b-47b9-a713-c7dd1b500ac2` (code_module) --[DEPLOYED_BY]--> `npm-publish.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

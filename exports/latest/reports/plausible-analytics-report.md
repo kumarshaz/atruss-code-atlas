@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/analytics
 # Repository Architecture Analysis: plausible/analytics
 
 ## Metadata
-- **SHA**: `06efc5e79afe877d7399ad2af320eff5488271bc`
+- **SHA**: `53c6ce3c476ad5816f1579106b27df4307680ee9`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for plausible/analytics
 - **component_count**: 459
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 13.43
+- **duplication_pct**: 13.22
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1651
+- **files_analyzed**: 1679
 - **fitness_passed**: False
 - **fitness_violation_count**: 21
 - **framework**: Phoenix
 - **import_edges**: 100 entry(ies)
-- **loc**: 297155
+- **loc**: 301837
 - **max_cognitive_complexity**: 141
 - **max_cyclomatic_complexity**: 59
-- **sloc**: 247097
-- **test_file_count**: 589
+- **sloc**: 250905
+- **test_file_count**: 598
 
 # Architecture: plausible/analytics
 
 ## Context
 - **Repository**: `plausible/analytics`
-- **SHA**: `06efc5e79afe877d7399ad2af320eff5488271bc`
+- **SHA**: `53c6ce3c476ad5816f1579106b27df4307680ee9`
 - **Ecosystem**: Elixir
 - **Framework**: Phoenix
 
@@ -61,10 +61,10 @@ graph TD;
       dir_0_assets --> sub_0_2__module_root_
     end
     repo_root --> dir_0_assets
-    subgraph sg_dir_1_lib["lib (134)"]
+    subgraph sg_dir_1_lib["lib (129)"]
       direction TB
-      dir_1_lib["lib (134)"]:::atlasCategory
-      sub_1_0_plausible["plausible (120)"]:::atlasWorkflow
+      dir_1_lib["lib (129)"]:::atlasCategory
+      sub_1_0_plausible["plausible (115)"]:::atlasWorkflow
       dir_1_lib --> sub_1_0_plausible
       sub_1_1_mix["mix (7)"]:::atlasWorkflow
       dir_1_lib --> sub_1_1_mix
@@ -74,10 +74,10 @@ graph TD;
       dir_1_lib --> sub_1_more
     end
     repo_root --> dir_1_lib
-    subgraph sg_dir_2_extra["extra (101)"]
+    subgraph sg_dir_2_extra["extra (106)"]
       direction TB
-      dir_2_extra["extra (101)"]:::atlasCategory
-      sub_2_0_lib_plausible["lib/plausible (57)"]:::atlasWorkflow
+      dir_2_extra["extra (106)"]:::atlasCategory
+      sub_2_0_lib_plausible["lib/plausible (62)"]:::atlasWorkflow
       dir_2_extra --> sub_2_0_lib_plausible
       sub_2_1_lib_plausible_web["lib/plausible_web (43)"]:::atlasWorkflow
       dir_2_extra --> sub_2_1_lib_plausible_web
@@ -99,8 +99,8 @@ graph TD;
 Showing top 60 representative components out of 459 across 7 module group(s):
 
 - **Module `assets`** (204 components — UI_COMPONENT: 203, MODULE: 1)
-- **Module `lib`** (134 components — module: 134)
-- **Module `extra`** (101 components — module: 101)
+- **Module `lib`** (129 components — module: 129)
+- **Module `extra`** (106 components — module: 106)
 - **Module `config`** (10 components — module: 10)
 - **Module `(root)`** (5 components — module: 5)
 - **Module `tracker`** (4 components — MODULE: 2, API_ROUTE: 2)
@@ -169,17 +169,17 @@ Showing top 60 representative components out of 459 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (33.88/100)
-- **Technical Debt Score**: 66.12
-- **Estimated Remediation Effort**: 193.72h
+- **Overall Grade**: `F` (33.99/100)
+- **Technical Debt Score**: 66.01
+- **Estimated Remediation Effort**: 181.65h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 42.86 | 0.20 | avg_cc=2.75, max_cc=59, duplication=13.43%, dead_code=6 |
-| Dependency Health | `A` | 98.70 | 0.15 | dependencies=1504, outdated=0, vulnerable=39, has_lockfile=True |
+| Code Quality | `F` | 43.17 | 0.20 | avg_cc=2.75, max_cc=59, duplication=13.22%, dead_code=6 |
+| Dependency Health | `A` | 99.04 | 0.15 | dependencies=1505, outdated=0, vulnerable=29, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.43, max_cognitive=141, fitness_violations=21, oversized_files=7 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=71, secrets=12, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=59, secrets=12, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -208,7 +208,7 @@ Showing top 60 representative components out of 459 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1504 | **Vulnerabilities**: 71 | **Secrets**: 12
+- **Dependencies Parsed**: 1505 | **Vulnerabilities**: 59 | **Secrets**: 12
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `EEF-CVE-2026-112880`** `hackney` `4.8` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -254,14 +254,14 @@ Showing top 60 representative components out of 459 across 7 module group(s):
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `config/.env.dev:7` (`TOTP_VAULT_KEY=Q3BD***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.dev:21` (`GOOGLE_CLIENT_SECRET=GOCS***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.dev:37` (`HELP_SCOUT_VAULT_KEY=ym9Z***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.dev:24` (`GOOGLE_CLIENT_SECRET=GOCS***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.dev:40` (`HELP_SCOUT_VAULT_KEY=ym9Z***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `config/.env.e2e_test:8` (`TOTP_VAULT_KEY=Q3BD***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.e2e_test:22` (`GOOGLE_CLIENT_SECRET=GOCS***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.e2e_test:38` (`HELP_SCOUT_VAULT_KEY=ym9Z***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.e2e_test:25` (`GOOGLE_CLIENT_SECRET=GOCS***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.e2e_test:41` (`HELP_SCOUT_VAULT_KEY=ym9Z***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `config/.env.load:7` (`TOTP_VAULT_KEY=Q3BD***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.load:20` (`GOOGLE_CLIENT_SECRET=GOCS***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.load:36` (`HELP_SCOUT_VAULT_KEY=ym9Z***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.load:23` (`GOOGLE_CLIENT_SECRET=GOCS***REDACTED***`)
+- **[HIGH] `ATRUSS-SEC-005`** at `config/.env.load:39` (`HELP_SCOUT_VAULT_KEY=ym9Z***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `config/.env.test:4` (`TOTP_VAULT_KEY=1Jah***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `config/.env.test:21` (`HELP_SCOUT_VAULT_KEY=ym9Z***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `fixture/ga_refresh_token.json:6` (`"refresh_token": "1//x***REDACTED***"`)
@@ -297,7 +297,7 @@ Showing top 60 representative components out of 459 across 7 module group(s):
 - `finch` `0.25` (hex, `mix.exs`)
 - `fun_with_flags` `1.13.0` (hex, `mix.exs`)
 - `fun_with_flags_ui` `1.0` (hex, `mix.exs`)
-- ... (+1474 more dependencies)
+- ... (+1475 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -309,8 +309,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_8cf9bda0_e247_40aa_8b85_30e667c3e205["8cf9bda0-e247-40aa-8b85-30e667c3e205"]:::atlasCategory
         mod_assets["assets"]:::atlasCategory
-        mod_bbc8eb57_39bc_4527_b5db_3294434a365e["bbc8eb57-39bc-4527-b5db-3294434a365e"]:::atlasCategory
         mod_e2e["e2e"]:::atlasCategory
         mod_tracker["tracker"]:::atlasCategory
         mod_tracker_npm_package["tracker/npm_package"]:::atlasCategory
@@ -330,11 +330,11 @@ flowchart LR
         job_tracker_yml_merge_sharded_test_report["tracker.yml#merge-sharded-test-report"]:::atlasJob
         job_tracker_yml_test["tracker.yml#test"]:::atlasJob
     end
+    mod_8cf9bda0_e247_40aa_8b85_30e667c3e205 -->|PACKAGED_BY| art_Dockerfile
     mod_assets -->|BUILT_BY| job_elixir_yml_e2e
     mod_assets -->|BUILT_BY| job_elixir_yml_static
     mod_assets -->|BUILT_BY| job_node_yml_build
     mod_assets -->|PACKAGED_BY| art_Dockerfile
-    mod_bbc8eb57_39bc_4527_b5db_3294434a365e -->|PACKAGED_BY| art_Dockerfile
     mod_e2e -->|BUILT_BY| job_elixir_yml_e2e
     mod_e2e -->|BUILT_BY| job_elixir_yml_merge_sharded_e2e_test_report
     mod_e2e -->|PACKAGED_BY| art_test_e2e_main_tf
@@ -350,11 +350,11 @@ flowchart LR
     mod_tracker_npm_package -->|DEPLOYED_BY| job_tracker_script_npm_release_yml_tracker_release_npm
 ```
 
+- `8cf9bda0-e247-40aa-8b85-30e667c3e205` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `assets` (code_module) --[BUILT_BY]--> `elixir.yml#e2e` (ci_job)
 - `assets` (code_module) --[BUILT_BY]--> `elixir.yml#static` (ci_job)
 - `assets` (code_module) --[BUILT_BY]--> `node.yml#build` (ci_job)
 - `assets` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `bbc8eb57-39bc-4527-b5db-3294434a365e` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `e2e` (code_module) --[BUILT_BY]--> `elixir.yml#e2e` (ci_job)
 - `e2e` (code_module) --[BUILT_BY]--> `elixir.yml#merge-sharded-e2e-test-report` (ci_job)
 - `e2e` (code_module) --[PACKAGED_BY]--> `test/e2e/main.tf` (iac)

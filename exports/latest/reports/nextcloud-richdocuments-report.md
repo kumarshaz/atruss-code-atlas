@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/richdocuments
 # Repository Architecture Analysis: nextcloud/richdocuments
 
 ## Metadata
-- **SHA**: `ecaeada95f3904ed3a7a259518c5ba61723dbe48`
+- **SHA**: `2e316624c1b2ea6a6749c65ada690a1135a0384a`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 183
+- **component_count**: 188
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 183
+- **files_analyzed**: 188
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 21195
+- **loc**: 22043
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 14864
-- **test_file_count**: 72
+- **sloc**: 15500
+- **test_file_count**: 78
 
 # Architecture: nextcloud/richdocuments
 
 ## Context
 - **Repository**: `nextcloud/richdocuments`
-- **SHA**: `ecaeada95f3904ed3a7a259518c5ba61723dbe48`
+- **SHA**: `2e316624c1b2ea6a6749c65ada690a1135a0384a`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,13 +49,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/richdocuments (183 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (131)"]
+    repo_root(["nextcloud/richdocuments (188 components)"]):::atlasRoot
+    subgraph sg_dir_0_lib["lib (132)"]
       direction TB
-      dir_0_lib["lib (131)"]:::atlasCategory
+      dir_0_lib["lib (132)"]:::atlasCategory
       sub_0_0_Service["Service (22)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0_Service
-      sub_0_1_Listener["Listener (16)"]:::atlasWorkflow
+      sub_0_1_Listener["Listener (17)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_Listener
       sub_0_2_Controller["Controller (14)"]:::atlasWorkflow
       dir_0_lib --> sub_0_2_Controller
@@ -63,10 +63,10 @@ graph TD;
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (45)"]
+    subgraph sg_dir_1_tests["tests (49)"]
       direction TB
-      dir_1_tests["tests (45)"]:::atlasCategory
-      sub_1_0_lib["lib (37)"]:::atlasWorkflow
+      dir_1_tests["tests (49)"]:::atlasCategory
+      sub_1_0_lib["lib (41)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_lib
       sub_1_1_features["features (6)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_features
@@ -88,10 +88,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 183 across 6 module group(s):
+Showing top 60 representative components out of 188 across 6 module group(s):
 
-- **Module `lib`** (131 components — module: 131)
-- **Module `tests`** (45 components — module: 45)
+- **Module `lib`** (132 components — module: 132)
+- **Module `tests`** (49 components — module: 49)
 - **Module `templates`** (3 components — module: 3)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `appinfo`** (1 components — module: 1)
@@ -115,6 +115,8 @@ Showing top 60 representative components out of 183 across 6 module group(s):
 - **Asset** (`lib/Db/Asset.php`): module
 - **AssetMapper** (`lib/Db/AssetMapper.php`): module
 - **AssetsController** (`lib/Controller/AssetsController.php`): module
+- **BeforeDirectFileDownloadListener** (`lib/Listener/BeforeDirectFileDownloadListener.php`): module
+- **BeforeDirectFileDownloadListenerTest** (`tests/lib/Listener/BeforeDirectFileDownloadListenerTest.php`): module
 - **BeforeFederationRedirectEvent** (`lib/Events/BeforeFederationRedirectEvent.php`): module
 - **BeforeFetchPreviewListener** (`lib/Listener/BeforeFetchPreviewListener.php`): module
 - **BeforeGetTemplatesListener** (`lib/Listener/BeforeGetTemplatesListener.php`): module
@@ -155,46 +157,50 @@ Showing top 60 representative components out of 183 across 6 module group(s):
 - **DocumentOpenedEvent** (`lib/Events/DocumentOpenedEvent.php`): module
 - **DocumentTrait** (`lib/Controller/DocumentTrait.php`): module
 - **EMF** (`lib/Preview/EMF.php`): module
-- **ExpiredTokenException** (`lib/Exceptions/ExpiredTokenException.php`): module
-- **FederationContext** (`tests/features/bootstrap/FederationContext.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.45/100)
-- **Technical Debt Score**: 39.55
-- **Estimated Remediation Effort**: 78.39h
+- **Overall Grade**: `D` (60.44/100)
+- **Technical Debt Score**: 39.56
+- **Estimated Remediation Effort**: 84.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.67 | 0.15 | dependencies=1501, outdated=0, vulnerable=10, has_lockfile=True |
+| Dependency Health | `A` | 99.62 | 0.15 | dependencies=1461, outdated=0, vulnerable=11, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=46, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=22, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=28, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1501 | **Vulnerabilities**: 22 | **Secrets**: 0
+- **Dependencies Parsed**: 1461 | **Vulnerabilities**: 28 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-25mq-v84q-4j7r`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.13` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3q6v-r5mr-hxv8`** `league/commonmark` `2.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.51.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8rr7-cvq3-gmfh`** `league/commonmark` `2.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-94pj-82f3-465w`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-97jj-33gv-5xf9`** `league/commonmark` `2.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cwmx-hcrq-mhc3`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cwxw-98qj-8qjx`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f283-ghqc-fg79`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f2wf-25xc-69c9`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f7vp-7xgx-4w4r`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g446-98w2-8p5w`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h95v-h523-3mw8`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hvp5-3mrg-q5hg`** `http-proxy-middleware` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q559-8m2m-g699`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v5mv-p594-2x33`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vp89-2qrg-8fwc`** `http-proxy-middleware` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w248-ffj2-4v5q`** `guzzlehttp/guzzle` `7.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -232,7 +238,7 @@ Showing top 60 representative components out of 183 across 6 module group(s):
 - `@nextcloud/l10n` `3.4.1` (npm, `package-lock.json`)
 - `@nextcloud/l10n` `3.4.1` (npm, `package.json`)
 - `@nextcloud/paths` `3.1.0` (npm, `package-lock.json`)
-- ... (+1471 more dependencies)
+- ... (+1431 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

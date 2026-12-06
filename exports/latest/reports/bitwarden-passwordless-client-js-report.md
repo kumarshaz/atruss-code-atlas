@@ -75,17 +75,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (61.26/100)
-- **Technical Debt Score**: 38.74
-- **Estimated Remediation Effort**: 103.20h
+- **Overall Grade**: `D` (61.23/100)
+- **Technical Debt Score**: 38.77
+- **Estimated Remediation Effort**: 111.21h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=2.04, max_cc=6, duplication=52.57%, dead_code=0 |
-| Dependency Health | `A` | 97.42 | 0.15 | dependencies=504, outdated=0, vulnerable=26, has_lockfile=True |
+| Dependency Health | `A` | 97.22 | 0.15 | dependencies=504, outdated=0, vulnerable=28, has_lockfile=True |
 | Maintainability | `D` | 65.00 | 0.15 | avg_cognitive=1.14, max_cognitive=7, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `C` | 76.00 | 0.15 | workflows=1, operational_antipatterns=4, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=67, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=75, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -96,7 +96,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 504 | **Vulnerabilities**: 67 | **Secrets**: 0
+- **Dependencies Parsed**: 504 | **Vulnerabilities**: 75 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -108,6 +108,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2qvq-rjwj-gvw9`** `handlebars` `4.7.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2w6w-674q-4c4q`** `handlebars` `4.7.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.18.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3mfm-83xf-c92r`** `handlebars` `4.7.8` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -127,6 +128,7 @@ graph TD;
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.44.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.27.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7h2j-956f-4vf2`** `@isaacs/brace-expansion` `5.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -137,8 +139,6 @@ graph TD;
 - **[MEDIUM] `GHSA-9cx6-37pm-9jff`** `handlebars` `4.7.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@eslint/js` `9.35.0` (npm, `package-lock.json`)

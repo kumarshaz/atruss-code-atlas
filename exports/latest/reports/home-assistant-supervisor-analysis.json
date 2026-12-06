@@ -1,11 +1,11 @@
 {
   "repository": "home-assistant/supervisor",
-  "sha": "9fd4135c9e7d8b84a90f749e88f94b302b9691fb",
+  "sha": "0097bc7b2f85e953202f4274b3e033706cc08f64",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 618,
-    "loc": 142824,
-    "sloc": 114523,
+    "files_analyzed": 619,
+    "loc": 144929,
+    "sloc": 116331,
     "component_count": 27,
     "avg_cyclomatic_complexity": 1.75,
     "max_cyclomatic_complexity": 40,
@@ -23,7 +23,7 @@
       {
         "name": "_on_lock_acquired",
         "file": "supervisor/apps/app.py",
-        "line": 420
+        "line": 423
       },
       {
         "name": "_run",
@@ -49,21 +49,21 @@
     "file_complexities": [
       {
         "file": "supervisor/apps/app.py",
-        "loc": 2160,
-        "cyclomatic": 243,
-        "cognitive": 308
+        "loc": 2231,
+        "cyclomatic": 257,
+        "cognitive": 322
       },
       {
         "file": "supervisor/docker/manager.py",
-        "loc": 1369,
-        "cyclomatic": 181,
-        "cognitive": 236
+        "loc": 1443,
+        "cyclomatic": 196,
+        "cognitive": 249
       },
       {
         "file": "supervisor/homeassistant/core.py",
-        "loc": 1032,
+        "loc": 1043,
         "cyclomatic": 122,
-        "cognitive": 188
+        "cognitive": 189
       },
       {
         "file": "supervisor/backups/backup.py",
@@ -79,9 +79,9 @@
       },
       {
         "file": "supervisor/docker/app.py",
-        "loc": 1121,
-        "cyclomatic": 146,
-        "cognitive": 166
+        "loc": 1129,
+        "cyclomatic": 148,
+        "cognitive": 168
       },
       {
         "file": "supervisor/jobs/decorator.py",
@@ -91,7 +91,7 @@
       },
       {
         "file": "supervisor/apps/options.py",
-        "loc": 473,
+        "loc": 477,
         "cyclomatic": 87,
         "cognitive": 138
       },
@@ -127,9 +127,9 @@
       },
       {
         "file": "supervisor/dbus/network/setting/generate.py",
-        "loc": 355,
-        "cyclomatic": 59,
-        "cognitive": 88
+        "loc": 359,
+        "cyclomatic": 60,
+        "cognitive": 89
       },
       {
         "file": "supervisor/apps/validate.py",
@@ -138,16 +138,16 @@
         "cognitive": 85
       },
       {
+        "file": "supervisor/api/network.py",
+        "loc": 807,
+        "cyclomatic": 71,
+        "cognitive": 79
+      },
+      {
         "file": "supervisor/coresys.py",
         "loc": 955,
         "cyclomatic": 77,
         "cognitive": 77
-      },
-      {
-        "file": "supervisor/api/network.py",
-        "loc": 774,
-        "cyclomatic": 67,
-        "cognitive": 76
       },
       {
         "file": "supervisor/apps/manager.py",
@@ -591,12 +591,22 @@
       },
       {
         "source_file": "supervisor/api/__init__.py",
+        "target_symbol": "HomeAssistant",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "supervisor/api/__init__.py",
         "target_symbol": "HostJournalGatewaydConnectionError",
         "confidence": 1.0
       },
       {
         "source_file": "supervisor/api/__init__.py",
         "target_symbol": "HostJournalGatewaydRequestError",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "supervisor/api/__init__.py",
+        "target_symbol": "HostManager",
         "confidence": 1.0
       },
       {
@@ -688,19 +698,9 @@
         "source_file": "supervisor/api/__init__.py",
         "target_symbol": "apps_app_availability",
         "confidence": 0.8
-      },
-      {
-        "source_file": "supervisor/api/__init__.py",
-        "target_symbol": "apps_app_changelog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "supervisor/api/__init__.py",
-        "target_symbol": "apps_app_documentation",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 361,
+    "test_file_count": 362,
     "framework": "Django",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1937,7 +1937,7 @@
             },
             {
               "name": "Install Cosign",
-              "uses": "sigstore/cosign-installer@v4.1.3",
+              "uses": "sigstore/cosign-installer@v4.1.4",
               "with": {
                 "cosign-release": "v2.5.3"
               }
@@ -2317,7 +2317,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'client-compat-versions' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] UNPINNED_ACTION: Job 'pytest' step 3 uses unpinned action 'sigstore/cosign-installer@v4.1.3'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'pytest' step 3 uses unpinned action 'sigstore/cosign-installer@v4.1.4'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'coverage' step 7 uses unpinned action 'codecov/codecov-action@v7.1.1'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'lint-ruff-format' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -2351,7 +2351,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'pytest' step 3 uses unpinned action 'sigstore/cosign-installer@v4.1.3'. Pin to a 40-character commit SHA.",
+          "message": "Job 'pytest' step 3 uses unpinned action 'sigstore/cosign-installer@v4.1.4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
           "start_line": 353,
@@ -3555,9 +3555,9 @@
     },
     {
       "name": "deepmerge",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/deepmerge@4.0.0",
+      "purl": "pkg:pypi/deepmerge@4.0.1",
       "manifest_file": "requirements.txt",
       "line": 14,
       "is_direct": true,
@@ -3685,9 +3685,9 @@
     },
     {
       "name": "sentry-sdk",
-      "version": "2.76.0",
+      "version": "2.77.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/sentry-sdk@2.76.0",
+      "purl": "pkg:pypi/sentry-sdk@2.77.0",
       "manifest_file": "requirements.txt",
       "line": 24,
       "is_direct": true,
@@ -3750,9 +3750,9 @@
     },
     {
       "name": "coverage",
-      "version": "7.17.5",
+      "version": "7.18.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/coverage@7.17.5",
+      "purl": "pkg:pypi/coverage@7.18.0",
       "manifest_file": "requirements_tests.txt",
       "line": 2,
       "is_direct": true,
@@ -3789,9 +3789,9 @@
     },
     {
       "name": "pylint",
-      "version": "4.1.4",
+      "version": "4.1.5",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pylint@4.1.4",
+      "purl": "pkg:pypi/pylint@4.1.5",
       "manifest_file": "requirements_tests.txt",
       "line": 5,
       "is_direct": true,
@@ -3976,7 +3976,7 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "7c669b08-4702-4c20-8abd-83806ddd1630",
+      "source": "28d9108d-cde0-4167-baff-855051c728c5",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/files_mindmap
 # Repository Architecture Analysis: nextcloud/files_mindmap
 
 ## Metadata
-- **SHA**: `cc3249299f622c429eb2bb18f12834ff3d97db60`
+- **SHA**: `d793ff08b83fd884c3b8672d624e8bd0492713bf`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/files_mindmap
 
 ## Context
 - **Repository**: `nextcloud/files_mindmap`
-- **SHA**: `cc3249299f622c429eb2bb18f12834ff3d97db60`
+- **SHA**: `d793ff08b83fd884c3b8672d624e8bd0492713bf`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -57,17 +57,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (42.67/100)
-- **Technical Debt Score**: 57.33
-- **Estimated Remediation Effort**: 168.95h
+- **Overall Grade**: `F` (42.20/100)
+- **Technical Debt Score**: 57.80
+- **Estimated Remediation Effort**: 170.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 39.00 | 0.20 | avg_cc=2.17, max_cc=27, duplication=76.83%, dead_code=9 |
-| Dependency Health | `A` | 97.44 | 0.15 | dependencies=1213, outdated=0, vulnerable=62, has_lockfile=True |
+| Dependency Health | `A` | 97.33 | 0.15 | dependencies=1159, outdated=0, vulnerable=62, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=1.76, max_cognitive=51, fitness_violations=3, oversized_files=0 |
-| Pipeline Health | `F` | 8.00 | 0.15 | workflows=7, operational_antipatterns=17, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=111, secrets=0, pipeline_security_findings=4 |
+| Pipeline Health | `F` | 5.00 | 0.15 | workflows=8, operational_antipatterns=18, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=110, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -78,11 +78,10 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1213 | **Vulnerabilities**: 111 | **Secrets**: 0
+- **Dependencies Parsed**: 1159 | **Vulnerabilities**: 110 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `2.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-253c-mchw-3w2r`** `markdown-it` `8.4.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -92,8 +91,6 @@ graph TD;
 - **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `5.5.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2pr6-76vf-7546`** `js-yaml` `3.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-35jh-r3h4-6jhm`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -101,7 +98,6 @@ graph TD;
 - **[MEDIUM] `GHSA-35jh-r3h4-6jhm`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-35jh-r3h4-6jhm`** `lodash` `4.17.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `5.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -121,6 +117,10 @@ graph TD;
 - **[MEDIUM] `GHSA-6v5v-wf23-fmfq`** `markdown-it` `8.4.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6v5v-wf23-fmfq`** `markdown-it` `8.x` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6vfc-qv3f-vr6c`** `markdown-it` `8.4.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6vfc-qv3f-vr6c`** `markdown-it` `8.x` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-73rr-hh4g-fpgx`** `diff` `1.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@babel/core` `7.3.3` (npm, `vendor/jquery/package.json`)
@@ -153,7 +153,7 @@ graph TD;
 - `@nextcloud/sharing` `0.4.0` (npm, `package.json`)
 - `@nextcloud/viewer` `2.0.0-beta.20` (npm, `package.json`)
 - `@nextcloud/viewer` `2.0.0-beta.21` (npm, `package-lock.json`)
-- ... (+1183 more dependencies)
+- ... (+1129 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -165,7 +165,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_9ff91bf6_1721_40a9_b741_52bfd471a056["9ff91bf6-1721-40a9-b741-52bfd471a056"]:::atlasCategory
+        mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe["d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ai_policy_yml_check_ai_trailers["ai-policy.yml#check-ai-trailers"]:::atlasJob
@@ -179,31 +179,34 @@ flowchart LR
         job_npm_audit_fix_yml_build["npm-audit-fix.yml#build"]:::atlasJob
         job_pr_feedback_yml_pr_feedback["pr-feedback.yml#pr-feedback"]:::atlasJob
         job_release_relay_yml_notify["release-relay.yml#notify"]:::atlasJob
+        job_sync_workflow_templates_yml_dispatch["sync-workflow-templates.yml#dispatch"]:::atlasJob
     end
-    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_ai_policy_yml_check_ai_trailers
-    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_lint_eslint_yml_changes
-    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_lint_eslint_yml_lint
-    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_lint_eslint_yml_summary
-    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_node_test_yml_changes
-    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_node_test_yml_summary
-    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_node_test_yml_test
-    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_npm_audit_fix_yml_build
-    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|BUILT_BY| job_pr_feedback_yml_pr_feedback
-    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
-    mod_9ff91bf6_1721_40a9_b741_52bfd471a056 -->|DEPLOYED_BY| job_release_relay_yml_notify
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|BUILT_BY| job_ai_policy_yml_check_ai_trailers
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|BUILT_BY| job_lint_eslint_yml_changes
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|BUILT_BY| job_lint_eslint_yml_lint
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|BUILT_BY| job_lint_eslint_yml_summary
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|BUILT_BY| job_node_test_yml_changes
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|BUILT_BY| job_node_test_yml_summary
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|BUILT_BY| job_node_test_yml_test
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|BUILT_BY| job_npm_audit_fix_yml_build
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|BUILT_BY| job_pr_feedback_yml_pr_feedback
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|BUILT_BY| job_sync_workflow_templates_yml_dispatch
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
+    mod_d86f0eb8_fcbd_4920_9b67_d4c22c33dbbe -->|DEPLOYED_BY| job_release_relay_yml_notify
 ```
 
-- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `ai-policy.yml#check-ai-trailers` (ci_job)
-- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `lint-eslint.yml#changes` (ci_job)
-- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `lint-eslint.yml#lint` (ci_job)
-- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `lint-eslint.yml#summary` (ci_job)
-- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `node-test.yml#changes` (ci_job)
-- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `node-test.yml#summary` (ci_job)
-- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `node-test.yml#test` (ci_job)
-- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `npm-audit-fix.yml#build` (ci_job)
-- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[BUILT_BY]--> `pr-feedback.yml#pr-feedback` (ci_job)
-- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
-- `9ff91bf6-1721-40a9-b741-52bfd471a056` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[BUILT_BY]--> `ai-policy.yml#check-ai-trailers` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[BUILT_BY]--> `lint-eslint.yml#changes` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[BUILT_BY]--> `lint-eslint.yml#lint` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[BUILT_BY]--> `lint-eslint.yml#summary` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[BUILT_BY]--> `node-test.yml#changes` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[BUILT_BY]--> `node-test.yml#summary` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[BUILT_BY]--> `node-test.yml#test` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[BUILT_BY]--> `npm-audit-fix.yml#build` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[BUILT_BY]--> `pr-feedback.yml#pr-feedback` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[BUILT_BY]--> `sync-workflow-templates.yml#dispatch` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
+- `d86f0eb8-fcbd-4920-9b67-d4c22c33dbbe` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
 
 
 ## CI/CD Pipeline Topology
@@ -218,7 +221,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["nextcloud/files_mindmap (7 workflows)"]):::atlasRoot
+  pipeline_root(["nextcloud/files_mindmap (8 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (3 workflows · 7 jobs)"]
     direction TB
     subgraph sg_wf_0_AI_Policy["AI Policy (1 jobs)"]
@@ -270,7 +273,7 @@ graph TD;
     end
     pipeline_root --> wf_6_Notify_release_relay_on_release
   end
-  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
+  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (2 workflows · 2 jobs)"]
     direction TB
     subgraph sg_wf_5_Ask_for_feedback_on_PRs["Ask for feedback on PRs (1 jobs)"]
       direction TB
@@ -279,6 +282,13 @@ graph TD;
       wf_5_Ask_for_feedback_on_PRs --> job_5_pr_feedback
     end
     pipeline_root --> wf_5_Ask_for_feedback_on_PRs
+    subgraph sg_wf_7_Update_workflows["Update workflows (1 jobs)"]
+      direction TB
+      wf_7_Update_workflows(["Trigger: Update workflows"]):::atlasWorkflow
+      job_7_dispatch["dispatch"]:::atlasJob
+      wf_7_Update_workflows --> job_7_dispatch
+    end
+    pipeline_root --> wf_7_Update_workflows
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB

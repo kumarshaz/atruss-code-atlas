@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/symbolicator
 # Repository Architecture Analysis: getsentry/symbolicator
 
 ## Metadata
-- **SHA**: `0a25efb3182ca946befeaaff8a35edd0f21a3633`
+- **SHA**: `5fe02aa13122f9b07721872a536834e93005df78`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for getsentry/symbolicator
 - **fitness_violation_count**: 0
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 0 entry(ies)
-- **loc**: 42766
+- **loc**: 43123
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 31072
+- **sloc**: 31316
 - **test_file_count**: 145
 
 # Architecture: getsentry/symbolicator
 
 ## Context
 - **Repository**: `getsentry/symbolicator`
-- **SHA**: `0a25efb3182ca946befeaaff8a35edd0f21a3633`
+- **SHA**: `5fe02aa13122f9b07721872a536834e93005df78`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -183,17 +183,17 @@ Showing top 60 representative components out of 154 across 13 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (59.67/100)
-- **Technical Debt Score**: 40.33
-- **Estimated Remediation Effort**: 383.58h
+- **Overall Grade**: `F` (59.68/100)
+- **Technical Debt Score**: 40.32
+- **Estimated Remediation Effort**: 382.58h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 94.49 | 0.15 | dependencies=917, outdated=0, vulnerable=101, has_lockfile=True |
+| Dependency Health | `A` | 94.55 | 0.15 | dependencies=917, outdated=0, vulnerable=100, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=10, operational_antipatterns=28, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=303, secrets=3, pipeline_security_findings=31 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=302, secrets=3, pipeline_security_findings=31 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -215,7 +215,7 @@ Showing top 60 representative components out of 154 across 13 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 917 | **Vulnerabilities**: 303 | **Secrets**: 3
+- **Dependencies Parsed**: 917 | **Vulnerabilities**: 302 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -307,8 +307,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_bf991f54_355d_4de3_a2c2_e58b993dd874["bf991f54-355d-4de3-a2c2-e58b993dd874"]:::atlasCategory
         mod_crates_symbolicator["crates/symbolicator"]:::atlasCategory
+        mod_ef42d1f5_b30b_4cb4_82b4_25096bf01c37["ef42d1f5-b30b-4cb4-82b4-25096bf01c37"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -317,14 +317,14 @@ flowchart LR
         job_image_yml_assemble["image.yml#assemble"]:::atlasJob
         job_image_yml_prepare_self_hosted_end_to_end["image.yml#prepare-self-hosted-end-to-end"]:::atlasJob
     end
-    mod_bf991f54_355d_4de3_a2c2_e58b993dd874 -->|PACKAGED_BY| art_Dockerfile
     mod_crates_symbolicator -->|PACKAGED_BY| art_Dockerfile
+    mod_ef42d1f5_b30b_4cb4_82b4_25096bf01c37 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_image_yml_assemble
     art_Dockerfile -->|BUILT_BY| job_image_yml_prepare_self_hosted_end_to_end
 ```
 
-- `bf991f54-355d-4de3-a2c2-e58b993dd874` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `crates/symbolicator` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `ef42d1f5-b30b-4cb4-82b4-25096bf01c37` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `image.yml#assemble` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `image.yml#prepare-self-hosted-end-to-end` (ci_job)
 

@@ -57,17 +57,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (53.57/100)
-- **Technical Debt Score**: 46.43
-- **Estimated Remediation Effort**: 308.96h
+- **Overall Grade**: `F` (53.56/100)
+- **Technical Debt Score**: 46.44
+- **Estimated Remediation Effort**: 354.96h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 59.54 | 0.20 | avg_cc=3.49, max_cc=24, duplication=84.27%, dead_code=0 |
-| Dependency Health | `A` | 97.77 | 0.15 | dependencies=1634, outdated=0, vulnerable=73, has_lockfile=True |
+| Dependency Health | `A` | 97.71 | 0.15 | dependencies=1634, outdated=0, vulnerable=75, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=4.21, max_cognitive=40, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 53.00 | 0.15 | workflows=4, operational_antipatterns=7, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=259, secrets=0, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=305, secrets=0, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -78,7 +78,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1634 | **Vulnerabilities**: 259 | **Secrets**: 0
+- **Dependencies Parsed**: 1634 | **Vulnerabilities**: 305 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -88,18 +88,22 @@ graph TD;
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g46-22mc-6gwp`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2m8v-j782-fhvr`** `socket.io-parser` `4.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `4.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2vr4-cq9g-pvrc`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.20.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.12.23` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `5.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.15` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4487-j8r4-4g2f`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4642-5mcj-2rqw`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-46jr-4wx8-v453`** `@modelcontextprotocol/sdk` `1.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -110,17 +114,13 @@ graph TD;
 - **[MEDIUM] `GHSA-4h7h-rv7c-7m2v`** `hono` `4.12.23` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4m76-xfj5-7975`** `hono` `4.12.23` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4pf9-5fpx-xmr6`** `tar` `7.5.15` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4q55-j62x-fr9h`** `devalue` `5.8.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4vpr-x523-8j87`** `svgo` `4.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4xrf-jv44-h6hh`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-525v-9gp9-w22h`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-534h-c3cw-v3h9`** `nuxt` `4.3.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-534h-c3cw-v3h9`** `nuxt` `4.3.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-54fx-42gc-7vw4`** `hono` `4.12.23` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `launch-editor` `2.13.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.0.14` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite-plus` `0.1.23` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@iconify-json/lucide` `1.2.110` (npm, `package.json`)

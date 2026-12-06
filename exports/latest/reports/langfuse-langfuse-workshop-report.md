@@ -72,7 +72,7 @@ graph TD;
 
 - **Overall Grade**: `F` (49.86/100)
 - **Technical Debt Score**: 50.14
-- **Estimated Remediation Effort**: 105.22h
+- **Estimated Remediation Effort**: 106.22h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -80,7 +80,7 @@ graph TD;
 | Dependency Health | `A` | 97.19 | 0.15 | dependencies=427, outdated=0, vulnerable=24, has_lockfile=True |
 | Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=4.06, max_cognitive=52, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=72, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=73, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -91,7 +91,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 427 | **Vulnerabilities**: 72 | **Secrets**: 0
+- **Dependencies Parsed**: 427 | **Vulnerabilities**: 73 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -178,15 +178,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_f2a31da0_5b77_42dd_9b1e_764bcb56b472["f2a31da0-5b77-42dd-9b1e-764bcb56b472"]:::atlasCategory
+        mod_82eec523_373f_4e31_9aaa_d6f026c54fe2["82eec523-373f-4e31-9aaa-d6f026c54fe2"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_sync_checkpoints_yml_sync["sync-checkpoints.yml#sync"]:::atlasJob
     end
-    mod_f2a31da0_5b77_42dd_9b1e_764bcb56b472 -->|BUILT_BY| job_sync_checkpoints_yml_sync
+    mod_82eec523_373f_4e31_9aaa_d6f026c54fe2 -->|BUILT_BY| job_sync_checkpoints_yml_sync
 ```
 
-- `f2a31da0-5b77-42dd-9b1e-764bcb56b472` (code_module) --[BUILT_BY]--> `sync-checkpoints.yml#sync` (ci_job)
+- `82eec523-373f-4e31-9aaa-d6f026c54fe2` (code_module) --[BUILT_BY]--> `sync-checkpoints.yml#sync` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -26,6 +26,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-001",
+              "name": "NO_TEST_GATE",
+              "shortDescription": {
+                "text": "Deployment job executes without an upstream test gate in its needs chain."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+              }
+            },
+            {
               "id": "ATRUSS-PIPE-008",
               "name": "UNPINNED_ACTION",
               "shortDescription": {
@@ -84,6 +103,22 @@
               "name": "VULNERABILITY_GHSA-2v37-7h3g-55p8",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-2v37-7h3g-55p8 affecting nanoid."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-37g9-w4hg-h9qr",
+              "name": "VULNERABILITY_GHSA-37g9-w4hg-h9qr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-37g9-w4hg-h9qr affecting ws."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -176,6 +211,22 @@
               }
             },
             {
+              "id": "GHSA-6jpm-p5cq-9q44",
+              "name": "VULNERABILITY_GHSA-6jpm-p5cq-9q44",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-6jpm-p5cq-9q44 affecting terser."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-7pqw-9j4j-h8q3",
               "name": "VULNERABILITY_GHSA-7pqw-9j4j-h8q3",
               "shortDescription": {
@@ -224,6 +275,38 @@
               }
             },
             {
+              "id": "GHSA-c6wh-w8c3-cv3g",
+              "name": "VULNERABILITY_GHSA-c6wh-w8c3-cv3g",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-c6wh-w8c3-cv3g affecting glob."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-ghv9-86vm-4v8m",
+              "name": "VULNERABILITY_GHSA-ghv9-86vm-4v8m",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-ghv9-86vm-4v8m affecting cross-spawn."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-jmr9-qjv8-65gv",
               "name": "VULNERABILITY_GHSA-jmr9-qjv8-65gv",
               "shortDescription": {
@@ -240,10 +323,42 @@
               }
             },
             {
+              "id": "GHSA-m6qr-m48x-3xhh",
+              "name": "VULNERABILITY_GHSA-m6qr-m48x-3xhh",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-m6qr-m48x-3xhh affecting cross-spawn."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-r4jh-29pc-gfqr",
               "name": "VULNERABILITY_GHSA-r4jh-29pc-gfqr",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-r4jh-29pc-gfqr affecting basic-ftp."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-w3gc-668g-rf8f",
+              "name": "VULNERABILITY_GHSA-w3gc-668g-rf8f",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-w3gc-668g-rf8f affecting cross-spawn."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -608,6 +723,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'upgrade' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/e2e-upgrade.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "endLine": 128
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "mattermost/mattermost-plugin-gitlab",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
           "ruleId": "GHSA-5pm8-86m8-9m6r",
           "level": "warning",
           "message": {
@@ -621,8 +763,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 618,
-                  "endLine": 618
+                  "startLine": 626,
+                  "endLine": 626
                 }
               }
             }
@@ -647,8 +789,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 618,
-                  "endLine": 618
+                  "startLine": 626,
+                  "endLine": 626
                 }
               }
             }
@@ -673,8 +815,86 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 618,
-                  "endLine": 618
+                  "startLine": 626,
+                  "endLine": 626
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-gitlab"
+          }
+        },
+        {
+          "ruleId": "GHSA-ghv9-86vm-4v8m",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-ghv9-86vm-4v8m] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "e2e/playwright/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 764,
+                  "endLine": 764
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-gitlab"
+          }
+        },
+        {
+          "ruleId": "GHSA-m6qr-m48x-3xhh",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-m6qr-m48x-3xhh] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "e2e/playwright/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 764,
+                  "endLine": 764
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-gitlab"
+          }
+        },
+        {
+          "ruleId": "GHSA-w3gc-668g-rf8f",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-w3gc-668g-rf8f] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "e2e/playwright/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 764,
+                  "endLine": 764
                 }
               }
             }
@@ -699,8 +919,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 913,
-                  "endLine": 913
+                  "startLine": 921,
+                  "endLine": 921
                 }
               }
             }
@@ -725,8 +945,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 913,
-                  "endLine": 913
+                  "startLine": 921,
+                  "endLine": 921
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-gitlab"
+          }
+        },
+        {
+          "ruleId": "GHSA-c6wh-w8c3-cv3g",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c6wh-w8c3-cv3g] glob 7.2.3: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "e2e/playwright/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1054,
+                  "endLine": 1054
                 }
               }
             }
@@ -751,8 +997,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1119,
-                  "endLine": 1119
+                  "startLine": 1127,
+                  "endLine": 1127
                 }
               }
             }
@@ -777,8 +1023,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1119,
-                  "endLine": 1119
+                  "startLine": 1127,
+                  "endLine": 1127
                 }
               }
             }
@@ -803,8 +1049,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1847,
-                  "endLine": 1847
+                  "startLine": 1867,
+                  "endLine": 1867
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-gitlab"
+          }
+        },
+        {
+          "ruleId": "GHSA-37g9-w4hg-h9qr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-37g9-w4hg-h9qr] ws 8.22.0: Vulnerable package ws"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "e2e/playwright/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1904,
+                  "endLine": 1904
                 }
               }
             }
@@ -1206,6 +1478,84 @@
           }
         },
         {
+          "ruleId": "GHSA-ghv9-86vm-4v8m",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-ghv9-86vm-4v8m] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5807,
+                  "endLine": 5807
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-gitlab"
+          }
+        },
+        {
+          "ruleId": "GHSA-m6qr-m48x-3xhh",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-m6qr-m48x-3xhh] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5807,
+                  "endLine": 5807
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-gitlab"
+          }
+        },
+        {
+          "ruleId": "GHSA-w3gc-668g-rf8f",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-w3gc-668g-rf8f] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5807,
+                  "endLine": 5807
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-gitlab"
+          }
+        },
+        {
           "ruleId": "GHSA-848j-6mx2-7j84",
           "level": "warning",
           "message": {
@@ -1221,6 +1571,32 @@
                 "region": {
                   "startLine": 6290,
                   "endLine": 6290
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-gitlab"
+          }
+        },
+        {
+          "ruleId": "GHSA-c6wh-w8c3-cv3g",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c6wh-w8c3-cv3g] glob 7.2.3: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7805,
+                  "endLine": 7805
                 }
               }
             }
@@ -1310,6 +1686,32 @@
           }
         },
         {
+          "ruleId": "GHSA-6jpm-p5cq-9q44",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6jpm-p5cq-9q44] terser 5.47.1: Vulnerable package terser"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13723,
+                  "endLine": 13723
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-gitlab"
+          }
+        },
+        {
           "ruleId": "GHSA-w5hq-g745-h8pq",
           "level": "warning",
           "message": {
@@ -1325,6 +1727,32 @@
                 "region": {
                   "startLine": 14416,
                   "endLine": 14416
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-gitlab"
+          }
+        },
+        {
+          "ruleId": "GHSA-37g9-w4hg-h9qr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-37g9-w4hg-h9qr] ws 8.21.0: Vulnerable package ws"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "webapp/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14869,
+                  "endLine": 14869
                 }
               }
             }
@@ -1391,7 +1819,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (70.68) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (70.18) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

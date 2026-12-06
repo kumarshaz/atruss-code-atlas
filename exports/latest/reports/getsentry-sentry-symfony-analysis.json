@@ -1,11 +1,11 @@
 {
   "repository": "getsentry/sentry-symfony",
-  "sha": "df9ace9c927411fde8f0008a216dd65a113a128d",
+  "sha": "9d7ef36aef6fb75c86ecb837525580699ff74b88",
   "ecosystem": "PHP",
   "metrics": {
     "files_analyzed": 223,
-    "loc": 25210,
-    "sloc": 17309,
+    "loc": 25264,
+    "sloc": 17341,
     "component_count": 223,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -24,6 +24,70 @@
   },
   "pipelines": [
     {
+      "id": "pr-classifiers.yml",
+      "path": ".github/workflows/pr-classifiers.yml",
+      "name": "PR classifiers",
+      "triggers": [
+        "pull_request_target"
+      ],
+      "jobs": {
+        "classify": {
+          "name": "PR classifiers",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 10,
+          "permissions": {
+            "contents": "read",
+            "pull-requests": "write"
+          },
+          "steps": [
+            {
+              "uses": "getsentry/github-workflows/pr-classifiers@edc87d6f133ac6204e22dee5123167a5eff3ed79",
+              "with": {
+                "app-client-id": "${{ vars.CLASSIFIERS_APP_CLIENT_ID }}",
+                "app-private-key": "${{ secrets.CLASSIFIERS_APP_KEY }}",
+                "ai-gateway-api-key": "${{ secrets.AI_GATEWAY_API_KEY }}",
+                "publish-comment": true
+              }
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "classify",
+          "name": "PR classifiers",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [],
+      "anti_patterns": [],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "classify": 0.0
+        },
+        "pagerank": {
+          "classify": 1.0
+        },
+        "downstream_impact": {
+          "classify": []
+        },
+        "critical_nodes": [
+          "classify"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
       "id": "publish-release.yaml",
       "path": ".github/workflows/publish-release.yaml",
       "name": "Prepare Release",
@@ -38,7 +102,7 @@
             {
               "name": "Get auth token",
               "id": "token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "app-id": "${{ vars.SENTRY_RELEASE_BOT_CLIENT_ID }}",
                 "private-key": "${{ secrets.SENTRY_RELEASE_BOT_PRIVATE_KEY }}"
@@ -54,7 +118,7 @@
             },
             {
               "name": "Prepare release",
-              "uses": "getsentry/craft@2e29b0819113d334c15da3d8cac2138cb9dc111a",
+              "uses": "getsentry/craft@8a44f9201773f8c162ba046c9ac1b068de2a5386",
               "env": {
                 "GITHUB_TOKEN": "${{ steps.token.outputs.token }}"
               },
@@ -2247,10 +2311,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 67.66,
+    "overall_score": 67.44,
     "overall_grade": "D",
-    "technical_debt_score": 32.34,
-    "remediation_hours": 40.09,
+    "technical_debt_score": 32.56,
+    "remediation_hours": 46.14,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2264,7 +2328,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=19, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=25, secrets=0, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2282,17 +2346,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 86.76,
+        "score": 85.29,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=34, outdated=0, vulnerable=9, has_lockfile=False"
+        "details": "dependencies=34, outdated=0, vulnerable=10, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 61.0,
         "grade": "D",
         "weight": 0.15,
-        "details": "workflows=3, operational_antipatterns=9, parallel_branches=True"
+        "details": "workflows=4, operational_antipatterns=9, parallel_branches=True"
       }
     }
   },
@@ -2367,7 +2431,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-5jff-8h8q-r5qx"
+      ]
     },
     {
       "name": "symfony/console",
@@ -2420,7 +2486,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-h7vf-5wrv-9fhv"
+        "GHSA-h7vf-5wrv-9fhv",
+        "GHSA-wg5q-m2ww-f3c9"
       ]
     },
     {
@@ -2652,7 +2719,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-9c3x-r3wp-mgxm"
+        "GHSA-9c3x-r3wp-mgxm",
+        "GHSA-c7hm-wqwp-f9v8",
+        "GHSA-gq53-v8w2-gjhj"
       ]
     },
     {
@@ -2737,7 +2806,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-5w3m-mfwg-9f8r",
         "GHSA-6h46-9jf5-q59x",
+        "GHSA-8f57-m8wj-x65w",
         "GHSA-ph86-p8f6-f9r2"
       ]
     },
@@ -2848,7 +2919,33 @@
       "line": 16
     },
     {
+      "id": "GHSA-5jff-8h8q-r5qx",
+      "package": "symfony/config",
+      "purl": "pkg:composer/symfony/config@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 20
+    },
+    {
       "id": "GHSA-h7vf-5wrv-9fhv",
+      "package": "symfony/http-kernel",
+      "purl": "pkg:composer/symfony/http-kernel@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-wg5q-m2ww-f3c9",
       "package": "symfony/http-kernel",
       "purl": "pkg:composer/symfony/http-kernel@4.4.20",
       "installed_version": "4.4.20",
@@ -2952,6 +3049,32 @@
       "line": 43
     },
     {
+      "id": "GHSA-c7hm-wqwp-f9v8",
+      "package": "symfony/http-client",
+      "purl": "pkg:composer/symfony/http-client@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 43
+    },
+    {
+      "id": "GHSA-gq53-v8w2-gjhj",
+      "package": "symfony/http-client",
+      "purl": "pkg:composer/symfony/http-client@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 43
+    },
+    {
       "id": "GHSA-qq5c-677p-737q",
       "package": "symfony/process",
       "purl": "pkg:composer/symfony/process@4.4.20",
@@ -2991,7 +3114,33 @@
       "line": 48
     },
     {
+      "id": "GHSA-5w3m-mfwg-9f8r",
+      "package": "symfony/security-http",
+      "purl": "pkg:composer/symfony/security-http@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 49
+    },
+    {
       "id": "GHSA-6h46-9jf5-q59x",
+      "package": "symfony/security-http",
+      "purl": "pkg:composer/symfony/security-http@4.4.20",
+      "installed_version": "4.4.20",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "composer.json",
+      "line": 49
+    },
+    {
+      "id": "GHSA-8f57-m8wj-x65w",
       "package": "symfony/security-http",
       "purl": "pkg:composer/symfony/security-http@4.4.20",
       "installed_version": "4.4.20",
@@ -3021,56 +3170,63 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "b5026235-86cf-45af-b026-e90d87785bed",
+      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
+      "source_type": "code_module",
+      "target": "pr-classifiers.yml#classify",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
       "source_type": "code_module",
       "target": "static-analysis.yaml#php-cs-fixer",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "b5026235-86cf-45af-b026-e90d87785bed",
+      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
       "source_type": "code_module",
       "target": "static-analysis.yaml#phpstan",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "b5026235-86cf-45af-b026-e90d87785bed",
+      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
       "source_type": "code_module",
       "target": "static-analysis.yaml#psalm",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "b5026235-86cf-45af-b026-e90d87785bed",
+      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
       "source_type": "code_module",
       "target": "tests.yaml#missing-optional-packages-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "b5026235-86cf-45af-b026-e90d87785bed",
+      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
       "source_type": "code_module",
       "target": "tests.yaml#runtime-tests-frankenphp",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "b5026235-86cf-45af-b026-e90d87785bed",
+      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
       "source_type": "code_module",
       "target": "tests.yaml#runtime-tests-roadrunner",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "b5026235-86cf-45af-b026-e90d87785bed",
+      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
       "source_type": "code_module",
       "target": "tests.yaml#tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "b5026235-86cf-45af-b026-e90d87785bed",
+      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
       "source_type": "code_module",
       "target": "publish-release.yaml#release",
       "target_type": "ci_job",

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for harness/mcp-server
 # Repository Architecture Analysis: harness/mcp-server
 
 ## Metadata
-- **SHA**: `e1d53380ff486ddaeee78a5a8b9c56729f5f661a`
+- **SHA**: `890e25a36ef024d85232cde5651aeff3e1056e9d`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 4.88
-- **avg_cyclomatic_complexity**: 4.95
+- **avg_cognitive_complexity**: 4.87
+- **avg_cyclomatic_complexity**: 4.94
 - **component_count**: 25
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
 - **duplication_pct**: 96.05
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 485
+- **files_analyzed**: 486
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 545256
+- **loc**: 545534
 - **max_cognitive_complexity**: 492
 - **max_cyclomatic_complexity**: 231
-- **sloc**: 522041
-- **test_file_count**: 459
+- **sloc**: 522286
+- **test_file_count**: 460
 
 # Architecture: harness/mcp-server
 
 ## Context
 - **Repository**: `harness/mcp-server`
-- **SHA**: `e1d53380ff486ddaeee78a5a8b9c56729f5f661a`
+- **SHA**: `890e25a36ef024d85232cde5651aeff3e1056e9d`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -119,17 +119,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.39/100)
-- **Technical Debt Score**: 55.61
-- **Estimated Remediation Effort**: 102.61h
+- **Overall Grade**: `F` (44.38/100)
+- **Technical Debt Score**: 55.62
+- **Estimated Remediation Effort**: 105.62h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 38.20 | 0.20 | avg_cc=4.95, max_cc=231, duplication=96.05%, dead_code=2 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=326, outdated=0, vulnerable=0, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.88, max_cognitive=492, fitness_violations=3, oversized_files=23 |
+| Code Quality | `F` | 38.24 | 0.20 | avg_cc=4.94, max_cc=231, duplication=96.05%, dead_code=2 |
+| Dependency Health | `A` | 99.85 | 0.15 | dependencies=326, outdated=0, vulnerable=1, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.87, max_cognitive=492, fitness_violations=3, oversized_files=23 |
 | Pipeline Health | `F` | 38.00 | 0.15 | workflows=4, operational_antipatterns=10, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=14 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=0, pipeline_security_findings=14 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -140,7 +140,12 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 326 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 326 | **Vulnerabilities**: 3 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@hono/node-server` `2.1.6` (npm, `package.json`)
@@ -185,7 +190,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ffdcf06e_93d0_4a0f_9c40_f39e2f1b1314["ffdcf06e-93d0-4a0f-9c40-f39e2f1b1314"]:::atlasCategory
+        mod_2cad1b8e_6155_4d18_8651_1c3b9fb85d06["2cad1b8e-6155-4d18-8651-1c3b9fb85d06"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -193,13 +198,13 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_container_build["ci.yml#container-build"]:::atlasJob
     end
-    mod_ffdcf06e_93d0_4a0f_9c40_f39e2f1b1314 -->|BUILT_BY| job_ci_yml_container_build
-    mod_ffdcf06e_93d0_4a0f_9c40_f39e2f1b1314 -->|PACKAGED_BY| art_Dockerfile
+    mod_2cad1b8e_6155_4d18_8651_1c3b9fb85d06 -->|BUILT_BY| job_ci_yml_container_build
+    mod_2cad1b8e_6155_4d18_8651_1c3b9fb85d06 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_ci_yml_container_build
 ```
 
-- `ffdcf06e-93d0-4a0f-9c40-f39e2f1b1314` (code_module) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
-- `ffdcf06e-93d0-4a0f-9c40-f39e2f1b1314` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `2cad1b8e-6155-4d18-8651-1c3b9fb85d06` (code_module) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
+- `2cad1b8e-6155-4d18-8651-1c3b9fb85d06` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
 
 

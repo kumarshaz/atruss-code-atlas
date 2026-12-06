@@ -1,18 +1,18 @@
 {
   "repository": "appwrite/mcp",
-  "sha": "462baa9c85caf4ef6e4fe8420ab7440d77f39483",
+  "sha": "36768c941f66b379af5d4b3a2421e896c3df18ab",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 92,
-    "loc": 30478,
-    "sloc": 25652,
+    "files_analyzed": 95,
+    "loc": 33408,
+    "sloc": 28238,
     "component_count": 17,
-    "avg_cyclomatic_complexity": 2.52,
-    "max_cyclomatic_complexity": 89,
+    "avg_cyclomatic_complexity": 2.63,
+    "max_cyclomatic_complexity": 100,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.03,
-    "max_cognitive_complexity": 122,
-    "duplication_pct": 71.54,
+    "avg_cognitive_complexity": 2.16,
+    "max_cognitive_complexity": 136,
+    "duplication_pct": 72.05,
     "dead_code_count": 5,
     "dead_code_symbols": [
       {
@@ -28,37 +28,37 @@
       {
         "name": "_has_schema_property",
         "file": "src/mcp_server_appwrite/operator.py",
-        "line": 1057
+        "line": 1100
       },
       {
         "name": "_validate_fetch_url",
         "file": "src/mcp_server_appwrite/server.py",
-        "line": 631
+        "line": 660
       },
       {
         "name": "is_enabled",
         "file": "src/mcp_server_appwrite/telemetry.py",
-        "line": 110
+        "line": 112
       }
     ],
     "file_complexities": [
       {
-        "file": "src/mcp_server_appwrite/server.py",
-        "loc": 2027,
-        "cyclomatic": 301,
-        "cognitive": 362
+        "file": "tests/e2e/support.py",
+        "loc": 2224,
+        "cyclomatic": 286,
+        "cognitive": 370
       },
       {
-        "file": "tests/e2e/support.py",
-        "loc": 2014,
-        "cyclomatic": 225,
-        "cognitive": 295
+        "file": "src/mcp_server_appwrite/server.py",
+        "loc": 2078,
+        "cyclomatic": 304,
+        "cognitive": 366
       },
       {
         "file": "src/mcp_server_appwrite/operator.py",
-        "loc": 1370,
-        "cyclomatic": 183,
-        "cognitive": 205
+        "loc": 1413,
+        "cyclomatic": 196,
+        "cognitive": 220
       },
       {
         "file": "src/mcp_server_appwrite/context.py",
@@ -67,10 +67,22 @@
         "cognitive": 155
       },
       {
+        "file": "src/mcp_server_appwrite/apps/analytics.py",
+        "loc": 638,
+        "cyclomatic": 111,
+        "cognitive": 118
+      },
+      {
         "file": "src/mcp_server_appwrite/http_app.py",
-        "loc": 742,
-        "cyclomatic": 86,
-        "cognitive": 115
+        "loc": 749,
+        "cyclomatic": 85,
+        "cognitive": 112
+      },
+      {
+        "file": "src/mcp_server_appwrite/zero.py",
+        "loc": 798,
+        "cyclomatic": 97,
+        "cognitive": 110
       },
       {
         "file": "src/mcp_server_appwrite/events/subscriptions.py",
@@ -91,22 +103,22 @@
         "cognitive": 86
       },
       {
+        "file": "tests/unit/test_server.py",
+        "loc": 2896,
+        "cyclomatic": 64,
+        "cognitive": 76
+      },
+      {
         "file": "src/mcp_server_appwrite/telemetry.py",
-        "loc": 800,
-        "cyclomatic": 62,
-        "cognitive": 65
+        "loc": 872,
+        "cyclomatic": 68,
+        "cognitive": 71
       },
       {
         "file": "src/mcp_server_appwrite/apps/views.py",
-        "loc": 556,
-        "cyclomatic": 55,
-        "cognitive": 57
-      },
-      {
-        "file": "tests/unit/test_server.py",
-        "loc": 2496,
-        "cyclomatic": 50,
-        "cognitive": 56
+        "loc": 624,
+        "cyclomatic": 56,
+        "cognitive": 58
       },
       {
         "file": "src/mcp_server_appwrite/events/ingress.py",
@@ -179,18 +191,6 @@
         "loc": 311,
         "cyclomatic": 30,
         "cognitive": 32
-      },
-      {
-        "file": "src/mcp_server_appwrite/events/delivery.py",
-        "loc": 324,
-        "cyclomatic": 27,
-        "cognitive": 32
-      },
-      {
-        "file": "tests/e2e/test_events_ingress.py",
-        "loc": 1174,
-        "cyclomatic": 29,
-        "cognitive": 31
       }
     ],
     "import_edges": [
@@ -267,6 +267,11 @@
       {
         "source_file": "scripts/build_docs_index.py",
         "target_symbol": "main",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "scripts/build_docs_index.py",
+        "target_symbol": "matrix",
         "confidence": 0.8
       },
       {
@@ -430,6 +435,136 @@
         "confidence": 1.0
       },
       {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "Any",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "Callable",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "Range",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "UTC",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "_events",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "_floor",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "_read",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "before",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "dataclass",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "datetime",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "get",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "json",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "key",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "label",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "list",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "moment",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "next",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "now",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "points",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "read",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "row",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "start",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "timedelta",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "timestamp",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "update",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "src/mcp_server_appwrite/apps/analytics.py",
+        "target_symbol": "value",
+        "confidence": 0.8
+      },
+      {
         "source_file": "src/mcp_server_appwrite/apps/executions.py",
         "target_symbol": "Any",
         "confidence": 0.5
@@ -558,141 +693,6 @@
         "source_file": "src/mcp_server_appwrite/apps/files.py",
         "target_symbol": "listing",
         "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/files.py",
-        "target_symbol": "opened",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/files.py",
-        "target_symbol": "read",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/files.py",
-        "target_symbol": "row",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/files.py",
-        "target_symbol": "run",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/files.py",
-        "target_symbol": "search",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/files.py",
-        "target_symbol": "target",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/files.py",
-        "target_symbol": "value",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "Any",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "CLIENT_CAPABILITIES_META_KEY",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "ContextVar",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "Mapping",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "Server",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "ServerRequestContext",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "StrEnum",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "context",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "enabled",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "flags",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "get",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "list",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "params",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "server",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "session",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/protocol.py",
-        "target_symbol": "settings",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/resource.py",
-        "target_symbol": "Any",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/resource.py",
-        "target_symbol": "MIME_TYPE",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/resource.py",
-        "target_symbol": "ReadResourceContents",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/mcp_server_appwrite/apps/resource.py",
-        "target_symbol": "VIEW_URI",
-        "confidence": 1.0
       }
     ],
     "test_file_count": 53,
@@ -1937,14 +1937,14 @@
     "overall_score": 38.06,
     "overall_grade": "F",
     "technical_debt_score": 61.94,
-    "remediation_hours": 151.04,
+    "remediation_hours": 152.64,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 40.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.52, max_cc=89, duplication=71.54%, dead_code=5"
+        "details": "avg_cc=2.63, max_cc=100, duplication=72.05%, dead_code=5"
       },
       "security": {
         "name": "Security",
@@ -1958,7 +1958,7 @@
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.03, max_cognitive=122, fitness_violations=3, oversized_files=12"
+        "details": "avg_cognitive=2.16, max_cognitive=136, fitness_violations=3, oversized_files=13"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2004,9 +2004,9 @@
     },
     {
       "name": "appwrite-console",
-      "version": "0.19.0",
+      "version": "0.20.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/appwrite-console@0.19.0",
+      "purl": "pkg:pypi/appwrite-console@0.20.0",
       "manifest_file": "pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -2464,9 +2464,9 @@
     },
     {
       "name": "appwrite-console",
-      "version": "0.19.0",
+      "version": "0.20.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/appwrite-console@0.19.0",
+      "purl": "pkg:pypi/appwrite-console@0.20.0",
       "manifest_file": "uv.lock",
       "line": 41,
       "is_direct": true,
@@ -4463,8 +4463,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "tests/e2e/support.py",
-      "start_line": 1875,
-      "end_line": 1875,
+      "start_line": 2085,
+      "end_line": 2085,
       "redacted_snippet": "\"password\": \"$arg***REDACTED***\",",
       "entropy": 4.5165,
       "message": "High-entropy credential candidate (H=4.52 > 4.5) detected."
@@ -4497,12 +4497,12 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (71.54) exceeds policy threshold (15.0).",
-      "source_component": "src/mcp_server_appwrite/server.py",
+      "message": "Repository duplication_pct (72.05) exceeds policy threshold (15.0).",
+      "source_component": "tests/e2e/support.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "src/mcp_server_appwrite/server.py",
+      "file_source": "tests/e2e/support.py",
       "start_line": 1,
       "end_line": 1
     },
@@ -4510,12 +4510,12 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (122.0) exceeds policy threshold (25.0).",
-      "source_component": "src/mcp_server_appwrite/server.py",
+      "message": "Repository max_cognitive_complexity (136.0) exceeds policy threshold (25.0).",
+      "source_component": "tests/e2e/support.py",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "src/mcp_server_appwrite/server.py",
+      "file_source": "tests/e2e/support.py",
       "start_line": 1,
       "end_line": 1
     },
@@ -4523,103 +4523,103 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (89.0) exceeds policy threshold (20.0).",
-      "source_component": "src/mcp_server_appwrite/server.py",
+      "message": "Repository max_cyclomatic_complexity (100.0) exceeds policy threshold (20.0).",
+      "source_component": "tests/e2e/support.py",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "src/mcp_server_appwrite/server.py",
+      "file_source": "tests/e2e/support.py",
       "start_line": 1,
       "end_line": 1
     }
   ],
   "code_to_cloud_edges": [
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "ci.yml#docker",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "ci.yml#e2e",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "ci.yml#integration",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "ci.yml#lint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "ci.yml#unit",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "production.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "staging.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "update-docs-index.yml#update",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "production.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "publish.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "publish.yml#publish-mcp-registry",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "staging.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "075220f0-eb0d-4ec7-bce7-57ed618fb42a",
+      "source": "7dd48440-1324-44c8-bfa7-ec1ace9ddf81",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

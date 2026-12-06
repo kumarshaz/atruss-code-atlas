@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana-zabbix
 # Repository Architecture Analysis: grafana/grafana-zabbix
 
 ## Metadata
-- **SHA**: `98bdadb40a386e4a3ab4f7de0a42fa28391bb98e`
+- **SHA**: `0e348c400a85ed3b46614e0ff3f615063f6d7e8d`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -27,13 +27,13 @@ description: Arc42 and Pipeline report for grafana/grafana-zabbix
 - **max_cognitive_complexity**: 8
 - **max_cyclomatic_complexity**: 9
 - **sloc**: 9434
-- **test_file_count**: 80
+- **test_file_count**: 81
 
 # Architecture: grafana/grafana-zabbix
 
 ## Context
 - **Repository**: `grafana/grafana-zabbix`
-- **SHA**: `98bdadb40a386e4a3ab4f7de0a42fa28391bb98e`
+- **SHA**: `0e348c400a85ed3b46614e0ff3f615063f6d7e8d`
 - **Ecosystem**: Go
 - **Framework**: Unknown
 
@@ -140,31 +140,64 @@ Showing top 60 representative components out of 72 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (74.15/100)
-- **Technical Debt Score**: 25.85
-- **Estimated Remediation Effort**: 22.84h
+- **Overall Grade**: `D` (63.86/100)
+- **Technical Debt Score**: 36.14
+- **Estimated Remediation Effort**: 58.41h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 97.17 | 0.20 | avg_cc=1.77, max_cc=9, duplication=1.89%, dead_code=0 |
-| Dependency Health | `A` | 99.80 | 0.15 | dependencies=1484, outdated=0, vulnerable=6, has_lockfile=True |
+| Dependency Health | `A` | 99.16 | 0.15 | dependencies=1484, outdated=0, vulnerable=25, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.09, max_cognitive=8, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 27.00 | 0.15 | workflows=8, operational_antipatterns=8, parallel_branches=True |
-| Security | `F` | 51.00 | 0.20 | vulnerabilities=7, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=40, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1484 | **Vulnerabilities**: 7 | **Secrets**: 0
+- **Dependencies Parsed**: 1484 | **Vulnerabilities**: 40 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5pm8-86m8-9m6r`** `basic-ftp` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `23.16.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `25.10.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jcc-5g8w-32mx`** `i18next` `19.9.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.50.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7487-9gcw-9w8w`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7m2v-44vx-v55w`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9g4r-f5gq-qjrr`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c4gv-fww2-jp3r`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-j7r2-xppq-m353`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mxfr-rg9v-vp3c`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pgmr-8h6h-x8vv`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qm7q-q8h9-jg8q`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-r4jh-29pc-gfqr`** `basic-ftp` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v36f-rjg3-3v46`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v674-7268-hvqh`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wrjc-x8rr-h8h6`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-x8j4-g9rr-8j87`** `react-router` `6.30.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/bitly/go-simplejson` `0.5.1` (golang, `go.mod`)
@@ -223,7 +256,7 @@ flowchart LR
         mod_devenv_zabbix80["devenv/zabbix80"]:::atlasCategory
         mod_devenv_zabbix80_bootstrap["devenv/zabbix80/bootstrap"]:::atlasCategory
         mod_devenv_zas_agent["devenv/zas-agent"]:::atlasCategory
-        mod_e43d45c9_8835_41cb_bae8_a348a3046dd8["e43d45c9-8835-41cb-bae8-a348a3046dd8"]:::atlasCategory
+        mod_e6334f81_3be1_4e42_9be1_edab03ecfc2e["e6334f81-3be1-4e42-9be1-edab03ecfc2e"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__config_Dockerfile[".config/Dockerfile"]:::atlasWorkflow
@@ -346,8 +379,8 @@ flowchart LR
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zabbix74_docker_compose_yml
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zabbix80_docker_compose_yml
     mod_devenv_zas_agent -->|PACKAGED_BY| art_devenv_zas_agent_Dockerfile
-    mod_e43d45c9_8835_41cb_bae8_a348a3046dd8 -->|PACKAGED_BY| art__config_docker_compose_base_yaml
-    mod_e43d45c9_8835_41cb_bae8_a348a3046dd8 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_e6334f81_3be1_4e42_9be1_edab03ecfc2e -->|PACKAGED_BY| art__config_docker_compose_base_yaml
+    mod_e6334f81_3be1_4e42_9be1_edab03ecfc2e -->|PACKAGED_BY| art_docker_compose_yml
     art_docker_compose_yml -->|BUILT_BY| job_integration_yml_integration
 ```
 

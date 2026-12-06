@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for immich-app/base-images
 # Repository Architecture Analysis: immich-app/base-images
 
 ## Metadata
-- **SHA**: `64e0fd120c385a08069412a86f1209b39a0f7c45`
+- **SHA**: `4a477e8fd23c374031212734868c9ed4f0eb3b35`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for immich-app/base-images
 
 ## Context
 - **Repository**: `immich-app/base-images`
-- **SHA**: `64e0fd120c385a08069412a86f1209b39a0f7c45`
+- **SHA**: `4a477e8fd23c374031212734868c9ed4f0eb3b35`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Docker Compose
 

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/hoglake
 # Repository Architecture Analysis: PostHog/hoglake
 
 ## Metadata
-- **SHA**: `b51cf162c79b4db7e651a1797140f5ecd42eb940`
+- **SHA**: `af8984a6816aab3e144831676196fd9dd72f8e41`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.17
-- **avg_cyclomatic_complexity**: 7.85
-- **component_count**: 59
+- **avg_cognitive_complexity**: 6.34
+- **avg_cyclomatic_complexity**: 8.13
+- **component_count**: 60
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 80.45
+- **duplication_pct**: 81.13
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1020
+- **files_analyzed**: 1054
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 408387
-- **max_cognitive_complexity**: 503
-- **max_cyclomatic_complexity**: 655
-- **sloc**: 309077
-- **test_file_count**: 1791
+- **loc**: 436368
+- **max_cognitive_complexity**: 605
+- **max_cyclomatic_complexity**: 992
+- **sloc**: 329643
+- **test_file_count**: 1832
 
 # Architecture: PostHog/hoglake
 
 ## Context
 - **Repository**: `PostHog/hoglake`
-- **SHA**: `b51cf162c79b4db7e651a1797140f5ecd42eb940`
+- **SHA**: `af8984a6816aab3e144831676196fd9dd72f8e41`
 - **Ecosystem**: Java
 - **Framework**: Unknown
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/hoglake (59 components)"]):::atlasRoot
-    subgraph sg_dir_0_webui["webui (36)"]
+    repo_root(["PostHog/hoglake (60 components)"]):::atlasRoot
+    subgraph sg_dir_0_webui["webui (37)"]
       direction TB
-      dir_0_webui["webui (36)"]:::atlasCategory
-      sub_0_0_src["src (35)"]:::atlasWorkflow
+      dir_0_webui["webui (37)"]:::atlasCategory
+      sub_0_0_src["src (36)"]:::atlasWorkflow
       dir_0_webui --> sub_0_0_src
       sub_0_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_0_webui --> sub_0_1__module_root_
@@ -104,13 +104,14 @@ graph TD;
 - **mod** (`pyhoglake-variant-codec/tests/oracle/mod.rs`): module
 - **hoglake-webui** (`webui/package.json`): MODULE
 - **App** (`webui/src/App.tsx`): UI_COMPONENT (deps: CatalogPage, CatalogsPage, CentralMaintenancePage, ConsumersPage, DatabasePage, Layout, MaintenancePage, MetricsPage, NamespacePage, PartitionsPage, TablePage)
+- **ProxyAuthStatus** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
 - **AuthStatus** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
 - **SignInPanel** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
 - **OperatorTokenNotice** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
 - **ClampedText** (`webui/src/components/ClampedText.tsx`): UI_COMPONENT (deps: CopyButton)
 - **CopyButton** (`webui/src/components/CopyButton.tsx`): UI_COMPONENT
 - **ErrorBox** (`webui/src/components/ErrorBox.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
-- **Layout** (`webui/src/components/Layout.tsx`): UI_COMPONENT (deps: AuthStatus, OperatorTokenNotice, SignInPanel)
+- **Layout** (`webui/src/components/Layout.tsx`): UI_COMPONENT (deps: AuthStatus, EXPIRY_WARNING_SECONDS, OperatorTokenNotice, ProxyAuthStatus, SignInPanel)
 - **PartitionLookupPanel** (`webui/src/components/PartitionLookupPanel.tsx`): UI_COMPONENT (deps: ChangeBadge, CopyButton, ErrorBox, RemoteBadge, RemoteLine, SkeletonBlock, SkeletonRows, SnapshotId, StatsStateBadge)
 - **SkeletonRows** (`webui/src/components/Skeleton.tsx`): UI_COMPONENT
 - **SkeletonBlock** (`webui/src/components/Skeleton.tsx`): UI_COMPONENT
@@ -128,37 +129,37 @@ graph TD;
 - **RunsTable** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
 - **LedgerUnavailableNotice** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
 - **EXPIRY_WARNING_SECONDS** (`webui/src/lib/auth.ts`): UI_COMPONENT
-- **CatalogPage** (`webui/src/pages/CatalogPage.tsx`): UI_COMPONENT (deps: ChangeBadge, ClampedText, ErrorBox, LedgerUnavailableNotice, RUN_TASK_FILTERS, RemoteBadge, RemoteLine, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SkeletonBlock, SkeletonRows, SnapshotId, StatsStateBadge)
-- **CatalogsPage** (`webui/src/pages/CatalogsPage.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh)
-- **CentralMaintenancePage** (`webui/src/pages/CentralMaintenancePage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, LedgerUnavailableNotice, OperatorTokenNotice, RUN_TASK_FILTERS, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SignInPanel, SkeletonBlock, SkeletonRows)
+- **CatalogPage** (`webui/src/pages/CatalogPage.tsx`): UI_COMPONENT (deps: AuthStatus, ChangeBadge, ClampedText, ErrorBox, LedgerUnavailableNotice, OperatorTokenNotice, ProxyAuthStatus, RUN_TASK_FILTERS, RemoteBadge, RemoteLine, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SignInPanel, SkeletonBlock, SkeletonRows, SnapshotId, StatsStateBadge)
+- **CatalogsPage** (`webui/src/pages/CatalogsPage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, ProxyAuthStatus, SignInPanel, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh)
+- **CentralMaintenancePage** (`webui/src/pages/CentralMaintenancePage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, LedgerUnavailableNotice, OperatorTokenNotice, ProxyAuthStatus, RUN_TASK_FILTERS, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SignInPanel, SkeletonBlock, SkeletonRows)
 - **ConsumersPage** (`webui/src/pages/ConsumersPage.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh)
-- **DatabasePage** (`webui/src/pages/DatabasePage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, SignInPanel, SkeletonBlock, SkeletonRows, SortableTh)
+- **DatabasePage** (`webui/src/pages/DatabasePage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, ProxyAuthStatus, SignInPanel, SkeletonBlock, SkeletonRows, SortableTh)
 - **MaintenancePage** (`webui/src/pages/MaintenancePage.tsx`): UI_COMPONENT (deps: ErrorBox, LedgerUnavailableNotice, RUN_TASK_FILTERS, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SkeletonBlock, SkeletonRows, SnapshotId)
-- **MetricsPage** (`webui/src/pages/MetricsPage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, SignInPanel, SkeletonBlock, SkeletonRows, TimeSeriesChart)
-- **NamespacePage** (`webui/src/pages/NamespacePage.tsx`): UI_COMPONENT (deps: ChangeBadge, ClampedText, ErrorBox, RemoteBadge, RemoteLine, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh, StatsStateBadge)
+- **MetricsPage** (`webui/src/pages/MetricsPage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, ProxyAuthStatus, SignInPanel, SkeletonBlock, SkeletonRows, TimeSeriesChart)
+- **NamespacePage** (`webui/src/pages/NamespacePage.tsx`): UI_COMPONENT (deps: AuthStatus, ChangeBadge, ClampedText, ErrorBox, OperatorTokenNotice, ProxyAuthStatus, RemoteBadge, RemoteLine, SignInPanel, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh, StatsStateBadge)
 - **PartitionsPage** (`webui/src/pages/PartitionsPage.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows, SortableTh)
 - **TablePage** (`webui/src/pages/TablePage.tsx`): UI_COMPONENT (deps: ChangeBadge, ClampedText, CopyButton, ErrorBox, PartitionLookupPanel, RemoteBadge, RemoteLine, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh, StatsStateBadge)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.07/100)
-- **Technical Debt Score**: 63.93
-- **Estimated Remediation Effort**: 253.32h
+- **Overall Grade**: `F` (35.77/100)
+- **Technical Debt Score**: 64.23
+- **Estimated Remediation Effort**: 305.53h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.60 | 0.20 | avg_cc=7.85, max_cc=655, duplication=80.45%, dead_code=1 |
+| Code Quality | `F` | 27.48 | 0.20 | avg_cc=8.13, max_cc=992, duplication=81.13%, dead_code=1 |
 | Dependency Health | `A` | 98.87 | 0.15 | dependencies=531, outdated=0, vulnerable=12, has_lockfile=True |
-| Maintainability | `F` | 33.49 | 0.15 | avg_cognitive=6.17, max_cognitive=503, fitness_violations=3, oversized_files=25 |
+| Maintainability | `F` | 32.98 | 0.15 | avg_cognitive=6.34, max_cognitive=605, fitness_violations=3, oversized_files=25 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=68, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=94, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (80.45) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (503.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (655.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (81.13) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (605.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (992.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **hoglake-bench** (`bench`, python, uv) -> internal deps: `pyhoglake`
@@ -169,7 +170,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 531 | **Vulnerabilities**: 19 | **Secrets**: 68
+- **Dependencies Parsed**: 531 | **Vulnerabilities**: 19 | **Secrets**: 94
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-6pjx-3pjc-mrj8`** `thrift` `0.22.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -193,49 +194,49 @@ graph TD;
 - **[MEDIUM] `RUSTSEC-2026-0555`** `chrono-tz` `0.10.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt:62` (`private const val KEY_X = "DJAd***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt:63` (`private const val KEY_Y = "HIhw***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt:641` (`private const val TOKEN = "eyJh***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt:642` (`private const val OTHER_TOKEN = "eyJh***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:46` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:86` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:127` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:164` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:206` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:259` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:318` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:378` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:427` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:472` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:516` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:558` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:606` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:671` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:718` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:754` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:790` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt:64` (`private const val KEY_X = "DJAd***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt:65` (`private const val KEY_Y = "HIhw***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt:1075` (`private const val TOKEN = "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt:1076` (`private const val OTHER_TOKEN = "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:45` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:78` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:112` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:149` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:182` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:216` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:255` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:295` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:336` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:373` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:415` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:471` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:535` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:598` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:647` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:692` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:736` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:778` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:826` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:891` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:938` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:974` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1010` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1060` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1121` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1179` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1237` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1297` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1351` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1412` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1472` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1532` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1592` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1653` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1714` (`"token": "eyJh***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:123` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:229` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:335` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:439` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:541` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:645` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:749` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:854` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:960` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1068` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1176` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1281` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1383` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1484` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1585` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1685` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1786` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1886` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:1987` (`"token": "eyJh***REDACTED***",`)
 
 ### Inventory Sample
-- `ch.qos.logback:logback-classic` `1.6.6` (Maven, `server/build.gradle.kts`)
+- `ch.qos.logback:logback-classic` `1.6.8` (Maven, `server/build.gradle.kts`)
 - `com.code-intelligence:jazzer-junit` `0.30.0` (Maven, `server/build.gradle.kts`)
 - `com.fasterxml.jackson.core:jackson-databind` `2.23.0` (Maven, `server/trino/build.gradle.kts`)
 - `com.fasterxml.jackson.datatype:jackson-datatype-jsr310` `2.23.0` (Maven, `server/build.gradle.kts`)
@@ -256,7 +257,7 @@ graph TD;
 - `io.ktor:ktor-server-netty` `3.6.1` (Maven, `server/trino/build.gradle.kts`)
 - `io.ktor:ktor-server-status-pages` `3.6.1` (Maven, `server/build.gradle.kts`)
 - `io.ktor:ktor-server-test-host` `3.6.1` (Maven, `server/build.gradle.kts`)
-- `io.micrometer:micrometer-registry-prometheus` `1.17.2` (Maven, `server/build.gradle.kts`)
+- `io.micrometer:micrometer-registry-prometheus` `1.18.0` (Maven, `server/build.gradle.kts`)
 - `io.trino:trino-jdbc` `484` (Maven, `server/trino/build.gradle.kts`)
 - `net.logstash.logback:logstash-logback-encoder` `8.1` (Maven, `server/build.gradle.kts`)
 - `org.apache.hadoop:hadoop-client-api` `3.5.0` (Maven, `server/build.gradle.kts`)
@@ -277,8 +278,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_5cab3d73_9d64_4471_b749_d450a2ac872f["5cab3d73-9d64-4471-b749-d450a2ac872f"]:::atlasCategory
         mod_bench["bench"]:::atlasCategory
+        mod_ca883f75_bcdd_4b38_a840_7933dfceab2b["ca883f75-bcdd-4b38-a840-7933dfceab2b"]:::atlasCategory
         mod_ci["ci"]:::atlasCategory
         mod_hedgerow["hedgerow"]:::atlasCategory
         mod_millrace["millrace"]:::atlasCategory
@@ -348,18 +349,18 @@ flowchart LR
     job_release_yml_tag_and_release -->|DEPLOYS_TO| env_release_tags
     job_release_yml_tag_pyhoglake -->|DEPLOYS_TO| env_release_tags
     job_release_yml_version_bump -->|DEPLOYS_TO| env_Release
-    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|BUILT_BY| job_bench_image_yml_image
-    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|BUILT_BY| job_millrace_image_yml_image
-    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|BUILT_BY| job_webui_yml_webui_test
-    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|DEPLOYED_BY| job_bench_image_yml_publish
-    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|DEPLOYED_BY| job_millrace_image_yml_publish
-    mod_5cab3d73_9d64_4471_b749_d450a2ac872f -->|PACKAGED_BY| art_server_docker_compose_yml
     mod_bench -->|BUILT_BY| job_bench_image_yml_image
     mod_bench -->|BUILT_BY| job_semgrep_yml_semgrep_general
     mod_bench -->|BUILT_BY| job_semgrep_yml_semgrep_python
     mod_bench -->|DEPLOYED_BY| job_bench_image_yml_publish
     mod_bench -->|PACKAGED_BY| art_bench_Dockerfile
     mod_bench -->|PACKAGED_BY| art_millrace_Dockerfile
+    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|BUILT_BY| job_bench_image_yml_image
+    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|BUILT_BY| job_millrace_image_yml_image
+    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|BUILT_BY| job_webui_yml_webui_test
+    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|DEPLOYED_BY| job_bench_image_yml_publish
+    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|DEPLOYED_BY| job_millrace_image_yml_publish
+    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|PACKAGED_BY| art_server_docker_compose_yml
     mod_ci -->|BUILT_BY| job_bench_image_yml_image
     mod_ci -->|BUILT_BY| job_changeset_hygiene_yml_check
     mod_ci -->|BUILT_BY| job_ci_python_yml_codec_version
@@ -504,18 +505,18 @@ flowchart LR
 - `release.yml#tag-and-release` (ci_job) --[DEPLOYS_TO]--> `release-tags` (environment)
 - `release.yml#tag-pyhoglake` (ci_job) --[DEPLOYS_TO]--> `release-tags` (environment)
 - `release.yml#version-bump` (ci_job) --[DEPLOYS_TO]--> `Release` (environment)
-- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
-- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[BUILT_BY]--> `millrace-image.yml#image` (ci_job)
-- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[BUILT_BY]--> `webui.yml#webui-test` (ci_job)
-- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[DEPLOYED_BY]--> `bench-image.yml#publish` (ci_job)
-- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[DEPLOYED_BY]--> `millrace-image.yml#publish` (ci_job)
-- `5cab3d73-9d64-4471-b749-d450a2ac872f` (code_module) --[PACKAGED_BY]--> `server/docker-compose.yml` (container)
 - `bench` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
 - `bench` (code_module) --[BUILT_BY]--> `semgrep.yml#semgrep-general` (ci_job)
 - `bench` (code_module) --[BUILT_BY]--> `semgrep.yml#semgrep-python` (ci_job)
 - `bench` (code_module) --[DEPLOYED_BY]--> `bench-image.yml#publish` (ci_job)
 - `bench` (code_module) --[PACKAGED_BY]--> `bench/Dockerfile` (container)
 - `bench` (code_module) --[PACKAGED_BY]--> `millrace/Dockerfile` (container)
+- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
+- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[BUILT_BY]--> `millrace-image.yml#image` (ci_job)
+- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[BUILT_BY]--> `webui.yml#webui-test` (ci_job)
+- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[DEPLOYED_BY]--> `bench-image.yml#publish` (ci_job)
+- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[DEPLOYED_BY]--> `millrace-image.yml#publish` (ci_job)
+- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[PACKAGED_BY]--> `server/docker-compose.yml` (container)
 - `ci` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `changeset-hygiene.yml#check` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `ci-python.yml#codec-version` (ci_job)

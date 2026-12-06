@@ -5102,6 +5102,33 @@
             "repository": "keycloak/keycloak-oauth-sig",
             "remediation": "Remove hardcoded credential and use secret management."
           }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-004",
+          "level": "error",
+          "message": {
+            "text": "Private key material header detected. Snippet: -----BEGIN ... PRIVATE KEY----- [REDACTED]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "oid4vci-deployment/certs/status-list/dev.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 5
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "secret",
+            "repository": "keycloak/keycloak-oauth-sig",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
         }
       ]
     }

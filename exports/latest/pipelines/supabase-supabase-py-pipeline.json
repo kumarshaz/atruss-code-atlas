@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "supabase-py",
-  "sha": "54af20697b2bb18f5cabc095b1074d76c8b92ed9",
-  "analyzed_at": "2026-11-29T16:13:07Z",
+  "sha": "a93611027d5b4280af10bf87fde32ed03b271447",
+  "analyzed_at": "2026-12-06T16:10:32Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -25,19 +25,26 @@
           "id": "lint",
           "name": "Lint",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 8,
           "needs": []
         },
         {
           "id": "import-without-httpx",
           "name": "Import without httpx",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": []
         },
         {
           "id": "markdown-snippets",
           "name": "Markdown snippets",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": []
+        },
+        {
+          "id": "markdown-format",
+          "name": "Markdown format",
           "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": []
@@ -46,7 +53,16 @@
           "id": "test",
           "name": "py${{ matrix.python-version }} | ${{ matrix.package }}${{ matrix.resolution == 'lowest-direct' && ' | lowest' || '' }}",
           "runner": "ubuntu-latest",
-          "steps_count": 11,
+          "steps_count": 12,
+          "needs": [
+            "changes"
+          ]
+        },
+        {
+          "id": "examples",
+          "name": "Examples",
+          "runner": "ubuntu-latest",
+          "steps_count": 10,
           "needs": [
             "changes"
           ]
@@ -71,7 +87,9 @@
             "lint",
             "import-without-httpx",
             "markdown-snippets",
-            "test"
+            "markdown-format",
+            "test",
+            "examples"
           ]
         },
         {
@@ -88,15 +106,15 @@
           "id": "publish",
           "name": "Publish to PyPi",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": [
             "release-please"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 9,
-        "edge_count": 11,
+        "node_count": 11,
+        "edge_count": 14,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -105,34 +123,42 @@
         "betweenness_centrality": {
           "changes": 0.0,
           "ci-passed": 0.0,
+          "examples": 0.0,
           "finish_tests": 0.0,
           "import-without-httpx": 0.0,
           "lint": 0.0,
+          "markdown-format": 0.0,
           "markdown-snippets": 0.0,
           "publish": 0.0,
-          "release-please": 0.053571,
-          "test": 0.035714
+          "release-please": 0.033333,
+          "test": 0.022222
         },
         "pagerank": {
-          "changes": 0.066617,
-          "ci-passed": 0.251277,
-          "finish_tests": 0.109715,
-          "import-without-httpx": 0.066617,
-          "lint": 0.066617,
-          "markdown-snippets": 0.066617,
-          "publish": 0.167896,
-          "release-please": 0.119152,
-          "test": 0.085492
+          "changes": 0.053151,
+          "ci-passed": 0.295604,
+          "examples": 0.064445,
+          "finish_tests": 0.082704,
+          "import-without-httpx": 0.053151,
+          "lint": 0.053151,
+          "markdown-format": 0.053151,
+          "markdown-snippets": 0.053151,
+          "publish": 0.13305,
+          "release-please": 0.093999,
+          "test": 0.064445
         },
         "downstream_impact": {
           "changes": [
             "ci-passed",
+            "examples",
             "finish_tests",
             "publish",
             "release-please",
             "test"
           ],
           "ci-passed": [],
+          "examples": [
+            "ci-passed"
+          ],
           "finish_tests": [],
           "import-without-httpx": [
             "ci-passed"
@@ -141,6 +167,9 @@
             "ci-passed",
             "publish",
             "release-please"
+          ],
+          "markdown-format": [
+            "ci-passed"
           ],
           "markdown-snippets": [
             "ci-passed"
@@ -158,16 +187,18 @@
         },
         "critical_nodes": [
           "ci-passed",
-          "release-please",
           "publish",
+          "release-please",
           "test",
           "finish_tests",
+          "examples",
           "changes",
           "lint",
           "import-without-httpx",
+          "markdown-format",
           "markdown-snippets"
         ],
-        "max_blast_radius": 5
+        "max_blast_radius": 6
       },
       "anti_patterns": [
         {
@@ -177,8 +208,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 234,
-          "end_line": 258,
+          "start_line": 326,
+          "end_line": 350,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -188,8 +219,8 @@
           "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 21,
-          "end_line": 45,
+          "start_line": 24,
+          "end_line": 49,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -199,8 +230,8 @@
           "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 46,
-          "end_line": 68,
+          "start_line": 50,
+          "end_line": 90,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -210,8 +241,8 @@
           "message": "Job 'import-without-httpx' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 70,
-          "end_line": 98,
+          "start_line": 92,
+          "end_line": 118,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -221,8 +252,19 @@
           "message": "Job 'markdown-snippets' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 99,
-          "end_line": 115,
+          "start_line": 119,
+          "end_line": 133,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'markdown-format' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 135,
+          "end_line": 151,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -232,8 +274,8 @@
           "message": "Job 'finish_tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 199,
-          "end_line": 213,
+          "start_line": 288,
+          "end_line": 302,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -243,8 +285,8 @@
           "message": "Job 'ci-passed' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 215,
-          "end_line": 233,
+          "start_line": 304,
+          "end_line": 325,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -254,8 +296,8 @@
           "message": "Job 'release-please' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 234,
-          "end_line": 258,
+          "start_line": 326,
+          "end_line": 350,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -265,8 +307,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 259,
-          "end_line": 283,
+          "start_line": 351,
+          "end_line": 373,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

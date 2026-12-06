@@ -1,19 +1,19 @@
 {
   "repository": "PostHog/posthog-python",
-  "sha": "8cfff02dc38b190075a8485887a4665542d93a0b",
+  "sha": "4d29c434d0432ddc25b8964e920d6dfa6e498960",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 416,
-    "loc": 172638,
-    "sloc": 141646,
-    "component_count": 45,
-    "avg_cyclomatic_complexity": 2.09,
-    "max_cyclomatic_complexity": 39,
+    "files_analyzed": 429,
+    "loc": 192753,
+    "sloc": 158414,
+    "component_count": 47,
+    "avg_cyclomatic_complexity": 2.1,
+    "max_cyclomatic_complexity": 44,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.55,
-    "max_cognitive_complexity": 58,
-    "duplication_pct": 82.71,
-    "dead_code_count": 31,
+    "avg_cognitive_complexity": 1.54,
+    "max_cognitive_complexity": 69,
+    "duplication_pct": 82.89,
+    "dead_code_count": 33,
     "dead_code_symbols": [
       {
         "name": "on_worker_process_shutdown",
@@ -23,7 +23,7 @@
       {
         "name": "feature_flag_definitions",
         "file": "posthog/__init__.py",
-        "line": 1255
+        "line": 1367
       },
       {
         "name": "create_counter",
@@ -63,7 +63,7 @@
       {
         "name": "has_pending",
         "file": "posthog/ai/claude_agent_sdk/processor.py",
-        "line": 172
+        "line": 162
       },
       {
         "name": "_initialize_policy",
@@ -91,9 +91,14 @@
         "line": 236
       },
       {
+        "name": "_with_privacy_safe_message",
+        "file": "posthog/ai/utils.py",
+        "line": 1077
+      },
+      {
         "name": "_set_drain_signal",
         "file": "posthog/consumer.py",
-        "line": 201
+        "line": 205
       },
       {
         "name": "to_timestamp",
@@ -118,17 +123,22 @@
       {
         "name": "serialize_code_variables",
         "file": "posthog/exception_utils.py",
-        "line": 2050
+        "line": 2055
       },
       {
         "name": "_get_event_properties",
         "file": "posthog/feature_flag_evaluations.py",
-        "line": 301
+        "line": 313
       },
       {
         "name": "log_capture_skipped",
         "file": "posthog/mcp/_capture.py",
-        "line": 85
+        "line": 90
+      },
+      {
+        "name": "input_request_methods",
+        "file": "posthog/mcp/_input_required.py",
+        "line": 31
       },
       {
         "name": "handle_report_missing",
@@ -148,47 +158,53 @@
       {
         "name": "_set_cached_remote_flag",
         "file": "posthog/utils.py",
-        "line": 358
+        "line": 363
       },
       {
         "name": "_advance_generation",
         "file": "posthog/utils.py",
-        "line": 365
+        "line": 379
       },
       {
         "name": "_advance_generation",
         "file": "posthog/utils.py",
-        "line": 504
+        "line": 547
       },
       {
         "name": "_set_cached_remote_flag",
         "file": "posthog/utils.py",
-        "line": 631
+        "line": 703
       },
       {
         "name": "_invalidate_snapshot",
         "file": "posthog/utils.py",
-        "line": 695
+        "line": 778
       }
     ],
     "file_complexities": [
       {
         "file": "posthog/client.py",
-        "loc": 6106,
-        "cyclomatic": 611,
-        "cognitive": 811
+        "loc": 6707,
+        "cyclomatic": 655,
+        "cognitive": 874
       },
       {
         "file": "posthog/feature_flags.py",
-        "loc": 2079,
-        "cyclomatic": 347,
-        "cognitive": 411
+        "loc": 2780,
+        "cyclomatic": 482,
+        "cognitive": 582
       },
       {
         "file": "posthog/exception_utils.py",
-        "loc": 2130,
-        "cyclomatic": 324,
-        "cognitive": 395
+        "loc": 2135,
+        "cyclomatic": 325,
+        "cognitive": 396
+      },
+      {
+        "file": "posthog/emails.py",
+        "loc": 3016,
+        "cyclomatic": 300,
+        "cognitive": 340
       },
       {
         "file": "posthog/ai/openai/openai_converter.py",
@@ -197,16 +213,22 @@
         "cognitive": 323
       },
       {
+        "file": "posthog/_feature_flags_v2.py",
+        "loc": 1656,
+        "cyclomatic": 274,
+        "cognitive": 319
+      },
+      {
         "file": "posthog/ai/utils.py",
-        "loc": 1412,
-        "cyclomatic": 251,
-        "cognitive": 285
+        "loc": 1461,
+        "cyclomatic": 264,
+        "cognitive": 298
       },
       {
         "file": "posthog/async_client.py",
-        "loc": 1501,
-        "cyclomatic": 207,
-        "cognitive": 216
+        "loc": 1606,
+        "cyclomatic": 213,
+        "cognitive": 223
       },
       {
         "file": "posthog/_metrics_autocapture.py",
@@ -215,63 +237,69 @@
         "cognitive": 216
       },
       {
-        "file": "posthog/emails.py",
-        "loc": 1853,
-        "cyclomatic": 198,
-        "cognitive": 212
-      },
-      {
         "file": "posthog/ai/gemini/gemini_converter.py",
         "loc": 803,
         "cyclomatic": 150,
         "cognitive": 211
       },
       {
-        "file": "posthog/ai/langchain/callbacks.py",
-        "loc": 1217,
-        "cyclomatic": 151,
-        "cognitive": 195
+        "file": "posthog/mcp/_sanitization.py",
+        "loc": 1191,
+        "cyclomatic": 167,
+        "cognitive": 196
       },
       {
-        "file": "posthog/mcp/_sanitization.py",
-        "loc": 993,
-        "cyclomatic": 145,
-        "cognitive": 175
+        "file": "posthog/ai/langchain/callbacks.py",
+        "loc": 1208,
+        "cyclomatic": 147,
+        "cognitive": 194
       },
       {
         "file": "posthog/mcp/_instrumentation.py",
-        "loc": 1610,
-        "cyclomatic": 155,
-        "cognitive": 165
-      },
-      {
-        "file": "posthog/mcp/_instrument_lowlevel.py",
-        "loc": 966,
-        "cyclomatic": 114,
-        "cognitive": 157
-      },
-      {
-        "file": "posthog/ai/openai_agents/processor.py",
-        "loc": 995,
-        "cyclomatic": 128,
-        "cognitive": 151
+        "loc": 1876,
+        "cyclomatic": 179,
+        "cognitive": 191
       },
       {
         "file": "posthog/utils.py",
-        "loc": 913,
-        "cyclomatic": 123,
-        "cognitive": 145
+        "loc": 1003,
+        "cyclomatic": 134,
+        "cognitive": 160
       },
       {
-        "file": "posthog/ai/claude_agent_sdk/processor.py",
-        "loc": 817,
-        "cyclomatic": 111,
-        "cognitive": 145
+        "file": "posthog/mcp/_instrument_lowlevel.py",
+        "loc": 974,
+        "cyclomatic": 112,
+        "cognitive": 155
+      },
+      {
+        "file": "posthog/ai/openai_agents/processor.py",
+        "loc": 1010,
+        "cyclomatic": 129,
+        "cognitive": 152
+      },
+      {
+        "file": "posthog/mcp/_instrument_v2.py",
+        "loc": 939,
+        "cyclomatic": 108,
+        "cognitive": 151
+      },
+      {
+        "file": "posthog/mcp/posthog_mcp.py",
+        "loc": 1283,
+        "cyclomatic": 132,
+        "cognitive": 146
       },
       {
         "file": "posthog/metrics_capture.py",
         "loc": 912,
         "cyclomatic": 123,
+        "cognitive": 144
+      },
+      {
+        "file": "posthog/ai/claude_agent_sdk/processor.py",
+        "loc": 831,
+        "cyclomatic": 109,
         "cognitive": 144
       },
       {
@@ -281,46 +309,28 @@
         "cognitive": 138
       },
       {
-        "file": "posthog/mcp/_instrument_v2.py",
-        "loc": 888,
-        "cyclomatic": 101,
-        "cognitive": 138
-      },
-      {
-        "file": "posthog/mcp/posthog_mcp.py",
-        "loc": 1075,
-        "cyclomatic": 118,
-        "cognitive": 132
-      },
-      {
         "file": "benchmarks/test_benchmarks.py",
-        "loc": 883,
+        "loc": 891,
         "cyclomatic": 78,
         "cognitive": 126
       },
       {
-        "file": "posthog/ai/prompts.py",
-        "loc": 969,
-        "cyclomatic": 101,
-        "cognitive": 122
+        "file": "posthog/mcp/_truncation.py",
+        "loc": 454,
+        "cyclomatic": 87,
+        "cognitive": 125
       },
       {
-        "file": "posthog/mcp/_truncation.py",
-        "loc": 395,
-        "cyclomatic": 78,
-        "cognitive": 115
+        "file": "posthog/ai/prompts.py",
+        "loc": 970,
+        "cyclomatic": 101,
+        "cognitive": 122
       },
       {
         "file": "posthog/capture_send.py",
         "loc": 684,
         "cyclomatic": 76,
         "cognitive": 114
-      },
-      {
-        "file": "posthog/test/test_experiment_exposure.py",
-        "loc": 1870,
-        "cyclomatic": 85,
-        "cognitive": 104
       }
     ],
     "import_edges": [
@@ -438,6 +448,11 @@
         "source_file": ".github/scripts/check_public_api.py",
         "target_symbol": "griffe",
         "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/check_public_api.py",
+        "target_symbol": "items",
+        "confidence": 0.8
       },
       {
         "source_file": ".github/scripts/check_public_api.py",
@@ -631,12 +646,22 @@
       },
       {
         "source_file": ".github/scripts/test_check_public_api.py",
+        "target_symbol": "items",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/test_check_public_api.py",
         "target_symbol": "load",
         "confidence": 0.8
       },
       {
         "source_file": ".github/scripts/test_check_public_api.py",
         "target_symbol": "main",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/test_check_public_api.py",
+        "target_symbol": "match",
         "confidence": 0.8
       },
       {
@@ -707,6 +732,11 @@
       {
         "source_file": "benchmarks/fixtures.py",
         "target_symbol": "key",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "benchmarks/fixtures.py",
+        "target_symbol": "match",
         "confidence": 0.8
       },
       {
@@ -803,29 +833,9 @@
         "source_file": "benchmarks/measurement.py",
         "target_symbol": "run",
         "confidence": 0.8
-      },
-      {
-        "source_file": "benchmarks/measurement.py",
-        "target_symbol": "size",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "benchmarks/measurement.py",
-        "target_symbol": "start",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "benchmarks/measurement.py",
-        "target_symbol": "sys",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "benchmarks/measurement.py",
-        "target_symbol": "tempfile",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 198,
+    "test_file_count": 273,
     "framework": "FastAPI",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -943,7 +953,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.13.4",
                 "enable-cache": true
@@ -1264,7 +1274,7 @@
             },
             {
               "name": "Check public API snapshot",
-              "run": "UV_PROJECT_ENVIRONMENT=$pythonLocation uv run --extra dev --with pytest --with pytest-timeout python .github/scripts/test_check_public_api.py\nmake public_api_check\n"
+              "run": "UV_PROJECT_ENVIRONMENT=$pythonLocation uv run --extra dev --with pytest --with pytest-timeout --with pytest-asyncio python .github/scripts/test_check_public_api.py\nmake public_api_check\n"
             }
           ]
         },
@@ -1310,7 +1320,7 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.13.4",
                 "enable-cache": true
@@ -1353,7 +1363,7 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.13.4",
                 "enable-cache": true
@@ -1418,7 +1428,7 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.13.4",
                 "enable-cache": true
@@ -1468,7 +1478,7 @@
             {
               "name": "Install uv",
               "if": "steps.changes.outputs.changed == 'true'",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.13.4",
                 "enable-cache": true
@@ -1552,7 +1562,7 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.13.4",
                 "enable-cache": true
@@ -1606,7 +1616,7 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.13.4",
                 "enable-cache": true
@@ -1990,7 +2000,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "build-mode": "${{ matrix.build-mode }}",
@@ -1999,7 +2009,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -2074,7 +2084,7 @@
             {
               "name": "Get GitHub App token",
               "id": "releaser",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.GH_APP_POSTHOG_PYTHON_RELEASER_APP_ID }}",
                 "private-key": "${{ secrets.GH_APP_POSTHOG_PYTHON_RELEASER_PRIVATE_KEY }}"
@@ -2106,7 +2116,7 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.13.4",
                 "enable-cache": true
@@ -2274,9 +2284,9 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
-                "version": "0.13.4"
+                "version": "0.13.10"
               }
             },
             {
@@ -2288,7 +2298,7 @@
                 "PACKAGE_NAME": "${{ github.event.inputs.package_name }}",
                 "PACKAGE_VERSION": "${{ github.event.inputs.package_version }}"
               },
-              "run": "for i in $(seq 1 \"$RETRY_TIMES\"); do\n    # Retry because the PyPI index is eventually consistent.\n    if uv add --no-sync --refresh-package \"$PACKAGE_NAME\" \"$PACKAGE_NAME==$PACKAGE_VERSION\" && \\\n        (cd services/llm-gateway && uv add --no-sync --refresh-package \"$PACKAGE_NAME\" \"$PACKAGE_NAME>=$PACKAGE_VERSION\"); then\n        break\n    else\n        if [ \"$i\" -eq \"$RETRY_TIMES\" ]; then\n            exit 1\n        fi\n        sleep \"$RETRY_WAIT_SECONDS\"\n    fi\ndone\n\nsed -i \"s/^posthoganalytics==.*/posthoganalytics==$PACKAGE_VERSION/\" common/ingestion/acceptance_tests/requirements.txt\nsed -i \"s/^posthog>=.*/posthog>=$PACKAGE_VERSION/\" tools/infra-scripts/clitools/requirements.txt\n\nexpected_files=(\n    pyproject.toml\n    uv.lock\n    services/llm-gateway/pyproject.toml\n    services/llm-gateway/uv.lock\n    common/ingestion/acceptance_tests/requirements.txt\n    tools/infra-scripts/clitools/requirements.txt\n)\nfor file in \"${expected_files[@]}\"; do\n    if git diff --quiet -- \"$file\"; then\n        echo \"Failed to update $file to $PACKAGE_VERSION\" >&2\n        exit 1\n    fi\ndone\n"
+              "run": "for i in $(seq 1 \"$RETRY_TIMES\"); do\n    # Retry because the PyPI index is eventually consistent.\n    if uv add --no-sync --refresh-package \"$PACKAGE_NAME\" \"$PACKAGE_NAME==$PACKAGE_VERSION\"; then\n        break\n    else\n        if [ \"$i\" -eq \"$RETRY_TIMES\" ]; then\n            exit 1\n        fi\n        sleep \"$RETRY_WAIT_SECONDS\"\n    fi\ndone\n\nsed -i \"s/^posthoganalytics==.*/posthoganalytics==$PACKAGE_VERSION/\" common/ingestion/acceptance_tests/requirements.txt\nsed -i \"s/^posthog>=.*/posthog>=$PACKAGE_VERSION/\" tools/infra-scripts/clitools/requirements.txt\n\nexpected_files=(\n    pyproject.toml\n    uv.lock\n    common/ingestion/acceptance_tests/requirements.txt\n    tools/infra-scripts/clitools/requirements.txt\n)\nfor file in \"${expected_files[@]}\"; do\n    if git diff --quiet -- \"$file\"; then\n        echo \"Failed to update $file to $PACKAGE_VERSION\" >&2\n        exit 1\n    fi\ndone\n"
             },
             {
               "name": "Generate pull request details",
@@ -2299,13 +2309,13 @@
                 "PACKAGE_NAME": "${{ github.event.inputs.package_name }}",
                 "PACKAGE_VERSION": "${{ github.event.inputs.package_version }}"
               },
-              "run": "TITLE_PREFIX=\"chore(deps): update ${PACKAGE_NAME} to \"\n\nskip_update() {\n    echo \"::notice::$1\"\n    echo \"skip=true\" >> \"$GITHUB_OUTPUT\"\n    exit 0\n}\n\n# Serialize writers and reject stale reruns using Python package ordering.\ncheck_version() {\n    local current_title=\"$1\" current_version older\n    if [[ \"$current_title\" != \"$TITLE_PREFIX\"* ]]; then\n        echo \"::error::Cannot determine the destination PR's package version.\" >&2\n        exit 1\n    fi\n    current_version=\"${current_title#\"$TITLE_PREFIX\"}\"\n    older=$(uv run --no-project --with packaging==25.0 python - \"$PACKAGE_VERSION\" \"$current_version\" <<'PY'\nimport sys\nfrom packaging.version import Version\n\nprint(\"true\" if Version(sys.argv[1]) < Version(sys.argv[2]) else \"false\")\nPY\n    ) || {\n        echo \"::error::Cannot compare package versions; leaving remote branches unchanged.\" >&2\n        exit 1\n    }\n    if [ \"$older\" = \"true\" ]; then\n        skip_update \"Version $PACKAGE_VERSION is older than PR version $current_version; leaving it unchanged.\"\n    fi\n}\n\nqueue_status() {\n    local pr=\"$1\" status\n    if status=$(gh api \"repos/PostHog/posthog/issues/${pr}/comments?per_page=100\" \\\n        --paginate --slurp \\\n        --jq '[.[][] | select(.user.login == \"trunk-io[bot]\") | .body] | last // \"\"'); then\n        printf '%s' \"$status\" \\\n            | grep -oE \"Running tests on this pull request|waiting to start tests\" | head -n 1 || true\n    else\n        echo \"::warning::Could not read the queue status of PR #${pr}; treating it as queued.\" >&2\n        echo \"unknown\"\n    fi\n}\n\nEXISTING=$(gh pr list \\\n    --repo PostHog/posthog \\\n    --state open \\\n    --search \"\\\"${TITLE_PREFIX}\\\" in:title sort:created-desc\" \\\n    --limit 100 \\\n    --json title,number,headRefName,headRepositoryOwner \\\n    --jq \".[] | select(.title | startswith(\\\"${TITLE_PREFIX}\\\")) | select(.headRepositoryOwner.login == \\\"PostHog\\\") | [.number, .headRefName, .title] | @tsv\" | head -n 1)\nIFS=$'\\t' read -r EXISTING_PR EXISTING_BRANCH EXISTING_TITLE <<< \"$EXISTING\"\n\n# Updating a queued PR's branch restarts the merge queue's checks.\n# Leave queued PRs alone, including when their status cannot be read.\nQUEUED=\"\"\nif [ -n \"$EXISTING_PR\" ]; then\n    check_version \"$EXISTING_TITLE\"\n    QUEUED=$(queue_status \"$EXISTING_PR\")\nfi\n\nif [ -n \"$EXISTING_BRANCH\" ] && [ -z \"$QUEUED\" ]; then\n    BRANCH_NAME=\"$EXISTING_BRANCH\"\nelif [ -n \"$QUEUED\" ]; then\n    echo \"::notice::PR #${EXISTING_PR} is in the merge queue; checking a separate branch instead.\"\n    BRANCH_NAME=\"${PACKAGE_NAME}-upgrade-${PACKAGE_VERSION}\"\n    # A rerun can collide with an already queued version-specific PR.\n    if ! DESTINATIONS=$(gh pr list \\\n        --repo PostHog/posthog \\\n        --state open \\\n        --head \"$BRANCH_NAME\" \\\n        --limit 100 \\\n        --json title,number,headRefName,isCrossRepository \\\n        --jq '.[] | select(.isCrossRepository == false) | [.number, .headRefName, .title] | @tsv'); then\n        skip_update \"Could not check the fallback branch for an existing PR; leaving it unchanged.\"\n    fi\n    while IFS=$'\\t' read -r DESTINATION_PR DESTINATION_BRANCH DESTINATION_TITLE; do\n        [ -n \"$DESTINATION_PR\" ] || continue\n        [ \"$DESTINATION_BRANCH\" = \"$BRANCH_NAME\" ] || continue\n        check_version \"$DESTINATION_TITLE\"\n        if [ -n \"$(queue_status \"$DESTINATION_PR\")\" ]; then\n            skip_update \"Fallback PR #${DESTINATION_PR} is queued or its status is unknown; leaving it unchanged.\"\n        fi\n    done <<< \"$DESTINATIONS\"\nelse\n    BRANCH_NAME=\"${PACKAGE_NAME}-upgrade\"\nfi\n\necho \"skip=false\" >> \"$GITHUB_OUTPUT\"\necho \"branch_name=$BRANCH_NAME\" >> \"$GITHUB_OUTPUT\"\necho \"title=${TITLE_PREFIX}${PACKAGE_VERSION}\" >> \"$GITHUB_OUTPUT\"\n{\n    echo 'body<<EOF'\n    echo '## Changes'\n    echo\n    echo \"PostHog Python SDK version $PACKAGE_VERSION has been released. This updates the \\`posthoganalytics\\` and \\`posthog\\` dependency declarations to the same SDK version.\"\n    echo\n    echo '[GitHub releases](https://github.com/PostHog/posthog-python/releases) • [`posthoganalytics` on PyPI](https://pypi.org/project/posthoganalytics/#history) • [`posthog` on PyPI](https://pypi.org/project/posthog/#history)'\n    echo 'EOF'\n} >> \"$GITHUB_OUTPUT\"\n"
+              "run": "TITLE_PREFIX=\"chore(deps): update ${PACKAGE_NAME} to \"\n\nskip_update() {\n    echo \"::notice::$1\"\n    echo \"skip=true\" >> \"$GITHUB_OUTPUT\"\n    exit 0\n}\n\n# Serialize writers and reject stale reruns using Python package ordering.\ncheck_version() {\n    local current_title=\"$1\" current_version older\n    if [[ \"$current_title\" != \"$TITLE_PREFIX\"* ]]; then\n        echo \"::error::Cannot determine the destination PR's package version.\" >&2\n        exit 1\n    fi\n    current_version=\"${current_title#\"$TITLE_PREFIX\"}\"\n    older=$(uv run --no-project --with packaging==25.0 python - \"$PACKAGE_VERSION\" \"$current_version\" <<'PY'\nimport sys\nfrom packaging.version import Version\n\nprint(\"true\" if Version(sys.argv[1]) < Version(sys.argv[2]) else \"false\")\nPY\n    ) || {\n        echo \"::error::Cannot compare package versions; leaving remote branches unchanged.\" >&2\n        exit 1\n    }\n    if [ \"$older\" = \"true\" ]; then\n        skip_update \"Version $PACKAGE_VERSION is older than PR version $current_version; leaving it unchanged.\"\n    fi\n}\n\nqueue_status() {\n    local pr=\"$1\" status\n    # gh rejects --slurp together with --jq, so filter the slurped pages with jq.\n    if status=$(gh api \"repos/PostHog/posthog/issues/${pr}/comments?per_page=100\" \\\n        --paginate --slurp \\\n        | jq -r '[.[][] | select(.user.login == \"trunk-io[bot]\") | .body] | last // \"\"'); then\n        printf '%s' \"$status\" \\\n            | grep -oE \"Running tests on this pull request|waiting to start tests\" | head -n 1 || true\n    else\n        echo \"::warning::Could not read the queue status of PR #${pr}; treating it as queued.\" >&2\n        echo \"unknown\"\n    fi\n}\n\nEXISTING=$(gh pr list \\\n    --repo PostHog/posthog \\\n    --state open \\\n    --search \"\\\"${TITLE_PREFIX}\\\" in:title sort:created-desc\" \\\n    --limit 100 \\\n    --json title,number,headRefName,headRepositoryOwner \\\n    --jq \".[] | select(.title | startswith(\\\"${TITLE_PREFIX}\\\")) | select(.headRepositoryOwner.login == \\\"PostHog\\\") | [.number, .headRefName, .title] | @tsv\" | head -n 1)\nIFS=$'\\t' read -r EXISTING_PR EXISTING_BRANCH EXISTING_TITLE <<< \"$EXISTING\"\n\n# Updating a queued PR's branch restarts the merge queue's checks.\n# Leave queued PRs alone, including when their status cannot be read.\nQUEUED=\"\"\nif [ -n \"$EXISTING_PR\" ]; then\n    check_version \"$EXISTING_TITLE\"\n    QUEUED=$(queue_status \"$EXISTING_PR\")\nfi\n\nif [ -n \"$EXISTING_BRANCH\" ] && [ -z \"$QUEUED\" ]; then\n    BRANCH_NAME=\"$EXISTING_BRANCH\"\nelif [ -n \"$QUEUED\" ]; then\n    echo \"::notice::PR #${EXISTING_PR} is in the merge queue; checking a separate branch instead.\"\n    BRANCH_NAME=\"${PACKAGE_NAME}-upgrade-${PACKAGE_VERSION}\"\n    # A rerun can collide with an already queued version-specific PR.\n    if ! DESTINATIONS=$(gh pr list \\\n        --repo PostHog/posthog \\\n        --state open \\\n        --head \"$BRANCH_NAME\" \\\n        --limit 100 \\\n        --json title,number,headRefName,isCrossRepository \\\n        --jq '.[] | select(.isCrossRepository == false) | [.number, .headRefName, .title] | @tsv'); then\n        skip_update \"Could not check the fallback branch for an existing PR; leaving it unchanged.\"\n    fi\n    while IFS=$'\\t' read -r DESTINATION_PR DESTINATION_BRANCH DESTINATION_TITLE; do\n        [ -n \"$DESTINATION_PR\" ] || continue\n        [ \"$DESTINATION_BRANCH\" = \"$BRANCH_NAME\" ] || continue\n        check_version \"$DESTINATION_TITLE\"\n        if [ -n \"$(queue_status \"$DESTINATION_PR\")\" ]; then\n            skip_update \"Fallback PR #${DESTINATION_PR} is queued or its status is unknown; leaving it unchanged.\"\n        fi\n    done <<< \"$DESTINATIONS\"\nelse\n    BRANCH_NAME=\"${PACKAGE_NAME}-upgrade\"\nfi\n\necho \"skip=false\" >> \"$GITHUB_OUTPUT\"\necho \"branch_name=$BRANCH_NAME\" >> \"$GITHUB_OUTPUT\"\necho \"title=${TITLE_PREFIX}${PACKAGE_VERSION}\" >> \"$GITHUB_OUTPUT\"\n{\n    echo 'body<<EOF'\n    echo '## Changes'\n    echo\n    echo \"PostHog Python SDK version $PACKAGE_VERSION has been released. This updates the \\`posthoganalytics\\` and \\`posthog\\` dependency declarations to the same SDK version.\"\n    echo\n    echo '[GitHub releases](https://github.com/PostHog/posthog-python/releases) • [`posthoganalytics` on PyPI](https://pypi.org/project/posthoganalytics/#history) • [`posthog` on PyPI](https://pypi.org/project/posthog/#history)'\n    echo 'EOF'\n} >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "name": "Create main repo pull request",
               "if": "steps.generate-pr-details.outputs.skip == 'false'",
               "id": "main-repo-pr",
-              "uses": "peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8",
+              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
               "env": {
                 "HUSKY": "0"
               },
@@ -2354,7 +2364,7 @@
               "name": "Send failure event to PostHog",
               "if": "${{ failure() }}",
               "continue-on-error": true,
-              "uses": "PostHog/posthog-github-action@9a6a19d360820ab4d95ecc4a5a7564062c895f84",
+              "uses": "PostHog/posthog-github-action@e2b4660315e1cdf938f7917358f25e47f566535e",
               "with": {
                 "posthog-token": "${{ secrets.POSTHOG_PROJECT_API_KEY }}",
                 "event": "posthog-sdk-github-release-workflow-failure",
@@ -2447,7 +2457,7 @@
             {
               "name": "Notify Slack - Failed",
               "if": "steps.release-status.outputs.payload != ''",
-              "uses": "slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d",
+              "uses": "slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa",
               "with": {
                 "method": "chat.postMessage",
                 "token": "${{ secrets.SLACK_CLIENT_LIBRARIES_BOT_TOKEN }}",
@@ -2605,7 +2615,7 @@
             {
               "name": "Get GitHub App token",
               "id": "releaser",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.GH_APP_POSTHOG_PYTHON_RELEASER_APP_ID }}",
                 "private-key": "${{ secrets.GH_APP_POSTHOG_PYTHON_RELEASER_PRIVATE_KEY }}"
@@ -2629,7 +2639,7 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.13.4",
                 "enable-cache": true
@@ -2744,7 +2754,7 @@
               "name": "Send failure event to PostHog",
               "if": "${{ failure() }}",
               "continue-on-error": true,
-              "uses": "PostHog/posthog-github-action@9a6a19d360820ab4d95ecc4a5a7564062c895f84",
+              "uses": "PostHog/posthog-github-action@e2b4660315e1cdf938f7917358f25e47f566535e",
               "with": {
                 "posthog-token": "${{ secrets.POSTHOG_PROJECT_API_KEY }}",
                 "event": "posthog-sdk-github-release-workflow-failure",
@@ -2828,7 +2838,7 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.13.4",
                 "enable-cache": true
@@ -2894,7 +2904,7 @@
               "name": "Send failure event to PostHog",
               "if": "${{ failure() }}",
               "continue-on-error": true,
-              "uses": "PostHog/posthog-github-action@9a6a19d360820ab4d95ecc4a5a7564062c895f84",
+              "uses": "PostHog/posthog-github-action@e2b4660315e1cdf938f7917358f25e47f566535e",
               "with": {
                 "posthog-token": "${{ secrets.POSTHOG_PROJECT_API_KEY }}",
                 "event": "posthog-sdk-github-release-workflow-failure",
@@ -2928,7 +2938,7 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "version": "0.13.4",
                 "enable-cache": true
@@ -3341,7 +3351,7 @@
             "cancel-in-progress": "${{ github.event_name == 'pull_request' }}"
           },
           "env": {
-            "HARNESS_IMAGE": "ghcr.io/posthog/sdk-test-harness:1.33.0@sha256:c501156720c1f5a4daab18eabd6bd29507c340e8260c26d7bd7c87acac582c2f"
+            "HARNESS_IMAGE": "ghcr.io/posthog/sdk-test-harness:1.34.0@sha256:43f75861fbcf5bc6c3d35511caa2be2d55274054c6071ebeb943aca0bcd0633a"
           },
           "steps": [
             {
@@ -3372,7 +3382,7 @@
             {
               "name": "Upload compliance report",
               "if": "always()",
-              "uses": "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+              "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
               "with": {
                 "name": "sdk-compliance-report-${{ matrix.compression }}",
                 "path": "report/sdk-compliance-report.md"
@@ -3775,6 +3785,20 @@
       "dependencies": []
     },
     {
+      "name": "StrictResult",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "posthog/test/mcp/test_client_conversation_session.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "StrictResult",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "posthog/test/mcp/test_minted_handle_custom_events.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
       "name": "Totals",
       "type": "DATA_ACCESS_LAYER",
       "file": "posthog/test/mcp/test_review_fixes.py",
@@ -3893,28 +3917,28 @@
     "overall_score": 37.44,
     "overall_grade": "F",
     "technical_debt_score": 62.56,
-    "remediation_hours": 614.93,
+    "remediation_hours": 785.47,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.09, max_cc=39, duplication=82.71%, dead_code=31"
+        "details": "avg_cc=2.10, max_cc=44, duplication=82.89%, dead_code=33"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=503, secrets=6, pipeline_security_findings=3"
+        "details": "vulnerabilities=665, secrets=10, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.55, max_cognitive=58, fitness_violations=3, oversized_files=24"
+        "details": "avg_cognitive=1.54, max_cognitive=69, fitness_violations=3, oversized_files=24"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -8475,15 +8499,42 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-22wc-j8c9-7gxg",
+        "GHSA-386w-3w6q-9c53",
         "GHSA-567q-5qvw-pf92",
+        "GHSA-57mc-wxv7-332q",
+        "GHSA-5qxg-3g64-7g62",
         "GHSA-69hj-f68j-2879",
+        "GHSA-6hxh-7x44-pwfg",
+        "GHSA-6w8w-m5rc-xhvp",
+        "GHSA-7mx6-8qvh-pvc4",
+        "GHSA-8f2v-28m2-26xx",
+        "GHSA-8gxc-gmm5-cjc4",
         "GHSA-8mx5-7m5m-r77g",
         "GHSA-9vhv-jxww-xfm5",
+        "GHSA-c7vg-7rqj-fjhq",
         "GHSA-cwqr-hh33-gh44",
+        "GHSA-cx2x-xp53-fq3w",
+        "GHSA-f37p-fqrx-f498",
+        "GHSA-f65c-c2qh-wf3m",
+        "GHSA-fff3-xpx8-wvvv",
+        "GHSA-fmp2-7mgr-gp5h",
         "GHSA-fq56-3cx3-fjxp",
+        "GHSA-gqj6-5294-r46r",
+        "GHSA-h4mc-mqxc-5vrm",
+        "GHSA-hjx8-83j4-9x3q",
+        "GHSA-j77v-qg7h-37qr",
         "GHSA-j8f7-rjxc-mr56",
+        "GHSA-jcqr-c9r9-vgjh",
+        "GHSA-jw9g-h6rh-jp8v",
+        "GHSA-q5j8-xrw5-8mhf",
+        "GHSA-qg3h-xpfc-449f",
+        "GHSA-qhq2-c99f-cqjv",
         "GHSA-rfpc-qcw5-3pc4",
-        "GHSA-v4x8-3wr5-3wq8"
+        "GHSA-v4x8-3wr5-3wq8",
+        "GHSA-v72p-9mx4-gh3c",
+        "GHSA-vggp-mrgc-7g8j",
+        "GHSA-x3f4-g3q6-f985"
       ]
     },
     {
@@ -11505,15 +11556,42 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-22wc-j8c9-7gxg",
+        "GHSA-386w-3w6q-9c53",
         "GHSA-567q-5qvw-pf92",
+        "GHSA-57mc-wxv7-332q",
+        "GHSA-5qxg-3g64-7g62",
         "GHSA-69hj-f68j-2879",
+        "GHSA-6hxh-7x44-pwfg",
+        "GHSA-6w8w-m5rc-xhvp",
+        "GHSA-7mx6-8qvh-pvc4",
+        "GHSA-8f2v-28m2-26xx",
+        "GHSA-8gxc-gmm5-cjc4",
         "GHSA-8mx5-7m5m-r77g",
         "GHSA-9vhv-jxww-xfm5",
+        "GHSA-c7vg-7rqj-fjhq",
         "GHSA-cwqr-hh33-gh44",
+        "GHSA-cx2x-xp53-fq3w",
+        "GHSA-f37p-fqrx-f498",
+        "GHSA-f65c-c2qh-wf3m",
+        "GHSA-fff3-xpx8-wvvv",
+        "GHSA-fmp2-7mgr-gp5h",
         "GHSA-fq56-3cx3-fjxp",
+        "GHSA-gqj6-5294-r46r",
+        "GHSA-h4mc-mqxc-5vrm",
+        "GHSA-hjx8-83j4-9x3q",
+        "GHSA-j77v-qg7h-37qr",
         "GHSA-j8f7-rjxc-mr56",
+        "GHSA-jcqr-c9r9-vgjh",
+        "GHSA-jw9g-h6rh-jp8v",
+        "GHSA-q5j8-xrw5-8mhf",
+        "GHSA-qg3h-xpfc-449f",
+        "GHSA-qhq2-c99f-cqjv",
         "GHSA-rfpc-qcw5-3pc4",
-        "GHSA-v4x8-3wr5-3wq8"
+        "GHSA-v4x8-3wr5-3wq8",
+        "GHSA-v72p-9mx4-gh3c",
+        "GHSA-vggp-mrgc-7g8j",
+        "GHSA-x3f4-g3q6-f985"
       ]
     },
     {
@@ -17852,15 +17930,42 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-22wc-j8c9-7gxg",
+        "GHSA-386w-3w6q-9c53",
         "GHSA-567q-5qvw-pf92",
+        "GHSA-57mc-wxv7-332q",
+        "GHSA-5qxg-3g64-7g62",
         "GHSA-69hj-f68j-2879",
+        "GHSA-6hxh-7x44-pwfg",
+        "GHSA-6w8w-m5rc-xhvp",
+        "GHSA-7mx6-8qvh-pvc4",
+        "GHSA-8f2v-28m2-26xx",
+        "GHSA-8gxc-gmm5-cjc4",
         "GHSA-8mx5-7m5m-r77g",
         "GHSA-9vhv-jxww-xfm5",
+        "GHSA-c7vg-7rqj-fjhq",
         "GHSA-cwqr-hh33-gh44",
+        "GHSA-cx2x-xp53-fq3w",
+        "GHSA-f37p-fqrx-f498",
+        "GHSA-f65c-c2qh-wf3m",
+        "GHSA-fff3-xpx8-wvvv",
+        "GHSA-fmp2-7mgr-gp5h",
         "GHSA-fq56-3cx3-fjxp",
+        "GHSA-gqj6-5294-r46r",
+        "GHSA-h4mc-mqxc-5vrm",
+        "GHSA-hjx8-83j4-9x3q",
+        "GHSA-j77v-qg7h-37qr",
         "GHSA-j8f7-rjxc-mr56",
+        "GHSA-jcqr-c9r9-vgjh",
+        "GHSA-jw9g-h6rh-jp8v",
+        "GHSA-q5j8-xrw5-8mhf",
+        "GHSA-qg3h-xpfc-449f",
+        "GHSA-qhq2-c99f-cqjv",
         "GHSA-rfpc-qcw5-3pc4",
-        "GHSA-v4x8-3wr5-3wq8"
+        "GHSA-v4x8-3wr5-3wq8",
+        "GHSA-v72p-9mx4-gh3c",
+        "GHSA-vggp-mrgc-7g8j",
+        "GHSA-x3f4-g3q6-f985"
       ]
     },
     {
@@ -24782,15 +24887,42 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-22wc-j8c9-7gxg",
+        "GHSA-386w-3w6q-9c53",
         "GHSA-567q-5qvw-pf92",
+        "GHSA-57mc-wxv7-332q",
+        "GHSA-5qxg-3g64-7g62",
         "GHSA-69hj-f68j-2879",
+        "GHSA-6hxh-7x44-pwfg",
+        "GHSA-6w8w-m5rc-xhvp",
+        "GHSA-7mx6-8qvh-pvc4",
+        "GHSA-8f2v-28m2-26xx",
+        "GHSA-8gxc-gmm5-cjc4",
         "GHSA-8mx5-7m5m-r77g",
         "GHSA-9vhv-jxww-xfm5",
+        "GHSA-c7vg-7rqj-fjhq",
         "GHSA-cwqr-hh33-gh44",
+        "GHSA-cx2x-xp53-fq3w",
+        "GHSA-f37p-fqrx-f498",
+        "GHSA-f65c-c2qh-wf3m",
+        "GHSA-fff3-xpx8-wvvv",
+        "GHSA-fmp2-7mgr-gp5h",
         "GHSA-fq56-3cx3-fjxp",
+        "GHSA-gqj6-5294-r46r",
+        "GHSA-h4mc-mqxc-5vrm",
+        "GHSA-hjx8-83j4-9x3q",
+        "GHSA-j77v-qg7h-37qr",
         "GHSA-j8f7-rjxc-mr56",
+        "GHSA-jcqr-c9r9-vgjh",
+        "GHSA-jw9g-h6rh-jp8v",
+        "GHSA-q5j8-xrw5-8mhf",
+        "GHSA-qg3h-xpfc-449f",
+        "GHSA-qhq2-c99f-cqjv",
         "GHSA-rfpc-qcw5-3pc4",
-        "GHSA-v4x8-3wr5-3wq8"
+        "GHSA-v4x8-3wr5-3wq8",
+        "GHSA-v72p-9mx4-gh3c",
+        "GHSA-vggp-mrgc-7g8j",
+        "GHSA-x3f4-g3q6-f985"
       ]
     },
     {
@@ -28048,15 +28180,42 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-22wc-j8c9-7gxg",
+        "GHSA-386w-3w6q-9c53",
         "GHSA-567q-5qvw-pf92",
+        "GHSA-57mc-wxv7-332q",
+        "GHSA-5qxg-3g64-7g62",
         "GHSA-69hj-f68j-2879",
+        "GHSA-6hxh-7x44-pwfg",
+        "GHSA-6w8w-m5rc-xhvp",
+        "GHSA-7mx6-8qvh-pvc4",
+        "GHSA-8f2v-28m2-26xx",
+        "GHSA-8gxc-gmm5-cjc4",
         "GHSA-8mx5-7m5m-r77g",
         "GHSA-9vhv-jxww-xfm5",
+        "GHSA-c7vg-7rqj-fjhq",
         "GHSA-cwqr-hh33-gh44",
+        "GHSA-cx2x-xp53-fq3w",
+        "GHSA-f37p-fqrx-f498",
+        "GHSA-f65c-c2qh-wf3m",
+        "GHSA-fff3-xpx8-wvvv",
+        "GHSA-fmp2-7mgr-gp5h",
         "GHSA-fq56-3cx3-fjxp",
+        "GHSA-gqj6-5294-r46r",
+        "GHSA-h4mc-mqxc-5vrm",
+        "GHSA-hjx8-83j4-9x3q",
+        "GHSA-j77v-qg7h-37qr",
         "GHSA-j8f7-rjxc-mr56",
+        "GHSA-jcqr-c9r9-vgjh",
+        "GHSA-jw9g-h6rh-jp8v",
+        "GHSA-q5j8-xrw5-8mhf",
+        "GHSA-qg3h-xpfc-449f",
+        "GHSA-qhq2-c99f-cqjv",
         "GHSA-rfpc-qcw5-3pc4",
-        "GHSA-v4x8-3wr5-3wq8"
+        "GHSA-v4x8-3wr5-3wq8",
+        "GHSA-v72p-9mx4-gh3c",
+        "GHSA-vggp-mrgc-7g8j",
+        "GHSA-x3f4-g3q6-f985"
       ]
     },
     {
@@ -31800,7 +31959,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/requests@2.7",
       "manifest_file": "pyproject.toml",
-      "line": 27,
+      "line": 33,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31824,7 +31983,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/distro@1.5.0",
       "manifest_file": "pyproject.toml",
-      "line": 28,
+      "line": 34,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31837,7 +31996,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/typing-extensions@4.2.0",
       "manifest_file": "pyproject.toml",
-      "line": 29,
+      "line": 35,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31850,7 +32009,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/langchain@1.3.9",
       "manifest_file": "pyproject.toml",
-      "line": 37,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31863,7 +32022,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/httpx@0.27.0",
       "manifest_file": "pyproject.toml",
-      "line": 38,
+      "line": 44,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31876,7 +32035,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/zstandard@0.23.0",
       "manifest_file": "pyproject.toml",
-      "line": 43,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31889,7 +32048,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-sdk@1.20.0",
       "manifest_file": "pyproject.toml",
-      "line": 49,
+      "line": 55,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31902,7 +32061,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.20.0",
       "manifest_file": "pyproject.toml",
-      "line": 50,
+      "line": 56,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31915,7 +32074,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-instrumentation@0.60b0",
       "manifest_file": "pyproject.toml",
-      "line": 61,
+      "line": 67,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31928,7 +32087,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-instrumentation-system-metrics@0.60b0",
       "manifest_file": "pyproject.toml",
-      "line": 62,
+      "line": 68,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31941,7 +32100,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/django-stubs",
       "manifest_file": "pyproject.toml",
-      "line": 65,
+      "line": 71,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31954,7 +32113,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/griffe",
       "manifest_file": "pyproject.toml",
-      "line": 66,
+      "line": 72,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31967,7 +32126,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/griffe2md",
       "manifest_file": "pyproject.toml",
-      "line": 67,
+      "line": 73,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31980,7 +32139,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/lxml",
       "manifest_file": "pyproject.toml",
-      "line": 68,
+      "line": 74,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32008,7 +32167,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mypy",
       "manifest_file": "pyproject.toml",
-      "line": 69,
+      "line": 75,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32021,7 +32180,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mypy-baseline",
       "manifest_file": "pyproject.toml",
-      "line": 70,
+      "line": 76,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32034,7 +32193,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/types-requests",
       "manifest_file": "pyproject.toml",
-      "line": 71,
+      "line": 77,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32047,7 +32206,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/types-setuptools",
       "manifest_file": "pyproject.toml",
-      "line": 72,
+      "line": 78,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32060,7 +32219,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pre-commit",
       "manifest_file": "pyproject.toml",
-      "line": 73,
+      "line": 79,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32073,7 +32232,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic@2.12.0",
       "manifest_file": "pyproject.toml",
-      "line": 74,
+      "line": 80,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32086,7 +32245,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ruff",
       "manifest_file": "pyproject.toml",
-      "line": 75,
+      "line": 81,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32099,7 +32258,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/setuptools",
       "manifest_file": "pyproject.toml",
-      "line": 76,
+      "line": 82,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32124,7 +32283,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/packaging",
       "manifest_file": "pyproject.toml",
-      "line": 77,
+      "line": 83,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32137,7 +32296,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/wheel",
       "manifest_file": "pyproject.toml",
-      "line": 78,
+      "line": 84,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32155,7 +32314,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/twine",
       "manifest_file": "pyproject.toml",
-      "line": 79,
+      "line": 85,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32168,7 +32327,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tomli",
       "manifest_file": "pyproject.toml",
-      "line": 80,
+      "line": 86,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32181,7 +32340,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tomli-w",
       "manifest_file": "pyproject.toml",
-      "line": 81,
+      "line": 87,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32194,7 +32353,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/freezegun@1.5.1",
       "manifest_file": "pyproject.toml",
-      "line": 84,
+      "line": 90,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32207,7 +32366,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/flask@2.2",
       "manifest_file": "pyproject.toml",
-      "line": 85,
+      "line": 91,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32225,7 +32384,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/celery@5.3",
       "manifest_file": "pyproject.toml",
-      "line": 86,
+      "line": 92,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32238,7 +32397,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-instrumentation-celery@0.41b0",
       "manifest_file": "pyproject.toml",
-      "line": 87,
+      "line": 93,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32251,7 +32410,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/fastapi@0.115",
       "manifest_file": "pyproject.toml",
-      "line": 88,
+      "line": 94,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32264,7 +32423,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
       "manifest_file": "pyproject.toml",
-      "line": 89,
+      "line": 95,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32277,7 +32436,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tzdata",
       "manifest_file": "pyproject.toml",
-      "line": 90,
+      "line": 96,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32290,7 +32449,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/coverage",
       "manifest_file": "pyproject.toml",
-      "line": 91,
+      "line": 97,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32303,7 +32462,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest",
       "manifest_file": "pyproject.toml",
-      "line": 92,
+      "line": 98,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32319,7 +32478,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-timeout",
       "manifest_file": "pyproject.toml",
-      "line": 93,
+      "line": 99,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32332,7 +32491,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-asyncio",
       "manifest_file": "pyproject.toml",
-      "line": 94,
+      "line": 100,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32341,11 +32500,11 @@
     },
     {
       "name": "jsonschema",
-      "version": "4.0",
+      "version": "4.18.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/jsonschema@4.0",
+      "purl": "pkg:pypi/jsonschema@4.18.0",
       "manifest_file": "pyproject.toml",
-      "line": 95,
+      "line": 101,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32358,7 +32517,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/django@5.2.15",
       "manifest_file": "pyproject.toml",
-      "line": 96,
+      "line": 102,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32382,7 +32541,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/djangorestframework@3.15",
       "manifest_file": "pyproject.toml",
-      "line": 97,
+      "line": 103,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32405,7 +32564,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/openai-agents@0.18",
       "manifest_file": "pyproject.toml",
-      "line": 98,
+      "line": 104,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32418,7 +32577,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/anthropic@0.72",
       "manifest_file": "pyproject.toml",
-      "line": 99,
+      "line": 105,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32431,7 +32590,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/langgraph@1.0",
       "manifest_file": "pyproject.toml",
-      "line": 100,
+      "line": 106,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32447,7 +32606,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/langgraph-checkpoint@4.1.1",
       "manifest_file": "pyproject.toml",
-      "line": 101,
+      "line": 107,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32460,7 +32619,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tiktoken@0.12.0",
       "manifest_file": "pyproject.toml",
-      "line": 102,
+      "line": 108,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32473,7 +32632,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/langchain-core@1.0",
       "manifest_file": "pyproject.toml",
-      "line": 103,
+      "line": 109,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32499,7 +32658,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/langchain-community@0.4",
       "manifest_file": "pyproject.toml",
-      "line": 105,
+      "line": 111,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32512,7 +32671,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/langchain-openai@1.1.14",
       "manifest_file": "pyproject.toml",
-      "line": 106,
+      "line": 112,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32525,7 +32684,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/langchain-anthropic@1.0",
       "manifest_file": "pyproject.toml",
-      "line": 107,
+      "line": 113,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32541,7 +32700,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/google-genai",
       "manifest_file": "pyproject.toml",
-      "line": 108,
+      "line": 114,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32554,7 +32713,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/parameterized@0.8.1",
       "manifest_file": "pyproject.toml",
-      "line": 110,
+      "line": 116,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32567,7 +32726,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/claude-agent-sdk",
       "manifest_file": "pyproject.toml",
-      "line": 111,
+      "line": 117,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32582,7 +32741,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mcp@1.28.1",
       "manifest_file": "pyproject.toml",
-      "line": 112,
+      "line": 118,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32601,7 +32760,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/fastmcp@2.0",
       "manifest_file": "pyproject.toml",
-      "line": 113,
+      "line": 119,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32629,7 +32788,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-instrumentation-requests@0.60b0",
       "manifest_file": "pyproject.toml",
-      "line": 118,
+      "line": 124,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32642,7 +32801,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-instrumentation-sqlite3@0.60b0",
       "manifest_file": "pyproject.toml",
-      "line": 119,
+      "line": 125,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32655,7 +32814,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-instrumentation-wsgi@0.60b0",
       "manifest_file": "pyproject.toml",
-      "line": 120,
+      "line": 126,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32668,7 +32827,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-instrumentation-flask@0.60b0",
       "manifest_file": "pyproject.toml",
-      "line": 121,
+      "line": 127,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32681,7 +32840,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-instrumentation-httpx@0.60b0",
       "manifest_file": "pyproject.toml",
-      "line": 122,
+      "line": 128,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32694,7 +32853,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-instrumentation-aiohttp-client@0.60b0",
       "manifest_file": "pyproject.toml",
-      "line": 123,
+      "line": 129,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32707,7 +32866,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-instrumentation-django@0.60b0",
       "manifest_file": "pyproject.toml",
-      "line": 124,
+      "line": 130,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32720,7 +32879,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-bdd@8.1.0",
       "manifest_file": "pyproject.toml",
-      "line": 125,
+      "line": 131,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32733,7 +32892,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/gevent@25.4.1",
       "manifest_file": "pyproject.toml",
-      "line": 131,
+      "line": 137,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -32875,9 +33034,9 @@
     },
     {
       "name": "anthropic",
-      "version": "2.9.0",
+      "version": "2.13.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/anthropic@2.9.0",
+      "purl": "pkg:pypi/anthropic@2.13.0",
       "manifest_file": "uv.lock",
       "line": 294,
       "is_direct": true,
@@ -33423,18 +33582,45 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-22wc-j8c9-7gxg",
+        "GHSA-386w-3w6q-9c53",
         "GHSA-567q-5qvw-pf92",
+        "GHSA-57mc-wxv7-332q",
+        "GHSA-5qxg-3g64-7g62",
         "GHSA-6627-m3xw-93mp",
         "GHSA-69hj-f68j-2879",
+        "GHSA-6hxh-7x44-pwfg",
+        "GHSA-6w8w-m5rc-xhvp",
+        "GHSA-7mx6-8qvh-pvc4",
+        "GHSA-8f2v-28m2-26xx",
+        "GHSA-8gxc-gmm5-cjc4",
         "GHSA-8mx5-7m5m-r77g",
         "GHSA-9c4x-gm8v-wgc4",
         "GHSA-9vhv-jxww-xfm5",
+        "GHSA-c7vg-7rqj-fjhq",
         "GHSA-cwqr-hh33-gh44",
+        "GHSA-cx2x-xp53-fq3w",
+        "GHSA-f37p-fqrx-f498",
+        "GHSA-f65c-c2qh-wf3m",
+        "GHSA-fff3-xpx8-wvvv",
+        "GHSA-fmp2-7mgr-gp5h",
         "GHSA-fq56-3cx3-fjxp",
+        "GHSA-gqj6-5294-r46r",
+        "GHSA-h4mc-mqxc-5vrm",
+        "GHSA-hjx8-83j4-9x3q",
+        "GHSA-j77v-qg7h-37qr",
         "GHSA-j8f7-rjxc-mr56",
+        "GHSA-jcqr-c9r9-vgjh",
+        "GHSA-jw9g-h6rh-jp8v",
         "GHSA-m462-7rxw-wvpg",
+        "GHSA-q5j8-xrw5-8mhf",
+        "GHSA-qg3h-xpfc-449f",
+        "GHSA-qhq2-c99f-cqjv",
         "GHSA-rfpc-qcw5-3pc4",
-        "GHSA-v4x8-3wr5-3wq8"
+        "GHSA-v4x8-3wr5-3wq8",
+        "GHSA-v72p-9mx4-gh3c",
+        "GHSA-vggp-mrgc-7g8j",
+        "GHSA-x3f4-g3q6-f985"
       ]
     },
     {
@@ -34092,9 +34278,9 @@
     },
     {
       "name": "langchain-protocol",
-      "version": "0.0.21",
+      "version": "0.0.22",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/langchain-protocol@0.0.21",
+      "purl": "pkg:pypi/langchain-protocol@0.0.22",
       "manifest_file": "uv.lock",
       "line": 2203,
       "is_direct": false,
@@ -34118,9 +34304,9 @@
     },
     {
       "name": "langgraph",
-      "version": "1.2.22",
+      "version": "1.2.24",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/langgraph@1.2.22",
+      "purl": "pkg:pypi/langgraph@1.2.24",
       "manifest_file": "uv.lock",
       "line": 2228,
       "is_direct": true,
@@ -34144,9 +34330,9 @@
     },
     {
       "name": "langgraph-prebuilt",
-      "version": "1.1.0",
+      "version": "1.1.3",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/langgraph-prebuilt@1.1.0",
+      "purl": "pkg:pypi/langgraph-prebuilt@1.1.3",
       "manifest_file": "uv.lock",
       "line": 2261,
       "is_direct": false,
@@ -34404,9 +34590,9 @@
     },
     {
       "name": "openai",
-      "version": "3.52.0",
+      "version": "3.58.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/openai@3.52.0",
+      "purl": "pkg:pypi/openai@3.58.0",
       "manifest_file": "uv.lock",
       "line": 3120,
       "is_direct": false,
@@ -34443,9 +34629,9 @@
     },
     {
       "name": "openfeature-provider-posthog",
-      "version": "0.2.15",
+      "version": "0.2.38",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/openfeature-provider-posthog@0.2.15",
+      "purl": "pkg:pypi/openfeature-provider-posthog@0.2.38",
       "manifest_file": "uv.lock",
       "line": 3173,
       "is_direct": false,
@@ -36856,6 +37042,32 @@
       "line": 805
     },
     {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-386w-3w6q-9c53",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
       "id": "GHSA-567q-5qvw-pf92",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
@@ -36869,7 +37081,98 @@
       "line": 951
     },
     {
+      "id": "GHSA-57mc-wxv7-332q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
       "id": "GHSA-69hj-f68j-2879",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -36908,7 +37211,85 @@
       "line": 951
     },
     {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
       "id": "GHSA-cwqr-hh33-gh44",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -36934,7 +37315,124 @@
       "line": 951
     },
     {
+      "id": "GHSA-gqj6-5294-r46r",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
       "id": "GHSA-j8f7-rjxc-mr56",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -36961,6 +37459,45 @@
     },
     {
       "id": "GHSA-v4x8-3wr5-3wq8",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-crewai/uv.lock",
+      "line": 951
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -37831,6 +38368,32 @@
       "line": 488
     },
     {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-386w-3w6q-9c53",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
       "id": "GHSA-567q-5qvw-pf92",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
@@ -37844,7 +38407,98 @@
       "line": 628
     },
     {
+      "id": "GHSA-57mc-wxv7-332q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
       "id": "GHSA-69hj-f68j-2879",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -37883,7 +38537,85 @@
       "line": 628
     },
     {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
       "id": "GHSA-cwqr-hh33-gh44",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -37909,7 +38641,124 @@
       "line": 628
     },
     {
+      "id": "GHSA-gqj6-5294-r46r",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
       "id": "GHSA-j8f7-rjxc-mr56",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -37936,6 +38785,45 @@
     },
     {
       "id": "GHSA-v4x8-3wr5-3wq8",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-dspy/uv.lock",
+      "line": 628
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -38000,6 +38888,32 @@
       "line": 408
     },
     {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-386w-3w6q-9c53",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
       "id": "GHSA-567q-5qvw-pf92",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
@@ -38013,7 +38927,98 @@
       "line": 530
     },
     {
+      "id": "GHSA-57mc-wxv7-332q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
       "id": "GHSA-69hj-f68j-2879",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -38052,7 +39057,85 @@
       "line": 530
     },
     {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
       "id": "GHSA-cwqr-hh33-gh44",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -38078,7 +39161,124 @@
       "line": 530
     },
     {
+      "id": "GHSA-gqj6-5294-r46r",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
       "id": "GHSA-j8f7-rjxc-mr56",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -38105,6 +39305,45 @@
     },
     {
       "id": "GHSA-v4x8-3wr5-3wq8",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-litellm/uv.lock",
+      "line": 530
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -39144,6 +40383,32 @@
       "line": 748
     },
     {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-386w-3w6q-9c53",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
       "id": "GHSA-567q-5qvw-pf92",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
@@ -39157,7 +40422,98 @@
       "line": 945
     },
     {
+      "id": "GHSA-57mc-wxv7-332q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
       "id": "GHSA-69hj-f68j-2879",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -39196,7 +40552,85 @@
       "line": 945
     },
     {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
       "id": "GHSA-cwqr-hh33-gh44",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -39222,7 +40656,124 @@
       "line": 945
     },
     {
+      "id": "GHSA-gqj6-5294-r46r",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
       "id": "GHSA-j8f7-rjxc-mr56",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -39249,6 +40800,45 @@
     },
     {
       "id": "GHSA-v4x8-3wr5-3wq8",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-pydantic-ai/uv.lock",
+      "line": 945
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -39313,6 +40903,32 @@
       "line": 789
     },
     {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-386w-3w6q-9c53",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
       "id": "GHSA-567q-5qvw-pf92",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
@@ -39326,7 +40942,98 @@
       "line": 210
     },
     {
+      "id": "GHSA-57mc-wxv7-332q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
       "id": "GHSA-69hj-f68j-2879",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -39365,7 +41072,85 @@
       "line": 210
     },
     {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
       "id": "GHSA-cwqr-hh33-gh44",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -39391,7 +41176,124 @@
       "line": 210
     },
     {
+      "id": "GHSA-gqj6-5294-r46r",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
       "id": "GHSA-j8f7-rjxc-mr56",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -39418,6 +41320,45 @@
     },
     {
       "id": "GHSA-v4x8-3wr5-3wq8",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.25.2",
+      "installed_version": "3.25.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/example-ai-smolagents/uv.lock",
+      "line": 210
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.25.2",
       "installed_version": "3.25.2",
@@ -40844,7 +42785,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 27
+      "line": 33
     },
     {
       "id": "GHSA-9wx4-h78v-vm56",
@@ -40857,7 +42798,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 27
+      "line": 33
     },
     {
       "id": "GHSA-gc5v-m9x4-r6x2",
@@ -40870,7 +42811,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 27
+      "line": 33
     },
     {
       "id": "GHSA-j8r2-6x86-q33q",
@@ -40883,7 +42824,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 27
+      "line": 33
     },
     {
       "id": "GHSA-x84v-xcm2-53pg",
@@ -40896,7 +42837,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 27
+      "line": 33
     },
     {
       "id": "PYSEC-2018-28",
@@ -40909,7 +42850,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 27
+      "line": 33
     },
     {
       "id": "PYSEC-2023-74",
@@ -40922,7 +42863,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 27
+      "line": 33
     },
     {
       "id": "PYSEC-2026-1872",
@@ -40935,7 +42876,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 27
+      "line": 33
     },
     {
       "id": "PYSEC-2026-1873",
@@ -40948,7 +42889,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 27
+      "line": 33
     },
     {
       "id": "PYSEC-2026-2275",
@@ -40961,7 +42902,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 27
+      "line": 33
     },
     {
       "id": "GHSA-55x5-fj6c-h6m8",
@@ -40974,7 +42915,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "GHSA-57qw-cc2g-pv5p",
@@ -40987,7 +42928,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "GHSA-jq4v-f5q6-mjqq",
@@ -41000,7 +42941,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "GHSA-pgww-xf46-h92r",
@@ -41013,7 +42954,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "GHSA-vfmq-68hx-4jfw",
@@ -41026,7 +42967,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "GHSA-wrxv-2j5q-m38w",
@@ -41039,7 +42980,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "GHSA-xp26-p53h-6h2p",
@@ -41052,7 +42993,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "PYSEC-2014-9",
@@ -41065,7 +43006,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "PYSEC-2018-12",
@@ -41078,7 +43019,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "PYSEC-2020-62",
@@ -41091,7 +43032,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "PYSEC-2021-19",
@@ -41104,7 +43045,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "PYSEC-2021-852",
@@ -41117,7 +43058,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "PYSEC-2022-230",
@@ -41130,7 +43071,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "PYSEC-2026-87",
@@ -41143,7 +43084,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 68
+      "line": 74
     },
     {
       "id": "GHSA-27x4-j476-jp5f",
@@ -41154,9 +43095,9 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 76
+      "line": 82
     },
     {
       "id": "GHSA-5rjg-fvgr-3xxf",
@@ -41167,9 +43108,9 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 76
+      "line": 82
     },
     {
       "id": "GHSA-cx63-2mw6-8hw5",
@@ -41180,9 +43121,9 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 76
+      "line": 82
     },
     {
       "id": "GHSA-h35f-9h28-mq5c",
@@ -41193,9 +43134,9 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 76
+      "line": 82
     },
     {
       "id": "GHSA-r9hx-vwmv-q579",
@@ -41206,9 +43147,9 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 76
+      "line": 82
     },
     {
       "id": "GHSA-xmj3-9gf7-h52w",
@@ -41219,9 +43160,9 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 76
+      "line": 82
     },
     {
       "id": "PYSEC-2013-22",
@@ -41232,9 +43173,9 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 76
+      "line": 82
     },
     {
       "id": "PYSEC-2022-43012",
@@ -41245,9 +43186,9 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 76
+      "line": 82
     },
     {
       "id": "PYSEC-2025-49",
@@ -41258,9 +43199,9 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 76
+      "line": 82
     },
     {
       "id": "PYSEC-2026-1918",
@@ -41271,9 +43212,9 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 76
+      "line": 82
     },
     {
       "id": "PYSEC-2026-3447",
@@ -41284,9 +43225,9 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 76
+      "line": 82
     },
     {
       "id": "GHSA-8rrh-rw8j-w5fx",
@@ -41299,7 +43240,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "pyproject.toml",
-      "line": 78
+      "line": 84
     },
     {
       "id": "GHSA-qwmp-2cf2-g9g6",
@@ -41312,7 +43253,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "pyproject.toml",
-      "line": 78
+      "line": 84
     },
     {
       "id": "PYSEC-2022-43017",
@@ -41325,7 +43266,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "pyproject.toml",
-      "line": 78
+      "line": 84
     },
     {
       "id": "PYSEC-2026-2047",
@@ -41338,7 +43279,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "pyproject.toml",
-      "line": 78
+      "line": 84
     },
     {
       "id": "GHSA-68rp-wp8r-4726",
@@ -41351,7 +43292,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 85
+      "line": 91
     },
     {
       "id": "GHSA-m2qf-hxjv-5gpq",
@@ -41364,7 +43305,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 85
+      "line": 91
     },
     {
       "id": "PYSEC-2023-62",
@@ -41377,7 +43318,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 85
+      "line": 91
     },
     {
       "id": "PYSEC-2026-2151",
@@ -41390,7 +43331,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 85
+      "line": 91
     },
     {
       "id": "GHSA-6w46-j5rx-g56g",
@@ -41403,7 +43344,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 92
+      "line": 98
     },
     {
       "id": "PYSEC-2026-1845",
@@ -41416,7 +43357,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 92
+      "line": 98
     },
     {
       "id": "GHSA-3h9f-r86x-qvjx",
@@ -41429,7 +43370,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 96
+      "line": 102
     },
     {
       "id": "GHSA-8qcx-xf44-272x",
@@ -41442,7 +43383,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 96
+      "line": 102
     },
     {
       "id": "GHSA-crhf-3pfg-w68w",
@@ -41455,7 +43396,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 96
+      "line": 102
     },
     {
       "id": "GHSA-q238-5cxm-5c9h",
@@ -41468,7 +43409,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 96
+      "line": 102
     },
     {
       "id": "GHSA-wvqv-fj8w-qmhm",
@@ -41481,7 +43422,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 96
+      "line": 102
     },
     {
       "id": "PYSEC-2026-2090",
@@ -41494,7 +43435,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 96
+      "line": 102
     },
     {
       "id": "PYSEC-2026-2091",
@@ -41507,7 +43448,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 96
+      "line": 102
     },
     {
       "id": "PYSEC-2026-2092",
@@ -41520,7 +43461,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 96
+      "line": 102
     },
     {
       "id": "PYSEC-2026-3717",
@@ -41533,7 +43474,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 96
+      "line": 102
     },
     {
       "id": "PYSEC-2026-4035",
@@ -41546,7 +43487,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 96
+      "line": 102
     },
     {
       "id": "GHSA-2m8g-3cmr-wg3w",
@@ -41559,7 +43500,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 97
+      "line": 103
     },
     {
       "id": "GHSA-33wh-fxxf-88vv",
@@ -41572,7 +43513,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 97
+      "line": 103
     },
     {
       "id": "GHSA-3547-9m27-7rxg",
@@ -41585,7 +43526,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 97
+      "line": 103
     },
     {
       "id": "GHSA-g47c-3xmw-q6m2",
@@ -41598,7 +43539,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 97
+      "line": 103
     },
     {
       "id": "GHSA-gw84-84pc-xp82",
@@ -41611,7 +43552,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 97
+      "line": 103
     },
     {
       "id": "GHSA-xw6w-gcfp-cf8m",
@@ -41624,7 +43565,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 97
+      "line": 103
     },
     {
       "id": "PYSEC-2026-1304",
@@ -41637,7 +43578,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 97
+      "line": 103
     },
     {
       "id": "PYSEC-2026-3827",
@@ -41650,7 +43591,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 97
+      "line": 103
     },
     {
       "id": "PYSEC-2026-3828",
@@ -41663,7 +43604,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pyproject.toml",
-      "line": 97
+      "line": 103
     },
     {
       "id": "GHSA-g48c-2wqr-h844",
@@ -41676,7 +43617,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 100
+      "line": 106
     },
     {
       "id": "PYSEC-2026-83",
@@ -41689,7 +43630,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 100
+      "line": 106
     },
     {
       "id": "GHSA-2g6r-c272-w58r",
@@ -41702,7 +43643,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "GHSA-6qv9-48xg-fc7f",
@@ -41715,7 +43656,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "GHSA-926x-3r5x-gfhw",
@@ -41728,7 +43669,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "GHSA-c67j-w6g6-q2cm",
@@ -41741,7 +43682,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "GHSA-pjwx-r37v-7724",
@@ -41754,7 +43695,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "GHSA-qh6h-p6c9-ff54",
@@ -41767,7 +43708,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "PYSEC-2026-1518",
@@ -41780,7 +43721,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "PYSEC-2026-2193",
@@ -41793,7 +43734,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "PYSEC-2026-2562",
@@ -41806,7 +43747,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "PYSEC-2026-2563",
@@ -41819,7 +43760,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "PYSEC-2026-2564",
@@ -41832,7 +43773,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "PYSEC-2026-373",
@@ -41845,7 +43786,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 103
+      "line": 109
     },
     {
       "id": "GHSA-gr75-jv2w-4656",
@@ -41858,7 +43799,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 107
+      "line": 113
     },
     {
       "id": "PYSEC-2026-2556",
@@ -41871,7 +43812,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 107
+      "line": 113
     },
     {
       "id": "GHSA-h4mw-j7qp-8mwm",
@@ -41884,7 +43825,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 111
+      "line": 117
     },
     {
       "id": "GHSA-5h93-6whr-6q8j",
@@ -41897,7 +43838,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 112
+      "line": 118
     },
     {
       "id": "GHSA-84m7-p3x7-pcfv",
@@ -41910,7 +43851,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 112
+      "line": 118
     },
     {
       "id": "GHSA-qx49-fqc8-xw99",
@@ -41923,7 +43864,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 112
+      "line": 118
     },
     {
       "id": "GHSA-rwrf-2pqf-9j8j",
@@ -41936,7 +43877,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 112
+      "line": 118
     },
     {
       "id": "GHSA-w4fh-qvv9-3v23",
@@ -41949,7 +43890,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 112
+      "line": 118
     },
     {
       "id": "GHSA-5h2m-4q8j-pqpj",
@@ -41962,7 +43903,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "GHSA-c2jp-c369-7pvx",
@@ -41975,7 +43916,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "GHSA-m8x7-r2rg-vh5g",
@@ -41988,7 +43929,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "GHSA-mxxr-jv3v-6pgc",
@@ -42001,7 +43942,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "GHSA-rcfx-77hg-w2wv",
@@ -42014,7 +43955,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "GHSA-rj5c-58rq-j5g5",
@@ -42027,7 +43968,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "GHSA-rww4-4w9c-7733",
@@ -42040,7 +43981,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "GHSA-vv7q-7jx5-f767",
@@ -42053,7 +43994,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "PYSEC-2026-1364",
@@ -42066,7 +44007,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "PYSEC-2026-1365",
@@ -42079,7 +44020,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "PYSEC-2026-2474",
@@ -42092,7 +44033,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "PYSEC-2026-2475",
@@ -42105,7 +44046,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "PYSEC-2026-2476",
@@ -42118,7 +44059,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "PYSEC-2026-338",
@@ -42131,7 +44072,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pyproject.toml",
-      "line": 113
+      "line": 119
     },
     {
       "id": "GHSA-68rp-wp8r-4726",
@@ -42199,7 +44140,59 @@
       "line": 1043
     },
     {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-386w-3w6q-9c53",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
       "id": "GHSA-567q-5qvw-pf92",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-57mc-wxv7-332q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.32.4",
       "installed_version": "3.32.4",
@@ -42226,6 +44219,71 @@
     },
     {
       "id": "GHSA-69hj-f68j-2879",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.32.4",
       "installed_version": "3.32.4",
@@ -42277,7 +44335,85 @@
       "line": 1076
     },
     {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
       "id": "GHSA-cwqr-hh33-gh44",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.32.4",
       "installed_version": "3.32.4",
@@ -42303,6 +44439,58 @@
       "line": 1076
     },
     {
+      "id": "GHSA-gqj6-5294-r46r",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
       "id": "GHSA-j8f7-rjxc-mr56",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.32.4",
@@ -42316,7 +44504,72 @@
       "line": 1076
     },
     {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
       "id": "GHSA-m462-7rxw-wvpg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.32.4",
       "installed_version": "3.32.4",
@@ -42343,6 +44596,45 @@
     },
     {
       "id": "GHSA-v4x8-3wr5-3wq8",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.32.4",
+      "installed_version": "3.32.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1076
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.32.4",
       "installed_version": "3.32.4",
@@ -42389,7 +44681,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "uv.lock",
       "line": 5272
     },
@@ -42402,7 +44694,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "uv.lock",
       "line": 5272
     },
@@ -42415,7 +44707,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
+      "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "uv.lock",
       "line": 5272
     },
@@ -42457,6 +44749,50 @@
       "redacted_snippet": "error=ValueError(\"auth failed for sk-p***REDACTED***\"),",
       "entropy": 5.0161,
       "message": "Potential hardcoded API secret key (`sk-...`) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-004",
+      "type": "PRIVATE_KEY",
+      "severity": "CRITICAL",
+      "file_source": "posthog/test/mcp/test_feedback.py",
+      "start_line": 405,
+      "end_line": 405,
+      "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
+      "entropy": 3.8192,
+      "message": "Private key material header detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-004",
+      "type": "PRIVATE_KEY",
+      "severity": "CRITICAL",
+      "file_source": "posthog/test/mcp/test_pipeline.py",
+      "start_line": 269,
+      "end_line": 271,
+      "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
+      "entropy": 3.6027,
+      "message": "Private key material header detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-004",
+      "type": "PRIVATE_KEY",
+      "severity": "CRITICAL",
+      "file_source": "posthog/test/mcp/test_pipeline.py",
+      "start_line": 290,
+      "end_line": 291,
+      "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
+      "entropy": 4.7406,
+      "message": "Private key material header detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "posthog/test/mcp/test_posthog_mcp.py",
+      "start_line": 546,
+      "end_line": 546,
+      "redacted_snippet": "token = \"phc_***REDACTED***\"",
+      "entropy": 4.6645,
+      "message": "High-entropy credential candidate (H=4.66 > 4.5) detected."
     },
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -42519,7 +44855,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (82.71) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (82.89) exceeds policy threshold (15.0).",
       "source_component": "posthog/client.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -42532,7 +44868,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (58.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (69.0) exceeds policy threshold (25.0).",
       "source_component": "posthog/client.py",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -42545,7 +44881,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (39.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (44.0) exceeds policy threshold (20.0).",
       "source_component": "posthog/client.py",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -42564,7 +44900,7 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "3ec1f94b-929a-4222-8a3a-05b9bb99cfc0",
+      "source": "10854aa9-3548-4657-929c-5c43c1fb9e31",
       "source_type": "code_module",
       "target": "sdk-compliance.yml#compliance",
       "target_type": "ci_job",

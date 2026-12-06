@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/gscan
 # Repository Architecture Analysis: TryGhost/gscan
 
 ## Metadata
-- **SHA**: `0effa7cfa902cc5f31345e9379a1a20fc8e026fe`
+- **SHA**: `77ba01f08a55f2e543d4094d5b3056fd838169cd`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/gscan
 
 ## Context
 - **Repository**: `TryGhost/gscan`
-- **SHA**: `0effa7cfa902cc5f31345e9379a1a20fc8e026fe`
+- **SHA**: `77ba01f08a55f2e543d4094d5b3056fd838169cd`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Express / Node API
 
@@ -165,7 +165,7 @@ graph TD;
 - `@eslint/compat` `2.1.1` (npm, `package.json`)
 - `@eslint/eslintrc` `3.3.7` (npm, `package.json`)
 - `@eslint/js` `10.0.1` (npm, `package.json`)
-- `@sentry/node` `11.19.0` (npm, `apps/web/package.json`)
+- `@sentry/node` `11.23.0` (npm, `apps/web/package.json`)
 - `@tryghost/config` `2.4.0` (npm, `apps/web/package.json`)
 - `@tryghost/debug` `2.3.19` (npm, `packages/gscan/package.json`)
 - `@tryghost/debug` `2.3.23` (npm, `apps/web/package.json`)
@@ -179,7 +179,7 @@ graph TD;
 - `@tryghost/zip` `4.0.0` (npm, `packages/gscan/package.json`)
 - `@vitest/coverage-v8` `5.1.2` (npm, `package.json`)
 - `chalk` `6.0.1` (npm, `packages/gscan/package.json`)
-- `eslint` `10.15.0` (npm, `package.json`)
+- `eslint` `10.16.0` (npm, `package.json`)
 - `eslint-plugin-ghost` `4.0.1` (npm, `package.json`)
 - `express` `5.3.0` (npm, `apps/web/package.json`)
 - `express-handlebars` `9.0.6` (npm, `apps/web/package.json`)
@@ -202,8 +202,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_8837222d_03d3_4c28_a63a_b4713b4eedd7["8837222d-03d3-4c28-a63a-b4713b4eedd7"]:::atlasCategory
         mod_apps_web["apps/web"]:::atlasCategory
-        mod_d549dea9_9b6d_465a_b657_027eb1e08c77["d549dea9-9b6d-465a-b657-027eb1e08c77"]:::atlasCategory
         mod_k8s_base["k8s/base"]:::atlasCategory
         mod_k8s_overlays_development["k8s/overlays/development"]:::atlasCategory
         mod_k8s_overlays_staging["k8s/overlays/staging"]:::atlasCategory
@@ -230,9 +230,9 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_deploy_yml_build_and_push -->|DEPLOYS_TO| env_kubernetes
+    mod_8837222d_03d3_4c28_a63a_b4713b4eedd7 -->|BUILT_BY| job_deploy_yml_build_and_push
+    mod_8837222d_03d3_4c28_a63a_b4713b4eedd7 -->|PACKAGED_BY| art_Dockerfile
     mod_apps_web -->|PACKAGED_BY| art_Dockerfile
-    mod_d549dea9_9b6d_465a_b657_027eb1e08c77 -->|BUILT_BY| job_deploy_yml_build_and_push
-    mod_d549dea9_9b6d_465a_b657_027eb1e08c77 -->|PACKAGED_BY| art_Dockerfile
     mod_k8s_base -->|PACKAGED_BY| art_Dockerfile
     mod_k8s_base -->|PACKAGED_BY| art_k8s_base_deployment_yml
     mod_k8s_base -->|PACKAGED_BY| art_k8s_base_kustomization_yml
@@ -260,9 +260,9 @@ flowchart LR
 ```
 
 - `deploy.yml#build-and-push` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
+- `8837222d-03d3-4c28-a63a-b4713b4eedd7` (code_module) --[BUILT_BY]--> `deploy.yml#build-and-push` (ci_job)
+- `8837222d-03d3-4c28-a63a-b4713b4eedd7` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `apps/web` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `d549dea9-9b6d-465a-b657-027eb1e08c77` (code_module) --[BUILT_BY]--> `deploy.yml#build-and-push` (ci_job)
-- `d549dea9-9b6d-465a-b657-027eb1e08c77` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `k8s/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `k8s/base` (code_module) --[PACKAGED_BY]--> `k8s/base/deployment.yml` (iac)
 - `k8s/base` (code_module) --[PACKAGED_BY]--> `k8s/base/kustomization.yml` (iac)

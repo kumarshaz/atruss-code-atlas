@@ -1,18 +1,18 @@
 {
   "repository": "mattermost/desktop",
-  "sha": "55f90bf85a7ea92ca579083503b0bbee9896a5df",
+  "sha": "5e21049ca826972a2a97a2729368811d4e7d4954",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 549,
-    "loc": 90464,
-    "sloc": 74202,
+    "loc": 90708,
+    "sloc": 74413,
     "component_count": 230,
     "avg_cyclomatic_complexity": 3.42,
     "max_cyclomatic_complexity": 107,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.35,
     "max_cognitive_complexity": 108,
-    "duplication_pct": 86.37,
+    "duplication_pct": 86.39,
     "dead_code_count": 22,
     "dead_code_symbols": [
       {
@@ -171,7 +171,7 @@
       },
       {
         "file": "src/main/app/initialize.ts",
-        "loc": 529,
+        "loc": 531,
         "cyclomatic": 56,
         "cognitive": 82
       },
@@ -976,10 +976,6 @@
               "run": "brew install yq\nsudo xcode-select -s /Applications/Xcode_16.2.app/Contents/Developer\nnpm ci\n"
             },
             {
-              "name": "ci/force-tcp-for-stapler",
-              "run": "# Work around stapling issue (actions/runner-images#14924)\n# Hosted macOS runners drop stapler's HTTP/3 path (actions/runner-images#14924).\necho \"block return out quick proto udp from any to any port 443\" | sudo pfctl -f -\nsudo pfctl -E\n"
-            },
-            {
               "name": "ci/build",
               "env": {
                 "APPLE_API_KEY_ID": "${{ secrets.MM_DESKTOP_MAC_APP_STORE_MACOS_API_KEY_ID }}",
@@ -1036,7 +1032,7 @@
           "id": "build-mac-for-pr",
           "name": "build-mac-for-pr",
           "runner": "macos-15",
-          "steps_count": 6,
+          "steps_count": 5,
           "needs": [],
           "environment": null
         }
@@ -1066,8 +1062,8 @@
           "message": "Potential hardcoded credential in job 'build-mac-for-pr' step env 'APPLE_API_KEY'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-for-pr.yml",
-          "start_line": 165,
-          "end_line": 165,
+          "start_line": 159,
+          "end_line": 159,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -1122,7 +1118,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-for-pr.yml",
           "start_line": 131,
-          "end_line": 182,
+          "end_line": 176,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2692,7 +2688,7 @@
               "name": "Analyze documentation impact",
               "id": "docs-analysis",
               "if": "${{ env.HAS_ANTHROPIC_KEY == 'true' }}",
-              "uses": "anthropics/claude-code-action@c84e279f859e2591391e95bd309286eb111c345f",
+              "uses": "anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c",
               "with": {
                 "anthropic_api_key": "${{ secrets.ANTHROPIC_API_KEY }}",
                 "allowed_bots": "cursor,claude",
@@ -5197,7 +5193,7 @@
             },
             {
               "name": "nightly/setup-ruby",
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "with": {
                 "ruby-version": "3.3.14"
               }
@@ -5244,10 +5240,6 @@
             {
               "name": "nightly/test",
               "uses": "./.github/actions/test"
-            },
-            {
-              "name": "nightly/force-tcp-for-stapler",
-              "run": "# Work around stapling issue (actions/runner-images#14924)\n# Hosted macOS runners drop stapler's HTTP/3 path (actions/runner-images#14924).\necho \"block return out quick proto udp from any to any port 443\" | sudo pfctl -f -\nsudo pfctl -E\n"
             },
             {
               "name": "nightly/build",
@@ -5299,7 +5291,7 @@
             },
             {
               "name": "nightly/setup-aws-credentials",
-              "uses": "aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd",
+              "uses": "aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5",
               "with": {
                 "aws-region": "us-east-1",
                 "role-to-assume": "${{ secrets.MM_DESKTOP_RELEASE_AWS_ROLE_TO_ASSUME }}"
@@ -5384,7 +5376,7 @@
           "id": "build-mac-installer",
           "name": "build-mac-installer",
           "runner": "macos-15",
-          "steps_count": 7,
+          "steps_count": 6,
           "needs": [
             "mac-app-store-preflight"
           ],
@@ -5445,8 +5437,8 @@
           "message": "HIGH: Job 'upload-to-s3' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 203,
-          "end_line": 267,
+          "start_line": 197,
+          "end_line": 261,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -5456,8 +5448,8 @@
           "message": "Potential hardcoded credential in job 'build-mac-installer' step env 'APPLE_API_KEY'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 183,
-          "end_line": 183,
+          "start_line": 177,
+          "end_line": 177,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -5501,7 +5493,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
           "start_line": 149,
-          "end_line": 201,
+          "end_line": 195,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -5511,8 +5503,8 @@
           "message": "Job 'share-links-to-channel' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 268,
-          "end_line": 280,
+          "start_line": 262,
+          "end_line": 274,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -5556,7 +5548,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
           "start_line": 149,
-          "end_line": 201,
+          "end_line": 195,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5566,8 +5558,8 @@
           "message": "Job 'upload-to-s3' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 203,
-          "end_line": 267,
+          "start_line": 197,
+          "end_line": 261,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5577,8 +5569,8 @@
           "message": "Job 'share-links-to-channel' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 268,
-          "end_line": 280,
+          "start_line": 262,
+          "end_line": 274,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5762,10 +5754,6 @@
               "uses": "./.github/actions/test"
             },
             {
-              "name": "nightly/force-tcp-for-stapler",
-              "run": "# Work around stapling issue (actions/runner-images#14924)\n# Hosted macOS runners drop stapler's HTTP/3 path (actions/runner-images#14924).\necho \"block return out quick proto udp from any to any port 443\" | sudo pfctl -f -\nsudo pfctl -E\n"
-            },
-            {
               "name": "nightly/build",
               "env": {
                 "APPLE_API_KEY_ID": "${{ secrets.MM_DESKTOP_MAC_APP_STORE_MACOS_API_KEY_ID }}",
@@ -5807,7 +5795,7 @@
             },
             {
               "name": "nightly/setup-aws-credentials",
-              "uses": "aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd",
+              "uses": "aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5",
               "with": {
                 "aws-region": "us-east-1",
                 "aws-access-key-id": "${{ secrets.MM_DESKTOP_DAILY_AWS_ACCESS_KEY_ID }}",
@@ -5851,7 +5839,7 @@
           "id": "build-mac-installer",
           "name": "build-mac-installer",
           "runner": "macos-15",
-          "steps_count": 7,
+          "steps_count": 6,
           "needs": [],
           "environment": null
         },
@@ -5892,8 +5880,8 @@
           "message": "HIGH: Job 'upload-to-s3-daily' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-rainforest.yml",
-          "start_line": 124,
-          "end_line": 155,
+          "start_line": 118,
+          "end_line": 149,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -5903,8 +5891,8 @@
           "message": "Potential hardcoded credential in job 'build-mac-installer' step env 'APPLE_API_KEY'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-rainforest.yml",
-          "start_line": 104,
-          "end_line": 104,
+          "start_line": 98,
+          "end_line": 98,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -5937,7 +5925,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-rainforest.yml",
           "start_line": 72,
-          "end_line": 122,
+          "end_line": 116,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5947,8 +5935,8 @@
           "message": "Job 'upload-to-s3-daily' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-rainforest.yml",
-          "start_line": 124,
-          "end_line": 155,
+          "start_line": 118,
+          "end_line": 149,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5980,8 +5968,8 @@
           "message": "Job 'upload-to-s3-daily' step 2 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-rainforest.yml",
-          "start_line": 135,
-          "end_line": 135,
+          "start_line": 129,
+          "end_line": 129,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         }
       ],
@@ -6210,7 +6198,7 @@
             },
             {
               "name": "release/setup-ruby",
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "with": {
                 "ruby-version": "3.3.14"
               }
@@ -6455,10 +6443,6 @@
               "uses": "./.github/actions/test"
             },
             {
-              "name": "release/force-tcp-for-stapler",
-              "run": "# Work around stapling issue (actions/runner-images#14924)\n# Hosted macOS runners drop stapler's HTTP/3 path (actions/runner-images#14924).\necho \"block return out quick proto udp from any to any port 443\" | sudo pfctl -f -\nsudo pfctl -E\n"
-            },
-            {
               "name": "release/build",
               "env": {
                 "APPLE_API_KEY_ID": "${{ secrets.MM_DESKTOP_MAC_APP_STORE_MACOS_API_KEY_ID }}",
@@ -6498,7 +6482,7 @@
           "steps": [
             {
               "name": "release/setup-aws-credentials",
-              "uses": "aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd",
+              "uses": "aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5",
               "with": {
                 "aws-region": "us-east-1",
                 "role-to-assume": "${{ secrets.MM_DESKTOP_RELEASE_AWS_ROLE_TO_ASSUME }}"
@@ -6623,7 +6607,7 @@
           "id": "build-mac-installer",
           "name": "build-mac-installer",
           "runner": "macos-15",
-          "steps_count": 8,
+          "steps_count": 7,
           "needs": [
             "begin-notification"
           ],
@@ -6697,8 +6681,8 @@
           "message": "HIGH: Job 'upload-to-s3' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 174,
-          "end_line": 205,
+          "start_line": 168,
+          "end_line": 199,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -6708,8 +6692,8 @@
           "message": "HIGH: Job 'github-release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 207,
-          "end_line": 236,
+          "start_line": 201,
+          "end_line": 230,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -6719,8 +6703,8 @@
           "message": "Potential hardcoded credential in job 'build-mac-installer' step env 'APPLE_API_KEY'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 154,
-          "end_line": 154,
+          "start_line": 148,
+          "end_line": 148,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -6764,7 +6748,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 120,
-          "end_line": 172,
+          "end_line": 166,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -6774,8 +6758,8 @@
           "message": "Job 'github-release' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 207,
-          "end_line": 236,
+          "start_line": 201,
+          "end_line": 230,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -6785,8 +6769,8 @@
           "message": "Job 'end-notification' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 237,
-          "end_line": 261,
+          "start_line": 231,
+          "end_line": 255,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -6830,7 +6814,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 120,
-          "end_line": 172,
+          "end_line": 166,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6840,8 +6824,8 @@
           "message": "Job 'upload-to-s3' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 174,
-          "end_line": 205,
+          "start_line": 168,
+          "end_line": 199,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6851,8 +6835,8 @@
           "message": "Job 'github-release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 207,
-          "end_line": 236,
+          "start_line": 201,
+          "end_line": 230,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6862,8 +6846,8 @@
           "message": "Job 'end-notification' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 237,
-          "end_line": 261,
+          "start_line": 231,
+          "end_line": 255,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7275,7 +7259,7 @@
             },
             {
               "name": "Setup AWS credentials",
-              "uses": "aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd",
+              "uses": "aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5",
               "with": {
                 "aws-region": "us-east-1",
                 "role-to-assume": "${{ secrets.MM_DESKTOP_RELEASE_AWS_ROLE_TO_ASSUME }}"
@@ -8982,24 +8966,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 36.26,
+    "overall_score": 36.25,
     "overall_grade": "F",
-    "technical_debt_score": 63.74,
-    "remediation_hours": 552.21,
+    "technical_debt_score": 63.75,
+    "remediation_hours": 606.22,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 28.32,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.42, max_cc=107, duplication=86.37%, dead_code=22"
+        "details": "avg_cc=3.42, max_cc=107, duplication=86.39%, dead_code=22"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=389, secrets=4, pipeline_security_findings=49"
+        "details": "vulnerabilities=443, secrets=4, pipeline_security_findings=49"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -9017,10 +9001,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.0,
+        "score": 96.89,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1819, outdated=0, vulnerable=109, has_lockfile=True"
+        "details": "dependencies=1819, outdated=0, vulnerable=113, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -9446,7 +9430,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "esbuild",
@@ -9475,6 +9463,7 @@
       "vulnerability_ids": [
         "GHSA-37qj-frw5-hhjh",
         "GHSA-474x-hrwr-fgx4",
+        "GHSA-7cfw-w2rf-f3jc",
         "GHSA-8gc5-j5rx-235r",
         "GHSA-fj3w-jwp8-x2g3",
         "GHSA-gh4j-gqv2-49f6",
@@ -9692,6 +9681,7 @@
       "vulnerability_ids": [
         "GHSA-37qj-frw5-hhjh",
         "GHSA-474x-hrwr-fgx4",
+        "GHSA-7cfw-w2rf-f3jc",
         "GHSA-8gc5-j5rx-235r",
         "GHSA-fj3w-jwp8-x2g3",
         "GHSA-gh4j-gqv2-49f6",
@@ -12179,6 +12169,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -13987,7 +13978,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g",
+        "GHSA-qxr8-q827-836c"
       ]
     },
     {
@@ -14041,6 +14034,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -15090,7 +15084,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g",
+        "GHSA-qxr8-q827-836c"
       ]
     },
     {
@@ -15170,6 +15166,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -15476,6 +15473,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -16881,6 +16879,7 @@
         "GHSA-23c5-xmqv-rm74",
         "GHSA-3ppc-4f35-3m26",
         "GHSA-7r86-cg39-jmmj",
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -17962,7 +17961,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g"
       ]
     },
     {
@@ -17993,6 +17993,7 @@
         "GHSA-23c5-xmqv-rm74",
         "GHSA-3ppc-4f35-3m26",
         "GHSA-7r86-cg39-jmmj",
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -18789,7 +18790,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "css-box-model",
@@ -21203,7 +21208,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-474x-hrwr-fgx4"
+        "GHSA-474x-hrwr-fgx4",
+        "GHSA-7cfw-w2rf-f3jc"
       ]
     },
     {
@@ -21874,7 +21880,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ]
     },
     {
       "name": "glob-parent",
@@ -22491,6 +22499,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -25956,6 +25965,7 @@
         "GHSA-23c5-xmqv-rm74",
         "GHSA-3ppc-4f35-3m26",
         "GHSA-7r86-cg39-jmmj",
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -26804,7 +26814,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g",
+        "GHSA-qxr8-q827-836c"
       ]
     },
     {
@@ -26832,6 +26844,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -26983,7 +26996,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g",
+        "GHSA-qxr8-q827-836c"
       ]
     },
     {
@@ -27063,6 +27078,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -27189,7 +27205,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "minimatch",
@@ -27746,7 +27766,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g",
+        "GHSA-qxr8-q827-836c"
       ]
     },
     {
@@ -27774,6 +27796,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -30606,14 +30629,31 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-23hp-3jrh-7fpw",
+        "GHSA-3wwj-8j6r-q339",
+        "GHSA-4pf9-5fpx-xmr6",
+        "GHSA-7c32-79xj-j3jp",
         "GHSA-83g3-92jg-28cx",
         "GHSA-8x88-c5mf-7j5w",
+        "GHSA-9239-v992-p74f",
+        "GHSA-9hmx-4f52-v64x",
         "GHSA-9ppj-qmqm-q256",
+        "GHSA-ffhw-4r4q-5cwv",
+        "GHSA-gvrf-jx37-rjv5",
         "GHSA-gvwx-54wh-qm9j",
+        "GHSA-hqgx-p3r3-2cfg",
+        "GHSA-jmj2-9c5q-vw73",
+        "GHSA-mhqm-9wj8-w7r4",
+        "GHSA-mpg7-vg3p-wc3m",
+        "GHSA-p96f-8xj2-g85p",
+        "GHSA-ph3c-p786-j4rp",
         "GHSA-qffp-2rhf-9h96",
+        "GHSA-qv2w-fc3h-pm27",
         "GHSA-r292-9mhp-454m",
+        "GHSA-rgjp-p5j7-w36x",
         "GHSA-vmf3-w455-68vh",
-        "GHSA-w8wr-v893-vjvp"
+        "GHSA-w8wr-v893-vjvp",
+        "GHSA-wpwg-r92p-fjjh",
+        "GHSA-xm6h-2993-3ch9"
       ]
     },
     {
@@ -30718,7 +30758,9 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6jpm-p5cq-9q44"
+      ]
     },
     {
       "name": "terser-webpack-plugin",
@@ -32600,7 +32642,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-474x-hrwr-fgx4"
+        "GHSA-474x-hrwr-fgx4",
+        "GHSA-7cfw-w2rf-f3jc"
       ]
     },
     {
@@ -33179,6 +33222,45 @@
   ],
   "vulnerabilities": [
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 520
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 520
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 520
+    },
+    {
       "id": "GHSA-37qj-frw5-hhjh",
       "package": "fast-xml-parser",
       "purl": "pkg:npm/fast-xml-parser@5.3.3",
@@ -33193,6 +33275,19 @@
     },
     {
       "id": "GHSA-474x-hrwr-fgx4",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser@5.3.3",
+      "installed_version": "5.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 577
+    },
+    {
+      "id": "GHSA-7cfw-w2rf-f3jc",
       "package": "fast-xml-parser",
       "purl": "pkg:npm/fast-xml-parser@5.3.3",
       "installed_version": "5.3.3",
@@ -33297,6 +33392,19 @@
     },
     {
       "id": "GHSA-474x-hrwr-fgx4",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser@5.3.3",
+      "installed_version": "5.3.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package.json",
+      "line": 24
+    },
+    {
+      "id": "GHSA-7cfw-w2rf-f3jc",
       "package": "fast-xml-parser",
       "purl": "pkg:npm/fast-xml-parser@5.3.3",
       "installed_version": "5.3.3",
@@ -33764,6 +33872,19 @@
       "line": 2684
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 2714
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.5",
@@ -34048,6 +34169,45 @@
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "package-lock.json",
       "line": 4527
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 4527
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 4527
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4578
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -34544,6 +34704,45 @@
       "line": 5726
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 5726
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 5726
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 5826
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.5",
@@ -34750,6 +34949,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 6086
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 6099
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -35038,6 +35250,19 @@
       "line": 7289
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.1.1",
+      "installed_version": "10.1.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7289
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.1.1",
@@ -35194,6 +35419,19 @@
       "line": 8335
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@10.5.0",
+      "installed_version": "10.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 8335
+    },
+    {
       "id": "GHSA-23c5-xmqv-rm74",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.5",
@@ -35233,6 +35471,19 @@
       "line": 8363
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 8363
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.5",
@@ -35257,6 +35508,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 8933
+    },
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 9070
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 9070
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 9070
     },
     {
       "id": "GHSA-3jxr-9vmj-r5cp",
@@ -35922,6 +36212,19 @@
       "line": 11476
     },
     {
+      "id": "GHSA-7cfw-w2rf-f3jc",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser@5.8.0",
+      "installed_version": "5.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 11476
+    },
+    {
       "id": "GHSA-3jxr-9vmj-r5cp",
       "package": "brace-expansion",
       "purl": "pkg:npm/brace-expansion@1.1.12",
@@ -36260,6 +36563,19 @@
       "line": 11768
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@7.2.3",
+      "installed_version": "7.2.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 12058
+    },
+    {
       "id": "GHSA-3jxr-9vmj-r5cp",
       "package": "brace-expansion",
       "purl": "pkg:npm/brace-expansion@1.1.12",
@@ -36453,6 +36769,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 12610
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 12623
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -36793,6 +37122,19 @@
       "line": 15858
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.3",
+      "installed_version": "9.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 15858
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.3",
@@ -36949,6 +37291,45 @@
       "line": 16617
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 16617
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 16617
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 16645
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.5",
@@ -37038,6 +37419,45 @@
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "package-lock.json",
       "line": 16809
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 16809
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 16809
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 16909
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -37142,6 +37562,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 17036
+    },
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 17047
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 17047
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 17047
     },
     {
       "id": "GHSA-23c5-xmqv-rm74",
@@ -37259,6 +37718,45 @@
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "package-lock.json",
       "line": 17611
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 17611
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "package-lock.json",
+      "line": 17611
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 17639
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -37469,6 +37967,45 @@
       "line": 20276
     },
     {
+      "id": "GHSA-3wwj-8j6r-q339",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-4pf9-5fpx-xmr6",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-7c32-79xj-j3jp",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
       "id": "GHSA-83g3-92jg-28cx",
       "package": "tar",
       "purl": "pkg:npm/tar@7.5.7",
@@ -37495,7 +38032,59 @@
       "line": 20276
     },
     {
+      "id": "GHSA-9239-v992-p74f",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-9hmx-4f52-v64x",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
       "id": "GHSA-9ppj-qmqm-q256",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-ffhw-4r4q-5cwv",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-gvrf-jx37-rjv5",
       "package": "tar",
       "purl": "pkg:npm/tar@7.5.7",
       "installed_version": "7.5.7",
@@ -37521,6 +38110,84 @@
       "line": 20276
     },
     {
+      "id": "GHSA-hqgx-p3r3-2cfg",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-jmj2-9c5q-vw73",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-mhqm-9wj8-w7r4",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-mpg7-vg3p-wc3m",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-p96f-8xj2-g85p",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-ph3c-p786-j4rp",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
       "id": "GHSA-qffp-2rhf-9h96",
       "package": "tar",
       "purl": "pkg:npm/tar@7.5.7",
@@ -37534,7 +38201,33 @@
       "line": 20276
     },
     {
+      "id": "GHSA-qv2w-fc3h-pm27",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
       "id": "GHSA-r292-9mhp-454m",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-rgjp-p5j7-w36x",
       "package": "tar",
       "purl": "pkg:npm/tar@7.5.7",
       "installed_version": "7.5.7",
@@ -37571,6 +38264,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 20276
+    },
+    {
+      "id": "GHSA-wpwg-r92p-fjjh",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-xm6h-2993-3ch9",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.7",
+      "installed_version": "7.5.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20276
+    },
+    {
+      "id": "GHSA-6jpm-p5cq-9q44",
+      "package": "terser",
+      "purl": "pkg:npm/terser@5.43.1",
+      "installed_version": "5.43.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 20377
     },
     {
       "id": "GHSA-3jxr-9vmj-r5cp",
@@ -38106,6 +38838,19 @@
       "line": 142
     },
     {
+      "id": "GHSA-7cfw-w2rf-f3jc",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser@5.8.0",
+      "installed_version": "5.8.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 142
+    },
+    {
       "id": "MAL-2025-26534",
       "package": "mmjstool",
       "purl": "pkg:npm/mmjstool",
@@ -38287,7 +39032,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (86.37) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (86.39) exceeds policy threshold (15.0).",
       "source_component": "e2e/utils/cmt-channel-notify.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

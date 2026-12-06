@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    n_7fa73577_ca65_451c_a7a6_380d8c5950ab["7fa73577-ca65-451c-a7a6-380d8c5950ab : MODULE"]:::atlasJob
+    n_2a7e0932_5d65_4775_8265_f5d77ebaedf6["2a7e0932-5d65-4775-8265-f5d77ebaedf6 : MODULE"]:::atlasJob
 ```
 
 ## Component Details
-- **7fa73577-ca65-451c-a7a6-380d8c5950ab** (`package.json`): MODULE
+- **2a7e0932-5d65-4775-8265-f5d77ebaedf6** (`package.json`): MODULE
 
 ## 6-Dimension Repository Scorecard
 
@@ -101,7 +101,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_7fa73577_ca65_451c_a7a6_380d8c5950ab["7fa73577-ca65-451c-a7a6-380d8c5950ab"]:::atlasCategory
+        mod_2a7e0932_5d65_4775_8265_f5d77ebaedf6["2a7e0932-5d65-4775-8265-f5d77ebaedf6"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_publish_yaml_publish["publish.yaml#publish"]:::atlasJob
@@ -109,16 +109,16 @@ flowchart LR
         job_test_yaml_build["test.yaml#build"]:::atlasJob
         job_test_yaml_test["test.yaml#test"]:::atlasJob
     end
-    mod_7fa73577_ca65_451c_a7a6_380d8c5950ab -->|BUILT_BY| job_test_yaml_build
-    mod_7fa73577_ca65_451c_a7a6_380d8c5950ab -->|BUILT_BY| job_test_yaml_test
-    mod_7fa73577_ca65_451c_a7a6_380d8c5950ab -->|DEPLOYED_BY| job_publish_yaml_publish
-    mod_7fa73577_ca65_451c_a7a6_380d8c5950ab -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
+    mod_2a7e0932_5d65_4775_8265_f5d77ebaedf6 -->|BUILT_BY| job_test_yaml_build
+    mod_2a7e0932_5d65_4775_8265_f5d77ebaedf6 -->|BUILT_BY| job_test_yaml_test
+    mod_2a7e0932_5d65_4775_8265_f5d77ebaedf6 -->|DEPLOYED_BY| job_publish_yaml_publish
+    mod_2a7e0932_5d65_4775_8265_f5d77ebaedf6 -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
 ```
 
-- `7fa73577-ca65-451c-a7a6-380d8c5950ab` (code_module) --[BUILT_BY]--> `test.yaml#build` (ci_job)
-- `7fa73577-ca65-451c-a7a6-380d8c5950ab` (code_module) --[BUILT_BY]--> `test.yaml#test` (ci_job)
-- `7fa73577-ca65-451c-a7a6-380d8c5950ab` (code_module) --[DEPLOYED_BY]--> `publish.yaml#publish` (ci_job)
-- `7fa73577-ca65-451c-a7a6-380d8c5950ab` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
+- `2a7e0932-5d65-4775-8265-f5d77ebaedf6` (code_module) --[BUILT_BY]--> `test.yaml#build` (ci_job)
+- `2a7e0932-5d65-4775-8265-f5d77ebaedf6` (code_module) --[BUILT_BY]--> `test.yaml#test` (ci_job)
+- `2a7e0932-5d65-4775-8265-f5d77ebaedf6` (code_module) --[DEPLOYED_BY]--> `publish.yaml#publish` (ci_job)
+- `2a7e0932-5d65-4775-8265-f5d77ebaedf6` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
 
 
 ## CI/CD Pipeline Topology

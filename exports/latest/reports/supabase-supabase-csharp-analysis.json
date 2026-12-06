@@ -1,34 +1,24 @@
 {
   "repository": "supabase/supabase-csharp",
-  "sha": "092e78b9fe7f38a1e9658adb40ad09885ce8f167",
+  "sha": "93ad0356cc142819144ca8d3ef7b0e2f5f73b10e",
   "ecosystem": ".NET",
   "metrics": {
-    "files_analyzed": 1060,
-    "loc": 87944,
-    "sloc": 62402,
-    "component_count": 44,
-    "avg_cyclomatic_complexity": 1.33,
-    "max_cyclomatic_complexity": 36,
+    "files_analyzed": 1322,
+    "loc": 106211,
+    "sloc": 76492,
+    "component_count": 88,
+    "avg_cyclomatic_complexity": 1.3,
+    "max_cyclomatic_complexity": 41,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 0.33,
-    "max_cognitive_complexity": 49,
-    "duplication_pct": 90.46,
-    "dead_code_count": 172,
+    "avg_cognitive_complexity": 0.29,
+    "max_cognitive_complexity": 37,
+    "duplication_pct": 90.7,
+    "dead_code_count": 194,
     "dead_code_symbols": [
       {
         "name": "Fixtures",
         "file": "packages/CapabilityMatrix/CapabilityMatrix.Tests/Fixtures.cs",
         "line": 6
-      },
-      {
-        "name": "BlockingCaller",
-        "file": "packages/Core/Core.Tests/Support/BlockingCaller.cs",
-        "line": 11
-      },
-      {
-        "name": "LogCapture",
-        "file": "packages/Core/Core.Tests/Support/LogCapture.cs",
-        "line": 10
       },
       {
         "name": "FakeAssembly",
@@ -61,6 +51,16 @@
         "line": 9
       },
       {
+        "name": "CredentialRenewal",
+        "file": "packages/Core/Core/Http/CredentialRenewal.cs",
+        "line": 13
+      },
+      {
+        "name": "FallbackHttpClient",
+        "file": "packages/Core/Core/Http/FallbackHttpClient.cs",
+        "line": 12
+      },
+      {
         "name": "JsonBodyReader",
         "file": "packages/Core/Core/Http/JsonBodyReader.cs",
         "line": 7
@@ -68,7 +68,7 @@
       {
         "name": "TraceContext",
         "file": "packages/Core/Core/Http/TraceContext.cs",
-        "line": 7
+        "line": 6
       },
       {
         "name": "TraceParentExtensions",
@@ -76,24 +76,19 @@
         "line": 6
       },
       {
+        "name": "W3CBaggage",
+        "file": "packages/Core/Core/Http/W3CBaggage.cs",
+        "line": 11
+      },
+      {
         "name": "SdkLog",
         "file": "packages/Core/Core/Logging/SdkLog.cs",
         "line": 8
       },
       {
-        "name": "BlockingCaller",
-        "file": "packages/Functions/Functions.Tests/Support/BlockingCaller.cs",
-        "line": 11
-      },
-      {
         "name": "LocalStackToken",
         "file": "packages/Functions/Functions.Tests/Support/LocalStackToken.cs",
         "line": 11
-      },
-      {
-        "name": "LogCapture",
-        "file": "packages/Functions/Functions.Tests/Support/LogCapture.cs",
-        "line": 10
       },
       {
         "name": "CustomProviderResponses",
@@ -111,19 +106,24 @@
         "line": 13
       },
       {
+        "name": "OAuthAuthorizationResponses",
+        "file": "packages/Gotrue/Gotrue.Tests/GetAuthorizationDetails/OAuthAuthorizationResponses.cs",
+        "line": 6
+      },
+      {
+        "name": "OAuthGrantResponses",
+        "file": "packages/Gotrue/Gotrue.Tests/ListGrants/OAuthGrantResponses.cs",
+        "line": 6
+      },
+      {
         "name": "SignInMessages",
         "file": "packages/Gotrue/Gotrue.Tests/SignInWithWeb3/SignInMessages.cs",
         "line": 15
       },
       {
-        "name": "BlockingCaller",
-        "file": "packages/Gotrue/Gotrue.Tests/Support/BlockingCaller.cs",
-        "line": 16
-      },
-      {
-        "name": "LogCapture",
-        "file": "packages/Gotrue/Gotrue.Tests/Support/LogCapture.cs",
-        "line": 10
+        "name": "AccessTokens",
+        "file": "packages/Gotrue/Gotrue.Tests/Support/AccessTokens.cs",
+        "line": 15
       },
       {
         "name": "Mailbox",
@@ -139,6 +139,11 @@
         "name": "SessionPersistenceSubstitute",
         "file": "packages/Gotrue/Gotrue.Tests/Support/SessionPersistenceSubstitute.cs",
         "line": 22
+      },
+      {
+        "name": "SignedInClients",
+        "file": "packages/Gotrue/Gotrue.Tests/Support/SignedInClients.cs",
+        "line": 16
       },
       {
         "name": "SoftwareAuthenticator",
@@ -164,6 +169,11 @@
         "name": "FactorResponses",
         "file": "packages/Gotrue/Gotrue.Tests/UpdateFactor/FactorResponses.cs",
         "line": 13
+      },
+      {
+        "name": "ApproveAuthorizationBody",
+        "file": "packages/Gotrue/Gotrue/ApproveAuthorization/ApproveAuthorizationBody.cs",
+        "line": 5
       },
       {
         "name": "AudienceConverter",
@@ -236,6 +246,16 @@
         "line": 6
       },
       {
+        "name": "DenyAuthorizationBody",
+        "file": "packages/Gotrue/Gotrue/DenyAuthorization/DenyAuthorizationBody.cs",
+        "line": 5
+      },
+      {
+        "name": "OAuthAuthorizationResponseConverter",
+        "file": "packages/Gotrue/Gotrue/GetAuthorizationDetails/OAuthAuthorizationResponseConverter.cs",
+        "line": 8
+      },
+      {
         "name": "Spans",
         "file": "packages/Gotrue/Gotrue/GotrueInstrumentation.cs",
         "line": 50
@@ -243,59 +263,39 @@
       {
         "name": "Tags",
         "file": "packages/Gotrue/Gotrue/GotrueInstrumentation.cs",
-        "line": 85
-      },
-      {
-        "name": "Channels",
-        "file": "packages/Gotrue/Gotrue/GotrueInstrumentation.cs",
-        "line": 96
-      },
-      {
-        "name": "ListCustomProvidersQuery",
-        "file": "packages/Gotrue/Gotrue/ListCustomProviders/ListCustomProvidersQuery.cs",
-        "line": 6
-      },
-      {
-        "name": "ListSsoProvidersQuery",
-        "file": "packages/Gotrue/Gotrue/ListSsoProviders/ListSsoProvidersQuery.cs",
-        "line": 5
-      },
-      {
-        "name": "PathSegment",
-        "file": "packages/Gotrue/Gotrue/PathSegment.cs",
-        "line": 6
+        "line": 90
       }
     ],
     "file_complexities": [
       {
         "file": "packages/Gotrue/Gotrue/Client.cs",
-        "loc": 1489,
+        "loc": 1523,
         "cyclomatic": 157,
         "cognitive": 152
       },
       {
-        "file": "packages/Postgrest/Postgrest/Table.cs",
-        "loc": 1145,
-        "cyclomatic": 140,
-        "cognitive": 144
-      },
-      {
         "file": "packages/Realtime/Realtime/RealtimeChannel.cs",
-        "loc": 1035,
-        "cyclomatic": 82,
-        "cognitive": 81
+        "loc": 1047,
+        "cyclomatic": 84,
+        "cognitive": 83
       },
       {
         "file": "packages/Gotrue/Gotrue/Api.cs",
-        "loc": 1241,
-        "cyclomatic": 76,
+        "loc": 1292,
+        "cyclomatic": 77,
         "cognitive": 73
       },
       {
+        "file": "packages/Storage/Storage/StorageFileApi.cs",
+        "loc": 1407,
+        "cyclomatic": 72,
+        "cognitive": 60
+      },
+      {
         "file": "packages/Realtime/Realtime/RealtimeSocket.cs",
-        "loc": 679,
-        "cyclomatic": 46,
-        "cognitive": 59
+        "loc": 709,
+        "cyclomatic": 47,
+        "cognitive": 60
       },
       {
         "file": "packages/Postgrest/Postgrest/Linq/WhereExpressionVisitor.cs",
@@ -304,22 +304,34 @@
         "cognitive": 53
       },
       {
-        "file": "packages/Storage/Storage/StorageFileApi.cs",
-        "loc": 1146,
-        "cyclomatic": 62,
+        "file": "packages/Postgrest/Postgrest/Table.cs",
+        "loc": 884,
+        "cyclomatic": 65,
         "cognitive": 51
       },
       {
         "file": "packages/Storage/Storage/Extensions/HttpClientProgress.cs",
-        "loc": 518,
-        "cyclomatic": 46,
-        "cognitive": 49
+        "loc": 581,
+        "cyclomatic": 48,
+        "cognitive": 51
       },
       {
         "file": "packages/Realtime/Realtime/Client.cs",
         "loc": 577,
         "cyclomatic": 50,
         "cognitive": 46
+      },
+      {
+        "file": "packages/Postgrest/Postgrest/Common/FilterParameter.cs",
+        "loc": 155,
+        "cyclomatic": 44,
+        "cognitive": 40
+      },
+      {
+        "file": "packages/Storage/Storage/FileBuckets/ResumableUpload/ResumableUploadSession.cs",
+        "loc": 442,
+        "cyclomatic": 36,
+        "cognitive": 40
       },
       {
         "file": "packages/Realtime/Realtime/RealtimePresence.cs",
@@ -334,12 +346,6 @@
         "cognitive": 34
       },
       {
-        "file": "packages/Postgrest/Postgrest/Helpers.cs",
-        "loc": 252,
-        "cyclomatic": 28,
-        "cognitive": 31
-      },
-      {
         "file": "packages/Postgrest/Postgrest/PostgrestSerializerOptions.cs",
         "loc": 143,
         "cyclomatic": 23,
@@ -352,8 +358,14 @@
         "cognitive": 31
       },
       {
+        "file": "packages/Postgrest/Postgrest/Helpers.cs",
+        "loc": 245,
+        "cyclomatic": 27,
+        "cognitive": 30
+      },
+      {
         "file": "packages/Gotrue/Gotrue/StatelessClient.cs",
-        "loc": 396,
+        "loc": 400,
         "cyclomatic": 27,
         "cognitive": 29
       },
@@ -366,7 +378,7 @@
       {
         "file": "packages/Gotrue/Gotrue/Helpers.cs",
         "loc": 322,
-        "cyclomatic": 29,
+        "cyclomatic": 28,
         "cognitive": 24
       },
       {
@@ -400,22 +412,10 @@
         "cognitive": 20
       },
       {
-        "file": "packages/Realtime/Realtime/RealtimeSerializerOptions.cs",
-        "loc": 109,
-        "cyclomatic": 13,
-        "cognitive": 19
-      },
-      {
         "file": "packages/Supabase/Supabase/Client.cs",
-        "loc": 374,
-        "cyclomatic": 23,
-        "cognitive": 18
-      },
-      {
-        "file": "packages/Gotrue/Gotrue/PersistenceListener.cs",
-        "loc": 100,
-        "cyclomatic": 23,
-        "cognitive": 18
+        "loc": 380,
+        "cyclomatic": 24,
+        "cognitive": 19
       }
     ],
     "import_edges": [
@@ -690,6 +690,11 @@
         "confidence": 0.8
       },
       {
+        "source_file": "packages/CapabilityMatrix/CapabilityMatrix.Tests/SampleRepository.cs",
+        "target_symbol": "Root",
+        "confidence": 0.8
+      },
+      {
         "source_file": "packages/CapabilityMatrix/CapabilityMatrix.Tests/TestConventions.cs",
         "target_symbol": "Execution",
         "confidence": 0.5
@@ -786,12 +791,22 @@
       },
       {
         "source_file": "packages/CapabilityMatrix/CapabilityMatrix.Tests/ValidatingDeclarations/DeclarationReviewTests.cs",
+        "target_symbol": "Review",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/CapabilityMatrix/CapabilityMatrix.Tests/ValidatingDeclarations/DeclarationReviewTests.cs",
         "target_symbol": "ValidatingDeclarations",
         "confidence": 0.5
       },
       {
         "source_file": "packages/CapabilityMatrix/CapabilityMatrix/CanonicalMatrix/FeatureCatalogue.cs",
         "target_symbol": "Build",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/CapabilityMatrix/CapabilityMatrix/CanonicalMatrix/FeatureCatalogue.cs",
+        "target_symbol": "Concat",
         "confidence": 0.8
       },
       {
@@ -903,26 +918,11 @@
         "source_file": "packages/CapabilityMatrix/CapabilityMatrix/CommandLine.cs",
         "target_symbol": "DeclarationReview",
         "confidence": 0.8
-      },
-      {
-        "source_file": "packages/CapabilityMatrix/CapabilityMatrix/CommandLine.cs",
-        "target_symbol": "DeclaredCapability",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/CapabilityMatrix/CapabilityMatrix/CommandLine.cs",
-        "target_symbol": "DeclaredInSource",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/CapabilityMatrix/CapabilityMatrix/CommandLine.cs",
-        "target_symbol": "FeatureCatalogue",
-        "confidence": 0.8
       }
     ],
     "framework": "ASP.NET Core",
     "fitness_passed": false,
-    "fitness_violation_count": 6
+    "fitness_violation_count": 7
   },
   "pipelines": [
     {
@@ -931,17 +931,21 @@
       "name": "Build and Test",
       "triggers": [
         "push",
-        "pull_request"
+        "pull_request",
+        "merge_group",
+        "schedule"
       ],
       "jobs": {
         "changes": {
+          "name": "Identify changes",
           "runs-on": "ubuntu-latest",
           "permissions": {
             "contents": "read"
           },
           "outputs": {
             "code": "${{ steps.areas.outputs.code }}",
-            "csharp": "${{ steps.areas.outputs.csharp }}"
+            "csharp": "${{ steps.areas.outputs.csharp }}",
+            "gate": "${{ steps.areas.outputs.gate }}"
           },
           "steps": [
             {
@@ -952,20 +956,21 @@
             },
             {
               "id": "areas",
-              "run": "./scripts/quality-gate/changed-areas.sh \"$BASE\" | tee -a \"$GITHUB_OUTPUT\"",
+              "run": "./scripts/quality-gate/identify-changes.sh \"$BASE\" | tee -a \"$GITHUB_OUTPUT\"",
               "env": {
-                "BASE": "${{ github.event.pull_request.base.sha || github.event.before }}"
+                "BASE": "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}"
               }
             }
           ]
         },
-        "build-and-test": {
+        "gate-unit": {
+          "name": "Gate (unit)",
           "needs": "changes",
           "if": "needs.changes.outputs.code == 'true'",
           "runs-on": "ubuntu-latest",
           "permissions": {
-            "contents": "write",
-            "pull-requests": "write"
+            "contents": "read",
+            "actions": "read"
           },
           "steps": [
             {
@@ -973,6 +978,79 @@
               "with": {
                 "fetch-depth": 0
               }
+            },
+            {
+              "name": "Setup .NET",
+              "uses": "actions/setup-dotnet@v6",
+              "with": {
+                "global-json-file": "global.json",
+                "dotnet-version": "8.0.x"
+              }
+            },
+            {
+              "name": "Quality gate (unit)",
+              "run": "if [[ \"$EVENT\" == \"pull_request\" && \"$HEAD_REPOSITORY\" != \"$REPOSITORY\" ]] || [[ \"$EVENT\" == \"merge_group\" ]]; then\n  mode=\"--bypass-format\"\nelse\n  mode=\"\"\nfi\n./scripts/quality-gate/gate.sh packages --unit $mode\n",
+              "env": {
+                "EVENT": "${{ github.event_name }}",
+                "HEAD_REPOSITORY": "${{ github.event.pull_request.head.repo.full_name }}",
+                "REPOSITORY": "${{ github.repository }}"
+              }
+            },
+            {
+              "name": "Compare coverage with master",
+              "if": "github.event_name == 'pull_request'",
+              "run": "./scripts/quality-gate/master-coverage.sh HEAD^1 \"$RUNNER_TEMP/master-coverage.json\"\nif [[ -f \"$RUNNER_TEMP/master-coverage.json\" ]]; then\n  ./scripts/quality-gate/compare-coverage.sh \"$RUNNER_TEMP/master-coverage.json\" packages/.gate/coverage.json\nfi\n",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}"
+              }
+            },
+            {
+              "name": "Keep the gate's logs",
+              "if": "failure()",
+              "uses": "actions/upload-artifact@v7",
+              "with": {
+                "name": "gate-unit-logs",
+                "path": "packages/**/.gate/",
+                "include-hidden-files": true,
+                "retention-days": 14
+              }
+            },
+            {
+              "name": "Keep the packages for release",
+              "if": "github.event_name == 'push'",
+              "uses": "actions/upload-artifact@v7",
+              "with": {
+                "name": "packages",
+                "path": "packages/**/bin/Release/*.nupkg\npackages/**/bin/Release/*.snupkg\n",
+                "if-no-files-found": "error",
+                "retention-days": 30
+              }
+            },
+            {
+              "name": "Keep the coverage for pull requests",
+              "if": "github.event_name == 'push'",
+              "uses": "actions/upload-artifact@v7",
+              "with": {
+                "name": "coverage",
+                "path": "packages/.gate/coverage.json",
+                "include-hidden-files": true,
+                "if-no-files-found": "error",
+                "retention-days": 90
+              }
+            }
+          ]
+        },
+        "gate-e2e": {
+          "name": "Gate (E2E)",
+          "needs": "changes",
+          "if": "needs.changes.outputs.code == 'true'",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read"
+          },
+          "steps": [
+            {
+              "uses": "actions/checkout@v7"
             },
             {
               "name": "Setup .NET",
@@ -989,37 +1067,88 @@
               }
             },
             {
-              "name": "Start Supabase",
-              "run": "supabase start"
+              "name": "Reserve the Supabase ports",
+              "run": "sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329"
             },
             {
-              "name": "Quality gate",
-              "run": "if [[ \"$EVENT\" == \"push\" ]]; then\n  mode=\"--overwrite-baseline\"\nelif [[ \"$HEAD_REPOSITORY\" != \"$REPOSITORY\" ]]; then\n  mode=\"--bypass-format\"\nelse\n  mode=\"\"\nfi\n./scripts/quality-gate/gate.sh packages $mode\n",
-              "env": {
-                "EVENT": "${{ github.event_name }}",
-                "HEAD_REPOSITORY": "${{ github.event.pull_request.head.repo.full_name }}",
-                "REPOSITORY": "${{ github.repository }}"
-              }
+              "name": "Start Supabase in the background",
+              "run": "( supabase start -x studio,postgres-meta,logflare,vector,imgproxy,supavisor \\\n    && ./scripts/dev/enable-storage-test-features.sh\n  echo $? > \"$RUNNER_TEMP/supabase.rc\" ) > \"$RUNNER_TEMP/supabase.log\" 2>&1 &\n"
             },
             {
-              "name": "Refresh baseline on master",
-              "if": "always() && github.event_name == 'push'",
-              "uses": "peter-evans/create-pull-request@v8",
+              "name": "Build while Supabase starts",
+              "run": "dotnet build Supabase.sln -c Release"
+            },
+            {
+              "name": "Wait for Supabase",
+              "timeout-minutes": 10,
+              "run": "while [[ ! -f \"$RUNNER_TEMP/supabase.rc\" ]]; do sleep 2; done\ncat \"$RUNNER_TEMP/supabase.log\"\nexit \"$(cat \"$RUNNER_TEMP/supabase.rc\")\"\n"
+            },
+            {
+              "name": "Supabase versions",
+              "run": "supabase --version\ndocker ps --format '{{.Image}}' | sort\n"
+            },
+            {
+              "name": "Quality gate (E2E)",
+              "run": "./scripts/quality-gate/gate.sh packages --e2e"
+            },
+            {
+              "name": "Keep the gate's logs",
+              "if": "failure()",
+              "uses": "actions/upload-artifact@v7",
               "with": {
-                "token": "${{ secrets.PAT_AUTOMATION_STEPS }}",
-                "add-paths": "packages/*/.gate-baseline.json",
-                "base": "master",
-                "branch": "automation/refresh-baseline",
-                "delete-branch": true,
-                "commit-message": "chore(quality-gate): refresh baseline after merge",
-                "title": "chore(quality-gate): refresh baseline after merge",
-                "body": "Refreshes the quality-gate baseline after a merge to master.\n"
+                "name": "gate-e2e-logs",
+                "path": "packages/**/.gate/",
+                "include-hidden-files": true,
+                "retention-days": 14
               }
             }
           ]
         },
-        "baseline-tightened": {
-          "name": "Baseline only tightens",
+        "build-and-test": {
+          "name": "Waiting for the test suite to finish",
+          "needs": [
+            "changes",
+            "gate-unit",
+            "gate-e2e"
+          ],
+          "if": "always()",
+          "runs-on": "ubuntu-latest",
+          "steps": [
+            {
+              "name": "Both gate parts passed",
+              "run": "if [[ \"$CHANGES\" == \"success\" && \"$CODE\" != \"true\" ]]; then\n  echo \"No change the gate can see: both parts skipped.\"\n  exit 0\nfi\necho \"unit: $UNIT, E2E: $E2E\"\n[[ \"$UNIT\" == \"success\" && \"$E2E\" == \"success\" ]]\n",
+              "env": {
+                "CHANGES": "${{ needs.changes.result }}",
+                "CODE": "${{ needs.changes.outputs.code }}",
+                "UNIT": "${{ needs.gate-unit.result }}",
+                "E2E": "${{ needs.gate-e2e.result }}"
+              }
+            }
+          ]
+        },
+        "scheduled-run-failure": {
+          "name": "Create issue when scheduled run fails",
+          "needs": "build-and-test",
+          "if": "always() && github.event_name == 'schedule' && needs.build-and-test.result == 'failure'",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "issues": "write"
+          },
+          "steps": [
+            {
+              "name": "Open or update the issue",
+              "run": "title=\"Scheduled run failing on master\"\nbody=\"The scheduled run failed on $SHA: $RUN_URL\"\nnumber=$(gh issue list --repo \"$REPO\" --state open --search \"\\\"$title\\\" in:title\" --json number --jq '.[0].number // empty')\nif [[ -n \"$number\" ]]; then\n  gh issue comment \"$number\" --repo \"$REPO\" --body \"$body\"\nelse\n  gh issue create --repo \"$REPO\" --title \"$title\" --body \"$body\" --label bug\nfi\n",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}",
+                "REPO": "${{ github.repository }}",
+                "SHA": "${{ github.sha }}",
+                "RUN_URL": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              }
+            }
+          ]
+        },
+        "compare-baselines": {
+          "name": "Compare baselines",
           "if": "github.event_name == 'pull_request'",
           "runs-on": "ubuntu-latest",
           "permissions": {
@@ -1034,10 +1163,71 @@
             },
             {
               "name": "Compare each changed baseline with the PR's base",
-              "run": "verdict=0\nwhile IFS= read -r file; do\n  before=\"$RUNNER_TEMP/before.json\"\n  git show \"$BASE:$file\" > \"$before\" 2>/dev/null || rm -f \"$before\"\n  echo \"== $file\"\n  ./scripts/quality-gate/baseline-tightened.sh \"$before\" \"$file\" || verdict=1\ndone < <(git diff --name-only \"$BASE\"...HEAD -- 'packages/*/.gate-baseline.json')\nexit \"$verdict\"\n",
+              "run": "verdict=0\nwhile IFS= read -r file; do\n  before=\"$RUNNER_TEMP/before.json\"\n  git show \"$BASE:$file\" > \"$before\" 2>/dev/null || rm -f \"$before\"\n  echo \"== $file\"\n  ./scripts/quality-gate/compare-baselines.sh \"$before\" \"$file\" || verdict=1\ndone < <(git diff --name-only \"$BASE\"...HEAD -- 'packages/*/.gate-baseline.json')\nexit \"$verdict\"\n",
               "env": {
                 "BASE": "${{ github.event.pull_request.base.sha }}"
               }
+            }
+          ]
+        },
+        "quality-gate-tests": {
+          "name": "Quality gate tests",
+          "needs": "changes",
+          "if": "needs.changes.outputs.gate == 'true'",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read"
+          },
+          "steps": [
+            {
+              "uses": "actions/checkout@v7"
+            },
+            {
+              "name": "Setup .NET",
+              "uses": "actions/setup-dotnet@v6",
+              "with": {
+                "global-json-file": "global.json",
+                "dotnet-version": "8.0.x"
+              }
+            },
+            {
+              "name": "Gate fixtures",
+              "run": "./scripts/quality-gate/fixtures/run-fixtures.sh",
+              "env": {
+                "FIXTURE_KEEP": "1",
+                "FIXTURE_RUNROOT": "${{ runner.temp }}/gate-fixtures"
+              }
+            },
+            {
+              "name": "Keep the fixtures' logs",
+              "if": "failure()",
+              "uses": "actions/upload-artifact@v7",
+              "with": {
+                "name": "gate-fixtures",
+                "path": "${{ runner.temp }}/gate-fixtures/**/.run.log\n${{ runner.temp }}/gate-fixtures/**/.gate/\n",
+                "include-hidden-files": true,
+                "retention-days": 14
+              }
+            },
+            {
+              "name": "Compare-baselines tests",
+              "run": "./scripts/quality-gate/fixtures-compare-baselines/run.sh"
+            },
+            {
+              "name": "Compare-coverage tests",
+              "run": "./scripts/quality-gate/fixtures-compare-coverage/run.sh"
+            },
+            {
+              "name": "Identify-changes tests",
+              "run": "./scripts/quality-gate/fixtures-identify-changes/run.sh"
+            },
+            {
+              "name": "Unexpected-exit tests",
+              "run": "./scripts/quality-gate/fixtures-unexpected-exit/run.sh"
+            },
+            {
+              "name": "Mark-API-shipped tests",
+              "run": "./scripts/quality-gate/fixtures-mark-api/run.sh"
             }
           ]
         },
@@ -1079,28 +1269,70 @@
       "job_nodes": [
         {
           "id": "changes",
-          "name": "changes",
+          "name": "Identify changes",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": [],
           "environment": null
         },
         {
-          "id": "build-and-test",
-          "name": "build-and-test",
+          "id": "gate-unit",
+          "name": "Gate (unit)",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": [
             "changes"
           ],
           "environment": null
         },
         {
-          "id": "baseline-tightened",
-          "name": "Baseline only tightens",
+          "id": "gate-e2e",
+          "name": "Gate (E2E)",
+          "runner": "ubuntu-latest",
+          "steps_count": 10,
+          "needs": [
+            "changes"
+          ],
+          "environment": null
+        },
+        {
+          "id": "build-and-test",
+          "name": "Waiting for the test suite to finish",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "changes",
+            "gate-unit",
+            "gate-e2e"
+          ],
+          "environment": null
+        },
+        {
+          "id": "scheduled-run-failure",
+          "name": "Create issue when scheduled run fails",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "build-and-test"
+          ],
+          "environment": null
+        },
+        {
+          "id": "compare-baselines",
+          "name": "Compare baselines",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": [],
+          "environment": null
+        },
+        {
+          "id": "quality-gate-tests",
+          "name": "Quality gate tests",
+          "runner": "ubuntu-latest",
+          "steps_count": 9,
+          "needs": [
+            "changes"
+          ],
           "environment": null
         },
         {
@@ -1115,41 +1347,60 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
-        "edge_count": 2,
+        "node_count": 8,
+        "edge_count": 8,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 3
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'build-and-test' step 3 uses unpinned action 'supabase/setup-cli@v3'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build-and-test' step 6 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+        "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+        "[HIGH] UNPINNED_ACTION: Job 'gate-e2e' step 3 uses unpinned action 'supabase/setup-cli@v3'. Pin to a 40-character commit SHA.",
+        "[HIGH] EXCESSIVE_PERMISSIONS: Job 'build-and-test' omits least-privilege 'permissions:' or sets write-all.",
         "[LOW] NO_TIMEOUT: Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'gate-unit' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'gate-e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'build-and-test' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'baseline-tightened' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'capability-matrix' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'scheduled-run-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'compare-baselines' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'capability-matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'gate-unit' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+        "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'gate-e2e' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+        "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'quality-gate-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
       ],
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build-and-test' step 3 uses unpinned action 'supabase/setup-cli@v3'. Pin to a 40-character commit SHA.",
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 53,
-          "end_line": 53,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          "start_line": 140,
+          "end_line": 140,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build-and-test' step 6 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+          "message": "Job 'gate-e2e' step 3 uses unpinned action 'supabase/setup-cli@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 95,
-          "end_line": 95,
+          "start_line": 126,
+          "end_line": 126,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'build-and-test' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 166,
+          "end_line": 184,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -1158,8 +1409,30 @@
           "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 16,
-          "end_line": 30,
+          "start_line": 18,
+          "end_line": 34,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'gate-unit' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 36,
+          "end_line": 107,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'gate-e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 109,
+          "end_line": 164,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1169,19 +1442,41 @@
           "message": "Job 'build-and-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 32,
-          "end_line": 106,
+          "start_line": 166,
+          "end_line": 184,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'baseline-tightened' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'scheduled-run-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 109,
-          "end_line": 131,
+          "start_line": 186,
+          "end_line": 208,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'compare-baselines' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 210,
+          "end_line": 232,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 234,
+          "end_line": 280,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1191,41 +1486,102 @@
           "message": "Job 'capability-matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 135,
-          "end_line": 161,
+          "start_line": 282,
+          "end_line": 307,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'gate-unit' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 46,
+          "end_line": 46,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'gate-e2e' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 118,
+          "end_line": 118,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'quality-gate-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 242,
+          "end_line": 242,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "baseline-tightened": 0.0,
-          "build-and-test": 0.0,
+          "build-and-test": 0.071429,
           "capability-matrix": 0.0,
-          "changes": 0.0
+          "changes": 0.0,
+          "compare-baselines": 0.0,
+          "gate-e2e": 0.0,
+          "gate-unit": 0.0,
+          "quality-gate-tests": 0.0,
+          "scheduled-run-failure": 0.0
         },
         "pagerank": {
-          "baseline-tightened": 0.206186,
-          "build-and-test": 0.293814,
-          "capability-matrix": 0.293814,
-          "changes": 0.206186
+          "build-and-test": 0.233583,
+          "capability-matrix": 0.086512,
+          "changes": 0.073942,
+          "compare-baselines": 0.073942,
+          "gate-e2e": 0.086512,
+          "gate-unit": 0.086512,
+          "quality-gate-tests": 0.086512,
+          "scheduled-run-failure": 0.272487
         },
         "downstream_impact": {
-          "baseline-tightened": [],
-          "build-and-test": [],
+          "build-and-test": [
+            "scheduled-run-failure"
+          ],
           "capability-matrix": [],
           "changes": [
             "build-and-test",
-            "capability-matrix"
-          ]
+            "capability-matrix",
+            "gate-e2e",
+            "gate-unit",
+            "quality-gate-tests",
+            "scheduled-run-failure"
+          ],
+          "compare-baselines": [],
+          "gate-e2e": [
+            "build-and-test",
+            "scheduled-run-failure"
+          ],
+          "gate-unit": [
+            "build-and-test",
+            "scheduled-run-failure"
+          ],
+          "quality-gate-tests": [],
+          "scheduled-run-failure": []
         },
         "critical_nodes": [
           "build-and-test",
+          "scheduled-run-failure",
+          "gate-e2e",
+          "gate-unit",
           "capability-matrix",
+          "quality-gate-tests",
           "changes",
-          "baseline-tightened"
+          "compare-baselines"
         ],
-        "max_blast_radius": 2
+        "max_blast_radius": 6
       }
     },
     {
@@ -1238,6 +1594,7 @@
       ],
       "jobs": {
         "changes": {
+          "name": "Identify changes",
           "runs-on": "ubuntu-latest",
           "permissions": {
             "contents": "read"
@@ -1254,7 +1611,7 @@
             },
             {
               "id": "areas",
-              "run": "./scripts/quality-gate/changed-areas.sh \"$BASE\" | tee -a \"$GITHUB_OUTPUT\"",
+              "run": "./scripts/quality-gate/identify-changes.sh \"$BASE\" | tee -a \"$GITHUB_OUTPUT\"",
               "env": {
                 "BASE": "${{ github.event.before }}"
               }
@@ -1262,6 +1619,7 @@
           ]
         },
         "sync": {
+          "name": "Sync capability matrix",
           "needs": "changes",
           "if": "needs.changes.outputs.csharp == 'true'",
           "runs-on": "ubuntu-latest",
@@ -1313,7 +1671,7 @@
       "job_nodes": [
         {
           "id": "changes",
-          "name": "changes",
+          "name": "Identify changes",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": [],
@@ -1321,7 +1679,7 @@
         },
         {
           "id": "sync",
-          "name": "sync",
+          "name": "Sync capability matrix",
           "runner": "ubuntu-latest",
           "steps_count": 5,
           "needs": [
@@ -1349,8 +1707,8 @@
           "message": "Job 'sync' step 5 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/capability-matrix-sync.yml",
-          "start_line": 63,
-          "end_line": 63,
+          "start_line": 59,
+          "end_line": 59,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1360,8 +1718,8 @@
           "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/capability-matrix-sync.yml",
-          "start_line": 19,
-          "end_line": 32,
+          "start_line": 13,
+          "end_line": 27,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1371,8 +1729,8 @@
           "message": "Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/capability-matrix-sync.yml",
-          "start_line": 34,
-          "end_line": 74,
+          "start_line": 29,
+          "end_line": 70,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1408,6 +1766,7 @@
       ],
       "jobs": {
         "changes": {
+          "name": "Identify changes",
           "runs-on": "ubuntu-latest",
           "permissions": {
             "contents": "read"
@@ -1424,7 +1783,7 @@
             },
             {
               "id": "areas",
-              "run": "./scripts/quality-gate/changed-areas.sh \"$BASE\" | tee -a \"$GITHUB_OUTPUT\"",
+              "run": "./scripts/quality-gate/identify-changes.sh \"$BASE\" | tee -a \"$GITHUB_OUTPUT\"",
               "env": {
                 "BASE": "${{ github.event.before }}"
               }
@@ -1432,6 +1791,7 @@
           ]
         },
         "format-master": {
+          "name": "Format changed files",
           "needs": "changes",
           "if": "needs.changes.outputs.csharp == 'true'",
           "runs-on": "ubuntu-latest",
@@ -1455,7 +1815,7 @@
             },
             {
               "name": "Apply dotnet format to this push's changed files",
-              "run": "before=\"${{ github.event.before }}\"\n# All-zero SHA (new branch) or a commit we don't have (history rewrite):\n# fall back to the last commit rather than erroring.\nif [[ \"$before\" =~ ^0+$ ]] || ! git cat-file -e \"$before\" 2>/dev/null; then\n  before=\"HEAD~1\"\nfi\n./scripts/quality-gate/format-suggest.sh packages --base-ref \"$before\"\n"
+              "run": "before=\"${{ github.event.before }}\"\nif [[ \"$before\" =~ ^0+$ ]] || ! git cat-file -e \"$before\" 2>/dev/null; then\n  before=\"HEAD~1\"\nfi\n./scripts/quality-gate/format-suggest.sh packages --base-ref \"$before\"\n"
             },
             {
               "name": "Open PR with formatting fix",
@@ -1477,7 +1837,7 @@
       "job_nodes": [
         {
           "id": "changes",
-          "name": "changes",
+          "name": "Identify changes",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": [],
@@ -1485,7 +1845,7 @@
         },
         {
           "id": "format-master",
-          "name": "format-master",
+          "name": "Format changed files",
           "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [
@@ -1513,8 +1873,8 @@
           "message": "Job 'format-master' step 4 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-master.yml",
-          "start_line": 63,
-          "end_line": 63,
+          "start_line": 56,
+          "end_line": 56,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1524,8 +1884,8 @@
           "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-master.yml",
-          "start_line": 19,
-          "end_line": 32,
+          "start_line": 12,
+          "end_line": 26,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1535,8 +1895,8 @@
           "message": "Job 'format-master' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-master.yml",
-          "start_line": 34,
-          "end_line": 73,
+          "start_line": 28,
+          "end_line": 66,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1573,6 +1933,7 @@
       ],
       "jobs": {
         "changes": {
+          "name": "Identify changes",
           "runs-on": "ubuntu-latest",
           "permissions": {
             "contents": "read"
@@ -1589,7 +1950,7 @@
             },
             {
               "id": "areas",
-              "run": "./scripts/quality-gate/changed-areas.sh \"$BASE\" | tee -a \"$GITHUB_OUTPUT\"",
+              "run": "./scripts/quality-gate/identify-changes.sh \"$BASE\" | tee -a \"$GITHUB_OUTPUT\"",
               "env": {
                 "BASE": "${{ github.event.pull_request.base.sha }}"
               }
@@ -1597,6 +1958,7 @@
           ]
         },
         "mutation": {
+          "name": "Mutation testing",
           "needs": "changes",
           "if": "needs.changes.outputs.csharp == 'true'",
           "runs-on": "ubuntu-latest",
@@ -1636,7 +1998,7 @@
       "job_nodes": [
         {
           "id": "changes",
-          "name": "changes",
+          "name": "Identify changes",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": [],
@@ -1644,7 +2006,7 @@
         },
         {
           "id": "mutation",
-          "name": "mutation",
+          "name": "Mutation testing",
           "runner": "ubuntu-latest",
           "steps_count": 5,
           "needs": [
@@ -1671,8 +2033,8 @@
           "message": "Job 'mutation' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/mutation.yml",
-          "start_line": 30,
-          "end_line": 65,
+          "start_line": 29,
+          "end_line": 61,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1682,8 +2044,8 @@
           "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/mutation.yml",
-          "start_line": 15,
-          "end_line": 28,
+          "start_line": 13,
+          "end_line": 27,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1720,6 +2082,7 @@
       ],
       "jobs": {
         "release-please": {
+          "name": "Prepare release",
           "runs-on": "ubuntu-latest",
           "permissions": {
             "contents": "write",
@@ -1755,10 +2118,11 @@
         "publish": {
           "needs": "release-please",
           "if": "${{ github.repository_owner == 'supabase' && (needs.release-please.outputs.releases_created == 'true'|| github.event_name == 'workflow_dispatch') }}",
-          "name": "build, pack & publish",
+          "name": "Publish tested packages",
           "runs-on": "ubuntu-latest",
           "permissions": {
-            "id-token": "write"
+            "id-token": "write",
+            "actions": "read"
           },
           "steps": [
             {
@@ -1775,19 +2139,31 @@
               "name": "Wait for tests to succeed",
               "uses": "lewagon/wait-on-check-action@v1.9.1",
               "with": {
-                "ref": "${{ github.ref }}",
-                "check-name": "build-and-test",
+                "ref": "${{ github.sha }}",
+                "check-name": "Waiting for the test suite to finish",
                 "repo-token": "${{ secrets.GITHUB_TOKEN }}",
                 "wait-interval": 10
               }
             },
             {
-              "name": "Restore dependencies",
-              "run": "dotnet restore"
+              "name": "Find this commit's gate run",
+              "id": "gate",
+              "run": "run_id=$(gh run list --repo \"$REPO\" --workflow build-and-test.yml --commit \"$SHA\" --event push \\\n  --json databaseId --jq '.[0].databaseId')\nif [[ -z \"$run_id\" ]]; then\n  echo \"No build-and-test run on push for $SHA: no tested packages to publish.\" >&2\n  exit 1\nfi\necho \"run-id=$run_id\" >> \"$GITHUB_OUTPUT\"\n",
+              "env": {
+                "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+                "REPO": "${{ github.repository }}",
+                "SHA": "${{ github.sha }}"
+              }
             },
             {
-              "name": "Build all packages",
-              "run": "dotnet build Supabase.sln --configuration Release --no-restore"
+              "name": "Download the tested packages",
+              "uses": "actions/download-artifact@v8",
+              "with": {
+                "name": "packages",
+                "path": "tested-packages",
+                "run-id": "${{ steps.gate.outputs.run-id }}",
+                "github-token": "${{ secrets.GITHUB_TOKEN }}"
+              }
             },
             {
               "name": "NuGet login",
@@ -1799,7 +2175,7 @@
             },
             {
               "name": "Publish",
-              "run": "dotnet nuget push \"**/*.nupkg\" --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --skip-duplicate\n"
+              "run": "dotnet nuget push \"tested-packages/**/*.nupkg\" --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --skip-duplicate\n"
             }
           ]
         },
@@ -1809,7 +2185,7 @@
             "publish"
           ],
           "if": "${{ github.repository_owner == 'supabase' && (needs.release-please.outputs.releases_created == 'true'|| github.event_name == 'workflow_dispatch') }}",
-          "name": "mark public API shipped",
+          "name": "Mark public API shipped",
           "runs-on": "ubuntu-latest",
           "permissions": {
             "contents": "write",
@@ -1837,17 +2213,21 @@
               "run": "./scripts/quality-gate/mark-api-shipped.sh packages"
             },
             {
+              "name": "Validate packages against this release",
+              "run": "version=$(jq -r '.\".\"' .release-please-manifest.json)\nsed -i -E \"s|<PackageValidationBaselineVersion>[^<]+<|<PackageValidationBaselineVersion>$version<|\" Directory.Build.targets\nfind packages -name CompatibilitySuppressions.xml -delete\n"
+            },
+            {
               "name": "Open PR to mark shipped API",
               "uses": "peter-evans/create-pull-request@v8",
               "with": {
                 "token": "${{ steps.app-token.outputs.token }}",
-                "add-paths": "packages/*/PublicAPI.*.txt",
+                "add-paths": "packages/*/PublicAPI.*.txt\npackages/**/CompatibilitySuppressions.xml\nDirectory.Build.targets\n",
                 "base": "master",
                 "branch": "automation/mark-api-shipped",
                 "delete-branch": true,
                 "commit-message": "chore(quality-gate): mark public API shipped after release",
                 "title": "chore(quality-gate): mark public API shipped after release",
-                "body": "Folds Unshipped public API into Shipped after release ${{ needs.release-please.outputs.tag_name }}.\n"
+                "body": "Folds Unshipped public API into Shipped after release ${{ needs.release-please.outputs.tag_name }},\nand makes it the version package validation compares against.\n"
               }
             }
           ]
@@ -1856,7 +2236,7 @@
       "job_nodes": [
         {
           "id": "release-please",
-          "name": "release-please",
+          "name": "Prepare release",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": [],
@@ -1864,7 +2244,7 @@
         },
         {
           "id": "publish",
-          "name": "build, pack & publish",
+          "name": "Publish tested packages",
           "runner": "ubuntu-latest",
           "steps_count": 7,
           "needs": [
@@ -1874,9 +2254,9 @@
         },
         {
           "id": "mark-api-shipped",
-          "name": "mark public API shipped",
+          "name": "Mark public API shipped",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": [
             "release-please",
             "publish"
@@ -1892,13 +2272,11 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'release-please' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] NO_TEST_GATE: HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
-        "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
         "[HIGH] UNPINNED_ACTION: Job 'release-please' step 2 uses unpinned action 'googleapis/release-please-action@v5'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish' step 3 uses unpinned action 'lewagon/wait-on-check-action@v1.9.1'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish' step 6 uses unpinned action 'NuGet/login@v1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'mark-api-shipped' step 4 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'mark-api-shipped' step 5 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'release-please' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'mark-api-shipped' omits 'timeout-minutes', risking 360-minute hung runners."
@@ -1912,30 +2290,8 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 10,
-          "end_line": 33,
+          "end_line": 34,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "HIGH",
-          "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 35,
-          "end_line": 76,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-002",
-          "type": "NO_CACHE",
-          "severity": "MEDIUM",
-          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 59,
-          "end_line": 59,
-          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
           "rule_id": "ATRUSS-PIPE-003",
@@ -1945,7 +2301,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 10,
-          "end_line": 33,
+          "end_line": 34,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -1955,8 +2311,8 @@
           "message": "Job 'release-please' step 2 uses unpinned action 'googleapis/release-please-action@v5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 27,
-          "end_line": 27,
+          "start_line": 28,
+          "end_line": 28,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1966,8 +2322,8 @@
           "message": "Job 'publish' step 3 uses unpinned action 'lewagon/wait-on-check-action@v1.9.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 51,
-          "end_line": 51,
+          "start_line": 53,
+          "end_line": 53,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1977,19 +2333,19 @@
           "message": "Job 'publish' step 6 uses unpinned action 'NuGet/login@v1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 65,
-          "end_line": 65,
+          "start_line": 84,
+          "end_line": 84,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'mark-api-shipped' step 4 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+          "message": "Job 'mark-api-shipped' step 5 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 102,
-          "end_line": 102,
+          "start_line": 127,
+          "end_line": 127,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2000,7 +2356,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 10,
-          "end_line": 33,
+          "end_line": 34,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2010,8 +2366,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 35,
-          "end_line": 76,
+          "start_line": 36,
+          "end_line": 95,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2021,8 +2377,8 @@
           "message": "Job 'mark-api-shipped' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 77,
-          "end_line": 112,
+          "start_line": 96,
+          "end_line": 141,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2087,7 +2443,8 @@
       "file": "packages/Core/Core.Tests/Core.Tests.csproj",
       "ecosystem": ".net",
       "dependencies": [
-        "Core"
+        "Core",
+        "Supabase.TestSupport"
       ]
     },
     {
@@ -2105,7 +2462,8 @@
       "file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
       "ecosystem": ".net",
       "dependencies": [
-        "Functions"
+        "Functions",
+        "Supabase.TestSupport"
       ]
     },
     {
@@ -2123,7 +2481,8 @@
       "file": "packages/Gotrue/Gotrue.Tests/Gotrue.Tests.csproj",
       "ecosystem": ".net",
       "dependencies": [
-        "Gotrue"
+        "Gotrue",
+        "Supabase.TestSupport"
       ]
     },
     {
@@ -2141,7 +2500,8 @@
       "file": "packages/Postgrest/Postgrest.Tests/Postgrest.Tests.csproj",
       "ecosystem": ".net",
       "dependencies": [
-        "Postgrest"
+        "Postgrest",
+        "Supabase.TestSupport"
       ]
     },
     {
@@ -2160,7 +2520,8 @@
       "file": "packages/Realtime/Realtime.Tests/Realtime.Tests.csproj",
       "ecosystem": ".net",
       "dependencies": [
-        "Realtime"
+        "Realtime",
+        "Supabase.TestSupport"
       ]
     },
     {
@@ -2178,7 +2539,8 @@
       "file": "packages/Storage/Storage.Tests/Storage.Tests.csproj",
       "ecosystem": ".net",
       "dependencies": [
-        "Storage"
+        "Storage",
+        "Supabase.TestSupport"
       ]
     },
     {
@@ -2201,8 +2563,16 @@
       "file": "packages/Supabase/Supabase.Tests/Supabase.Tests.csproj",
       "ecosystem": ".net",
       "dependencies": [
-        "Supabase"
+        "Supabase",
+        "Supabase.TestSupport"
       ]
+    },
+    {
+      "name": "Supabase.TestSupport",
+      "type": "MODULE",
+      "file": "packages/Supabase.TestSupport/Supabase.TestSupport/Supabase.TestSupport.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
     },
     {
       "name": "DependencyInjection",
@@ -2223,6 +2593,13 @@
       ]
     },
     {
+      "name": "PackageSmokeTest",
+      "type": "MODULE",
+      "file": "scripts/package-smoke-test/PackageSmokeTest.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
       "name": "Sample",
       "type": "MODULE",
       "file": "scripts/quality-gate/fixtures/_base/Sample/Sample.csproj",
@@ -2239,6 +2616,15 @@
       ]
     },
     {
+      "name": "Sample.Tests",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/build-package-downgrade/overlay/Sample.Tests/Sample.Tests.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "Sample"
+      ]
+    },
+    {
       "name": "Sample",
       "type": "MODULE",
       "file": "scripts/quality-gate/fixtures/fixtures-tree-ignored/overlay/scripts/quality-gate/fixtures/decoy/Sample/Sample.csproj",
@@ -2249,6 +2635,280 @@
       "name": "Sample.Tests",
       "type": "MODULE",
       "file": "scripts/quality-gate/fixtures/fixtures-tree-ignored/overlay/scripts/quality-gate/fixtures/decoy/Sample.Tests/Sample.Tests.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "Sample"
+      ]
+    },
+    {
+      "name": "Inner",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/format-fixture-tree-ignored/base/scripts/quality-gate/fixtures/inner/Inner/Inner.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "App",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App/App.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "App.Tests",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App.Tests/App.Tests.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "App"
+      ]
+    },
+    {
+      "name": "Tool",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/format-outside-scope-ignored/base/scripts/tool/Tool.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample.Tests",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/format-shared-project/base/Sample.Tests/Sample.Tests.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "Sample",
+        "Shared"
+      ]
+    },
+    {
+      "name": "Shared",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/format-shared-project/base/Shared/Shared.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample.Tests",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/format-shared-project-violation/base/Sample.Tests/Sample.Tests.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "Sample",
+        "Shared"
+      ]
+    },
+    {
+      "name": "Shared",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/format-shared-project-violation/base/Shared/Shared.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Tool",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/format-unrestorable-project-violation/base/Tool/Tool.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/frameworks-green/base/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample.Tests",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/frameworks-green/base/Sample.Tests/Sample.Tests.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "Sample"
+      ]
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/frameworks-net8-red/base/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample.Tests",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/frameworks-net8-red/base/Sample.Tests/Sample.Tests.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "Sample"
+      ]
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/frameworks-test-warning/base/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample.Tests",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/frameworks-test-warning/base/Sample.Tests/Sample.Tests.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "Sample"
+      ]
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-empty-package/base/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "SmokeTest",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-empty-package/base/smoke-test/SmokeTest.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-empty-package/overlay/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-installs/base/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "SmokeTest",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-installs/base/smoke-test/SmokeTest.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "App",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/App/App/App.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "Dep"
+      ]
+    },
+    {
+      "name": "App.Tests",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/App/App.Tests/App.Tests.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "App"
+      ]
+    },
+    {
+      "name": "Dep",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/Dep/Dep/Dep.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "SmokeTest",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-sibling-package/base/smoke-test/SmokeTest.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-trim-warning/base/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "SmokeTest",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-trim-warning/base/smoke-test/SmokeTest.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "App",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/App/App/App.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "App.Tests",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/App/App.Tests/App.Tests.csproj",
+      "ecosystem": ".net",
+      "dependencies": [
+        "App"
+      ]
+    },
+    {
+      "name": "Other",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/Other/Other/Other.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "SmokeTest",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/smoke-test/SmokeTest.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/vuln-accepted/base/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/vuln-fixture-suppression-ignored/base/scripts/quality-gate/fixtures/decoy/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/vuln-fixture-suppression-ignored/overlay/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/vuln-shipped-existing/base/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/vuln-shipped-introduced/overlay/Sample/Sample.csproj",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "Sample.Tests",
+      "type": "MODULE",
+      "file": "scripts/quality-gate/fixtures/vuln-test-only/overlay/Sample.Tests/Sample.Tests.csproj",
       "ecosystem": ".net",
       "dependencies": [
         "Sample"
@@ -2312,6 +2972,13 @@
       ]
     },
     {
+      "name": "DeferredHandler",
+      "type": "SERVICE",
+      "file": "packages/Gotrue/Gotrue.Tests/Sessions/PoolFreeHostTests.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
       "name": "SynchronousSignInHandler",
       "type": "SERVICE",
       "file": "packages/Gotrue/Gotrue.Tests/SignInWithPasskey/SignInWithPasskeyContractTests.cs",
@@ -2361,6 +3028,38 @@
       "name": "VectorService",
       "type": "SERVICE",
       "file": "packages/Storage/Storage/VectorBuckets/Common/VectorService.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "AnswerBeforeReadingTheBodyHandler",
+      "type": "SERVICE",
+      "file": "packages/Storage/Storage.Tests/FileBuckets/ProgressReporting/UploadTransferProgressContractTests.cs",
+      "ecosystem": ".net",
+      "dependencies": []
+    },
+    {
+      "name": "InFlightCountingHandler",
+      "type": "SERVICE",
+      "file": "packages/Storage/Storage.Tests/FileBuckets/ResumableUpload/ResumableUploadLifecycleContractTests.cs",
+      "ecosystem": ".net",
+      "dependencies": [
+        "FailingChunkHandler"
+      ]
+    },
+    {
+      "name": "FailingChunkHandler",
+      "type": "SERVICE",
+      "file": "packages/Storage/Storage.Tests/FileBuckets/ResumableUpload/ResumableUploadLifecycleContractTests.cs",
+      "ecosystem": ".net",
+      "dependencies": [
+        "InFlightCountingHandler"
+      ]
+    },
+    {
+      "name": "FailingFirstChunkHandler",
+      "type": "SERVICE",
+      "file": "packages/Storage/Storage.Tests/FileBuckets/ResumableUpload/ResumableUploadRetryContractTests.cs",
       "ecosystem": ".net",
       "dependencies": []
     },
@@ -2422,31 +3121,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 32.39,
+    "overall_score": 32.26,
     "overall_grade": "F",
-    "technical_debt_score": 67.61,
-    "remediation_hours": 168.99,
+    "technical_debt_score": 67.74,
+    "remediation_hours": 188.57,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.33, max_cc=36, duplication=90.46%, dead_code=172"
+        "details": "avg_cc=1.30, max_cc=41, duplication=90.70%, dead_code=194"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=26, secrets=8, pipeline_security_findings=9"
+        "details": "vulnerabilities=32, secrets=9, pipeline_security_findings=12"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 1.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=0.33, max_cognitive=49, fitness_violations=6, oversized_files=8"
+        "details": "avg_cognitive=0.29, max_cognitive=37, fitness_violations=7, oversized_files=8"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2457,17 +3156,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 79.92,
-        "grade": "C",
+        "score": 80.08,
+        "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=118, outdated=0, vulnerable=12, has_lockfile=False"
+        "details": "dependencies=193, outdated=0, vulnerable=19, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 25.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=5, operational_antipatterns=16, parallel_branches=True"
+        "details": "workflows=5, operational_antipatterns=19, parallel_branches=True"
       }
     }
   },
@@ -2744,7 +3443,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/FluentAssertions",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 15,
+      "line": 16,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2757,7 +3456,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.Extensions.TimeProvider.Testing",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 16,
+      "line": 17,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2770,7 +3469,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/NSubstitute",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 17,
+      "line": 18,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2783,7 +3482,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.IdentityModel.Tokens",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 18,
+      "line": 19,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2796,7 +3495,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.NET.Test.Sdk",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 19,
+      "line": 20,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2809,7 +3508,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/MSTest.TestAdapter",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 20,
+      "line": 21,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2822,7 +3521,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/MSTest.TestFramework",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 21,
+      "line": 22,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2835,7 +3534,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/coverlet.collector",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 22,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2848,7 +3547,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/System.IdentityModel.Tokens.Jwt",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 26,
+      "line": 27,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2863,7 +3562,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Verify.MSTest",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 27,
+      "line": 28,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2876,7 +3575,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/WireMock.Net",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 28,
+      "line": 29,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3625,6 +4324,19 @@
       "vulnerability_ids": []
     },
     {
+      "name": "Microsoft.Extensions.TimeProvider.Testing",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Extensions.TimeProvider.Testing",
+      "manifest_file": "packages/Storage/Storage.Tests/Storage.Tests.csproj",
+      "line": 26,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "BirdMessenger",
       "version": "",
       "ecosystem": "NuGet",
@@ -3700,6 +4412,32 @@
       "purl": "pkg:nuget/System.Diagnostics.DiagnosticSource",
       "manifest_file": "packages/Storage/Storage/Storage.csproj",
       "line": 43,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.Extensions.Logging.Abstractions",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.Extensions.Logging.Abstractions",
+      "manifest_file": "packages/Supabase.TestSupport/Supabase.TestSupport/Supabase.TestSupport.csproj",
+      "line": 17,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "NSubstitute",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/NSubstitute",
+      "manifest_file": "packages/Supabase.TestSupport/Supabase.TestSupport/Supabase.TestSupport.csproj",
+      "line": 18,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3941,6 +4679,32 @@
       "vulnerability_ids": []
     },
     {
+      "name": "Supabase",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Supabase",
+      "manifest_file": "scripts/package-smoke-test/PackageSmokeTest.csproj",
+      "line": 9,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Supabase.Extensions.DependencyInjection",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Supabase.Extensions.DependencyInjection",
+      "manifest_file": "scripts/package-smoke-test/PackageSmokeTest.csproj",
+      "line": 10,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "Microsoft.NET.Test.Sdk",
       "version": "18.8.1",
       "ecosystem": "NuGet",
@@ -3998,7 +4762,85 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
       "manifest_file": "scripts/quality-gate/fixtures/_base/Sample/Sample.csproj",
-      "line": 18,
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "18.8.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@18.8.1",
+      "manifest_file": "scripts/quality-gate/fixtures/build-package-downgrade/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestAdapter",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestAdapter@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/build-package-downgrade/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestFramework",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestFramework@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/build-package-downgrade/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "coverlet.collector",
+      "version": "10.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/coverlet.collector@10.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/build-package-downgrade/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "System.IdentityModel.Tokens.Jwt",
+      "version": "7.7.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/System.IdentityModel.Tokens.Jwt@7.7.3",
+      "manifest_file": "scripts/quality-gate/fixtures/build-package-downgrade/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 23,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
+      "version": "8.0.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.IdentityModel.Protocols.OpenIdConnect@8.0.0",
+      "manifest_file": "scripts/quality-gate/fixtures/build-package-downgrade/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4043,6 +4885,850 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "18.8.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@18.8.1",
+      "manifest_file": "scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestAdapter",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestAdapter@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestFramework",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestFramework@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "coverlet.collector",
+      "version": "10.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/coverlet.collector@10.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/format-outside-scope-ignored/base/packages/App/App/App.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "18.8.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@18.8.1",
+      "manifest_file": "scripts/quality-gate/fixtures/format-shared-project-violation/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestAdapter",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestAdapter@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/format-shared-project-violation/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestFramework",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestFramework@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/format-shared-project-violation/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "coverlet.collector",
+      "version": "10.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/coverlet.collector@10.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/format-shared-project-violation/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "18.8.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@18.8.1",
+      "manifest_file": "scripts/quality-gate/fixtures/format-shared-project/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestAdapter",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestAdapter@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/format-shared-project/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestFramework",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestFramework@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/format-shared-project/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "coverlet.collector",
+      "version": "10.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/coverlet.collector@10.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/format-shared-project/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Sample.GateFixture.NotPublished",
+      "version": "1.0.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Sample.GateFixture.NotPublished@1.0.0",
+      "manifest_file": "scripts/quality-gate/fixtures/format-unrestorable-project-violation/base/Tool/Tool.csproj",
+      "line": 9,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "18.8.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@18.8.1",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-green/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestAdapter",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestAdapter@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-green/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestFramework",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestFramework@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-green/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "coverlet.collector",
+      "version": "10.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/coverlet.collector@10.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-green/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-green/base/Sample/Sample.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "18.8.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@18.8.1",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-net8-red/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestAdapter",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestAdapter@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-net8-red/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestFramework",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestFramework@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-net8-red/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "coverlet.collector",
+      "version": "10.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/coverlet.collector@10.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-net8-red/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-net8-red/base/Sample/Sample.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "18.8.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@18.8.1",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-test-warning/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestAdapter",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestAdapter@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-test-warning/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestFramework",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestFramework@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-test-warning/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "coverlet.collector",
+      "version": "10.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/coverlet.collector@10.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-test-warning/base/Sample.Tests/Sample.Tests.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/frameworks-test-warning/base/Sample/Sample.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-empty-package/base/Sample/Sample.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Sample.GateFixture",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Sample.GateFixture",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-empty-package/base/smoke-test/SmokeTest.csproj",
+      "line": 8,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-empty-package/overlay/Sample/Sample.csproj",
+      "line": 16,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-installs/base/Sample/Sample.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Sample.GateFixture",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Sample.GateFixture",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-installs/base/smoke-test/SmokeTest.csproj",
+      "line": 8,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "18.8.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@18.8.1",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestAdapter",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestAdapter@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestFramework",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestFramework@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "coverlet.collector",
+      "version": "10.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/coverlet.collector@10.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-sibling-package/base/packages/App/App/App.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Sample.GateFixture.App",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Sample.GateFixture.App",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-sibling-package/base/smoke-test/SmokeTest.csproj",
+      "line": 8,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-trim-warning/base/Sample/Sample.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Sample.GateFixture",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Sample.GateFixture",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-trim-warning/base/smoke-test/SmokeTest.csproj",
+      "line": 8,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "18.8.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@18.8.1",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestAdapter",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestAdapter@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestFramework",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestFramework@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "coverlet.collector",
+      "version": "10.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/coverlet.collector@10.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/App/App.Tests/App.Tests.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/packages/App/App/App.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Sample.GateFixture.App",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Sample.GateFixture.App",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/smoke-test/SmokeTest.csproj",
+      "line": 8,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Sample.GateFixture.Other",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Sample.GateFixture.Other",
+      "manifest_file": "scripts/quality-gate/fixtures/smoke-test-unreferenced-sibling/base/smoke-test/SmokeTest.csproj",
+      "line": 9,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-accepted/base/Sample/Sample.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Newtonsoft.Json",
+      "version": "12.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-accepted/base/Sample/Sample.csproj",
+      "line": 17,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-5crp-9r3c-p9vr"
+      ]
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-fixture-suppression-ignored/base/scripts/quality-gate/fixtures/decoy/Sample/Sample.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Newtonsoft.Json",
+      "version": "12.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-fixture-suppression-ignored/base/scripts/quality-gate/fixtures/decoy/Sample/Sample.csproj",
+      "line": 17,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-5crp-9r3c-p9vr"
+      ]
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-fixture-suppression-ignored/overlay/Sample/Sample.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Newtonsoft.Json",
+      "version": "12.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-fixture-suppression-ignored/overlay/Sample/Sample.csproj",
+      "line": 17,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-5crp-9r3c-p9vr"
+      ]
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-shipped-existing/base/Sample/Sample.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Newtonsoft.Json",
+      "version": "12.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-shipped-existing/base/Sample/Sample.csproj",
+      "line": 17,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-5crp-9r3c-p9vr"
+      ]
+    },
+    {
+      "name": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "version": "5.6.0",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.PublicApiAnalyzers@5.6.0",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-shipped-introduced/overlay/Sample/Sample.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Newtonsoft.Json",
+      "version": "12.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-shipped-introduced/overlay/Sample/Sample.csproj",
+      "line": 17,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-5crp-9r3c-p9vr"
+      ]
+    },
+    {
+      "name": "Microsoft.NET.Test.Sdk",
+      "version": "18.8.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Microsoft.NET.Test.Sdk@18.8.1",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-test-only/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestAdapter",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestAdapter@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-test-only/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "MSTest.TestFramework",
+      "version": "4.3.3",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/MSTest.TestFramework@4.3.3",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-test-only/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "coverlet.collector",
+      "version": "10.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/coverlet.collector@10.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-test-only/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 14,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "Newtonsoft.Json",
+      "version": "12.0.1",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-test-only/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 23,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-5crp-9r3c-p9vr"
+      ]
     }
   ],
   "vulnerabilities": [
@@ -4109,7 +5795,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/Functions/Functions.Tests/Functions.Tests.csproj",
-      "line": 26
+      "line": 27
     },
     {
       "id": "GHSA-8g4q-xg66-9fp4",
@@ -4383,6 +6069,84 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/Storage/Storage/Storage.csproj",
       "line": 41
+    },
+    {
+      "id": "GHSA-5crp-9r3c-p9vr",
+      "package": "Newtonsoft.Json",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "installed_version": "12.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-accepted/base/Sample/Sample.csproj",
+      "line": 17
+    },
+    {
+      "id": "GHSA-5crp-9r3c-p9vr",
+      "package": "Newtonsoft.Json",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "installed_version": "12.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-fixture-suppression-ignored/base/scripts/quality-gate/fixtures/decoy/Sample/Sample.csproj",
+      "line": 17
+    },
+    {
+      "id": "GHSA-5crp-9r3c-p9vr",
+      "package": "Newtonsoft.Json",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "installed_version": "12.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-fixture-suppression-ignored/overlay/Sample/Sample.csproj",
+      "line": 17
+    },
+    {
+      "id": "GHSA-5crp-9r3c-p9vr",
+      "package": "Newtonsoft.Json",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "installed_version": "12.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-shipped-existing/base/Sample/Sample.csproj",
+      "line": 17
+    },
+    {
+      "id": "GHSA-5crp-9r3c-p9vr",
+      "package": "Newtonsoft.Json",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "installed_version": "12.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-shipped-introduced/overlay/Sample/Sample.csproj",
+      "line": 17
+    },
+    {
+      "id": "GHSA-5crp-9r3c-p9vr",
+      "package": "Newtonsoft.Json",
+      "purl": "pkg:nuget/Newtonsoft.Json@12.0.1",
+      "installed_version": "12.0.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "scripts/quality-gate/fixtures/vuln-test-only/overlay/Sample.Tests/Sample.Tests.csproj",
+      "line": 23
     }
   ],
   "secrets": [
@@ -4467,6 +6231,17 @@
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
+      "file_source": "packages/Supabase/Supabase.Tests/TableChanges/TableChangesTests.cs",
+      "start_line": 21,
+      "end_line": 21,
+      "redacted_snippet": "private const string ServiceKey = \"sb_s***REDACTED***\";",
+      "entropy": 4.7841,
+      "message": "High-entropy credential candidate (H=4.78 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
       "file_source": "packages/Supabase/Supabase.Tests/ThirdPartyAuth/ThirdPartyAuthTests.cs",
       "start_line": 28,
       "end_line": 28,
@@ -4476,6 +6251,19 @@
     }
   ],
   "fitness_violations": [
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (FailingChunkHandler -> InFlightCountingHandler -> FailingChunkHandler)",
+      "source_component": "FailingChunkHandler",
+      "target_component": "InFlightCountingHandler",
+      "source_layer": "SERVICE",
+      "target_layer": "SERVICE",
+      "file_source": "packages/Storage/Storage.Tests/FileBuckets/ResumableUpload/ResumableUploadLifecycleContractTests.cs",
+      "start_line": 1,
+      "end_line": 1
+    },
     {
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
@@ -4519,7 +6307,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (90.46) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.7) exceeds policy threshold (15.0).",
       "source_component": "packages/Gotrue/Gotrue/Client.cs",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -4532,7 +6320,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (49.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (37.0) exceeds policy threshold (25.0).",
       "source_component": "packages/Gotrue/Gotrue/Client.cs",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -4545,7 +6333,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (36.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (41.0) exceeds policy threshold (20.0).",
       "source_component": "packages/Gotrue/Gotrue/Client.cs",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",

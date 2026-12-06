@@ -1,19 +1,19 @@
 {
   "repository": "apache/fluss",
-  "sha": "60f8d54a15345afd96e768f87d7215b298b30964",
+  "sha": "0258782e93be861f95b1c06031f8459fa7b6118d",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 3838,
-    "loc": 873432,
-    "sloc": 634333,
+    "files_analyzed": 3897,
+    "loc": 893510,
+    "sloc": 650828,
     "component_count": 440,
     "avg_cyclomatic_complexity": 1.79,
     "max_cyclomatic_complexity": 51,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.51,
+    "avg_cognitive_complexity": 1.52,
     "max_cognitive_complexity": 120,
-    "duplication_pct": 74.94,
-    "dead_code_count": 47,
+    "duplication_pct": 74.82,
+    "dead_code_count": 48,
     "dead_code_symbols": [
       {
         "name": "ConverterCommons",
@@ -203,7 +203,7 @@
       {
         "name": "FieldToStringConverters",
         "file": "fluss-common/src/main/java/org/apache/fluss/row/FieldToStringConverters.java",
-        "line": 57
+        "line": 59
       },
       {
         "name": "fromProtoValue",
@@ -214,6 +214,11 @@
         "name": "IntObjectMap",
         "file": "fluss-common/src/main/java/org/apache/fluss/shaded/arrow/org/apache/arrow/vector/util/IntObjectMap.java",
         "line": 36
+      },
+      {
+        "name": "JsonToVariant",
+        "file": "fluss-common/src/main/java/org/apache/fluss/types/variant/JsonToVariant.java",
+        "line": 37
       },
       {
         "name": "nonNull",
@@ -326,9 +331,9 @@
       },
       {
         "file": "fluss-client/src/main/java/org/apache/fluss/client/table/scanner/log/LogFetcher.java",
-        "loc": 814,
-        "cyclomatic": 62,
-        "cognitive": 129
+        "loc": 797,
+        "cyclomatic": 61,
+        "cognitive": 125
       },
       {
         "file": "fluss-client/src/test/java/org/apache/fluss/client/write/BucketRoutingTest.java",
@@ -349,22 +354,28 @@
         "cognitive": 119
       },
       {
+        "file": "fluss-common/src/main/java/org/apache/fluss/utils/ArrowUtils.java",
+        "loc": 887,
+        "cyclomatic": 108,
+        "cognitive": 117
+      },
+      {
         "file": "fluss-client/src/test/java/org/apache/fluss/client/write/SenderTest.java",
         "loc": 2933,
         "cyclomatic": 79,
         "cognitive": 113
       },
       {
+        "file": "fluss-common/src/main/java/org/apache/fluss/types/variant/VariantUtil.java",
+        "loc": 1149,
+        "cyclomatic": 117,
+        "cognitive": 111
+      },
+      {
         "file": "fluss-client/src/main/java/org/apache/fluss/client/converter/RowToPojoConverter.java",
         "loc": 371,
         "cyclomatic": 60,
         "cognitive": 110
-      },
-      {
-        "file": "fluss-common/src/main/java/org/apache/fluss/utils/ArrowUtils.java",
-        "loc": 841,
-        "cyclomatic": 100,
-        "cognitive": 108
       },
       {
         "file": "fluss-common/src/main/java/org/apache/fluss/utils/DateTimeUtils.java",
@@ -380,9 +391,9 @@
       },
       {
         "file": "fluss-common/src/test/java/org/apache/fluss/utils/ArrowUtilsTest.java",
-        "loc": 293,
-        "cyclomatic": 52,
-        "cognitive": 88
+        "loc": 374,
+        "cyclomatic": 54,
+        "cognitive": 90
       },
       {
         "file": "fluss-client/src/test/java/org/apache/fluss/client/table/FlussTypedClientITCase.java",
@@ -391,16 +402,10 @@
         "cognitive": 85
       },
       {
-        "file": "fluss-rust/bindings/python/test/test_log_table.py",
-        "loc": 2235,
-        "cyclomatic": 59,
-        "cognitive": 82
-      },
-      {
         "file": "fluss-common/src/main/java/org/apache/fluss/utils/ArrayUtils.java",
-        "loc": 514,
-        "cyclomatic": 69,
-        "cognitive": 81
+        "loc": 517,
+        "cyclomatic": 70,
+        "cognitive": 82
       }
     ],
     "import_edges": [
@@ -905,7 +910,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 1429,
+    "test_file_count": 1456,
     "framework": "Java Maven/Gradle",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1542,6 +1547,10 @@
               }
             },
             {
+              "name": "UnionRead partition discovery without KV snapshots",
+              "run": "cargo test --locked -p fluss-lake --features integration_tests --test test_union_read discovery_"
+            },
+            {
               "name": "Lookup failover integration test",
               "run": "cargo test --features integration_tests --lib -p fluss-rs client::lookup::lookup_sender::tests::integration",
               "env": {
@@ -1974,7 +1983,7 @@
           "id": "rust-integration",
           "name": "rust-integration",
           "runner": "${{ needs.detect-changes.outputs.runner }}",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": [
             "detect-changes",
             "build-server-image"
@@ -2113,8 +2122,8 @@
           "message": "Job 'python-integration' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/client-integration.yml",
-          "start_line": 283,
-          "end_line": 283,
+          "start_line": 285,
+          "end_line": 285,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -5036,6 +5045,12 @@
       "line": 1
     },
     {
+      "name": "consumer_offsets",
+      "type": "module",
+      "file": "fluss-rust/bindings/cpp/src/consumer_offsets.rs",
+      "line": 1
+    },
+    {
       "name": "lib",
       "type": "module",
       "file": "fluss-rust/bindings/cpp/src/lib.rs",
@@ -5324,9 +5339,21 @@
       "line": 1
     },
     {
+      "name": "admin_gateway",
+      "type": "module",
+      "file": "fluss-rust/crates/fluss/src/client/admin_gateway.rs",
+      "line": 1
+    },
+    {
       "name": "connection",
       "type": "module",
       "file": "fluss-rust/crates/fluss/src/client/connection.rs",
+      "line": 1
+    },
+    {
+      "name": "consumer_offsets",
+      "type": "module",
+      "file": "fluss-rust/crates/fluss/src/client/consumer_offsets.rs",
       "line": 1
     },
     {
@@ -5351,6 +5378,12 @@
       "name": "schema_getter",
       "type": "module",
       "file": "fluss-rust/crates/fluss/src/client/schema_getter.rs",
+      "line": 1
+    },
+    {
+      "name": "tests",
+      "type": "module",
+      "file": "fluss-rust/crates/fluss/src/client/consumer_offsets/tests.rs",
       "line": 1
     },
     {
@@ -5408,6 +5441,12 @@
       "line": 1
     },
     {
+      "name": "admin_gateway",
+      "type": "module",
+      "file": "fluss-rust/crates/fluss/src/client/metadata/tests/admin_gateway.rs",
+      "line": 1
+    },
+    {
       "name": "append",
       "type": "module",
       "file": "fluss-rust/crates/fluss/src/client/table/append.rs",
@@ -5423,6 +5462,12 @@
       "name": "current_view",
       "type": "module",
       "file": "fluss-rust/crates/fluss/src/client/table/current_view.rs",
+      "line": 1
+    },
+    {
+      "name": "follow_reader",
+      "type": "module",
+      "file": "fluss-rust/crates/fluss/src/client/table/follow_reader.rs",
       "line": 1
     },
     {
@@ -5495,6 +5540,12 @@
       "name": "upsert",
       "type": "module",
       "file": "fluss-rust/crates/fluss/src/client/table/upsert.rs",
+      "line": 1
+    },
+    {
+      "name": "consumer_group",
+      "type": "module",
+      "file": "fluss-rust/crates/fluss/src/client/table/scanner/consumer_group.rs",
       "line": 1
     },
     {
@@ -6188,6 +6239,12 @@
       "line": 1
     },
     {
+      "name": "consumer_offsets",
+      "type": "module",
+      "file": "fluss-rust/crates/fluss/src/rpc/message/consumer_offsets.rs",
+      "line": 1
+    },
+    {
       "name": "create_acls",
       "type": "module",
       "file": "fluss-rust/crates/fluss/src/rpc/message/create_acls.rs",
@@ -6479,54 +6536,6 @@
       "name": "mod",
       "type": "module",
       "file": "fluss-rust/crates/fluss/src/util/mod.rs",
-      "line": 1
-    },
-    {
-      "name": "murmur_hash",
-      "type": "module",
-      "file": "fluss-rust/crates/fluss/src/util/murmur_hash.rs",
-      "line": 1
-    },
-    {
-      "name": "partition",
-      "type": "module",
-      "file": "fluss-rust/crates/fluss/src/util/partition.rs",
-      "line": 1
-    },
-    {
-      "name": "varint",
-      "type": "module",
-      "file": "fluss-rust/crates/fluss/src/util/varint.rs",
-      "line": 1
-    },
-    {
-      "name": "test_fluss",
-      "type": "module",
-      "file": "fluss-rust/crates/fluss/tests/test_fluss.rs",
-      "line": 1
-    },
-    {
-      "name": "admin",
-      "type": "module",
-      "file": "fluss-rust/crates/fluss/tests/integration/admin.rs",
-      "line": 1
-    },
-    {
-      "name": "batch_scanner",
-      "type": "module",
-      "file": "fluss-rust/crates/fluss/tests/integration/batch_scanner.rs",
-      "line": 1
-    },
-    {
-      "name": "bucket_rescale",
-      "type": "module",
-      "file": "fluss-rust/crates/fluss/tests/integration/bucket_rescale.rs",
-      "line": 1
-    },
-    {
-      "name": "dynamic_batch_size",
-      "type": "module",
-      "file": "fluss-rust/crates/fluss/tests/integration/dynamic_batch_size.rs",
       "line": 1
     },
     {
@@ -7140,31 +7149,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 36.21,
+    "overall_score": 36.16,
     "overall_grade": "F",
-    "technical_debt_score": 63.79,
-    "remediation_hours": 655.19,
+    "technical_debt_score": 63.84,
+    "remediation_hours": 771.42,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.79, max_cc=51, duplication=74.94%, dead_code=47"
+        "details": "avg_cc=1.79, max_cc=51, duplication=74.82%, dead_code=48"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=516, secrets=1, pipeline_security_findings=23"
+        "details": "vulnerabilities=632, secrets=1, pipeline_security_findings=23"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.51, max_cognitive=120, fitness_violations=3, oversized_files=22"
+        "details": "avg_cognitive=1.52, max_cognitive=120, fitness_violations=3, oversized_files=22"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -7175,10 +7184,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 94.37,
+        "score": 94.09,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1696, outdated=0, vulnerable=191, has_lockfile=True"
+        "details": "dependencies=1716, outdated=0, vulnerable=203, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -9096,12 +9105,68 @@
       "vulnerability_ids": []
     },
     {
+      "name": "org.bouncycastle:bcpkix-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 138,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4cx2-fc23-5wg6",
+        "GHSA-wg6q-6289-32hp",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
+      "name": "org.bouncycastle:bcutil-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 145,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.bouncycastle:bcprov-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4h8f-2wvx-gg5w",
+        "GHSA-574f-3g2m-x479",
+        "GHSA-67mf-3cr5-8w23",
+        "GHSA-8xfc-gm6g-vgpv",
+        "GHSA-9pwp-9qqc-pr26",
+        "GHSA-c3fc-8qff-9hwx",
+        "GHSA-hr8g-6v94-x4m9",
+        "GHSA-m44j-cfrm-g8qc",
+        "GHSA-p93r-85wp-75v3",
+        "GHSA-qp49-qgx5-5m26",
+        "GHSA-v435-xc8x-wvr9",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
       "name": "org.apache.curator:curator-test",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.curator/curator-test",
       "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
-      "line": 135,
+      "line": 160,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9114,7 +9179,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-table-common@1.18.1",
       "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
-      "line": 142,
+      "line": 167,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9127,7 +9192,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-connector-test-utils@1.18.1",
       "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
-      "line": 150,
+      "line": 175,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9140,7 +9205,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-test-utils",
       "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
-      "line": 158,
+      "line": 183,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9153,7 +9218,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-common",
       "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
-      "line": 163,
+      "line": 188,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9306,12 +9371,68 @@
       "vulnerability_ids": []
     },
     {
+      "name": "org.bouncycastle:bcpkix-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 131,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4cx2-fc23-5wg6",
+        "GHSA-wg6q-6289-32hp",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
+      "name": "org.bouncycastle:bcutil-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 138,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.bouncycastle:bcprov-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4h8f-2wvx-gg5w",
+        "GHSA-574f-3g2m-x479",
+        "GHSA-67mf-3cr5-8w23",
+        "GHSA-8xfc-gm6g-vgpv",
+        "GHSA-9pwp-9qqc-pr26",
+        "GHSA-c3fc-8qff-9hwx",
+        "GHSA-hr8g-6v94-x4m9",
+        "GHSA-m44j-cfrm-g8qc",
+        "GHSA-p93r-85wp-75v3",
+        "GHSA-qp49-qgx5-5m26",
+        "GHSA-v435-xc8x-wvr9",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
       "name": "org.apache.curator:curator-test",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.curator/curator-test",
       "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
-      "line": 128,
+      "line": 153,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9324,7 +9445,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-table-common@1.19.3",
       "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
-      "line": 135,
+      "line": 160,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9337,7 +9458,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-connector-test-utils@1.19.3",
       "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
-      "line": 143,
+      "line": 168,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9350,7 +9471,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-test-utils",
       "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
-      "line": 151,
+      "line": 176,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9363,7 +9484,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-common",
       "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
-      "line": 156,
+      "line": 181,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9516,12 +9637,68 @@
       "vulnerability_ids": []
     },
     {
+      "name": "org.bouncycastle:bcpkix-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 130,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4cx2-fc23-5wg6",
+        "GHSA-wg6q-6289-32hp",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
+      "name": "org.bouncycastle:bcutil-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 137,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.bouncycastle:bcprov-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4h8f-2wvx-gg5w",
+        "GHSA-574f-3g2m-x479",
+        "GHSA-67mf-3cr5-8w23",
+        "GHSA-8xfc-gm6g-vgpv",
+        "GHSA-9pwp-9qqc-pr26",
+        "GHSA-c3fc-8qff-9hwx",
+        "GHSA-hr8g-6v94-x4m9",
+        "GHSA-m44j-cfrm-g8qc",
+        "GHSA-p93r-85wp-75v3",
+        "GHSA-qp49-qgx5-5m26",
+        "GHSA-v435-xc8x-wvr9",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
       "name": "org.apache.curator:curator-test",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.curator/curator-test",
       "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
-      "line": 127,
+      "line": 152,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9534,7 +9711,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-table-common@1.20.3",
       "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
-      "line": 134,
+      "line": 159,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9547,7 +9724,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-connector-test-utils@1.20.3",
       "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
-      "line": 142,
+      "line": 167,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9560,7 +9737,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-test-utils",
       "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
-      "line": 150,
+      "line": 175,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9573,7 +9750,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-common",
       "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
-      "line": 155,
+      "line": 180,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9588,7 +9765,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-clients@1.20.3",
       "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
-      "line": 163,
+      "line": 188,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9601,7 +9778,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-sql-gateway@1.20.3",
       "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
-      "line": 170,
+      "line": 195,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9614,7 +9791,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-sql-gateway@1.20.3",
       "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
-      "line": 177,
+      "line": 202,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9791,12 +9968,68 @@
       "vulnerability_ids": []
     },
     {
+      "name": "org.bouncycastle:bcpkix-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 141,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4cx2-fc23-5wg6",
+        "GHSA-wg6q-6289-32hp",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
+      "name": "org.bouncycastle:bcutil-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 148,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.bouncycastle:bcprov-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4h8f-2wvx-gg5w",
+        "GHSA-574f-3g2m-x479",
+        "GHSA-67mf-3cr5-8w23",
+        "GHSA-8xfc-gm6g-vgpv",
+        "GHSA-9pwp-9qqc-pr26",
+        "GHSA-c3fc-8qff-9hwx",
+        "GHSA-hr8g-6v94-x4m9",
+        "GHSA-m44j-cfrm-g8qc",
+        "GHSA-p93r-85wp-75v3",
+        "GHSA-qp49-qgx5-5m26",
+        "GHSA-v435-xc8x-wvr9",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
       "name": "org.apache.curator:curator-test",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.curator/curator-test",
       "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
-      "line": 138,
+      "line": 163,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9809,7 +10042,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-table-common@2.2.0",
       "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
-      "line": 145,
+      "line": 170,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9822,7 +10055,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-connector-test-utils@2.2.0",
       "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
-      "line": 153,
+      "line": 178,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9835,7 +10068,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-test-utils",
       "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
-      "line": 161,
+      "line": 186,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9848,7 +10081,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-common",
       "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
-      "line": 166,
+      "line": 191,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9863,7 +10096,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-clients@2.2.0",
       "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
-      "line": 174,
+      "line": 199,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9876,7 +10109,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-sql-gateway@2.2.0",
       "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
-      "line": 181,
+      "line": 206,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9889,7 +10122,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-sql-gateway@2.2.0",
       "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
-      "line": 188,
+      "line": 213,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10066,12 +10299,68 @@
       "vulnerability_ids": []
     },
     {
+      "name": "org.bouncycastle:bcpkix-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 141,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4cx2-fc23-5wg6",
+        "GHSA-wg6q-6289-32hp",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
+      "name": "org.bouncycastle:bcutil-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 148,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.bouncycastle:bcprov-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4h8f-2wvx-gg5w",
+        "GHSA-574f-3g2m-x479",
+        "GHSA-67mf-3cr5-8w23",
+        "GHSA-8xfc-gm6g-vgpv",
+        "GHSA-9pwp-9qqc-pr26",
+        "GHSA-c3fc-8qff-9hwx",
+        "GHSA-hr8g-6v94-x4m9",
+        "GHSA-m44j-cfrm-g8qc",
+        "GHSA-p93r-85wp-75v3",
+        "GHSA-qp49-qgx5-5m26",
+        "GHSA-v435-xc8x-wvr9",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
       "name": "org.apache.curator:curator-test",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.curator/curator-test",
       "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
-      "line": 138,
+      "line": 163,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10084,7 +10373,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-table-common@2.3.0",
       "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
-      "line": 145,
+      "line": 170,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10097,7 +10386,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-connector-test-utils@2.3.0",
       "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
-      "line": 153,
+      "line": 178,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10110,7 +10399,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-test-utils",
       "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
-      "line": 161,
+      "line": 186,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10123,7 +10412,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-common",
       "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
-      "line": 166,
+      "line": 191,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10138,7 +10427,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-clients@2.3.0",
       "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
-      "line": 174,
+      "line": 199,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10151,7 +10440,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-sql-gateway@2.3.0",
       "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
-      "line": 181,
+      "line": 206,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -10164,7 +10453,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.flink/flink-sql-gateway@2.3.0",
       "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
-      "line": 188,
+      "line": 213,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -27279,9 +27568,35 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-22wc-j8c9-7gxg",
+        "GHSA-57mc-wxv7-332q",
+        "GHSA-5qxg-3g64-7g62",
         "GHSA-69hj-f68j-2879",
+        "GHSA-6hxh-7x44-pwfg",
+        "GHSA-6w8w-m5rc-xhvp",
+        "GHSA-7mx6-8qvh-pvc4",
+        "GHSA-8f2v-28m2-26xx",
+        "GHSA-8gxc-gmm5-cjc4",
+        "GHSA-c7vg-7rqj-fjhq",
+        "GHSA-cx2x-xp53-fq3w",
+        "GHSA-f37p-fqrx-f498",
+        "GHSA-f65c-c2qh-wf3m",
+        "GHSA-fff3-xpx8-wvvv",
+        "GHSA-fmp2-7mgr-gp5h",
+        "GHSA-gqj6-5294-r46r",
+        "GHSA-h4mc-mqxc-5vrm",
+        "GHSA-hjx8-83j4-9x3q",
+        "GHSA-j77v-qg7h-37qr",
+        "GHSA-jcqr-c9r9-vgjh",
+        "GHSA-jw9g-h6rh-jp8v",
+        "GHSA-q5j8-xrw5-8mhf",
+        "GHSA-qg3h-xpfc-449f",
+        "GHSA-qhq2-c99f-cqjv",
         "GHSA-qmgc-5h2g-mvrw",
+        "GHSA-v72p-9mx4-gh3c",
+        "GHSA-vggp-mrgc-7g8j",
         "GHSA-w853-jp5j-5j7f",
+        "GHSA-x3f4-g3q6-f985",
         "PYSEC-2026-1374",
         "PYSEC-2026-1375"
       ]
@@ -27444,12 +27759,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "prost",
+      "version": "0.14",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/prost@0.14",
+      "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
+      "line": 43,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "sha2",
       "version": "0.10",
       "ecosystem": "cargo",
       "purl": "pkg:cargo/sha2@0.10",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 43,
+      "line": 44,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -27462,7 +27790,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/arrow",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 44,
+      "line": 45,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -27482,7 +27810,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 45,
+      "line": 46,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "serde_json",
+      "version": "",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/serde_json",
+      "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
+      "line": 47,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -27495,7 +27836,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/fluss",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 46,
+      "line": 48,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -27508,7 +27849,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/futures@0.3",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 47,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -27521,7 +27862,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror@1.0",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 48,
+      "line": 50,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -27534,7 +27875,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49,
+      "line": 51,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -27556,25 +27897,12 @@
       ]
     },
     {
-      "name": "serde_json",
-      "version": "",
-      "ecosystem": "cargo",
-      "purl": "pkg:cargo/serde_json",
-      "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 52,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "fluss-test-cluster",
       "version": "",
       "ecosystem": "cargo",
       "purl": "pkg:cargo/fluss-test-cluster",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 53,
+      "line": 54,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27587,7 +27915,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tempfile@3.23.0",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 54,
+      "line": 55,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28782,12 +29110,81 @@
       ]
     },
     {
+      "name": "org.apache.fluss:fluss-rpc",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.fluss/fluss-rpc",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 83,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.bouncycastle:bcpkix-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 95,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4cx2-fc23-5wg6",
+        "GHSA-wg6q-6289-32hp",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
+      "name": "org.bouncycastle:bcutil-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 102,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.bouncycastle:bcprov-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4h8f-2wvx-gg5w",
+        "GHSA-574f-3g2m-x479",
+        "GHSA-67mf-3cr5-8w23",
+        "GHSA-8xfc-gm6g-vgpv",
+        "GHSA-9pwp-9qqc-pr26",
+        "GHSA-c3fc-8qff-9hwx",
+        "GHSA-hr8g-6v94-x4m9",
+        "GHSA-m44j-cfrm-g8qc",
+        "GHSA-p93r-85wp-75v3",
+        "GHSA-qp49-qgx5-5m26",
+        "GHSA-v435-xc8x-wvr9",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
       "name": "org.eclipse.collections:eclipse-collections",
       "version": "11.1.0",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.eclipse.collections/eclipse-collections@11.1.0",
       "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
-      "line": 84,
+      "line": 117,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -28800,7 +29197,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-test-utils",
       "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
-      "line": 91,
+      "line": 124,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -28813,7 +29210,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-lake-paimon",
       "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
-      "line": 96,
+      "line": 129,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -28826,7 +29223,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.paimon/paimon-bundle",
       "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
-      "line": 103,
+      "line": 136,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -28839,7 +29236,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.paimon/paimon-arrow",
       "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
-      "line": 110,
+      "line": 143,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -28852,7 +29249,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-lake-iceberg",
       "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
-      "line": 117,
+      "line": 150,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -28865,7 +29262,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.curator/curator-test",
       "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
-      "line": 125,
+      "line": 158,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -28878,7 +29275,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.spark/spark-core_${scala.binary.version}",
       "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
-      "line": 132,
+      "line": 165,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -28891,7 +29288,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.spark/spark-sql_${scala.binary.version}",
       "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
-      "line": 140,
+      "line": 173,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -28904,7 +29301,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.spark/spark-catalyst_${scala.binary.version}",
       "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
-      "line": 148,
+      "line": 181,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -31309,6 +31706,201 @@
       "line": 287
     },
     {
+      "id": "GHSA-4cx2-fc23-5wg6",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 138
+    },
+    {
+      "id": "GHSA-wg6q-6289-32hp",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 138
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 138
+    },
+    {
+      "id": "GHSA-4h8f-2wvx-gg5w",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
+      "id": "GHSA-574f-3g2m-x479",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
+      "id": "GHSA-67mf-3cr5-8w23",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
+      "id": "GHSA-8xfc-gm6g-vgpv",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
+      "id": "GHSA-9pwp-9qqc-pr26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
+      "id": "GHSA-c3fc-8qff-9hwx",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
+      "id": "GHSA-hr8g-6v94-x4m9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
+      "id": "GHSA-m44j-cfrm-g8qc",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
+      "id": "GHSA-p93r-85wp-75v3",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
+      "id": "GHSA-qp49-qgx5-5m26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
+      "id": "GHSA-v435-xc8x-wvr9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
+      "line": 152
+    },
+    {
       "id": "GHSA-4c39-fwgj-4vq7",
       "package": "org.apache.fluss:fluss-common",
       "purl": "pkg:maven/org.apache.fluss/fluss-common",
@@ -31319,7 +31911,202 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "fluss-flink/fluss-flink-1.18/pom.xml",
-      "line": 163
+      "line": 188
+    },
+    {
+      "id": "GHSA-4cx2-fc23-5wg6",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 131
+    },
+    {
+      "id": "GHSA-wg6q-6289-32hp",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 131
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 131
+    },
+    {
+      "id": "GHSA-4h8f-2wvx-gg5w",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
+    },
+    {
+      "id": "GHSA-574f-3g2m-x479",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
+    },
+    {
+      "id": "GHSA-67mf-3cr5-8w23",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
+    },
+    {
+      "id": "GHSA-8xfc-gm6g-vgpv",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
+    },
+    {
+      "id": "GHSA-9pwp-9qqc-pr26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
+    },
+    {
+      "id": "GHSA-c3fc-8qff-9hwx",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
+    },
+    {
+      "id": "GHSA-hr8g-6v94-x4m9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
+    },
+    {
+      "id": "GHSA-m44j-cfrm-g8qc",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
+    },
+    {
+      "id": "GHSA-p93r-85wp-75v3",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
+    },
+    {
+      "id": "GHSA-qp49-qgx5-5m26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
+    },
+    {
+      "id": "GHSA-v435-xc8x-wvr9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
+      "line": 145
     },
     {
       "id": "GHSA-4c39-fwgj-4vq7",
@@ -31332,7 +32119,202 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "fluss-flink/fluss-flink-1.19/pom.xml",
-      "line": 156
+      "line": 181
+    },
+    {
+      "id": "GHSA-4cx2-fc23-5wg6",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 130
+    },
+    {
+      "id": "GHSA-wg6q-6289-32hp",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 130
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 130
+    },
+    {
+      "id": "GHSA-4h8f-2wvx-gg5w",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
+    },
+    {
+      "id": "GHSA-574f-3g2m-x479",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
+    },
+    {
+      "id": "GHSA-67mf-3cr5-8w23",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
+    },
+    {
+      "id": "GHSA-8xfc-gm6g-vgpv",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
+    },
+    {
+      "id": "GHSA-9pwp-9qqc-pr26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
+    },
+    {
+      "id": "GHSA-c3fc-8qff-9hwx",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
+    },
+    {
+      "id": "GHSA-hr8g-6v94-x4m9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
+    },
+    {
+      "id": "GHSA-m44j-cfrm-g8qc",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
+    },
+    {
+      "id": "GHSA-p93r-85wp-75v3",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
+    },
+    {
+      "id": "GHSA-qp49-qgx5-5m26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
+    },
+    {
+      "id": "GHSA-v435-xc8x-wvr9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 144
     },
     {
       "id": "GHSA-4c39-fwgj-4vq7",
@@ -31345,6 +32327,201 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "fluss-flink/fluss-flink-1.20/pom.xml",
+      "line": 180
+    },
+    {
+      "id": "GHSA-4cx2-fc23-5wg6",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 141
+    },
+    {
+      "id": "GHSA-wg6q-6289-32hp",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 141
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 141
+    },
+    {
+      "id": "GHSA-4h8f-2wvx-gg5w",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-574f-3g2m-x479",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-67mf-3cr5-8w23",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-8xfc-gm6g-vgpv",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-9pwp-9qqc-pr26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-c3fc-8qff-9hwx",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-hr8g-6v94-x4m9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-m44j-cfrm-g8qc",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-p93r-85wp-75v3",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-qp49-qgx5-5m26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-v435-xc8x-wvr9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
       "line": 155
     },
     {
@@ -31358,7 +32535,202 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "fluss-flink/fluss-flink-2.2/pom.xml",
-      "line": 166
+      "line": 191
+    },
+    {
+      "id": "GHSA-4cx2-fc23-5wg6",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 141
+    },
+    {
+      "id": "GHSA-wg6q-6289-32hp",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 141
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 141
+    },
+    {
+      "id": "GHSA-4h8f-2wvx-gg5w",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-574f-3g2m-x479",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-67mf-3cr5-8w23",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-8xfc-gm6g-vgpv",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-9pwp-9qqc-pr26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-c3fc-8qff-9hwx",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-hr8g-6v94-x4m9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-m44j-cfrm-g8qc",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-p93r-85wp-75v3",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-qp49-qgx5-5m26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-v435-xc8x-wvr9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
+      "line": 155
     },
     {
       "id": "GHSA-4c39-fwgj-4vq7",
@@ -31371,7 +32743,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "fluss-flink/fluss-flink-2.3/pom.xml",
-      "line": 166
+      "line": 191
     },
     {
       "id": "GHSA-2f54-v4hm-fx73",
@@ -35287,7 +36659,306 @@
       "line": 51
     },
     {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-57mc-wxv7-332q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
       "id": "GHSA-69hj-f68j-2879",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-gqj6-5294-r46r",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.0",
       "installed_version": "3.0",
@@ -35313,7 +36984,46 @@
       "line": 55
     },
     {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
       "id": "GHSA-w853-jp5j-5j7f",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@3.0",
+      "installed_version": "3.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-rust/bindings/python/pyproject.toml",
+      "line": 55
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
       "package": "filelock",
       "purl": "pkg:pypi/filelock@3.0",
       "installed_version": "3.0",
@@ -35531,7 +37241,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 44
+      "line": 45
     },
     {
       "id": "GHSA-qgrp-8f3v-q85p",
@@ -35544,7 +37254,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 44
+      "line": 45
     },
     {
       "id": "GHSA-r7cj-wmwv-hfw5",
@@ -35557,7 +37267,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 44
+      "line": 45
     },
     {
       "id": "RUSTSEC-2021-0116",
@@ -35570,7 +37280,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 44
+      "line": 45
     },
     {
       "id": "RUSTSEC-2021-0117",
@@ -35583,7 +37293,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 44
+      "line": 45
     },
     {
       "id": "RUSTSEC-2021-0118",
@@ -35596,7 +37306,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 44
+      "line": 45
     },
     {
       "id": "GHSA-2grh-hm3w-w7hv",
@@ -35609,7 +37319,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "GHSA-4q83-7cq4-p6wg",
@@ -35622,7 +37332,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "GHSA-5wjr-9356-4wc8",
@@ -35635,7 +37345,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "GHSA-7rrj-xr53-82p7",
@@ -35648,7 +37358,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "GHSA-fg7r-2g4j-5cgr",
@@ -35661,7 +37371,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "GHSA-rr8g-9fpq-6wmg",
@@ -35674,7 +37384,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "RUSTSEC-2021-0072",
@@ -35687,7 +37397,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "RUSTSEC-2021-0124",
@@ -35700,7 +37410,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "RUSTSEC-2023-0001",
@@ -35713,7 +37423,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "RUSTSEC-2023-0005",
@@ -35726,7 +37436,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "RUSTSEC-2025-0023",
@@ -35739,7 +37449,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "RUSTSEC-2026-0384",
@@ -35752,7 +37462,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "RUSTSEC-2026-0386",
@@ -35765,7 +37475,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 49
+      "line": 51
     },
     {
       "id": "GHSA-2grh-hm3w-w7hv",
@@ -36366,6 +38076,201 @@
       "line": 75
     },
     {
+      "id": "GHSA-4cx2-fc23-5wg6",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 95
+    },
+    {
+      "id": "GHSA-wg6q-6289-32hp",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 95
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 95
+    },
+    {
+      "id": "GHSA-4h8f-2wvx-gg5w",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
+      "id": "GHSA-574f-3g2m-x479",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
+      "id": "GHSA-67mf-3cr5-8w23",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
+      "id": "GHSA-8xfc-gm6g-vgpv",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
+      "id": "GHSA-9pwp-9qqc-pr26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
+      "id": "GHSA-c3fc-8qff-9hwx",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
+      "id": "GHSA-hr8g-6v94-x4m9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
+      "id": "GHSA-m44j-cfrm-g8qc",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
+      "id": "GHSA-p93r-85wp-75v3",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
+      "id": "GHSA-qp49-qgx5-5m26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
+      "id": "GHSA-v435-xc8x-wvr9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-ut/pom.xml",
+      "line": 109
+    },
+    {
       "id": "GHSA-4c39-fwgj-4vq7",
       "package": "org.apache.fluss:fluss-common",
       "purl": "pkg:maven/org.apache.fluss/fluss-common",
@@ -36644,7 +38549,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (74.94) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (74.82) exceeds policy threshold (15.0).",
       "source_component": "fluss-common/src/main/java/org/apache/fluss/row/BinaryString.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -36694,20 +38599,6 @@
       "target": "kubernetes",
       "target_type": "environment",
       "relationship": "DEPLOYS_TO"
-    },
-    {
-      "source": "3d6b374e-166e-43e3-a6c4-1bea632297a3",
-      "source_type": "code_module",
-      "target": "client-integration.yml#build-server-image",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "3d6b374e-166e-43e3-a6c4-1bea632297a3",
-      "source_type": "code_module",
-      "target": "gateway-ci.yml#container-smoke-test",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
     },
     {
       "source": "devkit",
@@ -36995,6 +38886,20 @@
       "target": "docker/quickstart-flink/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "ec83c76d-1c4b-4232-b3a4-893332800d18",
+      "source_type": "code_module",
+      "target": "client-integration.yml#build-server-image",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "ec83c76d-1c4b-4232-b3a4-893332800d18",
+      "source_type": "code_module",
+      "target": "gateway-ci.yml#container-smoke-test",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
     },
     {
       "source": "fluss-client",

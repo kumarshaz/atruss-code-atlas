@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/twofactor_gateway
 # Repository Architecture Analysis: nextcloud/twofactor_gateway
 
 ## Metadata
-- **SHA**: `b23c69677ab2f03e862886b8b879a36898b085cc`
+- **SHA**: `380ec3168eab30402cba1ab751d550162fa7ba55`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 237
+- **component_count**: 250
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 237
+- **files_analyzed**: 266
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 0 entry(ies)
-- **loc**: 28155
+- **loc**: 31416
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 20697
-- **test_file_count**: 96
+- **sloc**: 23169
+- **test_file_count**: 108
 
 # Architecture: nextcloud/twofactor_gateway
 
 ## Context
 - **Repository**: `nextcloud/twofactor_gateway`
-- **SHA**: `b23c69677ab2f03e862886b8b879a36898b085cc`
+- **SHA**: `380ec3168eab30402cba1ab751d550162fa7ba55`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -49,29 +49,27 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/twofactor_gateway (237 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (151)"]
+    repo_root(["nextcloud/twofactor_gateway (250 components)"]):::atlasRoot
+    subgraph sg_dir_0_lib["lib (168)"]
       direction TB
-      dir_0_lib["lib (151)"]:::atlasCategory
+      dir_0_lib["lib (168)"]:::atlasCategory
       sub_0_0_Provider["Provider (105)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0_Provider
-      sub_0_1_Service["Service (18)"]:::atlasWorkflow
+      sub_0_1_Service["Service (26)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_Service
-      sub_0_2_Command["Command (7)"]:::atlasWorkflow
-      dir_0_lib --> sub_0_2_Command
-      sub_0_more["+9 more submodules (21)"]:::atlasMore
+      sub_0_2_Exception["Exception (14)"]:::atlasWorkflow
+      dir_0_lib --> sub_0_2_Exception
+      sub_0_more["+9 more submodules (23)"]:::atlasMore
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (77)"]
+    subgraph sg_dir_1_tests["tests (73)"]
       direction TB
-      dir_1_tests["tests (77)"]:::atlasCategory
-      sub_1_0_php["php (74)"]:::atlasWorkflow
+      dir_1_tests["tests (73)"]:::atlasCategory
+      sub_1_0_php["php (72)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_php
-      sub_1_1_stubs["stubs (2)"]:::atlasWorkflow
-      dir_1_tests --> sub_1_1_stubs
-      sub_1_2_integration["integration (1)"]:::atlasWorkflow
-      dir_1_tests --> sub_1_2_integration
+      sub_1_1_integration["integration (1)"]:::atlasWorkflow
+      dir_1_tests --> sub_1_1_integration
     end
     repo_root --> dir_1_tests
     dir_2_templates["templates (6)"]:::atlasCategory
@@ -84,10 +82,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 237 across 5 module group(s):
+Showing top 60 representative components out of 250 across 5 module group(s):
 
-- **Module `lib`** (151 components — module: 151)
-- **Module `tests`** (77 components — module: 77)
+- **Module `lib`** (168 components — module: 168)
+- **Module `tests`** (73 components — module: 73)
 - **Module `templates`** (6 components — module: 6)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `composer`** (1 components — module: 1)
@@ -99,6 +97,7 @@ Showing top 60 representative components out of 237 across 5 module group(s):
 - **AProvider** (`lib/Provider/AProvider.php`): module
 - **AProvider** (`lib/Provider/Channel/SMS/Provider/AProvider.php`): module
 - **AProvider** (`lib/Provider/Channel/Telegram/Provider/AProvider.php`): module
+- **AProviderTest** (`tests/php/Unit/Provider/AProviderTest.php`): module
 - **AProviderTest** (`tests/php/Unit/Provider/Channel/Telegram/Provider/AProviderTest.php`): module
 - **AbstractCatalogFactory** (`lib/Provider/Channel/AbstractCatalogFactory.php`): module
 - **AbstractChannelAProvider** (`lib/Provider/Channel/AbstractChannelAProvider.php`): module
@@ -110,7 +109,6 @@ Showing top 60 representative components out of 237 across 5 module group(s):
 - **AdminNotificationFormatter** (`lib/Notification/AdminNotificationFormatter.php`): module
 - **AdminNotificationFormatterRegistry** (`lib/Notification/AdminNotificationFormatterRegistry.php`): module
 - **AdminSettings** (`lib/Settings/AdminSettings.php`): module
-- **AdminSettingsTest** (`tests/php/Unit/Settings/AdminSettingsTest.php`): module
 - **AppTestCase** (`tests/php/Unit/AppTestCase.php`): module
 - **Application** (`lib/AppInfo/Application.php`): module
 - **ApplicationTest** (`tests/php/Unit/AppInfo/ApplicationTest.php`): module
@@ -133,6 +131,7 @@ Showing top 60 representative components out of 237 across 5 module group(s):
 - **Complete2faLogin** (`lib/Provider/Channel/Telegram/Provider/Drivers/ClientCli/Complete2faLogin.php`): module
 - **ConfigurationException** (`lib/Exception/ConfigurationException.php`): module
 - **Configure** (`lib/Command/Configure.php`): module
+- **ConfigureCatalogGatewayTest** (`tests/php/Unit/Command/ConfigureCatalogGatewayTest.php`): module
 - **ConfigureTest** (`tests/php/Unit/Command/ConfigureTest.php`): module
 - **ConsoleCommandTestCase** (`tests/php/Unit/Command/ConsoleCommandTestCase.php`): module
 - **ConsoleOutputSpy** (`tests/php/Unit/Command/ConsoleOutputSpy.php`): module
@@ -146,73 +145,72 @@ Showing top 60 representative components out of 237 across 5 module group(s):
 - **Factory** (`lib/Provider/Factory.php`): module
 - **Factory** (`lib/Provider/Gateway/Factory.php`): module
 - **FactoryTest** (`tests/php/Unit/Provider/Channel/SMS/Provider/FactoryTest.php`): module
+- **FactoryTest** (`tests/php/Unit/Provider/Channel/Telegram/FactoryTest.php`): module
 - **FactoryTest** (`tests/php/Unit/Provider/Channel/WhatsApp/FactoryTest.php`): module
 - **FactoryTest** (`tests/php/Unit/Provider/Gateway/FactoryTest.php`): module
 - **FeatureContext** (`tests/integration/features/bootstrap/FeatureContext.php`): module
 - **FieldDefinition** (`lib/Provider/FieldDefinition.php`): module
-- **FieldDefinitionTest** (`tests/php/Unit/Provider/FieldDefinitionTest.php`): module
-- **FieldExposure** (`lib/Provider/FieldExposure.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.29/100)
-- **Technical Debt Score**: 39.71
-- **Estimated Remediation Effort**: 163.93h
+- **Overall Grade**: `D` (60.33/100)
+- **Technical Debt Score**: 39.67
+- **Estimated Remediation Effort**: 127.92h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 98.57 | 0.15 | dependencies=1964, outdated=0, vulnerable=56, has_lockfile=True |
+| Dependency Health | `A` | 98.85 | 0.15 | dependencies=1965, outdated=0, vulnerable=45, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=45, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=114, secrets=0, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=78, secrets=0, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1964 | **Vulnerabilities**: 114 | **Secrets**: 0
+- **Dependencies Parsed**: 1965 | **Vulnerabilities**: 78 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2p57-rm9w-gvfp`** `ip` `1.1.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2r2c-g63r-vccr`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4487-j8r4-4g2f`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4642-5mcj-2rqw`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4v9v-hfq4-rm2v`** `webpack-dev-server` `3.11.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4wx3-54gh-9fr9`** `markdown-to-jsx` `6.11.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-525v-9gp9-w22h`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-554w-wpv2-vw27`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5c6j-r48x-rmvq`** `serialize-javascript` `4.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5c6j-r48x-rmvq`** `serialize-javascript` `5.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5c6j-r48x-rmvq`** `serialize-javascript` `5.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5cwg-6vw7-rj6p`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5gfm-wpxj-wjgq`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5m6q-g25r-mvwx`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5rrq-pxf6-6jx5`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5x38-2vff-x55p`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-64mm-vxmg-q3vj`** `http-proxy-middleware` `0.19.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-65ch-62r8-g69g`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6889-vf6x-f3g5`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6cv4-p8m7-4r25`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `7.0.39` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6qrw-m8cv-hcxf`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6wvx-3r32-xmcg`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-79cf-xcqc-c78w`** `webpack-dev-server` `3.11.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7487-9gcw-9w8w`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7c32-79xj-j3jp`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-7cfw-w2rf-f3jc`** `fast-xml-parser` `5.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `7.0.39` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7wch-p9px-956x`** `node-forge` `0.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-83g3-92jg-28cx`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8qq5-rm4j-mr97`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-8x88-c5mf-7j5w`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-9239-v992-p74f`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-952p-6rrq-rcjv`** `micromatch` `3.1.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-952p-6rrq-rcjv`** `micromatch` `3.1.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9g4r-f5gq-qjrr`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9hmx-4f52-v64x`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `7.3.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9ppj-qmqm-q256`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-c4gv-fww2-jp3r`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ffhw-4r4q-5cwv`** `tar` `6.2.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `7.0.39` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `mkdocs` `1.6.1` (PyPI, `requirements-docs.txt`)
@@ -245,7 +243,7 @@ Showing top 60 representative components out of 237 across 5 module group(s):
 - `@nextcloud/vite-config` `2.5.4` (npm, `package-lock.json`)
 - `@nextcloud/vite-config` `2.5.4` (npm, `package.json`)
 - `@nextcloud/vue` `9.14.1` (npm, `package-lock.json`)
-- ... (+1934 more dependencies)
+- ... (+1935 more dependencies)
 
 
 ## CI/CD Pipeline Topology

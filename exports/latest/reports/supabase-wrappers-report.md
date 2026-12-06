@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/wrappers
 # Repository Architecture Analysis: supabase/wrappers
 
 ## Metadata
-- **SHA**: `162212815d4c2e5d2043f2713d11cdd078d5e3ef`
+- **SHA**: `62603c16c6fc7d07799c381df2cd25b1a16d9310`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for supabase/wrappers
 
 ## Context
 - **Repository**: `supabase/wrappers`
-- **SHA**: `162212815d4c2e5d2043f2713d11cdd078d5e3ef`
+- **SHA**: `62603c16c6fc7d07799c381df2cd25b1a16d9310`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -156,7 +156,7 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 
 - **Overall Grade**: `F` (53.73/100)
 - **Technical Debt Score**: 46.27
-- **Estimated Remediation Effort**: 303.57h
+- **Estimated Remediation Effort**: 322.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -164,7 +164,7 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 | Dependency Health | `A` | 95.38 | 0.15 | dependencies=1126, outdated=0, vulnerable=104, has_lockfile=True |
 | Maintainability | `C` | 78.25 | 0.15 | avg_cognitive=11.25, max_cognitive=22, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=253, secrets=6, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=272, secrets=6, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -191,7 +191,7 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1126 | **Vulnerabilities**: 253 | **Secrets**: 6
+- **Dependencies Parsed**: 1126 | **Vulnerabilities**: 272 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2326-pfpj-vx3h`** `lexical-core` `0.7.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -221,6 +221,7 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 - **[MEDIUM] `GHSA-965h-392x-2mh5`** `rustls-webpki` `0.101.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-965h-392x-2mh5`** `rustls-webpki` `0.103.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9hj8-73fh-9963`** `zip` `6.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c38w-74pg-36hr`** `rsa` `0.9.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.21.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.23.37` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.23.37` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -233,7 +234,6 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 - **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-dynamodb` `1.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-s3` `1.109.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-s3` `1.86.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-sts` `1.89.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/catalog/bigquery.md:50` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)

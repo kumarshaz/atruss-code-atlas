@@ -1,8 +1,8 @@
 {
   "org": "bitwarden",
   "repository": "mcp-server",
-  "sha": "5420d90269e455be16804dc77a28288a652e8374",
-  "analyzed_at": "2026-11-29T16:13:09Z",
+  "sha": "8ff3b8336fc9227c166e45d231daca3cc52bba90",
+  "analyzed_at": "2026-12-06T16:10:33Z",
   "workflows": [
     {
       "id": "build.yml",
@@ -18,31 +18,46 @@
           "id": "build",
           "name": "Build",
           "runner": "ubuntu-24.04",
-          "steps_count": 14,
+          "steps_count": 9,
           "needs": []
+        },
+        {
+          "id": "publish",
+          "name": "Publish image",
+          "runner": "ubuntu-24.04",
+          "steps_count": 6,
+          "needs": [
+            "build"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.0
+          "build": 0.0,
+          "publish": 0.0
         },
         "pagerank": {
-          "build": 1.0
+          "build": 0.350877,
+          "publish": 0.649123
         },
         "downstream_impact": {
-          "build": []
+          "build": [
+            "publish"
+          ],
+          "publish": []
         },
         "critical_nodes": [
+          "publish",
           "build"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       },
       "anti_patterns": [
         {
@@ -53,7 +68,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 14,
-          "end_line": 129,
+          "end_line": 74,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 76,
+          "end_line": 132,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -63,8 +89,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 58,
-          "end_line": 58,
+          "start_line": 56,
+          "end_line": 56,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -74,20 +100,9 @@
           "message": "Job 'build' step 5 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 51,
-          "end_line": 51,
+          "start_line": 49,
+          "end_line": 49,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'build' step 10 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build.yml",
-          "start_line": 81,
-          "end_line": 91,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -97,7 +112,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 14,
-          "end_line": 129,
+          "end_line": 74,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 76,
+          "end_line": 132,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

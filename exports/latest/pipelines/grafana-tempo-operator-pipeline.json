@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "tempo-operator",
-  "sha": "bad950f12d123ddfb25f650e78b864adf2301527",
-  "analyzed_at": "2026-11-29T16:13:12Z",
+  "sha": "3427af43e0035f8740027f9eba126fee2a440884",
+  "analyzed_at": "2026-12-06T16:10:35Z",
   "workflows": [
     {
       "id": "actionlint.yaml",
@@ -68,7 +68,7 @@
         {
           "id": "changelog",
           "name": "changelog",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 8,
           "needs": []
         }
@@ -154,28 +154,28 @@
         {
           "id": "unit-tests",
           "name": "Unit tests",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "security",
           "name": "Security",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 4,
           "needs": []
         },
         {
           "id": "dependency-review",
           "name": "Dependency review",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 2,
           "needs": []
         },
         {
           "id": "lint",
           "name": "Code standards (linting)",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 2,
           "needs": []
         }
@@ -273,15 +273,15 @@
         {
           "id": "e2e-tests",
           "name": "End-to-end tests ${{ matrix.name }}",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 5,
           "needs": []
         },
         {
           "id": "upgrade-tests",
           "name": "Upgrade tests ${{ matrix.name }}",
-          "runner": "ubuntu-22.04",
-          "steps_count": 8,
+          "runner": "ubuntu-26.04",
+          "steps_count": 6,
           "needs": []
         }
       ],
@@ -331,7 +331,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e.yaml",
           "start_line": 65,
-          "end_line": 158,
+          "end_line": 128,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -408,7 +408,7 @@
         {
           "id": "test-utils",
           "name": "test-utils",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 6,
           "needs": []
         }
@@ -471,7 +471,7 @@
         {
           "id": "release",
           "name": "release",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 6,
           "needs": []
         },
@@ -578,7 +578,7 @@
         {
           "id": "publish",
           "name": "Publish container images",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 10,
           "needs": []
         }
@@ -642,7 +642,7 @@
         {
           "id": "scorecard-tests",
           "name": "Scorecard test ${{ matrix.name }}",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 6,
           "needs": []
         }
@@ -694,7 +694,7 @@
         {
           "id": "validate",
           "name": "Build",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 4,
           "needs": []
         }

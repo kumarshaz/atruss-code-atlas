@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "snuba",
-  "sha": "4456538dfa04bc9382be3d80f1ff148793080992",
-  "analyzed_at": "2026-11-29T16:13:09Z",
+  "sha": "46e534ed7a16eb5313505253f6d47a7f866d30a1",
+  "analyzed_at": "2026-12-06T16:10:33Z",
   "workflows": [
     {
       "id": "admin-sourcemaps.yml",
@@ -134,7 +134,7 @@
           "id": "files-changed",
           "name": "detect what files changed",
           "runner": "ubuntu-26.04-arm",
-          "steps_count": 2,
+          "steps_count": 3,
           "needs": []
         },
         {
@@ -203,7 +203,7 @@
           "id": "sentry",
           "name": "sentry",
           "runner": "ubuntu-26.04-arm",
-          "steps_count": 10,
+          "steps_count": 9,
           "needs": [
             "snuba-image",
             "files-changed"
@@ -237,13 +237,28 @@
           "needs": [
             "files-changed"
           ]
+        },
+        {
+          "id": "required-checks",
+          "name": "Required checks",
+          "runner": "ubuntu-26.04-arm",
+          "steps_count": 1,
+          "needs": [
+            "files-changed",
+            "snuba-image",
+            "docker-deps",
+            "linting",
+            "rust-linting",
+            "tests",
+            "sentry"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 13,
-        "edge_count": 11,
+        "node_count": 14,
+        "edge_count": 18,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
       "cross_workflow_edges": [],
       "blast_radius": {
@@ -256,6 +271,7 @@
           "files-changed": 0.0,
           "image-smoke-test": 0.0,
           "linting": 0.0,
+          "required-checks": 0.0,
           "rust-linting": 0.0,
           "sentry": 0.0,
           "snuba-image": 0.0,
@@ -263,19 +279,20 @@
           "validate-devservices-config": 0.0
         },
         "pagerank": {
-          "admin-tests": 0.078252,
-          "bump-version-test": 0.060976,
-          "clickhouse-versions": 0.117124,
-          "config-validation": 0.060976,
-          "docker-deps": 0.060976,
-          "files-changed": 0.060976,
-          "image-smoke-test": 0.073933,
-          "linting": 0.060976,
-          "rust-linting": 0.060976,
-          "sentry": 0.099848,
-          "snuba-image": 0.060976,
-          "tests": 0.117124,
-          "validate-devservices-config": 0.08689
+          "admin-tests": 0.058011,
+          "bump-version-test": 0.047844,
+          "clickhouse-versions": 0.0797,
+          "config-validation": 0.047844,
+          "docker-deps": 0.047844,
+          "files-changed": 0.047844,
+          "image-smoke-test": 0.055977,
+          "linting": 0.047844,
+          "required-checks": 0.260772,
+          "rust-linting": 0.047844,
+          "sentry": 0.069533,
+          "snuba-image": 0.047844,
+          "tests": 0.0797,
+          "validate-devservices-config": 0.0614
         },
         "downstream_impact": {
           "admin-tests": [],
@@ -284,9 +301,11 @@
           "config-validation": [],
           "docker-deps": [
             "clickhouse-versions",
+            "required-checks",
             "tests"
           ],
           "files-changed": [
+            "required-checks",
             "sentry",
             "validate-devservices-config"
           ],
@@ -294,22 +313,32 @@
           "linting": [
             "admin-tests",
             "clickhouse-versions",
+            "required-checks",
             "tests"
           ],
-          "rust-linting": [],
-          "sentry": [],
+          "required-checks": [],
+          "rust-linting": [
+            "required-checks"
+          ],
+          "sentry": [
+            "required-checks"
+          ],
           "snuba-image": [
             "clickhouse-versions",
             "image-smoke-test",
+            "required-checks",
             "sentry",
             "tests"
           ],
-          "tests": [],
+          "tests": [
+            "required-checks"
+          ],
           "validate-devservices-config": []
         },
         "critical_nodes": [
-          "clickhouse-versions",
+          "required-checks",
           "tests",
+          "clickhouse-versions",
           "sentry",
           "validate-devservices-config",
           "admin-tests",
@@ -318,11 +347,11 @@
           "linting",
           "docker-deps",
           "files-changed",
+          "rust-linting",
           "bump-version-test",
-          "config-validation",
-          "rust-linting"
+          "config-validation"
         ],
-        "max_blast_radius": 4
+        "max_blast_radius": 5
       },
       "anti_patterns": [
         {
@@ -332,8 +361,8 @@
           "message": "CRITICAL: Job 'snuba-image' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 177,
-          "end_line": 233,
+          "start_line": 197,
+          "end_line": 253,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -343,8 +372,8 @@
           "message": "Job 'tests' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 349,
-          "end_line": 354,
+          "start_line": 369,
+          "end_line": 374,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -354,19 +383,8 @@
           "message": "Job 'tests' step 9 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 365,
-          "end_line": 370,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'tests' step 11 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 384,
-          "end_line": 385,
+          "start_line": 385,
+          "end_line": 390,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -376,8 +394,8 @@
           "message": "Job 'tests' step 12 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 389,
-          "end_line": 390,
+          "start_line": 411,
+          "end_line": 412,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -387,8 +405,8 @@
           "message": "Job 'tests' step 13 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 394,
-          "end_line": 395,
+          "start_line": 416,
+          "end_line": 417,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -398,8 +416,8 @@
           "message": "Job 'tests' step 14 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 399,
-          "end_line": 401,
+          "start_line": 421,
+          "end_line": 423,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -409,8 +427,8 @@
           "message": "Job 'tests' step 15 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 405,
-          "end_line": 406,
+          "start_line": 427,
+          "end_line": 428,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -420,19 +438,8 @@
           "message": "Job 'sentry' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 474,
-          "end_line": 493,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'clickhouse-versions' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 570,
-          "end_line": 573,
+          "start_line": 496,
+          "end_line": 515,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -442,8 +449,8 @@
           "message": "Job 'files-changed' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 13,
-          "end_line": 29,
+          "start_line": 18,
+          "end_line": 49,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -453,8 +460,8 @@
           "message": "Job 'bump-version-test' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 31,
-          "end_line": 50,
+          "start_line": 51,
+          "end_line": 70,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -464,8 +471,8 @@
           "message": "Job 'linting' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 51,
-          "end_line": 116,
+          "start_line": 71,
+          "end_line": 136,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -475,8 +482,8 @@
           "message": "Job 'rust-linting' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 118,
-          "end_line": 146,
+          "start_line": 138,
+          "end_line": 166,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -486,8 +493,8 @@
           "message": "Job 'config-validation' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 147,
-          "end_line": 176,
+          "start_line": 167,
+          "end_line": 196,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -497,8 +504,8 @@
           "message": "Job 'docker-deps' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 235,
-          "end_line": 280,
+          "start_line": 255,
+          "end_line": 300,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -508,8 +515,8 @@
           "message": "Job 'tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 282,
-          "end_line": 407,
+          "start_line": 302,
+          "end_line": 429,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -519,8 +526,8 @@
           "message": "Job 'admin-tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 409,
-          "end_line": 418,
+          "start_line": 431,
+          "end_line": 440,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -530,8 +537,8 @@
           "message": "Job 'sentry' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 420,
-          "end_line": 509,
+          "start_line": 442,
+          "end_line": 528,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -541,8 +548,8 @@
           "message": "Job 'clickhouse-versions' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 510,
-          "end_line": 573,
+          "start_line": 529,
+          "end_line": 592,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -552,8 +559,8 @@
           "message": "Job 'image-smoke-test' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 574,
-          "end_line": 631,
+          "start_line": 594,
+          "end_line": 651,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -563,8 +570,8 @@
           "message": "Job 'validate-devservices-config' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 632,
-          "end_line": 656,
+          "start_line": 652,
+          "end_line": 676,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -574,8 +581,8 @@
           "message": "Job 'admin-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 409,
-          "end_line": 418,
+          "start_line": 431,
+          "end_line": 440,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -585,8 +592,8 @@
           "message": "Job 'validate-devservices-config' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 632,
-          "end_line": 656,
+          "start_line": 652,
+          "end_line": 676,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -596,8 +603,8 @@
           "message": "Job 'snuba-image' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 188,
-          "end_line": 188,
+          "start_line": 208,
+          "end_line": 208,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]

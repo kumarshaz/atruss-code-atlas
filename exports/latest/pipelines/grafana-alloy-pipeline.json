@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "alloy",
-  "sha": "34196c190ff4dfeaa47ffd6e205a6d292fcdd7c2",
-  "analyzed_at": "2026-11-29T16:13:07Z",
+  "sha": "ab04796b172820526916b0acd72e9eccd5c6afd3",
+  "analyzed_at": "2026-12-06T16:10:32Z",
   "workflows": [
     {
       "id": "agent_bump_beyla.yml",
@@ -948,6 +948,58 @@
         "max_blast_radius": 0
       },
       "anti_patterns": []
+    },
+    {
+      "id": "check-stability.yml",
+      "path": ".github/workflows/check-stability.yml",
+      "name": "Check stability tracking",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "stabilitycheck",
+          "name": "Check non-GA component tracking",
+          "runner": "ubuntu-latest-8-cores",
+          "steps_count": 3,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "stabilitycheck": 0.0
+        },
+        "pagerank": {
+          "stabilitycheck": 1.0
+        },
+        "downstream_impact": {
+          "stabilitycheck": []
+        },
+        "critical_nodes": [
+          "stabilitycheck"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'stabilitycheck' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/check-stability.yml",
+          "start_line": 11,
+          "end_line": 29,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
     },
     {
       "id": "check-windows-container.yml",
@@ -2041,7 +2093,7 @@
           "id": "lint_go",
           "name": "Lint Go",
           "runner": "ubuntu-latest-8-cores",
-          "steps_count": 5,
+          "steps_count": 4,
           "needs": []
         },
         {
@@ -2108,8 +2160,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 98,
-          "end_line": 98,
+          "start_line": 95,
+          "end_line": 95,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -2120,7 +2172,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
           "start_line": 9,
-          "end_line": 33,
+          "end_line": 30,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2130,8 +2182,8 @@
           "message": "Job 'govulncheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 35,
-          "end_line": 55,
+          "start_line": 32,
+          "end_line": 52,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2141,8 +2193,8 @@
           "message": "Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 57,
-          "end_line": 75,
+          "start_line": 54,
+          "end_line": 72,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2152,8 +2204,8 @@
           "message": "Job 'lint_ui' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 77,
-          "end_line": 104,
+          "start_line": 74,
+          "end_line": 101,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3452,12 +3504,30 @@
           ]
         },
         {
+          "id": "build_ui",
+          "name": "Build Alloy UI",
+          "runner": "labels:github-hosted-ubuntu-x64-large",
+          "steps_count": 4,
+          "needs": [
+            "validate"
+          ]
+        },
+        {
           "id": "build_alloy",
           "name": "Build Alloy",
           "runner": "labels:github-hosted-ubuntu-x64-large",
+          "steps_count": 6,
+          "needs": [
+            "build_ui"
+          ]
+        },
+        {
+          "id": "build_alloy_darwin",
+          "name": "Build Alloy for macOS",
+          "runner": "macos-26-xlarge",
           "steps_count": 5,
           "needs": [
-            "validate"
+            "build_ui"
           ]
         },
         {
@@ -3500,18 +3570,19 @@
           "id": "upload_release_artifacts",
           "name": "Upload release artifacts",
           "runner": "labels:github-hosted-ubuntu-x64-large",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": [
+            "build_alloy_darwin",
             "sign_alloy_windows_installer",
             "export_sbom"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 12,
-        "edge_count": 12,
+        "node_count": 14,
+        "edge_count": 15,
         "is_valid_dag": true,
-        "max_depth": 5
+        "max_depth": 6
       },
       "cross_workflow_edges": [
         {
@@ -3547,32 +3618,36 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build_alloy": 0.027273,
-          "build_alloy_windows_installer": 0.045455,
-          "export_sbom": 0.009091,
+          "build_alloy": 0.038462,
+          "build_alloy_darwin": 0.00641,
+          "build_alloy_windows_installer": 0.038462,
+          "build_ui": 0.032051,
+          "export_sbom": 0.00641,
           "publish_linux_boringcrypto_container": 0.0,
           "publish_linux_boringcrypto_distroless_container": 0.0,
           "publish_linux_container": 0.0,
           "publish_linux_distroless_container": 0.0,
           "publish_windows_container": 0.0,
-          "sign_alloy_windows": 0.045455,
-          "sign_alloy_windows_installer": 0.027273,
+          "sign_alloy_windows": 0.044872,
+          "sign_alloy_windows_installer": 0.019231,
           "upload_release_artifacts": 0.0,
           "validate": 0.0
         },
         "pagerank": {
-          "build_alloy": 0.052281,
-          "build_alloy_windows_installer": 0.12402,
-          "export_sbom": 0.052281,
-          "publish_linux_boringcrypto_container": 0.052281,
-          "publish_linux_boringcrypto_distroless_container": 0.052281,
-          "publish_linux_container": 0.052281,
-          "publish_linux_distroless_container": 0.052281,
-          "publish_windows_container": 0.052281,
-          "sign_alloy_windows": 0.091059,
-          "sign_alloy_windows_installer": 0.152038,
-          "upload_release_artifacts": 0.220294,
-          "validate": 0.04662
+          "build_alloy": 0.055469,
+          "build_alloy_darwin": 0.055469,
+          "build_alloy_windows_installer": 0.109573,
+          "build_ui": 0.042127,
+          "export_sbom": 0.042127,
+          "publish_linux_boringcrypto_container": 0.042127,
+          "publish_linux_boringcrypto_distroless_container": 0.042127,
+          "publish_linux_container": 0.042127,
+          "publish_linux_distroless_container": 0.042127,
+          "publish_windows_container": 0.042127,
+          "sign_alloy_windows": 0.084714,
+          "sign_alloy_windows_installer": 0.130703,
+          "upload_release_artifacts": 0.231619,
+          "validate": 0.037565
         },
         "downstream_impact": {
           "build_alloy": [
@@ -3581,7 +3656,18 @@
             "sign_alloy_windows_installer",
             "upload_release_artifacts"
           ],
+          "build_alloy_darwin": [
+            "upload_release_artifacts"
+          ],
           "build_alloy_windows_installer": [
+            "sign_alloy_windows_installer",
+            "upload_release_artifacts"
+          ],
+          "build_ui": [
+            "build_alloy",
+            "build_alloy_darwin",
+            "build_alloy_windows_installer",
+            "sign_alloy_windows",
             "sign_alloy_windows_installer",
             "upload_release_artifacts"
           ],
@@ -3604,7 +3690,9 @@
           "upload_release_artifacts": [],
           "validate": [
             "build_alloy",
+            "build_alloy_darwin",
             "build_alloy_windows_installer",
+            "build_ui",
             "export_sbom",
             "publish_linux_boringcrypto_container",
             "publish_linux_boringcrypto_distroless_container",
@@ -3622,6 +3710,8 @@
           "build_alloy_windows_installer",
           "sign_alloy_windows",
           "build_alloy",
+          "build_ui",
+          "build_alloy_darwin",
           "export_sbom",
           "publish_linux_boringcrypto_container",
           "publish_linux_boringcrypto_distroless_container",
@@ -3630,7 +3720,7 @@
           "publish_windows_container",
           "validate"
         ],
-        "max_blast_radius": 11
+        "max_blast_radius": 13
       },
       "anti_patterns": [
         {
@@ -3640,8 +3730,8 @@
           "message": "HIGH: Job 'publish_linux_container' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 50,
-          "end_line": 57,
+          "start_line": 51,
+          "end_line": 58,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3651,8 +3741,8 @@
           "message": "HIGH: Job 'publish_linux_boringcrypto_container' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 59,
-          "end_line": 66,
+          "start_line": 60,
+          "end_line": 67,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3662,8 +3752,8 @@
           "message": "HIGH: Job 'publish_linux_distroless_container' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 68,
-          "end_line": 75,
+          "start_line": 69,
+          "end_line": 76,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3673,8 +3763,8 @@
           "message": "HIGH: Job 'publish_linux_boringcrypto_distroless_container' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 77,
-          "end_line": 84,
+          "start_line": 78,
+          "end_line": 85,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3684,8 +3774,8 @@
           "message": "HIGH: Job 'publish_windows_container' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 86,
-          "end_line": 94,
+          "start_line": 87,
+          "end_line": 95,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3695,8 +3785,8 @@
           "message": "HIGH: Job 'sign_alloy_windows' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 140,
-          "end_line": 170,
+          "start_line": 221,
+          "end_line": 251,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3706,8 +3796,8 @@
           "message": "HIGH: Job 'sign_alloy_windows_installer' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 212,
-          "end_line": 242,
+          "start_line": 293,
+          "end_line": 323,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3717,8 +3807,8 @@
           "message": "HIGH: Job 'upload_release_artifacts' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 283,
-          "end_line": 350,
+          "start_line": 364,
+          "end_line": 438,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3729,7 +3819,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
           "start_line": 21,
-          "end_line": 49,
+          "end_line": 50,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'build_ui' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
+          "start_line": 99,
+          "end_line": 127,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3739,8 +3840,19 @@
           "message": "Job 'build_alloy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 96,
-          "end_line": 138,
+          "start_line": 129,
+          "end_line": 175,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'build_alloy_darwin' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
+          "start_line": 179,
+          "end_line": 219,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3750,8 +3862,8 @@
           "message": "Job 'sign_alloy_windows' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 140,
-          "end_line": 170,
+          "start_line": 221,
+          "end_line": 251,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3761,8 +3873,8 @@
           "message": "Job 'build_alloy_windows_installer' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 172,
-          "end_line": 210,
+          "start_line": 253,
+          "end_line": 291,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3772,8 +3884,8 @@
           "message": "Job 'sign_alloy_windows_installer' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 212,
-          "end_line": 242,
+          "start_line": 293,
+          "end_line": 323,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3783,8 +3895,8 @@
           "message": "Job 'export_sbom' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 244,
-          "end_line": 281,
+          "start_line": 325,
+          "end_line": 362,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3794,8 +3906,8 @@
           "message": "Job 'upload_release_artifacts' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-publish-alloy-artifacts.yml",
-          "start_line": 283,
-          "end_line": 350,
+          "start_line": 364,
+          "end_line": 438,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

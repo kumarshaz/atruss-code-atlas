@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for apache/wicket
 # Repository Architecture Analysis: apache/wicket
 
 ## Metadata
-- **SHA**: `3260b89763fd3f2af93dfc7a842d0239629db69b`
+- **SHA**: `bbf008af3f0aa7167ff383ff7b9912c83716f31a`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.25
-- **avg_cyclomatic_complexity**: 2.19
-- **component_count**: 42
+- **avg_cognitive_complexity**: 1.95
+- **avg_cyclomatic_complexity**: 2.54
+- **component_count**: 63
 - **dead_code_count**: 24
 - **dead_code_symbols**: 24 entry(ies)
-- **duplication_pct**: 89.11
+- **duplication_pct**: 88.73
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3417
+- **files_analyzed**: 3608
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 453186
+- **loc**: 481371
 - **max_cognitive_complexity**: 93
 - **max_cyclomatic_complexity**: 56
-- **sloc**: 236297
-- **test_file_count**: 2736
+- **sloc**: 253658
+- **test_file_count**: 2819
 
 # Architecture: apache/wicket
 
 ## Context
 - **Repository**: `apache/wicket`
-- **SHA**: `3260b89763fd3f2af93dfc7a842d0239629db69b`
+- **SHA**: `bbf008af3f0aa7167ff383ff7b9912c83716f31a`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -49,89 +49,141 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["apache/wicket (42 components)"]):::atlasRoot
-    dir_0_testing["testing (5)"]:::atlasCategory
-    repo_root --> dir_0_testing
-    dir_1_wicket_native_websocket["wicket-native-websocket (4)"]:::atlasCategory
-    repo_root --> dir_1_wicket_native_websocket
-    dir_2_archetypes["archetypes (2)"]:::atlasCategory
-    repo_root --> dir_2_archetypes
-    dir_3_wicket_examples["wicket-examples (2)"]:::atlasCategory
-    repo_root --> dir_3_wicket_examples
-    dir_4_wicket_experimental["wicket-experimental (2)"]:::atlasCategory
-    repo_root --> dir_4_wicket_experimental
+    repo_root(["apache/wicket (63 components)"]):::atlasRoot
+    subgraph sg_dir_0_wicket_examples["wicket-examples (15)"]
+      direction TB
+      dir_0_wicket_examples["wicket-examples (15)"]:::atlasCategory
+      sub_0_0_src["src (14)"]:::atlasWorkflow
+      dir_0_wicket_examples --> sub_0_0_src
+      sub_0_1__module_root_["(module root) (1)"]:::atlasWorkflow
+      dir_0_wicket_examples --> sub_0_1__module_root_
+    end
+    repo_root --> dir_0_wicket_examples
+    subgraph sg_dir_1_wicket_experimental["wicket-experimental (10)"]
+      direction TB
+      dir_1_wicket_experimental["wicket-experimental (10)"]:::atlasCategory
+      sub_1_0_wicket_islands["wicket-islands (6)"]:::atlasWorkflow
+      dir_1_wicket_experimental --> sub_1_0_wicket_islands
+      sub_1_1__module_root_["(module root) (1)"]:::atlasWorkflow
+      dir_1_wicket_experimental --> sub_1_1__module_root_
+      sub_1_2_wicket_dbsc["wicket-dbsc (1)"]:::atlasWorkflow
+      dir_1_wicket_experimental --> sub_1_2_wicket_dbsc
+      sub_1_more["+2 more submodules (2)"]:::atlasMore
+      dir_1_wicket_experimental --> sub_1_more
+    end
+    repo_root --> dir_1_wicket_experimental
+    dir_2_testing["testing (5)"]:::atlasCategory
+    repo_root --> dir_2_testing
+    dir_3_wicket_native_websocket["wicket-native-websocket (4)"]:::atlasCategory
+    repo_root --> dir_3_wicket_native_websocket
+    dir_4_archetypes["archetypes (2)"]:::atlasCategory
+    repo_root --> dir_4_archetypes
     dir_other_modules["+27 more modules (27)"]:::atlasMore
     repo_root --> dir_other_modules
 ```
 
 ## Component Details
-- **wicket-archetype-quickstart** (`archetypes/quickstart/pom.xml`): MODULE
+
+Showing top 60 representative components out of 63 across 32 module group(s):
+
+- **Module `wicket-examples`** (15 components — UI_COMPONENT: 12, MODULE: 2, CONFIG: 1)
+- **Module `wicket-experimental`** (10 components — MODULE: 10)
+- **Module `testing`** (5 components — MODULE: 4, DATA_ACCESS_LAYER: 1)
+- **Module `wicket-native-websocket`** (4 components — MODULE: 4)
+- **Module `archetypes`** (2 components — MODULE: 2)
+- **Module `(root)`** (1 components — MODULE: 1)
+- **Module `build-tools`** (1 components — MODULE: 1)
+- **Module `wicket`** (1 components — MODULE: 1)
+- **Module `wicket-auth-roles`** (1 components — MODULE: 1)
+- **Module `wicket-bean-validation`** (1 components — MODULE: 1)
+- **Module `wicket-benchmarks`** (1 components — MODULE: 1)
+- **Module `wicket-bom`** (1 components — MODULE: 1)
+
+- **BoardFilterBar** (`wicket-examples/src/main/frontend/src/taskboard/BoardFilterBar.tsx`): UI_COMPONENT (deps: BoardTheme, HIGHLIGHT_STORE, MAX_LABEL_LENGTH)
+- **TaskBoard** (`wicket-examples/src/main/frontend/src/taskboard/TaskBoard.tsx`): UI_COMPONENT (deps: BoardTheme, HIGHLIGHT_STORE, MAX_LABEL_LENGTH)
+- **Poll** (`wicket-examples/src/main/frontend/src/twins/Poll.tsx`): UI_COMPONENT (deps: HIGHLIGHT_STORE, MAX_LABEL_LENGTH)
+- **TreasureBoard** (`wicket-examples/src/main/frontend/src/treasurehunt/TreasureBoard.tsx`): UI_COMPONENT (deps: HIGHLIGHT_STORE, MAX_LABEL_LENGTH)
+- **CardsPerWeek** (`wicket-examples/src/main/frontend/src/taskboard/CardsPerWeek.tsx`): UI_COMPONENT (deps: BoardTheme)
+- **DueDateField** (`wicket-examples/src/main/frontend/src/taskboard/DueDateField.tsx`): UI_COMPONENT (deps: BoardTheme)
+- **RichTextField** (`wicket-examples/src/main/frontend/src/taskboard/RichTextField.tsx`): UI_COMPONENT (deps: BoardTheme)
 - **${artifactId}** (`archetypes/quickstart/src/main/resources/archetype-resources/pom.xml`): MODULE
-- **wicket-parent** (`pom.xml`): MODULE
-- **wicket-arquillian-testing** (`testing/wicket-arquillian/pom.xml`): MODULE
-- **wicket-common-tests** (`testing/wicket-common-tests/pom.xml`): MODULE
-- **wicket-js-tests** (`testing/wicket-js-tests/pom.xml`): MODULE
-- **wicket-threadtest** (`testing/wicket-threadtest/pom.xml`): MODULE
+- **@apache-wicket/islands** (`wicket-experimental/wicket-islands/npm/packages/runtime/package.json`): MODULE
+- **@apache-wicket/islands-react** (`wicket-experimental/wicket-islands/npm/packages/react/package.json`): MODULE
+- **@apache-wicket/islands-svelte** (`wicket-experimental/wicket-islands/npm/packages/svelte/package.json`): MODULE
+- **@apache-wicket/vite-plugin-islands** (`wicket-experimental/wicket-islands/npm/packages/vite-plugin/package.json`): MODULE
+- **BoardTheme** (`wicket-examples/src/main/frontend/src/taskboard/BoardTheme.tsx`): UI_COMPONENT
+- **Contact** (`testing/wicket-arquillian/src/main/java/org/apache/wicket/arquillian/testing/model/Contact.java`): DATA_ACCESS_LAYER
+- **HIGHLIGHT_STORE** (`wicket-examples/src/main/frontend/src/twins/shared.ts`): UI_COMPONENT
+- **HighScoreList** (`wicket-examples/src/main/frontend/src/treasurehunt/HighScoreList.tsx`): UI_COMPONENT
+- **MAX_LABEL_LENGTH** (`wicket-examples/src/main/frontend/src/twins/shared.ts`): UI_COMPONENT
+- **PlayerEntryForm** (`wicket-examples/src/main/frontend/src/treasurehunt/PlayerEntryForm.tsx`): UI_COMPONENT
+- **SpringConfig** (`wicket-examples/src/main/java/org/apache/wicket/examples/spring/common/SpringConfig.java`): CONFIG
 - **wicket** (`wicket/pom.xml`): MODULE
+- **wicket-archetype-quickstart** (`archetypes/quickstart/pom.xml`): MODULE
+- **wicket-arquillian-testing** (`testing/wicket-arquillian/pom.xml`): MODULE
 - **wicket-auth-roles** (`wicket-auth-roles/pom.xml`): MODULE
 - **wicket-bean-validation** (`wicket-bean-validation/pom.xml`): MODULE
 - **wicket-benchmarks** (`wicket-benchmarks/pom.xml`): MODULE
 - **wicket-bom** (`wicket-bom/pom.xml`): MODULE
 - **wicket-cdi** (`wicket-cdi/pom.xml`): MODULE
 - **wicket-cdi-tests** (`wicket-cdi-tests/pom.xml`): MODULE
+- **wicket-common-tests** (`testing/wicket-common-tests/pom.xml`): MODULE
 - **wicket-core** (`wicket-core/pom.xml`): MODULE
 - **wicket-core-tests** (`wicket-core-tests/pom.xml`): MODULE
 - **wicket-coverage** (`wicket-coverage/pom.xml`): MODULE
+- **wicket-dbsc** (`wicket-experimental/wicket-dbsc/pom.xml`): MODULE
 - **wicket-devutils** (`wicket-devutils/pom.xml`): MODULE
 - **wicket-eclipse-settings** (`wicket-eclipse-settings/pom.xml`): MODULE
 - **wicket-examples** (`wicket-examples/pom.xml`): MODULE
+- **wicket-examples-frontend** (`wicket-examples/src/main/frontend/package.json`): MODULE
 - **wicket-experimental** (`wicket-experimental/pom.xml`): MODULE
-- **wicket-metrics** (`wicket-experimental/wicket-metrics/pom.xml`): MODULE
 - **wicket-extensions** (`wicket-extensions/pom.xml`): MODULE
 - **wicket-extensions-tester** (`wicket-extensions-tester/pom.xml`): MODULE
 - **wicket-guice** (`wicket-guice/pom.xml`): MODULE
 - **wicket-ioc** (`wicket-ioc/pom.xml`): MODULE
+- **wicket-islands** (`wicket-experimental/wicket-islands/pom.xml`): MODULE
+- **wicket-islands-workspace** (`wicket-experimental/wicket-islands/npm/package.json`): MODULE
 - **wicket-jmx** (`wicket-jmx/pom.xml`): MODULE
+- **wicket-js-tests** (`testing/wicket-js-tests/pom.xml`): MODULE
+- **wicket-metrics** (`wicket-experimental/wicket-metrics/pom.xml`): MODULE
 - **wicket-migration** (`wicket-migration/pom.xml`): MODULE
+- **wicket-minify** (`build-tools/minify/package.json`): MODULE
 - **wicket-native-websocket** (`wicket-native-websocket/pom.xml`): MODULE
 - **wicket-native-websocket-core** (`wicket-native-websocket/wicket-native-websocket-core/pom.xml`): MODULE
 - **wicket-native-websocket-javax** (`wicket-native-websocket/wicket-native-websocket-javax/pom.xml`): MODULE
 - **wicket-native-websocket-tester** (`wicket-native-websocket/wicket-native-websocket-tester/pom.xml`): MODULE
 - **wicket-objectsizeof-agent** (`wicket-objectsizeof-agent/pom.xml`): MODULE
+- **wicket-parent** (`pom.xml`): MODULE
 - **wicket-request** (`wicket-request/pom.xml`): MODULE
+- **wicket-resumable-upload** (`wicket-experimental/wicket-resumable-upload/pom.xml`): MODULE
 - **wicket-spring** (`wicket-spring/pom.xml`): MODULE
 - **wicket-tester** (`wicket-tester/pom.xml`): MODULE
-- **wicket-user-guide** (`wicket-user-guide/pom.xml`): MODULE
-- **wicket-util** (`wicket-util/pom.xml`): MODULE
-- **wicket-velocity** (`wicket-velocity/pom.xml`): MODULE
-- **Contact** (`testing/wicket-arquillian/src/main/java/org/apache/wicket/arquillian/testing/model/Contact.java`): DATA_ACCESS_LAYER
-- **SpringConfig** (`wicket-examples/src/main/java/org/apache/wicket/examples/spring/common/SpringConfig.java`): CONFIG
-- **wicket-minify** (`build-tools/minify/package.json`): MODULE
+- **wicket-threadtest** (`testing/wicket-threadtest/pom.xml`): MODULE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (50.85/100)
-- **Technical Debt Score**: 49.15
-- **Estimated Remediation Effort**: 541.11h
+- **Overall Grade**: `F` (51.01/100)
+- **Technical Debt Score**: 48.99
+- **Estimated Remediation Effort**: 628.99h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.19, max_cc=56, duplication=89.11%, dead_code=24 |
-| Dependency Health | `A` | 94.99 | 0.15 | dependencies=778, outdated=0, vulnerable=78, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.25, max_cognitive=93, fitness_violations=3, oversized_files=22 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.54, max_cc=56, duplication=88.73%, dead_code=24 |
+| Dependency Health | `A` | 96.09 | 0.15 | dependencies=1267, outdated=0, vulnerable=99, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.95, max_cognitive=93, fitness_violations=3, oversized_files=22 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=467, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=555, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.11) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.73) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (93.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (56.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 778 | **Vulnerabilities**: 467 | **Secrets**: 0
+- **Dependencies Parsed**: 1267 | **Vulnerabilities**: 555 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -161,6 +213,9 @@ graph TD;
 - **[MEDIUM] `GHSA-244g-8368-6wr9`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-244g-8368-6wr9`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-244g-8368-6wr9`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-244g-8368-6wr9`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-244g-8368-6wr9`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-244g-8368-6wr9`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26vr-8j45-3r4w`** `org.eclipse.jetty:jetty-server` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26vr-8j45-3r4w`** `org.eclipse.jetty:jetty-server` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26vr-8j45-3r4w`** `org.eclipse.jetty:jetty-server` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -170,16 +225,16 @@ graph TD;
 - **[MEDIUM] `GHSA-2rmj-mq67-h97g`** `org.springframework:spring-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2wrp-6fg6-hmc5`** `org.springframework:spring-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2wrp-6fg6-hmc5`** `org.springframework:spring-web` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-3832-9276-x7gf`** `commons-httpclient:commons-httpclient` `3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3gmf-p6r4-q8m6`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-3gmf-p6r4-q8m6`** `org.apache.wicket:wicket-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.9` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `com.github.axet:kaptcha` `0.0.9` (Maven, `wicket-examples/pom.xml`)
 - `com.github.cage:cage` `1.0` (Maven, `wicket-examples/pom.xml`)
 - `com.github.openjson:openjson` `*` (Maven, `wicket-core/pom.xml`)
+- `com.github.openjson:openjson` `*` (Maven, `wicket-experimental/wicket-dbsc/pom.xml`)
+- `com.github.openjson:openjson` `*` (Maven, `wicket-experimental/wicket-resumable-upload/pom.xml`)
 - `com.google.inject:guice` `*` (Maven, `wicket-guice/pom.xml`)
+- `com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer` `*` (Maven, `wicket-examples/pom.xml`)
 - `commons-httpclient:commons-httpclient` `3.1` (Maven, `testing/wicket-threadtest/pom.xml`)
 - `commons-io:commons-io` `*` (Maven, `wicket-util/pom.xml`)
 - `io.dropwizard.metrics:metrics-core` `*` (Maven, `wicket-experimental/wicket-metrics/pom.xml`)
@@ -199,14 +254,11 @@ graph TD;
 - `jakarta.servlet:jakarta.servlet-api` `*` (Maven, `wicket-core-tests/pom.xml`)
 - `jakarta.servlet:jakarta.servlet-api` `*` (Maven, `wicket-examples/pom.xml`)
 - `jakarta.servlet:jakarta.servlet-api` `*` (Maven, `wicket-experimental/wicket-metrics/pom.xml`)
+- `jakarta.servlet:jakarta.servlet-api` `*` (Maven, `wicket-experimental/wicket-resumable-upload/pom.xml`)
 - `jakarta.servlet:jakarta.servlet-api` `6.1.0` (Maven, `pom.xml`)
 - `jakarta.validation:jakarta.validation-api` `*` (Maven, `wicket-bean-validation/pom.xml`)
 - `jakarta.validation:jakarta.validation-api` `*` (Maven, `wicket-examples/pom.xml`)
-- `jakarta.websocket:jakarta.websocket-api` `*` (Maven, `wicket-native-websocket/wicket-native-websocket-javax/pom.xml`)
-- `jakarta.websocket:jakarta.websocket-client-api` `*` (Maven, `wicket-native-websocket/wicket-native-websocket-javax/pom.xml`)
-- `net.bytebuddy:byte-buddy` `*` (Maven, `wicket-ioc/pom.xml`)
-- `org.apache.commons:commons-collections4` `*` (Maven, `wicket-core/pom.xml`)
-- ... (+748 more dependencies)
+- ... (+1237 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

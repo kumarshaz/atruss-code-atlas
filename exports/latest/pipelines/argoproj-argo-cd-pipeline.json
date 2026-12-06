@@ -1,8 +1,8 @@
 {
   "org": "argoproj",
   "repository": "argo-cd",
-  "sha": "6e3e6ad264e27b0cc6587899b44f7992bea93ebd",
-  "analyzed_at": "2026-11-29T16:13:06Z",
+  "sha": "1211894333b37eb367f896ea7deb810ca58f8d63",
+  "analyzed_at": "2026-12-06T16:10:31Z",
   "workflows": [
     {
       "id": "auto-assign-pr-author.yaml",
@@ -339,7 +339,7 @@
           "id": "build-ui",
           "name": "Build, test & lint UI code",
           "runner": "ubuntu-24.04",
-          "steps_count": 7,
+          "steps_count": 8,
           "needs": [
             "changes"
           ]
@@ -514,8 +514,8 @@
           "message": "Job 'test-e2e' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 748,
-          "end_line": 749,
+          "start_line": 751,
+          "end_line": 752,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -525,8 +525,8 @@
           "message": "Job 'test-e2e' step 11 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 785,
-          "end_line": 786,
+          "start_line": 788,
+          "end_line": 789,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -536,8 +536,8 @@
           "message": "Job 'test-e2e' step 13 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 791,
-          "end_line": 792,
+          "start_line": 794,
+          "end_line": 795,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -647,7 +647,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
           "start_line": 510,
-          "end_line": 553,
+          "end_line": 556,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -657,8 +657,8 @@
           "message": "Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 555,
-          "end_line": 567,
+          "start_line": 558,
+          "end_line": 570,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -668,8 +668,8 @@
           "message": "Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 568,
-          "end_line": 682,
+          "start_line": 571,
+          "end_line": 685,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -679,8 +679,8 @@
           "message": "Job 'test-e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 683,
-          "end_line": 873,
+          "start_line": 686,
+          "end_line": 876,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -690,8 +690,8 @@
           "message": "Job 'test-e2e-composite-result' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 881,
-          "end_line": 921,
+          "start_line": 884,
+          "end_line": 924,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -799,6 +799,107 @@
           "file_source": ".github/workflows/e2e-shard-weights.yaml",
           "start_line": 20,
           "end_line": 131,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "e2e-shuffle.yaml",
+      "path": ".github/workflows/e2e-shuffle.yaml",
+      "name": "E2E shuffle check",
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "seeds",
+          "name": "Pick shuffle seeds",
+          "runner": "ubuntu-24.04",
+          "steps_count": 2,
+          "needs": []
+        },
+        {
+          "id": "shuffle",
+          "name": "e2e shuffled (seed ${{ matrix.seed }})",
+          "runner": "${{ github.repository == 'argoproj/argo-cd' && 'oracle-vm-16cpu-64gb-x86-64' || 'ubuntu-24.04' }}",
+          "steps_count": 22,
+          "needs": [
+            "seeds"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 1,
+        "is_valid_dag": true,
+        "max_depth": 1
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "seeds": 0.0,
+          "shuffle": 0.0
+        },
+        "pagerank": {
+          "seeds": 0.350877,
+          "shuffle": 0.649123
+        },
+        "downstream_impact": {
+          "seeds": [
+            "shuffle"
+          ],
+          "shuffle": []
+        },
+        "critical_nodes": [
+          "shuffle",
+          "seeds"
+        ],
+        "max_blast_radius": 1
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'shuffle' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-shuffle.yaml",
+          "start_line": 123,
+          "end_line": 124,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'shuffle' step 11 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-shuffle.yaml",
+          "start_line": 159,
+          "end_line": 160,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'shuffle' step 13 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-shuffle.yaml",
+          "start_line": 165,
+          "end_line": 166,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'seeds' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/e2e-shuffle.yaml",
+          "start_line": 36,
+          "end_line": 76,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

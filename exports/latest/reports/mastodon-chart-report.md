@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mastodon/chart
 # Repository Architecture Analysis: mastodon/chart
 
 ## Metadata
-- **SHA**: `dc183e27c1c12dda597eef29dd20e82b0ce87549`
+- **SHA**: `8067a090bfc240ef1395b5ab8631362e0ed940ba`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for mastodon/chart
 
 ## Context
 - **Repository**: `mastodon/chart`
-- **SHA**: `dc183e27c1c12dda597eef29dd20e82b0ce87549`
+- **SHA**: `8067a090bfc240ef1395b5ab8631362e0ed940ba`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -127,7 +127,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_dc2d60d6_25c7_4081_a4b8_735be257cebb["dc2d60d6-25c7-4081-a4b8-735be257cebb"]:::atlasCategory
+        mod_3009ec79_e1ab_4d4b_bf89_1a8f0ed5cccd["3009ec79-e1ab-4d4b-bf89-1a8f0ed5cccd"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_chart_yml_lint_templates["test-chart.yml#lint-templates"]:::atlasJob
@@ -138,14 +138,14 @@ flowchart LR
     end
     job_test_chart_yml_lint_templates -->|DEPLOYS_TO| env_kubernetes
     job_test_chart_yml_test_install -->|DEPLOYS_TO| env_kubernetes
-    mod_dc2d60d6_25c7_4081_a4b8_735be257cebb -->|BUILT_BY| job_test_chart_yml_lint_templates
-    mod_dc2d60d6_25c7_4081_a4b8_735be257cebb -->|DEPLOYED_BY| job_test_chart_yml_test_install
+    mod_3009ec79_e1ab_4d4b_bf89_1a8f0ed5cccd -->|BUILT_BY| job_test_chart_yml_lint_templates
+    mod_3009ec79_e1ab_4d4b_bf89_1a8f0ed5cccd -->|DEPLOYED_BY| job_test_chart_yml_test_install
 ```
 
 - `test-chart.yml#lint-templates` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `test-chart.yml#test-install` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `dc2d60d6-25c7-4081-a4b8-735be257cebb` (code_module) --[BUILT_BY]--> `test-chart.yml#lint-templates` (ci_job)
-- `dc2d60d6-25c7-4081-a4b8-735be257cebb` (code_module) --[DEPLOYED_BY]--> `test-chart.yml#test-install` (ci_job)
+- `3009ec79-e1ab-4d4b-bf89-1a8f0ed5cccd` (code_module) --[BUILT_BY]--> `test-chart.yml#lint-templates` (ci_job)
+- `3009ec79-e1ab-4d4b-bf89-1a8f0ed5cccd` (code_module) --[DEPLOYED_BY]--> `test-chart.yml#test-install` (ci_job)
 
 
 ## CI/CD Pipeline Topology

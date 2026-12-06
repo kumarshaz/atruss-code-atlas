@@ -1,18 +1,18 @@
 {
   "repository": "bitwarden/mcp-server",
-  "sha": "5420d90269e455be16804dc77a28288a652e8374",
+  "sha": "8ff3b8336fc9227c166e45d231daca3cc52bba90",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 31,
-    "loc": 14215,
-    "sloc": 11621,
+    "files_analyzed": 35,
+    "loc": 15120,
+    "sloc": 12365,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 6.64,
+    "avg_cyclomatic_complexity": 5.66,
     "max_cyclomatic_complexity": 148,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 5.95,
+    "avg_cognitive_complexity": 4.99,
     "max_cognitive_complexity": 148,
-    "duplication_pct": 92.3,
+    "duplication_pct": 90.89,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -30,9 +30,9 @@
       },
       {
         "file": "src/utils/security.ts",
-        "loc": 370,
-        "cyclomatic": 36,
-        "cognitive": 41
+        "loc": 479,
+        "cyclomatic": 52,
+        "cognitive": 57
       },
       {
         "file": "src/utils/api.ts",
@@ -47,10 +47,10 @@
         "cognitive": 24
       },
       {
-        "file": "src/schemas/cli.ts",
-        "loc": 654,
-        "cyclomatic": 21,
-        "cognitive": 21
+        "file": "src/utils/cli.ts",
+        "loc": 156,
+        "cyclomatic": 15,
+        "cognitive": 23
       },
       {
         "file": "tests/unlock.spec.ts",
@@ -65,22 +65,10 @@
         "cognitive": 14
       },
       {
-        "file": "src/utils/cli.ts",
-        "loc": 89,
-        "cyclomatic": 9,
-        "cognitive": 13
-      },
-      {
         "file": "tests/validation.spec.ts",
         "loc": 171,
         "cyclomatic": 11,
         "cognitive": 10
-      },
-      {
-        "file": "tests/security.spec.ts",
-        "loc": 882,
-        "cyclomatic": 7,
-        "cognitive": 9
       },
       {
         "file": "src/utils/bw-env.ts",
@@ -107,9 +95,15 @@
         "cognitive": 5
       },
       {
+        "file": "tests/workflow.spec.ts",
+        "loc": 149,
+        "cyclomatic": 5,
+        "cognitive": 4
+      },
+      {
         "file": "src/handlers/cli.ts",
-        "loc": 880,
-        "cyclomatic": 137,
+        "loc": 898,
+        "cyclomatic": 140,
         "cognitive": 2
       },
       {
@@ -125,10 +119,34 @@
         "cognitive": 2
       },
       {
+        "file": "tests/positional-ids.spec.ts",
+        "loc": 137,
+        "cyclomatic": 2,
+        "cognitive": 2
+      },
+      {
+        "file": "tests/edit-send.spec.ts",
+        "loc": 103,
+        "cyclomatic": 2,
+        "cognitive": 2
+      },
+      {
         "file": ".jest/setEnvVars.js",
         "loc": 9,
         "cyclomatic": 2,
         "cognitive": 1
+      },
+      {
+        "file": "src/schemas/cli.ts",
+        "loc": 664,
+        "cyclomatic": 21,
+        "cognitive": 0
+      },
+      {
+        "file": "tests/security.spec.ts",
+        "loc": 1115,
+        "cyclomatic": 9,
+        "cognitive": 0
       },
       {
         "file": "tests/utils/validation.spec.ts",
@@ -143,27 +161,9 @@
         "cognitive": 0
       },
       {
-        "file": "src/tools/cli.ts",
-        "loc": 1126,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "src/tools/api.ts",
-        "loc": 839,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "tests/utils/api.spec.ts",
-        "loc": 543,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "tests/utils/cli.spec.ts",
-        "loc": 329,
-        "cyclomatic": 1,
+        "file": "tests/utils/cli-exec.spec.ts",
+        "loc": 75,
+        "cyclomatic": 2,
         "cognitive": 0
       }
     ],
@@ -669,7 +669,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 11,
+    "test_file_count": 15,
     "framework": "TypeScript",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -690,11 +690,7 @@
           "runs-on": "ubuntu-24.04",
           "permissions": {
             "contents": "read",
-            "packages": "write",
             "id-token": "write"
-          },
-          "env": {
-            "_IMAGE_NAME": "ghcr.io/bitwarden/mcp-server"
           },
           "steps": [
             {
@@ -749,6 +745,40 @@
               }
             },
             {
+              "name": "Validate Docker image build",
+              "uses": "docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf",
+              "with": {
+                "file": "Dockerfile",
+                "platforms": "linux/amd64",
+                "push": false,
+                "tags": "mcp-server:validate"
+              }
+            }
+          ]
+        },
+        "publish": {
+          "name": "Publish image",
+          "needs": "build",
+          "if": "${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}",
+          "runs-on": "ubuntu-24.04",
+          "environment": "ghcr-publish",
+          "permissions": {
+            "contents": "read",
+            "packages": "write",
+            "id-token": "write"
+          },
+          "env": {
+            "_IMAGE_NAME": "ghcr.io/bitwarden/mcp-server"
+          },
+          "steps": [
+            {
+              "name": "Check out repo",
+              "uses": "actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0",
+              "with": {
+                "persist-credentials": false
+              }
+            },
+            {
               "name": "Log in to GitHub Container Registry",
               "uses": "docker/login-action@650006c6eb7dba73a995cc03b0b2d7f5ca915bee",
               "with": {
@@ -758,41 +788,30 @@
               }
             },
             {
-              "name": "Generate Docker image tag",
-              "id": "tag",
-              "env": {
-                "EVENT_TYPE": "${{ contains(github.event_name, 'pull_request') && 'pull_request' || '' }}"
-              },
-              "run": "if [[ \"$EVENT_TYPE\" == \"pull_request\" ]]; then\n  IMAGE_TAG=\"pr-${{ github.event.pull_request.number }}\"\nelse\n  IMAGE_TAG=$(echo \"${GITHUB_REF:11}\" | sed \"s#/#-#g\")  # slash safe branch name\n  if [[ \"$IMAGE_TAG\" == \"main\" ]]; then\n    IMAGE_TAG=dev\n  fi\nfi\necho \"image_tag=$IMAGE_TAG\" >> \"$GITHUB_OUTPUT\"\n"
-            },
-            {
               "name": "Generate image tag(s)",
               "id": "image-tags",
               "env": {
-                "IMAGE_TAG": "${{ steps.tag.outputs.image_tag }}",
                 "SHA": "${{ github.sha }}"
               },
-              "run": "TAGS=\"${_IMAGE_NAME}:${IMAGE_TAG}\"\nif [[ \"$IMAGE_TAG\" == \"dev\" ]]; then\n  SHORT_SHA=\"$(git rev-parse --short \"${SHA}\")\"\n  TAGS=\"$TAGS,${_IMAGE_NAME}:${IMAGE_TAG}-${SHORT_SHA}\"\nfi\necho \"tags=$TAGS\" >> \"$GITHUB_OUTPUT\"\n"
+              "run": "SHORT_SHA=\"$(git rev-parse --short \"${SHA}\")\"\necho \"tags=${_IMAGE_NAME}:dev,${_IMAGE_NAME}:dev-${SHORT_SHA}\" >> \"$GITHUB_OUTPUT\"\n"
             },
             {
-              "name": "Build Docker image",
+              "name": "Build and push Docker image",
               "id": "build-docker",
               "uses": "docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf",
               "with": {
                 "file": "Dockerfile",
                 "platforms": "linux/amd64",
-                "push": "${{ github.ref == 'refs/heads/main' }}",
+                "push": true,
                 "tags": "${{ steps.image-tags.outputs.tags }}"
               }
             },
             {
               "name": "Install Cosign",
-              "if": "${{ github.ref == 'refs/heads/main' }}",
               "uses": "sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6"
             },
             {
               "name": "Sign image with Cosign",
-              "if": "${{ github.ref == 'refs/heads/main' }}",
               "env": {
                 "DIGEST": "${{ steps.build-docker.outputs.digest }}",
                 "TAGS": "${{ steps.image-tags.outputs.tags }}"
@@ -807,23 +826,34 @@
           "id": "build",
           "name": "Build",
           "runner": "ubuntu-24.04",
-          "steps_count": 14,
+          "steps_count": 9,
           "needs": [],
           "environment": null
+        },
+        {
+          "id": "publish",
+          "name": "Publish image",
+          "runner": "ubuntu-24.04",
+          "steps_count": 6,
+          "needs": [
+            "build"
+          ],
+          "environment": "ghcr-publish"
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'build' performs deployment without upstream test gates ('needs:' block is empty).",
+        "[HIGH] NO_TEST_GATE: HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[HIGH] UNPINNED_ACTION: Job 'build' step 5 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 10 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -834,7 +864,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 14,
-          "end_line": 129,
+          "end_line": 74,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 76,
+          "end_line": 132,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -844,8 +885,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 58,
-          "end_line": 58,
+          "start_line": 56,
+          "end_line": 56,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -855,20 +896,9 @@
           "message": "Job 'build' step 5 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 51,
-          "end_line": 51,
+          "start_line": 49,
+          "end_line": 49,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'build' step 10 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build.yml",
-          "start_line": 81,
-          "end_line": 91,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -878,25 +908,42 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 14,
-          "end_line": 129,
+          "end_line": 74,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 76,
+          "end_line": 132,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.0
+          "build": 0.0,
+          "publish": 0.0
         },
         "pagerank": {
-          "build": 1.0
+          "build": 0.350877,
+          "publish": 0.649123
         },
         "downstream_impact": {
-          "build": []
+          "build": [
+            "publish"
+          ],
+          "publish": []
         },
         "critical_nodes": [
+          "publish",
           "build"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       }
     },
     {
@@ -1490,31 +1537,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 37.38,
+    "overall_score": 38.56,
     "overall_grade": "F",
-    "technical_debt_score": 62.62,
-    "remediation_hours": 173.12,
+    "technical_debt_score": 61.44,
+    "remediation_hours": 181.04,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 35.44,
+        "score": 39.36,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=6.64, max_cc=148, duplication=92.30%, dead_code=0"
+        "details": "avg_cc=5.66, max_cc=148, duplication=90.89%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=101, secrets=0, pipeline_security_findings=5"
+        "details": "vulnerabilities=114, secrets=0, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 34.15,
+        "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=5.95, max_cognitive=148, fitness_violations=3, oversized_files=9"
+        "details": "avg_cognitive=4.99, max_cognitive=148, fitness_violations=3, oversized_files=6"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1525,17 +1572,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.79,
+        "score": 97.58,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=724, outdated=0, vulnerable=32, has_lockfile=True"
+        "details": "dependencies=724, outdated=0, vulnerable=35, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=7, operational_antipatterns=10, parallel_branches=False"
+        "details": "workflows=7, operational_antipatterns=12, parallel_branches=False"
       }
     }
   },
@@ -2156,6 +2203,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -4005,6 +4053,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -5268,7 +5317,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "debug",
@@ -5717,6 +5770,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -6304,7 +6358,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g"
       ]
     },
     {
@@ -6352,6 +6407,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -9304,7 +9360,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "execa",
@@ -10008,7 +10068,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ]
     },
     {
       "name": "thread-stream",
@@ -10635,7 +10697,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr"
+      ]
     },
     {
       "name": "wsl-utils",
@@ -11151,6 +11215,19 @@
       "line": 661
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 674
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.5",
@@ -11424,6 +11501,19 @@
       "line": 2855
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 2868
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.5",
@@ -11567,6 +11657,45 @@
       "line": 3709
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4227
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4227
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4227
+    },
+    {
       "id": "GHSA-6j4f-fj2g-mc7p",
       "package": "brace-expansion",
       "purl": "pkg:npm/brace-expansion@5.0.7",
@@ -11630,6 +11759,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 4617
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4661
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -11814,6 +11956,19 @@
       "line": 5238
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@10.5.0",
+      "installed_version": "10.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 5238
+    },
+    {
       "id": "GHSA-3jxr-9vmj-r5cp",
       "package": "brace-expansion",
       "purl": "pkg:npm/brace-expansion@2.1.1",
@@ -11890,6 +12045,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 5273
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 5283
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -12178,6 +12346,45 @@
       "line": 7995
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 8442
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 8442
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@6.0.6",
+      "installed_version": "6.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 8442
+    },
+    {
       "id": "GHSA-68fv-2mgg-jv7q",
       "package": "source-map-js",
       "purl": "pkg:npm/source-map-js@1.2.1",
@@ -12189,6 +12396,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 8727
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@7.2.3",
+      "installed_version": "7.2.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 9099
     },
     {
       "id": "GHSA-2m5v-pch6-74hx",
@@ -12373,6 +12593,19 @@
       "line": 9548
     },
     {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.21.0",
+      "installed_version": "8.21.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 9833
+    },
+    {
       "id": "GHSA-mrhx-c7xc-m3w5",
       "package": "zod",
       "purl": "pkg:npm/zod@4.4.3",
@@ -12405,7 +12638,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (92.3) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.89) exceeds policy threshold (15.0).",
       "source_component": "tests/cli-commands.spec.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -12443,6 +12676,13 @@
   ],
   "code_to_cloud_edges": [
     {
+      "source": "build.yml#publish",
+      "source_type": "ci_job",
+      "target": "ghcr-publish",
+      "target_type": "environment",
+      "relationship": "DEPLOYS_TO"
+    },
+    {
       "source": "publish.yml#trigger",
       "source_type": "ci_job",
       "target": "mcp-server-publish",
@@ -12457,56 +12697,63 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "62083fff-5613-462d-bc87-ef29a21ab078",
+      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
       "source_type": "code_module",
       "target": "build.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "62083fff-5613-462d-bc87-ef29a21ab078",
+      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
       "source_type": "code_module",
       "target": "respond.yml#respond",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "62083fff-5613-462d-bc87-ef29a21ab078",
+      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
       "source_type": "code_module",
       "target": "review-code.yml#review",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "62083fff-5613-462d-bc87-ef29a21ab078",
+      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
       "source_type": "code_module",
       "target": "test.yml#testing",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "62083fff-5613-462d-bc87-ef29a21ab078",
+      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
+      "source_type": "code_module",
+      "target": "build.yml#publish",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
       "source_type": "code_module",
       "target": "publish-npm.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "62083fff-5613-462d-bc87-ef29a21ab078",
+      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
       "source_type": "code_module",
       "target": "publish.yml#trigger",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "62083fff-5613-462d-bc87-ef29a21ab078",
+      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
       "source_type": "code_module",
       "target": "release.yml#trigger",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "62083fff-5613-462d-bc87-ef29a21ab078",
+      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
@@ -12516,6 +12763,13 @@
       "source": "Dockerfile",
       "source_type": "container",
       "target": "build.yml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "Dockerfile",
+      "source_type": "container",
+      "target": "build.yml#publish",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },

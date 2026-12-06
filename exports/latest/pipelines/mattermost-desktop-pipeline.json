@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "desktop",
-  "sha": "55f90bf85a7ea92ca579083503b0bbee9896a5df",
-  "analyzed_at": "2026-11-29T16:13:08Z",
+  "sha": "5e21049ca826972a2a97a2729368811d4e7d4954",
+  "analyzed_at": "2026-12-06T16:10:32Z",
   "workflows": [
     {
       "id": "build-for-pr.yml",
@@ -39,7 +39,7 @@
           "id": "build-mac-for-pr",
           "name": "build-mac-for-pr",
           "runner": "macos-15",
-          "steps_count": 6,
+          "steps_count": 5,
           "needs": []
         }
       ],
@@ -87,8 +87,8 @@
           "message": "Potential hardcoded credential in job 'build-mac-for-pr' step env 'APPLE_API_KEY'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-for-pr.yml",
-          "start_line": 165,
-          "end_line": 165,
+          "start_line": 159,
+          "end_line": 159,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -143,7 +143,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-for-pr.yml",
           "start_line": 131,
-          "end_line": 182,
+          "end_line": 176,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1980,7 +1980,7 @@
           "id": "build-mac-installer",
           "name": "build-mac-installer",
           "runner": "macos-15",
-          "steps_count": 7,
+          "steps_count": 6,
           "needs": [
             "mac-app-store-preflight"
           ]
@@ -2071,8 +2071,8 @@
           "message": "HIGH: Job 'upload-to-s3' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 203,
-          "end_line": 267,
+          "start_line": 197,
+          "end_line": 261,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2082,8 +2082,8 @@
           "message": "Potential hardcoded credential in job 'build-mac-installer' step env 'APPLE_API_KEY'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 183,
-          "end_line": 183,
+          "start_line": 177,
+          "end_line": 177,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -2127,7 +2127,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
           "start_line": 149,
-          "end_line": 201,
+          "end_line": 195,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -2137,8 +2137,8 @@
           "message": "Job 'share-links-to-channel' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 268,
-          "end_line": 280,
+          "start_line": 262,
+          "end_line": 274,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -2182,7 +2182,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
           "start_line": 149,
-          "end_line": 201,
+          "end_line": 195,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2192,8 +2192,8 @@
           "message": "Job 'upload-to-s3' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 203,
-          "end_line": 267,
+          "start_line": 197,
+          "end_line": 261,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2203,8 +2203,8 @@
           "message": "Job 'share-links-to-channel' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-main.yml",
-          "start_line": 268,
-          "end_line": 280,
+          "start_line": 262,
+          "end_line": 274,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2262,7 +2262,7 @@
           "id": "build-mac-installer",
           "name": "build-mac-installer",
           "runner": "macos-15",
-          "steps_count": 7,
+          "steps_count": 6,
           "needs": []
         },
         {
@@ -2318,8 +2318,8 @@
           "message": "HIGH: Job 'upload-to-s3-daily' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-rainforest.yml",
-          "start_line": 124,
-          "end_line": 155,
+          "start_line": 118,
+          "end_line": 149,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2329,8 +2329,8 @@
           "message": "Potential hardcoded credential in job 'build-mac-installer' step env 'APPLE_API_KEY'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-rainforest.yml",
-          "start_line": 104,
-          "end_line": 104,
+          "start_line": 98,
+          "end_line": 98,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -2363,7 +2363,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-rainforest.yml",
           "start_line": 72,
-          "end_line": 122,
+          "end_line": 116,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2373,8 +2373,8 @@
           "message": "Job 'upload-to-s3-daily' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-rainforest.yml",
-          "start_line": 124,
-          "end_line": 155,
+          "start_line": 118,
+          "end_line": 149,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2406,8 +2406,8 @@
           "message": "Job 'upload-to-s3-daily' step 2 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-rainforest.yml",
-          "start_line": 135,
-          "end_line": 135,
+          "start_line": 129,
+          "end_line": 129,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         }
       ]
@@ -2607,7 +2607,7 @@
           "id": "build-mac-installer",
           "name": "build-mac-installer",
           "runner": "macos-15",
-          "steps_count": 8,
+          "steps_count": 7,
           "needs": [
             "begin-notification"
           ]
@@ -2720,8 +2720,8 @@
           "message": "HIGH: Job 'upload-to-s3' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 174,
-          "end_line": 205,
+          "start_line": 168,
+          "end_line": 199,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2731,8 +2731,8 @@
           "message": "HIGH: Job 'github-release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 207,
-          "end_line": 236,
+          "start_line": 201,
+          "end_line": 230,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2742,8 +2742,8 @@
           "message": "Potential hardcoded credential in job 'build-mac-installer' step env 'APPLE_API_KEY'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 154,
-          "end_line": 154,
+          "start_line": 148,
+          "end_line": 148,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -2787,7 +2787,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 120,
-          "end_line": 172,
+          "end_line": 166,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -2797,8 +2797,8 @@
           "message": "Job 'github-release' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 207,
-          "end_line": 236,
+          "start_line": 201,
+          "end_line": 230,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -2808,8 +2808,8 @@
           "message": "Job 'end-notification' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 237,
-          "end_line": 261,
+          "start_line": 231,
+          "end_line": 255,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -2853,7 +2853,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 120,
-          "end_line": 172,
+          "end_line": 166,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2863,8 +2863,8 @@
           "message": "Job 'upload-to-s3' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 174,
-          "end_line": 205,
+          "start_line": 168,
+          "end_line": 199,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2874,8 +2874,8 @@
           "message": "Job 'github-release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 207,
-          "end_line": 236,
+          "start_line": 201,
+          "end_line": 230,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2885,8 +2885,8 @@
           "message": "Job 'end-notification' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 237,
-          "end_line": 261,
+          "start_line": 231,
+          "end_line": 255,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {

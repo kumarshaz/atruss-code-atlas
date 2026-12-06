@@ -1,8 +1,8 @@
 {
   "org": "owncloud",
   "repository": "ocis",
-  "sha": "b50e131288b70ad0ed9fa466685843f2550f594a",
-  "analyzed_at": "2026-11-29T16:13:06Z",
+  "sha": "9c5883579e25cfe55b76a5be48c21066652f5acd",
+  "analyzed_at": "2026-12-06T16:10:31Z",
   "workflows": [
     {
       "id": "acceptance-tests.yml",
@@ -17,14 +17,14 @@
           "id": "detect-changes",
           "name": "detect-changes",
           "runner": "ubuntu-latest",
-          "steps_count": 2,
+          "steps_count": 3,
           "needs": []
         },
         {
           "id": "build-and-test",
           "name": "build-and-test",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 11,
           "needs": [
             "detect-changes"
           ]
@@ -33,7 +33,7 @@
           "id": "local-api-tests",
           "name": "${{ matrix.suite }}",
           "runner": "ubuntu-latest",
-          "steps_count": 12,
+          "steps_count": 13,
           "needs": [
             "build-and-test"
           ]
@@ -42,7 +42,7 @@
           "id": "cli-tests",
           "name": "${{ matrix.suite }}",
           "runner": "ubuntu-latest",
-          "steps_count": 7,
+          "steps_count": 8,
           "needs": [
             "build-and-test"
           ]
@@ -51,7 +51,7 @@
           "id": "ldap-pool-tests",
           "name": "ldapPool-${{ matrix.suite }}",
           "runner": "ubuntu-latest",
-          "steps_count": 7,
+          "steps_count": 8,
           "needs": [
             "build-and-test"
           ]
@@ -60,7 +60,7 @@
           "id": "core-api-tests",
           "name": "${{ matrix.suite }}",
           "runner": "ubuntu-latest",
-          "steps_count": 12,
+          "steps_count": 13,
           "needs": [
             "build-and-test"
           ]
@@ -69,7 +69,7 @@
           "id": "e2e-tests",
           "name": "e2e-${{ matrix.suite }}",
           "runner": "ubuntu-latest",
-          "steps_count": 16,
+          "steps_count": 18,
           "needs": [
             "build-and-test"
           ]
@@ -78,7 +78,7 @@
           "id": "litmus",
           "name": "litmus",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [
             "build-and-test"
           ]
@@ -87,7 +87,7 @@
           "id": "cs3api",
           "name": "cs3api",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [
             "build-and-test"
           ]
@@ -96,7 +96,7 @@
           "id": "wopi-builtin",
           "name": "wopi-builtin",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [
             "build-and-test"
           ]
@@ -105,7 +105,7 @@
           "id": "wopi-cs3",
           "name": "wopi-cs3",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [
             "build-and-test"
           ]
@@ -114,7 +114,7 @@
           "id": "external-ldap-tests",
           "name": "external-ldap-smoke",
           "runner": "ubuntu-latest",
-          "steps_count": 7,
+          "steps_count": 8,
           "needs": [
             "build-and-test"
           ]
@@ -123,7 +123,7 @@
           "id": "external-ldap-distributed-tests",
           "name": "external-ldap-distributed-smoke",
           "runner": "ubuntu-latest",
-          "steps_count": 7,
+          "steps_count": 8,
           "needs": [
             "build-and-test"
           ]
@@ -132,7 +132,7 @@
           "id": "nats-jwt-tests",
           "name": "natsJwt-${{ matrix.name }}-${{ matrix.creds }}",
           "runner": "ubuntu-latest",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": [
             "build-and-test"
           ]
@@ -141,7 +141,7 @@
           "id": "nats-jwt-startup-check",
           "name": "natsJwt-startup-check",
           "runner": "ubuntu-latest",
-          "steps_count": 7,
+          "steps_count": 8,
           "needs": [
             "build-and-test"
           ]
@@ -163,7 +163,7 @@
           "id": "all-acceptance-tests",
           "name": "all-acceptance-tests",
           "runner": "ubuntu-latest",
-          "steps_count": 1,
+          "steps_count": 2,
           "needs": [
             "detect-changes",
             "build-and-test",
@@ -334,6 +334,182 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build-and-test' step 4 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 89,
+          "end_line": 89,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build-and-test' step 6 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 100,
+          "end_line": 100,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'local-api-tests' step 5 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 308,
+          "end_line": 308,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'cli-tests' step 3 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 404,
+          "end_line": 404,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'ldap-pool-tests' step 3 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 467,
+          "end_line": 467,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'core-api-tests' step 5 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 562,
+          "end_line": 562,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'e2e-tests' step 3 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 687,
+          "end_line": 687,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'e2e-tests' step 5 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 694,
+          "end_line": 694,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'litmus' step 2 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 872,
+          "end_line": 872,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'cs3api' step 2 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 912,
+          "end_line": 912,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'wopi-builtin' step 2 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 952,
+          "end_line": 952,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'wopi-cs3' step 2 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 992,
+          "end_line": 992,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'external-ldap-tests' step 4 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 1040,
+          "end_line": 1040,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'external-ldap-distributed-tests' step 4 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 1090,
+          "end_line": 1090,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'nats-jwt-tests' step 4 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 1159,
+          "end_line": 1159,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'nats-jwt-startup-check' step 4 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/acceptance-tests.yml",
+          "start_line": 1237,
+          "end_line": 1237,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
@@ -341,7 +517,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/acceptance-tests.yml",
           "start_line": 33,
-          "end_line": 61,
+          "end_line": 63,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -351,8 +527,8 @@
           "message": "Job 'local-api-tests' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/acceptance-tests.yml",
-          "start_line": 308,
-          "end_line": 308,
+          "start_line": 330,
+          "end_line": 330,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -362,8 +538,8 @@
           "message": "Job 'core-api-tests' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/acceptance-tests.yml",
-          "start_line": 523,
-          "end_line": 523,
+          "start_line": 584,
+          "end_line": 584,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -373,8 +549,8 @@
           "message": "Job 'nats-jwt-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/acceptance-tests.yml",
-          "start_line": 951,
-          "end_line": 1027,
+          "start_line": 1124,
+          "end_line": 1216,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -384,8 +560,8 @@
           "message": "Job 'nats-jwt-startup-check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/acceptance-tests.yml",
-          "start_line": 1031,
-          "end_line": 1061,
+          "start_line": 1219,
+          "end_line": 1265,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -395,8 +571,8 @@
           "message": "Job 'acceptance-coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/acceptance-tests.yml",
-          "start_line": 1063,
-          "end_line": 1105,
+          "start_line": 1266,
+          "end_line": 1308,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -817,6 +993,15 @@
           ]
         },
         {
+          "id": "generate-sbom",
+          "name": "generate-sbom",
+          "runner": "ubuntu-latest",
+          "steps_count": 6,
+          "needs": [
+            "determine-release-type"
+          ]
+        },
+        {
           "id": "generate-changelog",
           "name": "generate-changelog",
           "runner": "ubuntu-latest",
@@ -829,11 +1014,12 @@
           "id": "create-github-release",
           "name": "create-github-release",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [
             "determine-release-type",
             "build-binaries",
             "license-check",
+            "generate-sbom",
             "generate-changelog",
             "security-scan-trivy"
           ]
@@ -842,21 +1028,22 @@
           "id": "audit-release",
           "name": "audit-release",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [
             "determine-release-type",
             "generate-code",
             "build-binaries",
             "security-scan-trivy",
             "license-check",
+            "generate-sbom",
             "generate-changelog",
             "create-github-release"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 8,
-        "edge_count": 18,
+        "node_count": 9,
+        "edge_count": 21,
         "is_valid_dag": true,
         "max_depth": 4
       },
@@ -864,23 +1051,25 @@
       "blast_radius": {
         "betweenness_centrality": {
           "audit-release": 0.0,
-          "build-binaries": 0.011905,
+          "build-binaries": 0.008929,
           "create-github-release": 0.0,
           "determine-release-type": 0.0,
           "generate-changelog": 0.0,
           "generate-code": 0.0,
-          "license-check": 0.011905,
+          "generate-sbom": 0.0,
+          "license-check": 0.008929,
           "security-scan-trivy": 0.0
         },
         "pagerank": {
-          "audit-release": 0.379313,
-          "build-binaries": 0.086519,
-          "create-github-release": 0.194709,
-          "determine-release-type": 0.059052,
-          "generate-changelog": 0.067418,
-          "generate-code": 0.067418,
-          "license-check": 0.086519,
-          "security-scan-trivy": 0.059052
+          "audit-release": 0.375843,
+          "build-binaries": 0.075071,
+          "create-github-release": 0.194199,
+          "determine-release-type": 0.052163,
+          "generate-changelog": 0.058497,
+          "generate-code": 0.058497,
+          "generate-sbom": 0.058497,
+          "license-check": 0.075071,
+          "security-scan-trivy": 0.052163
         },
         "downstream_impact": {
           "audit-release": [],
@@ -897,6 +1086,7 @@
             "create-github-release",
             "generate-changelog",
             "generate-code",
+            "generate-sbom",
             "license-check"
           ],
           "generate-changelog": [
@@ -908,6 +1098,10 @@
             "build-binaries",
             "create-github-release",
             "license-check"
+          ],
+          "generate-sbom": [
+            "audit-release",
+            "create-github-release"
           ],
           "license-check": [
             "audit-release",
@@ -925,10 +1119,11 @@
           "license-check",
           "generate-code",
           "generate-changelog",
+          "generate-sbom",
           "determine-release-type",
           "security-scan-trivy"
         ],
-        "max_blast_radius": 6
+        "max_blast_radius": 7
       },
       "anti_patterns": [
         {

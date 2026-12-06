@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "files_mindmap",
-  "sha": "cc3249299f622c429eb2bb18f12834ff3d97db60",
-  "analyzed_at": "2026-11-29T16:13:10Z",
+  "sha": "d793ff08b83fd884c3b8672d624e8bd0492713bf",
+  "analyzed_at": "2026-12-06T16:10:34Z",
   "workflows": [
     {
       "id": "ai-policy.yml",
@@ -584,6 +584,69 @@
           "file_source": ".github/workflows/release-relay.yml",
           "start_line": 19,
           "end_line": 38,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "sync-workflow-templates.yml",
+      "path": ".github/workflows/sync-workflow-templates.yml",
+      "name": "Update workflows",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "dispatch",
+          "name": "Update workflows in ${{ matrix.branches }}",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
+          "steps_count": 6,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "dispatch": 0.0
+        },
+        "pagerank": {
+          "dispatch": 1.0
+        },
+        "downstream_impact": {
+          "dispatch": []
+        },
+        "critical_nodes": [
+          "dispatch"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'dispatch' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sync-workflow-templates.yml",
+          "start_line": 81,
+          "end_line": 143,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'dispatch' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sync-workflow-templates.yml",
+          "start_line": 19,
+          "end_line": 163,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

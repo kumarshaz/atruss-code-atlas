@@ -891,7 +891,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (82.18) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (82.38) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -917,7 +917,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (969.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (1004.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -1610,6 +1610,33 @@
               "physicalLocation": {
                 "artifactLocation": {
                   "uri": "posthog/src/test/resources/json/basic-remote-config-with-event-triggers.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "endLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "PostHog/posthog-android",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.07 > 4.5) detected. Snippet: \"token\": \"phc_***REDACTED***\","
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "posthog/src/test/resources/json/basic-remote-config-with-masking.json",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for calcom/sans
 # Repository Architecture Analysis: calcom/sans
 
 ## Metadata
-- **SHA**: `7529124c86c5f94f57f95455b87f5104fc2295c2`
+- **SHA**: `5f316830c1292e726ed2d619621091bd174ea406`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics

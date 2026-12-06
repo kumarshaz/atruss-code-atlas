@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for home-assistant/android
 # Repository Architecture Analysis: home-assistant/android
 
 ## Metadata
-- **SHA**: `1c209fd329427c9b8b84feff06cad9f732cb83ed`
+- **SHA**: `f0e71ae4e8d675ba8e4bcffa48b8d65c7e5eb2cc`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.62
-- **avg_cyclomatic_complexity**: 11.79
+- **avg_cognitive_complexity**: 6.64
+- **avg_cyclomatic_complexity**: 11.8
 - **component_count**: 1
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 85.7
+- **duplication_pct**: 85.6
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1358
+- **files_analyzed**: 1369
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 201614
+- **loc**: 204732
 - **max_cognitive_complexity**: 568
 - **max_cyclomatic_complexity**: 373
-- **sloc**: 161624
-- **test_file_count**: 302
+- **sloc**: 164066
+- **test_file_count**: 307
 
 # Architecture: home-assistant/android
 
 ## Context
 - **Repository**: `home-assistant/android`
-- **SHA**: `1c209fd329427c9b8b84feff06cad9f732cb83ed`
+- **SHA**: `f0e71ae4e8d675ba8e4bcffa48b8d65c7e5eb2cc`
 - **Ecosystem**: Java
 - **Framework**: Unknown
 
@@ -57,22 +57,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (34.32/100)
-- **Technical Debt Score**: 65.68
-- **Estimated Remediation Effort**: 172.56h
+- **Overall Grade**: `F` (34.31/100)
+- **Technical Debt Score**: 65.69
+- **Estimated Remediation Effort**: 172.54h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 20.00 | 0.20 | avg_cc=11.79, max_cc=373, duplication=85.70%, dead_code=0 |
+| Code Quality | `F` | 20.00 | 0.20 | avg_cc=11.80, max_cc=373, duplication=85.60%, dead_code=0 |
 | Dependency Health | `A` | 100.00 | 0.15 | dependencies=2, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 32.14 | 0.15 | avg_cognitive=6.62, max_cognitive=568, fitness_violations=3, oversized_files=15 |
+| Maintainability | `F` | 32.08 | 0.15 | avg_cognitive=6.64, max_cognitive=568, fitness_violations=3, oversized_files=15 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=12, operational_antipatterns=39, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=50 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.7) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.6) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (568.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (373.0) exceeds policy threshold (20.0).
 

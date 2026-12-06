@@ -187,15 +187,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_cbd757fd_867c_42fc_a2c3_0b8bdd14c1b3["cbd757fd-867c-42fc-a2c3-0b8bdd14c1b3"]:::atlasCategory
+        mod_e4a11bfd_850d_4114_bb30_fb782310c3b1["e4a11bfd-850d-4114-bb30-fb782310c3b1"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_gempush_yml_build["gempush.yml#build"]:::atlasJob
     end
-    mod_cbd757fd_867c_42fc_a2c3_0b8bdd14c1b3 -->|DEPLOYED_BY| job_gempush_yml_build
+    mod_e4a11bfd_850d_4114_bb30_fb782310c3b1 -->|DEPLOYED_BY| job_gempush_yml_build
 ```
 
-- `cbd757fd-867c-42fc-a2c3-0b8bdd14c1b3` (code_module) --[DEPLOYED_BY]--> `gempush.yml#build` (ci_job)
+- `e4a11bfd-850d-4114-bb30-fb782310c3b1` (code_module) --[DEPLOYED_BY]--> `gempush.yml#build` (ci_job)
 
 
 ## CI/CD Pipeline Topology

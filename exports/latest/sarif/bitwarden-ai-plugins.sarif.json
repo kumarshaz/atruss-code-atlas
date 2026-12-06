@@ -26,6 +26,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-002",
+              "name": "NO_CACHE",
+              "shortDescription": {
+                "text": "Workflow installs dependencies without caching configured."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+              }
+            },
+            {
               "id": "ATRUSS-PIPE-009",
               "name": "TEMPLATE_INJECTION",
               "shortDescription": {
@@ -102,10 +121,26 @@
               }
             },
             {
-              "id": "GHSA-3g3m-2fjr-6pw4",
-              "name": "VULNERABILITY_GHSA-3g3m-2fjr-6pw4",
+              "id": "GHSA-c6wh-w8c3-cv3g",
+              "name": "VULNERABILITY_GHSA-c6wh-w8c3-cv3g",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-3g3m-2fjr-6pw4 affecting glob."
+                "text": "Known vulnerability GHSA-c6wh-w8c3-cv3g affecting glob."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-c859-jr93-m5j4",
+              "name": "VULNERABILITY_GHSA-c859-jr93-m5j4",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-c859-jr93-m5j4 affecting minimatch."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -122,6 +157,22 @@
               "name": "VULNERABILITY_GHSA-g3hv-75wg-m249",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-g3hv-75wg-m249 affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-qxr8-q827-836c",
+              "name": "VULNERABILITY_GHSA-qxr8-q827-836c",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-qxr8-q827-836c affecting glob."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -327,10 +378,64 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'testing' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/plugin-mod-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 77
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "bitwarden/ai-plugins",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-002",
+          "level": "warning",
+          "message": {
+            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/plugin-mod-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "endLine": 51
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "bitwarden/ai-plugins",
+            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (86.12) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (85.02) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -405,10 +510,10 @@
           }
         },
         {
-          "ruleId": "GHSA-3g3m-2fjr-6pw4",
+          "ruleId": "GHSA-c6wh-w8c3-cv3g",
           "level": "warning",
           "message": {
-            "text": "[GHSA-3g3m-2fjr-6pw4] glob 13.0.6: Vulnerable package glob"
+            "text": "[GHSA-c6wh-w8c3-cv3g] glob 13.0.7: Vulnerable package glob"
           },
           "locations": [
             {
@@ -420,6 +525,58 @@
                 "region": {
                   "startLine": 92,
                   "endLine": 92
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "bitwarden/ai-plugins"
+          }
+        },
+        {
+          "ruleId": "GHSA-qxr8-q827-836c",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-qxr8-q827-836c] glob 13.0.7: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 92,
+                  "endLine": 92
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "bitwarden/ai-plugins"
+          }
+        },
+        {
+          "ruleId": "GHSA-c859-jr93-m5j4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c859-jr93-m5j4] minimatch 10.2.6: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 156,
+                  "endLine": 156
                 }
               }
             }

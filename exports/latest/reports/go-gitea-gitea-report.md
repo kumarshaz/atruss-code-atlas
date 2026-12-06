@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for go-gitea/gitea
 # Repository Architecture Analysis: go-gitea/gitea
 
 ## Metadata
-- **SHA**: `439598a5d2ee12ef4da4dad45f237343cee434c3`
+- **SHA**: `b9117309da1ed8067f2800fdd13ff34862a6f84e`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for go-gitea/gitea
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 3222
+- **files_analyzed**: 3228
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 512156
+- **loc**: 512902
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 397336
-- **test_file_count**: 2042
+- **sloc**: 398025
+- **test_file_count**: 2045
 
 # Architecture: go-gitea/gitea
 
 ## Context
 - **Repository**: `go-gitea/gitea`
-- **SHA**: `439598a5d2ee12ef4da4dad45f237343cee434c3`
+- **SHA**: `b9117309da1ed8067f2800fdd13ff34862a6f84e`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -50,23 +50,23 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["go-gitea/gitea (250 components)"]):::atlasRoot
-    subgraph sg_dir_0_modelmigration["modelmigration (191)"]
+    subgraph sg_dir_0_modelmigration["modelmigration (190)"]
       direction TB
-      dir_0_modelmigration["modelmigration (191)"]:::atlasCategory
+      dir_0_modelmigration["modelmigration (190)"]:::atlasCategory
       sub_0_0_v1_16["v1_16 (27)"]:::atlasWorkflow
       dir_0_modelmigration --> sub_0_0_v1_16
       sub_0_1_v1_14["v1_14 (26)"]:::atlasWorkflow
       dir_0_modelmigration --> sub_0_1_v1_14
       sub_0_2_v1_12["v1_12 (23)"]:::atlasWorkflow
       dir_0_modelmigration --> sub_0_2_v1_12
-      sub_0_more["+11 more submodules (115)"]:::atlasMore
+      sub_0_more["+11 more submodules (114)"]:::atlasMore
       dir_0_modelmigration --> sub_0_more
     end
     repo_root --> dir_0_modelmigration
-    subgraph sg_dir_1_cmd["cmd (57)"]
+    subgraph sg_dir_1_cmd["cmd (58)"]
       direction TB
-      dir_1_cmd["cmd (57)"]:::atlasCategory
-      sub_1_0__module_root_["(module root) (56)"]:::atlasWorkflow
+      dir_1_cmd["cmd (58)"]:::atlasCategory
+      sub_1_0__module_root_["(module root) (57)"]:::atlasWorkflow
       dir_1_cmd --> sub_1_0__module_root_
       sub_1_1_cmdtest["cmdtest (1)"]:::atlasWorkflow
       dir_1_cmd --> sub_1_1_cmdtest
@@ -80,8 +80,8 @@ graph TD;
 
 Showing top 60 representative components out of 250 across 3 module group(s):
 
-- **Module `modelmigration`** (191 components — module: 191)
-- **Module `cmd`** (57 components — module: 57)
+- **Module `modelmigration`** (190 components — module: 190)
+- **Module `cmd`** (58 components — module: 58)
 - **Module `(root)`** (2 components — module: 2)
 
 - **actions** (`cmd/actions.go`): module
@@ -154,7 +154,7 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 100.00 | 0.15 | dependencies=332, outdated=0, vulnerable=0, has_lockfile=True |
+| Dependency Health | `A` | 100.00 | 0.15 | dependencies=335, outdated=0, vulnerable=0, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=18, operational_antipatterns=32, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=10, pipeline_security_findings=0 |
@@ -162,12 +162,12 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 332 | **Vulnerabilities**: 0 | **Secrets**: 10
+- **Dependencies Parsed**: 335 | **Vulnerabilities**: 0 | **Secrets**: 10
 
 ### Secret Findings (Redacted)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `models/asymkey/ssh_key_test.go:125` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `models/asymkey/ssh_key_test.go:167` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `models/asymkey/ssh_key_test.go:210` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `models/asymkey/ssh_key_test.go:129` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `models/asymkey/ssh_key_test.go:171` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `models/asymkey/ssh_key_test.go:214` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/action_runner_token.yml:3` (`token: xeiW***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/action_runner_token.yml:12` (`token: vohJ***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `models/fixtures/action_runner_token.yml:21` (`token: gjIt***REDACTED***`)
@@ -181,13 +181,13 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 - `djlint` `1.54.0` (PyPI, `uv.lock`)
 - `yamllint` `1.38.0` (PyPI, `pyproject.toml`)
 - `yamllint` `1.38.0` (PyPI, `uv.lock`)
-- `zizmor` `1.32.0` (PyPI, `pyproject.toml`)
-- `zizmor` `1.32.0` (PyPI, `uv.lock`)
+- `zizmor` `1.33.1` (PyPI, `pyproject.toml`)
+- `zizmor` `1.33.1` (PyPI, `uv.lock`)
 - `connectrpc.com/connect/v2` `2.0.2` (golang, `go.mod`)
 - `gitea.com/lunny/dingtalk_webhook` `0.0.0-20171025031554-e3534c89ef96` (golang, `go.mod`)
 - `gitea.com/lunny/levelqueue` `0.5.1` (golang, `go.mod`)
-- `gitea.dev/actionslib` `1.7.0` (golang, `go.mod`)
-- `gitea.dev/sdk` `1.5.1` (golang, `go.mod`)
+- `gitea.dev/actionslib` `1.7.2` (golang, `go.mod`)
+- `gitea.dev/sdk` `1.5.2` (golang, `go.mod`)
 - `github.com/42wim/httpsig` `1.3.0` (golang, `go.mod`)
 - `github.com/42wim/sshsig` `0.0.0-20260317195500-b9f38cf0d432` (golang, `go.mod`)
 - `github.com/Azure/go-ntlmssp` `0.1.1` (golang, `go.mod`)
@@ -195,19 +195,19 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 - `github.com/ProtonMail/go-crypto` `1.5.2` (golang, `go.mod`)
 - `github.com/PuerkitoBio/goquery` `1.14.0` (golang, `go.mod`)
 - `github.com/SaveTheRbtz/zstd-seekable-format-go/pkg` `0.10.0` (golang, `go.mod`)
-- `github.com/alecthomas/chroma/v2` `2.27.0` (golang, `go.mod`)
-- `github.com/blevesearch/bleve/v2` `2.6.3` (golang, `go.mod`)
+- `github.com/alecthomas/chroma/v3` `3.1.0` (golang, `go.mod`)
+- `github.com/blevesearch/bleve/v2` `2.6.4` (golang, `go.mod`)
 - `github.com/bohde/codel` `0.2.0` (golang, `go.mod`)
 - `github.com/bradfitz/gomemcache` `0.0.0-20260422231931-4d751bb6e37c` (golang, `go.mod`)
 - `github.com/buildkite/terminal-to-html/v3` `3.17.3` (golang, `go.mod`)
 - `github.com/caddyserver/certmagic` `0.25.6` (golang, `go.mod`)
 - `github.com/charmbracelet/git-lfs-transfer` `0.1.1-0.20260812203852-971c0284dc33` (golang, `go.mod`)
 - `github.com/coder/websocket` `1.8.15` (golang, `go.mod`)
-- `github.com/dlclark/regexp2/v2` `2.13.1` (golang, `go.mod`)
+- `github.com/dlclark/regexp2/v2` `2.13.2` (golang, `go.mod`)
 - `github.com/dsnet/compress` `0.0.2-0.20230904184137-39efe44ab707` (golang, `go.mod`)
 - `github.com/dustin/go-humanize` `1.1.0` (golang, `go.mod`)
 - `github.com/editorconfig/editorconfig-core-go/v2` `2.6.5` (golang, `go.mod`)
-- ... (+302 more dependencies)
+- ... (+305 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -219,7 +219,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b["994c98ab-ba1b-4c64-b166-6f84c5d10f3b"]:::atlasCategory
+        mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed["8e1942e5-90dc-4ff9-a489-95e5cf5311ed"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -274,48 +274,48 @@ flowchart LR
     job_release_create_tag_yml_tag -->|DEPLOYS_TO| env_release_signing
     job_release_nightly_yml_nightly_binary -->|DEPLOYS_TO| env_aws
     job_release_tag_version_yml_binary -->|DEPLOYS_TO| env_aws
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_cache_prune_yml_prune
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_cache_seeder_yml_frontend
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_cache_seeder_yml_gobuild
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_cache_seeder_yml_lint
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_cache_seeder_yml_prune
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_cache_seeder_yml_python
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_cron_licenses_yml_cron_licenses
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_cron_renovate_yml_cron_renovate
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_cron_translations_yml_crowdin_pull
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_files_changed_yml_detect
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_giteabot_backport_yml_giteabot
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_giteabot_review_yml_relay
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_giteabot_yml_giteabot
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_merge_group_yml_lgtm
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_compliance_yml_backend
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_compliance_yml_checks_backend
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_compliance_yml_files_changed
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_compliance_yml_frontend
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_compliance_yml_lint_backend
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_compliance_yml_lint_on_demand
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_db_tests_yml_files_changed
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_db_tests_yml_test_mssql
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_db_tests_yml_test_mysql
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_db_tests_yml_test_pgsql_shard_1
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_db_tests_yml_test_pgsql_shard_2
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_db_tests_yml_test_sqlite
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_db_tests_yml_test_unit
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_docker_dryrun_yml_container
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_docker_dryrun_yml_files_changed
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_e2e_tests_yml_files_changed
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_e2e_tests_yml_test_e2e
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_labeler_yml_labeler
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_pull_labeler_yml_pr_title
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_release_nightly_yml_branches
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_release_nightly_yml_nightly_container
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_release_nightly_yml_nightly_snap
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|BUILT_BY| job_release_tag_version_yml_container
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|DEPLOYED_BY| job_release_create_tag_yml_tag
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|DEPLOYED_BY| job_release_nightly_yml_nightly_binary
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|DEPLOYED_BY| job_release_tag_version_yml_binary
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|PACKAGED_BY| art_Dockerfile
-    mod_994c98ab_ba1b_4c64_b166_6f84c5d10f3b -->|PACKAGED_BY| art_Dockerfile_rootless
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_cache_prune_yml_prune
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_cache_seeder_yml_frontend
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_cache_seeder_yml_gobuild
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_cache_seeder_yml_lint
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_cache_seeder_yml_prune
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_cache_seeder_yml_python
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_cron_licenses_yml_cron_licenses
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_cron_renovate_yml_cron_renovate
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_cron_translations_yml_crowdin_pull
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_files_changed_yml_detect
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_giteabot_backport_yml_giteabot
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_giteabot_review_yml_relay
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_giteabot_yml_giteabot
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_merge_group_yml_lgtm
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_compliance_yml_backend
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_compliance_yml_checks_backend
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_compliance_yml_files_changed
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_compliance_yml_frontend
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_compliance_yml_lint_backend
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_compliance_yml_lint_on_demand
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_db_tests_yml_files_changed
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_db_tests_yml_test_mssql
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_db_tests_yml_test_mysql
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_db_tests_yml_test_pgsql_shard_1
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_db_tests_yml_test_pgsql_shard_2
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_db_tests_yml_test_sqlite
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_db_tests_yml_test_unit
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_docker_dryrun_yml_container
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_docker_dryrun_yml_files_changed
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_e2e_tests_yml_files_changed
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_e2e_tests_yml_test_e2e
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_labeler_yml_labeler
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_pull_labeler_yml_pr_title
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_release_nightly_yml_branches
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_release_nightly_yml_nightly_container
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_release_nightly_yml_nightly_snap
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|BUILT_BY| job_release_tag_version_yml_container
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|DEPLOYED_BY| job_release_create_tag_yml_tag
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|DEPLOYED_BY| job_release_nightly_yml_nightly_binary
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|DEPLOYED_BY| job_release_tag_version_yml_binary
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|PACKAGED_BY| art_Dockerfile
+    mod_8e1942e5_90dc_4ff9_a489_95e5cf5311ed -->|PACKAGED_BY| art_Dockerfile_rootless
     art_Dockerfile -->|BUILT_BY| job_pull_docker_dryrun_yml_container
     art_Dockerfile -->|BUILT_BY| job_release_nightly_yml_nightly_container
     art_Dockerfile -->|BUILT_BY| job_release_tag_version_yml_container
@@ -333,43 +333,43 @@ flowchart LR
 - `release-create-tag.yml#tag` (ci_job) --[DEPLOYS_TO]--> `release-signing` (environment)
 - `release-nightly.yml#nightly-binary` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
 - `release-tag-version.yml#binary` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `cache-prune.yml#prune` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `cache-seeder.yml#frontend` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `cache-seeder.yml#gobuild` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `cache-seeder.yml#lint` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `cache-seeder.yml#prune` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `cache-seeder.yml#python` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `cron-licenses.yml#cron-licenses` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `cron-renovate.yml#cron-renovate` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `cron-translations.yml#crowdin-pull` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `files-changed.yml#detect` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `giteabot-backport.yml#giteabot` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `giteabot-review.yml#relay` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `giteabot.yml#giteabot` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `merge-group.yml#lgtm` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-compliance.yml#backend` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-compliance.yml#checks-backend` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-compliance.yml#files-changed` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-compliance.yml#frontend` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-compliance.yml#lint-backend` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-compliance.yml#lint-on-demand` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#files-changed` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-mssql` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-mysql` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-pgsql-shard-1` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-pgsql-shard-2` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-sqlite` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-unit` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-docker-dryrun.yml#container` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-docker-dryrun.yml#files-changed` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-e2e-tests.yml#files-changed` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-e2e-tests.yml#test-e2e` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-labeler.yml#labeler` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `pull-labeler.yml#pr-title` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `release-nightly.yml#branches` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `release-nightly.yml#nightly-container` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `release-nightly.yml#nightly-snap` (ci_job)
-- `994c98ab-ba1b-4c64-b166-6f84c5d10f3b` (code_module) --[BUILT_BY]--> `release-tag-version.yml#container` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `cache-prune.yml#prune` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `cache-seeder.yml#frontend` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `cache-seeder.yml#gobuild` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `cache-seeder.yml#lint` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `cache-seeder.yml#prune` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `cache-seeder.yml#python` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `cron-licenses.yml#cron-licenses` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `cron-renovate.yml#cron-renovate` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `cron-translations.yml#crowdin-pull` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `files-changed.yml#detect` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `giteabot-backport.yml#giteabot` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `giteabot-review.yml#relay` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `giteabot.yml#giteabot` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `merge-group.yml#lgtm` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-compliance.yml#backend` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-compliance.yml#checks-backend` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-compliance.yml#files-changed` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-compliance.yml#frontend` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-compliance.yml#lint-backend` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-compliance.yml#lint-on-demand` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#files-changed` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-mssql` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-mysql` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-pgsql-shard-1` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-pgsql-shard-2` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-sqlite` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-db-tests.yml#test-unit` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-docker-dryrun.yml#container` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-docker-dryrun.yml#files-changed` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-e2e-tests.yml#files-changed` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-e2e-tests.yml#test-e2e` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-labeler.yml#labeler` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `pull-labeler.yml#pr-title` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `release-nightly.yml#branches` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `release-nightly.yml#nightly-container` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `release-nightly.yml#nightly-snap` (ci_job)
+- `8e1942e5-90dc-4ff9-a489-95e5cf5311ed` (code_module) --[BUILT_BY]--> `release-tag-version.yml#container` (ci_job)
 
 
 ## CI/CD Pipeline Topology

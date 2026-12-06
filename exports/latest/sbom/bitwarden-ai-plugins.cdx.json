@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:299c1cec-619b-4795-8d6c-792afd24df8e",
+  "serialNumber": "urn:uuid:263cf133-c1c7-4c11-b537-37ec945a2360",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/bitwarden/ai-plugins@80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c",
+      "bom-ref": "pkg:github/bitwarden/ai-plugins@b294d8e8e081505ba19b2e7a0d0bf5f7cc98eb4f",
       "name": "bitwarden/ai-plugins",
-      "version": "80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c"
+      "version": "b294d8e8e081505ba19b2e7a0d0bf5f7cc98eb4f"
     }
   },
   "components": [
@@ -75,10 +75,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40types/node@24.13.3",
+      "bom-ref": "pkg:npm/%40types/node@26.6.6",
       "name": "@types/node",
-      "version": "24.13.3",
-      "purl": "pkg:npm/%40types/node@24.13.3",
+      "version": "26.6.6",
+      "purl": "pkg:npm/%40types/node@26.6.6",
       "scope": "required",
       "properties": [
         {
@@ -177,10 +177,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/brace-expansion@5.0.12",
+      "bom-ref": "pkg:npm/brace-expansion@5.0.13",
       "name": "brace-expansion",
-      "version": "5.0.12",
-      "purl": "pkg:npm/brace-expansion@5.0.12",
+      "version": "5.0.13",
+      "purl": "pkg:npm/brace-expansion@5.0.13",
       "scope": "optional",
       "licenses": [
         {
@@ -337,10 +337,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/glob@13.0.6",
+      "bom-ref": "pkg:npm/glob@13.0.7",
       "name": "glob",
-      "version": "13.0.6",
-      "purl": "pkg:npm/glob@13.0.6",
+      "version": "13.0.7",
+      "purl": "pkg:npm/glob@13.0.7",
       "scope": "optional",
       "licenses": [
         {
@@ -737,10 +737,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/semver@7.8.5",
+      "bom-ref": "pkg:npm/semver@7.8.6",
       "name": "semver",
-      "version": "7.8.5",
-      "purl": "pkg:npm/semver@7.8.5",
+      "version": "7.8.6",
+      "purl": "pkg:npm/semver@7.8.6",
       "scope": "optional",
       "licenses": [
         {
@@ -833,10 +833,10 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/bitwarden/ai-plugins@80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c",
+      "ref": "pkg:github/bitwarden/ai-plugins@b294d8e8e081505ba19b2e7a0d0bf5f7cc98eb4f",
       "dependsOn": [
         "pkg:npm/%40modelcontextprotocol/sdk@1.32.0",
-        "pkg:npm/%40types/node@24.13.3",
+        "pkg:npm/%40types/node@26.6.6",
         "pkg:npm/axios@1.20.0",
         "pkg:npm/corepack@0.36.0",
         "pkg:npm/cspell@10.2.2",
@@ -860,7 +860,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40types/node@24.13.3",
+      "ref": "pkg:npm/%40types/node@26.6.6",
       "dependsOn": []
     },
     {
@@ -876,7 +876,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/brace-expansion@5.0.12",
+      "ref": "pkg:npm/brace-expansion@5.0.13",
       "dependsOn": []
     },
     {
@@ -900,7 +900,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/glob@13.0.6",
+      "ref": "pkg:npm/glob@13.0.7",
       "dependsOn": []
     },
     {
@@ -960,7 +960,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/semver@7.8.5",
+      "ref": "pkg:npm/semver@7.8.6",
       "dependsOn": []
     },
     {
@@ -978,10 +978,10 @@
   ],
   "vulnerabilities": [
     {
-      "id": "GHSA-3g3m-2fjr-6pw4",
+      "id": "GHSA-c6wh-w8c3-cv3g",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-3g3m-2fjr-6pw4"
+        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
       },
       "ratings": [
         {
@@ -990,10 +990,43 @@
       ],
       "affects": [
         {
-          "ref": "pkg:npm/glob@13.0.6",
+          "ref": "pkg:npm/glob@13.0.7",
           "versions": [
             {
-              "version": "13.0.6",
+              "version": "13.0.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@10.2.6",
+          "versions": [
+            {
+              "version": "10.2.6",
               "status": "affected"
             }
           ]
@@ -1027,6 +1060,39 @@
           "versions": [
             {
               "version": "10.2.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qxr8-q827-836c"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/glob@13.0.7",
+          "versions": [
+            {
+              "version": "13.0.7",
               "status": "affected"
             }
           ]

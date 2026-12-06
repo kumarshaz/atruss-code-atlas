@@ -82,17 +82,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (46.24/100)
-- **Technical Debt Score**: 53.76
-- **Estimated Remediation Effort**: 149.71h
+- **Overall Grade**: `F` (46.23/100)
+- **Technical Debt Score**: 53.77
+- **Estimated Remediation Effort**: 152.71h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 69.00 | 0.20 | avg_cc=1.70, max_cc=19, duplication=68.83%, dead_code=0 |
-| Dependency Health | `A` | 98.25 | 0.15 | dependencies=573, outdated=0, vulnerable=20, has_lockfile=True |
+| Dependency Health | `A` | 98.17 | 0.15 | dependencies=573, outdated=0, vulnerable=21, has_lockfile=True |
 | Maintainability | `F` | 48.00 | 0.15 | avg_cognitive=1.03, max_cognitive=44, fitness_violations=2, oversized_files=3 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=16, operational_antipatterns=42, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=45, secrets=0, pipeline_security_findings=32 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=48, secrets=0, pipeline_security_findings=32 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -102,7 +102,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 573 | **Vulnerabilities**: 45 | **Secrets**: 0
+- **Dependencies Parsed**: 573 | **Vulnerabilities**: 48 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -128,9 +128,11 @@ graph TD;
 - **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.22.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-952p-6rrq-rcjv`** `micromatch` `4.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-968p-4wvh-cqc8`** `@babel/helpers` `7.23.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.22.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g7r4-m6w7-qqqr`** `esbuild` `0.27.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h5c3-5r3r-rr8q`** `@octokit/plugin-paginate-rest` `2.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -143,8 +145,6 @@ graph TD;
 - **[MEDIUM] `GHSA-r7fv-28h4-cvq7`** `markdown-it` `12.3.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-r7fv-28h4-cvq7`** `markdown-it` `12.3.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-rgw5-rvv9-x895`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rmvr-2pp2-xj38`** `@octokit/request` `5.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-v245-v573-v5vm`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `org.openjdk.jmh:jmh-core` `1.29` (Maven, `examples/java/pom.xml`)

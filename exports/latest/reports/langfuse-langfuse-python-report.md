@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-python
 # Repository Architecture Analysis: langfuse/langfuse-python
 
 ## Metadata
-- **SHA**: `46be3ed6d97f07b788eba1bbc7d737e31c867500`
+- **SHA**: `45e9ccecddb923287b04b00232552bbfbe4d02bd`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for langfuse/langfuse-python
 - **component_count**: 35
 - **dead_code_count**: 7
 - **dead_code_symbols**: 7 entry(ies)
-- **duplication_pct**: 90.4
+- **duplication_pct**: 90.68
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 644
+- **files_analyzed**: 676
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 133781
+- **loc**: 139306
 - **max_cognitive_complexity**: 130
 - **max_cyclomatic_complexity**: 54
-- **sloc**: 111675
+- **sloc**: 116457
 - **test_file_count**: 60
 
 # Architecture: langfuse/langfuse-python
 
 ## Context
 - **Repository**: `langfuse/langfuse-python`
-- **SHA**: `46be3ed6d97f07b788eba1bbc7d737e31c867500`
+- **SHA**: `45e9ccecddb923287b04b00232552bbfbe4d02bd`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -74,7 +74,7 @@ graph TD;
       dir_1_langfuse --> sub_1_more
     end
     repo_root --> dir_1_langfuse
-    sub_0_0_unit -.->|"8 deps"| sub_1_1__client
+    sub_0_0_unit -.->|"11 deps"| sub_1_1__client
     sub_0_0_unit -.->|"4 deps"| sub_1_2__task_manager
     sub_1_1__client -.->|"2 deps"| sub_1_2__task_manager
 ```
@@ -110,9 +110,9 @@ graph TD;
 - **NoOpSpanExporter** (`tests/unit/test_resource_manager.py`): SERVICE (deps: LangfuseResourceManager, MediaManager)
 - **FakeMediaManager** (`tests/unit/test_resource_manager.py`): SERVICE (deps: LangfuseResourceManager, MediaManager)
 - **NoOpSpanExporter** (`tests/unit/test_score_consumer.py`): SERVICE (deps: LangfuseResourceManager)
-- **TestBaseModel** (`tests/unit/test_serializer.py`): DATA_ACCESS_LAYER
-- **SecretBaseModel** (`tests/unit/test_serializer.py`): DATA_ACCESS_LAYER
-- **ModelWithFloats** (`tests/unit/test_serializer.py`): DATA_ACCESS_LAYER
+- **TestBaseModel** (`tests/unit/test_serializer.py`): DATA_ACCESS_LAYER (deps: LangfuseTransformingSpanExporter)
+- **SecretBaseModel** (`tests/unit/test_serializer.py`): DATA_ACCESS_LAYER (deps: LangfuseTransformingSpanExporter)
+- **ModelWithFloats** (`tests/unit/test_serializer.py`): DATA_ACCESS_LAYER (deps: LangfuseTransformingSpanExporter)
 - **NoOpSpanExporter** (`tests/unit/test_span_processor.py`): SERVICE (deps: InMemorySpanExporter)
 - **RecordingExporter** (`tests/unit/test_span_processor.py`): SERVICE (deps: InMemorySpanExporter)
 
@@ -120,41 +120,50 @@ graph TD;
 
 - **Overall Grade**: `F` (44.20/100)
 - **Technical Debt Score**: 55.80
-- **Estimated Remediation Effort**: 181.78h
+- **Estimated Remediation Effort**: 208.84h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 36.00 | 0.20 | avg_cc=2.60, max_cc=54, duplication=90.40%, dead_code=7 |
+| Code Quality | `F` | 36.00 | 0.20 | avg_cc=2.60, max_cc=54, duplication=90.68%, dead_code=7 |
 | Dependency Health | `A` | 90.65 | 0.15 | dependencies=123, outdated=0, vulnerable=23, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.07, max_cognitive=130, fitness_violations=3, oversized_files=23 |
 | Pipeline Health | `F` | 49.00 | 0.15 | workflows=9, operational_antipatterns=12, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=91, secrets=0, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=118, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.4) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.68) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (130.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 123 | **Vulnerabilities**: 91 | **Secrets**: 0
+- **Dependencies Parsed**: 123 | **Vulnerabilities**: 118 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g6r-c272-w58r`** `langchain-core` `1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-386w-3w6q-9c53`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-394h-qwmc-48pf`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-43mp-35q3-x3fq`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-494p-63j8-28p3`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5239-wwwm-4pmq`** `pygments` `2.19.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-558c-9hv2-4prj`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-567q-5qvw-pf92`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-57mc-wxv7-332q`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5qxg-3g64-7g62`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5vjq-rrrf-7h2q`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-69hj-f68j-2879`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6hxh-7x44-pwfg`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6qv9-48xg-fc7f`** `langchain-core` `1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6w3r-xr62-4xcp`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `7.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `8.4.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6w8w-m5rc-xhvp`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7mx6-8qvh-pvc4`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8f2v-28m2-26xx`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8gxc-gmm5-cjc4`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8mx5-7m5m-r77g`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8rjx-v5ww-45pp`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-926x-3r5x-gfhw`** `langchain-core` `1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -163,25 +172,16 @@ graph TD;
 - **[MEDIUM] `GHSA-9h9j-4vrj-gf7g`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9vhv-jxww-xfm5`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c67j-w6g6-q2cm`** `langchain-core` `1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c7vg-7rqj-fjhq`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c947-3pg5-gm8q`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c978-59m8-c77v`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cw65-gx24-rc82`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cwqr-hh33-gh44`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cx28-75q4-x26q`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cx2x-xp53-fq3w`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-f37p-fqrx-f498`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f4xh-w4cj-qxq8`** `langsmith` `0.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-fc2g-4w5p-6whm`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-fjqc-hq36-qh5p`** `langgraph-checkpoint` `4.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-fq56-3cx3-fjxp`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-fvww-7h3r-vfhp`** `langgraph-sdk` `0.3.12` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g48c-2wqr-h844`** `langgraph` `1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-gc5v-m9x4-r6x2`** `requests` `2.32.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-gr75-jv2w-4656`** `langchain` `1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-gr75-jv2w-4656`** `langchain` `1.2.13` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-h8pj-cxx2-jfg2`** `httpx` `0.15.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-hhxq-47xx-j5xx`** `virtualenv` `21.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-j8f7-rjxc-mr56`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mf5v-w3w3-f6cg`** `opentelemetry-api` `1.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mr82-8j83-vxmv`** `pydantic` `2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-f65c-c2qh-wf3m`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `autoevals` `0.0.130` (PyPI, `pyproject.toml`)
@@ -226,7 +226,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_7babd196_ae3c_4628_905e_69458e842e40["7babd196-ae3c-4628-905e-69458e842e40"]:::atlasCategory
+        mod_281484e8_cf1a_4173_806c_b813880a166f["281484e8-cf1a-4173-806c-b813880a166f"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_all_tests_passed["ci.yml#all-tests-passed"]:::atlasJob
@@ -247,35 +247,35 @@ flowchart LR
         env_protected_branches["protected branches"]:::atlasTarget
     end
     job_release_yml_release_python_sdk -->|DEPLOYS_TO| env_protected_branches
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_ci_yml_all_tests_passed
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_ci_yml_e2e_tests
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_ci_yml_linting
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_ci_yml_type_checking
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_ci_yml_unit_tests
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_cla_gate_yml_evaluate
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_claude_review_maintainer_prs_yml_comment
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_codeql_yml_analyze
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_dependabot_merge_yml_dependabot
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_package_availability_check_yml_build
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_validate_pr_title_yml_validate_pr_title
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|BUILT_BY| job_zizmor_yml_zizmor
-    mod_7babd196_ae3c_4628_905e_69458e842e40 -->|DEPLOYED_BY| job_release_yml_release_python_sdk
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_ci_yml_all_tests_passed
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_ci_yml_e2e_tests
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_ci_yml_linting
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_ci_yml_type_checking
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_ci_yml_unit_tests
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_cla_gate_yml_evaluate
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_claude_review_maintainer_prs_yml_comment
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_codeql_yml_analyze
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_dependabot_merge_yml_dependabot
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_package_availability_check_yml_build
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_validate_pr_title_yml_validate_pr_title
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_281484e8_cf1a_4173_806c_b813880a166f -->|DEPLOYED_BY| job_release_yml_release_python_sdk
 ```
 
 - `release.yml#release-python-sdk` (ci_job) --[DEPLOYS_TO]--> `protected branches` (environment)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `ci.yml#all-tests-passed` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `ci.yml#e2e-tests` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `ci.yml#linting` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `ci.yml#type-checking` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `ci.yml#unit-tests` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `cla-gate.yml#evaluate` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `claude-review-maintainer-prs.yml#comment` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `dependabot-merge.yml#dependabot` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `package-availability-check.yml#build` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `validate-pr-title.yml#validate-pr-title` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
-- `7babd196-ae3c-4628-905e-69458e842e40` (code_module) --[DEPLOYED_BY]--> `release.yml#release-python-sdk` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `ci.yml#all-tests-passed` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `ci.yml#e2e-tests` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `ci.yml#linting` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `ci.yml#type-checking` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `ci.yml#unit-tests` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `cla-gate.yml#evaluate` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `claude-review-maintainer-prs.yml#comment` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `dependabot-merge.yml#dependabot` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `package-availability-check.yml#build` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `validate-pr-title.yml#validate-pr-title` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[DEPLOYED_BY]--> `release.yml#release-python-sdk` (ci_job)
 
 
 ## CI/CD Pipeline Topology

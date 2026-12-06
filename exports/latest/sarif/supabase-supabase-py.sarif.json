@@ -10,6 +10,22 @@
           "informationUri": "https://github.com/kumarshaz/atruss-code-atlas",
           "rules": [
             {
+              "id": "ATRUSS-ARCH-001",
+              "name": "LAYER_VIOLATION",
+              "shortDescription": {
+                "text": "API_ROUTE directly depends on DATA_ACCESS_LAYER bypassing SERVICE."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "architecture"
+                ]
+              }
+            },
+            {
               "id": "ATRUSS-ARCH-005",
               "name": "COMPLEXITY_THRESHOLD",
               "shortDescription": {
@@ -132,8 +148,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 21,
-                  "endLine": 45
+                  "startLine": 24,
+                  "endLine": 49
                 }
               }
             }
@@ -159,8 +175,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 46,
-                  "endLine": 68
+                  "startLine": 50,
+                  "endLine": 90
                 }
               }
             }
@@ -186,8 +202,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 70,
-                  "endLine": 98
+                  "startLine": 92,
+                  "endLine": 118
                 }
               }
             }
@@ -213,8 +229,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 115
+                  "startLine": 119,
+                  "endLine": 133
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/supabase-py",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'markdown-format' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 135,
+                  "endLine": 151
                 }
               }
             }
@@ -240,8 +283,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 199,
-                  "endLine": 213
+                  "startLine": 288,
+                  "endLine": 302
                 }
               }
             }
@@ -267,8 +310,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 215,
-                  "endLine": 233
+                  "startLine": 304,
+                  "endLine": 325
                 }
               }
             }
@@ -294,8 +337,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 234,
-                  "endLine": 258
+                  "startLine": 326,
+                  "endLine": 350
                 }
               }
             }
@@ -321,8 +364,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 234,
-                  "endLine": 258
+                  "startLine": 326,
+                  "endLine": 350
                 }
               }
             }
@@ -348,8 +391,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 259,
-                  "endLine": 283
+                  "startLine": 351,
+                  "endLine": 373
                 }
               }
             }
@@ -443,6 +486,1826 @@
           }
         },
         {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProfilesRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectMembersRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectOverviewRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectsSettings)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> TaskCommentsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> TasksRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProfilesRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectMembersRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectOverviewRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectsSettings)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> TaskCommentsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> TasksRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProfilesRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectMembersRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectOverviewRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectsSettings)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> TaskCommentsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> TasksRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProfilesRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectMembersRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectOverviewRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectsSettings)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> TaskCommentsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> TasksRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProfilesRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectMembersRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectOverviewRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectsSettings)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> TaskCommentsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> TasksRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProfilesRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectMembersRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectOverviewRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectsSettings)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> TaskCommentsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> TasksRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProfilesRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProjectMembersRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProjectOverviewRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProjectsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProjectsSettings)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> TaskCommentsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> TasksRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> ProfilesRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> ProjectMembersRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> ProjectOverviewRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> ProjectsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> ProjectsSettings)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> TaskCommentsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> TasksRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> ProfilesRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> ProjectMembersRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> ProjectOverviewRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> ProjectsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> ProjectsSettings)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> TaskCommentsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> TasksRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> ProfilesRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> ProjectMembersRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> ProjectOverviewRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> ProjectsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> ProjectsSettings)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> TaskCommentsRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-001",
+          "level": "error",
+          "message": {
+            "text": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> TasksRow)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/taskboard/src/taskboard/api.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
           "ruleId": "GHSA-mr82-8j83-vxmv",
           "level": "warning",
           "message": {
@@ -495,58 +2358,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-ARCH-005",
-          "level": "warning",
-          "message": {
-            "text": "Repository duplication_pct (87.71) exceeds policy threshold (15.0)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/auth/src/supabase_auth/client.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 1
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "architecture",
-            "repository": "supabase/supabase-py"
-          }
-        },
-        {
-          "ruleId": "ATRUSS-ARCH-005",
-          "level": "warning",
-          "message": {
-            "text": "Repository max_cognitive_complexity (46.0) exceeds policy threshold (25.0)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/auth/src/supabase_auth/client.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 1
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "architecture",
-            "repository": "supabase/supabase-py"
-          }
-        },
-        {
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
@@ -560,8 +2371,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 104,
-                  "endLine": 104
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -587,8 +2398,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 100,
-                  "endLine": 100
+                  "startLine": 103,
+                  "endLine": 103
                 }
               }
             }
@@ -652,6 +2463,84 @@
             "category": "secret",
             "repository": "supabase/supabase-py",
             "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-005",
+          "level": "warning",
+          "message": {
+            "text": "Repository duplication_pct (87.46) exceeds policy threshold (15.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/typegen/src/supabase_typegen/_generator.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-005",
+          "level": "warning",
+          "message": {
+            "text": "Repository max_cognitive_complexity (53.0) exceeds policy threshold (25.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/typegen/src/supabase_typegen/_generator.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-005",
+          "level": "warning",
+          "message": {
+            "text": "Repository max_cyclomatic_complexity (23.0) exceeds policy threshold (20.0)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/typegen/src/supabase_typegen/_generator.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "architecture",
+            "repository": "supabase/supabase-py"
           }
         }
       ]

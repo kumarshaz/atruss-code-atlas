@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-google-c
 # Repository Architecture Analysis: mattermost/mattermost-plugin-google-calendar
 
 ## Metadata
-- **SHA**: `c1c8650097055e10949f40be6679ad918f9b346b`
+- **SHA**: `62abd4719a293893e0482359d05f889df272f036`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-google-c
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 10464
+- **loc**: 10466
 - **max_cognitive_complexity**: 98
 - **max_cyclomatic_complexity**: 62
-- **sloc**: 7797
+- **sloc**: 7799
 - **test_file_count**: 27
 
 # Architecture: mattermost/mattermost-plugin-google-calendar
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-google-calendar`
-- **SHA**: `c1c8650097055e10949f40be6679ad918f9b346b`
+- **SHA**: `62abd4719a293893e0482359d05f889df272f036`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -82,17 +82,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (57.37/100)
-- **Technical Debt Score**: 42.63
-- **Estimated Remediation Effort**: 54.76h
+- **Overall Grade**: `F` (57.30/100)
+- **Technical Debt Score**: 42.70
+- **Estimated Remediation Effort**: 66.78h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 45.68 | 0.20 | avg_cc=3.58, max_cc=62, duplication=64.28%, dead_code=1 |
-| Dependency Health | `A` | 99.58 | 0.15 | dependencies=1313, outdated=0, vulnerable=11, has_lockfile=True |
+| Dependency Health | `A` | 99.12 | 0.15 | dependencies=1313, outdated=0, vulnerable=23, has_lockfile=True |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=3.24, max_cognitive=98, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=3, operational_antipatterns=0, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=25, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=37, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -103,19 +103,31 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1313 | **Vulnerabilities**: 25 | **Secrets**: 0
+- **Dependencies Parsed**: 1313 | **Vulnerabilities**: 37 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.96.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.96.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p2g-fcmc-qvqq`** `image-size` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5pm8-86m8-9m6r`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.51.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7pqw-9j4j-h8q3`** `extract-zip` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8fgc-7cc6-rx7x`** `webpack` `5.96.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8fgc-7cc6-rx7x`** `webpack` `5.96.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c475-qrg2-pj4r`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jmr9-qjv8-65gv`** `extract-zip` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r4jh-29pc-gfqr`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3rx-r6r6-pgpr`** `image-size` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w5hq-g745-h8pq`** `uuid` `13.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.55.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -178,7 +190,7 @@ flowchart LR
         mod__cursor[".cursor"]:::atlasCategory
         mod_e2e_playwright["e2e/playwright"]:::atlasCategory
         mod_e2e_playwright_fake_google["e2e/playwright/fake-google"]:::atlasCategory
-        mod_e5ed6e2e_771f_4d73_98c9_d3908e153ce0["e5ed6e2e-771f-4d73-98c9-d3908e153ce0"]:::atlasCategory
+        mod_ec109c6a_93c1_4b4f_804b_a53a864ca9ed["ec109c6a-93c1-4b4f-804b-a53a864ca9ed"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__cursor_Dockerfile[".cursor/Dockerfile"]:::atlasWorkflow
@@ -198,8 +210,8 @@ flowchart LR
     mod_e2e_playwright -->|PACKAGED_BY| art_e2e_playwright_docker_compose_visual_yml
     mod_e2e_playwright -->|PACKAGED_BY| art_e2e_playwright_docker_compose_yml
     mod_e2e_playwright_fake_google -->|PACKAGED_BY| art_e2e_playwright_docker_compose_yml
-    mod_e5ed6e2e_771f_4d73_98c9_d3908e153ce0 -->|BUILT_BY| job_e2e_yml_fake_google
-    mod_e5ed6e2e_771f_4d73_98c9_d3908e153ce0 -->|BUILT_BY| job_e2e_yml_visual
+    mod_ec109c6a_93c1_4b4f_804b_a53a864ca9ed -->|BUILT_BY| job_e2e_yml_fake_google
+    mod_ec109c6a_93c1_4b4f_804b_a53a864ca9ed -->|BUILT_BY| job_e2e_yml_visual
     art_e2e_playwright_docker_compose_visual_yml -->|BUILT_BY| job_e2e_contract_drift_yml_check
     art_e2e_playwright_docker_compose_visual_yml -->|BUILT_BY| job_e2e_yml_fake_google
     art_e2e_playwright_docker_compose_yml -->|BUILT_BY| job_e2e_contract_drift_yml_check
@@ -214,8 +226,8 @@ flowchart LR
 - `e2e/playwright` (code_module) --[PACKAGED_BY]--> `e2e/playwright/docker-compose.visual.yml` (container)
 - `e2e/playwright` (code_module) --[PACKAGED_BY]--> `e2e/playwright/docker-compose.yml` (container)
 - `e2e/playwright/fake-google` (code_module) --[PACKAGED_BY]--> `e2e/playwright/docker-compose.yml` (container)
-- `e5ed6e2e-771f-4d73-98c9-d3908e153ce0` (code_module) --[BUILT_BY]--> `e2e.yml#fake-google` (ci_job)
-- `e5ed6e2e-771f-4d73-98c9-d3908e153ce0` (code_module) --[BUILT_BY]--> `e2e.yml#visual` (ci_job)
+- `ec109c6a-93c1-4b4f-804b-a53a864ca9ed` (code_module) --[BUILT_BY]--> `e2e.yml#fake-google` (ci_job)
+- `ec109c6a-93c1-4b4f-804b-a53a864ca9ed` (code_module) --[BUILT_BY]--> `e2e.yml#visual` (ci_job)
 - `e2e/playwright/docker-compose.visual.yml` (container) --[BUILT_BY]--> `e2e-contract-drift.yml#check` (ci_job)
 - `e2e/playwright/docker-compose.visual.yml` (container) --[BUILT_BY]--> `e2e.yml#fake-google` (ci_job)
 - `e2e/playwright/docker-compose.yml` (container) --[BUILT_BY]--> `e2e-contract-drift.yml#check` (ci_job)

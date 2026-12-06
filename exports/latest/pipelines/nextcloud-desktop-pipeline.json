@@ -1,61 +1,9 @@
 {
   "org": "nextcloud",
   "repository": "desktop",
-  "sha": "9ca4db9d5850499fe9b953708ed5f5666caa4a94",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "76a95f68ba501060645dbf22ac5e57cb2d632446",
+  "analyzed_at": "2026-12-06T16:10:31Z",
   "workflows": [
-    {
-      "id": "block-unconventional-commits.yml",
-      "path": ".github/workflows/block-unconventional-commits.yml",
-      "name": "Block unconventional commits",
-      "triggers": [
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "block-unconventional-commits",
-          "name": "Block unconventional commits",
-          "runner": "ubuntu-latest-low",
-          "steps_count": 2,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "block-unconventional-commits": 0.0
-        },
-        "pagerank": {
-          "block-unconventional-commits": 1.0
-        },
-        "downstream_impact": {
-          "block-unconventional-commits": []
-        },
-        "critical_nodes": [
-          "block-unconventional-commits"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'block-unconventional-commits' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/block-unconventional-commits.yml",
-          "start_line": 23,
-          "end_line": 36,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
     {
       "id": "bug-report-labeler.yml",
       "path": ".github/workflows/bug-report-labeler.yml",
@@ -109,91 +57,17 @@
       ]
     },
     {
-      "id": "check-translations.yml",
-      "path": ".github/workflows/check-translations.yml",
-      "name": "Check translations",
-      "triggers": [
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "checkGermanTranslations",
-          "name": "checkGermanTranslations",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": []
-        },
-        {
-          "id": "checkTranslations",
-          "name": "checkTranslations",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "checkGermanTranslations": 0.0,
-          "checkTranslations": 0.0
-        },
-        "pagerank": {
-          "checkGermanTranslations": 0.5,
-          "checkTranslations": 0.5
-        },
-        "downstream_impact": {
-          "checkGermanTranslations": [],
-          "checkTranslations": []
-        },
-        "critical_nodes": [
-          "checkGermanTranslations",
-          "checkTranslations"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'checkGermanTranslations' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-translations.yml",
-          "start_line": 13,
-          "end_line": 21,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'checkTranslations' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/check-translations.yml",
-          "start_line": 22,
-          "end_line": 34,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
       "id": "clang-format.yml",
       "path": ".github/workflows/clang-format.yml",
-      "name": "Clang Format Checker",
+      "name": "Clang Format",
       "triggers": [
         "pull_request"
       ],
       "jobs": [
         {
           "id": "build",
-          "name": "build",
-          "runner": "ubuntu-22.04",
+          "name": "Lint",
+          "runner": "ubuntu-latest",
           "steps_count": 3,
           "needs": []
         }
@@ -239,93 +113,37 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/clang-format.yml",
-          "start_line": 8,
-          "end_line": 22,
+          "start_line": 13,
+          "end_line": 29,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
     {
-      "id": "clang-tidy-review.yml",
-      "path": ".github/workflows/clang-tidy-review.yml",
-      "name": "clang-tidy-review",
-      "triggers": [
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "clang-tidy",
-          "name": "clang-tidy",
-          "runner": "ubuntu-latest",
-          "steps_count": 5,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "clang-tidy": 0.0
-        },
-        "pagerank": {
-          "clang-tidy": 1.0
-        },
-        "downstream_impact": {
-          "clang-tidy": []
-        },
-        "critical_nodes": [
-          "clang-tidy"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/clang-tidy-review.yml",
-          "start_line": 5,
-          "end_line": 7,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'clang-tidy' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/clang-tidy-review.yml",
-          "start_line": 10,
-          "end_line": 42,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "fixup.yml",
-      "path": ".github/workflows/fixup.yml",
-      "name": "Block fixup and squash commits",
+      "id": "commits.yml",
+      "path": ".github/workflows/commits.yml",
+      "name": "Commits",
       "triggers": [
         "pull_request"
       ],
       "jobs": [
         {
           "id": "commit-message-check",
-          "name": "Block fixup and squash commits",
+          "name": "Block Fixup and Squash",
           "runner": "ubuntu-latest-low",
           "steps_count": 1,
+          "needs": []
+        },
+        {
+          "id": "block-unconventional-commits",
+          "name": "Block Unconventional",
+          "runner": "ubuntu-latest-low",
+          "steps_count": 2,
           "needs": []
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -333,15 +151,19 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "block-unconventional-commits": 0.0,
           "commit-message-check": 0.0
         },
         "pagerank": {
-          "commit-message-check": 1.0
+          "block-unconventional-commits": 0.5,
+          "commit-message-check": 0.5
         },
         "downstream_impact": {
+          "block-unconventional-commits": [],
           "commit-message-check": []
         },
         "critical_nodes": [
+          "block-unconventional-commits",
           "commit-message-check"
         ],
         "max_blast_radius": 0
@@ -353,9 +175,20 @@
           "severity": "LOW",
           "message": "Job 'commit-message-check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/fixup.yml",
+          "file_source": ".github/workflows/commits.yml",
           "start_line": 23,
           "end_line": 36,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'block-unconventional-commits' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/commits.yml",
+          "start_line": 38,
+          "end_line": 52,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -442,7 +275,7 @@
           "id": "build",
           "name": "Linux Appimage Package",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": []
         }
       ],
@@ -487,8 +320,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/linux-appimage.yml",
-          "start_line": 9,
-          "end_line": 32,
+          "start_line": 13,
+          "end_line": 40,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -498,8 +331,8 @@
           "message": "Job 'build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/linux-appimage.yml",
-          "start_line": 14,
-          "end_line": 14,
+          "start_line": 19,
+          "end_line": 19,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -516,7 +349,7 @@
           "id": "build",
           "name": "Linux Clang compilation and tests",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 5,
           "needs": []
         }
       ],
@@ -561,8 +394,141 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/linux-clang-compile-tests.yml",
-          "start_line": 8,
-          "end_line": 27,
+          "start_line": 13,
+          "end_line": 46,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "linux-flatpak-comment.yml",
+      "path": ".github/workflows/linux-flatpak-comment.yml",
+      "name": "Linux Flatpak Comment",
+      "triggers": [
+        "workflow_run"
+      ],
+      "jobs": [
+        {
+          "id": "comment-flatpak",
+          "name": "Create a comment with a link to the built Flatpak",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/linux-flatpak.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/linux-flatpak-comment.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "comment-flatpak": 0.0
+        },
+        "pagerank": {
+          "comment-flatpak": 1.0
+        },
+        "downstream_impact": {
+          "comment-flatpak": []
+        },
+        "critical_nodes": [
+          "comment-flatpak"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/linux-flatpak-comment.yml",
+          "start_line": 4,
+          "end_line": 7,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'comment-flatpak' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/linux-flatpak-comment.yml",
+          "start_line": 10,
+          "end_line": 92,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "linux-flatpak.yml",
+      "path": ".github/workflows/linux-flatpak.yml",
+      "name": "Linux Flatpak Package",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "flatpak",
+          "name": "Linux Flatpak Package",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "flatpak": 0.0
+        },
+        "pagerank": {
+          "flatpak": 1.0
+        },
+        "downstream_impact": {
+          "flatpak": []
+        },
+        "critical_nodes": [
+          "flatpak"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/linux-flatpak.yml",
+          "start_line": 4,
+          "end_line": 6,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'flatpak' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/linux-flatpak.yml",
+          "start_line": 13,
+          "end_line": 28,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -579,7 +545,7 @@
           "id": "build",
           "name": "Linux GCC compilation and tests",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": []
         }
       ],
@@ -624,9 +590,62 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/linux-gcc-compile-tests.yml",
-          "start_line": 8,
-          "end_line": 27,
+          "start_line": 13,
+          "end_line": 47,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "mac-crafter.yml",
+      "path": ".github/workflows/mac-crafter.yml",
+      "name": "Mac Crafter",
+      "triggers": [
+        "push",
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "tests",
+          "name": "Tests",
+          "runner": "xcode-27",
+          "steps_count": 3,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "tests": 0.0
+        },
+        "pagerank": {
+          "tests": 1.0
+        },
+        "downstream_impact": {
+          "tests": []
+        },
+        "critical_nodes": [
+          "tests"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/mac-crafter.yml",
+          "start_line": 6,
+          "end_line": 17,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         }
       ]
     },
@@ -641,15 +660,15 @@
         {
           "id": "build",
           "name": "Build nextcloud-client",
-          "runner": "macos-latest",
-          "steps_count": 8,
+          "runner": "xcode-27",
+          "steps_count": 9,
           "needs": []
         },
         {
           "id": "test",
           "name": "Run tests",
-          "runner": "macos-latest",
-          "steps_count": 2,
+          "runner": "xcode-27",
+          "steps_count": 4,
           "needs": [
             "build"
           ]
@@ -694,27 +713,38 @@
           "start_line": 6,
           "end_line": 23,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/macos-build-and-test.yml",
+          "start_line": 31,
+          "end_line": 31,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
     },
     {
       "id": "macos-craft-ci.yml",
       "path": ".github/workflows/macos-craft-ci.yml",
-      "name": "macOS CI",
+      "name": "macOS",
       "triggers": [
         "pull_request"
       ],
       "jobs": [
         {
           "id": "setup_craft",
-          "name": "Set up Craft and install dependencies",
-          "runner": "macos-15",
-          "steps_count": 11,
+          "name": "Craft and Dependencies",
+          "runner": "xcode-27",
+          "steps_count": 10,
           "needs": []
         },
         {
           "id": "build",
-          "name": "Build and test ${{ matrix.buildFileProviderModule == 'True' && 'File Provider' || 'classic' }} client",
+          "name": "Test ${{ matrix.buildFileProviderModule == 'True' && 'File Provider' || 'Classic Only' }} Client",
           "runner": "unspecified",
           "steps_count": 0,
           "needs": [
@@ -768,17 +798,6 @@
           "start_line": 6,
           "end_line": 8,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/macos-craft-ci.yml",
-          "start_line": 93,
-          "end_line": 106,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -846,9 +865,72 @@
       ]
     },
     {
+      "id": "nextcloudcmd.yml",
+      "path": ".github/workflows/nextcloudcmd.yml",
+      "name": "nextcloudcmd",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "build",
+          "name": "Provisioning Tests",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "build": 0.0
+        },
+        "pagerank": {
+          "build": 1.0
+        },
+        "downstream_impact": {
+          "build": []
+        },
+        "critical_nodes": [
+          "build"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nextcloudcmd.yml",
+          "start_line": 4,
+          "end_line": 11,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/nextcloudcmd.yml",
+          "start_line": 18,
+          "end_line": 38,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
       "id": "nextcloudfileproviderkit.yml",
       "path": ".github/workflows/nextcloudfileproviderkit.yml",
-      "name": "NextcloudFileProviderKit",
+      "name": "Nextcloud File Provider Kit",
       "triggers": [
         "push",
         "pull_request"
@@ -857,14 +939,14 @@
         {
           "id": "Lint",
           "name": "Lint",
-          "runner": "macos-latest",
+          "runner": "xcode-27",
           "steps_count": 2,
           "needs": []
         },
         {
           "id": "Tests",
           "name": "Tests",
-          "runner": "macos-latest",
+          "runner": "xcode-27",
           "steps_count": 3,
           "needs": []
         }
@@ -904,7 +986,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nextcloudfileproviderkit.yml",
           "start_line": 7,
-          "end_line": 11,
+          "end_line": 18,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -914,19 +996,8 @@
           "message": "Job 'Lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nextcloudfileproviderkit.yml",
-          "start_line": 14,
-          "end_line": 25,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'Tests' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/nextcloudfileproviderkit.yml",
-          "start_line": 27,
-          "end_line": 42,
+          "start_line": 25,
+          "end_line": 37,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -986,14 +1057,14 @@
     {
       "id": "qml-label-check.yml",
       "path": ".github/workflows/qml-label-check.yml",
-      "name": "QML Label component check",
+      "name": "QML",
       "triggers": [
         "pull_request"
       ],
       "jobs": [
         {
           "id": "build",
-          "name": "QML Label component check",
+          "name": "Label Check",
           "runner": "ubuntu-latest",
           "steps_count": 3,
           "needs": []
@@ -1029,8 +1100,8 @@
           "message": "Job 'build' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/qml-label-check.yml",
-          "start_line": 14,
-          "end_line": 17,
+          "start_line": 20,
+          "end_line": 23,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1051,8 +1122,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/qml-label-check.yml",
-          "start_line": 8,
-          "end_line": 23,
+          "start_line": 13,
+          "end_line": 29,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1060,14 +1131,14 @@
     {
       "id": "reuse.yml",
       "path": ".github/workflows/reuse.yml",
-      "name": "REUSE Compliance Check",
+      "name": "REUSE",
       "triggers": [
         "pull_request"
       ],
       "jobs": [
         {
           "id": "reuse-compliance-check",
-          "name": "reuse-compliance-check",
+          "name": "Compliance",
           "runner": "ubuntu-latest-low",
           "steps_count": 2,
           "needs": []
@@ -1103,8 +1174,8 @@
           "message": "Job 'reuse-compliance-check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/reuse.yml",
-          "start_line": 18,
-          "end_line": 27,
+          "start_line": 24,
+          "end_line": 35,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1112,16 +1183,17 @@
     {
       "id": "sonarcloud.yml",
       "path": ".github/workflows/sonarcloud.yml",
-      "name": "SonarCloud analysis",
+      "name": "SonarCloud",
       "triggers": [
+        "push",
         "pull_request"
       ],
       "jobs": [
         {
           "id": "build",
-          "name": "SonarCloud analysis",
+          "name": "Analysis",
           "runner": "ubuntu-latest, self-hosted",
-          "steps_count": 6,
+          "steps_count": 5,
           "needs": []
         }
       ],
@@ -1156,7 +1228,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sonarcloud.yml",
           "start_line": 4,
-          "end_line": 6,
+          "end_line": 14,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1166,8 +1238,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sonarcloud.yml",
-          "start_line": 8,
-          "end_line": 49,
+          "start_line": 21,
+          "end_line": 57,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1225,6 +1297,80 @@
       ]
     },
     {
+      "id": "translations.yml",
+      "path": ".github/workflows/translations.yml",
+      "name": "Translations",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "check-german",
+          "name": "Check German",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
+        },
+        {
+          "id": "check-ellipsis",
+          "name": "Check Ellipsis",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "check-ellipsis": 0.0,
+          "check-german": 0.0
+        },
+        "pagerank": {
+          "check-ellipsis": 0.5,
+          "check-german": 0.5
+        },
+        "downstream_impact": {
+          "check-ellipsis": [],
+          "check-german": []
+        },
+        "critical_nodes": [
+          "check-ellipsis",
+          "check-german"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'check-german' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/translations.yml",
+          "start_line": 17,
+          "end_line": 27,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'check-ellipsis' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/translations.yml",
+          "start_line": 28,
+          "end_line": 42,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
       "id": "windows-build-and-test.yml",
       "path": ".github/workflows/windows-build-and-test.yml",
       "name": "Windows Build and Test",
@@ -1236,7 +1382,7 @@
           "id": "build",
           "name": "Windows Build and Test",
           "runner": "windows-2022",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": []
         }
       ],
@@ -1281,8 +1427,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/windows-build-and-test.yml",
-          "start_line": 8,
-          "end_line": 94,
+          "start_line": 13,
+          "end_line": 150,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

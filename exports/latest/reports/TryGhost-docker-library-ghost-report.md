@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/docker-library-ghost
 # Repository Architecture Analysis: TryGhost/docker-library-ghost
 
 ## Metadata
-- **SHA**: `f53a7baff9e667f6f77fa7b5af31dd56b87f0185`
+- **SHA**: `a18515b4ced164a9b265a3a686865b9181906313`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/docker-library-ghost
 
 ## Context
 - **Repository**: `TryGhost/docker-library-ghost`
-- **SHA**: `f53a7baff9e667f6f77fa7b5af31dd56b87f0185`
+- **SHA**: `a18515b4ced164a9b265a3a686865b9181906313`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Container
 
@@ -85,43 +85,37 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6_next_alpine3_23["6-next/alpine3.23"]:::atlasCategory
-        mod_6_next_bookworm["6-next/bookworm"]:::atlasCategory
-        mod_6_alpine3_23["6/alpine3.23"]:::atlasCategory
+        mod_16e35017_3cb7_41b5_8ed8_f4f6c70ed587["16e35017-3cb7-41b5-8ed8-f4f6c70ed587"]:::atlasCategory
+        mod_6_next_alpine3_24["6-next/alpine3.24"]:::atlasCategory
+        mod_6_next_trixie["6-next/trixie"]:::atlasCategory
+        mod_6_alpine3_24["6/alpine3.24"]:::atlasCategory
         mod_6_bookworm["6/bookworm"]:::atlasCategory
-        mod_809e813b_e423_4e3b_be97_fde34b99a38b["809e813b-e423-4e3b-be97-fde34b99a38b"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
-        art_6_next_alpine3_23_Dockerfile["6-next/alpine3.23/Dockerfile"]:::atlasWorkflow
-        art_6_next_bookworm_Dockerfile["6-next/bookworm/Dockerfile"]:::atlasWorkflow
-        art_6_alpine3_23_Dockerfile["6/alpine3.23/Dockerfile"]:::atlasWorkflow
+        art_6_next_alpine3_24_Dockerfile["6-next/alpine3.24/Dockerfile"]:::atlasWorkflow
+        art_6_next_trixie_Dockerfile["6-next/trixie/Dockerfile"]:::atlasWorkflow
+        art_6_alpine3_24_Dockerfile["6/alpine3.24/Dockerfile"]:::atlasWorkflow
         art_6_bookworm_Dockerfile["6/bookworm/Dockerfile"]:::atlasWorkflow
         art_Dockerfile_template["Dockerfile.template"]:::atlasWorkflow
     end
-    mod_6_next_alpine3_23 -->|PACKAGED_BY| art_6_next_alpine3_23_Dockerfile
-    mod_6_next_alpine3_23 -->|PACKAGED_BY| art_6_alpine3_23_Dockerfile
-    mod_6_next_bookworm -->|PACKAGED_BY| art_6_next_bookworm_Dockerfile
-    mod_6_next_bookworm -->|PACKAGED_BY| art_6_bookworm_Dockerfile
-    mod_6_next_bookworm -->|PACKAGED_BY| art_Dockerfile_template
-    mod_6_alpine3_23 -->|PACKAGED_BY| art_6_next_alpine3_23_Dockerfile
-    mod_6_alpine3_23 -->|PACKAGED_BY| art_6_alpine3_23_Dockerfile
-    mod_6_bookworm -->|PACKAGED_BY| art_6_next_bookworm_Dockerfile
+    mod_16e35017_3cb7_41b5_8ed8_f4f6c70ed587 -->|PACKAGED_BY| art_Dockerfile_template
+    mod_6_next_alpine3_24 -->|PACKAGED_BY| art_6_next_alpine3_24_Dockerfile
+    mod_6_next_alpine3_24 -->|PACKAGED_BY| art_6_alpine3_24_Dockerfile
+    mod_6_next_trixie -->|PACKAGED_BY| art_6_next_trixie_Dockerfile
+    mod_6_alpine3_24 -->|PACKAGED_BY| art_6_next_alpine3_24_Dockerfile
+    mod_6_alpine3_24 -->|PACKAGED_BY| art_6_alpine3_24_Dockerfile
     mod_6_bookworm -->|PACKAGED_BY| art_6_bookworm_Dockerfile
     mod_6_bookworm -->|PACKAGED_BY| art_Dockerfile_template
-    mod_809e813b_e423_4e3b_be97_fde34b99a38b -->|PACKAGED_BY| art_Dockerfile_template
 ```
 
-- `6-next/alpine3.23` (code_module) --[PACKAGED_BY]--> `6-next/alpine3.23/Dockerfile` (container)
-- `6-next/alpine3.23` (code_module) --[PACKAGED_BY]--> `6/alpine3.23/Dockerfile` (container)
-- `6-next/bookworm` (code_module) --[PACKAGED_BY]--> `6-next/bookworm/Dockerfile` (container)
-- `6-next/bookworm` (code_module) --[PACKAGED_BY]--> `6/bookworm/Dockerfile` (container)
-- `6-next/bookworm` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
-- `6/alpine3.23` (code_module) --[PACKAGED_BY]--> `6-next/alpine3.23/Dockerfile` (container)
-- `6/alpine3.23` (code_module) --[PACKAGED_BY]--> `6/alpine3.23/Dockerfile` (container)
-- `6/bookworm` (code_module) --[PACKAGED_BY]--> `6-next/bookworm/Dockerfile` (container)
+- `16e35017-3cb7-41b5-8ed8-f4f6c70ed587` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
+- `6-next/alpine3.24` (code_module) --[PACKAGED_BY]--> `6-next/alpine3.24/Dockerfile` (container)
+- `6-next/alpine3.24` (code_module) --[PACKAGED_BY]--> `6/alpine3.24/Dockerfile` (container)
+- `6-next/trixie` (code_module) --[PACKAGED_BY]--> `6-next/trixie/Dockerfile` (container)
+- `6/alpine3.24` (code_module) --[PACKAGED_BY]--> `6-next/alpine3.24/Dockerfile` (container)
+- `6/alpine3.24` (code_module) --[PACKAGED_BY]--> `6/alpine3.24/Dockerfile` (container)
 - `6/bookworm` (code_module) --[PACKAGED_BY]--> `6/bookworm/Dockerfile` (container)
 - `6/bookworm` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
-- `809e813b-e423-4e3b-be97-fde34b99a38b` (code_module) --[PACKAGED_BY]--> `Dockerfile.template` (container)
 
 
 ## CI/CD Pipeline Topology

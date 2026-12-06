@@ -1,6 +1,6 @@
 {
   "repository": "grafana/tempo-operator",
-  "sha": "bad950f12d123ddfb25f650e78b864adf2301527",
+  "sha": "3427af43e0035f8740027f9eba126fee2a440884",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 311,
@@ -121,7 +121,7 @@
       ],
       "jobs": {
         "changelog": {
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "if": "github.event.pull_request.user.login != 'dependabot[bot]' &&\ngithub.event.pull_request.user.login != 'renovate-sh-app[bot]' &&\ngithub.event.pull_request.user.login != 'tempooperatorbot' &&\n!contains(github.event.pull_request.labels.*.name, 'Skip Changelog') &&\n!contains(github.event.pull_request.title, '[chore]')\n",
           "steps": [
             {
@@ -134,7 +134,7 @@
             },
             {
               "name": "Setup Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod"
               }
@@ -170,7 +170,7 @@
         {
           "id": "changelog",
           "name": "changelog",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 8,
           "needs": [],
           "environment": null
@@ -262,7 +262,7 @@
       "jobs": {
         "unit-tests": {
           "name": "Unit tests",
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "steps": [
             {
               "name": "Checkout",
@@ -274,7 +274,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod"
               }
@@ -301,7 +301,7 @@
         },
         "security": {
           "name": "Security",
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "permissions": {
             "actions": "read",
             "security-events": "write"
@@ -316,24 +316,24 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "languages": "go"
               }
             },
             {
               "name": "Autobuild",
-              "uses": "github/codeql-action/autobuild@33d7b85da1a04171e211befe2c739303b9a4c066"
+              "uses": "github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934"
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066"
+              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934"
             }
           ]
         },
         "dependency-review": {
           "name": "Dependency review",
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "if": "github.event_name == 'pull_request'",
           "permissions": {
             "contents": "read",
@@ -349,13 +349,13 @@
             },
             {
               "name": "Dependency review",
-              "uses": "actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294"
+              "uses": "actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec"
             }
           ]
         },
         "lint": {
           "name": "Code standards (linting)",
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "steps": [
             {
               "name": "Checkout",
@@ -379,7 +379,7 @@
         {
           "id": "unit-tests",
           "name": "Unit tests",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -387,7 +387,7 @@
         {
           "id": "security",
           "name": "Security",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -395,7 +395,7 @@
         {
           "id": "dependency-review",
           "name": "Dependency review",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 2,
           "needs": [],
           "environment": null
@@ -403,7 +403,7 @@
         {
           "id": "lint",
           "name": "Code standards (linting)",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 2,
           "needs": [],
           "environment": null
@@ -507,7 +507,7 @@
       "jobs": {
         "e2e-tests": {
           "name": "End-to-end tests ${{ matrix.name }}",
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "strategy": {
             "matrix": {
               "include": [
@@ -532,7 +532,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod"
               }
@@ -557,7 +557,7 @@
         },
         "upgrade-tests": {
           "name": "Upgrade tests ${{ matrix.name }}",
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "strategy": {
             "matrix": {
               "include": [
@@ -573,47 +573,38 @@
               "name": "Checkout",
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
-                "fetch-depth": 0,
                 "persist-credentials": false
               }
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod"
               }
             },
             {
-              "name": "Start kind",
-              "run": "kind create cluster --config kind-${{ matrix.kube-version }}.yaml --wait 5m"
+              "name": "Start kind with a local container registry",
+              "env": {
+                "KUBE_VERSION": "${{ matrix.kube-version }}"
+              },
+              "run": "docker run -d --restart=always -p 127.0.0.1:5000:5000 --network bridge --name kind-registry registry:2\n\n# let containerd read registry config from /etc/containerd/certs.d\ncat \"kind-${KUBE_VERSION}.yaml\" - > /tmp/kind.yaml <<EOF\ncontainerdConfigPatches:\n  - |-\n    [plugins.\"io.containerd.grpc.v1.cri\".registry]\n      config_path = \"/etc/containerd/certs.d\"\nEOF\nkind create cluster --config /tmp/kind.yaml --wait 5m\n\n# resolve localhost:5000 inside the cluster to the registry container\ndocker exec kind-control-plane mkdir -p /etc/containerd/certs.d/localhost:5000\necho '[host.\"http://kind-registry:5000\"]' | docker exec -i kind-control-plane cp /dev/stdin /etc/containerd/certs.d/localhost:5000/hosts.toml\ndocker network connect kind kind-registry\n"
             },
             {
-              "name": "Start a local container registry with TLS",
-              "run": "# install mkcert with pinned version and checksum for reproducible builds\nMKCERT_VERSION=v1.4.4\nMKCERT_SHA256=6d31c65b03972c6dc4a14ab429f2928300518b26503f58723e532d1b0a3bbb52\ncurl -sLo mkcert \"https://github.com/FiloSottile/mkcert/releases/download/${MKCERT_VERSION}/mkcert-${MKCERT_VERSION}-linux-amd64\"\necho \"${MKCERT_SHA256}  mkcert\" | sha256sum -c\nchmod +x mkcert\nsudo cp mkcert /usr/local/bin/mkcert\n\n# create and install root CA in system store\nsudo mkcert -install\nsudo systemctl restart docker\n\n# copy root CA in kind's system store\nsudo docker cp \"$(sudo mkcert -CAROOT)/rootCA.pem\" kind-control-plane:/usr/local/share/ca-certificates/mkcert.crt\ndocker exec kind-control-plane update-ca-certificates\ndocker exec kind-control-plane systemctl restart containerd\n\n# generate cert for registry\nmkdir -p /tmp/localregistry/certs\nsudo mkcert -cert-file /tmp/localregistry/certs/tls.crt -key-file /tmp/localregistry/certs/tls.key localregistry\n\n# make registry reachable\nhost_ip=$(dig +short \"$(hostname)\" | head -n1)\necho \"$host_ip localregistry\" | sudo tee -a /etc/hosts\n\n# start registry\ndocker run -d \\\n  --restart=always \\\n  --name registry \\\n  -v /tmp/localregistry/certs:/certs \\\n  -e REGISTRY_HTTP_TLS_CERTIFICATE=/certs/tls.crt \\\n  -e REGISTRY_HTTP_TLS_KEY=/certs/tls.key \\\n  -p 5000:5000 \\\n  registry:2\n"
-            },
-            {
-              "name": "Install chainsaw, OLM and minio",
+              "name": "Install chainsaw and OLM",
               "run": "set -e\nmake chainsaw olm-install\n"
             },
             {
               "name": "Build and push operator and bundle image to local container registry",
-              "id": "build",
-              "run": "kubectl wait --for=create packagemanifest/tempo-operator -n olm --timeout=5m\nLATEST_VERSION=$(kubectl get packagemanifest tempo-operator -n olm -o jsonpath='{.status.channels[?(@.name==\"alpha\")].currentCSVDesc.version}')\n\nif [ -z \"$LATEST_VERSION\" ]; then\n  echo \"::error::Could not resolve the Tempo Operator version from OLM\"\n  exit 1\nfi\n\nmake opm\nexport BUNDLE_IMGS=ghcr.io/grafana/tempo-operator/tempo-operator-bundle:v${LATEST_VERSION},${IMG_PREFIX}/tempo-operator-bundle:v${OPERATOR_VERSION}\nmake bundle docker-build docker-push bundle-build bundle-push catalog-build catalog-push\necho \"run-upgrade=true\" >> \"$GITHUB_OUTPUT\"\n",
+              "run": "kubectl wait --for=create packagemanifest/tempo-operator -n olm --timeout=5m\nLATEST_VERSION=$(kubectl get packagemanifest tempo-operator -n olm -o jsonpath='{.status.channels[?(@.name==\"alpha\")].currentCSVDesc.version}')\n\nif [ -z \"$LATEST_VERSION\" ]; then\n  echo \"::error::Could not resolve the Tempo Operator version from OLM\"\n  exit 1\nfi\n\nexport BUNDLE_IMGS=ghcr.io/grafana/tempo-operator/tempo-operator-bundle:v${LATEST_VERSION},${IMG_PREFIX}/tempo-operator-bundle:v${OPERATOR_VERSION}\nmake bundle docker-build docker-push bundle-build bundle-push catalog-build catalog-push\n",
               "env": {
-                "IMG_PREFIX": "localregistry:5000",
+                "IMG_PREFIX": "localhost:5000",
                 "OPERATOR_VERSION": "100.0.0"
               }
             },
             {
               "name": "Run tests",
-              "if": "steps.build.outputs.run-upgrade == 'true'",
               "run": "make e2e-upgrade"
-            },
-            {
-              "name": "Collect diagnostics on failure",
-              "if": "failure()",
-              "run": "echo \"=== Operator logs ===\"\nkubectl logs -n tempo-operator-system deployment/tempo-operator-controller\n"
             }
           ]
         }
@@ -622,7 +613,7 @@
         {
           "id": "e2e-tests",
           "name": "End-to-end tests ${{ matrix.name }}",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 5,
           "needs": [],
           "environment": null
@@ -630,8 +621,8 @@
         {
           "id": "upgrade-tests",
           "name": "Upgrade tests ${{ matrix.name }}",
-          "runner": "ubuntu-22.04",
-          "steps_count": 8,
+          "runner": "ubuntu-26.04",
+          "steps_count": 6,
           "needs": [],
           "environment": null
         }
@@ -666,7 +657,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e.yaml",
           "start_line": 65,
-          "end_line": 158,
+          "end_line": 128,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -778,7 +769,7 @@
       ],
       "jobs": {
         "test-utils": {
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "permissions": {
             "packages": "write"
           },
@@ -834,7 +825,7 @@
         {
           "id": "test-utils",
           "name": "test-utils",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 6,
           "needs": [],
           "environment": null
@@ -904,7 +895,7 @@
           "permissions": {
             "contents": "write"
           },
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "outputs": {
             "operator_version": "${{ steps.operator-version.outputs.version }}",
             "already_released": "${{ steps.released.outputs.already_released }}"
@@ -936,7 +927,7 @@
             {
               "name": "Set up Go",
               "if": "steps.released.outputs.already_released == 'false'",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod"
               }
@@ -978,7 +969,7 @@
         {
           "id": "release",
           "name": "release",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 6,
           "needs": [],
           "environment": null
@@ -1092,7 +1083,7 @@
       "jobs": {
         "publish": {
           "name": "Publish container images",
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "permissions": {
             "packages": "write"
           },
@@ -1178,7 +1169,7 @@
         {
           "id": "publish",
           "name": "Publish container images",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 10,
           "needs": [],
           "environment": null
@@ -1246,7 +1237,7 @@
       "jobs": {
         "scorecard-tests": {
           "name": "Scorecard test ${{ matrix.name }}",
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "strategy": {
             "matrix": {
               "include": [
@@ -1271,7 +1262,7 @@
             },
             {
               "name": "Set up Go",
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod"
               }
@@ -1308,7 +1299,7 @@
         {
           "id": "scorecard-tests",
           "name": "Scorecard test ${{ matrix.name }}",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 6,
           "needs": [],
           "environment": null
@@ -1363,7 +1354,7 @@
       "jobs": {
         "validate": {
           "name": "Build",
-          "runs-on": "ubuntu-22.04",
+          "runs-on": "ubuntu-26.04",
           "permissions": {},
           "steps": [
             {
@@ -1398,7 +1389,7 @@
         {
           "id": "validate",
           "name": "Build",
-          "runner": "ubuntu-22.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 4,
           "needs": [],
           "environment": null
@@ -5309,14 +5300,14 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "5e6dfdfd-2e93-4910-8b48-daa5c875cbb2",
+      "source": "a283a2a1-92e5-456a-90d6-6e8e88206384",
       "source_type": "code_module",
       "target": "reusable-publish-images.yaml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "5e6dfdfd-2e93-4910-8b48-daa5c875cbb2",
+      "source": "a283a2a1-92e5-456a-90d6-6e8e88206384",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

@@ -139,17 +139,17 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (54.04/100)
-- **Technical Debt Score**: 45.96
-- **Estimated Remediation Effort**: 275.43h
+- **Overall Grade**: `F` (54.03/100)
+- **Technical Debt Score**: 45.97
+- **Estimated Remediation Effort**: 299.43h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 41.44 | 0.20 | avg_cc=3.64, max_cc=54, duplication=65.95%, dead_code=3 |
-| Dependency Health | `A` | 97.00 | 0.15 | dependencies=1302, outdated=0, vulnerable=78, has_lockfile=True |
+| Dependency Health | `A` | 96.97 | 0.15 | dependencies=1302, outdated=0, vulnerable=79, has_lockfile=True |
 | Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=3.43, max_cognitive=103, fitness_violations=3, oversized_files=2 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=238, secrets=0, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=262, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -160,7 +160,7 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1302 | **Vulnerabilities**: 238 | **Secrets**: 0
+- **Dependencies Parsed**: 1302 | **Vulnerabilities**: 262 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -173,6 +173,7 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2g46-22mc-6gwp`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `5.9.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2mjp-6q6p-2qxm`** `undici` `5.9.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v35-w6hq-6mfw`** `@xmldom/xmldom` `0.8.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -186,6 +187,10 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 - **[MEDIUM] `GHSA-36p8-mvp6-cv38`** `wrangler` `2.4.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3787-6prv-h9w3`** `undici` `5.9.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37ch-88jc-xwx2`** `path-to-regexp` `0.1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.11.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.11.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.11.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3h5v-q93c-6h6q`** `ws` `8.11.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3h5v-q93c-6h6q`** `ws` `8.11.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3h5v-q93c-6h6q`** `ws` `8.11.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -198,11 +203,6 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 - **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4487-j8r4-4g2f`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4642-5mcj-2rqw`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `1.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4992-7rv2-5pvq`** `undici` `5.9.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.11.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4qx8-w7c3-pj3p`** `toml` `3.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@apihero/fetch` `0.1.0` (npm, `package-lock.json`)
@@ -247,7 +247,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0c23e0a7_7b79_403f_8de4_218121324186["0c23e0a7-7b79-403f-8de4-218121324186"]:::atlasCategory
+        mod_d74101f1_59e4_4621_80cd_6ad8d60f8ce4["d74101f1-59e4-4621-80cd-6ad8d60f8ce4"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -255,12 +255,12 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_main_yml_build["main.yml#build"]:::atlasJob
     end
-    mod_0c23e0a7_7b79_403f_8de4_218121324186 -->|BUILT_BY| job_main_yml_build
-    mod_0c23e0a7_7b79_403f_8de4_218121324186 -->|PACKAGED_BY| art_Dockerfile
+    mod_d74101f1_59e4_4621_80cd_6ad8d60f8ce4 -->|BUILT_BY| job_main_yml_build
+    mod_d74101f1_59e4_4621_80cd_6ad8d60f8ce4 -->|PACKAGED_BY| art_Dockerfile
 ```
 
-- `0c23e0a7-7b79-403f-8de4-218121324186` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
-- `0c23e0a7-7b79-403f-8de4-218121324186` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `d74101f1-59e4-4621-80cd-6ad8d60f8ce4` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
+- `d74101f1-59e4-4621-80cd-6ad8d60f8ce4` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

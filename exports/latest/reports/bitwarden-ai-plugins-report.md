@@ -6,36 +6,36 @@ description: Arc42 and Pipeline report for bitwarden/ai-plugins
 # Repository Architecture Analysis: bitwarden/ai-plugins
 
 ## Metadata
-- **SHA**: `80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c`
+- **SHA**: `b294d8e8e081505ba19b2e7a0d0bf5f7cc98eb4f`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 5.01
-- **avg_cyclomatic_complexity**: 4.73
+- **avg_cognitive_complexity**: 4.85
+- **avg_cyclomatic_complexity**: 4.61
 - **component_count**: 5
-- **dead_code_count**: 1
-- **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 86.12
+- **dead_code_count**: 2
+- **dead_code_symbols**: 2 entry(ies)
+- **duplication_pct**: 85.02
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 54
+- **files_analyzed**: 57
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
-- **framework**: TypeScript
+- **framework**: React
 - **import_edges**: 100 entry(ies)
-- **loc**: 12825
+- **loc**: 13598
 - **max_cognitive_complexity**: 137
 - **max_cyclomatic_complexity**: 98
-- **sloc**: 10172
-- **test_file_count**: 29
+- **sloc**: 10824
+- **test_file_count**: 30
 
 # Architecture: bitwarden/ai-plugins
 
 ## Context
 - **Repository**: `bitwarden/ai-plugins`
-- **SHA**: `80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c`
+- **SHA**: `b294d8e8e081505ba19b2e7a0d0bf5f7cc98eb4f`
 - **Ecosystem**: JavaScript/TypeScript
-- **Framework**: TypeScript
+- **Framework**: React
 
 ## Building Block View
 
@@ -71,32 +71,34 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (55.01/100)
-- **Technical Debt Score**: 44.99
-- **Estimated Remediation Effort**: 50.72h
+- **Overall Grade**: `F` (53.36/100)
+- **Technical Debt Score**: 46.64
+- **Estimated Remediation Effort**: 54.66h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 41.08 | 0.20 | avg_cc=4.73, max_cc=98, duplication=86.12%, dead_code=1 |
+| Code Quality | `F` | 39.56 | 0.20 | avg_cc=4.61, max_cc=98, duplication=85.02%, dead_code=2 |
 | Dependency Health | `A` | 96.97 | 0.15 | dependencies=33, outdated=0, vulnerable=2, has_lockfile=True |
-| Maintainability | `F` | 51.97 | 0.15 | avg_cognitive=5.01, max_cognitive=137, fitness_violations=3, oversized_files=1 |
-| Pipeline Health | `A` | 93.00 | 0.15 | workflows=6, operational_antipatterns=4, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=2, secrets=3, pipeline_security_findings=3 |
+| Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=4.85, max_cognitive=137, fitness_violations=3, oversized_files=1 |
+| Pipeline Health | `B` | 84.00 | 0.15 | workflows=7, operational_antipatterns=6, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=4, secrets=3, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.12) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.02) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (137.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (98.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 33 | **Vulnerabilities**: 2 | **Secrets**: 3
+- **Dependencies Parsed**: 33 | **Vulnerabilities**: 4 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `plugins/bitwarden-security-engineer/skills/detecting-secrets/SKILL.md:16` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -105,7 +107,7 @@ graph TD;
 
 ### Inventory Sample
 - `@modelcontextprotocol/sdk` `1.32.0` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
-- `@types/node` `24.13.3` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
+- `@types/node` `26.6.6` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
 - `axios` `1.20.0` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
 - `corepack` `0.36.0` (npm, `package.json`)
 - `corepack` `0.36.0` (npm, `plugins/bitwarden-atlassian-tools/mcp/bitwarden-atlassian-mcp-server/package.json`)
@@ -123,11 +125,11 @@ graph TD;
 - `@one-ini/wasm` `0.2.1` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `abbrev` `5.0.0` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `balanced-match` `4.0.4` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
-- `brace-expansion` `5.0.12` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
+- `brace-expansion` `5.0.13` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `commander` `14.0.3` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `config-chain` `1.1.13` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `editorconfig` `3.0.2` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
-- `glob` `13.0.6` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
+- `glob` `13.0.7` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `ini` `1.3.8` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `js-cookie` `3.0.8` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
 - `lru-cache` `11.5.3` (npm, `plugins/bitwarden-security-engineer/skills/auditing-external-claude-plugins/scripts/package-lock.json`)
@@ -169,8 +171,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["bitwarden/ai-plugins (6 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (3 workflows · 4 jobs)"]
+  pipeline_root(["bitwarden/ai-plugins (7 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (4 workflows · 5 jobs)"]
     direction TB
     subgraph sg_wf_0_Atlassian_MCP_Server_Build["Atlassian MCP Server Build (1 jobs)"]
       direction TB
@@ -195,23 +197,30 @@ graph TD;
       wf_3_Lint --> job_3_lint
     end
     pipeline_root --> wf_3_Lint
+    subgraph sg_wf_4_Plugin_Mod_Testing["Plugin Mod Testing (1 jobs)"]
+      direction TB
+      wf_4_Plugin_Mod_Testing(["Trigger: Plugin Mod Testing"]):::atlasWorkflow
+      job_4_testing["testing"]:::atlasJob
+      wf_4_Plugin_Mod_Testing --> job_4_testing
+    end
+    pipeline_root --> wf_4_Plugin_Mod_Testing
   end
   subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_4_Respond["Respond (1 jobs)"]
+    subgraph sg_wf_5_Respond["Respond (1 jobs)"]
       direction TB
-      wf_4_Respond(["Trigger: Respond"]):::atlasWorkflow
-      job_4_respond["respond"]:::atlasJob
-      wf_4_Respond --> job_4_respond
+      wf_5_Respond(["Trigger: Respond"]):::atlasWorkflow
+      job_5_respond["respond"]:::atlasJob
+      wf_5_Respond --> job_5_respond
     end
-    pipeline_root --> wf_4_Respond
-    subgraph sg_wf_5_Code_Review["Code Review (1 jobs)"]
+    pipeline_root --> wf_5_Respond
+    subgraph sg_wf_6_Code_Review["Code Review (1 jobs)"]
       direction TB
-      wf_5_Code_Review(["Trigger: Code Review"]):::atlasWorkflow
-      job_5_review["review"]:::atlasJob
-      wf_5_Code_Review --> job_5_review
+      wf_6_Code_Review(["Trigger: Code Review"]):::atlasWorkflow
+      job_6_review["review"]:::atlasJob
+      wf_6_Code_Review --> job_6_review
     end
-    pipeline_root --> wf_5_Code_Review
+    pipeline_root --> wf_6_Code_Review
   end
   subgraph sg_grp_2_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB

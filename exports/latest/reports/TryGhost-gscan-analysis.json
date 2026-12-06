@@ -1,6 +1,6 @@
 {
   "repository": "TryGhost/gscan",
-  "sha": "0effa7cfa902cc5f31345e9379a1a20fc8e026fe",
+  "sha": "77ba01f08a55f2e543d4094d5b3056fd838169cd",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 124,
@@ -722,7 +722,7 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "env": {
                 "FORCE_COLOR": 0
               },
@@ -830,7 +830,7 @@
             },
             {
               "name": "Set up Node.js",
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "env": {
                 "FORCE_COLOR": 0
               },
@@ -1097,7 +1097,7 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "lts/*",
                 "registry-url": "https://registry.npmjs.org",
@@ -1630,9 +1630,9 @@
   "dependencies": [
     {
       "name": "@sentry/node",
-      "version": "11.19.0",
+      "version": "11.23.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/node@11.19.0",
+      "purl": "pkg:npm/%40sentry/node@11.23.0",
       "manifest_file": "apps/web/package.json",
       "line": 30,
       "is_direct": true,
@@ -1825,9 +1825,9 @@
     },
     {
       "name": "eslint",
-      "version": "10.15.0",
+      "version": "10.16.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/eslint@10.15.0",
+      "purl": "pkg:npm/eslint@10.16.0",
       "manifest_file": "package.json",
       "line": 36,
       "is_direct": true,
@@ -2116,21 +2116,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "apps/web",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "d549dea9-9b6d-465a-b657-027eb1e08c77",
+      "source": "8837222d-03d3-4c28-a63a-b4713b4eedd7",
       "source_type": "code_module",
       "target": "deploy.yml#build-and-push",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "d549dea9-9b6d-465a-b657-027eb1e08c77",
+      "source": "8837222d-03d3-4c28-a63a-b4713b4eedd7",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "apps/web",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

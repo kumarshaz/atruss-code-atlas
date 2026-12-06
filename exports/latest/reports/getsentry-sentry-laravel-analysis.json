@@ -1,11 +1,11 @@
 {
   "repository": "getsentry/sentry-laravel",
-  "sha": "a12f638826a4d09131b63d15ac6bc8e08b29b724",
+  "sha": "81f479083a1e46d9884f1ed35e011f13164de9b6",
   "ecosystem": "PHP",
   "metrics": {
     "files_analyzed": 141,
-    "loc": 19306,
-    "sloc": 13438,
+    "loc": 19323,
+    "sloc": 13439,
     "component_count": 141,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -631,6 +631,70 @@
         "critical_nodes": [
           "php-cs-fixer",
           "phpstan"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
+      "id": "pr-classifiers.yml",
+      "path": ".github/workflows/pr-classifiers.yml",
+      "name": "PR classifiers",
+      "triggers": [
+        "pull_request_target"
+      ],
+      "jobs": {
+        "classify": {
+          "name": "PR classifiers",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 10,
+          "permissions": {
+            "contents": "read",
+            "pull-requests": "write"
+          },
+          "steps": [
+            {
+              "uses": "getsentry/github-workflows/pr-classifiers@edc87d6f133ac6204e22dee5123167a5eff3ed79",
+              "with": {
+                "app-client-id": "${{ vars.CLASSIFIERS_APP_CLIENT_ID }}",
+                "app-private-key": "${{ secrets.CLASSIFIERS_APP_KEY }}",
+                "ai-gateway-api-key": "${{ secrets.AI_GATEWAY_API_KEY }}",
+                "publish-comment": true
+              }
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "classify",
+          "name": "PR classifiers",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [],
+      "anti_patterns": [],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "classify": 0.0
+        },
+        "pagerank": {
+          "classify": 1.0
+        },
+        "downstream_impact": {
+          "classify": []
+        },
+        "critical_nodes": [
+          "classify"
         ],
         "max_blast_radius": 0
       }
@@ -1592,7 +1656,7 @@
     "overall_score": 68.66,
     "overall_grade": "D",
     "technical_debt_score": 31.34,
-    "remediation_hours": 42.34,
+    "remediation_hours": 64.33,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1606,7 +1670,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=30, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=52, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1634,7 +1698,7 @@
         "score": 70.0,
         "grade": "C",
         "weight": 0.15,
-        "details": "workflows=3, operational_antipatterns=6, parallel_branches=True"
+        "details": "workflows=4, operational_antipatterns=6, parallel_branches=True"
       }
     }
   },
@@ -1773,17 +1837,39 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-4mg9-vhxq-vm7j",
+        "GHSA-559m-v249-7qw2",
         "GHSA-5vg9-5847-vvmq",
+        "GHSA-5xc4-gpwg-p8wq",
         "GHSA-63hm-g96r-2m2q",
         "GHSA-66hf-2p6w-jqfw",
+        "GHSA-6pxv-c29g-cc5h",
+        "GHSA-6rv8-qj5v-p8ch",
         "GHSA-78fx-h6xr-vch4",
+        "GHSA-8h64-cpq2-9h2g",
+        "GHSA-9966-43cq-4mpr",
+        "GHSA-c25c-x5r7-2v5m",
+        "GHSA-cgwv-q695-mj8g",
+        "GHSA-ch34-gjmh-c4hp",
+        "GHSA-cq3g-fj94-c8p3",
         "GHSA-crmm-hgp2-wgrp",
+        "GHSA-cvfq-f547-rv2g",
+        "GHSA-f3ph-5p6j-34xr",
         "GHSA-f9x3-7vq9-cph6",
         "GHSA-gv7v-rgg6-548h",
+        "GHSA-gvpq-g4gw-8p4x",
+        "GHSA-h2hg-mfj4-rg7q",
+        "GHSA-h84h-g58v-xg2h",
+        "GHSA-hmj2-jgmw-v4m4",
+        "GHSA-hv67-wfqj-w9xv",
+        "GHSA-hxc4-wvjf-r59p",
         "GHSA-jh5r-qr3c-85q8",
         "GHSA-pfg4-p438-p874",
         "GHSA-qm5c-m76r-2hfr",
+        "GHSA-v5ch-g375-82r6",
+        "GHSA-vfxr-r8f8-gfmp",
         "GHSA-w68r-5p45-5rqp",
+        "GHSA-ww2c-pqp9-rvrq",
+        "GHSA-wwq3-m3j5-wv66",
         "GHSA-x7p5-p2c9-phvg"
       ]
     },
@@ -2093,7 +2179,33 @@
       "line": 42
     },
     {
+      "id": "GHSA-559m-v249-7qw2",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
       "id": "GHSA-5vg9-5847-vvmq",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-5xc4-gpwg-p8wq",
       "package": "laravel/framework",
       "purl": "pkg:composer/laravel/framework@6.0",
       "installed_version": "6.0",
@@ -2132,6 +2244,32 @@
       "line": 42
     },
     {
+      "id": "GHSA-6pxv-c29g-cc5h",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-6rv8-qj5v-p8ch",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
       "id": "GHSA-78fx-h6xr-vch4",
       "package": "laravel/framework",
       "purl": "pkg:composer/laravel/framework@6.0",
@@ -2145,7 +2283,111 @@
       "line": 42
     },
     {
+      "id": "GHSA-8h64-cpq2-9h2g",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-9966-43cq-4mpr",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-c25c-x5r7-2v5m",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-cgwv-q695-mj8g",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-ch34-gjmh-c4hp",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-cq3g-fj94-c8p3",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
       "id": "GHSA-crmm-hgp2-wgrp",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-cvfq-f547-rv2g",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-f3ph-5p6j-34xr",
       "package": "laravel/framework",
       "purl": "pkg:composer/laravel/framework@6.0",
       "installed_version": "6.0",
@@ -2172,6 +2414,84 @@
     },
     {
       "id": "GHSA-gv7v-rgg6-548h",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-gvpq-g4gw-8p4x",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-h2hg-mfj4-rg7q",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-h84h-g58v-xg2h",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-hmj2-jgmw-v4m4",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-hv67-wfqj-w9xv",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-hxc4-wvjf-r59p",
       "package": "laravel/framework",
       "purl": "pkg:composer/laravel/framework@6.0",
       "installed_version": "6.0",
@@ -2223,7 +2543,59 @@
       "line": 42
     },
     {
+      "id": "GHSA-v5ch-g375-82r6",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-vfxr-r8f8-gfmp",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
       "id": "GHSA-w68r-5p45-5rqp",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-ww2c-pqp9-rvrq",
+      "package": "laravel/framework",
+      "purl": "pkg:composer/laravel/framework@6.0",
+      "installed_version": "6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "composer.json",
+      "line": 42
+    },
+    {
+      "id": "GHSA-wwq3-m3j5-wv66",
       "package": "laravel/framework",
       "purl": "pkg:composer/laravel/framework@6.0",
       "installed_version": "6.0",
@@ -2279,35 +2651,42 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "6d2aef75-bcd4-46c4-abf8-eb83ad1d92af",
+      "source": "2ef6f936-adf9-4717-a0f9-c93c6541ae4d",
       "source_type": "code_module",
       "target": "ci.yaml#phpunit",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "6d2aef75-bcd4-46c4-abf8-eb83ad1d92af",
+      "source": "2ef6f936-adf9-4717-a0f9-c93c6541ae4d",
       "source_type": "code_module",
       "target": "ci.yaml#phpunit-legacy",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "6d2aef75-bcd4-46c4-abf8-eb83ad1d92af",
+      "source": "2ef6f936-adf9-4717-a0f9-c93c6541ae4d",
       "source_type": "code_module",
       "target": "cs.yaml#php-cs-fixer",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "6d2aef75-bcd4-46c4-abf8-eb83ad1d92af",
+      "source": "2ef6f936-adf9-4717-a0f9-c93c6541ae4d",
       "source_type": "code_module",
       "target": "cs.yaml#phpstan",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "6d2aef75-bcd4-46c4-abf8-eb83ad1d92af",
+      "source": "2ef6f936-adf9-4717-a0f9-c93c6541ae4d",
+      "source_type": "code_module",
+      "target": "pr-classifiers.yml#classify",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "2ef6f936-adf9-4717-a0f9-c93c6541ae4d",
       "source_type": "code_module",
       "target": "publish-release.yaml#release",
       "target_type": "ci_job",

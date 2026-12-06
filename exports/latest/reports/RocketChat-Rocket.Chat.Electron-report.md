@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for RocketChat/Rocket.Chat.Electron
 # Repository Architecture Analysis: RocketChat/Rocket.Chat.Electron
 
 ## Metadata
-- **SHA**: `3898414727e17fb889f474c8c4010cb23a5af3c9`
+- **SHA**: `230a125b72b2eda4a356f72369406639b1ccf920`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 3.42
 - **avg_cyclomatic_complexity**: 3.5
-- **component_count**: 178
+- **component_count**: 179
 - **dead_code_count**: 28
 - **dead_code_symbols**: 28 entry(ies)
 - **duplication_pct**: 85.93
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 766
+- **files_analyzed**: 768
 - **fitness_passed**: False
 - **fitness_violation_count**: 4
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 127766
+- **loc**: 128177
 - **max_cognitive_complexity**: 199
 - **max_cyclomatic_complexity**: 126
-- **sloc**: 106220
-- **test_file_count**: 294
+- **sloc**: 106579
+- **test_file_count**: 295
 
 # Architecture: RocketChat/Rocket.Chat.Electron
 
 ## Context
 - **Repository**: `RocketChat/Rocket.Chat.Electron`
-- **SHA**: `3898414727e17fb889f474c8c4010cb23a5af3c9`
+- **SHA**: `230a125b72b2eda4a356f72369406639b1ccf920`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["RocketChat/Rocket.Chat.Electron (178 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (176)"]
+    repo_root(["RocketChat/Rocket.Chat.Electron (179 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (177)"]
       direction TB
-      dir_0_src["src (176)"]:::atlasCategory
-      sub_0_0_ui["ui (138)"]:::atlasWorkflow
+      dir_0_src["src (177)"]:::atlasCategory
+      sub_0_0_ui["ui (139)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_ui
       sub_0_1_logViewerWindow["logViewerWindow (12)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_logViewerWindow
@@ -67,9 +67,9 @@ graph TD;
     repo_root --> dir_1__root_
     dir_2_workspaces["workspaces (1)"]:::atlasCategory
     repo_root --> dir_2_workspaces
-    sub_0_2_settingsWindow -.->|"207 deps"| sub_0_0_ui
-    sub_0_more -.->|"161 deps"| sub_0_0_ui
-    sub_0_1_logViewerWindow -.->|"144 deps"| sub_0_0_ui
+    sub_0_2_settingsWindow -.->|"212 deps"| sub_0_0_ui
+    sub_0_more -.->|"165 deps"| sub_0_0_ui
+    sub_0_1_logViewerWindow -.->|"148 deps"| sub_0_0_ui
     sub_0_0_ui -.->|"96 deps"| sub_0_1_logViewerWindow
     sub_0_0_ui -.->|"36 deps"| sub_0_more
     sub_0_2_settingsWindow -.->|"30 deps"| sub_0_1_logViewerWindow
@@ -81,41 +81,41 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 178 across 3 module group(s):
+Showing top 60 representative components out of 179 across 3 module group(s):
 
-- **Module `src`** (176 components — UI_COMPONENT: 162, SERVICE: 14)
+- **Module `src`** (177 components — UI_COMPONENT: 163, SERVICE: 14)
 - **Module `(root)`** (1 components — MODULE: 1)
 - **Module `workspaces`** (1 components — MODULE: 1)
 
-- **Shell** (`src/ui/components/Shell/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+42 more))
-- **DownloadsWindow** (`src/downloadsWindow/DownloadsWindow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, DayHeader (+41 more))
-- **SettingsWindow** (`src/settingsWindow/SettingsWindow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+40 more))
-- **WindowControls** (`src/ui/components/TabBar/WindowControls.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CloseGlyph, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+40 more))
-- **WindowControls** (`src/ui/windowChrome/WindowControls.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CloseGlyph, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+40 more))
-- **DownloadsSidebar** (`src/downloadsWindow/DownloadsSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+39 more))
-- **CertificatesSection** (`src/settingsWindow/sections/CertificatesSection.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CertificateRow, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+38 more))
-- **DownloadRow** (`src/downloadsWindow/DownloadRow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CopiedStatus, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+38 more))
-- **LogViewerSidebar** (`src/logViewerWindow/LogViewerSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
-- **LogViewerToolbar** (`src/logViewerWindow/LogViewerToolbar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CopiedStatus, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+38 more))
-- **AddServerView** (`src/ui/components/AddServerView/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
-- **DocumentViewerWindow** (`src/documentViewerWindow/DocumentViewerWindow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
-- **DownloadsIndicator** (`src/ui/components/TopBar/DownloadsIndicator.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
-- **LogEntry** (`src/logViewerWindow/LogEntry.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CopiedStatus, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+37 more))
-- **LogTimeline** (`src/logViewerWindow/LogTimeline.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
-- **SETTINGS_TABPANEL_ID** (`src/settingsWindow/SettingsSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
-- **ServerPane** (`src/ui/components/ServersView/ServerPane.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
-- **SettingsSidebar** (`src/settingsWindow/SettingsSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
-- **SupportedVersionDialog** (`src/ui/components/SupportedVersionDialog/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
-- **WindowToolbar** (`src/ui/windowChrome/WindowToolbar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
-- **CertificateRow** (`src/settingsWindow/sections/CertificateRow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+36 more))
-- **Dialog** (`src/ui/components/Dialog/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+36 more))
-- **FilterRow** (`src/ui/windowChrome/FilterRow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+36 more))
-- **MeatballMenuButton** (`src/ui/components/TabBar/MeatballMenuButton.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+36 more))
-- **NavRow** (`src/ui/windowChrome/NavRow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+36 more))
-- **ScreenSharingDialog** (`src/ui/components/ScreenSharingDialog/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+36 more))
-- **TabBar** (`src/ui/components/TabBar/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+36 more))
-- **TextButton** (`src/ui/windowChrome/TextButton.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+36 more))
-- **TopBar** (`src/ui/components/TopBar/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+36 more))
+- **Shell** (`src/ui/components/Shell/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+43 more))
+- **DownloadsWindow** (`src/downloadsWindow/DownloadsWindow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, DayHeader (+42 more))
+- **SettingsWindow** (`src/settingsWindow/SettingsWindow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+41 more))
+- **WindowControls** (`src/ui/components/TabBar/WindowControls.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CloseGlyph, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+41 more))
+- **WindowControls** (`src/ui/windowChrome/WindowControls.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CloseGlyph, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+41 more))
+- **DownloadsSidebar** (`src/downloadsWindow/DownloadsSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+40 more))
+- **CertificatesSection** (`src/settingsWindow/sections/CertificatesSection.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CertificateRow, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+39 more))
+- **DownloadRow** (`src/downloadsWindow/DownloadRow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CopiedStatus, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+39 more))
+- **LogViewerSidebar** (`src/logViewerWindow/LogViewerSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+39 more))
+- **LogViewerToolbar** (`src/logViewerWindow/LogViewerToolbar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CopiedStatus, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+39 more))
+- **AddServerView** (`src/ui/components/AddServerView/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
+- **DocumentViewerWindow** (`src/documentViewerWindow/DocumentViewerWindow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
+- **DownloadsIndicator** (`src/ui/components/TopBar/DownloadsIndicator.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
+- **LogEntry** (`src/logViewerWindow/LogEntry.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, CopiedStatus, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS (+38 more))
+- **LogTimeline** (`src/logViewerWindow/LogTimeline.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
+- **SETTINGS_TABPANEL_ID** (`src/settingsWindow/SettingsSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
+- **ServerPane** (`src/ui/components/ServersView/ServerPane.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
+- **SettingsSidebar** (`src/settingsWindow/SettingsSidebar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
+- **SupportedVersionDialog** (`src/ui/components/SupportedVersionDialog/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
+- **WindowToolbar** (`src/ui/windowChrome/WindowToolbar.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+38 more))
+- **CertificateRow** (`src/settingsWindow/sections/CertificateRow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
+- **Dialog** (`src/ui/components/Dialog/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
+- **FilterRow** (`src/ui/windowChrome/FilterRow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
+- **MeatballMenuButton** (`src/ui/components/TabBar/MeatballMenuButton.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
+- **NavRow** (`src/ui/windowChrome/NavRow.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
+- **ScreenSharingDialog** (`src/ui/components/ScreenSharingDialog/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
+- **TabBar** (`src/ui/components/TabBar/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
+- **TextButton** (`src/ui/windowChrome/TextButton.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
+- **TopBar** (`src/ui/components/TopBar/index.tsx`): UI_COMPONENT (deps: BadgeWrapper, CLIENT_CHROME_CORNER_RADIUS_PX, CaptureIndicator, DOWNLOAD_NAME_CLASS, DRAG_REGION_CLASS, Divider (+37 more))
 - **TestService** (`src/store/__tests__/index.spec.ts`): SERVICE (deps: AddServerView, ClearCacheDialog, Dialog, OutlookCredentialsDialog, ScreenSharingDialog, SelectClientCertificateDialog (+9 more))
 - **GeneralSection** (`src/settingsWindow/sections/GeneralSection.tsx`): UI_COMPONENT (deps: AvailableBrowsers, CheckForUpdates, DownloadsPercentage, E2ePdfPreviewSizeLimit, FlashFrame, MenuBar (+7 more))
 - **AdvancedSection** (`src/settingsWindow/sections/AdvancedSection.tsx`): UI_COMPONENT (deps: DebugLogging, DetailedEventsLogging, HardwareAcceleration, ReportErrors, ResetWindowBounds, SettingGroupDivider (+2 more))
@@ -152,15 +152,15 @@ Showing top 60 representative components out of 178 across 3 module group(s):
 
 - **Overall Grade**: `F` (46.91/100)
 - **Technical Debt Score**: 53.09
-- **Estimated Remediation Effort**: 139.96h
+- **Estimated Remediation Effort**: 144.46h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 28.00 | 0.20 | avg_cc=3.50, max_cc=126, duplication=85.93%, dead_code=28 |
 | Dependency Health | `B` | 81.37 | 0.15 | dependencies=124, outdated=0, vulnerable=9, has_lockfile=False |
-| Maintainability | `F` | 25.00 | 0.15 | avg_cognitive=3.42, max_cognitive=199, fitness_violations=4, oversized_files=13 |
+| Maintainability | `F` | 25.00 | 0.15 | avg_cognitive=3.42, max_cognitive=199, fitness_violations=4, oversized_files=14 |
 | Pipeline Health | `A` | 99.00 | 0.15 | workflows=4, operational_antipatterns=2, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=62, secrets=0, pipeline_security_findings=8 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=65, secrets=0, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -175,7 +175,7 @@ Showing top 60 representative components out of 178 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 124 | **Vulnerabilities**: 62 | **Secrets**: 0
+- **Dependencies Parsed**: 124 | **Vulnerabilities**: 65 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -208,6 +208,7 @@ Showing top 60 representative components out of 178 across 3 module group(s):
 - **[MEDIUM] `GHSA-9fr6-4gfg-395g`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c2j3-45gr-mqc4`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c6gr-qvv4-5v3f`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `11.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-cmwh-pvxp-8882`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-crv5-9vww-q3g8`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-fvcv-3m26-pcqx`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -216,8 +217,7 @@ Showing top 60 representative components out of 178 across 3 module group(s):
 - **[MEDIUM] `GHSA-h7mw-gpvr-xq4m`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-hfxv-24rg-xrqf`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-hpcv-96wg-7vj8`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-j5f8-grm9-p9fc`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-j8rh-479h-cp32`** `axios` `1.13.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.3.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@actions/core` `1.10.1` (npm, `workspaces/desktop-release-action/package.json`)
@@ -240,14 +240,14 @@ Showing top 60 representative components out of 178 across 3 module group(s):
 - `@fiahfy/ico-convert` `0.0.12` (npm, `package.json`)
 - `@kayahr/jest-electron-runner` `29.14.0` (npm, `package.json`)
 - `@octokit/webhooks-types` `7.3.1` (npm, `workspaces/desktop-release-action/package.json`)
-- `@rocket.chat/css-in-js` `0.32.0` (npm, `package.json`)
+- `@rocket.chat/css-in-js` `0.34.0` (npm, `package.json`)
 - `@rocket.chat/desktop-api` `1.1.0` (npm, `package.json`)
 - `@rocket.chat/eslint-config` `0.7.0` (npm, `package.json`)
 - `@rocket.chat/eslint-config` `0.7.0` (npm, `workspaces/desktop-release-action/package.json`)
-- `@rocket.chat/fuselage` `0.80.0` (npm, `package.json`)
-- `@rocket.chat/fuselage-hooks` `0.42.0` (npm, `package.json`)
+- `@rocket.chat/fuselage` `2.0.0` (npm, `package.json`)
+- `@rocket.chat/fuselage-hooks` `0.44.1` (npm, `package.json`)
 - `@rocket.chat/fuselage-polyfills` `0.31.25` (npm, `package.json`)
-- `@rocket.chat/icons` `0.37.0` (npm, `package.json`)
+- `@rocket.chat/icons` `0.53.0` (npm, `package.json`)
 - `@rocket.chat/prettier-config` `0.31.25` (npm, `package.json`)
 - `@rocket.chat/prettier-config` `0.31.25` (npm, `workspaces/desktop-release-action/package.json`)
 - ... (+94 more dependencies)

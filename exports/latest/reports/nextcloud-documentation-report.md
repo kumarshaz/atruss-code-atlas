@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 # Repository Architecture Analysis: nextcloud/documentation
 
 ## Metadata
-- **SHA**: `a38b55526313b4b773362ebed66aec3f518a5df2`
+- **SHA**: `51f8d4fde051704a0d52ed937285dd616576e254`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -61,11 +61,11 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 - `Jinja2` `3.1.6` (PyPI, `requirements.txt`)
 - `MarkupSafe` `3.0.4` (PyPI, `requirements.txt`)
 - `Pillow` `13.0.0` (PyPI, `requirements.txt`)
-- `PyYAML` `6.0.3` (PyPI, `requirements.txt`)
+- `PyYAML` `6.0.4` (PyPI, `requirements.txt`)
 - `Pygments` `2.21.0` (PyPI, `requirements.txt`)
 - `Sphinx` `9.2.0` (PyPI, `requirements.txt`)
 - `alabaster` `1.0.0` (PyPI, `requirements.txt`)
-- `certifi` `2026.10.23` (PyPI, `requirements.txt`)
+- `certifi` `2026.11.20` (PyPI, `requirements.txt`)
 - `charset-normalizer` `3.5.2` (PyPI, `requirements.txt`)
 - `docutils` `0.21.2` (PyPI, `requirements.txt`)
 - `idna` `3.20` (PyPI, `requirements.txt`)

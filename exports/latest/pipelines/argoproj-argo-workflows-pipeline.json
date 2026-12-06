@@ -1,8 +1,8 @@
 {
   "org": "argoproj",
   "repository": "argo-workflows",
-  "sha": "f5d19ed0d37d22545bd40627e1949a032219871f",
-  "analyzed_at": "2026-11-29T16:13:06Z",
+  "sha": "cc0332b89255c62bbfa30820d412d8794c5572bd",
+  "analyzed_at": "2026-12-06T16:10:31Z",
   "workflows": [
     {
       "id": "changelog.yaml",
@@ -369,7 +369,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
           "start_line": 25,
-          "end_line": 143,
+          "end_line": 145,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -379,8 +379,8 @@
           "message": "Job 'e2e-tests-composite-result' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 478,
-          "end_line": 504,
+          "start_line": 483,
+          "end_line": 509,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -390,8 +390,8 @@
           "message": "Job 'tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 166,
-          "end_line": 166,
+          "start_line": 168,
+          "end_line": 168,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -401,8 +401,8 @@
           "message": "Job 'e2e-tools' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 243,
-          "end_line": 243,
+          "start_line": 241,
+          "end_line": 241,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -412,8 +412,8 @@
           "message": "Job 'e2e-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 389,
-          "end_line": 389,
+          "start_line": 394,
+          "end_line": 394,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -423,8 +423,8 @@
           "message": "Job 'e2e-ui' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 649,
-          "end_line": 649,
+          "start_line": 661,
+          "end_line": 661,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -785,7 +785,7 @@
       "path": ".github/workflows/pr.yaml",
       "name": "PR Title Check",
       "triggers": [
-        "pull_request_target"
+        "pull_request"
       ],
       "jobs": [
         {
@@ -826,8 +826,8 @@
           "message": "Job 'title-check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr.yaml",
-          "start_line": 19,
-          "end_line": 32,
+          "start_line": 21,
+          "end_line": 34,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1410,7 +1410,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/stale.yaml",
           "start_line": 17,
-          "end_line": 53,
+          "end_line": 58,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

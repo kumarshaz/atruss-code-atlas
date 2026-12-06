@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Ghost-CLI
 # Repository Architecture Analysis: TryGhost/Ghost-CLI
 
 ## Metadata
-- **SHA**: `00cbe4d62a4851e4dfb5c6eef8c21ee114266dd2`
+- **SHA**: `d44230b50365aed2720b81c96c0d5c6d665b1003`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for TryGhost/Ghost-CLI
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 37707
+- **loc**: 37695
 - **max_cognitive_complexity**: 60
 - **max_cyclomatic_complexity**: 25
-- **sloc**: 30198
+- **sloc**: 30186
 - **test_file_count**: 133
 
 # Architecture: TryGhost/Ghost-CLI
 
 ## Context
 - **Repository**: `TryGhost/Ghost-CLI`
-- **SHA**: `00cbe4d62a4851e4dfb5c6eef8c21ee114266dd2`
+- **SHA**: `d44230b50365aed2720b81c96c0d5c6d665b1003`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -98,7 +98,7 @@ graph TD;
 
 ### Inventory Sample
 - `@tryghost/zip` `4.1.0` (npm, `package.json`)
-- `@vitest/coverage-v8` `5.1.1` (npm, `package.json`)
+- `@vitest/coverage-v8` `5.1.2` (npm, `package.json`)
 - `abbrev` `5.0.0` (npm, `package.json`)
 - `boxen` `9.0.0` (npm, `package.json`)
 - `chalk` `6.0.1` (npm, `package.json`)
@@ -117,8 +117,8 @@ graph TD;
 - `lodash` `4.18.1` (npm, `package.json`)
 - `log-symbols` `7.0.1` (npm, `package.json`)
 - `mysql2` `3.24.6` (npm, `package.json`)
-- `nock` `15.0.6` (npm, `package.json`)
-- `node-stream-zip` `1.16.0` (npm, `package.json`)
+- `nock` `15.0.7` (npm, `package.json`)
+- `node-stream-zip` `1.17.0` (npm, `package.json`)
 - `ora` `10.0.0` (npm, `package.json`)
 - `oxfmt` `0.79.0` (npm, `package.json`)
 - `oxlint` `1.94.0` (npm, `package.json`)

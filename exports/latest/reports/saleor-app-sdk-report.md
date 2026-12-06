@@ -78,17 +78,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.53/100)
-- **Technical Debt Score**: 43.47
-- **Estimated Remediation Effort**: 138.05h
+- **Overall Grade**: `F` (56.52/100)
+- **Technical Debt Score**: 43.48
+- **Estimated Remediation Effort**: 144.05h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 61.50 | 0.20 | avg_cc=1.97, max_cc=16, duplication=80.89%, dead_code=6 |
-| Dependency Health | `A` | 98.40 | 0.15 | dependencies=904, outdated=0, vulnerable=29, has_lockfile=True |
+| Dependency Health | `A` | 98.29 | 0.15 | dependencies=904, outdated=0, vulnerable=31, has_lockfile=True |
 | Maintainability | `D` | 62.50 | 0.15 | avg_cognitive=1.08, max_cognitive=29, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `D` | 64.00 | 0.15 | workflows=3, operational_antipatterns=7, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=92, secrets=1, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=98, secrets=1, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -99,7 +99,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 904 | **Vulnerabilities**: 92 | **Secrets**: 1
+- **Dependencies Parsed**: 904 | **Vulnerabilities**: 98 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -109,6 +109,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `6.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `6.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37qj-frw5-hhjh`** `fast-xml-parser` `5.2.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -140,8 +141,7 @@ graph TD;
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-73rr-hh4g-fpgx`** `diff` `5.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `@vitest/mocker` `4.0.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7cfw-w2rf-f3jc`** `fast-xml-parser` `5.2.5` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/app-bridge/use-dashboard-token.test.ts:12` (`const VALID_TOKEN = "eyJh***REDACTED***";`)
@@ -189,7 +189,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_56fbfc2a_aca0_4e9f_8c74_8d12d11d225a["56fbfc2a-aca0-4e9f-8c74-8d12d11d225a"]:::atlasCategory
+        mod_edd0a527_d89f_4ce0_8e2d_88763df030be["edd0a527-d89f-4ce0-8e2d-88763df030be"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_assign_pr_yml_assign_creator["assign-pr.yml#assign_creator"]:::atlasJob
@@ -198,18 +198,18 @@ flowchart LR
         job_main_yml_test["main.yml#test"]:::atlasJob
         job_prepare_release_yml_release["prepare-release.yml#release"]:::atlasJob
     end
-    mod_56fbfc2a_aca0_4e9f_8c74_8d12d11d225a -->|BUILT_BY| job_assign_pr_yml_assign_creator
-    mod_56fbfc2a_aca0_4e9f_8c74_8d12d11d225a -->|BUILT_BY| job_main_yml_build
-    mod_56fbfc2a_aca0_4e9f_8c74_8d12d11d225a -->|BUILT_BY| job_main_yml_lint
-    mod_56fbfc2a_aca0_4e9f_8c74_8d12d11d225a -->|BUILT_BY| job_main_yml_test
-    mod_56fbfc2a_aca0_4e9f_8c74_8d12d11d225a -->|DEPLOYED_BY| job_prepare_release_yml_release
+    mod_edd0a527_d89f_4ce0_8e2d_88763df030be -->|BUILT_BY| job_assign_pr_yml_assign_creator
+    mod_edd0a527_d89f_4ce0_8e2d_88763df030be -->|BUILT_BY| job_main_yml_build
+    mod_edd0a527_d89f_4ce0_8e2d_88763df030be -->|BUILT_BY| job_main_yml_lint
+    mod_edd0a527_d89f_4ce0_8e2d_88763df030be -->|BUILT_BY| job_main_yml_test
+    mod_edd0a527_d89f_4ce0_8e2d_88763df030be -->|DEPLOYED_BY| job_prepare_release_yml_release
 ```
 
-- `56fbfc2a-aca0-4e9f-8c74-8d12d11d225a` (code_module) --[BUILT_BY]--> `assign-pr.yml#assign_creator` (ci_job)
-- `56fbfc2a-aca0-4e9f-8c74-8d12d11d225a` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
-- `56fbfc2a-aca0-4e9f-8c74-8d12d11d225a` (code_module) --[BUILT_BY]--> `main.yml#lint` (ci_job)
-- `56fbfc2a-aca0-4e9f-8c74-8d12d11d225a` (code_module) --[BUILT_BY]--> `main.yml#test` (ci_job)
-- `56fbfc2a-aca0-4e9f-8c74-8d12d11d225a` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#release` (ci_job)
+- `edd0a527-d89f-4ce0-8e2d-88763df030be` (code_module) --[BUILT_BY]--> `assign-pr.yml#assign_creator` (ci_job)
+- `edd0a527-d89f-4ce0-8e2d-88763df030be` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
+- `edd0a527-d89f-4ce0-8e2d-88763df030be` (code_module) --[BUILT_BY]--> `main.yml#lint` (ci_job)
+- `edd0a527-d89f-4ce0-8e2d-88763df030be` (code_module) --[BUILT_BY]--> `main.yml#test` (ci_job)
+- `edd0a527-d89f-4ce0-8e2d-88763df030be` (code_module) --[DEPLOYED_BY]--> `prepare-release.yml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

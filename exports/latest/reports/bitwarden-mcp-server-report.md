@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for bitwarden/mcp-server
 # Repository Architecture Analysis: bitwarden/mcp-server
 
 ## Metadata
-- **SHA**: `5420d90269e455be16804dc77a28288a652e8374`
+- **SHA**: `8ff3b8336fc9227c166e45d231daca3cc52bba90`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 5.95
-- **avg_cyclomatic_complexity**: 6.64
+- **avg_cognitive_complexity**: 4.99
+- **avg_cyclomatic_complexity**: 5.66
 - **component_count**: 1
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 92.3
+- **duplication_pct**: 90.89
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 31
+- **files_analyzed**: 35
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 14215
+- **loc**: 15120
 - **max_cognitive_complexity**: 148
 - **max_cyclomatic_complexity**: 148
-- **sloc**: 11621
-- **test_file_count**: 11
+- **sloc**: 12365
+- **test_file_count**: 15
 
 # Architecture: bitwarden/mcp-server
 
 ## Context
 - **Repository**: `bitwarden/mcp-server`
-- **SHA**: `5420d90269e455be16804dc77a28288a652e8374`
+- **SHA**: `8ff3b8336fc9227c166e45d231daca3cc52bba90`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -57,28 +57,28 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (37.38/100)
-- **Technical Debt Score**: 62.62
-- **Estimated Remediation Effort**: 173.12h
+- **Overall Grade**: `F` (38.56/100)
+- **Technical Debt Score**: 61.44
+- **Estimated Remediation Effort**: 181.04h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 35.44 | 0.20 | avg_cc=6.64, max_cc=148, duplication=92.30%, dead_code=0 |
-| Dependency Health | `A` | 97.79 | 0.15 | dependencies=724, outdated=0, vulnerable=32, has_lockfile=True |
-| Maintainability | `F` | 34.15 | 0.15 | avg_cognitive=5.95, max_cognitive=148, fitness_violations=3, oversized_files=9 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=10, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=101, secrets=0, pipeline_security_findings=5 |
+| Code Quality | `F` | 39.36 | 0.20 | avg_cc=5.66, max_cc=148, duplication=90.89%, dead_code=0 |
+| Dependency Health | `A` | 97.58 | 0.15 | dependencies=724, outdated=0, vulnerable=35, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.99, max_cognitive=148, fitness_violations=3, oversized_files=6 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=12, parallel_branches=False |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=114, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.3) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.89) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (148.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (148.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 724 | **Vulnerabilities**: 101 | **Secrets**: 0
+- **Dependencies Parsed**: 724 | **Vulnerabilities**: 114 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jq-vg5j-6vgg`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -87,6 +87,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `8.11.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2vr4-cq9g-pvrc`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3gg2-335m-rxc6`** `hono` `4.13.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.15` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -119,8 +120,7 @@ graph TD;
 - **[MEDIUM] `GHSA-8r5x-fm3f-whwj`** `handlebars` `4.7.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9fm3-97px-rjf6`** `undici` `8.11.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.28.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-f65p-4m7j-42xc`** `fast-uri` `3.1.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@eslint/js` `10.0.1` (npm, `package-lock.json`)
@@ -165,13 +165,14 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_62083fff_5613_462d_bc87_ef29a21ab078["62083fff-5613-462d-bc87-ef29a21ab078"]:::atlasCategory
+        mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028["8238b9af-ad48-4be2-9bb7-3b05ec3fb028"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_yml_build["build.yml#build"]:::atlasJob
+        job_build_yml_publish["build.yml#publish"]:::atlasJob
         job_publish_npm_yml_publish["publish-npm.yml#publish"]:::atlasJob
         job_publish_yml_trigger["publish.yml#trigger"]:::atlasJob
         job_release_yml_trigger["release.yml#trigger"]:::atlasJob
@@ -180,36 +181,43 @@ flowchart LR
         job_test_yml_testing["test.yml#testing"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
+        env_ghcr_publish["ghcr-publish"]:::atlasTarget
         env_mcp_server_publish["mcp-server-publish"]:::atlasTarget
         env_mcp_server_release["mcp-server-release"]:::atlasTarget
     end
+    job_build_yml_publish -->|DEPLOYS_TO| env_ghcr_publish
     job_publish_yml_trigger -->|DEPLOYS_TO| env_mcp_server_publish
     job_release_yml_trigger -->|DEPLOYS_TO| env_mcp_server_release
-    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|BUILT_BY| job_build_yml_build
-    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|BUILT_BY| job_respond_yml_respond
-    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|BUILT_BY| job_review_code_yml_review
-    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|BUILT_BY| job_test_yml_testing
-    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|DEPLOYED_BY| job_publish_npm_yml_publish
-    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|DEPLOYED_BY| job_publish_yml_trigger
-    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|DEPLOYED_BY| job_release_yml_trigger
-    mod_62083fff_5613_462d_bc87_ef29a21ab078 -->|PACKAGED_BY| art_Dockerfile
+    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|BUILT_BY| job_build_yml_build
+    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|BUILT_BY| job_respond_yml_respond
+    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|BUILT_BY| job_review_code_yml_review
+    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|BUILT_BY| job_test_yml_testing
+    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|DEPLOYED_BY| job_build_yml_publish
+    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|DEPLOYED_BY| job_publish_npm_yml_publish
+    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|DEPLOYED_BY| job_publish_yml_trigger
+    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|DEPLOYED_BY| job_release_yml_trigger
+    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_build_yml_build
+    art_Dockerfile -->|BUILT_BY| job_build_yml_publish
     art_Dockerfile -->|DEPLOYED_BY| job_publish_npm_yml_publish
     art_Dockerfile -->|DEPLOYED_BY| job_publish_yml_trigger
     art_Dockerfile -->|DEPLOYED_BY| job_release_yml_trigger
 ```
 
+- `build.yml#publish` (ci_job) --[DEPLOYS_TO]--> `ghcr-publish` (environment)
 - `publish.yml#trigger` (ci_job) --[DEPLOYS_TO]--> `mcp-server-publish` (environment)
 - `release.yml#trigger` (ci_job) --[DEPLOYS_TO]--> `mcp-server-release` (environment)
-- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
-- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[BUILT_BY]--> `respond.yml#respond` (ci_job)
-- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[BUILT_BY]--> `review-code.yml#review` (ci_job)
-- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[BUILT_BY]--> `test.yml#testing` (ci_job)
-- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[DEPLOYED_BY]--> `publish-npm.yml#publish` (ci_job)
-- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[DEPLOYED_BY]--> `publish.yml#trigger` (ci_job)
-- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[DEPLOYED_BY]--> `release.yml#trigger` (ci_job)
-- `62083fff-5613-462d-bc87-ef29a21ab078` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[BUILT_BY]--> `respond.yml#respond` (ci_job)
+- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[BUILT_BY]--> `review-code.yml#review` (ci_job)
+- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[BUILT_BY]--> `test.yml#testing` (ci_job)
+- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[DEPLOYED_BY]--> `build.yml#publish` (ci_job)
+- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[DEPLOYED_BY]--> `publish-npm.yml#publish` (ci_job)
+- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[DEPLOYED_BY]--> `publish.yml#trigger` (ci_job)
+- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[DEPLOYED_BY]--> `release.yml#trigger` (ci_job)
+- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `Dockerfile` (container) --[BUILT_BY]--> `build.yml#publish` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `publish-npm.yml#publish` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `publish.yml#trigger` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `release.yml#trigger` (ci_job)
@@ -269,13 +277,15 @@ graph TD;
     end
     pipeline_root --> wf_5_Code_Review
   end
-  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (2 workflows · 2 jobs)"]
+  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (2 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_0_Build["Build (1 jobs)"]
+    subgraph sg_wf_0_Build["Build (2 jobs)"]
       direction TB
       wf_0_Build(["Trigger: Build"]):::atlasWorkflow
       job_0_build["build"]:::atlasJob
+      job_0_publish["publish"]:::atlasJob
       wf_0_Build --> job_0_build
+      job_0_build --> job_0_publish
     end
     pipeline_root --> wf_0_Build
     subgraph sg_wf_6_Testing["Testing (1 jobs)"]

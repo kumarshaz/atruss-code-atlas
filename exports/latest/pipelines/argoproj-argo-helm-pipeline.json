@@ -1,8 +1,8 @@
 {
   "org": "argoproj",
   "repository": "argo-helm",
-  "sha": "4cc80e4b7ca264085e942f12e1aa7af9916d8498",
-  "analyzed_at": "2026-11-29T16:13:06Z",
+  "sha": "7b76ced600c2094d62e90018facd59e870b55aa4",
+  "analyzed_at": "2026-12-06T16:10:31Z",
   "workflows": [
     {
       "id": "actions-lint.yaml",
@@ -335,7 +335,7 @@
       "path": ".github/workflows/pr-title.yml",
       "name": "Lint PR",
       "triggers": [
-        "pull_request_target"
+        "pull_request"
       ],
       "jobs": [
         {
@@ -376,8 +376,8 @@
           "message": "Job 'main' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-title.yml",
-          "start_line": 14,
-          "end_line": 42,
+          "start_line": 16,
+          "end_line": 44,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

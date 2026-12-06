@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "sentry-javascript",
-  "sha": "6dab20ba06e19250fce0767508604a1cb7658409",
-  "analyzed_at": "2026-11-29T16:13:07Z",
+  "sha": "19438b83295ffeeb07e2e660e3d4e18dc6a02b38",
+  "analyzed_at": "2026-12-06T16:10:32Z",
   "workflows": [
     {
       "id": "assign-junior-prs.yml",
@@ -376,9 +376,18 @@
           ]
         },
         {
+          "id": "job_optional_node_unit_tests",
+          "name": "Node (${{ matrix.node }}) Unit Tests (${{ matrix.shard }}/2) (optional)",
+          "runner": "ubuntu-24.04-arm",
+          "steps_count": 9,
+          "needs": [
+            "job_plan_ci"
+          ]
+        },
+        {
           "id": "job_browser_playwright_tests",
           "name": "Playwright ${{ matrix.bundle }}${{ matrix.project && matrix.project != 'chromium' && format(' {0}', matrix.project) || ''}}${{ matrix.shard && format(' ({0}/{1})', matrix.shard, matrix.shards) || ''}} Tests",
-          "runner": "ubuntu-24.04-large-js",
+          "runner": "ubuntu-24.04-arm",
           "steps_count": 5,
           "needs": [
             "job_plan_ci"
@@ -405,6 +414,15 @@
         {
           "id": "job_node_integration_tests",
           "name": "Node (${{ matrix.node }}) Integration Tests (${{ matrix.shard }}/${{ matrix.shards }})",
+          "runner": "ubuntu-24.04-arm",
+          "steps_count": 6,
+          "needs": [
+            "job_plan_ci"
+          ]
+        },
+        {
+          "id": "job_optional_node_integration_tests",
+          "name": "Node (${{ matrix.node }}) Integration Tests (${{ matrix.shard }}/${{ matrix.shards }}) (optional)",
           "runner": "ubuntu-24.04-arm",
           "steps_count": 6,
           "needs": [
@@ -448,8 +466,17 @@
           ]
         },
         {
+          "id": "job_optional_bundler_plugin_integration_tests",
+          "name": "Bundler Plugin Integration Tests (Node ${{ matrix.node }}) (optional)",
+          "runner": "ubuntu-24.04-arm",
+          "steps_count": 4,
+          "needs": [
+            "job_plan_ci"
+          ]
+        },
+        {
           "id": "job_bun_integration_tests",
-          "name": "Bun (${{ matrix.bun }}) Integration Tests (${{ matrix.shard }}/6)",
+          "name": "Bun (${{ matrix.bun }}) Integration Tests (${{ matrix.shard }}/8)",
           "runner": "ubuntu-24.04-arm",
           "steps_count": 4,
           "needs": [
@@ -554,8 +581,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 30,
-        "edge_count": 56,
+        "node_count": 33,
+        "edge_count": 59,
         "is_valid_dag": true,
         "max_depth": 4
       },
@@ -592,45 +619,51 @@
           "job_lint": 0.0,
           "job_node_integration_tests": 0.0,
           "job_node_unit_tests": 0.0,
+          "job_optional_bundler_plugin_integration_tests": 0.0,
           "job_optional_cloudflare_integration_tests": 0.0,
           "job_optional_e2e_tests": 0.0,
           "job_optional_e2e_tests_without_secrets": 0.0,
+          "job_optional_node_integration_tests": 0.0,
+          "job_optional_node_unit_tests": 0.0,
           "job_plan_ci": 0.0,
           "job_required_jobs_passed": 0.0,
           "job_size_check": 0.0,
           "job_sql_server_integration_tests": 0.0
         },
         "pagerank": {
-          "job_artifacts": 0.035637,
-          "job_browser_loader_tests": 0.019487,
-          "job_browser_min_version_tests": 0.019487,
-          "job_browser_playwright_tests": 0.019487,
-          "job_browser_unit_tests": 0.019487,
-          "job_build": 0.019487,
-          "job_build_layer": 0.025008,
-          "job_bun_integration_tests": 0.019487,
-          "job_bun_unit_tests": 0.019487,
-          "job_bundler_plugin_integration_tests": 0.019487,
-          "job_check_branches": 0.019487,
-          "job_check_format": 0.019487,
-          "job_check_lockfile": 0.019487,
-          "job_cloudflare_integration_tests": 0.019487,
-          "job_deno_integration_tests": 0.019487,
-          "job_deno_unit_tests": 0.019487,
-          "job_e2e_aws_layer_tests": 0.019487,
-          "job_e2e_tests_1": 0.019487,
-          "job_e2e_tests_2": 0.019487,
-          "job_e2e_tests_with_secrets": 0.019487,
-          "job_lint": 0.019487,
-          "job_node_integration_tests": 0.019487,
-          "job_node_unit_tests": 0.019487,
-          "job_optional_cloudflare_integration_tests": 0.019487,
-          "job_optional_e2e_tests": 0.019487,
-          "job_optional_e2e_tests_without_secrets": 0.019487,
-          "job_plan_ci": 0.018932,
-          "job_required_jobs_passed": 0.413763,
-          "job_size_check": 0.019487,
-          "job_sql_server_integration_tests": 0.019487
+          "job_artifacts": 0.033667,
+          "job_browser_loader_tests": 0.018409,
+          "job_browser_min_version_tests": 0.018409,
+          "job_browser_playwright_tests": 0.018409,
+          "job_browser_unit_tests": 0.018409,
+          "job_build": 0.018409,
+          "job_build_layer": 0.023626,
+          "job_bun_integration_tests": 0.018409,
+          "job_bun_unit_tests": 0.018409,
+          "job_bundler_plugin_integration_tests": 0.018409,
+          "job_check_branches": 0.018409,
+          "job_check_format": 0.018409,
+          "job_check_lockfile": 0.018409,
+          "job_cloudflare_integration_tests": 0.018409,
+          "job_deno_integration_tests": 0.018409,
+          "job_deno_unit_tests": 0.018409,
+          "job_e2e_aws_layer_tests": 0.018409,
+          "job_e2e_tests_1": 0.018409,
+          "job_e2e_tests_2": 0.018409,
+          "job_e2e_tests_with_secrets": 0.018409,
+          "job_lint": 0.018409,
+          "job_node_integration_tests": 0.018409,
+          "job_node_unit_tests": 0.018409,
+          "job_optional_bundler_plugin_integration_tests": 0.018409,
+          "job_optional_cloudflare_integration_tests": 0.018409,
+          "job_optional_e2e_tests": 0.018409,
+          "job_optional_e2e_tests_without_secrets": 0.018409,
+          "job_optional_node_integration_tests": 0.018409,
+          "job_optional_node_unit_tests": 0.018409,
+          "job_plan_ci": 0.017933,
+          "job_required_jobs_passed": 0.390899,
+          "job_size_check": 0.018409,
+          "job_sql_server_integration_tests": 0.018409
         },
         "downstream_impact": {
           "job_artifacts": [
@@ -703,9 +736,12 @@
           "job_node_unit_tests": [
             "job_required_jobs_passed"
           ],
+          "job_optional_bundler_plugin_integration_tests": [],
           "job_optional_cloudflare_integration_tests": [],
           "job_optional_e2e_tests": [],
           "job_optional_e2e_tests_without_secrets": [],
+          "job_optional_node_integration_tests": [],
+          "job_optional_node_unit_tests": [],
           "job_plan_ci": [
             "job_artifacts",
             "job_browser_loader_tests",
@@ -730,9 +766,12 @@
             "job_lint",
             "job_node_integration_tests",
             "job_node_unit_tests",
+            "job_optional_bundler_plugin_integration_tests",
             "job_optional_cloudflare_integration_tests",
             "job_optional_e2e_tests",
             "job_optional_e2e_tests_without_secrets",
+            "job_optional_node_integration_tests",
+            "job_optional_node_unit_tests",
             "job_required_jobs_passed",
             "job_size_check",
             "job_sql_server_integration_tests"
@@ -772,12 +811,15 @@
           "job_size_check",
           "job_sql_server_integration_tests",
           "job_check_branches",
+          "job_optional_bundler_plugin_integration_tests",
           "job_optional_cloudflare_integration_tests",
           "job_optional_e2e_tests",
           "job_optional_e2e_tests_without_secrets",
+          "job_optional_node_integration_tests",
+          "job_optional_node_unit_tests",
           "job_plan_ci"
         ],
-        "max_blast_radius": 29
+        "max_blast_radius": 32
       },
       "anti_patterns": [
         {
@@ -809,8 +851,8 @@
           "message": "Job 'job_bun_integration_tests' step 2 uses unpinned action 'oven-sh/setup-bun@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 939,
-          "end_line": 939,
+          "start_line": 1025,
+          "end_line": 1025,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -820,8 +862,8 @@
           "message": "Job 'job_deno_integration_tests' step 2 uses unpinned action 'denoland/setup-deno@v2.0.5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 969,
-          "end_line": 969,
+          "start_line": 1055,
+          "end_line": 1055,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -842,8 +884,19 @@
           "message": "Job 'job_node_unit_tests' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 530,
-          "end_line": 530,
+          "start_line": 528,
+          "end_line": 528,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'job_optional_node_unit_tests' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 528,
+          "end_line": 528,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -964,7 +1017,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 485,
-          "end_line": 541,
+          "end_line": 539,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'job_optional_node_unit_tests' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 541,
+          "end_line": 554,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -974,8 +1038,8 @@
           "message": "Job 'job_browser_playwright_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 543,
-          "end_line": 669,
+          "start_line": 556,
+          "end_line": 725,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -985,8 +1049,8 @@
           "message": "Job 'job_browser_loader_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 671,
-          "end_line": 722,
+          "start_line": 727,
+          "end_line": 778,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -996,8 +1060,8 @@
           "message": "Job 'job_browser_min_version_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 725,
-          "end_line": 750,
+          "start_line": 781,
+          "end_line": 806,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1007,8 +1071,19 @@
           "message": "Job 'job_node_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 752,
-          "end_line": 803,
+          "start_line": 808,
+          "end_line": 857,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'job_optional_node_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 859,
+          "end_line": 875,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1018,8 +1093,8 @@
           "message": "Job 'job_sql_server_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 805,
-          "end_line": 829,
+          "start_line": 877,
+          "end_line": 901,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1029,8 +1104,8 @@
           "message": "Job 'job_cloudflare_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 832,
-          "end_line": 867,
+          "start_line": 904,
+          "end_line": 939,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1040,8 +1115,8 @@
           "message": "Job 'job_optional_cloudflare_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 871,
-          "end_line": 885,
+          "start_line": 943,
+          "end_line": 957,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1051,8 +1126,19 @@
           "message": "Job 'job_bundler_plugin_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 887,
-          "end_line": 917,
+          "start_line": 959,
+          "end_line": 987,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'job_optional_bundler_plugin_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 989,
+          "end_line": 1003,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1062,8 +1148,8 @@
           "message": "Job 'job_bun_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 919,
-          "end_line": 949,
+          "start_line": 1005,
+          "end_line": 1035,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1073,8 +1159,8 @@
           "message": "Job 'job_deno_integration_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 951,
-          "end_line": 986,
+          "start_line": 1037,
+          "end_line": 1072,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1084,8 +1170,8 @@
           "message": "Job 'job_e2e_tests_1' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 990,
-          "end_line": 1077,
+          "start_line": 1076,
+          "end_line": 1163,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1095,8 +1181,8 @@
           "message": "Job 'job_e2e_tests_2' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1079,
-          "end_line": 1091,
+          "start_line": 1165,
+          "end_line": 1177,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1106,8 +1192,8 @@
           "message": "Job 'job_e2e_aws_layer_tests' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1093,
-          "end_line": 1105,
+          "start_line": 1179,
+          "end_line": 1191,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -1139,8 +1225,8 @@
           "message": "Job 'job_required_jobs_passed' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1198,
-          "end_line": 1236,
+          "start_line": 1284,
+          "end_line": 1322,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1183,8 +1269,8 @@
           "message": "Job 'job_browser_playwright_tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 637,
-          "end_line": 637,
+          "start_line": 693,
+          "end_line": 693,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1194,8 +1280,8 @@
           "message": "Job 'job_browser_loader_tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 693,
-          "end_line": 693,
+          "start_line": 749,
+          "end_line": 749,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1205,8 +1291,8 @@
           "message": "Job 'job_e2e_tests_1' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1017,
-          "end_line": 1017,
+          "start_line": 1103,
+          "end_line": 1103,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1216,8 +1302,8 @@
           "message": "Job 'job_e2e_tests_2' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1017,
-          "end_line": 1017,
+          "start_line": 1103,
+          "end_line": 1103,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1227,8 +1313,8 @@
           "message": "Job 'job_e2e_aws_layer_tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1017,
-          "end_line": 1017,
+          "start_line": 1103,
+          "end_line": 1103,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1238,8 +1324,8 @@
           "message": "Job 'job_e2e_tests_with_secrets' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1017,
-          "end_line": 1017,
+          "start_line": 1103,
+          "end_line": 1103,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -1249,8 +1335,8 @@
           "message": "Job 'job_optional_e2e_tests_without_secrets' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 1017,
-          "end_line": 1017,
+          "start_line": 1103,
+          "end_line": 1103,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]

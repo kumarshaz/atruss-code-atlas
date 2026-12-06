@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Casper
 # Repository Architecture Analysis: TryGhost/Casper
 
 ## Metadata
-- **SHA**: `be50bcd834aa03af25acc0c135ea90ca1e8d7070`
+- **SHA**: `e01e6de127e39b48d2e38aa5ecfb7f40ddb89158`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/Casper
 
 ## Context
 - **Repository**: `TryGhost/Casper`
-- **SHA**: `be50bcd834aa03af25acc0c135ea90ca1e8d7070`
+- **SHA**: `e01e6de127e39b48d2e38aa5ecfb7f40ddb89158`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -82,9 +82,9 @@ graph TD;
 ### Inventory Sample
 - `@tryghost/release-utils` `0.10.1` (npm, `package.json`)
 - `@tryghost/theme-translations` `0.0.22` (npm, `package.json`)
-- `autoprefixer` `10.7.0` (npm, `package.json`)
+- `autoprefixer` `10.7.1` (npm, `package.json`)
 - `beeper` `2.1.0` (npm, `package.json`)
-- `cssnano` `9.9.0` (npm, `package.json`)
+- `cssnano` `10.0.1` (npm, `package.json`)
 - `gscan` `6.7.0` (npm, `package.json`)
 - `gulp` `5.0.1` (npm, `package.json`)
 - `gulp-concat` `2.6.1` (npm, `package.json`)
@@ -93,7 +93,7 @@ graph TD;
 - `gulp-uglify` `3.0.2` (npm, `package.json`)
 - `gulp-zip` `6.1.0` (npm, `package.json`)
 - `inquirer` `14.3.1` (npm, `package.json`)
-- `postcss` `8.5.33` (npm, `package.json`)
+- `postcss` `8.5.34` (npm, `package.json`)
 - `postcss-color-mod-function` `4.1.1` (npm, `package.json`)
 - `postcss-easy-import` `4.0.0` (npm, `package.json`)
 - `pump` `3.0.4` (npm, `package.json`)
@@ -108,18 +108,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_7725560d_418a_47f1_a0e1_059e33d1fae9["7725560d-418a-47f1-a0e1-059e33d1fae9"]:::atlasCategory
+        mod_e34e6582_0e9b_4258_b1db_75c57a309cba["e34e6582-0e9b-4258-b1db-75c57a309cba"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_7725560d_418a_47f1_a0e1_059e33d1fae9 -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_7725560d_418a_47f1_a0e1_059e33d1fae9 -->|BUILT_BY| job_test_yml_test
+    mod_e34e6582_0e9b_4258_b1db_75c57a309cba -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_e34e6582_0e9b_4258_b1db_75c57a309cba -->|BUILT_BY| job_test_yml_test
 ```
 
-- `7725560d-418a-47f1-a0e1-059e33d1fae9` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `7725560d-418a-47f1-a0e1-059e33d1fae9` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `e34e6582-0e9b-4258-b1db-75c57a309cba` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `e34e6582-0e9b-4258-b1db-75c57a309cba` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology

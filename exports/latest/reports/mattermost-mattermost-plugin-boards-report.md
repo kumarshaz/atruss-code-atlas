@@ -134,17 +134,17 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (42.48/100)
-- **Technical Debt Score**: 57.52
-- **Estimated Remediation Effort**: 370.04h
+- **Overall Grade**: `F` (42.47/100)
+- **Technical Debt Score**: 57.53
+- **Estimated Remediation Effort**: 410.05h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 27.64 | 0.20 | avg_cc=3.59, max_cc=92, duplication=85.82%, dead_code=60 |
-| Dependency Health | `A` | 98.36 | 0.15 | dependencies=2289, outdated=0, vulnerable=75, has_lockfile=True |
+| Dependency Health | `A` | 98.27 | 0.15 | dependencies=2289, outdated=0, vulnerable=79, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.91, max_cognitive=151, fitness_violations=9, oversized_files=8 |
 | Pipeline Health | `C` | 78.00 | 0.15 | workflows=6, operational_antipatterns=8, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=273, secrets=3, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=313, secrets=3, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -161,10 +161,11 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2289 | **Vulnerabilities**: 273 | **Secrets**: 3
+- **Dependencies Parsed**: 2289 | **Vulnerabilities**: 313 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g46-22mc-6gwp`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2gqq-gqf2-x968`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -174,6 +175,7 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3487-3j7c-7gwj`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261105084351-243e3d013520` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.70.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3g35-v53r-gpxc`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261105084351-243e3d013520` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -202,8 +204,6 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 - **[MEDIUM] `GHSA-4x5v-gmq8-25ch`** `semver-regex` `2.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-525v-9gp9-w22h`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5375-pq7m-f5r2`** `@grpc/grpc-js` `1.14.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-55wc-3pg8-jfw6`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `launch-editor` `2.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/swagger/README.md:40` (`{"token":"abcd***REDACTED***"}`)

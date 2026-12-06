@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/autoscaler
 # Repository Architecture Analysis: woodpecker-ci/autoscaler
 
 ## Metadata
-- **SHA**: `2501f5a108e081bc2e4eba07a013b618a8d0b3c3`
+- **SHA**: `7b5d1e9aab03ae8e3295417cc599d32e29d4f1fc`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/autoscaler
 
 ## Context
 - **Repository**: `woodpecker-ci/autoscaler`
-- **SHA**: `2501f5a108e081bc2e4eba07a013b618a8d0b3c3`
+- **SHA**: `7b5d1e9aab03ae8e3295417cc599d32e29d4f1fc`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -184,7 +184,7 @@ Showing top 60 representative components out of 93 across 8 module group(s):
 - `github.com/aws/aws-sdk-go-v2` `1.48.2` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2/config` `1.33.23` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2/credentials` `1.21.5` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/ec2` `1.350.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/ec2` `1.351.0` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2/service/sts` `1.53.2` (golang, `go.mod`)
 - `github.com/aws/smithy-go` `1.28.11` (golang, `go.mod`)
 - `github.com/digitalocean/godo` `1.247.0` (golang, `go.mod`)
@@ -195,7 +195,7 @@ Showing top 60 representative components out of 93 across 8 module group(s):
 - `github.com/linode/linodego/v2` `2.11.0` (golang, `go.mod`)
 - `github.com/oracle/oci-go-sdk/v65` `65.132.0` (golang, `go.mod`)
 - `github.com/rs/zerolog` `1.35.1` (golang, `go.mod`)
-- `github.com/scaleway/scaleway-sdk-go` `1.40.1` (golang, `go.mod`)
+- `github.com/scaleway/scaleway-sdk-go` `1.41.0` (golang, `go.mod`)
 - `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - `github.com/urfave/cli/v3` `3.14.0` (golang, `go.mod`)
 - `github.com/vultr/govultr/v3` `3.34.0` (golang, `go.mod`)

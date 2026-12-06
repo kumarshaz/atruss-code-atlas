@@ -1,18 +1,18 @@
 {
   "repository": "langfuse/langfuse-js",
-  "sha": "5fb6834e381f784770969755eff391824d69b5e7",
+  "sha": "66752e5c5d5f6a1dd71b7c541fd67db4e5d8143b",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 740,
-    "loc": 72280,
-    "sloc": 51926,
+    "files_analyzed": 778,
+    "loc": 74426,
+    "sloc": 53428,
     "component_count": 163,
-    "avg_cyclomatic_complexity": 3.46,
+    "avg_cyclomatic_complexity": 3.49,
     "max_cyclomatic_complexity": 40,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.73,
     "max_cognitive_complexity": 126,
-    "duplication_pct": 87.1,
+    "duplication_pct": 87.38,
     "dead_code_count": 5,
     "dead_code_symbols": [
       {
@@ -67,16 +67,22 @@
         "cognitive": 124
       },
       {
+        "file": "packages/core/src/api/api/resources/unstable/resources/topics/client/Client.ts",
+        "loc": 1810,
+        "cyclomatic": 239,
+        "cognitive": 110
+      },
+      {
+        "file": "packages/core/src/api/api/resources/scim/client/Client.ts",
+        "loc": 2039,
+        "cyclomatic": 238,
+        "cognitive": 102
+      },
+      {
         "file": "packages/tracing/src/index.ts",
         "loc": 1620,
         "cyclomatic": 63,
         "cognitive": 89
-      },
-      {
-        "file": "packages/core/src/api/api/resources/unstable/resources/topics/client/Client.ts",
-        "loc": 1639,
-        "cyclomatic": 206,
-        "cognitive": 77
       },
       {
         "file": "packages/core/src/api/api/resources/annotationQueues/client/Client.ts",
@@ -103,6 +109,12 @@
         "cognitive": 54
       },
       {
+        "file": "packages/core/src/api/api/resources/prompts/client/Client.ts",
+        "loc": 832,
+        "cyclomatic": 100,
+        "cognitive": 54
+      },
+      {
         "file": "packages/otel/src/span-processor.ts",
         "loc": 768,
         "cyclomatic": 69,
@@ -125,12 +137,6 @@
         "loc": 1070,
         "cyclomatic": 123,
         "cognitive": 50
-      },
-      {
-        "file": "packages/core/src/api/api/resources/scim/client/Client.ts",
-        "loc": 951,
-        "cyclomatic": 111,
-        "cognitive": 47
       },
       {
         "file": "scripts/patch-generated-request-placeholders.mjs",
@@ -161,12 +167,6 @@
         "loc": 595,
         "cyclomatic": 68,
         "cognitive": 40
-      },
-      {
-        "file": "packages/core/src/api/api/resources/prompts/client/Client.ts",
-        "loc": 658,
-        "cyclomatic": 76,
-        "cognitive": 39
       },
       {
         "file": "packages/core/src/utils.ts",
@@ -1110,7 +1110,7 @@
             {
               "uses": "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3",
               "with": {
-                "script": "const { owner, repo } = context.repo, event = context.payload;\nconst sha = event.merge_group?.head_sha ?? event.pull_request?.head.sha ?? event.sha;\nconst publish = (state, description) => github.rest.repos.createCommitStatus({ owner, repo, sha, context: \"CLA gate\", state, description });\nif (context.eventName === \"merge_group\") return publish(\"success\", \"CLA enforcement handled on the pull request.\");\nif (event.branches?.some(b => b.name.startsWith(\"gh-readonly-queue/\"))) return;\nconst prs = event.pull_request ? [event.pull_request] : await github.paginate(github.rest.pulls.list, { owner, repo, state: \"open\", per_page: 100 });\nconst current = prs.filter(pr => pr.state === \"open\" && pr.head.sha === sha);\nif (current.length === 0) return;\nawait publish(\"failure\", \"CLA verification incomplete. Edit PR title/body to retry.\");\n/** Fork author attribution does not prove who can push to the branch. */\nlet exempt = current.every(pr => pr.head.repo?.full_name === `${owner}/${repo}`);\nconst checked = new Set([49699333, 41898282, 206951365, 199161495]); // Dependabot, Actions, Cursor.\nfor (const pr of current) {\n  if (!exempt) break;\n  const { repository: { pullRequest: live } } = await github.graphql(`\n    query($owner: String!, $repo: String!, $number: Int!) { repository(owner: $owner, name: $repo) { pullRequest(number: $number) {\n      headRefOid commits(first: 100) { totalCount nodes { commit { authors(first: 100) { totalCount nodes { user { login databaseId } } } } } }\n    } } }`, { owner, repo, number: pr.number });\n  if (live.headRefOid !== sha) return;\n  exempt &&= live.commits.totalCount === live.commits.nodes.length && live.commits.nodes.every(({ commit: c }) => c.authors.totalCount > 0 && c.authors.totalCount === c.authors.nodes.length);\n  for (const user of [pr.user, ...live.commits.nodes.flatMap(({ commit: c }) => c.authors.nodes.map(a => a.user))]) {\n    if (!exempt) break;\n    if (checked.has(user?.databaseId ?? user?.id)) continue;\n    const permission = user ? await github.rest.repos.getCollaboratorPermissionLevel({ owner, repo, username: user.login }).then(r => r.data.permission).catch(e => { if (e.status === 404) return \"none\"; throw e; }) : \"none\";\n    exempt &&= [\"write\", \"maintain\", \"admin\"].includes(permission);\n    checked.add(user?.databaseId ?? user?.id);\n  }\n}\nif (exempt) return publish(\"success\", \"All contributors exempt.\");\nconst statuses = await github.paginate(github.rest.repos.listCommitStatusesForRef, { owner, repo, ref: sha });\nconst signed = statuses.find(s => s.context === \"license/cla\" && s.creator?.id === 2834609)?.state === \"success\"; // CLA Assistant's OAuth publisher.\nif (signed) return publish(\"success\", \"CLA verified.\");\nreturn publish(\"failure\", \"CLA missing or unavailable. Sign, then edit PR title/body to retry.\");\n"
+                "script": "const { owner, repo } = context.repo, event = context.payload;\nconst sha = event.merge_group?.head_sha ?? event.pull_request?.head.sha ?? event.sha;\nconst publish = (state, description) => github.rest.repos.createCommitStatus({ owner, repo, sha, context: \"CLA gate\", state, description });\nif (context.eventName === \"merge_group\") return publish(\"success\", \"CLA enforcement handled on the pull request.\");\nif (event.branches?.some(b => b.name.startsWith(\"gh-readonly-queue/\"))) return;\nconst prs = event.pull_request ? [event.pull_request] : await github.paginate(github.rest.pulls.list, { owner, repo, state: \"open\", per_page: 100 });\nconst current = prs.filter(pr => pr.state === \"open\" && pr.head.sha === sha);\nif (current.length === 0) return;\nawait publish(\"failure\", \"CLA verification incomplete. Edit PR title/body to retry.\");\n/** Fork author attribution does not prove who can push to the branch. */\nlet exempt = current.every(pr => pr.head.repo?.full_name === `${owner}/${repo}`);\nconst checked = new Set([49699333, 41898282, 206951365, 199161495, 363903016]); // Dependabot, Actions, Cursor, PR automation.\nfor (const pr of current) {\n  if (!exempt) break;\n  const { repository: { pullRequest: live } } = await github.graphql(`\n    query($owner: String!, $repo: String!, $number: Int!) { repository(owner: $owner, name: $repo) { pullRequest(number: $number) {\n      headRefOid commits(first: 100) { totalCount nodes { commit { authors(first: 100) { totalCount nodes { user { login databaseId } } } } } }\n    } } }`, { owner, repo, number: pr.number });\n  if (live.headRefOid !== sha) return;\n  exempt &&= live.commits.totalCount === live.commits.nodes.length && live.commits.nodes.every(({ commit: c }) => c.authors.totalCount > 0 && c.authors.totalCount === c.authors.nodes.length);\n  for (const user of [pr.user, ...live.commits.nodes.flatMap(({ commit: c }) => c.authors.nodes.map(a => a.user))]) {\n    if (!exempt) break;\n    if (checked.has(user?.databaseId ?? user?.id)) continue;\n    const permission = user ? await github.rest.repos.getCollaboratorPermissionLevel({ owner, repo, username: user.login }).then(r => r.data.permission).catch(e => { if (e.status === 404) return \"none\"; throw e; }) : \"none\";\n    exempt &&= [\"write\", \"maintain\", \"admin\"].includes(permission);\n    checked.add(user?.databaseId ?? user?.id);\n  }\n}\nif (exempt) return publish(\"success\", \"All contributors exempt.\");\nconst statuses = await github.paginate(github.rest.repos.listCommitStatusesForRef, { owner, repo, ref: sha });\nconst signed = statuses.find(s => s.context === \"license/cla\" && s.creator?.id === 2834609)?.state === \"success\"; // CLA Assistant's OAuth publisher.\nif (signed) return publish(\"success\", \"CLA verified.\");\nreturn publish(\"failure\", \"CLA missing or unavailable. Sign, then edit PR title/body to retry.\");\n"
               }
             }
           ]
@@ -2896,24 +2896,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 47.04,
+    "overall_score": 47.0,
     "overall_grade": "F",
-    "technical_debt_score": 52.96,
-    "remediation_hours": 173.91,
+    "technical_debt_score": 53.0,
+    "remediation_hours": 178.98,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 38.16,
+        "score": 38.04,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.46, max_cc=40, duplication=87.10%, dead_code=5"
+        "details": "avg_cc=3.49, max_cc=40, duplication=87.38%, dead_code=5"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=96, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=101, secrets=0, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2931,10 +2931,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.69,
+        "score": 97.63,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=866, outdated=0, vulnerable=40, has_lockfile=True"
+        "details": "dependencies=866, outdated=0, vulnerable=41, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -8537,7 +8537,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "css-select",
@@ -11438,6 +11442,7 @@
         "GHSA-23c5-xmqv-rm74",
         "GHSA-3ppc-4f35-3m26",
         "GHSA-7r86-cg39-jmmj",
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -14174,6 +14179,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr",
         "GHSA-58qx-3vcg-4xpx",
         "GHSA-96hv-2xvq-fx4p"
       ]
@@ -14872,6 +14878,45 @@
       "line": 1956
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2107
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2107
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2107
+    },
+    {
       "id": "GHSA-g7r4-m6w7-qqqr",
       "package": "esbuild",
       "purl": "pkg:npm/esbuild@0.27.7",
@@ -15275,6 +15320,19 @@
       "line": 3004
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3004
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.5",
@@ -15548,6 +15606,19 @@
       "line": 3837
     },
     {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.20.0",
+      "installed_version": "8.20.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3919
+    },
+    {
       "id": "GHSA-58qx-3vcg-4xpx",
       "package": "ws",
       "purl": "pkg:npm/ws@8.20.0",
@@ -15593,7 +15664,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (87.1) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (87.38) exceeds policy threshold (15.0).",
       "source_component": "packages/langchain/src/CallbackHandler.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

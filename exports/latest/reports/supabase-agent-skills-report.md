@@ -59,7 +59,7 @@ graph TD;
 
 - **Overall Grade**: `D` (63.21/100)
 - **Technical Debt Score**: 36.79
-- **Estimated Remediation Effort**: 63.64h
+- **Estimated Remediation Effort**: 97.64h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -67,7 +67,7 @@ graph TD;
 | Dependency Health | `A` | 95.38 | 0.15 | dependencies=119, outdated=0, vulnerable=11, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.43, max_cognitive=6, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `D` | 62.00 | 0.15 | workflows=2, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=39, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=73, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -76,7 +76,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 119 | **Vulnerabilities**: 39 | **Secrets**: 0
+- **Dependencies Parsed**: 119 | **Vulnerabilities**: 73 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -84,6 +84,10 @@ graph TD;
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4pf9-5fpx-xmr6`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-4pf9-5fpx-xmr6`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -91,33 +95,30 @@ graph TD;
 - **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7c32-79xj-j3jp`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-7c32-79xj-j3jp`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `@vitest/mocker` `4.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `vitest` `4.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `vitest` `4.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8x88-c5mf-7j5w`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8x88-c5mf-7j5w`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9239-v992-p74f`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9239-v992-p74f`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9hmx-4f52-v64x`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9hmx-4f52-v64x`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ffhw-4r4q-5cwv`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-ffhw-4r4q-5cwv`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-fx2h-pf6j-xcff`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g7r4-m6w7-qqqr`** `esbuild` `0.27.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gvrf-jx37-rjv5`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-gvrf-jx37-rjv5`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-gvwx-54wh-qm9j`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-gvwx-54wh-qm9j`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-p9ff-h696-f583`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qx2v-qp2m-jg93`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qxg6-89mg-rqv8`** `@vitest/mocker` `4.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-r28c-9q8g-f849`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-r292-9mhp-454m`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-r292-9mhp-454m`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-rq7h-c2jc-7f22`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-v2wj-q39q-566r`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-v6wh-96g9-6wx3`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-vmf3-w455-68vh`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-vmf3-w455-68vh`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-w8wr-v893-vjvp`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-w8wr-v893-vjvp`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-xwg4-73v4-xw9w`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hqgx-p3r3-2cfg`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hqgx-p3r3-2cfg`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@types/node` `22.0.0` (npm, `package.json`)
@@ -162,18 +163,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_631d2f29_b3d0_4d86_9b17_3e18a1d4da1d["631d2f29-b3d0-4d86-9b17-3e18a1d4da1d"]:::atlasCategory
+        mod_15cf0388_c155_49e4_93ce_0dbdb04381f4["15cf0388-c155-49e4-93ce-0dbdb04381f4"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
         job_release_yml_release["release.yml#release"]:::atlasJob
     end
-    mod_631d2f29_b3d0_4d86_9b17_3e18a1d4da1d -->|BUILT_BY| job_ci_yml_test
-    mod_631d2f29_b3d0_4d86_9b17_3e18a1d4da1d -->|DEPLOYED_BY| job_release_yml_release
+    mod_15cf0388_c155_49e4_93ce_0dbdb04381f4 -->|BUILT_BY| job_ci_yml_test
+    mod_15cf0388_c155_49e4_93ce_0dbdb04381f4 -->|DEPLOYED_BY| job_release_yml_release
 ```
 
-- `631d2f29-b3d0-4d86-9b17-3e18a1d4da1d` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
-- `631d2f29-b3d0-4d86-9b17-3e18a1d4da1d` (code_module) --[DEPLOYED_BY]--> `release.yml#release` (ci_job)
+- `15cf0388-c155-49e4-93ce-0dbdb04381f4` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
+- `15cf0388-c155-49e4-93ce-0dbdb04381f4` (code_module) --[DEPLOYED_BY]--> `release.yml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

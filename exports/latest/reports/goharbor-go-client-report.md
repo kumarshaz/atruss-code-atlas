@@ -237,18 +237,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ac474702_0ab0_422f_8a8a_977027fbb840["ac474702-0ab0-422f-8a8a-977027fbb840"]:::atlasCategory
+        mod_e355c91b_7d7b_4050_a247_8efed9e5721b["e355c91b-7d7b-4050-a247-8efed9e5721b"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_prepare_new_version_yml_prepare_new_release["prepare-new-version.yml#prepare_new_release"]:::atlasJob
         job_tag_release_yml_release_version["tag-release.yml#release_version"]:::atlasJob
     end
-    mod_ac474702_0ab0_422f_8a8a_977027fbb840 -->|DEPLOYED_BY| job_prepare_new_version_yml_prepare_new_release
-    mod_ac474702_0ab0_422f_8a8a_977027fbb840 -->|DEPLOYED_BY| job_tag_release_yml_release_version
+    mod_e355c91b_7d7b_4050_a247_8efed9e5721b -->|DEPLOYED_BY| job_prepare_new_version_yml_prepare_new_release
+    mod_e355c91b_7d7b_4050_a247_8efed9e5721b -->|DEPLOYED_BY| job_tag_release_yml_release_version
 ```
 
-- `ac474702-0ab0-422f-8a8a-977027fbb840` (code_module) --[DEPLOYED_BY]--> `prepare-new-version.yml#prepare_new_release` (ci_job)
-- `ac474702-0ab0-422f-8a8a-977027fbb840` (code_module) --[DEPLOYED_BY]--> `tag-release.yml#release_version` (ci_job)
+- `e355c91b-7d7b-4050-a247-8efed9e5721b` (code_module) --[DEPLOYED_BY]--> `prepare-new-version.yml#prepare_new_release` (ci_job)
+- `e355c91b-7d7b-4050-a247-8efed9e5721b` (code_module) --[DEPLOYED_BY]--> `tag-release.yml#release_version` (ci_job)
 
 
 ## CI/CD Pipeline Topology

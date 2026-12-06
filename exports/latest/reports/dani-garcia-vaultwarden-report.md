@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 # Repository Architecture Analysis: dani-garcia/vaultwarden
 
 ## Metadata
-- **SHA**: `1edd3b16b2f760b87b6d9dfdc4d72f23945100f0`
+- **SHA**: `388b74eb4f337a72b0c0a6e7d0e373279603ee8e`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 - **fitness_violation_count**: 0
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 100 entry(ies)
-- **loc**: 45523
+- **loc**: 45524
 - **max_cognitive_complexity**: 11
 - **max_cyclomatic_complexity**: 10
-- **sloc**: 35578
+- **sloc**: 35579
 - **test_file_count**: 26
 
 # Architecture: dani-garcia/vaultwarden
 
 ## Context
 - **Repository**: `dani-garcia/vaultwarden`
-- **SHA**: `1edd3b16b2f760b87b6d9dfdc4d72f23945100f0`
+- **SHA**: `388b74eb4f337a72b0c0a6e7d0e373279603ee8e`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -190,7 +190,7 @@ Showing top 60 representative components out of 69 across 4 module group(s):
 - **[MEDIUM] `RUSTSEC-2026-0555`** `chrono-tz` `0.10.4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `.env.template:471` (`# ADMIN_TOKEN='$arg***REDACTED***'`)
+- **[HIGH] `ATRUSS-SEC-005`** at `.env.template:472` (`# ADMIN_TOKEN='$arg***REDACTED***'`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/static/scripts/datatables.js:11338` (`const _publicKey = 'BE1A***REDACTED***';`)
 
 ### Inventory Sample
@@ -236,7 +236,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0ab569bc_678b_4da4_bf09_5fd251c0f3a0["0ab569bc-678b-4da4-bf09-5fd251c0f3a0"]:::atlasCategory
+        mod_b07c40b4_76e3_4256_be9d_dc3a77914740["b07c40b4-76e3-4256-be9d-dc3a77914740"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
         mod_macros["macros"]:::atlasCategory
         mod_playwright["playwright"]:::atlasCategory
@@ -265,9 +265,9 @@ flowchart LR
     end
     job_release_yml_docker_build -->|DEPLOYS_TO| env_release
     job_release_yml_merge_manifests -->|DEPLOYS_TO| env_release
-    mod_0ab569bc_678b_4da4_bf09_5fd251c0f3a0 -->|BUILT_BY| job_hadolint_yml_hadolint
-    mod_0ab569bc_678b_4da4_bf09_5fd251c0f3a0 -->|PACKAGED_BY| art_Dockerfile
-    mod_0ab569bc_678b_4da4_bf09_5fd251c0f3a0 -->|PACKAGED_BY| art_playwright_docker_compose_yml
+    mod_b07c40b4_76e3_4256_be9d_dc3a77914740 -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_b07c40b4_76e3_4256_be9d_dc3a77914740 -->|PACKAGED_BY| art_Dockerfile
+    mod_b07c40b4_76e3_4256_be9d_dc3a77914740 -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_docker -->|BUILT_BY| job_check_templates_yml_docker_templates
     mod_docker -->|BUILT_BY| job_hadolint_yml_hadolint
     mod_docker -->|DEPLOYED_BY| job_release_yml_merge_manifests
@@ -308,9 +308,9 @@ flowchart LR
 
 - `release.yml#docker-build` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
 - `release.yml#merge-manifests` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
-- `0ab569bc-678b-4da4-bf09-5fd251c0f3a0` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `0ab569bc-678b-4da4-bf09-5fd251c0f3a0` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `0ab569bc-678b-4da4-bf09-5fd251c0f3a0` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
+- `b07c40b4-76e3-4256-be9d-dc3a77914740` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `b07c40b4-76e3-4256-be9d-dc3a77914740` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `b07c40b4-76e3-4256-be9d-dc3a77914740` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
 - `docker` (code_module) --[DEPLOYED_BY]--> `release.yml#merge-manifests` (ci_job)

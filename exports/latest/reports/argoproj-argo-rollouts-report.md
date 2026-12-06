@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for argoproj/argo-rollouts
 # Repository Architecture Analysis: argoproj/argo-rollouts
 
 ## Metadata
-- **SHA**: `b8d4cc3e1d79f1545702bf79d366d36d54214183`
+- **SHA**: `cd933957e7e44f991acb7c1be92d24d6f2e1c39d`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 299
+- **component_count**: 300
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 453
+- **files_analyzed**: 487
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 229844
+- **loc**: 248277
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 205609
-- **test_file_count**: 272
+- **sloc**: 221061
+- **test_file_count**: 285
 
 # Architecture: argoproj/argo-rollouts
 
 ## Context
 - **Repository**: `argoproj/argo-rollouts`
-- **SHA**: `b8d4cc3e1d79f1545702bf79d366d36d54214183`
+- **SHA**: `cd933957e7e44f991acb7c1be92d24d6f2e1c39d`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -49,86 +49,84 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["argoproj/argo-rollouts (299 components)"]):::atlasRoot
-    subgraph sg_dir_0_pkg["pkg (113)"]
+    repo_root(["argoproj/argo-rollouts (300 components)"]):::atlasRoot
+    subgraph sg_dir_0_pkg["pkg (121)"]
       direction TB
-      dir_0_pkg["pkg (113)"]:::atlasCategory
+      dir_0_pkg["pkg (121)"]:::atlasCategory
       sub_0_0_kubectl_argo_rollouts["kubectl-argo-rollouts (55)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_0_kubectl_argo_rollouts
-      sub_0_1_client["client (37)"]:::atlasWorkflow
+      sub_0_1_client["client (41)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_1_client
-      sub_0_2_apis["apis (15)"]:::atlasWorkflow
+      sub_0_2_apis["apis (19)"]:::atlasWorkflow
       dir_0_pkg --> sub_0_2_apis
       sub_0_more["+2 more submodules (6)"]:::atlasMore
       dir_0_pkg --> sub_0_more
     end
     repo_root --> dir_0_pkg
-    subgraph sg_dir_1_rollout["rollout (49)"]
+    subgraph sg_dir_1_metricproviders["metricproviders (44)"]
       direction TB
-      dir_1_rollout["rollout (49)"]:::atlasCategory
-      sub_1_0__module_root_["(module root) (33)"]:::atlasWorkflow
-      dir_1_rollout --> sub_1_0__module_root_
-      sub_1_1_steps["steps (10)"]:::atlasWorkflow
-      dir_1_rollout --> sub_1_1_steps
-      sub_1_2_trafficrouting["trafficrouting (5)"]:::atlasWorkflow
-      dir_1_rollout --> sub_1_2_trafficrouting
-      sub_1_more["+1 more submodules (1)"]:::atlasMore
-      dir_1_rollout --> sub_1_more
+      dir_1_metricproviders["metricproviders (44)"]:::atlasCategory
+      sub_1_0_datadog["datadog (6)"]:::atlasWorkflow
+      dir_1_metricproviders --> sub_1_0_datadog
+      sub_1_1_graphite["graphite (5)"]:::atlasWorkflow
+      dir_1_metricproviders --> sub_1_1_graphite
+      sub_1_2_plugin["plugin (5)"]:::atlasWorkflow
+      dir_1_metricproviders --> sub_1_2_plugin
+      sub_1_more["+11 more submodules (28)"]:::atlasMore
+      dir_1_metricproviders --> sub_1_more
     end
-    repo_root --> dir_1_rollout
-    subgraph sg_dir_2_metricproviders["metricproviders (44)"]
+    repo_root --> dir_1_metricproviders
+    subgraph sg_dir_2_rollout["rollout (39)"]
       direction TB
-      dir_2_metricproviders["metricproviders (44)"]:::atlasCategory
-      sub_2_0_datadog["datadog (6)"]:::atlasWorkflow
-      dir_2_metricproviders --> sub_2_0_datadog
-      sub_2_1_graphite["graphite (5)"]:::atlasWorkflow
-      dir_2_metricproviders --> sub_2_1_graphite
-      sub_2_2_plugin["plugin (5)"]:::atlasWorkflow
-      dir_2_metricproviders --> sub_2_2_plugin
-      sub_2_more["+11 more submodules (28)"]:::atlasMore
-      dir_2_metricproviders --> sub_2_more
+      dir_2_rollout["rollout (39)"]:::atlasCategory
+      sub_2_0__module_root_["(module root) (33)"]:::atlasWorkflow
+      dir_2_rollout --> sub_2_0__module_root_
+      sub_2_1_steps["steps (5)"]:::atlasWorkflow
+      dir_2_rollout --> sub_2_1_steps
+      sub_2_2_mocks["mocks (1)"]:::atlasWorkflow
+      dir_2_rollout --> sub_2_2_mocks
     end
-    repo_root --> dir_2_metricproviders
-    subgraph sg_dir_3_manifests["manifests (36)"]
+    repo_root --> dir_2_rollout
+    subgraph sg_dir_3_manifests["manifests (37)"]
       direction TB
-      dir_3_manifests["manifests (36)"]:::atlasCategory
+      dir_3_manifests["manifests (37)"]:::atlasCategory
       sub_3_0_notifications["notifications (11)"]:::atlasWorkflow
       dir_3_manifests --> sub_3_0_notifications
       sub_3_1_base["base (7)"]:::atlasWorkflow
       dir_3_manifests --> sub_3_1_base
-      sub_3_2_crds["crds (6)"]:::atlasWorkflow
+      sub_3_2_crds["crds (7)"]:::atlasWorkflow
       dir_3_manifests --> sub_3_2_crds
       sub_3_more["+3 more submodules (12)"]:::atlasMore
       dir_3_manifests --> sub_3_more
     end
     repo_root --> dir_3_manifests
-    subgraph sg_dir_4_controller["controller (18)"]
+    subgraph sg_dir_4_controller["controller (19)"]
       direction TB
-      dir_4_controller["controller (18)"]:::atlasCategory
-      sub_4_0_metrics["metrics (13)"]:::atlasWorkflow
+      dir_4_controller["controller (19)"]:::atlasCategory
+      sub_4_0_metrics["metrics (14)"]:::atlasWorkflow
       dir_4_controller --> sub_4_0_metrics
       sub_4_1__module_root_["(module root) (5)"]:::atlasWorkflow
       dir_4_controller --> sub_4_1__module_root_
     end
     repo_root --> dir_4_controller
-    dir_other_modules["+8 more modules (39)"]:::atlasMore
+    dir_other_modules["+8 more modules (40)"]:::atlasMore
     repo_root --> dir_other_modules
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 299 across 13 module group(s):
+Showing top 60 representative components out of 300 across 13 module group(s):
 
-- **Module `pkg`** (113 components — module: 113)
-- **Module `rollout`** (49 components — module: 49)
+- **Module `pkg`** (121 components — module: 121)
 - **Module `metricproviders`** (44 components — module: 44)
-- **Module `manifests`** (36 components — module: 36)
-- **Module `controller`** (18 components — module: 18)
+- **Module `rollout`** (39 components — module: 39)
+- **Module `manifests`** (37 components — module: 37)
+- **Module `controller`** (19 components — module: 19)
 - **Module `examples`** (11 components — module: 11)
 - **Module `experiments`** (10 components — module: 10)
 - **Module `analysis`** (5 components — module: 5)
+- **Module `cmd`** (4 components — module: 4)
 - **Module `ingress`** (4 components — module: 4)
-- **Module `cmd`** (3 components — module: 3)
 - **Module `hack`** (3 components — module: 3)
 - **Module `docs`** (2 components — module: 2)
 
@@ -136,16 +134,12 @@ Showing top 60 representative components out of 299 across 13 module group(s):
 - **MetricsRecorder** (`controller/metrics/mocks/MetricsRecorder.go`): module
 - **Provider** (`metricproviders/mocks/Provider.go`): module
 - **Resolver** (`rollout/steps/plugin/mocks/Resolver.go`): module
-- **StepPlugin** (`rollout/steps/plugin/mocks/StepPlugin.go`): module
-- **StepPlugin** (`rollout/steps/plugin/rpc/mocks/StepPlugin.go`): module
 - **TrafficRoutingReconciler** (`rollout/mocks/TrafficRoutingReconciler.go`): module
 - **abort** (`pkg/kubectl-argo-rollouts/cmd/abort/abort.go`): module
 - **abort_test** (`pkg/kubectl-argo-rollouts/cmd/abort/abort_test.go`): module
 - **add-namespaced-flag** (`manifests/namespace-install/add-namespaced-flag.yaml`): module
 - **alb** (`ingress/alb.go`): module
-- **alb** (`rollout/trafficrouting/alb/alb.go`): module
 - **alb_test** (`ingress/alb_test.go`): module
-- **alb_test** (`rollout/trafficrouting/alb/alb_test.go`): module
 - **analysis** (`analysis/analysis.go`): module
 - **analysis** (`controller/metrics/analysis.go`): module
 - **analysis** (`rollout/analysis.go`): module
@@ -192,25 +186,29 @@ Showing top 60 representative components out of 299 across 13 module group(s):
 - **clusteranalysistemplate** (`pkg/client/listers/rollouts/v1alpha1/clusteranalysistemplate.go`): module
 - **clusterrole-to-role** (`manifests/namespace-install/clusterrole-to-role.yaml`): module
 - **cmd** (`pkg/kubectl-argo-rollouts/cmd/cmd.go`): module
+- **cmd_test** (`pkg/kubectl-argo-rollouts/cmd/cmd_test.go`): module
+- **completion** (`pkg/kubectl-argo-rollouts/cmd/completion/completion.go`): module
+- **completion** (`pkg/kubectl-argo-rollouts/util/completion/completion.go`): module
+- **completion_test** (`pkg/kubectl-argo-rollouts/cmd/completion/completion_test.go`): module
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `D` (60.14/100)
 - **Technical Debt Score**: 39.86
-- **Estimated Remediation Effort**: 295.46h
+- **Estimated Remediation Effort**: 324.46h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 97.62 | 0.15 | dependencies=1997, outdated=0, vulnerable=95, has_lockfile=True |
+| Dependency Health | `A` | 97.58 | 0.15 | dependencies=2000, outdated=0, vulnerable=97, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=31, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=226, secrets=6, pipeline_security_findings=17 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=255, secrets=6, pipeline_security_findings=17 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1997 | **Vulnerabilities**: 226 | **Secrets**: 6
+- **Dependencies Parsed**: 2000 | **Vulnerabilities**: 255 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -219,6 +217,7 @@ Showing top 60 representative components out of 299 across 13 module group(s):
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2g46-22mc-6gwp`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `1.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `2.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -227,6 +226,9 @@ Showing top 60 representative components out of 299 across 13 module group(s):
 - **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.1.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.10` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3h5v-q93c-6h6q`** `ws` `7.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jfq-g458-7qm9`** `tar` `6.1.0` (fixed: `none`, REACHABLE_FROM_CI)
@@ -249,10 +251,6 @@ Showing top 60 representative components out of 299 across 13 module group(s):
 - **[MEDIUM] `GHSA-4vpr-x523-8j87`** `svgo` `1.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4vpr-x523-8j87`** `svgo` `2.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.23.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5239-wwwm-4pmq`** `pygments` `2.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-525v-9gp9-w22h`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-566m-qj78-rww5`** `postcss` `7.0.35` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/generated/notification-services/github.md:48` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -275,11 +273,12 @@ Showing top 60 representative components out of 299 across 13 module group(s):
 - `github.com/aws/aws-sdk-go-v2/config` `1.33.18` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2/service/cloudwatch` `1.76.0` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2` `1.64.0` (golang, `go.mod`)
-- `github.com/aws/smithy-go` `1.28.9` (golang, `go.mod`)
+- `github.com/aws/smithy-go` `1.28.11` (golang, `go.mod`)
 - `github.com/blang/semver` `3.5.1+incompatible` (golang, `go.mod`)
 - `github.com/bombsimon/logrusr/v4` `4.2.0` (golang, `go.mod`)
 - `github.com/evanphx/json-patch/v5` `5.9.11` (golang, `go.mod`)
-- `github.com/expr-lang/expr` `1.18.0` (golang, `go.mod`)
+- `github.com/expr-lang/expr` `1.18.1` (golang, `go.mod`)
+- `github.com/go-logr/logr` `1.4.4` (golang, `go.mod`)
 - `github.com/gogo/protobuf` `1.3.2` (golang, `go.mod`)
 - `github.com/golang/mock` `1.6.0` (golang, `go.mod`)
 - `github.com/golang/protobuf` `1.5.4` (golang, `go.mod`)
@@ -292,8 +291,7 @@ Showing top 60 representative components out of 299 across 13 module group(s):
 - `github.com/mitchellh/mapstructure` `1.5.0` (golang, `go.mod`)
 - `github.com/newrelic/newrelic-client-go/v2` `2.97.5` (golang, `go.mod`)
 - `github.com/prometheus/client_golang` `1.24.0` (golang, `go.mod`)
-- `github.com/prometheus/client_model` `0.6.3` (golang, `go.mod`)
-- ... (+1967 more dependencies)
+- ... (+1970 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -305,7 +303,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_5d277f39_a3a7_4dc1_99c3_d8681ac85861["5d277f39-a3a7-4dc1-99c3-d8681ac85861"]:::atlasCategory
+        mod_fcf9b878_40f6_4447_816e_b836938e8b1e["fcf9b878-40f6-4447-816e-b836938e8b1e"]:::atlasCategory
         mod_manifests_crds["manifests/crds"]:::atlasCategory
         mod_manifests_role["manifests/role"]:::atlasCategory
         mod_test_kustomize_rollout["test/kustomize/rollout"]:::atlasCategory
@@ -326,9 +324,9 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_testing_yaml_test_e2e -->|DEPLOYS_TO| env_kubernetes
-    mod_5d277f39_a3a7_4dc1_99c3_d8681ac85861 -->|DEPLOYED_BY| job_image_reuse_yaml_publish
-    mod_5d277f39_a3a7_4dc1_99c3_d8681ac85861 -->|PACKAGED_BY| art_Dockerfile
-    mod_5d277f39_a3a7_4dc1_99c3_d8681ac85861 -->|PACKAGED_BY| art_Dockerfile_dev
+    mod_fcf9b878_40f6_4447_816e_b836938e8b1e -->|DEPLOYED_BY| job_image_reuse_yaml_publish
+    mod_fcf9b878_40f6_4447_816e_b836938e8b1e -->|PACKAGED_BY| art_Dockerfile
+    mod_fcf9b878_40f6_4447_816e_b836938e8b1e -->|PACKAGED_BY| art_Dockerfile_dev
     mod_manifests_crds -->|DEPLOYED_BY| job_testing_yaml_test_e2e
     mod_manifests_role -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_role -->|PACKAGED_BY| art_Dockerfile_dev
@@ -344,9 +342,9 @@ flowchart LR
 ```
 
 - `testing.yaml#test-e2e` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `5d277f39-a3a7-4dc1-99c3-d8681ac85861` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
-- `5d277f39-a3a7-4dc1-99c3-d8681ac85861` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `5d277f39-a3a7-4dc1-99c3-d8681ac85861` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
+- `fcf9b878-40f6-4447-816e-b836938e8b1e` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
+- `fcf9b878-40f6-4447-816e-b836938e8b1e` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `fcf9b878-40f6-4447-816e-b836938e8b1e` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
 - `manifests/crds` (code_module) --[DEPLOYED_BY]--> `testing.yaml#test-e2e` (ci_job)
 - `manifests/role` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/role` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)

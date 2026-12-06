@@ -212,7 +212,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6c4cc239_e380_4383_83eb_43bfaa44c883["6c4cc239-e380-4383-83eb-43bfaa44c883"]:::atlasCategory
+        mod_6596d8b8_bdc7_40b8_832a_2b5f28ef8e17["6596d8b8-bdc7-40b8-832a-2b5f28ef8e17"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -224,22 +224,22 @@ flowchart LR
         job_release_staging_yml_build_and_push_image["release-staging.yml#build-and-push-image"]:::atlasJob
         job_release_yml_build_and_push_image["release.yml#build-and-push-image"]:::atlasJob
     end
-    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|BUILT_BY| job_crowdin_download_yml_download_translations
-    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|BUILT_BY| job_crowdin_upload_yml_upload_translations
-    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|BUILT_BY| job_lint_yml_lint
-    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|BUILT_BY| job_release_staging_yml_build_and_push_image
-    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|BUILT_BY| job_release_yml_build_and_push_image
-    mod_6c4cc239_e380_4383_83eb_43bfaa44c883 -->|PACKAGED_BY| art_Dockerfile
+    mod_6596d8b8_bdc7_40b8_832a_2b5f28ef8e17 -->|BUILT_BY| job_crowdin_download_yml_download_translations
+    mod_6596d8b8_bdc7_40b8_832a_2b5f28ef8e17 -->|BUILT_BY| job_crowdin_upload_yml_upload_translations
+    mod_6596d8b8_bdc7_40b8_832a_2b5f28ef8e17 -->|BUILT_BY| job_lint_yml_lint
+    mod_6596d8b8_bdc7_40b8_832a_2b5f28ef8e17 -->|BUILT_BY| job_release_staging_yml_build_and_push_image
+    mod_6596d8b8_bdc7_40b8_832a_2b5f28ef8e17 -->|BUILT_BY| job_release_yml_build_and_push_image
+    mod_6596d8b8_bdc7_40b8_832a_2b5f28ef8e17 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_release_staging_yml_build_and_push_image
     art_Dockerfile -->|BUILT_BY| job_release_yml_build_and_push_image
 ```
 
-- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[BUILT_BY]--> `crowdin-download.yml#download-translations` (ci_job)
-- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[BUILT_BY]--> `crowdin-upload.yml#upload-translations` (ci_job)
-- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[BUILT_BY]--> `release-staging.yml#build-and-push-image` (ci_job)
-- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[BUILT_BY]--> `release.yml#build-and-push-image` (ci_job)
-- `6c4cc239-e380-4383-83eb-43bfaa44c883` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `6596d8b8-bdc7-40b8-832a-2b5f28ef8e17` (code_module) --[BUILT_BY]--> `crowdin-download.yml#download-translations` (ci_job)
+- `6596d8b8-bdc7-40b8-832a-2b5f28ef8e17` (code_module) --[BUILT_BY]--> `crowdin-upload.yml#upload-translations` (ci_job)
+- `6596d8b8-bdc7-40b8-832a-2b5f28ef8e17` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `6596d8b8-bdc7-40b8-832a-2b5f28ef8e17` (code_module) --[BUILT_BY]--> `release-staging.yml#build-and-push-image` (ci_job)
+- `6596d8b8-bdc7-40b8-832a-2b5f28ef8e17` (code_module) --[BUILT_BY]--> `release.yml#build-and-push-image` (ci_job)
+- `6596d8b8-bdc7-40b8-832a-2b5f28ef8e17` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `release-staging.yml#build-and-push-image` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `release.yml#build-and-push-image` (ci_job)
 

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for plausible/wordpress
 # Repository Architecture Analysis: plausible/wordpress
 
 ## Metadata
-- **SHA**: `f8e1d553c86a5a85b6206b88898ba352d884d954`
+- **SHA**: `1cffe40b780e9e0304b8c96d902bf01fa94b0476`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 228
+- **component_count**: 231
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 228
+- **files_analyzed**: 231
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 60362
+- **loc**: 61419
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 28973
-- **test_file_count**: 24
+- **sloc**: 29580
+- **test_file_count**: 27
 
 # Architecture: plausible/wordpress
 
 ## Context
 - **Repository**: `plausible/wordpress`
-- **SHA**: `f8e1d553c86a5a85b6206b88898ba352d884d954`
+- **SHA**: `1cffe40b780e9e0304b8c96d902bf01fa94b0476`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["plausible/wordpress (228 components)"]):::atlasRoot
+    repo_root(["plausible/wordpress (231 components)"]):::atlasRoot
     subgraph sg_dir_0_src["src (201)"]
       direction TB
       dir_0_src["src (201)"]:::atlasCategory
@@ -63,10 +63,10 @@ graph TD;
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
-    subgraph sg_dir_1_tests["tests (24)"]
+    subgraph sg_dir_1_tests["tests (27)"]
       direction TB
-      dir_1_tests["tests (24)"]:::atlasCategory
-      sub_1_0_integration["integration (21)"]:::atlasWorkflow
+      dir_1_tests["tests (27)"]:::atlasCategory
+      sub_1_0_integration["integration (24)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_integration
       sub_1_1__module_root_["(module root) (3)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1__module_root_
@@ -80,16 +80,17 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 228 across 4 module group(s):
+Showing top 60 representative components out of 231 across 4 module group(s):
 
 - **Module `src`** (201 components — module: 201)
-- **Module `tests`** (24 components — module: 24)
+- **Module `tests`** (27 components — module: 27)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `mu-plugin`** (1 components — module: 1)
 
 - **.php-cs-fixer.dist** (`src/Client/.php-cs-fixer.dist.php`): module
 - **API** (`src/Admin/Settings/API.php`): module
 - **Actions** (`src/Admin/Actions.php`): module
+- **ActionsTest** (`tests/integration/Admin/ActionsTest.php`): module
 - **AdminBar** (`src/AdminBar.php`): module
 - **AdminBarTest** (`tests/integration/AdminBarTest.php`): module
 - **AggregateException** (`src/Client/lib/Lib/GuzzleHttp/Promise/AggregateException.php`): module
@@ -146,13 +147,12 @@ Showing top 60 representative components out of 228 across 4 module group(s):
 - **Each** (`src/Client/lib/Lib/GuzzleHttp/Promise/Each.php`): module
 - **EachPromise** (`src/Client/lib/Lib/GuzzleHttp/Promise/EachPromise.php`): module
 - **EasyHandle** (`src/Client/lib/Lib/GuzzleHttp/Handler/EasyHandle.php`): module
-- **EnhancedMeasurements** (`src/EnhancedMeasurements.php`): module
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `D` (65.09/100)
 - **Technical Debt Score**: 34.91
-- **Estimated Remediation Effort**: 61.23h
+- **Estimated Remediation Effort**: 58.23h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -160,7 +160,7 @@ Showing top 60 representative components out of 228 across 4 module group(s):
 | Dependency Health | `C` | 77.59 | 0.15 | dependencies=54, outdated=0, vulnerable=8, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 53.00 | 0.15 | workflows=3, operational_antipatterns=7, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=31, secrets=0, pipeline_security_findings=10 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=31, secrets=0, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
@@ -243,15 +243,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2ec0b549_9c46_401c_ae8e_acda7f1fb9ae["2ec0b549-9c46-401c-ae8e-acda7f1fb9ae"]:::atlasCategory
+        mod_e552134d_3efe_4407_a362_c5e3bd1859cd["e552134d-3efe-4407-a362-c5e3bd1859cd"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_push_yml_integration["push.yml#integration"]:::atlasJob
     end
-    mod_2ec0b549_9c46_401c_ae8e_acda7f1fb9ae -->|BUILT_BY| job_push_yml_integration
+    mod_e552134d_3efe_4407_a362_c5e3bd1859cd -->|BUILT_BY| job_push_yml_integration
 ```
 
-- `2ec0b549-9c46-401c-ae8e-acda7f1fb9ae` (code_module) --[BUILT_BY]--> `push.yml#integration` (ci_job)
+- `e552134d-3efe-4407-a362-c5e3bd1859cd` (code_module) --[BUILT_BY]--> `push.yml#integration` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-react-native
 # Repository Architecture Analysis: getsentry/sentry-react-native
 
 ## Metadata
-- **SHA**: `b1f97eefa37b2c5a40bb38956c1bab624c810944`
+- **SHA**: `6de848e5cb8db7af256861b35b1ec0b4408d2588`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.73
-- **avg_cyclomatic_complexity**: 2.7
+- **avg_cognitive_complexity**: 1.87
+- **avg_cyclomatic_complexity**: 2.76
 - **component_count**: 133
-- **dead_code_count**: 22
-- **dead_code_symbols**: 22 entry(ies)
-- **duplication_pct**: 83.62
+- **dead_code_count**: 26
+- **dead_code_symbols**: 26 entry(ies)
+- **duplication_pct**: 83.2
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 605
+- **files_analyzed**: 614
 - **fitness_passed**: False
 - **fitness_violation_count**: 12
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 103354
+- **loc**: 105779
 - **max_cognitive_complexity**: 206
 - **max_cyclomatic_complexity**: 96
-- **sloc**: 79396
-- **test_file_count**: 243
+- **sloc**: 81413
+- **test_file_count**: 248
 
 # Architecture: getsentry/sentry-react-native
 
 ## Context
 - **Repository**: `getsentry/sentry-react-native`
-- **SHA**: `b1f97eefa37b2c5a40bb38956c1bab624c810944`
+- **SHA**: `6de848e5cb8db7af256861b35b1ec0b4408d2588`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -153,14 +153,14 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 
 - **Overall Grade**: `F` (28.66/100)
 - **Technical Debt Score**: 71.34
-- **Estimated Remediation Effort**: 186.06h
+- **Estimated Remediation Effort**: 186.97h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.70, max_cc=96, duplication=83.62%, dead_code=22 |
-| Dependency Health | `B` | 81.09 | 0.15 | dependencies=294, outdated=0, vulnerable=23, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.73, max_cognitive=206, fitness_violations=12, oversized_files=9 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=51, parallel_branches=True |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.76, max_cc=96, duplication=83.20%, dead_code=26 |
+| Dependency Health | `B` | 81.10 | 0.15 | dependencies=295, outdated=0, vulnerable=23, has_lockfile=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.87, max_cognitive=206, fitness_violations=12, oversized_files=9 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=51, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=29, secrets=0, pipeline_security_findings=35 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -175,7 +175,7 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_JAVASCRIPT -> SENTRY_DISCARD_REASON_ATTRIBUTE)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_MAIN -> SENTRY_DISCARD_REASON_ATTRIBUTE)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.62) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.2) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (206.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (96.0) exceeds policy threshold (20.0).
 
@@ -193,7 +193,7 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 294 | **Vulnerabilities**: 29 | **Secrets**: 0
+- **Dependencies Parsed**: 295 | **Vulnerabilities**: 29 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2j26-frm8-cmj9`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -243,11 +243,11 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - `com.facebook.react:react-native-gradle-plugin` `*` (Maven, `samples/react-native/android/build.gradle`)
 - `com.google.android.material:material` `1.5.0` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
 - `com.google.android:android` `4.1.1.4` (Maven, `packages/core/android/expo-stubs/build.gradle`)
-- `io.sentry:sentry` `8.66.0` (Maven, `packages/core/android/replay-stubs/build.gradle`)
-- `io.sentry:sentry-android` `8.66.0` (Maven, `packages/core/android/build.gradle`)
-- `io.sentry:sentry-android` `8.66.0` (Maven, `packages/core/android/expo-handler/build.gradle`)
+- `io.sentry:sentry` `8.67.0` (Maven, `packages/core/android/replay-stubs/build.gradle`)
+- `io.sentry:sentry-android` `8.67.0` (Maven, `packages/core/android/build.gradle`)
+- `io.sentry:sentry-android` `8.67.0` (Maven, `packages/core/android/expo-handler/build.gradle`)
 - `io.sentry:sentry-android-gradle-plugin` `6.28.0` (Maven, `samples/react-native/android/build.gradle`)
-- `io.sentry:sentry-spotlight` `8.66.0` (Maven, `packages/core/android/build.gradle`)
+- `io.sentry:sentry-spotlight` `8.67.0` (Maven, `packages/core/android/build.gradle`)
 - `junit:junit` `4.13.2` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
 - `junit:junit` `4.13.2` (Maven, `packages/core/android/build.gradle`)
 - `org.jetbrains.kotlin:kotlin-gradle-plugin` `*` (Maven, `samples/react-native-tvos/android/build.gradle`)
@@ -257,7 +257,7 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - `org.mockito:mockito-core` `5.12.0` (Maven, `packages/core/android/build.gradle`)
 - `org.robolectric:robolectric` `4.14.1` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
 - `abbrev` `*` (gem, `samples/react-native-tvos/Gemfile`)
-- ... (+264 more dependencies)
+- ... (+265 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -351,8 +351,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["getsentry/sentry-react-native (24 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (16 workflows · 58 jobs)"]
+  pipeline_root(["getsentry/sentry-react-native (25 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (17 workflows · 59 jobs)"]
     direction TB
     subgraph sg_wf_1_Build___Test["Build & Test (11 jobs)"]
       direction TB
@@ -376,17 +376,17 @@ graph TD;
       job_9_ready_to_merge_gate --> job_9_detect_changes
     end
     pipeline_root --> wf_9_End_to_End_Tests_V2
-    subgraph sg_wf_16_Sample_Application["Sample Application (11 jobs)"]
+    subgraph sg_wf_17_Sample_Application["Sample Application (11 jobs)"]
       direction TB
-      wf_16_Sample_Application(["Trigger: Sample Application"]):::atlasWorkflow
-      job_16_ready_to_merge_gate["ready-to-merge-gate"]:::atlasJob
-      job_16_diff_check["diff_check"]:::atlasJob
-      job_16_detect_changes["detect-changes"]:::atlasJob
-      wf_16_Sample_Application --> job_16_ready_to_merge_gate
-      job_16_ready_to_merge_gate --> job_16_diff_check
-      job_16_ready_to_merge_gate --> job_16_detect_changes
+      wf_17_Sample_Application(["Trigger: Sample Application"]):::atlasWorkflow
+      job_17_ready_to_merge_gate["ready-to-merge-gate"]:::atlasJob
+      job_17_diff_check["diff_check"]:::atlasJob
+      job_17_detect_changes["detect-changes"]:::atlasJob
+      wf_17_Sample_Application --> job_17_ready_to_merge_gate
+      job_17_ready_to_merge_gate --> job_17_diff_check
+      job_17_ready_to_merge_gate --> job_17_detect_changes
     end
-    pipeline_root --> wf_16_Sample_Application
+    pipeline_root --> wf_17_Sample_Application
   end
   subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (3 workflows · 12 jobs)"]
     direction TB
@@ -399,17 +399,17 @@ graph TD;
       job_10_ready_to_merge_gate --> job_10_verify
     end
     pipeline_root --> wf_10_iOS_Crash_Screenshot_No_Freeze
-    subgraph sg_wf_22_Update_Dependencies["Update Dependencies (8 jobs)"]
+    subgraph sg_wf_23_Update_Dependencies["Update Dependencies (8 jobs)"]
       direction TB
-      wf_22_Update_Dependencies(["Trigger: Update Dependencies"]):::atlasWorkflow
-      job_22_android["android"]:::atlasJob
-      job_22_cocoa["cocoa"]:::atlasJob
-      job_22_javascript["javascript"]:::atlasJob
-      wf_22_Update_Dependencies --> job_22_android
-      wf_22_Update_Dependencies --> job_22_cocoa
-      wf_22_Update_Dependencies --> job_22_javascript
+      wf_23_Update_Dependencies(["Trigger: Update Dependencies"]):::atlasWorkflow
+      job_23_android["android"]:::atlasJob
+      job_23_cocoa["cocoa"]:::atlasJob
+      job_23_javascript["javascript"]:::atlasJob
+      wf_23_Update_Dependencies --> job_23_android
+      wf_23_Update_Dependencies --> job_23_cocoa
+      wf_23_Update_Dependencies --> job_23_javascript
     end
-    pipeline_root --> wf_22_Update_Dependencies
+    pipeline_root --> wf_23_Update_Dependencies
   end
   subgraph sg_grp_2_Automation___Other["Automation & Other (2 workflows · 2 jobs)"]
     direction TB
@@ -420,26 +420,26 @@ graph TD;
       wf_8_Detect_Changes --> job_8_changes
     end
     pipeline_root --> wf_8_Detect_Changes
-    subgraph sg_wf_12_Ready_to_Merge_Workflow["Ready to Merge Workflow (1 jobs)"]
+    subgraph sg_wf_13_Ready_to_Merge_Workflow["Ready to Merge Workflow (1 jobs)"]
       direction TB
-      wf_12_Ready_to_Merge_Workflow(["Trigger: Ready to Merge Workflow"]):::atlasWorkflow
-      job_12_ready_to_merge_gate["ready-to-merge-gate"]:::atlasJob
-      wf_12_Ready_to_Merge_Workflow --> job_12_ready_to_merge_gate
+      wf_13_Ready_to_Merge_Workflow(["Trigger: Ready to Merge Workflow"]):::atlasWorkflow
+      job_13_ready_to_merge_gate["ready-to-merge-gate"]:::atlasJob
+      wf_13_Ready_to_Merge_Workflow --> job_13_ready_to_merge_gate
     end
-    pipeline_root --> wf_12_Ready_to_Merge_Workflow
+    pipeline_root --> wf_13_Ready_to_Merge_Workflow
   end
   subgraph sg_grp_3_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
     direction TB
-    wf_13_Automation__Notify_issues_for_release["Automation: Notify issues for release (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_13_Automation__Notify_issues_for_release
-    wf_14_Release["Release (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_14_Release
+    wf_14_Automation__Notify_issues_for_release["Automation: Notify issues for release (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_14_Automation__Notify_issues_for_release
+    wf_15_Release["Release (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_15_Release
   end
   subgraph sg_grp_4_Security___Governance["Security & Governance (1 workflows · 2 jobs)"]
     direction TB
     wf_6_CodeQL["CodeQL (2 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_6_CodeQL
   end
-  wf_more["+14 more workflows"]:::atlasMore
+  wf_more["+15 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

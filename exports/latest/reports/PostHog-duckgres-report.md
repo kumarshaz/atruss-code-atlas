@@ -156,17 +156,17 @@ Showing top 60 representative components out of 322 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (43.91/100)
-- **Technical Debt Score**: 56.09
-- **Estimated Remediation Effort**: 150.49h
+- **Overall Grade**: `F` (43.89/100)
+- **Technical Debt Score**: 56.11
+- **Estimated Remediation Effort**: 160.50h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 61.94 | 0.20 | avg_cc=4.45, max_cc=92, duplication=4.84%, dead_code=0 |
-| Dependency Health | `A` | 97.56 | 0.15 | dependencies=779, outdated=0, vulnerable=38, has_lockfile=True |
+| Dependency Health | `A` | 97.43 | 0.15 | dependencies=779, outdated=0, vulnerable=40, has_lockfile=True |
 | Maintainability | `F` | 42.58 | 0.15 | avg_cognitive=5.14, max_cognitive=730, fitness_violations=2, oversized_files=6 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=34, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=87, secrets=1, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=97, secrets=1, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -176,7 +176,7 @@ Showing top 60 representative components out of 322 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 779 | **Vulnerabilities**: 87 | **Secrets**: 1
+- **Dependencies Parsed**: 779 | **Vulnerabilities**: 97 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.3.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -185,6 +185,7 @@ Showing top 60 representative components out of 322 across 6 module group(s):
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.15` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `6.30.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3gjw-f78c-vvpw`** `tokio-postgres` `0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -203,22 +204,21 @@ Showing top 60 representative components out of 322 across 6 module group(s):
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-73wf-gq98-2v4g`** `browserslist` `4.28.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7m2v-44vx-v55w`** `react-router` `6.30.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `@vitest/mocker` `3.2.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `vitest` `3.2.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-82fw-gwwq-j7x9`** `vitest` `3.2.7` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-85c8-ppgw-ccpr`** `tinypool` `1.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `6.4.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `6.4.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.28.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fg7r-2g4j-5cgr`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.4.47` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-jjmj-jmhj-qwj2`** `react-router-dom` `6.30.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-mh29-5h37-fv8m`** `js-yaml` `4.1.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `server/tlscert/acme_dns_test.go:73` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -266,7 +266,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c["08fcd3d1-2cb2-420c-add7-22a0c785c97c"]:::atlasCategory
+        mod_08dc5d65_5c5f_42c7_a531_cc473e862f19["08dc5d65-5c5f-42c7-a531-cc473e862f19"]:::atlasCategory
         mod_cmd_cache_proxy["cmd/cache-proxy"]:::atlasCategory
         mod_controlplane_admin_ui["controlplane/admin/ui"]:::atlasCategory
         mod_scripts_client_compat["scripts/client-compat"]:::atlasCategory
@@ -328,18 +328,18 @@ flowchart LR
     job_e2e_mw_dev_yml_e2e_teardown -->|DEPLOYS_TO| env_azure
     job_e2e_mw_dev_yml_e2e_lanes -->|DEPLOYS_TO| env_azure
     job_scenario_dev_yml_scenario -->|DEPLOYS_TO| env_azure
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|DEPLOYED_BY| job__image_build_yml_build
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|DEPLOYED_BY| job_container_image_cache_proxy_cd_yml_build
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|DEPLOYED_BY| job_container_image_cd_yml_build
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|DEPLOYED_BY| job_container_image_controlplane_cd_yml_build
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|DEPLOYED_BY| job_container_image_worker_cd_yml_build
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|PACKAGED_BY| art_____inputs_dockerfile___
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|PACKAGED_BY| art_Dockerfile
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|PACKAGED_BY| art_Dockerfile_controlplane
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|PACKAGED_BY| art_Dockerfile_worker
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|PACKAGED_BY| art_docker_compose_yaml
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|PACKAGED_BY| art_scripts_client_compat_docker_compose_yml
-    mod_08fcd3d1_2cb2_420c_add7_22a0c785c97c -->|PACKAGED_BY| art_tests_integration_docker_compose_yml
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|DEPLOYED_BY| job__image_build_yml_build
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|DEPLOYED_BY| job_container_image_cache_proxy_cd_yml_build
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|DEPLOYED_BY| job_container_image_cd_yml_build
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|DEPLOYED_BY| job_container_image_controlplane_cd_yml_build
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|DEPLOYED_BY| job_container_image_worker_cd_yml_build
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|PACKAGED_BY| art_____inputs_dockerfile___
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|PACKAGED_BY| art_Dockerfile
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|PACKAGED_BY| art_Dockerfile_controlplane
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|PACKAGED_BY| art_Dockerfile_worker
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|PACKAGED_BY| art_docker_compose_yaml
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|PACKAGED_BY| art_scripts_client_compat_docker_compose_yml
+    mod_08dc5d65_5c5f_42c7_a531_cc473e862f19 -->|PACKAGED_BY| art_tests_integration_docker_compose_yml
     mod_cmd_cache_proxy -->|PACKAGED_BY| art_cmd_cache_proxy_Dockerfile
     mod_controlplane_admin_ui -->|PACKAGED_BY| art_Dockerfile
     mod_controlplane_admin_ui -->|PACKAGED_BY| art_Dockerfile_controlplane
@@ -401,18 +401,18 @@ flowchart LR
 - `e2e-mw-dev.yml#e2e-teardown` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `e2e-mw-dev.yml#e2e_lanes` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `scenario-dev.yml#scenario` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[DEPLOYED_BY]--> `_image-build.yml#build` (ci_job)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[DEPLOYED_BY]--> `container-image-cache-proxy-cd.yml#build` (ci_job)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[DEPLOYED_BY]--> `container-image-cd.yml#build` (ci_job)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[DEPLOYED_BY]--> `container-image-controlplane-cd.yml#build` (ci_job)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[DEPLOYED_BY]--> `container-image-worker-cd.yml#build` (ci_job)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[PACKAGED_BY]--> `${{ inputs.dockerfile }}` (container)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[PACKAGED_BY]--> `Dockerfile.controlplane` (container)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[PACKAGED_BY]--> `Dockerfile.worker` (container)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[PACKAGED_BY]--> `scripts/client-compat/docker-compose.yml` (container)
-- `08fcd3d1-2cb2-420c-add7-22a0c785c97c` (code_module) --[PACKAGED_BY]--> `tests/integration/docker-compose.yml` (container)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[DEPLOYED_BY]--> `_image-build.yml#build` (ci_job)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[DEPLOYED_BY]--> `container-image-cache-proxy-cd.yml#build` (ci_job)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[DEPLOYED_BY]--> `container-image-cd.yml#build` (ci_job)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[DEPLOYED_BY]--> `container-image-controlplane-cd.yml#build` (ci_job)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[DEPLOYED_BY]--> `container-image-worker-cd.yml#build` (ci_job)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[PACKAGED_BY]--> `${{ inputs.dockerfile }}` (container)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[PACKAGED_BY]--> `Dockerfile.controlplane` (container)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[PACKAGED_BY]--> `Dockerfile.worker` (container)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[PACKAGED_BY]--> `scripts/client-compat/docker-compose.yml` (container)
+- `08dc5d65-5c5f-42c7-a531-cc473e862f19` (code_module) --[PACKAGED_BY]--> `tests/integration/docker-compose.yml` (container)
 - `cmd/cache-proxy` (code_module) --[PACKAGED_BY]--> `cmd/cache-proxy/Dockerfile` (container)
 - `controlplane/admin/ui` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `controlplane/admin/ui` (code_module) --[PACKAGED_BY]--> `Dockerfile.controlplane` (container)

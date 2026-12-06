@@ -1,21 +1,27 @@
 {
   "repository": "argoproj/argoproj",
-  "sha": "26bb77681b5990fe78522aabf99f92fae5efe6b4",
+  "sha": "64880471427c38c8367ba3ba8af063865ff1686e",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 1,
-    "loc": 86,
-    "sloc": 70,
+    "files_analyzed": 2,
+    "loc": 562,
+    "sloc": 457,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 15.0,
+    "avg_cyclomatic_complexity": 3.05,
     "max_cyclomatic_complexity": 15,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 24.0,
+    "avg_cognitive_complexity": 2.9,
     "max_cognitive_complexity": 24,
-    "duplication_pct": 54.88,
+    "duplication_pct": 53.27,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
+      {
+        "file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "loc": 476,
+        "cyclomatic": 31,
+        "cognitive": 37
+      },
       {
         "file": "hack/tallyvotes.py",
         "loc": 86,
@@ -24,6 +30,61 @@
       }
     ],
     "import_edges": [
+      {
+        "source_file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "target_symbol": "argparse",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "target_symbol": "datetime",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "target_symbol": "html",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "target_symbol": "json",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "target_symbol": "parse",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "target_symbol": "request",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "target_symbol": "shutil",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "target_symbol": "subprocess",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "target_symbol": "sys",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "target_symbol": "timedelta",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
+        "target_symbol": "timezone",
+        "confidence": 0.5
+      },
       {
         "source_file": "hack/tallyvotes.py",
         "target_symbol": "json",
@@ -52,17 +113,17 @@
   "pipelines": [],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 63.95,
-    "overall_grade": "D",
-    "technical_debt_score": 36.05,
-    "remediation_hours": 21.49,
+    "overall_score": 73.66,
+    "overall_grade": "C",
+    "technical_debt_score": 26.34,
+    "remediation_hours": 18.74,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 45.0,
-        "grade": "F",
+        "score": 74.8,
+        "grade": "C",
         "weight": 0.2,
-        "details": "avg_cc=15.00, max_cc=15, duplication=54.88%, dead_code=0"
+        "details": "avg_cc=3.05, max_cc=15, duplication=53.27%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -73,10 +134,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 63.0,
-        "grade": "D",
+        "score": 88.0,
+        "grade": "B",
         "weight": 0.15,
-        "details": "avg_cognitive=24.00, max_cognitive=24, fitness_violations=1, oversized_files=0"
+        "details": "avg_cognitive=2.90, max_cognitive=24, fitness_violations=1, oversized_files=0"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -109,12 +170,12 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (54.88) exceeds policy threshold (15.0).",
-      "source_component": "hack/tallyvotes.py",
+      "message": "Repository duplication_pct (53.27) exceeds policy threshold (15.0).",
+      "source_component": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "hack/tallyvotes.py",
+      "file_source": "community/skills/argo-contrib-insights/scripts/leaderboard.py",
       "start_line": 1,
       "end_line": 1
     }

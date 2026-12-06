@@ -1,18 +1,18 @@
 {
   "repository": "PostHog/hoglake",
-  "sha": "b51cf162c79b4db7e651a1797140f5ecd42eb940",
+  "sha": "af8984a6816aab3e144831676196fd9dd72f8e41",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 1020,
-    "loc": 408387,
-    "sloc": 309077,
-    "component_count": 59,
-    "avg_cyclomatic_complexity": 7.85,
-    "max_cyclomatic_complexity": 655,
+    "files_analyzed": 1054,
+    "loc": 436368,
+    "sloc": 329643,
+    "component_count": 60,
+    "avg_cyclomatic_complexity": 8.13,
+    "max_cyclomatic_complexity": 992,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 6.17,
-    "max_cognitive_complexity": 503,
-    "duplication_pct": 80.45,
+    "avg_cognitive_complexity": 6.34,
+    "max_cognitive_complexity": 605,
+    "duplication_pct": 81.13,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -29,10 +29,16 @@
         "cognitive": 695
       },
       {
+        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteCatalogStore.kt",
+        "loc": 5090,
+        "cyclomatic": 992,
+        "cognitive": 605
+      },
+      {
         "file": "server/src/main/kotlin/com/posthog/hoglake/compaction/ParquetRewriter.kt",
-        "loc": 3386,
-        "cyclomatic": 477,
-        "cognitive": 503
+        "loc": 3409,
+        "cyclomatic": 480,
+        "cognitive": 509
       },
       {
         "file": "millrace/flush.py",
@@ -42,9 +48,9 @@
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteCommit.kt",
-        "loc": 2006,
-        "cyclomatic": 433,
-        "cognitive": 421
+        "loc": 2139,
+        "cyclomatic": 441,
+        "cognitive": 429
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/compaction/SortedReaderMemory.kt",
@@ -53,27 +59,39 @@
         "cognitive": 394
       },
       {
-        "file": "pyhoglake/src/pyhoglake/client.py",
-        "loc": 3461,
-        "cyclomatic": 276,
-        "cognitive": 329
+        "file": "server/src/main/kotlin/com/posthog/hoglake/hydrator/FooterStats.kt",
+        "loc": 1638,
+        "cyclomatic": 313,
+        "cognitive": 349
       },
       {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteCatalogStore.kt",
-        "loc": 3480,
-        "cyclomatic": 655,
-        "cognitive": 317
+        "file": "pyhoglake/src/pyhoglake/client.py",
+        "loc": 3553,
+        "cyclomatic": 285,
+        "cognitive": 337
+      },
+      {
+        "file": "server/src/main/kotlin/com/posthog/hoglake/commit/CommitService.kt",
+        "loc": 2402,
+        "cyclomatic": 314,
+        "cognitive": 302
+      },
+      {
+        "file": "server/src/main/kotlin/com/posthog/hoglake/compaction/CompactionExecutor.kt",
+        "loc": 2635,
+        "cyclomatic": 332,
+        "cognitive": 300
       },
       {
         "file": "server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteExtendedGuardRaceIntegrationTest.kt",
-        "loc": 2231,
-        "cyclomatic": 248,
-        "cognitive": 298
+        "loc": 2504,
+        "cyclomatic": 257,
+        "cognitive": 297
       },
       {
         "file": "server/src/test/kotlin/com/posthog/hoglake/store/RemoteSchemaClientTest.kt",
-        "loc": 1882,
-        "cyclomatic": 164,
+        "loc": 1891,
+        "cyclomatic": 167,
         "cognitive": 294
       },
       {
@@ -83,28 +101,28 @@
         "cognitive": 292
       },
       {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/commit/CommitService.kt",
-        "loc": 2283,
-        "cyclomatic": 295,
-        "cognitive": 287
-      },
-      {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/hydrator/FooterStats.kt",
-        "loc": 1484,
-        "cyclomatic": 270,
-        "cognitive": 286
-      },
-      {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/compaction/CompactionExecutor.kt",
-        "loc": 2549,
-        "cyclomatic": 319,
-        "cognitive": 279
+        "file": "server/src/test/kotlin/com/posthog/hoglake/fuzz/NestedAgreement.kt",
+        "loc": 1062,
+        "cyclomatic": 252,
+        "cognitive": 277
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/api/Routes.kt",
-        "loc": 1666,
-        "cyclomatic": 231,
-        "cognitive": 251
+        "loc": 1706,
+        "cyclomatic": 244,
+        "cognitive": 262
+      },
+      {
+        "file": "server/src/test/kotlin/com/posthog/hoglake/fuzz/NestedFuzz.kt",
+        "loc": 1125,
+        "cyclomatic": 199,
+        "cognitive": 262
+      },
+      {
+        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteClient.kt",
+        "loc": 2105,
+        "cyclomatic": 396,
+        "cognitive": 258
       },
       {
         "file": "pyhoglake/src/pyhoglake/parquet_schema.py",
@@ -114,27 +132,33 @@
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/auth/ReadSessionProfile.kt",
-        "loc": 523,
-        "cyclomatic": 231,
-        "cognitive": 231
+        "loc": 527,
+        "cyclomatic": 227,
+        "cognitive": 227
       },
       {
         "file": "server/src/main/kotlin/com/posthog/hoglake/service/CatalogService.kt",
-        "loc": 2102,
-        "cyclomatic": 303,
-        "cognitive": 217
+        "loc": 2220,
+        "cyclomatic": 321,
+        "cognitive": 212
       },
       {
-        "file": "server/src/test/kotlin/com/posthog/hoglake/fuzz/NestedAgreement.kt",
-        "loc": 779,
-        "cyclomatic": 176,
-        "cognitive": 209
+        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceRead.kt",
+        "loc": 757,
+        "cyclomatic": 169,
+        "cognitive": 212
       },
       {
         "file": "millrace/config.py",
         "loc": 1060,
         "cyclomatic": 155,
         "cognitive": 209
+      },
+      {
+        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteAlters.kt",
+        "loc": 1429,
+        "cyclomatic": 255,
+        "cognitive": 208
       },
       {
         "file": "webui/src/pages/TablePage.tsx",
@@ -147,30 +171,6 @@
         "loc": 791,
         "cyclomatic": 124,
         "cognitive": 195
-      },
-      {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteAlters.kt",
-        "loc": 1257,
-        "cyclomatic": 235,
-        "cognitive": 192
-      },
-      {
-        "file": "server/src/test/kotlin/com/posthog/hoglake/fuzz/NestedFuzz.kt",
-        "loc": 878,
-        "cyclomatic": 140,
-        "cognitive": 190
-      },
-      {
-        "file": "server/src/main/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceRead.kt",
-        "loc": 692,
-        "cyclomatic": 149,
-        "cognitive": 189
-      },
-      {
-        "file": "webui/src/components/maintenance.tsx",
-        "loc": 1028,
-        "cyclomatic": 202,
-        "cognitive": 184
       }
     ],
     "import_edges": [
@@ -675,7 +675,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 1791,
+    "test_file_count": 1832,
     "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -988,7 +988,8 @@
       "name": "CI python",
       "triggers": [
         "push",
-        "pull_request"
+        "pull_request",
+        "merge_group"
       ],
       "jobs": {
         "changes": {
@@ -1111,7 +1112,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "run": "uv sync --locked"
@@ -1145,7 +1146,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "run": "uv sync --locked"
@@ -1262,8 +1263,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-python.yml",
-          "start_line": 206,
-          "end_line": 206,
+          "start_line": 210,
+          "end_line": 210,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1273,8 +1274,8 @@
           "message": "Job 'python-checks' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-python.yml",
-          "start_line": 104,
-          "end_line": 126,
+          "start_line": 108,
+          "end_line": 130,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1368,7 +1369,7 @@
               }
             },
             {
-              "uses": "actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294",
+              "uses": "actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec",
               "with": {
                 "fail-on-severity": "moderate"
               }
@@ -1538,7 +1539,7 @@
               "name": "Log in to Amazon ECR",
               "if": "needs.gate.outputs.dry-run != 'true'",
               "id": "ecr",
-              "uses": "aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd"
+              "uses": "aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783"
             },
             {
               "name": "Select the registry",
@@ -1734,7 +1735,7 @@
               }
             },
             {
-              "uses": "actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
                 "java-version": "25",
@@ -1916,25 +1917,34 @@
       "name": "Migration chain",
       "triggers": [
         "push",
-        "pull_request"
+        "pull_request",
+        "merge_group"
       ],
       "jobs": {
         "migration-chain": {
           "runs-on": "ubuntu-latest",
           "timeout-minutes": 5,
+          "permissions": {
+            "contents": "read",
+            "pull-requests": "read"
+          },
           "steps": [
             {
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
-                "persist-credentials": false
+                "persist-credentials": false,
+                "fetch-depth": "${{ github.event_name == 'merge_group' && 2 || 1 }}"
               }
             },
             {
               "name": "No duplicate versions, no edits to shipped migrations",
               "env": {
-                "OVERRIDE": "${{ contains(github.event.pull_request.labels.*.name, 'migration-chain-override') }}"
+                "OVERRIDE": "${{ contains(github.event.pull_request.labels.*.name, 'migration-chain-override') }}",
+                "EVENT": "${{ github.event_name }}",
+                "QUEUE_REF": "${{ github.event.merge_group.head_ref }}",
+                "GH_TOKEN": "${{ github.token }}"
               },
-              "run": "git fetch --no-tags --depth=1 origin main\nMIG=server/src/main/resources/db/migration\n\n# Append-only: every migration file on CURRENT main must be\n# byte-identical here. Only additions are allowed. The\n# `migration-chain-override` label skips this half for a PR\n# that repairs a chain no database can have applied (two\n# PRs each added the same version; the second to merge left\n# main unable to boot, and its file had to be renumbered).\n# The duplicate-version half below never skips.\nbad=$(git diff --name-status origin/main HEAD -- \"$MIG\" | grep -v '^A' || true)\nif [ -n \"$bad\" ] && [ \"$OVERRIDE\" != \"true\" ]; then\n  echo \"::error::Migration chain is append-only; changed or removed vs latest main:\"\n  echo \"$bad\"\n  echo \"::error::A repair of an unapplied chain may carry the migration-chain-override label.\"\n  exit 1\nelif [ -n \"$bad\" ]; then\n  echo \"::warning::migration-chain-override label present; append-only check skipped for:\"\n  echo \"$bad\"\nfi\n\n# Version collision: one basename per V<number> across the\n# union of latest main and this branch. A file this branch\n# removes from main (only possible under the override) leaves\n# the union, or a repair of a duplicate on main could never\n# pass its own check.\nremoved=$(git diff --name-only --no-renames --diff-filter=D origin/main HEAD -- \"$MIG\" | sed 's:.*/::')\n{ git ls-tree -r --name-only origin/main -- \"$MIG\" | sed 's:.*/::' | grep -v -x -F -f <(printf '%s\\n' \"$removed\")\n  git ls-files -- \"$MIG\" | sed 's:.*/::'; } |\n  grep -E '^V[0-9]+__[^/]+\\.sql$' | sort -u |\n  sed -E 's/^V([0-9]+)__.*/\\1 &/' | sort -n |\n  awk '$1 == prev { printf \"::error::Duplicate migration version V%s: %s and %s\\n\", $1, last, $2; dup = 1 }\n       { prev = $1; last = $2 }\n       END { exit dup }'\n\n# Ordering: a new migration must be numbered ABOVE everything\n# already on main. Flyway (outOfOrder=false, our setting)\n# refuses a pending version below an applied one, so a branch\n# that merges \"under\" main's max wedges every deployed\n# database at startup — dev auto-deploys, so that wedge is\n# immediate. (#65 landed V6 while V5 was still on a branch;\n# this check would have forced the branch to renumber.)\nmain_max=$(git ls-tree -r --name-only origin/main -- \"$MIG\" |\n  grep -E '/V[0-9]+__[^/]+\\.sql$' | sed -E 's:.*/V([0-9]+)__.*:\\1:' | sort -n | tail -1)\ncomm -13 \\\n  <(git ls-tree -r --name-only origin/main -- \"$MIG\" | grep -E '\\.sql$' | sed 's:.*/::' | sort) \\\n  <(git ls-files -- \"$MIG\" | grep -E '\\.sql$' | sed 's:.*/::' | sort) |\n  grep -E '^V[0-9]+__' | sed -E 's/^V([0-9]+)__.*/\\1 &/' | sort -n |\n  awk -v max=\"$main_max\" '\n    $1 <= max { printf \"::error::Migration %s is numbered at or below main'\\''s newest (V%s); renumber above it\\n\", $2, max; bad = 1 }\n    END { exit bad }'\n"
+              "run": "git fetch --no-tags --depth=1 origin main\nMIG=server/src/main/resources/db/migration\n\n# BASE is what this run's additions are checked against. On a\n# PR (and a main push) it is latest main. In the merge queue\n# it is this entry's first parent: the entry ahead of it, or\n# main for the first entry. Each entry lands, and deploys, on\n# top of exactly that commit, so a V11 queued behind a V12\n# must fail here even though both sit above main's newest,\n# and an edit to a migration the entry ahead adds is an edit.\n# The queue commit carries no labels: the override is read\n# from the queued PR, named in the ref\n# (gh-readonly-queue/main/pr-<n>-<sha>).\nBASE=origin/main\nif [ \"$EVENT\" = merge_group ]; then\n  git rev-parse --verify --quiet 'HEAD^1^{commit}' >/dev/null ||\n    { echo \"::error::the merge queue commit's first parent is missing; refusing to check against nothing\"; exit 1; }\n  BASE=$(git rev-parse 'HEAD^1')\n  pr=$(sed -nE 's:^(refs/heads/)?gh-readonly-queue/[^/]+/pr-([0-9]+)-[0-9a-f]+$:\\2:p' <<<\"$QUEUE_REF\")\n  [ -n \"$pr\" ] || { echo \"::error::cannot read the PR number from $QUEUE_REF\"; exit 1; }\n  OVERRIDE=$(gh api \"repos/$GITHUB_REPOSITORY/pulls/$pr\" --jq 'any(.labels[]; .name == \"migration-chain-override\")')\nfi\n\n# Append-only: every migration file in BASE must be\n# byte-identical here. Only additions are allowed. The\n# `migration-chain-override` label skips this half for a PR\n# that repairs a chain no database can have applied (two\n# PRs each added the same version; the second to merge left\n# main unable to boot, and its file had to be renumbered).\n# The duplicate-version half below never skips.\ndiff=$(git diff --name-status \"$BASE\" HEAD -- \"$MIG\")\nbad=$(grep -v '^A' <<<\"$diff\" || true)\nif [ -n \"$bad\" ] && [ \"$OVERRIDE\" != \"true\" ]; then\n  echo \"::error::Migration chain is append-only; changed or removed vs $BASE:\"\n  echo \"$bad\"\n  echo \"::error::A repair of an unapplied chain may carry the migration-chain-override label.\"\n  exit 1\nelif [ -n \"$bad\" ]; then\n  echo \"::warning::migration-chain-override label present; append-only check skipped for:\"\n  echo \"$bad\"\nfi\n\n# Version collision: one basename per V<number> across the\n# union of latest main and this branch. A file this branch\n# removes from main (only possible under the override) leaves\n# the union, or a repair of a duplicate on main could never\n# pass its own check.\nremoved=$(git diff --name-only --no-renames --diff-filter=D origin/main HEAD -- \"$MIG\" | sed 's:.*/::')\n{ git ls-tree -r --name-only origin/main -- \"$MIG\" | sed 's:.*/::' | grep -v -x -F -f <(printf '%s\\n' \"$removed\")\n  git ls-files -- \"$MIG\" | sed 's:.*/::'; } |\n  grep -E '^V[0-9]+__[^/]+\\.sql$' | sort -u |\n  sed -E 's/^V([0-9]+)__.*/\\1 &/' | sort -n |\n  awk '$1 == prev { printf \"::error::Duplicate migration version V%s: %s and %s\\n\", $1, last, $2; dup = 1 }\n       { prev = $1; last = $2 }\n       END { exit dup }'\n\n# Ordering: a new migration must be numbered ABOVE everything\n# already in BASE (main, or the queue entry ahead). Flyway\n# (outOfOrder=false, our setting) refuses a pending version\n# below an applied one, so a branch that merges \"under\"\n# BASE's max wedges every deployed database at startup —\n# dev auto-deploys, so that wedge is immediate. (#65 landed V6 while V5 was still on a branch;\n# this check would have forced the branch to renumber.)\nbase_files=$(git ls-tree -r --name-only \"$BASE\" -- \"$MIG\")\nmain_max=$(grep -E '/V[0-9]+__[^/]+\\.sql$' <<<\"$base_files\" | sed -E 's:.*/V([0-9]+)__.*:\\1:' | sort -n | tail -1)\ncomm -13 \\\n  <(grep -E '\\.sql$' <<<\"$base_files\" | sed 's:.*/::' | sort) \\\n  <(git ls-files -- \"$MIG\" | grep -E '\\.sql$' | sed 's:.*/::' | sort) |\n  grep -E '^V[0-9]+__' | sed -E 's/^V([0-9]+)__.*/\\1 &/' | sort -n |\n  awk -v max=\"$main_max\" '\n    $1 <= max { printf \"::error::Migration %s is numbered at or below the newest in BASE (V%s); renumber above it\\n\", $2, max; bad = 1 }\n    END { exit bad }'\n"
             }
           ]
         }
@@ -2466,7 +2476,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
@@ -2709,7 +2719,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "run": "uv sync --locked"
@@ -2753,7 +2763,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "run": "uv sync --locked"
@@ -2794,7 +2804,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "run": "uv sync --locked"
@@ -2845,7 +2855,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "uses": "actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30",
@@ -2893,7 +2903,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "name": "Tag must match the package version",
@@ -3069,7 +3079,7 @@
               }
             },
             {
-              "uses": "actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
                 "java-version": "25",
@@ -3077,7 +3087,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "name": "Live client suites",
@@ -3110,7 +3120,7 @@
               }
             },
             {
-              "uses": "actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
                 "java-version": "25",
@@ -3118,7 +3128,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "name": "Live millrace suite",
@@ -3233,7 +3243,7 @@
             {
               "name": "Notify Slack - Failed",
               "if": "steps.release-status.outputs.payload != ''",
-              "uses": "slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d",
+              "uses": "slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa",
               "with": {
                 "method": "chat.postMessage",
                 "token": "${{ secrets.SLACK_MANAGED_WAREHOUSE_BOT_TOKEN }}",
@@ -3400,7 +3410,7 @@
             {
               "name": "Get GitHub App token",
               "id": "releaser",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.GH_APP_HOGLAKE_RELEASER_APP_ID }}",
                 "private-key": "${{ secrets.GH_APP_HOGLAKE_RELEASER_PRIVATE_KEY }}"
@@ -3415,7 +3425,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "name": "Install Rust",
@@ -3528,7 +3538,7 @@
             {
               "name": "Get GitHub App token",
               "id": "releaser",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.GH_APP_HOGLAKE_RELEASER_APP_ID }}",
                 "private-key": "${{ secrets.GH_APP_HOGLAKE_RELEASER_PRIVATE_KEY }}"
@@ -3605,7 +3615,7 @@
             {
               "name": "Get GitHub App token",
               "id": "releaser",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.GH_APP_HOGLAKE_RELEASER_APP_ID }}",
                 "private-key": "${{ secrets.GH_APP_HOGLAKE_RELEASER_PRIVATE_KEY }}"
@@ -3653,7 +3663,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "name": "Install Rust",
@@ -4083,7 +4093,8 @@
       "name": "Server",
       "triggers": [
         "push",
-        "pull_request"
+        "pull_request",
+        "merge_group"
       ],
       "jobs": {
         "changes": {
@@ -4123,19 +4134,22 @@
             "changes",
             "server-test",
             "python-live",
-            "hoglite-live"
+            "hoglite-live",
+            "image"
           ],
           "runs-on": "ubuntu-latest",
           "steps": [
             {
               "name": "Require every suite",
               "env": {
+                "EVENT": "${{ github.event_name }}",
                 "CHANGES_RESULT": "${{ needs.changes.result }}",
                 "SERVER_RESULT": "${{ needs.server-test.result }}",
                 "LIVE_RESULT": "${{ needs.python-live.result }}",
-                "HOGLITE_RESULT": "${{ needs.hoglite-live.result }}"
+                "HOGLITE_RESULT": "${{ needs.hoglite-live.result }}",
+                "IMAGE_RESULT": "${{ needs.image.result }}"
               },
-              "run": "test \"$CHANGES_RESULT\" = success &&\n  test \"$SERVER_RESULT\" = success &&\n  test \"$LIVE_RESULT\" = success &&\n  test \"$HOGLITE_RESULT\" = success\n"
+              "run": "test \"$CHANGES_RESULT\" = success &&\n  test \"$SERVER_RESULT\" = success &&\n  test \"$LIVE_RESULT\" = success &&\n  test \"$HOGLITE_RESULT\" = success &&\n  { test \"$EVENT\" != merge_group || test \"$IMAGE_RESULT\" = success; }\n"
             }
           ]
         },
@@ -4156,7 +4170,7 @@
               }
             },
             {
-              "uses": "actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
                 "java-version": "25",
@@ -4187,7 +4201,7 @@
               }
             },
             {
-              "uses": "actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
                 "java-version": "25",
@@ -4239,7 +4253,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78",
+              "uses": "actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
               "with": {
                 "distribution": "temurin",
                 "java-version": "25",
@@ -4266,7 +4280,7 @@
         },
         "image": {
           "needs": "changes",
-          "if": "github.event_name == 'pull_request' && needs.changes.outputs.server == 'true'",
+          "if": "github.event_name != 'push' && needs.changes.outputs.server == 'true'",
           "runs-on": "ubuntu-latest",
           "timeout-minutes": 30,
           "services": {
@@ -4398,7 +4412,8 @@
             "changes",
             "server-test",
             "python-live",
-            "hoglite-live"
+            "hoglite-live",
+            "image"
           ],
           "environment": null
         },
@@ -4455,7 +4470,7 @@
       ],
       "dag_metrics": {
         "node_count": 8,
-        "edge_count": 10,
+        "edge_count": 11,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -4471,8 +4486,8 @@
           "message": "HIGH: Job 'image' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/server.yml",
-          "start_line": 201,
-          "end_line": 254,
+          "start_line": 210,
+          "end_line": 265,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -4482,8 +4497,8 @@
           "message": "Job 'server-checks' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/server.yml",
-          "start_line": 61,
-          "end_line": 77,
+          "start_line": 67,
+          "end_line": 86,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4502,19 +4517,19 @@
           "hoglite-live": 0.0,
           "image": 0.0,
           "python-live": 0.0,
-          "server-checks": 0.095238,
+          "server-checks": 0.119048,
           "server-test": 0.0,
           "trino-test": 0.0
         },
         "pagerank": {
-          "changes": 0.065763,
-          "deploy": 0.292312,
-          "hoglite-live": 0.075079,
-          "image": 0.075079,
-          "python-live": 0.075079,
-          "server-checks": 0.26653,
-          "server-test": 0.075079,
-          "trino-test": 0.075079
+          "changes": 0.058819,
+          "deploy": 0.309963,
+          "hoglite-live": 0.067151,
+          "image": 0.067151,
+          "python-live": 0.067151,
+          "server-checks": 0.295463,
+          "server-test": 0.067151,
+          "trino-test": 0.067151
         },
         "downstream_impact": {
           "changes": [
@@ -4531,7 +4546,10 @@
             "deploy",
             "server-checks"
           ],
-          "image": [],
+          "image": [
+            "deploy",
+            "server-checks"
+          ],
           "python-live": [
             "deploy",
             "server-checks"
@@ -4549,9 +4567,9 @@
           "server-checks",
           "deploy",
           "hoglite-live",
+          "image",
           "python-live",
           "server-test",
-          "image",
           "trino-test",
           "changes"
         ],
@@ -4666,7 +4684,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "uses": "actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30",
@@ -4772,7 +4790,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2"
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
             },
             {
               "uses": "actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30",
@@ -4874,7 +4892,8 @@
       "name": "Webui",
       "triggers": [
         "push",
-        "pull_request"
+        "pull_request",
+        "merge_group"
       ],
       "jobs": {
         "changes": {
@@ -4905,7 +4924,7 @@
         },
         "webui-test": {
           "needs": "changes",
-          "if": "needs.changes.outputs.webui == 'true'",
+          "if": "${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.webui == 'true') }}",
           "runs-on": "ubuntu-latest",
           "timeout-minutes": 20,
           "concurrency": {
@@ -4918,6 +4937,14 @@
             }
           },
           "steps": [
+            {
+              "name": "Change detection succeeded",
+              "env": {
+                "CHANGES_RESULT": "${{ needs.changes.result }}"
+              },
+              "working-directory": ".",
+              "run": "test \"$CHANGES_RESULT\" = success"
+            },
             {
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
@@ -4945,9 +4972,9 @@
             },
             {
               "name": "Docker build + boot smoke",
-              "if": "github.event_name == 'pull_request'",
+              "if": "github.event_name != 'push'",
               "working-directory": ".",
-              "run": "docker build -t hoglake-webui:ci webui/\n# Static proxy_pass resolves the upstream name at boot; give\n# nginx a resolvable alias so the smoke tests OUR config, not\n# DNS.\ndocker network create smoke-net\n# No upstream on purpose: runtime DNS resolution means the\n# console must boot and probe green with the server absent\n# (the gigahog first-sync ordering finding, hoglake#4).\ndocker run -d --name smoke --network smoke-net -p 8081:8080 hoglake-webui:ci\nfor _ in $(seq 1 15); do\n  if curl -fsS -m 2 http://localhost:8081/health >/dev/null; then ok=1; break; fi\n  sleep 1\ndone\ndocker logs smoke | tail -5\n[ \"${ok:-}\" = \"1\" ]\n# SPA still serves, and a proxied path fails soft (502/504\n# from nginx), never a container crash.\ncurl -fsS -m 2 http://localhost:8081/ >/dev/null\ncode=$(curl -s -o /dev/null -m 5 -w \"%{http_code}\" http://localhost:8081/healthz)\necho \"proxied /healthz without upstream -> $code\"\ncase \"$code\" in 502|504) : ;; *) echo \"expected 502/504\"; exit 1 ;; esac\n"
+              "run": "docker build -t hoglake-webui:ci webui/\ndocker network create smoke-net\n# No upstream on purpose: runtime DNS resolution means the\n# console must boot and probe green with the server absent\n# (the gigahog first-sync ordering finding, hoglake#4).\ndocker run -d --name smoke --memory=128m --cpus=0.5 --network smoke-net -p 8081:8080 hoglake-webui:ci\nfor _ in $(seq 1 15); do\n  if curl -fsS -m 2 http://localhost:8081/health >/dev/null; then ok=1; break; fi\n  sleep 1\ndone\ndocker logs smoke | tail -5\n[ \"${ok:-}\" = \"1\" ]\n# SPA still serves, and a proxied path fails soft (502/504\n# from nginx), never a container crash.\ncurl -fsS -m 2 http://localhost:8081/ >/dev/null\ncode=$(curl -s -o /dev/null -m 5 -w \"%{http_code}\" http://localhost:8081/healthz)\necho \"proxied /healthz without upstream -> $code\"\ncase \"$code\" in 502|504) : ;; *) echo \"expected 502/504\"; exit 1 ;; esac\ndocker rm -f smoke\ndocker network rm smoke-net\npython3 webui/test/nginx_auth_smoke.py hoglake-webui:ci\n"
             }
           ]
         },
@@ -5018,7 +5045,7 @@
           "id": "webui-test",
           "name": "webui-test",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": [
             "changes"
           ],
@@ -5052,8 +5079,8 @@
           "message": "Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/webui.yml",
-          "start_line": 12,
-          "end_line": 150,
+          "start_line": 16,
+          "end_line": 164,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         }
       ],
@@ -5263,6 +5290,15 @@
       ]
     },
     {
+      "name": "ProxyAuthStatus",
+      "type": "UI_COMPONENT",
+      "file": "webui/src/components/Auth.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "EXPIRY_WARNING_SECONDS"
+      ]
+    },
+    {
       "name": "AuthStatus",
       "type": "UI_COMPONENT",
       "file": "webui/src/components/Auth.tsx",
@@ -5321,7 +5357,9 @@
       "ecosystem": "react_ts_js",
       "dependencies": [
         "AuthStatus",
+        "EXPIRY_WARNING_SECONDS",
         "OperatorTokenNotice",
+        "ProxyAuthStatus",
         "SignInPanel"
       ]
     },
@@ -5484,10 +5522,13 @@
       "file": "webui/src/pages/CatalogPage.tsx",
       "ecosystem": "react_ts_js",
       "dependencies": [
+        "AuthStatus",
         "ChangeBadge",
         "ClampedText",
         "ErrorBox",
         "LedgerUnavailableNotice",
+        "OperatorTokenNotice",
+        "ProxyAuthStatus",
         "RUN_TASK_FILTERS",
         "RemoteBadge",
         "RemoteLine",
@@ -5495,6 +5536,7 @@
         "RunStateBadge",
         "RunSummary",
         "RunsTable",
+        "SignInPanel",
         "SkeletonBlock",
         "SkeletonRows",
         "SnapshotId",
@@ -5507,7 +5549,11 @@
       "file": "webui/src/pages/CatalogsPage.tsx",
       "ecosystem": "react_ts_js",
       "dependencies": [
+        "AuthStatus",
         "ErrorBox",
+        "OperatorTokenNotice",
+        "ProxyAuthStatus",
+        "SignInPanel",
         "SkeletonBlock",
         "SkeletonRows",
         "SnapshotId",
@@ -5524,6 +5570,7 @@
         "ErrorBox",
         "LedgerUnavailableNotice",
         "OperatorTokenNotice",
+        "ProxyAuthStatus",
         "RUN_TASK_FILTERS",
         "RunOutcomeBadge",
         "RunStateBadge",
@@ -5556,6 +5603,7 @@
         "AuthStatus",
         "ErrorBox",
         "OperatorTokenNotice",
+        "ProxyAuthStatus",
         "SignInPanel",
         "SkeletonBlock",
         "SkeletonRows",
@@ -5589,6 +5637,7 @@
         "AuthStatus",
         "ErrorBox",
         "OperatorTokenNotice",
+        "ProxyAuthStatus",
         "SignInPanel",
         "SkeletonBlock",
         "SkeletonRows",
@@ -5601,11 +5650,15 @@
       "file": "webui/src/pages/NamespacePage.tsx",
       "ecosystem": "react_ts_js",
       "dependencies": [
+        "AuthStatus",
         "ChangeBadge",
         "ClampedText",
         "ErrorBox",
+        "OperatorTokenNotice",
+        "ProxyAuthStatus",
         "RemoteBadge",
         "RemoteLine",
+        "SignInPanel",
         "SkeletonBlock",
         "SkeletonRows",
         "SnapshotId",
@@ -5647,31 +5700,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 36.07,
+    "overall_score": 35.77,
     "overall_grade": "F",
-    "technical_debt_score": 63.93,
-    "remediation_hours": 253.32,
+    "technical_debt_score": 64.23,
+    "remediation_hours": 305.53,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 28.6,
+        "score": 27.48,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=7.85, max_cc=655, duplication=80.45%, dead_code=1"
+        "details": "avg_cc=8.13, max_cc=992, duplication=81.13%, dead_code=1"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=19, secrets=68, pipeline_security_findings=1"
+        "details": "vulnerabilities=19, secrets=94, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 33.49,
+        "score": 32.98,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=6.17, max_cognitive=503, fitness_violations=3, oversized_files=25"
+        "details": "avg_cognitive=6.34, max_cognitive=605, fitness_violations=3, oversized_files=25"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -5793,9 +5846,9 @@
     },
     {
       "name": "ruff",
-      "version": "0.17.5",
+      "version": "0.17.6",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/ruff@0.17.5",
+      "purl": "pkg:pypi/ruff@0.17.6",
       "manifest_file": "bench/pyproject.toml",
       "line": 28,
       "is_direct": true,
@@ -5900,9 +5953,9 @@
     },
     {
       "name": "ruff",
-      "version": "0.17.5",
+      "version": "0.17.6",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/ruff@0.17.5",
+      "purl": "pkg:pypi/ruff@0.17.6",
       "manifest_file": "hedgerow/pyproject.toml",
       "line": 30,
       "is_direct": true,
@@ -6020,9 +6073,9 @@
     },
     {
       "name": "hypothesis",
-      "version": "6.170.12",
+      "version": "6.170.17",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/hypothesis@6.170.12",
+      "purl": "pkg:pypi/hypothesis@6.170.17",
       "manifest_file": "millrace/pyproject.toml",
       "line": 39,
       "is_direct": true,
@@ -8897,9 +8950,9 @@
     },
     {
       "name": "boto3",
-      "version": "1.44.3",
+      "version": "1.44.8",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/boto3@1.44.3",
+      "purl": "pkg:pypi/boto3@1.44.8",
       "manifest_file": "pyhoglake/pyproject.toml",
       "line": 56,
       "is_direct": true,
@@ -9173,9 +9226,9 @@
     },
     {
       "name": "org.flywaydb:flyway-core",
-      "version": "13.12.2",
+      "version": "13.13.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.flywaydb/flyway-core@13.12.2",
+      "purl": "pkg:maven/org.flywaydb/flyway-core@13.13.0",
       "manifest_file": "server/build.gradle.kts",
       "line": 54,
       "is_direct": true,
@@ -9186,9 +9239,9 @@
     },
     {
       "name": "org.flywaydb:flyway-database-postgresql",
-      "version": "13.12.2",
+      "version": "13.13.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.flywaydb/flyway-database-postgresql@13.12.2",
+      "purl": "pkg:maven/org.flywaydb/flyway-database-postgresql@13.13.0",
       "manifest_file": "server/build.gradle.kts",
       "line": 55,
       "is_direct": true,
@@ -9199,9 +9252,9 @@
     },
     {
       "name": "software.amazon.awssdk:s3",
-      "version": "2.59.1",
+      "version": "2.59.6",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/software.amazon.awssdk/s3@2.59.1",
+      "purl": "pkg:maven/software.amazon.awssdk/s3@2.59.6",
       "manifest_file": "server/build.gradle.kts",
       "line": 84,
       "is_direct": true,
@@ -9212,9 +9265,9 @@
     },
     {
       "name": "software.amazon.awssdk:sts",
-      "version": "2.59.1",
+      "version": "2.59.6",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/software.amazon.awssdk/sts@2.59.1",
+      "purl": "pkg:maven/software.amazon.awssdk/sts@2.59.6",
       "manifest_file": "server/build.gradle.kts",
       "line": 85,
       "is_direct": true,
@@ -9264,9 +9317,9 @@
     },
     {
       "name": "org.roaringbitmap:RoaringBitmap",
-      "version": "1.6.29",
+      "version": "1.6.30",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.roaringbitmap/RoaringBitmap@1.6.29",
+      "purl": "pkg:maven/org.roaringbitmap/RoaringBitmap@1.6.30",
       "manifest_file": "server/build.gradle.kts",
       "line": 102,
       "is_direct": true,
@@ -9277,9 +9330,9 @@
     },
     {
       "name": "ch.qos.logback:logback-classic",
-      "version": "1.6.6",
+      "version": "1.6.8",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/ch.qos.logback/logback-classic@1.6.6",
+      "purl": "pkg:maven/ch.qos.logback/logback-classic@1.6.8",
       "manifest_file": "server/build.gradle.kts",
       "line": 105,
       "is_direct": true,
@@ -9329,9 +9382,9 @@
     },
     {
       "name": "io.micrometer:micrometer-registry-prometheus",
-      "version": "1.17.2",
+      "version": "1.18.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.micrometer/micrometer-registry-prometheus@1.17.2",
+      "purl": "pkg:maven/io.micrometer/micrometer-registry-prometheus@1.18.0",
       "manifest_file": "server/build.gradle.kts",
       "line": 109,
       "is_direct": true,
@@ -9693,9 +9746,9 @@
     },
     {
       "name": "software.amazon.awssdk:s3",
-      "version": "2.59.1",
+      "version": "2.59.6",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/software.amazon.awssdk/s3@2.59.1",
+      "purl": "pkg:maven/software.amazon.awssdk/s3@2.59.6",
       "manifest_file": "server/trino/build.gradle.kts",
       "line": 44,
       "is_direct": true,
@@ -9706,9 +9759,9 @@
     },
     {
       "name": "org.roaringbitmap:RoaringBitmap",
-      "version": "1.6.29",
+      "version": "1.6.30",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.roaringbitmap/RoaringBitmap@1.6.29",
+      "purl": "pkg:maven/org.roaringbitmap/RoaringBitmap@1.6.30",
       "manifest_file": "server/trino/build.gradle.kts",
       "line": 49,
       "is_direct": true,
@@ -9745,9 +9798,9 @@
     },
     {
       "name": "boto3",
-      "version": "1.44.3",
+      "version": "1.44.8",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/boto3@1.44.3",
+      "purl": "pkg:pypi/boto3@1.44.8",
       "manifest_file": "uv.lock",
       "line": 99,
       "is_direct": false,
@@ -9810,9 +9863,9 @@
     },
     {
       "name": "confluent-kafka",
-      "version": "2.16.1",
+      "version": "2.16.2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/confluent-kafka@2.16.1",
+      "purl": "pkg:pypi/confluent-kafka@2.16.2",
       "manifest_file": "uv.lock",
       "line": 154,
       "is_direct": false,
@@ -9827,7 +9880,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/coverage@7.16.2",
       "manifest_file": "uv.lock",
-      "line": 186,
+      "line": 198,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9840,7 +9893,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/duckdb@1.5.6",
       "manifest_file": "uv.lock",
-      "line": 285,
+      "line": 297,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9849,11 +9902,11 @@
     },
     {
       "name": "faker",
-      "version": "40.54.0",
+      "version": "40.63.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/faker@40.54.0",
+      "purl": "pkg:pypi/faker@40.63.0",
       "manifest_file": "uv.lock",
-      "line": 314,
+      "line": 326,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9866,7 +9919,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/h11@0.16.0",
       "manifest_file": "uv.lock",
-      "line": 326,
+      "line": 338,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9879,7 +9932,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/hedgerow@1.4.12",
       "manifest_file": "uv.lock",
-      "line": 335,
+      "line": 347,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9892,7 +9945,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/hoglake-bench@0.1.0",
       "manifest_file": "uv.lock",
-      "line": 382,
+      "line": 394,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9905,7 +9958,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/httpcore@1.0.9",
       "manifest_file": "uv.lock",
-      "line": 417,
+      "line": 429,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9918,7 +9971,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/httpx@0.28.1",
       "manifest_file": "uv.lock",
-      "line": 430,
+      "line": 442,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9927,11 +9980,11 @@
     },
     {
       "name": "hypothesis",
-      "version": "6.170.15",
+      "version": "6.170.17",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/hypothesis@6.170.15",
+      "purl": "pkg:pypi/hypothesis@6.170.17",
       "manifest_file": "uv.lock",
-      "line": 445,
+      "line": 457,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9944,7 +9997,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/idna@3.20",
       "manifest_file": "uv.lock",
-      "line": 526,
+      "line": 538,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9957,7 +10010,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/iniconfig@2.3.1",
       "manifest_file": "uv.lock",
-      "line": 535,
+      "line": 547,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9970,7 +10023,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/jmespath@1.1.0",
       "manifest_file": "uv.lock",
-      "line": 544,
+      "line": 556,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9983,7 +10036,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/libcst@1.9.0",
       "manifest_file": "uv.lock",
-      "line": 553,
+      "line": 565,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9996,7 +10049,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/librt@0.16.0",
       "manifest_file": "uv.lock",
-      "line": 607,
+      "line": 619,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10009,7 +10062,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/linkify-it-py@2.2.0",
       "manifest_file": "uv.lock",
-      "line": 708,
+      "line": 720,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10022,7 +10075,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/markdown-it-py@4.2.0",
       "manifest_file": "uv.lock",
-      "line": 717,
+      "line": 729,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10035,7 +10088,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mdit-py-plugins@0.6.1",
       "manifest_file": "uv.lock",
-      "line": 734,
+      "line": 746,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10048,7 +10101,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mdurl@0.1.2",
       "manifest_file": "uv.lock",
-      "line": 746,
+      "line": 758,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10061,7 +10114,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/millrace@0.1.0.dev0",
       "manifest_file": "uv.lock",
-      "line": 755,
+      "line": 767,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10074,7 +10127,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mutmut@3.8.1",
       "manifest_file": "uv.lock",
-      "line": 800,
+      "line": 812,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10087,7 +10140,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mypy@2.4.1",
       "manifest_file": "uv.lock",
-      "line": 817,
+      "line": 829,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10100,7 +10153,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mypy-extensions@1.1.0",
       "manifest_file": "uv.lock",
-      "line": 871,
+      "line": 883,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10109,11 +10162,11 @@
     },
     {
       "name": "numpy",
-      "version": "2.5.4",
+      "version": "2.5.5",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/numpy@2.5.4",
+      "purl": "pkg:pypi/numpy@2.5.5",
       "manifest_file": "uv.lock",
-      "line": 880,
+      "line": 892,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10126,7 +10179,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/packaging@26.3",
       "manifest_file": "uv.lock",
-      "line": 953,
+      "line": 965,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10139,7 +10192,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pathspec@1.1.1",
       "manifest_file": "uv.lock",
-      "line": 962,
+      "line": 974,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10152,7 +10205,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/platformdirs@4.12.4",
       "manifest_file": "uv.lock",
-      "line": 971,
+      "line": 983,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10165,7 +10218,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pluggy@1.6.0",
       "manifest_file": "uv.lock",
-      "line": 980,
+      "line": 992,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10178,7 +10231,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/prometheus-client@0.26.0",
       "manifest_file": "uv.lock",
-      "line": 989,
+      "line": 1001,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10191,7 +10244,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/psycopg@3.3.9",
       "manifest_file": "uv.lock",
-      "line": 998,
+      "line": 1010,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10204,7 +10257,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/psycopg-binary@3.3.9",
       "manifest_file": "uv.lock",
-      "line": 1016,
+      "line": 1028,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10217,7 +10270,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyarrow@26.0.1",
       "manifest_file": "uv.lock",
-      "line": 1067,
+      "line": 1079,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10230,7 +10283,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pygments@2.21.0",
       "manifest_file": "uv.lock",
-      "line": 1117,
+      "line": 1129,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10243,7 +10296,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyhoglake@1.4.12",
       "manifest_file": "uv.lock",
-      "line": 1126,
+      "line": 1138,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10256,7 +10309,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyhoglake-variant-codec@0.1.1",
       "manifest_file": "uv.lock",
-      "line": 1178,
+      "line": 1190,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10269,7 +10322,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest@9.2.0",
       "manifest_file": "uv.lock",
-      "line": 1183,
+      "line": 1195,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10282,7 +10335,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-httpx@0.36.2",
       "manifest_file": "uv.lock",
-      "line": 1199,
+      "line": 1211,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10295,7 +10348,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
       "manifest_file": "uv.lock",
-      "line": 1212,
+      "line": 1224,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10304,11 +10357,11 @@
     },
     {
       "name": "pyyaml",
-      "version": "6.0.3",
+      "version": "6.0.4",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
       "manifest_file": "uv.lock",
-      "line": 1224,
+      "line": 1236,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10321,7 +10374,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyyaml-ft@8.0.0",
       "manifest_file": "uv.lock",
-      "line": 1270,
+      "line": 1300,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10334,7 +10387,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/rich@15.0.0",
       "manifest_file": "uv.lock",
-      "line": 1294,
+      "line": 1324,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10343,11 +10396,11 @@
     },
     {
       "name": "ruff",
-      "version": "0.17.5",
+      "version": "0.17.6",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/ruff@0.17.5",
+      "purl": "pkg:pypi/ruff@0.17.6",
       "manifest_file": "uv.lock",
-      "line": 1307,
+      "line": 1337,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10360,7 +10413,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/s3transfer@0.19.2",
       "manifest_file": "uv.lock",
-      "line": 1332,
+      "line": 1362,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10373,7 +10426,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/setproctitle@1.3.8",
       "manifest_file": "uv.lock",
-      "line": 1344,
+      "line": 1374,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10386,7 +10439,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/six@1.17.0",
       "manifest_file": "uv.lock",
-      "line": 1424,
+      "line": 1454,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10399,7 +10452,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/slatedb@0.18.1",
       "manifest_file": "uv.lock",
-      "line": 1433,
+      "line": 1463,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10412,7 +10465,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/sortedcontainers@2.4.0",
       "manifest_file": "uv.lock",
-      "line": 1453,
+      "line": 1483,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10425,7 +10478,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/textual@8.2.8",
       "manifest_file": "uv.lock",
-      "line": 1462,
+      "line": 1492,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10438,7 +10491,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/thrift@0.25.0",
       "manifest_file": "uv.lock",
-      "line": 1479,
+      "line": 1509,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10451,7 +10504,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/typing-extensions@4.16.0",
       "manifest_file": "uv.lock",
-      "line": 1511,
+      "line": 1541,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10464,7 +10517,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tzdata@2026.4",
       "manifest_file": "uv.lock",
-      "line": 1520,
+      "line": 1550,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10477,7 +10530,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/urllib3@2.8.0",
       "manifest_file": "uv.lock",
-      "line": 1529,
+      "line": 1559,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10551,9 +10604,9 @@
     },
     {
       "name": "@jridgewell/resolve-uri",
-      "version": "3.1.2",
+      "version": "3.1.3",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40jridgewell/resolve-uri@3.1.2",
+      "purl": "pkg:npm/%40jridgewell/resolve-uri@3.1.3",
       "manifest_file": "webui/package-lock.json",
       "line": 93,
       "is_direct": false,
@@ -10811,9 +10864,9 @@
     },
     {
       "name": "@tanstack/query-core",
-      "version": "5.107.1",
+      "version": "5.108.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tanstack/query-core@5.107.1",
+      "purl": "pkg:npm/%40tanstack/query-core@5.108.2",
       "manifest_file": "webui/package-lock.json",
       "line": 411,
       "is_direct": false,
@@ -10824,9 +10877,9 @@
     },
     {
       "name": "@tanstack/react-query",
-      "version": "5.107.1",
+      "version": "5.108.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tanstack/react-query@5.107.1",
+      "purl": "pkg:npm/%40tanstack/react-query@5.108.2",
       "manifest_file": "webui/package-lock.json",
       "line": 421,
       "is_direct": true,
@@ -10850,9 +10903,9 @@
     },
     {
       "name": "@testing-library/jest-dom",
-      "version": "7.0.1",
+      "version": "8.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40testing-library/jest-dom@7.0.1",
+      "purl": "pkg:npm/%40testing-library/jest-dom@8.0.0",
       "manifest_file": "webui/package-lock.json",
       "line": 464,
       "is_direct": true,
@@ -10889,9 +10942,9 @@
     },
     {
       "name": "@testing-library/user-event",
-      "version": "14.6.10",
+      "version": "14.6.13",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40testing-library/user-event@14.6.10",
+      "purl": "pkg:npm/%40testing-library/user-event@14.6.13",
       "manifest_file": "webui/package-lock.json",
       "line": 528,
       "is_direct": true,
@@ -11266,9 +11319,9 @@
     },
     {
       "name": "@vitest/mocker",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitest/mocker@5.1.0",
+      "purl": "pkg:npm/%40vitest/mocker@5.1.1",
       "manifest_file": "webui/package-lock.json",
       "line": 975,
       "is_direct": false,
@@ -11279,9 +11332,9 @@
     },
     {
       "name": "@vitest/spy",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitest/spy@5.1.0",
+      "purl": "pkg:npm/%40vitest/spy@5.1.1",
       "manifest_file": "webui/package-lock.json",
       "line": 1003,
       "is_direct": false,
@@ -12033,9 +12086,9 @@
     },
     {
       "name": "react-router",
-      "version": "7.18.5",
+      "version": "7.18.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/react-router@7.18.5",
+      "purl": "pkg:npm/react-router@7.18.6",
       "manifest_file": "webui/package-lock.json",
       "line": 1822,
       "is_direct": false,
@@ -12046,9 +12099,9 @@
     },
     {
       "name": "react-router-dom",
-      "version": "7.18.5",
+      "version": "7.18.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/react-router-dom@7.18.5",
+      "purl": "pkg:npm/react-router-dom@7.18.6",
       "manifest_file": "webui/package-lock.json",
       "line": 1844,
       "is_direct": true,
@@ -12163,9 +12216,9 @@
     },
     {
       "name": "tinybench",
-      "version": "6.2.2",
+      "version": "6.2.4",
       "ecosystem": "npm",
-      "purl": "pkg:npm/tinybench@6.2.2",
+      "purl": "pkg:npm/tinybench@6.2.4",
       "manifest_file": "webui/package-lock.json",
       "line": 1963,
       "is_direct": false,
@@ -12319,9 +12372,9 @@
     },
     {
       "name": "vitest",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vitest@5.1.0",
+      "purl": "pkg:npm/vitest@5.1.1",
       "manifest_file": "webui/package-lock.json",
       "line": 2182,
       "is_direct": true,
@@ -12423,9 +12476,9 @@
     },
     {
       "name": "@tanstack/react-query",
-      "version": "5.107.1",
+      "version": "5.108.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tanstack/react-query@5.107.1",
+      "purl": "pkg:npm/%40tanstack/react-query@5.108.2",
       "manifest_file": "webui/package.json",
       "line": 15,
       "is_direct": true,
@@ -12462,9 +12515,9 @@
     },
     {
       "name": "react-router-dom",
-      "version": "7.18.5",
+      "version": "7.18.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/react-router-dom@7.18.5",
+      "purl": "pkg:npm/react-router-dom@7.18.6",
       "manifest_file": "webui/package.json",
       "line": 18,
       "is_direct": true,
@@ -12488,9 +12541,9 @@
     },
     {
       "name": "@testing-library/jest-dom",
-      "version": "7.0.1",
+      "version": "8.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40testing-library/jest-dom@7.0.1",
+      "purl": "pkg:npm/%40testing-library/jest-dom@8.0.0",
       "manifest_file": "webui/package.json",
       "line": 22,
       "is_direct": true,
@@ -12514,9 +12567,9 @@
     },
     {
       "name": "@testing-library/user-event",
-      "version": "14.6.10",
+      "version": "14.6.13",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40testing-library/user-event@14.6.10",
+      "purl": "pkg:npm/%40testing-library/user-event@14.6.13",
       "manifest_file": "webui/package.json",
       "line": 24,
       "is_direct": true,
@@ -12618,9 +12671,9 @@
     },
     {
       "name": "vitest",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vitest@5.1.0",
+      "purl": "pkg:npm/vitest@5.1.1",
       "manifest_file": "webui/package.json",
       "line": 32,
       "is_direct": true,
@@ -12885,8 +12938,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt",
-      "start_line": 62,
-      "end_line": 62,
+      "start_line": 64,
+      "end_line": 64,
       "redacted_snippet": "private const val KEY_X = \"DJAd***REDACTED***\"",
       "entropy": 4.5653,
       "message": "High-entropy credential candidate (H=4.57 > 4.5) detected."
@@ -12896,8 +12949,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt",
-      "start_line": 63,
-      "end_line": 63,
+      "start_line": 65,
+      "end_line": 65,
       "redacted_snippet": "private const val KEY_Y = \"HIhw***REDACTED***\"",
       "entropy": 4.8795,
       "message": "High-entropy credential candidate (H=4.88 > 4.5) detected."
@@ -12907,8 +12960,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt",
-      "start_line": 641,
-      "end_line": 641,
+      "start_line": 1075,
+      "end_line": 1075,
       "redacted_snippet": "private const val TOKEN = \"eyJh***REDACTED***\"",
       "entropy": 4.6435,
       "message": "High-entropy credential candidate (H=4.64 > 4.5) detected."
@@ -12918,8 +12971,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt",
-      "start_line": 642,
-      "end_line": 642,
+      "start_line": 1076,
+      "end_line": 1076,
       "redacted_snippet": "private const val OTHER_TOKEN = \"eyJh***REDACTED***\"",
       "entropy": 4.5925,
       "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."
@@ -12929,43 +12982,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 46,
-      "end_line": 46,
+      "start_line": 45,
+      "end_line": 45,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.5905,
-      "message": "High-entropy credential candidate (H=5.59 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 86,
-      "end_line": 86,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.5815,
-      "message": "High-entropy credential candidate (H=5.58 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 127,
-      "end_line": 127,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6247,
-      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 164,
-      "end_line": 164,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6352,
+      "entropy": 5.6423,
       "message": "High-entropy credential candidate (H=5.64 > 4.5) detected."
     },
     {
@@ -12973,120 +12993,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 206,
-      "end_line": 206,
+      "start_line": 78,
+      "end_line": 78,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.5641,
-      "message": "High-entropy credential candidate (H=5.56 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 259,
-      "end_line": 259,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6193,
-      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 318,
-      "end_line": 318,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.5596,
-      "message": "High-entropy credential candidate (H=5.56 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 378,
-      "end_line": 378,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6637,
-      "message": "High-entropy credential candidate (H=5.66 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 427,
-      "end_line": 427,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.5613,
-      "message": "High-entropy credential candidate (H=5.56 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 472,
-      "end_line": 472,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.5812,
-      "message": "High-entropy credential candidate (H=5.58 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 516,
-      "end_line": 516,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6525,
-      "message": "High-entropy credential candidate (H=5.65 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 558,
-      "end_line": 558,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.534,
-      "message": "High-entropy credential candidate (H=5.53 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 606,
-      "end_line": 606,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6728,
-      "message": "High-entropy credential candidate (H=5.67 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 671,
-      "end_line": 671,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6201,
-      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 718,
-      "end_line": 718,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6131,
+      "entropy": 5.607,
       "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
@@ -13094,22 +13004,363 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 754,
-      "end_line": 754,
+      "start_line": 112,
+      "end_line": 112,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6671,
-      "message": "High-entropy credential candidate (H=5.67 > 4.5) detected."
+      "entropy": 5.6153,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
     },
     {
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/contract-vectors.json",
-      "start_line": 790,
-      "end_line": 790,
+      "start_line": 149,
+      "end_line": 149,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6276,
+      "entropy": 5.6217,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 182,
+      "end_line": 182,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6513,
+      "message": "High-entropy credential candidate (H=5.65 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 216,
+      "end_line": 216,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6562,
+      "message": "High-entropy credential candidate (H=5.66 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 255,
+      "end_line": 255,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.564,
+      "message": "High-entropy credential candidate (H=5.56 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 295,
+      "end_line": 295,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6154,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 336,
+      "end_line": 336,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6204,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 373,
+      "end_line": 373,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6059,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 415,
+      "end_line": 415,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.5717,
+      "message": "High-entropy credential candidate (H=5.57 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 471,
+      "end_line": 471,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6315,
       "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 535,
+      "end_line": 535,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.585,
+      "message": "High-entropy credential candidate (H=5.58 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 598,
+      "end_line": 598,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6089,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 647,
+      "end_line": 647,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.5648,
+      "message": "High-entropy credential candidate (H=5.56 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 692,
+      "end_line": 692,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.554,
+      "message": "High-entropy credential candidate (H=5.55 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 736,
+      "end_line": 736,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6548,
+      "message": "High-entropy credential candidate (H=5.65 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 778,
+      "end_line": 778,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.5579,
+      "message": "High-entropy credential candidate (H=5.56 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 826,
+      "end_line": 826,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6848,
+      "message": "High-entropy credential candidate (H=5.68 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 891,
+      "end_line": 891,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6361,
+      "message": "High-entropy credential candidate (H=5.64 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 938,
+      "end_line": 938,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6405,
+      "message": "High-entropy credential candidate (H=5.64 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 974,
+      "end_line": 974,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6455,
+      "message": "High-entropy credential candidate (H=5.65 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1010,
+      "end_line": 1010,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6432,
+      "message": "High-entropy credential candidate (H=5.64 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1060,
+      "end_line": 1060,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6027,
+      "message": "High-entropy credential candidate (H=5.60 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1121,
+      "end_line": 1121,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6073,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1179,
+      "end_line": 1179,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6044,
+      "message": "High-entropy credential candidate (H=5.60 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1237,
+      "end_line": 1237,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6224,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1297,
+      "end_line": 1297,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6028,
+      "message": "High-entropy credential candidate (H=5.60 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1351,
+      "end_line": 1351,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6244,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1412,
+      "end_line": 1412,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.5998,
+      "message": "High-entropy credential candidate (H=5.60 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1472,
+      "end_line": 1472,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.629,
+      "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1532,
+      "end_line": 1532,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.5949,
+      "message": "High-entropy credential candidate (H=5.59 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1592,
+      "end_line": 1592,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6195,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1653,
+      "end_line": 1653,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.5849,
+      "message": "High-entropy credential candidate (H=5.58 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/contract-vectors.json",
+      "start_line": 1714,
+      "end_line": 1714,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6176,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
     },
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -13119,7 +13370,7 @@
       "start_line": 123,
       "end_line": 123,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6107,
+      "entropy": 5.6144,
       "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
@@ -13130,7 +13381,7 @@
       "start_line": 229,
       "end_line": 229,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6237,
+      "entropy": 5.6234,
       "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
     },
     {
@@ -13138,21 +13389,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 335,
-      "end_line": 335,
+      "start_line": 352,
+      "end_line": 352,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.617,
-      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 439,
-      "end_line": 439,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6134,
+      "entropy": 5.607,
       "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
@@ -13160,21 +13400,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 541,
-      "end_line": 541,
+      "start_line": 479,
+      "end_line": 479,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6197,
-      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 645,
-      "end_line": 645,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6103,
+      "entropy": 5.6102,
       "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
@@ -13182,10 +13411,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 749,
-      "end_line": 749,
+      "start_line": 606,
+      "end_line": 606,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.612,
+      "entropy": 5.6114,
       "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
@@ -13193,10 +13422,43 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 854,
-      "end_line": 854,
+      "start_line": 729,
+      "end_line": 729,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6179,
+      "entropy": 5.5873,
+      "message": "High-entropy credential candidate (H=5.59 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 828,
+      "end_line": 828,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6099,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 933,
+      "end_line": 933,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6105,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 1037,
+      "end_line": 1037,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6233,
       "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
     },
     {
@@ -13204,30 +13466,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 960,
-      "end_line": 960,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.624,
-      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 1068,
-      "end_line": 1068,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6248,
-      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 1176,
-      "end_line": 1176,
+      "start_line": 1139,
+      "end_line": 1139,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
       "entropy": 5.6209,
       "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
@@ -13237,8 +13477,74 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 1281,
-      "end_line": 1281,
+      "start_line": 1243,
+      "end_line": 1243,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.615,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 1347,
+      "end_line": 1347,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.609,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 1452,
+      "end_line": 1452,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6234,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 1558,
+      "end_line": 1558,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6195,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 1666,
+      "end_line": 1666,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6275,
+      "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 1774,
+      "end_line": 1774,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6158,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 1879,
+      "end_line": 1879,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
       "entropy": 5.6206,
       "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
@@ -13248,10 +13554,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 1383,
-      "end_line": 1383,
+      "start_line": 1981,
+      "end_line": 1981,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6167,
+      "entropy": 5.6216,
       "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
     },
     {
@@ -13259,10 +13565,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 1484,
-      "end_line": 1484,
+      "start_line": 2082,
+      "end_line": 2082,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6181,
+      "entropy": 5.6242,
       "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
     },
     {
@@ -13270,10 +13576,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 1585,
-      "end_line": 1585,
+      "start_line": 2183,
+      "end_line": 2183,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6134,
+      "entropy": 5.6084,
       "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
@@ -13281,10 +13587,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 1685,
-      "end_line": 1685,
+      "start_line": 2283,
+      "end_line": 2283,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6248,
+      "entropy": 5.6235,
       "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
     },
     {
@@ -13292,8 +13598,19 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 1786,
-      "end_line": 1786,
+      "start_line": 2384,
+      "end_line": 2384,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6151,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 2484,
+      "end_line": 2484,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
       "entropy": 5.6117,
       "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
@@ -13303,32 +13620,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 1886,
-      "end_line": 1886,
+      "start_line": 2585,
+      "end_line": 2585,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6051,
-      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 1987,
-      "end_line": 1987,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.5914,
-      "message": "High-entropy credential candidate (H=5.59 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 2088,
-      "end_line": 2088,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6214,
+      "entropy": 5.6152,
       "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
     },
     {
@@ -13336,21 +13631,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 2189,
-      "end_line": 2189,
+      "start_line": 2686,
+      "end_line": 2686,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.619,
-      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 2290,
-      "end_line": 2290,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6145,
+      "entropy": 5.6118,
       "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
@@ -13358,32 +13642,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 2391,
-      "end_line": 2391,
+      "start_line": 2787,
+      "end_line": 2787,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6252,
-      "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 2492,
-      "end_line": 2492,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6251,
-      "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 2593,
-      "end_line": 2593,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.606,
+      "entropy": 5.6142,
       "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
@@ -13391,21 +13653,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 2696,
-      "end_line": 2696,
+      "start_line": 2888,
+      "end_line": 2888,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6224,
-      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
-    },
-    {
-      "rule_id": "ATRUSS-SEC-005",
-      "type": "HIGH_ENTROPY_SECRET",
-      "severity": "HIGH",
-      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 2801,
-      "end_line": 2801,
-      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6131,
+      "entropy": 5.6109,
       "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
@@ -13413,10 +13664,10 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 2906,
-      "end_line": 2906,
+      "start_line": 2989,
+      "end_line": 2989,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6239,
+      "entropy": 5.6164,
       "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
     },
     {
@@ -13424,21 +13675,76 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 3011,
-      "end_line": 3011,
+      "start_line": 3090,
+      "end_line": 3090,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6258,
-      "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
+      "entropy": 5.6139,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 3116,
-      "end_line": 3116,
+      "start_line": 3191,
+      "end_line": 3191,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.5997,
+      "entropy": 5.6137,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 3294,
+      "end_line": 3294,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6142,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 3399,
+      "end_line": 3399,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6174,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 3504,
+      "end_line": 3504,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6177,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 3609,
+      "end_line": 3609,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6086,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 3714,
+      "end_line": 3714,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.604,
       "message": "High-entropy credential candidate (H=5.60 > 4.5) detected."
     },
     {
@@ -13446,21 +13752,21 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 3221,
-      "end_line": 3221,
+      "start_line": 3819,
+      "end_line": 3819,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6016,
-      "message": "High-entropy credential candidate (H=5.60 > 4.5) detected."
+      "entropy": 5.6263,
+      "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
     },
     {
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 3326,
-      "end_line": 3326,
+      "start_line": 3924,
+      "end_line": 3924,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.613,
+      "entropy": 5.6105,
       "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
@@ -13468,22 +13774,55 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 3435,
-      "end_line": 3435,
+      "start_line": 4033,
+      "end_line": 4033,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6284,
-      "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
+      "entropy": 5.6088,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
     },
     {
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
-      "start_line": 3544,
-      "end_line": 3544,
+      "start_line": 4142,
+      "end_line": 4142,
       "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
-      "entropy": 5.6288,
-      "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
+      "entropy": 5.6184,
+      "message": "High-entropy credential candidate (H=5.62 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 4268,
+      "end_line": 4268,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6019,
+      "message": "High-entropy credential candidate (H=5.60 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 4394,
+      "end_line": 4394,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6075,
+      "message": "High-entropy credential candidate (H=5.61 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
+      "file_source": "server/src/test/resources/oauth/read-session-vectors.json",
+      "start_line": 4520,
+      "end_line": 4520,
+      "redacted_snippet": "\"token\": \"eyJh***REDACTED***\",",
+      "entropy": 5.6042,
+      "message": "High-entropy credential candidate (H=5.60 > 4.5) detected."
     },
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -13634,7 +13973,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (80.45) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (81.13) exceeds policy threshold (15.0).",
       "source_component": "pyhoglake/src/pyhoglake/_variant_codec.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -13647,7 +13986,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (503.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (605.0) exceeds policy threshold (25.0).",
       "source_component": "pyhoglake/src/pyhoglake/_variant_codec.py",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -13660,7 +13999,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (655.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (992.0) exceeds policy threshold (20.0).",
       "source_component": "pyhoglake/src/pyhoglake/_variant_codec.py",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -13707,48 +14046,6 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "5cab3d73-9d64-4471-b749-d450a2ac872f",
-      "source_type": "code_module",
-      "target": "bench-image.yml#image",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "5cab3d73-9d64-4471-b749-d450a2ac872f",
-      "source_type": "code_module",
-      "target": "millrace-image.yml#image",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "5cab3d73-9d64-4471-b749-d450a2ac872f",
-      "source_type": "code_module",
-      "target": "webui.yml#webui-test",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "5cab3d73-9d64-4471-b749-d450a2ac872f",
-      "source_type": "code_module",
-      "target": "bench-image.yml#publish",
-      "target_type": "ci_job",
-      "relationship": "DEPLOYED_BY"
-    },
-    {
-      "source": "5cab3d73-9d64-4471-b749-d450a2ac872f",
-      "source_type": "code_module",
-      "target": "millrace-image.yml#publish",
-      "target_type": "ci_job",
-      "relationship": "DEPLOYED_BY"
-    },
-    {
-      "source": "5cab3d73-9d64-4471-b749-d450a2ac872f",
-      "source_type": "code_module",
-      "target": "server/docker-compose.yml",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
       "source": "bench",
       "source_type": "code_module",
       "target": "bench-image.yml#image",
@@ -13787,6 +14084,48 @@
       "source": "bench",
       "source_type": "code_module",
       "target": "millrace/Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "ca883f75-bcdd-4b38-a840-7933dfceab2b",
+      "source_type": "code_module",
+      "target": "bench-image.yml#image",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "ca883f75-bcdd-4b38-a840-7933dfceab2b",
+      "source_type": "code_module",
+      "target": "millrace-image.yml#image",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "ca883f75-bcdd-4b38-a840-7933dfceab2b",
+      "source_type": "code_module",
+      "target": "webui.yml#webui-test",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "ca883f75-bcdd-4b38-a840-7933dfceab2b",
+      "source_type": "code_module",
+      "target": "bench-image.yml#publish",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "ca883f75-bcdd-4b38-a840-7933dfceab2b",
+      "source_type": "code_module",
+      "target": "millrace-image.yml#publish",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "ca883f75-bcdd-4b38-a840-7933dfceab2b",
+      "source_type": "code_module",
+      "target": "server/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },

@@ -146,7 +146,7 @@ Showing top 60 representative components out of 139 across 2 module group(s):
 
 - **Overall Grade**: `F` (33.21/100)
 - **Technical Debt Score**: 66.79
-- **Estimated Remediation Effort**: 314.75h
+- **Estimated Remediation Effort**: 316.75h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -154,7 +154,7 @@ Showing top 60 representative components out of 139 across 2 module group(s):
 | Dependency Health | `B` | 81.81 | 0.15 | dependencies=345, outdated=0, vulnerable=22, has_lockfile=False |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.74, max_cognitive=238, fitness_violations=53, oversized_files=5 |
 | Pipeline Health | `F` | 33.00 | 0.15 | workflows=6, operational_antipatterns=9, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=116, secrets=0, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=118, secrets=0, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -217,7 +217,7 @@ Showing top 60 representative components out of 139 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 345 | **Vulnerabilities**: 116 | **Secrets**: 0
+- **Dependencies Parsed**: 345 | **Vulnerabilities**: 118 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `4.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)

@@ -1234,10 +1234,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 56.53,
+    "overall_score": 56.52,
     "overall_grade": "F",
-    "technical_debt_score": 43.47,
-    "remediation_hours": 138.05,
+    "technical_debt_score": 43.48,
+    "remediation_hours": 144.05,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1251,7 +1251,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=92, secrets=1, pipeline_security_findings=3"
+        "details": "vulnerabilities=98, secrets=1, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1269,10 +1269,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.4,
+        "score": 98.29,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=904, outdated=0, vulnerable=29, has_lockfile=True"
+        "details": "dependencies=904, outdated=0, vulnerable=31, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -6898,7 +6898,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "crypto-js",
@@ -8259,6 +8263,7 @@
       "vulnerability_ids": [
         "GHSA-37qj-frw5-hhjh",
         "GHSA-474x-hrwr-fgx4",
+        "GHSA-7cfw-w2rf-f3jc",
         "GHSA-8gc5-j5rx-235r",
         "GHSA-fj3w-jwp8-x2g3",
         "GHSA-gh4j-gqv2-49f6",
@@ -8673,7 +8678,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ]
     },
     {
       "name": "globals",
@@ -13071,6 +13078,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr",
         "GHSA-58qx-3vcg-4xpx",
         "GHSA-96hv-2xvq-fx4p"
       ]
@@ -13574,6 +13582,45 @@
       "line": 1776
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 1899
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 1899
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 1899
+    },
+    {
       "id": "GHSA-73rr-hh4g-fpgx",
       "package": "diff",
       "purl": "pkg:npm/diff@5.2.0",
@@ -13627,6 +13674,19 @@
     },
     {
       "id": "GHSA-474x-hrwr-fgx4",
+      "package": "fast-xml-parser",
+      "purl": "pkg:npm/fast-xml-parser@5.2.5",
+      "installed_version": "5.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2410
+    },
+    {
+      "id": "GHSA-7cfw-w2rf-f3jc",
       "package": "fast-xml-parser",
       "purl": "pkg:npm/fast-xml-parser@5.2.5",
       "installed_version": "5.2.5",
@@ -13754,6 +13814,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pnpm-lock.yaml",
       "line": 2453
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@7.2.3",
+      "installed_version": "7.2.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2533
     },
     {
       "id": "GHSA-2883-xcg3-v3hh",
@@ -14315,6 +14388,19 @@
       "line": 3859
     },
     {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.19.0",
+      "installed_version": "8.19.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3957
+    },
+    {
       "id": "GHSA-58qx-3vcg-4xpx",
       "package": "ws",
       "purl": "pkg:npm/ws@8.19.0",
@@ -14410,35 +14496,35 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "56fbfc2a-aca0-4e9f-8c74-8d12d11d225a",
+      "source": "edd0a527-d89f-4ce0-8e2d-88763df030be",
       "source_type": "code_module",
       "target": "assign-pr.yml#assign_creator",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "56fbfc2a-aca0-4e9f-8c74-8d12d11d225a",
+      "source": "edd0a527-d89f-4ce0-8e2d-88763df030be",
       "source_type": "code_module",
       "target": "main.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "56fbfc2a-aca0-4e9f-8c74-8d12d11d225a",
+      "source": "edd0a527-d89f-4ce0-8e2d-88763df030be",
       "source_type": "code_module",
       "target": "main.yml#lint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "56fbfc2a-aca0-4e9f-8c74-8d12d11d225a",
+      "source": "edd0a527-d89f-4ce0-8e2d-88763df030be",
       "source_type": "code_module",
       "target": "main.yml#test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "56fbfc2a-aca0-4e9f-8c74-8d12d11d225a",
+      "source": "edd0a527-d89f-4ce0-8e2d-88763df030be",
       "source_type": "code_module",
       "target": "prepare-release.yml#release",
       "target_type": "ci_job",

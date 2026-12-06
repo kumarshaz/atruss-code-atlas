@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for owncloud/richdocuments
 # Repository Architecture Analysis: owncloud/richdocuments
 
 ## Metadata
-- **SHA**: `30eb49d1ab171a1bf927b2b6c9bebd7ee2634a8d`
+- **SHA**: `13eab9cb1e0565f956b2bbd9cac5d182862341d0`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for owncloud/richdocuments
 
 ## Context
 - **Repository**: `owncloud/richdocuments`
-- **SHA**: `30eb49d1ab171a1bf927b2b6c9bebd7ee2634a8d`
+- **SHA**: `13eab9cb1e0565f956b2bbd9cac5d182862341d0`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -133,35 +133,42 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (74.09/100)
-- **Technical Debt Score**: 25.91
-- **Estimated Remediation Effort**: 22.48h
+- **Overall Grade**: `C` (72.24/100)
+- **Technical Debt Score**: 27.76
+- **Estimated Remediation Effort**: 29.94h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.57 | 0.15 | dependencies=583, outdated=0, vulnerable=5, has_lockfile=True |
+| Dependency Health | `A` | 99.24 | 0.15 | dependencies=589, outdated=0, vulnerable=9, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 79.00 | 0.15 | workflows=6, operational_antipatterns=3, parallel_branches=True |
-| Security | `F` | 9.00 | 0.20 | vulnerabilities=13, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=20, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 583 | **Vulnerabilities**: 13 | **Secrets**: 0
+- **Dependencies Parsed**: 589 | **Vulnerabilities**: 20 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-73rr-hh4g-fpgx`** `diff` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-94pj-82f3-465w`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c8pq-854x-25q2`** `engine.io` `6.6.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cwxw-98qj-8qjx`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f283-ghqc-fg79`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f7vp-7xgx-4w4r`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g446-98w2-8p5w`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h95v-h523-3mw8`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hmqg-cxww-wqhq`** `squizlabs/php_codesniffer` `3.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v5mv-p594-2x33`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v775-f652-7rv6`** `engine.io` `6.6.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `9.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wm3w-8rrp-j577`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wpwq-4j6v-78m3`** `guzzlehttp/guzzle` `7.12` (fixed: `none`, UNREACHABLE_DORMANT)
 
@@ -196,7 +203,7 @@ graph TD;
 - `axios` `1.21.1` (npm, `package.json`)
 - `axios` `1.21.1` (npm, `pnpm-lock.yaml`)
 - `easygettext` `*` (npm, `package.json`)
-- ... (+553 more dependencies)
+- ... (+559 more dependencies)
 
 
 ## CI/CD Pipeline Topology

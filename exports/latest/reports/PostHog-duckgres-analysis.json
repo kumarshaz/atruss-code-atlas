@@ -5604,10 +5604,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 43.91,
+    "overall_score": 43.89,
     "overall_grade": "F",
-    "technical_debt_score": 56.09,
-    "remediation_hours": 150.49,
+    "technical_debt_score": 56.11,
+    "remediation_hours": 160.5,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -5621,7 +5621,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=87, secrets=1, pipeline_security_findings=3"
+        "details": "vulnerabilities=97, secrets=1, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -5639,10 +5639,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.56,
+        "score": 97.43,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=779, outdated=0, vulnerable=38, has_lockfile=True"
+        "details": "dependencies=779, outdated=0, vulnerable=40, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -8116,6 +8116,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -8846,7 +8847,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "css.escape",
@@ -9848,7 +9853,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g"
       ]
     },
     {
@@ -9895,6 +9901,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -11339,7 +11346,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-337j-9hxr-rhxg",
-        "GHSA-wrjc-x8rr-h8h6"
+        "GHSA-7m2v-44vx-v55w",
+        "GHSA-wrjc-x8rr-h8h6",
+        "GHSA-x8j4-g9rr-8j87"
       ]
     },
     {
@@ -11962,6 +11971,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -12624,7 +12634,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr"
+      ]
     },
     {
       "name": "xml-name-validator",
@@ -15971,6 +15983,19 @@
       "line": 2900
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 2913
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.5",
@@ -16114,7 +16139,59 @@
       "line": 3431
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 3691
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 3691
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 3691
+    },
+    {
       "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@10.5.0",
+      "installed_version": "10.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 4632
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@10.5.0",
       "installed_version": "10.5.0",
@@ -16190,6 +16267,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "controlplane/admin/ui/package-lock.json",
       "line": 4667
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 4677
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -16309,7 +16399,33 @@
       "line": 6064
     },
     {
+      "id": "GHSA-7m2v-44vx-v55w",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@6.30.4",
+      "installed_version": "6.30.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 6064
+    },
+    {
       "id": "GHSA-wrjc-x8rr-h8h6",
+      "package": "react-router",
+      "purl": "pkg:npm/react-router@6.30.4",
+      "installed_version": "6.30.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 6064
+    },
+    {
+      "id": "GHSA-x8j4-g9rr-8j87",
       "package": "react-router",
       "purl": "pkg:npm/react-router@6.30.4",
       "installed_version": "6.30.4",
@@ -16411,6 +16527,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "controlplane/admin/ui/package-lock.json",
       "line": 6716
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 6729
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -16528,6 +16657,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "controlplane/admin/ui/package-lock.json",
       "line": 7255
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.21.0",
+      "installed_version": "8.21.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "controlplane/admin/ui/package-lock.json",
+      "line": 7531
     },
     {
       "id": "GHSA-6g55-p6wh-862q",
@@ -17108,84 +17250,84 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "_image-build.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "container-image-cache-proxy-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "container-image-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "container-image-controlplane-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "container-image-worker-cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "${{ inputs.dockerfile }}",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "Dockerfile.controlplane",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "Dockerfile.worker",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "docker-compose.yaml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "scripts/client-compat/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "08fcd3d1-2cb2-420c-add7-22a0c785c97c",
+      "source": "08dc5d65-5c5f-42c7-a531-cc473e862f19",
       "source_type": "code_module",
       "target": "tests/integration/docker-compose.yml",
       "target_type": "container",

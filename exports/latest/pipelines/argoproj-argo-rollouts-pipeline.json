@@ -1,8 +1,8 @@
 {
   "org": "argoproj",
   "repository": "argo-rollouts",
-  "sha": "b8d4cc3e1d79f1545702bf79d366d36d54214183",
-  "analyzed_at": "2026-11-29T16:13:07Z",
+  "sha": "cd933957e7e44f991acb7c1be92d24d6f2e1c39d",
+  "analyzed_at": "2026-12-06T16:10:32Z",
   "workflows": [
     {
       "id": "changelog.yml",
@@ -670,7 +670,7 @@
       "path": ".github/workflows/pr-title-check.yml",
       "name": "Lint PR",
       "triggers": [
-        "pull_request_target"
+        "pull_request"
       ],
       "jobs": [
         {
@@ -711,8 +711,8 @@
           "message": "Job 'main' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-title-check.yml",
-          "start_line": 14,
-          "end_line": 53,
+          "start_line": 16,
+          "end_line": 55,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1198,7 +1198,7 @@
           "id": "test-e2e",
           "name": "Run end-to-end tests (${{ matrix.kubernetes.version }}, ${{ matrix.kubernetes.latest }})",
           "runner": "ubuntu-latest",
-          "steps_count": 13,
+          "steps_count": 15,
           "needs": [
             "changes"
           ]
@@ -1335,7 +1335,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testing.yaml",
           "start_line": 126,
-          "end_line": 211,
+          "end_line": 226,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1345,8 +1345,8 @@
           "message": "Job 'test-e2e-composite-result' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testing.yaml",
-          "start_line": 219,
-          "end_line": 235,
+          "start_line": 234,
+          "end_line": 250,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1356,8 +1356,8 @@
           "message": "Job 'coverage-process' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testing.yaml",
-          "start_line": 236,
-          "end_line": 288,
+          "start_line": 251,
+          "end_line": 303,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana-ansible-collection
 # Repository Architecture Analysis: grafana/grafana-ansible-collection
 
 ## Metadata
-- **SHA**: `a7e5dceeec8faacf3f1e0263aaeb9c823e3c0555`
+- **SHA**: `e312340e870ad9384e6bc2d89022afcafd9a2fdd`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -31,16 +31,16 @@ description: Arc42 and Pipeline report for grafana/grafana-ansible-collection
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.86/100)
-- **Technical Debt Score**: 52.14
-- **Estimated Remediation Effort**: 65.16h
+- **Overall Grade**: `F` (48.87/100)
+- **Technical Debt Score**: 51.13
+- **Estimated Remediation Effort**: 64.40h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 71.30 | 0.20 | avg_cc=3.55, max_cc=16, duplication=88.10%, dead_code=0 |
-| Dependency Health | `C` | 75.00 | 0.15 | dependencies=10, outdated=0, vulnerable=2, has_lockfile=False |
+| Dependency Health | `C` | 78.75 | 0.15 | dependencies=16, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=4.16, max_cognitive=41, fitness_violations=2, oversized_files=1 |
-| Pipeline Health | `F` | 21.00 | 0.15 | workflows=9, operational_antipatterns=18, parallel_branches=True |
+| Pipeline Health | `F` | 24.00 | 0.15 | workflows=8, operational_antipatterns=17, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -51,7 +51,7 @@ description: Arc42 and Pipeline report for grafana/grafana-ansible-collection
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 10 | **Vulnerabilities**: 17 | **Secrets**: 0
+- **Dependencies Parsed**: 16 | **Vulnerabilities**: 17 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22qq-2fwx-7p67`** `pylint` `2.16.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -73,8 +73,14 @@ description: Arc42 and Pipeline report for grafana/grafana-ansible-collection
 - **[MEDIUM] `PYSEC-2026-2275`** `requests` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
+- `ansible` `15.0.0` (PyPI, `roles/opentelemetry_collector/molecule/requirements.txt`)
+- `ansible-core` `2.22.0` (PyPI, `roles/opentelemetry_collector/molecule/requirements.txt`)
 - `ansible-lint` `6.13.1` (PyPI, `requirements.txt`)
+- `docker` `7.2.0` (PyPI, `roles/opentelemetry_collector/molecule/requirements.txt`)
+- `molecule` `26.11.0` (PyPI, `roles/opentelemetry_collector/molecule/requirements.txt`)
+- `molecule-plugins` `26.11.0` (PyPI, `roles/opentelemetry_collector/molecule/requirements.txt`)
 - `pylint` `2.16.2` (PyPI, `requirements.txt`)
+- `pytest-testinfra` `10.2.2` (PyPI, `roles/opentelemetry_collector/molecule/requirements.txt`)
 - `requests` `*` (PyPI, `tests/integration/requirements.txt`)
 - `yamllint` `1.35.1` (PyPI, `requirements.txt`)
 - `editorconfig-checker` `5.0.1` (npm, `package.json`)
@@ -97,8 +103,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/grafana-ansible-collection (9 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (6 workflows · 6 jobs)"]
+  pipeline_root(["grafana/grafana-ansible-collection (8 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (5 workflows · 5 jobs)"]
     direction TB
     subgraph sg_wf_0_Alloy_Molecule["Alloy Molecule (1 jobs)"]
       direction TB
@@ -135,13 +141,6 @@ graph TD;
       wf_6_OpenTelemetry_Collector_Molecule --> job_6_molecule
     end
     pipeline_root --> wf_6_OpenTelemetry_Collector_Molecule
-    subgraph sg_wf_7_Promtail_Molecule["Promtail Molecule (1 jobs)"]
-      direction TB
-      wf_7_Promtail_Molecule(["Trigger: Promtail Molecule"]):::atlasWorkflow
-      job_7_molecule["molecule"]:::atlasJob
-      wf_7_Promtail_Molecule --> job_7_molecule
-    end
-    pipeline_root --> wf_7_Promtail_Molecule
   end
   subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (2 workflows · 3 jobs)"]
     direction TB
@@ -164,17 +163,17 @@ graph TD;
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (1 workflows · 4 jobs)"]
     direction TB
-    subgraph sg_wf_8_GitHub_Release["GitHub Release (4 jobs)"]
+    subgraph sg_wf_7_GitHub_Release["GitHub Release (4 jobs)"]
       direction TB
-      wf_8_GitHub_Release(["Trigger: GitHub Release"]):::atlasWorkflow
-      job_8_sanity["sanity"]:::atlasJob
-      job_8_integration["integration"]:::atlasJob
-      job_8_publish["publish"]:::atlasJob
-      wf_8_GitHub_Release --> job_8_sanity
-      wf_8_GitHub_Release --> job_8_integration
-      job_8_sanity --> job_8_publish
-      job_8_integration --> job_8_publish
+      wf_7_GitHub_Release(["Trigger: GitHub Release"]):::atlasWorkflow
+      job_7_sanity["sanity"]:::atlasJob
+      job_7_integration["integration"]:::atlasJob
+      job_7_publish["publish"]:::atlasJob
+      wf_7_GitHub_Release --> job_7_sanity
+      wf_7_GitHub_Release --> job_7_integration
+      job_7_sanity --> job_7_publish
+      job_7_integration --> job_7_publish
     end
-    pipeline_root --> wf_8_GitHub_Release
+    pipeline_root --> wf_7_GitHub_Release
   end
 ```

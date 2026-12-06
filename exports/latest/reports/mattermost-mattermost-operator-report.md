@@ -247,8 +247,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_4de96e9e_ea62_470e_bba0_6d3c5d954a7a["4de96e9e-ea62-470e-bba0-6d3c5d954a7a"]:::atlasCategory
         mod_config_crd["config/crd"]:::atlasCategory
-        mod_f2d06fe4_3b3a_457c_bf6c_c9b79eec81de["f2d06fe4-3b3a-457c-bf6c-c9b79eec81de"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -257,14 +257,14 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
     end
+    mod_4de96e9e_ea62_470e_bba0_6d3c5d954a7a -->|PACKAGED_BY| art_Dockerfile
+    mod_4de96e9e_ea62_470e_bba0_6d3c5d954a7a -->|PACKAGED_BY| art_Dockerfile_fips
     mod_config_crd -->|BUILT_BY| job_ci_yml_test
-    mod_f2d06fe4_3b3a_457c_bf6c_c9b79eec81de -->|PACKAGED_BY| art_Dockerfile
-    mod_f2d06fe4_3b3a_457c_bf6c_c9b79eec81de -->|PACKAGED_BY| art_Dockerfile_fips
 ```
 
+- `4de96e9e-ea62-470e-bba0-6d3c5d954a7a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `4de96e9e-ea62-470e-bba0-6d3c5d954a7a` (code_module) --[PACKAGED_BY]--> `Dockerfile.fips` (container)
 - `config/crd` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
-- `f2d06fe4-3b3a-457c-bf6c-c9b79eec81de` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `f2d06fe4-3b3a-457c-bf6c-c9b79eec81de` (code_module) --[PACKAGED_BY]--> `Dockerfile.fips` (container)
 
 
 ## CI/CD Pipeline Topology

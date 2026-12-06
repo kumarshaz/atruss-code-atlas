@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "supabase-csharp",
-  "sha": "092e78b9fe7f38a1e9658adb40ad09885ce8f167",
-  "analyzed_at": "2026-11-29T16:13:09Z",
+  "sha": "93ad0356cc142819144ca8d3ef7b0e2f5f73b10e",
+  "analyzed_at": "2026-12-06T16:10:33Z",
   "workflows": [
     {
       "id": "build-and-test.yml",
@@ -10,31 +10,71 @@
       "name": "Build and Test",
       "triggers": [
         "push",
-        "pull_request"
+        "pull_request",
+        "merge_group",
+        "schedule"
       ],
       "jobs": [
         {
           "id": "changes",
-          "name": "changes",
+          "name": "Identify changes",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": []
         },
         {
-          "id": "build-and-test",
-          "name": "build-and-test",
+          "id": "gate-unit",
+          "name": "Gate (unit)",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": [
             "changes"
           ]
         },
         {
-          "id": "baseline-tightened",
-          "name": "Baseline only tightens",
+          "id": "gate-e2e",
+          "name": "Gate (E2E)",
+          "runner": "ubuntu-latest",
+          "steps_count": 10,
+          "needs": [
+            "changes"
+          ]
+        },
+        {
+          "id": "build-and-test",
+          "name": "Waiting for the test suite to finish",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "changes",
+            "gate-unit",
+            "gate-e2e"
+          ]
+        },
+        {
+          "id": "scheduled-run-failure",
+          "name": "Create issue when scheduled run fails",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "build-and-test"
+          ]
+        },
+        {
+          "id": "compare-baselines",
+          "name": "Compare baselines",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": []
+        },
+        {
+          "id": "quality-gate-tests",
+          "name": "Quality gate tests",
+          "runner": "ubuntu-latest",
+          "steps_count": 9,
+          "needs": [
+            "changes"
+          ]
         },
         {
           "id": "capability-matrix",
@@ -47,64 +87,103 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
-        "edge_count": 2,
+        "node_count": 8,
+        "edge_count": 8,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 3
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "baseline-tightened": 0.0,
-          "build-and-test": 0.0,
+          "build-and-test": 0.071429,
           "capability-matrix": 0.0,
-          "changes": 0.0
+          "changes": 0.0,
+          "compare-baselines": 0.0,
+          "gate-e2e": 0.0,
+          "gate-unit": 0.0,
+          "quality-gate-tests": 0.0,
+          "scheduled-run-failure": 0.0
         },
         "pagerank": {
-          "baseline-tightened": 0.206186,
-          "build-and-test": 0.293814,
-          "capability-matrix": 0.293814,
-          "changes": 0.206186
+          "build-and-test": 0.233583,
+          "capability-matrix": 0.086512,
+          "changes": 0.073942,
+          "compare-baselines": 0.073942,
+          "gate-e2e": 0.086512,
+          "gate-unit": 0.086512,
+          "quality-gate-tests": 0.086512,
+          "scheduled-run-failure": 0.272487
         },
         "downstream_impact": {
-          "baseline-tightened": [],
-          "build-and-test": [],
+          "build-and-test": [
+            "scheduled-run-failure"
+          ],
           "capability-matrix": [],
           "changes": [
             "build-and-test",
-            "capability-matrix"
-          ]
+            "capability-matrix",
+            "gate-e2e",
+            "gate-unit",
+            "quality-gate-tests",
+            "scheduled-run-failure"
+          ],
+          "compare-baselines": [],
+          "gate-e2e": [
+            "build-and-test",
+            "scheduled-run-failure"
+          ],
+          "gate-unit": [
+            "build-and-test",
+            "scheduled-run-failure"
+          ],
+          "quality-gate-tests": [],
+          "scheduled-run-failure": []
         },
         "critical_nodes": [
           "build-and-test",
+          "scheduled-run-failure",
+          "gate-e2e",
+          "gate-unit",
           "capability-matrix",
+          "quality-gate-tests",
           "changes",
-          "baseline-tightened"
+          "compare-baselines"
         ],
-        "max_blast_radius": 2
+        "max_blast_radius": 6
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build-and-test' step 3 uses unpinned action 'supabase/setup-cli@v3'. Pin to a 40-character commit SHA.",
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 53,
-          "end_line": 53,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          "start_line": 140,
+          "end_line": 140,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build-and-test' step 6 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+          "message": "Job 'gate-e2e' step 3 uses unpinned action 'supabase/setup-cli@v3'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 95,
-          "end_line": 95,
+          "start_line": 126,
+          "end_line": 126,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-011",
+          "type": "EXCESSIVE_PERMISSIONS",
+          "severity": "HIGH",
+          "message": "Job 'build-and-test' omits least-privilege 'permissions:' or sets write-all.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 166,
+          "end_line": 184,
+          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -113,8 +192,30 @@
           "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 16,
-          "end_line": 30,
+          "start_line": 18,
+          "end_line": 34,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'gate-unit' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 36,
+          "end_line": 107,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'gate-e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 109,
+          "end_line": 164,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -124,19 +225,41 @@
           "message": "Job 'build-and-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 32,
-          "end_line": 106,
+          "start_line": 166,
+          "end_line": 184,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'baseline-tightened' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'scheduled-run-failure' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 109,
-          "end_line": 131,
+          "start_line": 186,
+          "end_line": 208,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'compare-baselines' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 210,
+          "end_line": 232,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 234,
+          "end_line": 280,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -146,9 +269,42 @@
           "message": "Job 'capability-matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-and-test.yml",
-          "start_line": 135,
-          "end_line": 161,
+          "start_line": 282,
+          "end_line": 307,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'gate-unit' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 46,
+          "end_line": 46,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'gate-e2e' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 118,
+          "end_line": 118,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'quality-gate-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-and-test.yml",
+          "start_line": 242,
+          "end_line": 242,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
     },
@@ -163,14 +319,14 @@
       "jobs": [
         {
           "id": "changes",
-          "name": "changes",
+          "name": "Identify changes",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": []
         },
         {
           "id": "sync",
-          "name": "sync",
+          "name": "Sync capability matrix",
           "runner": "ubuntu-latest",
           "steps_count": 5,
           "needs": [
@@ -214,8 +370,8 @@
           "message": "Job 'sync' step 5 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/capability-matrix-sync.yml",
-          "start_line": 63,
-          "end_line": 63,
+          "start_line": 59,
+          "end_line": 59,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -225,8 +381,8 @@
           "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/capability-matrix-sync.yml",
-          "start_line": 19,
-          "end_line": 32,
+          "start_line": 13,
+          "end_line": 27,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -236,8 +392,8 @@
           "message": "Job 'sync' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/capability-matrix-sync.yml",
-          "start_line": 34,
-          "end_line": 74,
+          "start_line": 29,
+          "end_line": 70,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -252,14 +408,14 @@
       "jobs": [
         {
           "id": "changes",
-          "name": "changes",
+          "name": "Identify changes",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": []
         },
         {
           "id": "format-master",
-          "name": "format-master",
+          "name": "Format changed files",
           "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [
@@ -303,8 +459,8 @@
           "message": "Job 'format-master' step 4 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-master.yml",
-          "start_line": 63,
-          "end_line": 63,
+          "start_line": 56,
+          "end_line": 56,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -314,8 +470,8 @@
           "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-master.yml",
-          "start_line": 19,
-          "end_line": 32,
+          "start_line": 12,
+          "end_line": 26,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -325,8 +481,8 @@
           "message": "Job 'format-master' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/format-master.yml",
-          "start_line": 34,
-          "end_line": 73,
+          "start_line": 28,
+          "end_line": 66,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -342,14 +498,14 @@
       "jobs": [
         {
           "id": "changes",
-          "name": "changes",
+          "name": "Identify changes",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": []
         },
         {
           "id": "mutation",
-          "name": "mutation",
+          "name": "Mutation testing",
           "runner": "ubuntu-latest",
           "steps_count": 5,
           "needs": [
@@ -393,8 +549,8 @@
           "message": "Job 'mutation' omits least-privilege 'permissions:' or sets write-all.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/mutation.yml",
-          "start_line": 30,
-          "end_line": 65,
+          "start_line": 29,
+          "end_line": 61,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -404,8 +560,8 @@
           "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/mutation.yml",
-          "start_line": 15,
-          "end_line": 28,
+          "start_line": 13,
+          "end_line": 27,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -421,14 +577,14 @@
       "jobs": [
         {
           "id": "release-please",
-          "name": "release-please",
+          "name": "Prepare release",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": []
         },
         {
           "id": "publish",
-          "name": "build, pack & publish",
+          "name": "Publish tested packages",
           "runner": "ubuntu-latest",
           "steps_count": 7,
           "needs": [
@@ -437,9 +593,9 @@
         },
         {
           "id": "mark-api-shipped",
-          "name": "mark public API shipped",
+          "name": "Mark public API shipped",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": [
             "release-please",
             "publish"
@@ -490,30 +646,8 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 10,
-          "end_line": 33,
+          "end_line": 34,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
-          "severity": "HIGH",
-          "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 35,
-          "end_line": 76,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-002",
-          "type": "NO_CACHE",
-          "severity": "MEDIUM",
-          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 59,
-          "end_line": 59,
-          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
           "rule_id": "ATRUSS-PIPE-003",
@@ -523,7 +657,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 10,
-          "end_line": 33,
+          "end_line": 34,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -533,8 +667,8 @@
           "message": "Job 'release-please' step 2 uses unpinned action 'googleapis/release-please-action@v5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 27,
-          "end_line": 27,
+          "start_line": 28,
+          "end_line": 28,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -544,8 +678,8 @@
           "message": "Job 'publish' step 3 uses unpinned action 'lewagon/wait-on-check-action@v1.9.1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 51,
-          "end_line": 51,
+          "start_line": 53,
+          "end_line": 53,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -555,19 +689,19 @@
           "message": "Job 'publish' step 6 uses unpinned action 'NuGet/login@v1'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 65,
-          "end_line": 65,
+          "start_line": 84,
+          "end_line": 84,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'mark-api-shipped' step 4 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
+          "message": "Job 'mark-api-shipped' step 5 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 102,
-          "end_line": 102,
+          "start_line": 127,
+          "end_line": 127,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -578,7 +712,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 10,
-          "end_line": 33,
+          "end_line": 34,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -588,8 +722,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 35,
-          "end_line": 76,
+          "start_line": 36,
+          "end_line": 95,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -599,8 +733,8 @@
           "message": "Job 'mark-api-shipped' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 77,
-          "end_line": 112,
+          "start_line": 96,
+          "end_line": 141,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

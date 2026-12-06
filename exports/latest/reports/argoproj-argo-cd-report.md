@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-cd
 # Repository Architecture Analysis: argoproj/argo-cd
 
 ## Metadata
-- **SHA**: `6e3e6ad264e27b0cc6587899b44f7992bea93ebd`
+- **SHA**: `1211894333b37eb367f896ea7deb810ca58f8d63`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for argoproj/argo-cd
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 1143
+- **files_analyzed**: 1147
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 560333
+- **loc**: 564022
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 486756
-- **test_file_count**: 1260
+- **sloc**: 489631
+- **test_file_count**: 1274
 
 # Architecture: argoproj/argo-cd
 
 ## Context
 - **Repository**: `argoproj/argo-cd`
-- **SHA**: `6e3e6ad264e27b0cc6587899b44f7992bea93ebd`
+- **SHA**: `1211894333b37eb367f896ea7deb810ca58f8d63`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -156,42 +156,50 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 
 - **Overall Grade**: `D` (60.36/100)
 - **Technical Debt Score**: 39.64
-- **Estimated Remediation Effort**: 144.41h
+- **Estimated Remediation Effort**: 159.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.06 | 0.15 | dependencies=1871, outdated=0, vulnerable=35, has_lockfile=True |
+| Dependency Health | `A` | 99.06 | 0.15 | dependencies=1907, outdated=0, vulnerable=36, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=50, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=48, secrets=12, pipeline_security_findings=11 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=18, operational_antipatterns=51, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=57, secrets=12, pipeline_security_findings=14 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1871 | **Vulnerabilities**: 48 | **Secrets**: 12
+- **Dependencies Parsed**: 1907 | **Vulnerabilities**: 57 | **Secrets**: 12
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4w3g-jfj2-cw2q`** `github.com/go-jose/go-jose/v3` `3.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7487-9gcw-9w8w`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9g4r-f5gq-qjrr`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c4gv-fww2-jp3r`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-g84c-rxfj-3j2c`** `webpack-dev-middleware` `7.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-j7r2-xppq-m353`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mgcc-cww5-fp2q`** `github.com/go-jose/go-jose/v3` `3.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `3.25.76` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mrhx-c7xc-m3w5`** `zod` `4.4.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mxfr-rg9v-vp3c`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-pgmr-8h6h-x8vv`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -199,19 +207,11 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 - **[MEDIUM] `GHSA-rgw5-rvv9-x895`** `brace-expansion` `1.1.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rgw5-rvv9-x895`** `brace-expansion` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v245-v573-v5vm`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v36f-rjg3-3v46`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v674-7268-hvqh`** `websocket-driver` `0.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvm8-gf78-28g4`** `github.com/go-jose/go-jose/v3` `3.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w5hq-g745-h8pq`** `uuid` `8.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w5hq-g745-h8pq`** `uuid` `9.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-x5fp-wj9c-mxmx`** `qs` `6.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-x5fp-wj9c-mxmx`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2025-3521`** `k8s.io/kubernetes` `1.37.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2025-3521`** `k8s.io/kubernetes` `1.37.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2025-3547`** `k8s.io/kubernetes` `1.37.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2025-3547`** `k8s.io/kubernetes` `1.37.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6179`** `golang.org/x/mod` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6180`** `golang.org/x/mod` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6603`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6610`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `cmd/util/testdata/test.key.pem:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -244,21 +244,21 @@ Showing top 60 representative components out of 280 across 4 module group(s):
 - `github.com/Masterminds/semver/v3` `3.4.0` (golang, `go.mod`)
 - `github.com/Masterminds/sprig/v3` `3.3.0` (golang, `go.mod`)
 - `github.com/TomOnTime/utfutil` `1.0.0` (golang, `go.mod`)
-- `github.com/alicebob/miniredis/v2` `2.40.0` (golang, `go.mod`)
+- `github.com/alicebob/miniredis/v2` `2.41.0` (golang, `go.mod`)
 - `github.com/argoproj/argo-cd/gitops-engine/v3` `3.0.0-00010101000000-000000000000` (golang, `go.mod`)
 - `github.com/argoproj/notifications-engine` `0.5.1-0.20260923204536-04b5e2683e70` (golang, `go.mod`)
 - `github.com/argoproj/pkg/v2` `2.0.1` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2` `1.48.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.21` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.3` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/codecommit` `1.44.7` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi` `1.42.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sts` `1.53.0` (golang, `go.mod`)
-- `github.com/aws/smithy-go` `1.28.9` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2` `1.49.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.24` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.6` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/codecommit` `1.44.10` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi` `1.42.3` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sts` `1.53.3` (golang, `go.mod`)
+- `github.com/aws/smithy-go` `1.28.11` (golang, `go.mod`)
 - `github.com/bmatcuk/doublestar/v4` `4.10.7` (golang, `go.mod`)
 - `github.com/bombsimon/logrusr/v4` `4.2.0` (golang, `go.mod`)
 - `github.com/bradleyfalzon/ghinstallation/v2` `2.19.0` (golang, `go.mod`)
-- ... (+1841 more dependencies)
+- ... (+1877 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -270,11 +270,11 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_252295af_b0af_46b9_88ba_e5d7c338ffbe["252295af-b0af-46b9-88ba-e5d7c338ffbe"]:::atlasCategory
         mod_applicationset_examples_template_override_default["applicationset/examples/template-override/default"]:::atlasCategory
         mod_cmpserver_plugin_testdata_kustomize["cmpserver/plugin/testdata/kustomize"]:::atlasCategory
         mod_docs["docs"]:::atlasCategory
         mod_examples_plugins_helm["examples/plugins/helm"]:::atlasCategory
+        mod_ff3ccebc_a120_4203_9663_ccc2fe2ca778["ff3ccebc-a120-4203-9663-ccc2fe2ca778"]:::atlasCategory
         mod_gitops_engine["gitops-engine"]:::atlasCategory
         mod_gitops_engine_agent_manifests_base["gitops-engine/agent/manifests/base"]:::atlasCategory
         mod_hack["hack"]:::atlasCategory
@@ -338,6 +338,7 @@ flowchart LR
         job_ci_build_yaml_test_e2e["ci-build.yaml#test-e2e"]:::atlasJob
         job_ci_build_yaml_test_e2e_composite_result["ci-build.yaml#test-e2e-composite-result"]:::atlasJob
         job_e2e_shard_weights_yaml_refresh["e2e-shard-weights.yaml#refresh"]:::atlasJob
+        job_e2e_shuffle_yaml_shuffle["e2e-shuffle.yaml#shuffle"]:::atlasJob
         job_image_reuse_yaml_publish["image-reuse.yaml#publish"]:::atlasJob
         job_image_yaml_set_vars["image.yaml#set-vars"]:::atlasJob
         job_init_release_yaml_prepare_release["init-release.yaml#prepare-release"]:::atlasJob
@@ -351,11 +352,7 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_ci_build_yaml_test_e2e -->|DEPLOYS_TO| env_kubernetes
-    mod_252295af_b0af_46b9_88ba_e5d7c338ffbe -->|DEPLOYED_BY| job_image_reuse_yaml_publish
-    mod_252295af_b0af_46b9_88ba_e5d7c338ffbe -->|PACKAGED_BY| art_Dockerfile
-    mod_252295af_b0af_46b9_88ba_e5d7c338ffbe -->|PACKAGED_BY| art_Dockerfile_dev
-    mod_252295af_b0af_46b9_88ba_e5d7c338ffbe -->|PACKAGED_BY| art_Dockerfile_tilt
-    mod_252295af_b0af_46b9_88ba_e5d7c338ffbe -->|PACKAGED_BY| art_Dockerfile_ui_tilt
+    job_e2e_shuffle_yaml_shuffle -->|DEPLOYS_TO| env_kubernetes
     mod_applicationset_examples_template_override_default -->|PACKAGED_BY| art_Dockerfile
     mod_cmpserver_plugin_testdata_kustomize -->|PACKAGED_BY| art_Dockerfile
     mod_cmpserver_plugin_testdata_kustomize -->|PACKAGED_BY| art_Dockerfile_tilt
@@ -365,6 +362,11 @@ flowchart LR
     mod_examples_plugins_helm -->|PACKAGED_BY| art_Dockerfile
     mod_examples_plugins_helm -->|PACKAGED_BY| art_Dockerfile_tilt
     mod_examples_plugins_helm -->|PACKAGED_BY| art_test_container_Dockerfile
+    mod_ff3ccebc_a120_4203_9663_ccc2fe2ca778 -->|DEPLOYED_BY| job_image_reuse_yaml_publish
+    mod_ff3ccebc_a120_4203_9663_ccc2fe2ca778 -->|PACKAGED_BY| art_Dockerfile
+    mod_ff3ccebc_a120_4203_9663_ccc2fe2ca778 -->|PACKAGED_BY| art_Dockerfile_dev
+    mod_ff3ccebc_a120_4203_9663_ccc2fe2ca778 -->|PACKAGED_BY| art_Dockerfile_tilt
+    mod_ff3ccebc_a120_4203_9663_ccc2fe2ca778 -->|PACKAGED_BY| art_Dockerfile_ui_tilt
     mod_gitops_engine -->|BUILT_BY| job_ci_build_yaml_analyze
     mod_gitops_engine -->|DEPLOYED_BY| job_init_release_yaml_prepare_release
     mod_gitops_engine -->|DEPLOYED_BY| job_release_yaml_post_release
@@ -467,6 +469,7 @@ flowchart LR
     mod_ui -->|BUILT_BY| job_ci_build_yaml_shellcheck
     mod_ui -->|BUILT_BY| job_ci_build_yaml_test_e2e
     mod_ui -->|BUILT_BY| job_e2e_shard_weights_yaml_refresh
+    mod_ui -->|BUILT_BY| job_e2e_shuffle_yaml_shuffle
     mod_ui -->|BUILT_BY| job_image_yaml_set_vars
     mod_ui -->|BUILT_BY| job_release_yaml_generate_sbom
     mod_ui -->|DEPLOYED_BY| job_bump_major_version_yaml_prepare_release
@@ -520,11 +523,7 @@ flowchart LR
 ```
 
 - `ci-build.yaml#test-e2e` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `252295af-b0af-46b9-88ba-e5d7c338ffbe` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
-- `252295af-b0af-46b9-88ba-e5d7c338ffbe` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `252295af-b0af-46b9-88ba-e5d7c338ffbe` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
-- `252295af-b0af-46b9-88ba-e5d7c338ffbe` (code_module) --[PACKAGED_BY]--> `Dockerfile.tilt` (container)
-- `252295af-b0af-46b9-88ba-e5d7c338ffbe` (code_module) --[PACKAGED_BY]--> `Dockerfile.ui.tilt` (container)
+- `e2e-shuffle.yaml#shuffle` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `applicationset/examples/template-override/default` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cmpserver/plugin/testdata/kustomize` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cmpserver/plugin/testdata/kustomize` (code_module) --[PACKAGED_BY]--> `Dockerfile.tilt` (container)
@@ -534,6 +533,11 @@ flowchart LR
 - `examples/plugins/helm` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `examples/plugins/helm` (code_module) --[PACKAGED_BY]--> `Dockerfile.tilt` (container)
 - `examples/plugins/helm` (code_module) --[PACKAGED_BY]--> `test/container/Dockerfile` (container)
+- `ff3ccebc-a120-4203-9663-ccc2fe2ca778` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
+- `ff3ccebc-a120-4203-9663-ccc2fe2ca778` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `ff3ccebc-a120-4203-9663-ccc2fe2ca778` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
+- `ff3ccebc-a120-4203-9663-ccc2fe2ca778` (code_module) --[PACKAGED_BY]--> `Dockerfile.tilt` (container)
+- `ff3ccebc-a120-4203-9663-ccc2fe2ca778` (code_module) --[PACKAGED_BY]--> `Dockerfile.ui.tilt` (container)
 - `gitops-engine` (code_module) --[BUILT_BY]--> `ci-build.yaml#analyze` (ci_job)
 - `gitops-engine` (code_module) --[DEPLOYED_BY]--> `init-release.yaml#prepare-release` (ci_job)
 - `gitops-engine` (code_module) --[DEPLOYED_BY]--> `release.yaml#post-release` (ci_job)
@@ -558,7 +562,6 @@ flowchart LR
 - `hack/tools` (code_module) --[PACKAGED_BY]--> `hack/Dockerfile.dev-tools` (container)
 - `hack/tools` (code_module) --[PACKAGED_BY]--> `test/container/Dockerfile` (container)
 - `manifests/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `manifests/base` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
 
 
 ## CI/CD Pipeline Topology
@@ -573,18 +576,37 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["argoproj/argo-cd (17 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (5 workflows · 23 jobs)"]
+  pipeline_root(["argoproj/argo-cd (18 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (6 workflows · 8 jobs)"]
     direction TB
-    subgraph sg_wf_3_Cherry_Pick["Cherry Pick (2 jobs)"]
+    subgraph sg_wf_1_Bump_major_version["Bump major version (1 jobs)"]
       direction TB
-      wf_3_Cherry_Pick(["Trigger: Cherry Pick"]):::atlasWorkflow
-      job_3_find_labels["find-labels"]:::atlasJob
-      job_3_cherry_pick["cherry-pick"]:::atlasJob
-      wf_3_Cherry_Pick --> job_3_find_labels
-      job_3_find_labels --> job_3_cherry_pick
+      wf_1_Bump_major_version(["Trigger: Bump major version"]):::atlasWorkflow
+      job_1_prepare_release["prepare-release"]:::atlasJob
+      wf_1_Bump_major_version --> job_1_prepare_release
     end
-    pipeline_root --> wf_3_Cherry_Pick
+    pipeline_root --> wf_1_Bump_major_version
+    subgraph sg_wf_7_E2E_shuffle_check["E2E shuffle check (2 jobs)"]
+      direction TB
+      wf_7_E2E_shuffle_check(["Trigger: E2E shuffle check"]):::atlasWorkflow
+      job_7_seeds["seeds"]:::atlasJob
+      job_7_shuffle["shuffle"]:::atlasJob
+      wf_7_E2E_shuffle_check --> job_7_seeds
+      job_7_seeds --> job_7_shuffle
+    end
+    pipeline_root --> wf_7_E2E_shuffle_check
+    subgraph sg_wf_16_Snyk_report_update["Snyk report update (2 jobs)"]
+      direction TB
+      wf_16_Snyk_report_update(["Trigger: Snyk report update"]):::atlasWorkflow
+      job_16_snyk_report["snyk-report"]:::atlasJob
+      job_16_make_report_pr["make-report-pr"]:::atlasJob
+      wf_16_Snyk_report_update --> job_16_snyk_report
+      job_16_snyk_report --> job_16_make_report_pr
+    end
+    pipeline_root --> wf_16_Snyk_report_update
+  end
+  subgraph sg_grp_1_CI___Verification["CI & Verification (5 workflows · 23 jobs)"]
+    direction TB
     subgraph sg_wf_4_Integration_tests["Integration tests (14 jobs)"]
       direction TB
       wf_4_Integration_tests(["Trigger: Integration tests"]):::atlasWorkflow
@@ -596,76 +618,57 @@ graph TD;
       job_4_changes --> job_4_build_go
     end
     pipeline_root --> wf_4_Integration_tests
-    subgraph sg_wf_8_Image["Image (5 jobs)"]
+    subgraph sg_wf_9_Image["Image (5 jobs)"]
       direction TB
-      wf_8_Image(["Trigger: Image"]):::atlasWorkflow
-      job_8_set_vars["set-vars"]:::atlasJob
-      job_8_build_only["build-only"]:::atlasJob
-      job_8_build_and_publish["build-and-publish"]:::atlasJob
-      wf_8_Image --> job_8_set_vars
-      job_8_set_vars --> job_8_build_only
-      job_8_set_vars --> job_8_build_and_publish
+      wf_9_Image(["Trigger: Image"]):::atlasWorkflow
+      job_9_set_vars["set-vars"]:::atlasJob
+      job_9_build_only["build-only"]:::atlasJob
+      job_9_build_and_publish["build-and-publish"]:::atlasJob
+      wf_9_Image --> job_9_set_vars
+      job_9_set_vars --> job_9_build_only
+      job_9_set_vars --> job_9_build_and_publish
     end
-    pipeline_root --> wf_8_Image
-  end
-  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (5 workflows · 6 jobs)"]
-    direction TB
-    subgraph sg_wf_1_Bump_major_version["Bump major version (1 jobs)"]
-      direction TB
-      wf_1_Bump_major_version(["Trigger: Bump major version"]):::atlasWorkflow
-      job_1_prepare_release["prepare-release"]:::atlasJob
-      wf_1_Bump_major_version --> job_1_prepare_release
-    end
-    pipeline_root --> wf_1_Bump_major_version
-    subgraph sg_wf_15_Snyk_report_update["Snyk report update (2 jobs)"]
-      direction TB
-      wf_15_Snyk_report_update(["Trigger: Snyk report update"]):::atlasWorkflow
-      job_15_snyk_report["snyk-report"]:::atlasJob
-      job_15_make_report_pr["make-report-pr"]:::atlasJob
-      wf_15_Snyk_report_update --> job_15_snyk_report
-      job_15_snyk_report --> job_15_make_report_pr
-    end
-    pipeline_root --> wf_15_Snyk_report_update
+    pipeline_root --> wf_9_Image
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (3 workflows · 10 jobs)"]
     direction TB
-    subgraph sg_wf_9_Init_ArgoCD_Release["Init ArgoCD Release (1 jobs)"]
+    subgraph sg_wf_10_Init_ArgoCD_Release["Init ArgoCD Release (1 jobs)"]
       direction TB
-      wf_9_Init_ArgoCD_Release(["Trigger: Init ArgoCD Release"]):::atlasWorkflow
-      job_9_prepare_release["prepare-release"]:::atlasJob
-      wf_9_Init_ArgoCD_Release --> job_9_prepare_release
+      wf_10_Init_ArgoCD_Release(["Trigger: Init ArgoCD Release"]):::atlasWorkflow
+      job_10_prepare_release["prepare-release"]:::atlasJob
+      wf_10_Init_ArgoCD_Release --> job_10_prepare_release
     end
-    pipeline_root --> wf_9_Init_ArgoCD_Release
-    subgraph sg_wf_11_Publish_ArgoCD_Release["Publish ArgoCD Release (8 jobs)"]
+    pipeline_root --> wf_10_Init_ArgoCD_Release
+    subgraph sg_wf_12_Publish_ArgoCD_Release["Publish ArgoCD Release (8 jobs)"]
       direction TB
-      wf_11_Publish_ArgoCD_Release(["Trigger: Publish ArgoCD Release"]):::atlasWorkflow
-      job_11_argocd_image["argocd-image"]:::atlasJob
-      job_11_setup_variables["setup-variables"]:::atlasJob
-      job_11_argocd_image_provenance["argocd-image-provenance"]:::atlasJob
-      job_11_setup_variables --> job_11_argocd_image
-      wf_11_Publish_ArgoCD_Release --> job_11_setup_variables
-      job_11_setup_variables --> job_11_argocd_image_provenance
-      job_11_argocd_image --> job_11_argocd_image_provenance
+      wf_12_Publish_ArgoCD_Release(["Trigger: Publish ArgoCD Release"]):::atlasWorkflow
+      job_12_argocd_image["argocd-image"]:::atlasJob
+      job_12_setup_variables["setup-variables"]:::atlasJob
+      job_12_argocd_image_provenance["argocd-image-provenance"]:::atlasJob
+      job_12_setup_variables --> job_12_argocd_image
+      wf_12_Publish_ArgoCD_Release --> job_12_setup_variables
+      job_12_setup_variables --> job_12_argocd_image_provenance
+      job_12_argocd_image --> job_12_argocd_image_provenance
     end
-    pipeline_root --> wf_11_Publish_ArgoCD_Release
+    pipeline_root --> wf_12_Publish_ArgoCD_Release
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (3 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_14_Label_stale_issues_and_PRs["Label stale issues and PRs (1 jobs)"]
+    subgraph sg_wf_15_Label_stale_issues_and_PRs["Label stale issues and PRs (1 jobs)"]
       direction TB
-      wf_14_Label_stale_issues_and_PRs(["Trigger: Label stale issues and PRs"]):::atlasWorkflow
-      job_14_stale["stale"]:::atlasJob
-      wf_14_Label_stale_issues_and_PRs --> job_14_stale
+      wf_15_Label_stale_issues_and_PRs(["Trigger: Label stale issues and PRs"]):::atlasWorkflow
+      job_15_stale["stale"]:::atlasJob
+      wf_15_Label_stale_issues_and_PRs --> job_15_stale
     end
-    pipeline_root --> wf_14_Label_stale_issues_and_PRs
-    wf_16_GitHub_Actions_Security_Analysis["GitHub Actions Security Analysis (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_16_GitHub_Actions_Security_Analysis
+    pipeline_root --> wf_15_Label_stale_issues_and_PRs
+    wf_17_GitHub_Actions_Security_Analysis["GitHub Actions Security Analysis (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_17_GitHub_Actions_Security_Analysis
   end
   subgraph sg_grp_4_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
     wf_2_Cherry_Pick_Single["Cherry Pick Single (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_2_Cherry_Pick_Single
   end
-  wf_more["+7 more workflows"]:::atlasMore
+  wf_more["+8 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

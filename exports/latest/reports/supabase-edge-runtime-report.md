@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/edge-runtime
 # Repository Architecture Analysis: supabase/edge-runtime
 
 ## Metadata
-- **SHA**: `279f91658eef8f7fbe96065a8b2bdec9959ff6cc`
+- **SHA**: `466c315f91310390546dfeb96d9cdc2e6ba50164`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for supabase/edge-runtime
 - **dead_code_symbols**: 50 entry(ies)
 - **duplication_pct**: 54.69
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 649
+- **files_analyzed**: 650
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 121961
+- **loc**: 121997
 - **max_cognitive_complexity**: 462
 - **max_cyclomatic_complexity**: 117
-- **sloc**: 93951
+- **sloc**: 93975
 - **test_file_count**: 810
 
 # Architecture: supabase/edge-runtime
 
 ## Context
 - **Repository**: `supabase/edge-runtime`
-- **SHA**: `279f91658eef8f7fbe96065a8b2bdec9959ff6cc`
+- **SHA**: `466c315f91310390546dfeb96d9cdc2e6ba50164`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -160,17 +160,17 @@ Showing top 60 representative components out of 131 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.61/100)
-- **Technical Debt Score**: 64.39
-- **Estimated Remediation Effort**: 1427.79h
+- **Overall Grade**: `F` (35.59/100)
+- **Technical Debt Score**: 64.41
+- **Estimated Remediation Effort**: 1429.79h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 28.72 | 0.20 | avg_cc=3.32, max_cc=117, duplication=54.69%, dead_code=203 |
-| Dependency Health | `A` | 92.12 | 0.15 | dependencies=1643, outdated=0, vulnerable=259, has_lockfile=True |
+| Dependency Health | `A` | 91.97 | 0.15 | dependencies=1643, outdated=0, vulnerable=264, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.87, max_cognitive=462, fitness_violations=3, oversized_files=21 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=6, operational_antipatterns=20, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1287, secrets=5, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1289, secrets=5, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -201,7 +201,7 @@ Showing top 60 representative components out of 131 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1643 | **Vulnerabilities**: 1287 | **Secrets**: 5
+- **Dependencies Parsed**: 1643 | **Vulnerabilities**: 1289 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2367-c296-3mp2`** `tar` `` (fixed: `none`, REACHABLE_FROM_CI)
@@ -296,7 +296,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_aaabf10c_2ec6_44f8_b47f_55c52a60b23a["aaabf10c-2ec6-44f8-b47f-55c52a60b23a"]:::atlasCategory
+        mod_b74fd156_18ae_465f_beb6_b7130e612e2d["b74fd156-18ae-465f-beb6-b7130e612e2d"]:::atlasCategory
         mod_cli["cli"]:::atlasCategory
         mod_crates_base["crates/base"]:::atlasCategory
         mod_crates_base_test_cases_commonjs_workspace_cat["crates/base/test_cases/commonjs-workspace/cat"]:::atlasCategory
@@ -314,8 +314,8 @@ flowchart LR
         job_release_yml_publish_arm["release.yml#publish_arm"]:::atlasJob
     end
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_aaabf10c_2ec6_44f8_b47f_55c52a60b23a -->|DEPLOYED_BY| job_release_yml_publish_arm
-    mod_aaabf10c_2ec6_44f8_b47f_55c52a60b23a -->|PACKAGED_BY| art_Dockerfile
+    mod_b74fd156_18ae_465f_beb6_b7130e612e2d -->|DEPLOYED_BY| job_release_yml_publish_arm
+    mod_b74fd156_18ae_465f_beb6_b7130e612e2d -->|PACKAGED_BY| art_Dockerfile
     mod_cli -->|BUILT_BY| job_ci_yml_cargo_clippy
     mod_crates_base -->|BUILT_BY| job_ci_yml_cargo_test
     mod_crates_base -->|PACKAGED_BY| art_Dockerfile
@@ -326,8 +326,8 @@ flowchart LR
 ```
 
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `aaabf10c-2ec6-44f8-b47f-55c52a60b23a` (code_module) --[DEPLOYED_BY]--> `release.yml#publish_arm` (ci_job)
-- `aaabf10c-2ec6-44f8-b47f-55c52a60b23a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `b74fd156-18ae-465f-beb6-b7130e612e2d` (code_module) --[DEPLOYED_BY]--> `release.yml#publish_arm` (ci_job)
+- `b74fd156-18ae-465f-beb6-b7130e612e2d` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cli` (code_module) --[BUILT_BY]--> `ci.yml#cargo-clippy` (ci_job)
 - `crates/base` (code_module) --[BUILT_BY]--> `ci.yml#cargo-test` (ci_job)
 - `crates/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

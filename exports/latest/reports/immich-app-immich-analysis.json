@@ -1,19 +1,19 @@
 {
   "repository": "immich-app/immich",
-  "sha": "b4b0f78a5955200a0cbb0c210abed17579f74695",
+  "sha": "a703878dd77033f004c065951ab13622e35190bf",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 1379,
-    "loc": 211764,
-    "sloc": 179560,
-    "component_count": 252,
+    "files_analyzed": 1392,
+    "loc": 216313,
+    "sloc": 183462,
+    "component_count": 257,
     "avg_cyclomatic_complexity": 7.19,
     "max_cyclomatic_complexity": 101,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 6.7,
     "max_cognitive_complexity": 142,
-    "duplication_pct": 86.52,
-    "dead_code_count": 239,
+    "duplication_pct": 86.35,
+    "dead_code_count": 237,
     "dead_code_symbols": [
       {
         "name": "configurePostCss",
@@ -248,52 +248,52 @@
       {
         "name": "getBackfill",
         "file": "server/src/repositories/sync.repository.ts",
-        "line": 209
+        "line": 210
       },
       {
         "name": "getUpdates",
         "file": "server/src/repositories/sync.repository.ts",
-        "line": 228
+        "line": 229
       },
       {
         "name": "getCreates",
         "file": "server/src/repositories/sync.repository.ts",
-        "line": 250
+        "line": 251
       },
       {
         "name": "getBackfill",
         "file": "server/src/repositories/sync.repository.ts",
-        "line": 273
+        "line": 274
       }
     ],
     "file_complexities": [
       {
         "file": "web/test/common/data.ts",
-        "loc": 1636,
-        "cyclomatic": 269,
-        "cognitive": 202
+        "loc": 1642,
+        "cyclomatic": 270,
+        "cognitive": 204
       },
       {
         "file": "server/src/services/metadata.service.ts",
-        "loc": 1186,
-        "cyclomatic": 214,
-        "cognitive": 198
+        "loc": 1173,
+        "cyclomatic": 213,
+        "cognitive": 197
       },
       {
         "file": "server/src/services/person.service.ts",
-        "loc": 1058,
-        "cyclomatic": 133,
-        "cognitive": 187
+        "loc": 1032,
+        "cyclomatic": 137,
+        "cognitive": 188
       },
       {
         "file": "server/src/services/sync.service.ts",
-        "loc": 1023,
-        "cyclomatic": 114,
-        "cognitive": 159
+        "loc": 1051,
+        "cyclomatic": 117,
+        "cognitive": 161
       },
       {
         "file": "server/src/services/media.service.ts",
-        "loc": 908,
+        "loc": 910,
         "cyclomatic": 141,
         "cognitive": 157
       },
@@ -311,21 +311,15 @@
       },
       {
         "file": "mobile/android/app/src/main/kotlin/app/alextran/immich/images/RemoteImagesImpl.kt",
-        "loc": 580,
+        "loc": 582,
         "cyclomatic": 101,
         "cognitive": 133
       },
       {
         "file": "server/src/services/auth.service.ts",
-        "loc": 740,
+        "loc": 741,
         "cyclomatic": 129,
         "cognitive": 130
-      },
-      {
-        "file": "server/src/utils/database.ts",
-        "loc": 1169,
-        "cyclomatic": 87,
-        "cognitive": 118
       },
       {
         "file": "web/src/lib/managers/timeline-manager/timeline-manager.svelte.ts",
@@ -335,8 +329,14 @@
       },
       {
         "file": "web/test/common/handlers.ts",
-        "loc": 445,
-        "cyclomatic": 58,
+        "loc": 465,
+        "cyclomatic": 59,
+        "cognitive": 113
+      },
+      {
+        "file": "server/src/utils/database.ts",
+        "loc": 1187,
+        "cyclomatic": 83,
         "cognitive": 110
       },
       {
@@ -371,9 +371,9 @@
       },
       {
         "file": "server/test/utils.ts",
-        "loc": 627,
-        "cyclomatic": 87,
-        "cognitive": 98
+        "loc": 631,
+        "cyclomatic": 88,
+        "cognitive": 99
       },
       {
         "file": "server/src/services/library.service.ts",
@@ -437,6 +437,11 @@
       {
         "source_file": "docs/docusaurus.config.js",
         "target_symbol": "config",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "docs/docusaurus.config.js",
+        "target_symbol": "options",
         "confidence": 0.8
       },
       {
@@ -837,7 +842,7 @@
       {
         "source_file": "e2e/src/specs/maintenance/server/database-backups.e2e-spec.ts",
         "target_symbol": "request",
-        "confidence": 0.5
+        "confidence": 1.0
       },
       {
         "source_file": "e2e/src/specs/maintenance/server/database-backups.e2e-spec.ts",
@@ -913,14 +918,9 @@
         "source_file": "e2e/src/specs/maintenance/server/futo-backups.e2e-spec.ts",
         "target_symbol": "createLibrary",
         "confidence": 0.8
-      },
-      {
-        "source_file": "e2e/src/specs/maintenance/server/futo-backups.e2e-spec.ts",
-        "target_symbol": "createUserDto",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 644,
+    "test_file_count": 652,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 6
@@ -1398,7 +1398,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}",
                 "working_directory": "./mobile"
@@ -1561,7 +1561,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}",
                 "working_directory": "./mobile"
@@ -1703,8 +1703,8 @@
           "message": "Job 'pre-job' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-mobile.yml",
-          "start_line": 59,
-          "end_line": 86,
+          "start_line": 60,
+          "end_line": 87,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1714,8 +1714,8 @@
           "message": "Job 'build-sign-android' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-mobile.yml",
-          "start_line": 88,
-          "end_line": 253,
+          "start_line": 89,
+          "end_line": 254,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1725,8 +1725,8 @@
           "message": "Job 'build-sign-ios' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-mobile.yml",
-          "start_line": 255,
-          "end_line": 395,
+          "start_line": 256,
+          "end_line": 396,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1876,7 +1876,7 @@
             },
             {
               "name": "Check for breaking API changes",
-              "uses": "oasdiff/oasdiff-action/breaking@8a211b41745fcecdfa4a86531ffbf08934fb14f6",
+              "uses": "oasdiff/oasdiff-action/breaking@533dbf3adf9462a3f4fe58bd61231c977d837342",
               "with": {
                 "base": "https://raw.githubusercontent.com/${{ github.repository }}/main/open-api/immich-openapi-specs.json",
                 "revision": "open-api/immich-openapi-specs.json",
@@ -1901,7 +1901,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ github.token }}",
                 "working_directory": "./mobile"
@@ -1963,8 +1963,8 @@
           "message": "Job 'check-openapi' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/check-openapi.yml",
-          "start_line": 17,
-          "end_line": 33,
+          "start_line": 20,
+          "end_line": 36,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1974,8 +1974,8 @@
           "message": "Job 'check-mobile-patches' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/check-openapi.yml",
-          "start_line": 35,
-          "end_line": 65,
+          "start_line": 38,
+          "end_line": 68,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2043,7 +2043,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -2173,8 +2173,8 @@
           "message": "CRITICAL: Job 'publish' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli.yml",
-          "start_line": 22,
-          "end_line": 55,
+          "start_line": 25,
+          "end_line": 58,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2184,8 +2184,8 @@
           "message": "HIGH: Job 'docker' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli.yml",
-          "start_line": 57,
-          "end_line": 120,
+          "start_line": 60,
+          "end_line": 123,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2195,8 +2195,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli.yml",
-          "start_line": 22,
-          "end_line": 55,
+          "start_line": 25,
+          "end_line": 58,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2206,8 +2206,8 @@
           "message": "Job 'docker' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cli.yml",
-          "start_line": 57,
-          "end_line": 120,
+          "start_line": 60,
+          "end_line": 123,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2525,18 +2525,18 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "languages": "${{ matrix.language }}"
               }
             },
             {
               "name": "Autobuild",
-              "uses": "github/codeql-action/autobuild@33d7b85da1a04171e211befe2c739303b9a4c066"
+              "uses": "github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934"
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -3299,7 +3299,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -3372,8 +3372,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-build.yml",
-          "start_line": 77,
-          "end_line": 77,
+          "start_line": 80,
+          "end_line": 80,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -3383,8 +3383,8 @@
           "message": "Job 'pre-job' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-build.yml",
-          "start_line": 16,
-          "end_line": 44,
+          "start_line": 19,
+          "end_line": 47,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3394,8 +3394,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-build.yml",
-          "start_line": 46,
-          "end_line": 94,
+          "start_line": 49,
+          "end_line": 97,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3511,7 +3511,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -3646,8 +3646,8 @@
           "message": "CRITICAL: Job 'checks' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-deploy.yml",
-          "start_line": 12,
-          "end_line": 119,
+          "start_line": 13,
+          "end_line": 120,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3657,8 +3657,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-deploy.yml",
-          "start_line": 12,
-          "end_line": 119,
+          "start_line": 13,
+          "end_line": 120,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -3668,8 +3668,8 @@
           "message": "Job 'checks' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-deploy.yml",
-          "start_line": 12,
-          "end_line": 119,
+          "start_line": 13,
+          "end_line": 120,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3679,8 +3679,8 @@
           "message": "Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-deploy.yml",
-          "start_line": 120,
-          "end_line": 237,
+          "start_line": 121,
+          "end_line": 238,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3750,7 +3750,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -3807,8 +3807,8 @@
           "message": "CRITICAL: Job 'deploy' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-destroy.yml",
-          "start_line": 12,
-          "end_line": 53,
+          "start_line": 13,
+          "end_line": 54,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -3818,8 +3818,8 @@
           "message": "Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/docs-destroy.yml",
-          "start_line": 12,
-          "end_line": 53,
+          "start_line": 13,
+          "end_line": 54,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3897,7 +3897,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -3962,7 +3962,7 @@
             {
               "name": "Generate a token",
               "id": "generate-token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.PUSH_O_MATIC_APP_CLIENT_ID }}",
                 "private-key": "${{ secrets.PUSH_O_MATIC_APP_KEY }}",
@@ -3990,7 +3990,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.generate-token.outputs.token }}"
               }
@@ -4113,8 +4113,8 @@
           "message": "HIGH: Job 'draft_release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/draft-release.yml",
-          "start_line": 113,
-          "end_line": 184,
+          "start_line": 116,
+          "end_line": 187,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -4124,8 +4124,8 @@
           "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/draft-release.yml",
-          "start_line": 185,
-          "end_line": 230,
+          "start_line": 188,
+          "end_line": 233,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -4135,8 +4135,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/draft-release.yml",
-          "start_line": 113,
-          "end_line": 184,
+          "start_line": 116,
+          "end_line": 187,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -4146,8 +4146,8 @@
           "message": "Job 'tag' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/draft-release.yml",
-          "start_line": 13,
-          "end_line": 85,
+          "start_line": 16,
+          "end_line": 88,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -4157,8 +4157,8 @@
           "message": "Job 'draft_release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/draft-release.yml",
-          "start_line": 113,
-          "end_line": 184,
+          "start_line": 116,
+          "end_line": 187,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -4168,8 +4168,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/draft-release.yml",
-          "start_line": 185,
-          "end_line": 230,
+          "start_line": 188,
+          "end_line": 233,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4341,7 +4341,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -4397,8 +4397,8 @@
           "message": "Job 'fix-formatting' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/fix-format.yml",
-          "start_line": 10,
-          "end_line": 57,
+          "start_line": 13,
+          "end_line": 60,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4438,7 +4438,7 @@
               "name": "Generate a token",
               "id": "generate_token",
               "if": "${{ inputs.skip != true }}",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.PUSH_O_MATIC_APP_CLIENT_ID }}",
                 "private-key": "${{ secrets.PUSH_O_MATIC_APP_KEY }}",
@@ -4607,7 +4607,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -4666,8 +4666,8 @@
           "message": "Job 'migration-order' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/migration-order.yml",
-          "start_line": 15,
-          "end_line": 70,
+          "start_line": 18,
+          "end_line": 73,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -5054,7 +5054,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -5348,7 +5348,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -5399,8 +5399,8 @@
           "message": "CRITICAL: Job 'publish' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdk.yml",
-          "start_line": 10,
-          "end_line": 45,
+          "start_line": 13,
+          "end_line": 48,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -5410,8 +5410,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdk.yml",
-          "start_line": 10,
-          "end_line": 45,
+          "start_line": 13,
+          "end_line": 48,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -5506,7 +5506,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}",
                 "working_directory": "./mobile"
@@ -5574,8 +5574,8 @@
           "message": "Job 'pre-job' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/static_analysis.yml",
-          "start_line": 15,
-          "end_line": 42,
+          "start_line": 18,
+          "end_line": 45,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -5585,8 +5585,8 @@
           "message": "Job 'mobile-dart-analyze' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/static_analysis.yml",
-          "start_line": 44,
-          "end_line": 88,
+          "start_line": 47,
+          "end_line": 91,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -5647,7 +5647,7 @@
               "uses": "immich-app/devtools/actions/pre-job@75493d49052d536863fc96100086782c5279b145",
               "with": {
                 "github-token": "${{ steps.token.outputs.token }}",
-                "filters": "scripts:\n  - 'packages/scripts/**'\n  - 'pnpm-lock.yaml'\n  - 'mise.toml'\ni18n:\n  - 'i18n/**'\n  - 'mise.toml'\nweb:\n  - 'web/**'\n  - 'i18n/**'\n  - 'packages/sdk/**'\n  - 'server/helmet.json'\n  - 'server/src/utils/helmet.ts'\n  - 'pnpm-lock.yaml'\n  - 'mise.toml'\nserver:\n  - 'server/**'\n  - 'native/**'\n  - 'pnpm-lock.yaml'\n  - 'mise.toml'\n  - 'packages/plugin-core/**'\n  - 'packages/plugin-sdk/**'\ncli:\n  - 'packages/cli/**'\n  - 'packages/sdk/**'\n  - 'pnpm-lock.yaml'\n  - 'mise.toml'\ne2e:\n  - 'e2e/**'\n  - 'pnpm-lock.yaml'\n  - 'mise.toml'\nmobile:\n  - 'mobile/**'\n  - 'open-api/**'\n  - 'i18n/**'\n  - 'native/**'\n  - 'mise.toml'\nnative:\n  - 'native/**'\n  - 'mise.toml'\nmachine-learning:\n  - 'machine-learning/**'\n  - 'mise.toml'\n.github:\n  - '.github/**'\n",
+                "filters": "scripts:\n  - 'packages/scripts/**'\n  - 'pnpm-lock.yaml'\n  - 'mise.toml'\n  - 'mise.lock'\ni18n:\n  - 'i18n/**'\n  - 'mise.toml'\n  - 'mise.lock'\nweb:\n  - 'web/**'\n  - 'i18n/**'\n  - 'packages/sdk/**'\n  - 'server/helmet.json'\n  - 'server/src/utils/helmet.ts'\n  - 'pnpm-lock.yaml'\n  - 'mise.toml'\n  - 'mise.lock'\nserver:\n  - 'server/**'\n  - 'native/**'\n  - 'pnpm-lock.yaml'\n  - 'mise.toml'\n  - 'mise.lock'\n  - 'packages/plugin-core/**'\n  - 'packages/plugin-sdk/**'\ncli:\n  - 'packages/cli/**'\n  - 'packages/sdk/**'\n  - 'pnpm-lock.yaml'\n  - 'mise.toml'\n  - 'mise.lock'\ne2e:\n  - 'e2e/**'\n  - 'pnpm-lock.yaml'\n  - 'mise.toml'\n  - 'mise.lock'\nmobile:\n  - 'mobile/**'\n  - 'open-api/**'\n  - 'i18n/**'\n  - 'native/**'\n  - 'mise.toml'\n  - 'mise.lock'\nnative:\n  - 'native/**'\n  - 'mise.toml'\n  - 'mise.lock'\nmachine-learning:\n  - 'machine-learning/**'\n  - 'mise.toml'\n  - 'mise.lock'\n.github:\n  - '.github/**'\n",
                 "force-filters": "- '.github/workflows/test.yml'\n",
                 "force-events": "workflow_dispatch"
               }
@@ -5660,7 +5660,7 @@
           "if": "${{ fromJSON(needs.pre-job.outputs.should_run).native == true }}",
           "runs-on": "ubuntu-latest",
           "container": {
-            "image": "ghcr.io/immich-app/base-server-dev:202611272241@sha256:890390fa025d3d5fcdd2a38c9b3b606534e305d3aaa49cc00f9d4acfa004d5e6"
+            "image": "ghcr.io/immich-app/base-server-dev:202612011108@sha256:9035fda1d757dd24b2d98dd23e9d36e4b83989439708e87b2dd8dd81cb50bbc6"
           },
           "permissions": {
             "contents": "read"
@@ -5690,13 +5690,13 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "~/.rustup/toolchains\n~/.rustup/update-hashes\n~/.cargo/bin\n~/.cargo/registry\n~/.cargo/git\nnative/target\n",
-                "key": "native-rust-${{ runner.os }}-${{ hashFiles('native/crates/native_core_ffi/rust-toolchain.toml', 'native/mise.lock', 'native/Cargo.lock') }}",
+                "key": "native-rust-${{ runner.os }}-${{ hashFiles('native/crates/native_core_ffi/rust-toolchain.toml', 'native/Cargo.lock') }}",
                 "restore-keys": "native-rust-${{ runner.os }}-\n"
               }
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}",
                 "working_directory": "./native"
@@ -5754,7 +5754,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -5771,7 +5771,7 @@
           "if": "${{ fromJSON(needs.pre-job.outputs.should_run).server == true }}",
           "runs-on": "ubuntu-latest",
           "container": {
-            "image": "ghcr.io/immich-app/base-server-dev:202611272241@sha256:890390fa025d3d5fcdd2a38c9b3b606534e305d3aaa49cc00f9d4acfa004d5e6"
+            "image": "ghcr.io/immich-app/base-server-dev:202612011108@sha256:9035fda1d757dd24b2d98dd23e9d36e4b83989439708e87b2dd8dd81cb50bbc6"
           },
           "permissions": {
             "contents": "read"
@@ -5796,7 +5796,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -5840,7 +5840,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -5884,7 +5884,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -5942,7 +5942,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -5995,7 +5995,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -6039,7 +6039,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -6087,7 +6087,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -6151,7 +6151,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -6169,7 +6169,7 @@
           "if": "${{ fromJSON(needs.pre-job.outputs.should_run).server == true }}",
           "runs-on": "ubuntu-latest",
           "container": {
-            "image": "ghcr.io/immich-app/base-server-dev:202611272241@sha256:890390fa025d3d5fcdd2a38c9b3b606534e305d3aaa49cc00f9d4acfa004d5e6"
+            "image": "ghcr.io/immich-app/base-server-dev:202612011108@sha256:9035fda1d757dd24b2d98dd23e9d36e4b83989439708e87b2dd8dd81cb50bbc6"
           },
           "permissions": {
             "contents": "read"
@@ -6200,7 +6200,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -6518,13 +6518,13 @@
               "uses": "actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "~/.rustup/toolchains\n~/.rustup/update-hashes\n~/.cargo/bin\n~/.cargo/registry\n~/.cargo/git\n",
-                "key": "mobile-rust-${{ runner.os }}-${{ hashFiles('native/crates/native_core_ffi/rust-toolchain.toml', 'mobile/mise.lock', 'native/Cargo.lock') }}",
+                "key": "mobile-rust-${{ runner.os }}-${{ hashFiles('native/crates/native_core_ffi/rust-toolchain.toml', 'native/Cargo.lock') }}",
                 "restore-keys": "mobile-rust-${{ runner.os }}-\n"
               }
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}",
                 "working_directory": "./mobile"
@@ -6583,7 +6583,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}",
                 "working_directory": "./machine-learning"
@@ -6655,7 +6655,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}",
                 "working_directory": "./machine-learning"
@@ -6733,7 +6733,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -6785,7 +6785,7 @@
           "name": "OpenAPI Clients",
           "runs-on": "ubuntu-latest",
           "container": {
-            "image": "ghcr.io/immich-app/base-server-dev:202611272241@sha256:890390fa025d3d5fcdd2a38c9b3b606534e305d3aaa49cc00f9d4acfa004d5e6"
+            "image": "ghcr.io/immich-app/base-server-dev:202612011108@sha256:9035fda1d757dd24b2d98dd23e9d36e4b83989439708e87b2dd8dd81cb50bbc6"
           },
           "permissions": {
             "contents": "read"
@@ -6814,7 +6814,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -6833,7 +6833,7 @@
               "uses": "tj-actions/verify-changed-files@a1c6acee9df209257a246f2cc6ae8cb6581c1edf",
               "id": "verify-changed-files",
               "with": {
-                "files": "packages/sdk\nopen-api/immich-openapi-specs.json\n"
+                "files": "packages/sdk\nopen-api/immich-openapi-specs.json\nopen-api/openapitools.json\n"
               }
             },
             {
@@ -6850,7 +6850,7 @@
           "name": "SQL Schema Checks",
           "runs-on": "ubuntu-latest",
           "container": {
-            "image": "ghcr.io/immich-app/base-server-dev:202611272241@sha256:890390fa025d3d5fcdd2a38c9b3b606534e305d3aaa49cc00f9d4acfa004d5e6"
+            "image": "ghcr.io/immich-app/base-server-dev:202612011108@sha256:9035fda1d757dd24b2d98dd23e9d36e4b83989439708e87b2dd8dd81cb50bbc6"
           },
           "permissions": {
             "contents": "read",
@@ -6901,7 +6901,7 @@
             },
             {
               "name": "Setup Mise",
-              "uses": "immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06",
+              "uses": "immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3",
               "with": {
                 "github_token": "${{ steps.token.outputs.token }}"
               }
@@ -7224,8 +7224,8 @@
           "message": "Job 'pre-job' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 12,
-          "end_line": 79,
+          "start_line": 14,
+          "end_line": 90,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7235,8 +7235,8 @@
           "message": "Job 'native-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 81,
-          "end_line": 147,
+          "start_line": 92,
+          "end_line": 158,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7246,8 +7246,8 @@
           "message": "Job 'script-unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 149,
-          "end_line": 176,
+          "start_line": 160,
+          "end_line": 187,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7257,8 +7257,8 @@
           "message": "Job 'server-unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 178,
-          "end_line": 207,
+          "start_line": 189,
+          "end_line": 218,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7268,8 +7268,8 @@
           "message": "Job 'cli-unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 209,
-          "end_line": 239,
+          "start_line": 220,
+          "end_line": 250,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7279,8 +7279,8 @@
           "message": "Job 'cli-unit-tests-win' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 241,
-          "end_line": 284,
+          "start_line": 252,
+          "end_line": 295,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7290,8 +7290,8 @@
           "message": "Job 'web-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 286,
-          "end_line": 323,
+          "start_line": 297,
+          "end_line": 334,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7301,8 +7301,8 @@
           "message": "Job 'web-unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 325,
-          "end_line": 355,
+          "start_line": 336,
+          "end_line": 366,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7312,8 +7312,8 @@
           "message": "Job 'web-medium-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 357,
-          "end_line": 397,
+          "start_line": 368,
+          "end_line": 408,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7323,8 +7323,8 @@
           "message": "Job 'i18n-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 398,
-          "end_line": 445,
+          "start_line": 409,
+          "end_line": 456,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7334,8 +7334,8 @@
           "message": "Job 'e2e-tests-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 446,
-          "end_line": 477,
+          "start_line": 457,
+          "end_line": 488,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7345,8 +7345,8 @@
           "message": "Job 'server-medium-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 479,
-          "end_line": 513,
+          "start_line": 490,
+          "end_line": 524,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7356,8 +7356,8 @@
           "message": "Job 'e2e-tests-server-cli' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 515,
-          "end_line": 608,
+          "start_line": 526,
+          "end_line": 619,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7367,8 +7367,8 @@
           "message": "Job 'e2e-tests-web' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 610,
-          "end_line": 717,
+          "start_line": 621,
+          "end_line": 728,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7378,8 +7378,8 @@
           "message": "Job 'success-check-e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 719,
-          "end_line": 728,
+          "start_line": 730,
+          "end_line": 739,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7389,8 +7389,8 @@
           "message": "Job 'mobile-unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 729,
-          "end_line": 789,
+          "start_line": 740,
+          "end_line": 800,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7400,8 +7400,8 @@
           "message": "Job 'ml-unit-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 791,
-          "end_line": 819,
+          "start_line": 802,
+          "end_line": 830,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7411,8 +7411,8 @@
           "message": "Job 'e2e-tests-ml' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 821,
-          "end_line": 909,
+          "start_line": 832,
+          "end_line": 920,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7422,8 +7422,8 @@
           "message": "Job 'github-files-formatting' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 910,
-          "end_line": 944,
+          "start_line": 921,
+          "end_line": 955,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7433,8 +7433,8 @@
           "message": "Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 946,
-          "end_line": 967,
+          "start_line": 957,
+          "end_line": 978,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7444,8 +7444,8 @@
           "message": "Job 'generated-api-up-to-date' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 968,
-          "end_line": 1019,
+          "start_line": 979,
+          "end_line": 1031,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -7455,8 +7455,8 @@
           "message": "Job 'sql-schema-up-to-date' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test.yml",
-          "start_line": 1020,
-          "end_line": 1121,
+          "start_line": 1032,
+          "end_line": 1133,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -7807,7 +7807,14 @@
     {
       "name": "mise-npm-install",
       "type": "MODULE",
-      "file": ".mise/locks/npm-openapitools-openapi-generator-cli/2.42.2/package.json",
+      "file": ".mise/locks/npm-openapitools-openapi-generator-cli/2.43.0/package.json",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "mise-npm-install",
+      "type": "MODULE",
+      "file": ".mise/locks/wrangler/4.168.0~d1f80b8e/package.json",
       "ecosystem": "react_ts_js",
       "dependencies": []
     },
@@ -8403,6 +8410,13 @@
       "name": "AppRepository",
       "type": "DATA_ACCESS_LAYER",
       "file": "server/src/repositories/app.repository.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "AppriseRepository",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "server/src/repositories/apprise.repository.ts",
       "ecosystem": "react_ts_js",
       "dependencies": []
     },
@@ -9400,6 +9414,12 @@
       "line": 1
     },
     {
+      "name": "ictcp",
+      "type": "module",
+      "file": "native/crates/native_core/src/ictcp.rs",
+      "line": 1
+    },
+    {
       "name": "image",
       "type": "module",
       "file": "native/crates/native_core/src/image.rs",
@@ -9415,6 +9435,12 @@
       "name": "lib",
       "type": "module",
       "file": "native/crates/native_core/src/lib.rs",
+      "line": 1
+    },
+    {
+      "name": "raw",
+      "type": "module",
+      "file": "native/crates/native_core/src/raw.rs",
       "line": 1
     },
     {
@@ -9451,6 +9477,12 @@
       "name": "image",
       "type": "module",
       "file": "native/crates/native_core/tests/image.rs",
+      "line": 1
+    },
+    {
+      "name": "raw",
+      "type": "module",
+      "file": "native/crates/native_core/tests/raw.rs",
       "line": 1
     },
     {
@@ -9521,24 +9553,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 27.68,
+    "overall_score": 27.72,
     "overall_grade": "F",
-    "technical_debt_score": 72.32,
-    "remediation_hours": 437.63,
+    "technical_debt_score": 72.28,
+    "remediation_hours": 467.09,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 13.24,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=7.19, max_cc=101, duplication=86.52%, dead_code=239"
+        "details": "avg_cc=7.19, max_cc=101, duplication=86.35%, dead_code=237"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=142, secrets=51, pipeline_security_findings=1"
+        "details": "vulnerabilities=172, secrets=51, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -9556,10 +9588,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 96.88,
+        "score": 97.13,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=672, outdated=0, vulnerable=42, has_lockfile=True"
+        "details": "dependencies=748, outdated=0, vulnerable=43, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -9599,11 +9631,24 @@
     },
     {
       "name": "@openapitools/openapi-generator-cli",
-      "version": "2.42.2",
+      "version": "2.43.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40openapitools/openapi-generator-cli@2.42.2",
-      "manifest_file": ".mise/locks/npm-openapitools-openapi-generator-cli/2.42.2/package.json",
+      "purl": "pkg:npm/%40openapitools/openapi-generator-cli@2.43.0",
+      "manifest_file": ".mise/locks/npm-openapitools-openapi-generator-cli/2.43.0/package.json",
       "line": 5,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "wrangler",
+      "version": "4.168.0",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/wrangler@4.168.0",
+      "manifest_file": ".mise/locks/wrangler/4.168.0~d1f80b8e/package.json",
+      "line": 12,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9930,9 +9975,9 @@
     },
     {
       "name": "@futo-org/backups-orchestrator-ui",
-      "version": "1.18.1",
+      "version": "1.34.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40futo-org/backups-orchestrator-ui@1.18.1",
+      "purl": "pkg:npm/%40futo-org/backups-orchestrator-ui@1.34.1",
       "manifest_file": "e2e/package.json",
       "line": 26,
       "is_direct": true,
@@ -10021,9 +10066,9 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/node@26.6.6",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "manifest_file": "e2e/package.json",
       "line": 33,
       "is_direct": true,
@@ -11170,9 +11215,9 @@
     },
     {
       "name": "fastapi",
-      "version": "0.163.1",
+      "version": "0.165.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/fastapi@0.163.1",
+      "purl": "pkg:pypi/fastapi@0.165.0",
       "manifest_file": "machine-learning/uv.lock",
       "line": 469,
       "is_direct": true,
@@ -11192,7 +11237,38 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-22wc-j8c9-7gxg",
+        "GHSA-386w-3w6q-9c53",
+        "GHSA-57mc-wxv7-332q",
+        "GHSA-5qxg-3g64-7g62",
+        "GHSA-69rv-9gxw-r2jh",
+        "GHSA-6hxh-7x44-pwfg",
+        "GHSA-6w8w-m5rc-xhvp",
+        "GHSA-7mx6-8qvh-pvc4",
+        "GHSA-8f2v-28m2-26xx",
+        "GHSA-8gxc-gmm5-cjc4",
+        "GHSA-c7vg-7rqj-fjhq",
+        "GHSA-cx2x-xp53-fq3w",
+        "GHSA-f37p-fqrx-f498",
+        "GHSA-f65c-c2qh-wf3m",
+        "GHSA-fff3-xpx8-wvvv",
+        "GHSA-fmp2-7mgr-gp5h",
+        "GHSA-gqj6-5294-r46r",
+        "GHSA-gvhc-qmqx-22pq",
+        "GHSA-h4mc-mqxc-5vrm",
+        "GHSA-hjx8-83j4-9x3q",
+        "GHSA-j77v-qg7h-37qr",
+        "GHSA-jcf5-mpj4-xfg8",
+        "GHSA-jcqr-c9r9-vgjh",
+        "GHSA-jw9g-h6rh-jp8v",
+        "GHSA-q5j8-xrw5-8mhf",
+        "GHSA-qg3h-xpfc-449f",
+        "GHSA-qhq2-c99f-cqjv",
+        "GHSA-v72p-9mx4-gh3c",
+        "GHSA-vggp-mrgc-7g8j",
+        "GHSA-x3f4-g3q6-f985"
+      ]
     },
     {
       "name": "flask",
@@ -11300,9 +11376,9 @@
     },
     {
       "name": "gunicorn",
-      "version": "26.2.0",
+      "version": "27.0.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/gunicorn@26.2.0",
+      "purl": "pkg:pypi/gunicorn@27.0.1",
       "manifest_file": "machine-learning/uv.lock",
       "line": 731,
       "is_direct": true,
@@ -11586,9 +11662,9 @@
     },
     {
       "name": "numpy",
-      "version": "2.5.4",
+      "version": "2.5.5",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/numpy@2.5.4",
+      "purl": "pkg:pypi/numpy@2.5.5",
       "manifest_file": "machine-learning/uv.lock",
       "line": 1439,
       "is_direct": true,
@@ -11807,18 +11883,16 @@
     },
     {
       "name": "opentelemetry-api",
-      "version": "1.45.1",
+      "version": "1.45.2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/opentelemetry-api@1.45.1",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.2",
       "manifest_file": "machine-learning/uv.lock",
       "line": 1750,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-mf5v-w3w3-f6cg"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "openvino",
@@ -11978,9 +12052,9 @@
     },
     {
       "name": "pydantic",
-      "version": "2.14.3",
+      "version": "2.14.4",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pydantic@2.14.3",
+      "purl": "pkg:pypi/pydantic@2.14.4",
       "manifest_file": "machine-learning/uv.lock",
       "line": 2055,
       "is_direct": true,
@@ -11991,9 +12065,9 @@
     },
     {
       "name": "pydantic-core",
-      "version": "2.50.4",
+      "version": "2.50.5",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pydantic-core@2.50.4",
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
       "manifest_file": "machine-learning/uv.lock",
       "line": 2070,
       "is_direct": false,
@@ -12004,9 +12078,9 @@
     },
     {
       "name": "pydantic-settings",
-      "version": "2.16.2",
+      "version": "2.16.3",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pydantic-settings@2.16.2",
+      "purl": "pkg:pypi/pydantic-settings@2.16.3",
       "manifest_file": "machine-learning/uv.lock",
       "line": 2179,
       "is_direct": true,
@@ -12043,9 +12117,9 @@
     },
     {
       "name": "pytest-asyncio",
-      "version": "1.4.1.post1",
+      "version": "1.5.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/pytest-asyncio@1.4.1.post1",
+      "purl": "pkg:pypi/pytest-asyncio@1.5.0",
       "manifest_file": "machine-learning/uv.lock",
       "line": 2219,
       "is_direct": true,
@@ -12108,9 +12182,9 @@
     },
     {
       "name": "python-multipart",
-      "version": "0.0.33",
+      "version": "0.0.34",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/python-multipart@0.0.33",
+      "purl": "pkg:pypi/python-multipart@0.0.34",
       "manifest_file": "machine-learning/uv.lock",
       "line": 2279,
       "is_direct": true,
@@ -12212,9 +12286,9 @@
     },
     {
       "name": "ruff",
-      "version": "0.17.4",
+      "version": "0.17.6",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/ruff@0.17.4",
+      "purl": "pkg:pypi/ruff@0.17.6",
       "manifest_file": "machine-learning/uv.lock",
       "line": 2442,
       "is_direct": true,
@@ -12294,9 +12368,9 @@
     },
     {
       "name": "starlette",
-      "version": "1.3.1",
+      "version": "1.10.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/starlette@1.3.1",
+      "purl": "pkg:pypi/starlette@1.10.0",
       "manifest_file": "machine-learning/uv.lock",
       "line": 2554,
       "is_direct": false,
@@ -12346,9 +12420,9 @@
     },
     {
       "name": "types-pyyaml",
-      "version": "6.0.12.20261113",
+      "version": "6.0.12.20261122",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/types-pyyaml@6.0.12.20261113",
+      "purl": "pkg:pypi/types-pyyaml@6.0.12.20261122",
       "manifest_file": "machine-learning/uv.lock",
       "line": 2625,
       "is_direct": true,
@@ -12372,9 +12446,9 @@
     },
     {
       "name": "types-setuptools",
-      "version": "84.2.0.20261104",
+      "version": "84.2.0.20261122",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/types-setuptools@84.2.0.20261104",
+      "purl": "pkg:pypi/types-setuptools@84.2.0.20261122",
       "manifest_file": "machine-learning/uv.lock",
       "line": 2646,
       "is_direct": true,
@@ -12385,9 +12459,9 @@
     },
     {
       "name": "types-simplejson",
-      "version": "4.2.0.20261104",
+      "version": "4.3.0.20261112",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/types-simplejson@4.2.0.20261104",
+      "purl": "pkg:pypi/types-simplejson@4.3.0.20261112",
       "manifest_file": "machine-learning/uv.lock",
       "line": 2655,
       "is_direct": true,
@@ -12647,12 +12721,77 @@
       "vulnerability_ids": []
     },
     {
+      "name": "addr2line",
+      "version": "0.27.1",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/addr2line@0.27.1",
+      "manifest_file": "native/Cargo.lock",
+      "line": 1,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "adler2",
+      "version": "2.0.1",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/adler2@2.0.1",
+      "manifest_file": "native/Cargo.lock",
+      "line": 2,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "adler32",
+      "version": "1.2.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/adler32@1.2.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 3,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "ahash",
       "version": "0.8.12",
       "ecosystem": "cargo",
       "purl": "pkg:cargo/ahash@0.8.12",
       "manifest_file": "native/Cargo.lock",
-      "line": 1,
+      "line": 4,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "allocator-api2",
+      "version": "0.2.22",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/allocator-api2@0.2.22",
+      "manifest_file": "native/Cargo.lock",
+      "line": 5,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "android_system_properties",
+      "version": "0.1.6",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/android_system_properties@0.1.6",
+      "manifest_file": "native/Cargo.lock",
+      "line": 6,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12665,7 +12804,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/array-init@2.1.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 2,
+      "line": 7,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12678,7 +12817,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/assert_matches@1.5.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 3,
+      "line": 8,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12691,7 +12830,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/atomig@0.4.3",
       "manifest_file": "native/Cargo.lock",
-      "line": 4,
+      "line": 9,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12704,7 +12843,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/atomig-macro@0.4.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 5,
+      "line": 10,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12717,7 +12856,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/autocfg@1.5.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 6,
+      "line": 11,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12730,7 +12869,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/av-data@0.4.4",
       "manifest_file": "native/Cargo.lock",
-      "line": 7,
+      "line": 12,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "backtrace",
+      "version": "0.3.77",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/backtrace@0.3.77",
+      "manifest_file": "native/Cargo.lock",
+      "line": 13,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12743,7 +12895,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/bitflags@2.13.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 8,
+      "line": 14,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12756,7 +12908,33 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/bitreader@0.3.11",
       "manifest_file": "native/Cargo.lock",
-      "line": 9,
+      "line": 15,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "bitstream-io",
+      "version": "4.10.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/bitstream-io@4.10.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 16,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "bumpalo",
+      "version": "3.20.4",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/bumpalo@3.20.4",
+      "manifest_file": "native/Cargo.lock",
+      "line": 17,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12769,7 +12947,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/byte-slice-cast@1.2.3",
       "manifest_file": "native/Cargo.lock",
-      "line": 10,
+      "line": 18,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/bytemuck@1.25.2",
+      "manifest_file": "native/Cargo.lock",
+      "line": 19,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12782,7 +12973,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/byteorder@1.5.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 11,
+      "line": 20,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "byteorder-lite",
+      "version": "0.1.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/byteorder-lite@0.1.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 21,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12795,7 +12999,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/bytes@1.12.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 12,
+      "line": 22,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12808,7 +13012,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/cbindgen@0.29.4",
       "manifest_file": "native/Cargo.lock",
-      "line": 13,
+      "line": 23,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12821,7 +13025,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/cc@1.10.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 14,
+      "line": 24,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12834,7 +13038,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/cfg-if@1.0.4",
       "manifest_file": "native/Cargo.lock",
-      "line": 15,
+      "line": 25,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12842,12 +13046,27 @@
       "vulnerability_ids": []
     },
     {
+      "name": "chrono",
+      "version": "0.4.45",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/chrono@0.4.45",
+      "manifest_file": "native/Cargo.lock",
+      "line": 26,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0543"
+      ]
+    },
+    {
       "name": "codecs",
       "version": "0.1.0",
       "ecosystem": "cargo",
       "purl": "pkg:cargo/codecs@0.1.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 16,
+      "line": 27,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12860,7 +13079,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/combine@4.6.8",
       "manifest_file": "native/Cargo.lock",
-      "line": 17,
+      "line": 28,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12873,7 +13092,33 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/convert_case@0.11.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 18,
+      "line": 29,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "core-foundation-sys",
+      "version": "0.8.7",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/core-foundation-sys@0.8.7",
+      "manifest_file": "native/Cargo.lock",
+      "line": 30,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/crc32fast@1.5.6",
+      "manifest_file": "native/Cargo.lock",
+      "line": 31,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12886,7 +13131,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/crossbeam-deque@0.8.8",
       "manifest_file": "native/Cargo.lock",
-      "line": 19,
+      "line": 32,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12899,7 +13144,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/crossbeam-epoch@0.9.21",
       "manifest_file": "native/Cargo.lock",
-      "line": 20,
+      "line": 33,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12912,7 +13157,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/crossbeam-utils@0.8.23",
       "manifest_file": "native/Cargo.lock",
-      "line": 21,
+      "line": 34,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "crunchy",
+      "version": "0.2.4",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/crunchy@0.2.4",
+      "manifest_file": "native/Cargo.lock",
+      "line": 35,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12925,7 +13183,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/ctor@0.6.3",
       "manifest_file": "native/Cargo.lock",
-      "line": 22,
+      "line": 36,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12938,7 +13196,46 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/ctor-proc-macro@0.0.7",
       "manifest_file": "native/Cargo.lock",
-      "line": 23,
+      "line": 37,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "dary_heap",
+      "version": "0.3.9",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/dary_heap@0.3.9",
+      "manifest_file": "native/Cargo.lock",
+      "line": 38,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "dirs",
+      "version": "6.0.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/dirs@6.0.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 39,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "dirs-sys",
+      "version": "0.5.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/dirs-sys@0.5.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 40,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12951,7 +13248,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/dtor@0.1.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 24,
+      "line": 41,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12964,7 +13261,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/dtor-proc-macro@0.0.6",
       "manifest_file": "native/Cargo.lock",
-      "line": 25,
+      "line": 42,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12977,7 +13274,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/either@1.19.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 26,
+      "line": 43,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "enumn",
+      "version": "0.1.14",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/enumn@0.1.14",
+      "manifest_file": "native/Cargo.lock",
+      "line": 44,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -12990,7 +13300,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/equivalent@1.0.2",
       "manifest_file": "native/Cargo.lock",
-      "line": 27,
+      "line": 45,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13003,7 +13313,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/errno@0.3.14",
       "manifest_file": "native/Cargo.lock",
-      "line": 28,
+      "line": 46,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13016,7 +13326,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/fallible_collections@0.4.9",
       "manifest_file": "native/Cargo.lock",
-      "line": 29,
+      "line": 47,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13029,7 +13339,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/fastrand@2.5.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 30,
+      "line": 48,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13042,7 +13352,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/find-msvc-tools@0.1.15",
       "manifest_file": "native/Cargo.lock",
-      "line": 31,
+      "line": 49,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "foldhash",
+      "version": "0.2.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/foldhash@0.2.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 50,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13055,7 +13378,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/futures@0.3.32",
       "manifest_file": "native/Cargo.lock",
-      "line": 32,
+      "line": 51,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13068,7 +13391,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/futures-channel@0.3.33",
       "manifest_file": "native/Cargo.lock",
-      "line": 33,
+      "line": 52,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13081,7 +13404,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/futures-core@0.3.34",
       "manifest_file": "native/Cargo.lock",
-      "line": 34,
+      "line": 53,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13094,7 +13417,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/futures-executor@0.3.32",
       "manifest_file": "native/Cargo.lock",
-      "line": 35,
+      "line": 54,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13107,7 +13430,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/futures-io@0.3.33",
       "manifest_file": "native/Cargo.lock",
-      "line": 36,
+      "line": 55,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13120,7 +13443,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/futures-macro@0.3.33",
       "manifest_file": "native/Cargo.lock",
-      "line": 37,
+      "line": 56,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13133,7 +13456,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/futures-sink@0.3.33",
       "manifest_file": "native/Cargo.lock",
-      "line": 38,
+      "line": 57,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13146,7 +13469,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/futures-task@0.3.34",
       "manifest_file": "native/Cargo.lock",
-      "line": 39,
+      "line": 58,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13159,7 +13482,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/futures-util@0.3.33",
       "manifest_file": "native/Cargo.lock",
-      "line": 40,
+      "line": 59,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13172,7 +13495,46 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/getrandom@0.4.3",
       "manifest_file": "native/Cargo.lock",
-      "line": 41,
+      "line": 60,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "gimli",
+      "version": "0.34.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/gimli@0.34.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 61,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "glob",
+      "version": "0.3.4",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/glob@0.3.4",
+      "manifest_file": "native/Cargo.lock",
+      "line": 62,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "half",
+      "version": "2.7.1",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/half@2.7.1",
+      "manifest_file": "native/Cargo.lock",
+      "line": 63,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13185,7 +13547,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/hashbrown@0.13.2",
       "manifest_file": "native/Cargo.lock",
-      "line": 42,
+      "line": 64,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.16.1",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/hashbrown@0.16.1",
+      "manifest_file": "native/Cargo.lock",
+      "line": 65,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13198,7 +13573,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/hashbrown@0.17.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 43,
+      "line": 66,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13211,7 +13586,59 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/heck@0.5.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 44,
+      "line": 67,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "hex",
+      "version": "0.4.3",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/hex@0.4.3",
+      "manifest_file": "native/Cargo.lock",
+      "line": 68,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "iana-time-zone",
+      "version": "0.1.65",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/iana-time-zone@0.1.65",
+      "manifest_file": "native/Cargo.lock",
+      "line": 69,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "iana-time-zone-haiku",
+      "version": "0.1.2",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/iana-time-zone-haiku@0.1.2",
+      "manifest_file": "native/Cargo.lock",
+      "line": 70,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "image",
+      "version": "0.25.10",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/image@0.25.10",
+      "manifest_file": "native/Cargo.lock",
+      "line": 71,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13224,7 +13651,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/indexmap@2.14.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 45,
+      "line": 72,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "itertools",
+      "version": "0.14.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/itertools@0.14.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 73,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13237,7 +13677,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/itoa@1.0.18",
       "manifest_file": "native/Cargo.lock",
-      "line": 46,
+      "line": 74,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13250,7 +13690,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/jni@0.22.4",
       "manifest_file": "native/Cargo.lock",
-      "line": 47,
+      "line": 75,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13263,7 +13703,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/jni-macros@0.22.4",
       "manifest_file": "native/Cargo.lock",
-      "line": 48,
+      "line": 76,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13276,7 +13716,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/jni-sys@0.4.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 49,
+      "line": 77,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13289,7 +13729,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/jni-sys-macros@0.4.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 50,
+      "line": 78,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13302,7 +13742,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/jobserver@0.1.35",
       "manifest_file": "native/Cargo.lock",
-      "line": 51,
+      "line": 79,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "js-sys",
+      "version": "0.3.107",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/js-sys@0.3.107",
+      "manifest_file": "native/Cargo.lock",
+      "line": 80,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13315,7 +13768,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/jxl@0.8.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 52,
+      "line": 81,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13328,7 +13781,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/jxl_macros@0.8.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 53,
+      "line": 82,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13341,7 +13794,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/jxl_simd@0.8.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 54,
+      "line": 83,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13354,7 +13807,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/jxl_transforms@0.8.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 55,
+      "line": 84,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "lazy_static",
+      "version": "1.5.1",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/lazy_static@1.5.1",
+      "manifest_file": "native/Cargo.lock",
+      "line": 85,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13367,7 +13833,46 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/libc@0.2.191",
       "manifest_file": "native/Cargo.lock",
-      "line": 56,
+      "line": 86,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "libflate",
+      "version": "2.3.2",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/libflate@2.3.2",
+      "manifest_file": "native/Cargo.lock",
+      "line": 87,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "libflate_lz77",
+      "version": "2.3.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/libflate_lz77@2.3.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 88,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "libloading",
+      "version": "0.8.9",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/libloading@0.8.9",
+      "manifest_file": "native/Cargo.lock",
+      "line": 89,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13380,7 +13885,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/libloading@0.9.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 57,
+      "line": 90,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "libredox",
+      "version": "0.1.25",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/libredox@0.1.25",
+      "manifest_file": "native/Cargo.lock",
+      "line": 91,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13393,7 +13911,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/linux-raw-sys@0.12.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 58,
+      "line": 92,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13406,7 +13924,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/lock_api@0.4.14",
       "manifest_file": "native/Cargo.lock",
-      "line": 59,
+      "line": 93,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13419,7 +13937,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/log@0.4.34",
       "manifest_file": "native/Cargo.lock",
-      "line": 60,
+      "line": 94,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "md5",
+      "version": "0.8.1",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/md5@0.8.1",
+      "manifest_file": "native/Cargo.lock",
+      "line": 95,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13432,7 +13963,46 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/memchr@2.8.3",
       "manifest_file": "native/Cargo.lock",
-      "line": 61,
+      "line": 96,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "memmap2",
+      "version": "0.9.12",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/memmap2@0.9.12",
+      "manifest_file": "native/Cargo.lock",
+      "line": 97,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "miniz_oxide",
+      "version": "0.9.1",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/miniz_oxide@0.9.1",
+      "manifest_file": "native/Cargo.lock",
+      "line": 98,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "moxcms",
+      "version": "0.8.1",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/moxcms@0.8.1",
+      "manifest_file": "native/Cargo.lock",
+      "line": 99,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13445,7 +14015,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/moxcms@0.9.2",
       "manifest_file": "native/Cargo.lock",
-      "line": 62,
+      "line": 100,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13458,7 +14028,33 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/mp4parse@0.17.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 63,
+      "line": 101,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "multiversion",
+      "version": "0.9.2",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/multiversion@0.9.2",
+      "manifest_file": "native/Cargo.lock",
+      "line": 102,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "multiversion-macros",
+      "version": "0.9.2",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/multiversion-macros@0.9.2",
+      "manifest_file": "native/Cargo.lock",
+      "line": 103,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13471,7 +14067,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/napi@3.8.3",
       "manifest_file": "native/Cargo.lock",
-      "line": 64,
+      "line": 104,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13484,7 +14080,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/napi-build@2.3.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 65,
+      "line": 105,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13497,7 +14093,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/napi-derive@3.5.2",
       "manifest_file": "native/Cargo.lock",
-      "line": 66,
+      "line": 106,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13510,7 +14106,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/napi-derive-backend@5.0.2",
       "manifest_file": "native/Cargo.lock",
-      "line": 67,
+      "line": 107,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13523,7 +14119,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/napi-sys@3.2.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 68,
+      "line": 108,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13536,7 +14132,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/nasm-rs@0.3.2",
       "manifest_file": "native/Cargo.lock",
-      "line": 69,
+      "line": 109,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13549,7 +14145,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/native_core@0.1.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 70,
+      "line": 110,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13562,7 +14158,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/native_core_ffi@0.1.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 71,
+      "line": 111,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13575,7 +14171,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/native_core_node@0.1.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 72,
+      "line": 112,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "no_std_io2",
+      "version": "0.9.4",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/no_std_io2@0.9.4",
+      "manifest_file": "native/Cargo.lock",
+      "line": 113,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13588,7 +14197,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/nohash-hasher@0.2.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 73,
+      "line": 114,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "num",
+      "version": "0.4.3",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/num@0.4.3",
+      "manifest_file": "native/Cargo.lock",
+      "line": 115,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13601,7 +14223,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/num-bigint@0.4.8",
       "manifest_file": "native/Cargo.lock",
-      "line": 74,
+      "line": 116,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "num-complex",
+      "version": "0.4.6",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/num-complex@0.4.6",
+      "manifest_file": "native/Cargo.lock",
+      "line": 117,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13614,7 +14249,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/num-derive@0.4.2",
       "manifest_file": "native/Cargo.lock",
-      "line": 75,
+      "line": 118,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13627,7 +14262,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/num-integer@0.1.47",
       "manifest_file": "native/Cargo.lock",
-      "line": 76,
+      "line": 119,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "num-iter",
+      "version": "0.1.46",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/num-iter@0.1.46",
+      "manifest_file": "native/Cargo.lock",
+      "line": 120,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13640,7 +14288,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/num-rational@0.4.2",
       "manifest_file": "native/Cargo.lock",
-      "line": 77,
+      "line": 121,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13653,7 +14301,46 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/num-traits@0.2.19",
       "manifest_file": "native/Cargo.lock",
-      "line": 78,
+      "line": 122,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "num_enum",
+      "version": "0.7.6",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/num_enum@0.7.6",
+      "manifest_file": "native/Cargo.lock",
+      "line": 123,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "num_enum_derive",
+      "version": "0.7.6",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/num_enum_derive@0.7.6",
+      "manifest_file": "native/Cargo.lock",
+      "line": 124,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "object",
+      "version": "0.40.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/object@0.40.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 125,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13666,7 +14353,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/once_cell@1.21.4",
       "manifest_file": "native/Cargo.lock",
-      "line": 79,
+      "line": 126,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "option-ext",
+      "version": "0.2.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/option-ext@0.2.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 127,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13679,7 +14379,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/parking_lot@0.12.5",
       "manifest_file": "native/Cargo.lock",
-      "line": 80,
+      "line": 128,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13692,7 +14392,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/parking_lot_core@0.9.12",
       "manifest_file": "native/Cargo.lock",
-      "line": 81,
+      "line": 129,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13705,7 +14405,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/paste@1.0.15",
       "manifest_file": "native/Cargo.lock",
-      "line": 82,
+      "line": 130,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13716,11 +14416,11 @@
     },
     {
       "name": "pic-scale",
-      "version": "0.7.12",
+      "version": "0.7.14",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/pic-scale@0.7.12",
+      "purl": "pkg:cargo/pic-scale@0.7.14",
       "manifest_file": "native/Cargo.lock",
-      "line": 83,
+      "line": 131,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13733,7 +14433,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/pin-project-lite@0.2.17",
       "manifest_file": "native/Cargo.lock",
-      "line": 84,
+      "line": 132,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13746,7 +14446,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/pkg-config@0.3.34",
       "manifest_file": "native/Cargo.lock",
-      "line": 85,
+      "line": 133,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "proc-macro-crate",
+      "version": "3.5.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/proc-macro-crate@3.5.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 134,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13759,7 +14472,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/proc-macro2@1.0.107",
       "manifest_file": "native/Cargo.lock",
-      "line": 86,
+      "line": 135,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13772,7 +14485,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/pxfm@0.1.30",
       "manifest_file": "native/Cargo.lock",
-      "line": 87,
+      "line": 136,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13785,7 +14498,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/quick_cache@0.7.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 88,
+      "line": 137,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13798,7 +14511,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/quote@1.0.47",
       "manifest_file": "native/Cargo.lock",
-      "line": 89,
+      "line": 138,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13811,7 +14524,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/r-efi@6.0.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 90,
+      "line": 139,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13824,7 +14537,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rav1d@1.1.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 91,
+      "line": 140,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13837,7 +14550,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/raw-cpuid@11.6.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 92,
+      "line": 141,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "rawler",
+      "version": "0.8.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/rawler@0.8.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 142,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13850,7 +14576,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rayon@1.12.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 93,
+      "line": 143,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13863,7 +14589,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rayon-core@1.13.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 94,
+      "line": 144,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13876,7 +14602,33 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/redox_syscall@0.5.18",
       "manifest_file": "native/Cargo.lock",
-      "line": 95,
+      "line": 145,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "redox_users",
+      "version": "0.5.3",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/redox_users@0.5.3",
+      "manifest_file": "native/Cargo.lock",
+      "line": 146,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "rle-decode-fast",
+      "version": "1.0.3",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/rle-decode-fast@1.0.3",
+      "manifest_file": "native/Cargo.lock",
+      "line": 147,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13889,7 +14641,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rs-vips@0.7.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 96,
+      "line": 148,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "rustc-demangle",
+      "version": "0.1.28",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/rustc-demangle@0.1.28",
+      "manifest_file": "native/Cargo.lock",
+      "line": 149,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13902,7 +14667,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustc-hash@2.1.3",
       "manifest_file": "native/Cargo.lock",
-      "line": 97,
+      "line": 150,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13915,7 +14680,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustc_version@0.4.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 98,
+      "line": 151,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13928,7 +14693,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustix@1.1.4",
       "manifest_file": "native/Cargo.lock",
-      "line": 99,
+      "line": 152,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13938,12 +14703,25 @@
       ]
     },
     {
+      "name": "rustversion",
+      "version": "1.0.23",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/rustversion@1.0.23",
+      "manifest_file": "native/Cargo.lock",
+      "line": 153,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "same-file",
       "version": "1.0.6",
       "ecosystem": "cargo",
       "purl": "pkg:cargo/same-file@1.0.6",
       "manifest_file": "native/Cargo.lock",
-      "line": 100,
+      "line": 154,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13956,7 +14734,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/scopeguard@1.2.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 101,
+      "line": 155,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13969,7 +14747,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/semver@1.0.28",
       "manifest_file": "native/Cargo.lock",
-      "line": 102,
+      "line": 156,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13982,7 +14760,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde@1.0.229",
       "manifest_file": "native/Cargo.lock",
-      "line": 103,
+      "line": 157,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -13995,7 +14773,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_core@1.0.229",
       "manifest_file": "native/Cargo.lock",
-      "line": 104,
+      "line": 158,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14008,7 +14786,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_derive@1.0.229",
       "manifest_file": "native/Cargo.lock",
-      "line": 105,
+      "line": 159,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14021,7 +14799,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json@1.0.151",
       "manifest_file": "native/Cargo.lock",
-      "line": 106,
+      "line": 160,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "serde_spanned",
+      "version": "0.6.9",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/serde_spanned@0.6.9",
+      "manifest_file": "native/Cargo.lock",
+      "line": 161,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14034,7 +14825,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_spanned@1.1.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 107,
+      "line": 162,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14047,7 +14838,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/shlex@2.0.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 108,
+      "line": 163,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14060,7 +14851,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/simd_cesu8@1.2.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 109,
+      "line": 164,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14073,7 +14864,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/simdutf8@0.1.5",
       "manifest_file": "native/Cargo.lock",
-      "line": 110,
+      "line": 165,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14086,7 +14877,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/slab@0.4.12",
       "manifest_file": "native/Cargo.lock",
-      "line": 111,
+      "line": 166,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14099,7 +14890,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/smallvec@1.16.4",
       "manifest_file": "native/Cargo.lock",
-      "line": 112,
+      "line": 167,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14112,7 +14903,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/static_assertions@1.1.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 113,
+      "line": 168,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14125,7 +14916,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/strum@0.27.2",
       "manifest_file": "native/Cargo.lock",
-      "line": 114,
+      "line": 169,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14138,7 +14929,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/strum_macros@0.27.2",
       "manifest_file": "native/Cargo.lock",
-      "line": 115,
+      "line": 170,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14151,7 +14942,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/syn@2.0.119",
       "manifest_file": "native/Cargo.lock",
-      "line": 116,
+      "line": 171,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14164,7 +14955,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/syn@3.0.4",
       "manifest_file": "native/Cargo.lock",
-      "line": 117,
+      "line": 172,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14177,7 +14968,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tempfile@3.27.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 118,
+      "line": 173,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14190,7 +14981,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror@2.0.20",
       "manifest_file": "native/Cargo.lock",
-      "line": 119,
+      "line": 174,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14203,7 +14994,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror-impl@2.0.20",
       "manifest_file": "native/Cargo.lock",
-      "line": 120,
+      "line": 175,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14216,7 +15007,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/to_method@1.1.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 121,
+      "line": 176,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "toml",
+      "version": "0.8.23",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/toml@0.8.23",
+      "manifest_file": "native/Cargo.lock",
+      "line": 177,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14229,7 +15033,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/toml@0.9.12+spec-1.1.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 122,
+      "line": 178,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "toml_datetime",
+      "version": "0.6.11",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/toml_datetime@0.6.11",
+      "manifest_file": "native/Cargo.lock",
+      "line": 179,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14242,7 +15059,46 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/toml_datetime@0.7.5+spec-1.1.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 123,
+      "line": 180,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "toml_datetime",
+      "version": "1.1.3+spec-1.1.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/toml_datetime@1.1.3+spec-1.1.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 181,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "toml_edit",
+      "version": "0.22.27",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/toml_edit@0.22.27",
+      "manifest_file": "native/Cargo.lock",
+      "line": 182,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "toml_edit",
+      "version": "0.25.15+spec-1.1.0",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/toml_edit@0.25.15+spec-1.1.0",
+      "manifest_file": "native/Cargo.lock",
+      "line": 183,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14255,7 +15111,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/toml_parser@1.1.3+spec-1.1.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 124,
+      "line": 184,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "toml_write",
+      "version": "0.1.2",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/toml_write@0.1.2",
+      "manifest_file": "native/Cargo.lock",
+      "line": 185,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14268,7 +15137,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/toml_writer@1.1.2+spec-1.1.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 125,
+      "line": 186,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14281,7 +15150,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/unicode-ident@1.0.24",
       "manifest_file": "native/Cargo.lock",
-      "line": 126,
+      "line": 187,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14294,7 +15163,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/unicode-segmentation@1.13.3",
       "manifest_file": "native/Cargo.lock",
-      "line": 127,
+      "line": 188,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "uuid",
+      "version": "1.29.3",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/uuid@1.29.3",
+      "manifest_file": "native/Cargo.lock",
+      "line": 189,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14307,7 +15189,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/version_check@0.9.5",
       "manifest_file": "native/Cargo.lock",
-      "line": 128,
+      "line": 190,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14320,7 +15202,72 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/walkdir@2.5.0",
       "manifest_file": "native/Cargo.lock",
-      "line": 129,
+      "line": 191,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "wasm-bindgen",
+      "version": "0.2.130",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/wasm-bindgen@0.2.130",
+      "manifest_file": "native/Cargo.lock",
+      "line": 192,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "wasm-bindgen-macro",
+      "version": "0.2.130",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/wasm-bindgen-macro@0.2.130",
+      "manifest_file": "native/Cargo.lock",
+      "line": 193,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "wasm-bindgen-macro-support",
+      "version": "0.2.130",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/wasm-bindgen-macro-support@0.2.130",
+      "manifest_file": "native/Cargo.lock",
+      "line": 194,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "wasm-bindgen-shared",
+      "version": "0.2.130",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/wasm-bindgen-shared@0.2.130",
+      "manifest_file": "native/Cargo.lock",
+      "line": 195,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "weezl",
+      "version": "0.1.12",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/weezl@0.1.12",
+      "manifest_file": "native/Cargo.lock",
+      "line": 196,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14333,7 +15280,46 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/winapi-util@0.1.11",
       "manifest_file": "native/Cargo.lock",
-      "line": 130,
+      "line": 197,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "windows-core",
+      "version": "0.62.2",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/windows-core@0.62.2",
+      "manifest_file": "native/Cargo.lock",
+      "line": 198,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "windows-implement",
+      "version": "0.60.2",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/windows-implement@0.60.2",
+      "manifest_file": "native/Cargo.lock",
+      "line": 199,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "windows-interface",
+      "version": "0.59.3",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/windows-interface@0.59.3",
+      "manifest_file": "native/Cargo.lock",
+      "line": 200,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14346,7 +15332,33 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-link@0.2.1",
       "manifest_file": "native/Cargo.lock",
-      "line": 131,
+      "line": 201,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "windows-result",
+      "version": "0.4.1",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/windows-result@0.4.1",
+      "manifest_file": "native/Cargo.lock",
+      "line": 202,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "windows-strings",
+      "version": "0.5.1",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/windows-strings@0.5.1",
+      "manifest_file": "native/Cargo.lock",
+      "line": 203,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14359,7 +15371,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-sys@0.61.2",
       "manifest_file": "native/Cargo.lock",
-      "line": 132,
+      "line": 204,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14372,7 +15384,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/winnow@0.7.15",
       "manifest_file": "native/Cargo.lock",
-      "line": 133,
+      "line": 205,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14385,7 +15397,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/winnow@1.0.4",
       "manifest_file": "native/Cargo.lock",
-      "line": 134,
+      "line": 206,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14394,11 +15406,11 @@
     },
     {
       "name": "yuv",
-      "version": "0.8.20",
+      "version": "0.8.21",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/yuv@0.8.20",
+      "purl": "pkg:cargo/yuv@0.8.21",
       "manifest_file": "native/Cargo.lock",
-      "line": 135,
+      "line": 207,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14411,7 +15423,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zerocopy@0.7.35",
       "manifest_file": "native/Cargo.lock",
-      "line": 136,
+      "line": 208,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14424,7 +15436,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zerocopy@0.8.63",
       "manifest_file": "native/Cargo.lock",
-      "line": 137,
+      "line": 209,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14437,7 +15449,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zerocopy-derive@0.7.35",
       "manifest_file": "native/Cargo.lock",
-      "line": 138,
+      "line": 210,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14450,7 +15462,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zerocopy-derive@0.8.63",
       "manifest_file": "native/Cargo.lock",
-      "line": 139,
+      "line": 211,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14463,7 +15475,33 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zmij@1.0.23",
       "manifest_file": "native/Cargo.lock",
-      "line": 140,
+      "line": 212,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "zune-core",
+      "version": "0.5.4",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/zune-core@0.5.4",
+      "manifest_file": "native/Cargo.lock",
+      "line": 213,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "zune-jpeg",
+      "version": "0.5.15",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/zune-jpeg@0.5.15",
+      "manifest_file": "native/Cargo.lock",
+      "line": 214,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14632,7 +15670,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/codecs",
       "manifest_file": "native/crates/native_core/Cargo.toml",
-      "line": 26,
+      "line": 27,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14645,7 +15683,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/moxcms",
       "manifest_file": "native/crates/native_core/Cargo.toml",
-      "line": 27,
+      "line": 28,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14658,7 +15696,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/napi",
       "manifest_file": "native/crates/native_core/Cargo.toml",
-      "line": 28,
+      "line": 29,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14671,7 +15709,20 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/napi-derive",
       "manifest_file": "native/crates/native_core/Cargo.toml",
-      "line": 29,
+      "line": 30,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "rawler",
+      "version": "",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/rawler",
+      "manifest_file": "native/crates/native_core/Cargo.toml",
+      "line": 31,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14684,7 +15735,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rs-vips",
       "manifest_file": "native/crates/native_core/Cargo.toml",
-      "line": 30,
+      "line": 32,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14901,9 +15952,9 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/node@26.6.6",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "manifest_file": "packages/cli/package.json",
       "line": 27,
       "is_direct": true,
@@ -15387,9 +16438,9 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/node@26.6.6",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "manifest_file": "packages/plugin-sdk/package.json",
       "line": 34,
       "is_direct": true,
@@ -15415,9 +16466,9 @@
     },
     {
       "name": "tsc-alias",
-      "version": "1.9.10",
+      "version": "1.9.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/tsc-alias@1.9.10",
+      "purl": "pkg:npm/tsc-alias@1.9.11",
       "manifest_file": "packages/plugin-sdk/package.json",
       "line": 36,
       "is_direct": true,
@@ -15493,9 +16544,9 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/node@26.6.6",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "manifest_file": "packages/scripts/package.json",
       "line": 31,
       "is_direct": true,
@@ -15564,9 +16615,9 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/node@26.6.6",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "manifest_file": "packages/sdk/package.json",
       "line": 27,
       "is_direct": true,
@@ -15603,9 +16654,9 @@
     },
     {
       "name": "@futo-org/backups-orchestrator-api",
-      "version": "1.18.1",
+      "version": "1.34.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40futo-org/backups-orchestrator-api@1.18.1",
+      "purl": "pkg:npm/%40futo-org/backups-orchestrator-api@1.34.1",
       "manifest_file": "server/package.json",
       "line": 43,
       "is_direct": true,
@@ -16786,9 +17837,9 @@
     },
     {
       "name": "@types/body-parser",
-      "version": "1.19.6",
+      "version": "2.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/body-parser@1.19.6",
+      "purl": "pkg:npm/%40types/body-parser@2.0.0",
       "manifest_file": "server/package.json",
       "line": 132,
       "is_direct": true,
@@ -16916,9 +17967,9 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/node@26.6.6",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "manifest_file": "server/package.json",
       "line": 142,
       "is_direct": true,
@@ -17280,9 +18331,9 @@
     },
     {
       "name": "@futo-org/backups-orchestrator-ui",
-      "version": "1.18.1",
+      "version": "1.34.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40futo-org/backups-orchestrator-ui@1.18.1",
+      "purl": "pkg:npm/%40futo-org/backups-orchestrator-ui@1.34.1",
       "manifest_file": "web/package.json",
       "line": 36,
       "is_direct": true,
@@ -17475,9 +18526,9 @@
     },
     {
       "name": "@zoom-image/core",
-      "version": "0.43.0",
+      "version": "0.43.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40zoom-image/core@0.43.0",
+      "purl": "pkg:npm/%40zoom-image/core@0.43.1",
       "manifest_file": "web/package.json",
       "line": 51,
       "is_direct": true,
@@ -17996,9 +19047,9 @@
     },
     {
       "name": "@sveltejs/vite-plugin-svelte",
-      "version": "7.3.1",
+      "version": "7.3.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sveltejs/vite-plugin-svelte@7.3.1",
+      "purl": "pkg:npm/%40sveltejs/vite-plugin-svelte@7.3.2",
       "manifest_file": "web/package.json",
       "line": 92,
       "is_direct": true,
@@ -18087,9 +19138,9 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/node@26.6.6",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "manifest_file": "web/package.json",
       "line": 99,
       "is_direct": true,
@@ -18126,9 +19177,9 @@
     },
     {
       "name": "@vitest/browser-playwright",
-      "version": "5.1.1",
+      "version": "5.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitest/browser-playwright@5.1.1",
+      "purl": "pkg:npm/%40vitest/browser-playwright@5.1.2",
       "manifest_file": "web/package.json",
       "line": 102,
       "is_direct": true,
@@ -18360,9 +19411,9 @@
     },
     {
       "name": "svelte",
-      "version": "5.58.0",
+      "version": "5.59.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/svelte@5.58.0",
+      "purl": "pkg:npm/svelte@5.59.2",
       "manifest_file": "web/package.json",
       "line": 120,
       "is_direct": true,
@@ -18425,9 +19476,9 @@
     },
     {
       "name": "typescript-eslint",
-      "version": "8.73.0",
+      "version": "8.74.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/typescript-eslint@8.73.0",
+      "purl": "pkg:npm/typescript-eslint@8.74.0",
       "manifest_file": "web/package.json",
       "line": 125,
       "is_direct": true,
@@ -19175,17 +20226,394 @@
       "line": 50
     },
     {
-      "id": "GHSA-mf5v-w3w3-f6cg",
-      "package": "opentelemetry-api",
-      "purl": "pkg:pypi/opentelemetry-api@1.45.1",
-      "installed_version": "1.45.1",
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "machine-learning/uv.lock",
-      "line": 1750
+      "line": 487
+    },
+    {
+      "id": "GHSA-386w-3w6q-9c53",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-57mc-wxv7-332q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-69rv-9gxw-r2jh",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-gqj6-5294-r46r",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-gvhc-qmqx-22pq",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-jcf5-mpj4-xfg8",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
+      "package": "filelock",
+      "purl": "pkg:pypi/filelock@4.2.1",
+      "installed_version": "4.2.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "machine-learning/uv.lock",
+      "line": 487
     },
     {
       "id": "GHSA-h35f-9h28-mq5c",
@@ -19253,6 +20681,19 @@
       "line": 2932
     },
     {
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "purl": "pkg:cargo/chrono@0.4.45",
+      "installed_version": "0.4.45",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "native/Cargo.lock",
+      "line": 26
+    },
+    {
       "id": "RUSTSEC-2024-0436",
       "package": "paste",
       "purl": "pkg:cargo/paste@1.0.15",
@@ -19263,7 +20704,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "native/Cargo.lock",
-      "line": 82
+      "line": 130
     },
     {
       "id": "RUSTSEC-2026-0486",
@@ -19276,7 +20717,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "native/Cargo.lock",
-      "line": 99
+      "line": 152
     },
     {
       "id": "GHSA-4w7w-66w2-5vf9",
@@ -20371,8 +21812,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 297,
-      "end_line": 297,
+      "start_line": 295,
+      "end_line": 295,
       "redacted_snippet": "\"oauth_account_management_url_description\": \"ユーザー***REDACTED***\",",
       "entropy": 4.8795,
       "message": "High-entropy credential candidate (H=4.88 > 4.5) detected."
@@ -20382,8 +21823,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 301,
-      "end_line": 301,
+      "start_line": 299,
+      "end_line": 299,
       "redacted_snippet": "\"oauth_auto_launch_description\": \"ログイン***REDACTED***\",",
       "entropy": 4.7026,
       "message": "High-entropy credential candidate (H=4.70 > 4.5) detected."
@@ -20393,8 +21834,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 303,
-      "end_line": 303,
+      "start_line": 301,
+      "end_line": 301,
       "redacted_snippet": "\"oauth_auto_register_description\": \"OAut***REDACTED***\",",
       "entropy": 4.8402,
       "message": "High-entropy credential candidate (H=4.84 > 4.5) detected."
@@ -20404,8 +21845,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 307,
-      "end_line": 307,
+      "start_line": 305,
+      "end_line": 305,
       "redacted_snippet": "\"oauth_end_session_url_description\": \"ログアウ***REDACTED***\",",
       "entropy": 4.6645,
       "message": "High-entropy credential candidate (H=4.66 > 4.5) detected."
@@ -20415,8 +21856,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 313,
-      "end_line": 313,
+      "start_line": 311,
+      "end_line": 311,
       "redacted_snippet": "\"oauth_role_claim_description\": \"このクレ***REDACTED***\",",
       "entropy": 5.4574,
       "message": "High-entropy credential candidate (H=5.46 > 4.5) detected."
@@ -20426,8 +21867,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 316,
-      "end_line": 316,
+      "start_line": 314,
+      "end_line": 314,
       "redacted_snippet": "\"oauth_settings_more_details\": \"この機能***REDACTED***\",",
       "entropy": 4.9637,
       "message": "High-entropy credential candidate (H=4.96 > 4.5) detected."
@@ -20437,8 +21878,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 318,
-      "end_line": 318,
+      "start_line": 316,
+      "end_line": 316,
       "redacted_snippet": "\"oauth_storage_label_claim_description\": \"ユーザー***REDACTED***\",",
       "entropy": 4.5947,
       "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."
@@ -20448,8 +21889,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 320,
-      "end_line": 320,
+      "start_line": 318,
+      "end_line": 318,
       "redacted_snippet": "\"oauth_storage_quota_claim_description\": \"ユーザー***REDACTED***\",",
       "entropy": 4.6506,
       "message": "High-entropy credential candidate (H=4.65 > 4.5) detected."
@@ -20459,8 +21900,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 322,
-      "end_line": 322,
+      "start_line": 320,
+      "end_line": 320,
       "redacted_snippet": "\"oauth_storage_quota_default_description\": \"クレーム***REDACTED***\",",
       "entropy": 5.1719,
       "message": "High-entropy credential candidate (H=5.17 > 4.5) detected."
@@ -20470,8 +21911,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 439,
-      "end_line": 439,
+      "start_line": 437,
+      "end_line": 437,
       "redacted_snippet": "\"transcoding_max_keyframe_interval_description\": \"キーフレ***REDACTED***\"0\\\" に設定すると、この値が自動的に設定されます。\",",
       "entropy": 5.4252,
       "message": "High-entropy credential candidate (H=5.43 > 4.5) detected."
@@ -20481,8 +21922,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 480,
-      "end_line": 480,
+      "start_line": 478,
+      "end_line": 478,
       "redacted_snippet": "\"unlink_all_oauth_accounts_description\": \"新しいプ***REDACTED***\",",
       "entropy": 5.1807,
       "message": "High-entropy credential candidate (H=5.18 > 4.5) detected."
@@ -20492,8 +21933,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 491,
-      "end_line": 491,
+      "start_line": 489,
+      "end_line": 489,
       "redacted_snippet": "\"user_password_reset_description\": \"ユーザー***REDACTED***\",",
       "entropy": 5.1357,
       "message": "High-entropy credential candidate (H=5.14 > 4.5) detected."
@@ -20503,8 +21944,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 715,
-      "end_line": 715,
+      "start_line": 713,
+      "end_line": 713,
       "redacted_snippet": "\"change_password_form_log_out_description\": \"他のすべ***REDACTED***\",",
       "entropy": 4.5661,
       "message": "High-entropy credential candidate (H=4.57 > 4.5) detected."
@@ -20514,8 +21955,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 982,
-      "end_line": 982,
+      "start_line": 980,
+      "end_line": 980,
       "redacted_snippet": "\"enable_biometric_auth_description\": \"生体認証***REDACTED***\",",
       "entropy": 4.789,
       "message": "High-entropy credential candidate (H=4.79 > 4.5) detected."
@@ -20525,8 +21966,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 1360,
-      "end_line": 1360,
+      "start_line": 1356,
+      "end_line": 1356,
       "redacted_snippet": "\"login_form_failed_get_oauth_server_config\": \"OAut***REDACTED***\",",
       "entropy": 4.8791,
       "message": "High-entropy credential candidate (H=4.88 > 4.5) detected."
@@ -20536,8 +21977,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 1850,
-      "end_line": 1850,
+      "start_line": 1846,
+      "end_line": 1846,
       "redacted_snippet": "\"reset_pin_code_with_password\": \"PINコ***REDACTED***\",",
       "entropy": 4.5931,
       "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."
@@ -20547,8 +21988,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/ja.json",
-      "start_line": 2079,
-      "end_line": 2079,
+      "start_line": 2074,
+      "end_line": 2074,
       "redacted_snippet": "\"sharing_enter_password\": \"このペー***REDACTED***\",",
       "entropy": 4.6067,
       "message": "High-entropy credential candidate (H=4.61 > 4.5) detected."
@@ -20558,8 +21999,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 286,
-      "end_line": 286,
+      "start_line": 285,
+      "end_line": 285,
       "redacted_snippet": "\"notification_email_password_description\": \"รหัส***REDACTED***\",",
       "entropy": 4.5382,
       "message": "High-entropy credential candidate (H=4.54 > 4.5) detected."
@@ -20569,8 +22010,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 319,
-      "end_line": 319,
+      "start_line": 317,
+      "end_line": 317,
       "redacted_snippet": "\"oauth_storage_label_claim\": \"สิทธ***REDACTED***\",",
       "entropy": 4.524,
       "message": "High-entropy credential candidate (H=4.52 > 4.5) detected."
@@ -20580,8 +22021,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 320,
-      "end_line": 320,
+      "start_line": 318,
+      "end_line": 318,
       "redacted_snippet": "\"oauth_storage_label_claim_description\": \"ตั้ง***REDACTED***\",",
       "entropy": 4.7484,
       "message": "High-entropy credential candidate (H=4.75 > 4.5) detected."
@@ -20591,8 +22032,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 321,
-      "end_line": 321,
+      "start_line": 319,
+      "end_line": 319,
       "redacted_snippet": "\"oauth_storage_quota_claim\": \"สิทธ***REDACTED***\",",
       "entropy": 4.7019,
       "message": "High-entropy credential candidate (H=4.70 > 4.5) detected."
@@ -20602,8 +22043,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 322,
-      "end_line": 322,
+      "start_line": 320,
+      "end_line": 320,
       "redacted_snippet": "\"oauth_storage_quota_claim_description\": \"ตั้ง***REDACTED***\",",
       "entropy": 4.7772,
       "message": "High-entropy credential candidate (H=4.78 > 4.5) detected."
@@ -20613,8 +22054,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 346,
-      "end_line": 346,
+      "start_line": 344,
+      "end_line": 344,
       "redacted_snippet": "\"require_password_change_on_login\": \"บังค***REDACTED***\",",
       "entropy": 4.5236,
       "message": "High-entropy credential candidate (H=4.52 > 4.5) detected."
@@ -20624,8 +22065,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 483,
-      "end_line": 483,
+      "start_line": 481,
+      "end_line": 481,
       "redacted_snippet": "\"user_password_reset_description\": \"รหัส***REDACTED***\",",
       "entropy": 4.7669,
       "message": "High-entropy credential candidate (H=4.77 > 4.5) detected."
@@ -20635,8 +22076,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 665,
-      "end_line": 665,
+      "start_line": 663,
+      "end_line": 663,
       "redacted_snippet": "\"biometric_auth_enabled\": \"การพ***REDACTED***\",",
       "entropy": 4.6139,
       "message": "High-entropy credential candidate (H=4.61 > 4.5) detected."
@@ -20646,8 +22087,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 706,
-      "end_line": 706,
+      "start_line": 704,
+      "end_line": 704,
       "redacted_snippet": "\"change_password_form_log_out_description\": \"แนะน***REDACTED***\",",
       "entropy": 4.5153,
       "message": "High-entropy credential candidate (H=4.52 > 4.5) detected."
@@ -20657,8 +22098,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 875,
-      "end_line": 875,
+      "start_line": 873,
+      "end_line": 873,
       "redacted_snippet": "\"delete_passkey_prompt\": \"คุณต***REDACTED***\",",
       "entropy": 4.5069,
       "message": "High-entropy credential candidate (H=4.51 > 4.5) detected."
@@ -20668,8 +22109,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 1758,
-      "end_line": 1758,
+      "start_line": 1753,
+      "end_line": 1753,
       "redacted_snippet": "\"purchase_remove_product_key_prompt\": \"คุณแ***REDACTED***\",",
       "entropy": 4.7841,
       "message": "High-entropy credential candidate (H=4.78 > 4.5) detected."
@@ -20679,8 +22120,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 1760,
-      "end_line": 1760,
+      "start_line": 1755,
+      "end_line": 1755,
       "redacted_snippet": "\"purchase_remove_server_product_key_prompt\": \"คุณแ***REDACTED***\",",
       "entropy": 4.8567,
       "message": "High-entropy credential candidate (H=4.86 > 4.5) detected."
@@ -20690,8 +22131,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/th.json",
-      "start_line": 2050,
-      "end_line": 2050,
+      "start_line": 2044,
+      "end_line": 2044,
       "redacted_snippet": "\"shared_link_password_description\": \"ต้อง***REDACTED***\",",
       "entropy": 4.5945,
       "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."
@@ -20701,8 +22142,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/yue_Hant.json",
-      "start_line": 327,
-      "end_line": 327,
+      "start_line": 337,
+      "end_line": 337,
       "redacted_snippet": "\"passkey_additional_domains_description\": \"新增受信***REDACTED***\",",
       "entropy": 5.0768,
       "message": "High-entropy credential candidate (H=5.08 > 4.5) detected."
@@ -20712,8 +22153,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/yue_Hant.json",
-      "start_line": 491,
-      "end_line": 491,
+      "start_line": 501,
+      "end_line": 501,
       "redacted_snippet": "\"user_password_reset_description\": \"請將臨時***REDACTED***\",",
       "entropy": 4.8522,
       "message": "High-entropy credential candidate (H=4.85 > 4.5) detected."
@@ -20723,8 +22164,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/yue_Hant.json",
-      "start_line": 572,
-      "end_line": 572,
+      "start_line": 582,
+      "end_line": 582,
       "redacted_snippet": "\"api_key_description\": \"呢個密匙***REDACTED***\",",
       "entropy": 4.5216,
       "message": "High-entropy credential candidate (H=4.52 > 4.5) detected."
@@ -20734,8 +22175,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/yue_Hant.json",
-      "start_line": 711,
-      "end_line": 711,
+      "start_line": 721,
+      "end_line": 721,
       "redacted_snippet": "\"change_password_description\": \"呢個一喺***REDACTED***\",",
       "entropy": 4.6826,
       "message": "High-entropy credential candidate (H=4.68 > 4.5) detected."
@@ -20745,8 +22186,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hans.json",
-      "start_line": 303,
-      "end_line": 303,
+      "start_line": 307,
+      "end_line": 307,
       "redacted_snippet": "\"oauth_account_management_url_description\": \"外部身份***REDACTED***\",",
       "entropy": 4.6808,
       "message": "High-entropy credential candidate (H=4.68 > 4.5) detected."
@@ -20756,8 +22197,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hans.json",
-      "start_line": 305,
-      "end_line": 305,
+      "start_line": 309,
+      "end_line": 309,
       "redacted_snippet": "\"oauth_allow_insecure_requests_description\": \"警告：这***REDACTED***\",",
       "entropy": 5.0473,
       "message": "High-entropy credential candidate (H=5.05 > 4.5) detected."
@@ -20767,8 +22208,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hans.json",
-      "start_line": 319,
-      "end_line": 319,
+      "start_line": 323,
+      "end_line": 323,
       "redacted_snippet": "\"oauth_role_claim_description\": \"根据此声***REDACTED***\",",
       "entropy": 5.2065,
       "message": "High-entropy credential candidate (H=5.21 > 4.5) detected."
@@ -20778,8 +22219,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hans.json",
-      "start_line": 322,
-      "end_line": 322,
+      "start_line": 326,
+      "end_line": 326,
       "redacted_snippet": "\"oauth_settings_more_details\": \"有关此功***REDACTED***\",",
       "entropy": 4.5625,
       "message": "High-entropy credential candidate (H=4.56 > 4.5) detected."
@@ -20789,8 +22230,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hans.json",
-      "start_line": 333,
-      "end_line": 333,
+      "start_line": 337,
+      "end_line": 337,
       "redacted_snippet": "\"passkey_additional_domains_description\": \"追加受信***REDACTED***\",",
       "entropy": 4.9903,
       "message": "High-entropy credential candidate (H=4.99 > 4.5) detected."
@@ -20800,8 +22241,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hans.json",
-      "start_line": 497,
-      "end_line": 497,
+      "start_line": 501,
+      "end_line": 501,
       "redacted_snippet": "\"user_password_reset_description\": \"请将临时***REDACTED***\",",
       "entropy": 4.6511,
       "message": "High-entropy credential candidate (H=4.65 > 4.5) detected."
@@ -20811,8 +22252,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hans.json",
-      "start_line": 578,
-      "end_line": 578,
+      "start_line": 582,
+      "end_line": 582,
       "redacted_snippet": "\"api_key_description\": \"该应用密***REDACTED***\",",
       "entropy": 4.6235,
       "message": "High-entropy credential candidate (H=4.62 > 4.5) detected."
@@ -20822,8 +22263,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hans.json",
-      "start_line": 717,
-      "end_line": 717,
+      "start_line": 721,
+      "end_line": 721,
       "redacted_snippet": "\"change_password_description\": \"这是您首***REDACTED***\",",
       "entropy": 4.75,
       "message": "High-entropy credential candidate (H=4.75 > 4.5) detected."
@@ -20833,8 +22274,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hant.json",
-      "start_line": 297,
-      "end_line": 297,
+      "start_line": 295,
+      "end_line": 295,
       "redacted_snippet": "\"oauth_account_management_url_description\": \"使用者可***REDACTED***\",",
       "entropy": 4.5466,
       "message": "High-entropy credential candidate (H=4.55 > 4.5) detected."
@@ -20844,8 +22285,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hant.json",
-      "start_line": 491,
-      "end_line": 491,
+      "start_line": 489,
+      "end_line": 489,
       "redacted_snippet": "\"user_password_reset_description\": \"請將臨時***REDACTED***\",",
       "entropy": 4.8125,
       "message": "High-entropy credential candidate (H=4.81 > 4.5) detected."
@@ -20855,8 +22296,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hant.json",
-      "start_line": 711,
-      "end_line": 711,
+      "start_line": 709,
+      "end_line": 709,
       "redacted_snippet": "\"change_password_description\": \"這是您首***REDACTED***\",",
       "entropy": 4.6808,
       "message": "High-entropy credential candidate (H=4.68 > 4.5) detected."
@@ -20866,8 +22307,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "i18n/zh_Hant.json",
-      "start_line": 1875,
-      "end_line": 1875,
+      "start_line": 1871,
+      "end_line": 1871,
       "redacted_snippet": "\"rotate_api_key_prompt\": \"您確定要***REDACTED***\",",
       "entropy": 4.5466,
       "message": "High-entropy credential candidate (H=4.55 > 4.5) detected."
@@ -20939,7 +22380,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (86.52) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (86.35) exceeds policy threshold (15.0).",
       "source_component": "web/test/common/data.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -21245,21 +22686,7 @@
     {
       "source": "e2e",
       "source_type": "code_module",
-      "target": "machine-learning/Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "e2e",
-      "source_type": "code_module",
       "target": "packages/e2e-auth-server/Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "e2e",
-      "source_type": "code_module",
-      "target": "server/Dockerfile.dev",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },

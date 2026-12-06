@@ -6,47 +6,47 @@ description: Arc42 and Pipeline report for PostHog/ai-plugin
 # Repository Architecture Analysis: PostHog/ai-plugin
 
 ## Metadata
-- **SHA**: `242899208cc5409c1b1d6014f678d9fd6670a541`
+- **SHA**: `49fd320f1a32c2d80593f50c7fe83197318261cd`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.89
-- **avg_cyclomatic_complexity**: 2.97
+- **avg_cognitive_complexity**: 2.75
+- **avg_cyclomatic_complexity**: 2.92
 - **component_count**: 0
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 68.04
-- **file_complexities**: 16 entry(ies)
-- **files_analyzed**: 16
+- **duplication_pct**: 66.26
+- **file_complexities**: 17 entry(ies)
+- **files_analyzed**: 17
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 3938
+- **loc**: 4108
 - **max_cognitive_complexity**: 57
 - **max_cyclomatic_complexity**: 30
-- **sloc**: 3205
+- **sloc**: 3332
 - **test_file_count**: 8
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `C` (71.80/100)
 - **Technical Debt Score**: 28.20
-- **Estimated Remediation Effort**: 31.16h
+- **Estimated Remediation Effort**: 30.80h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 52.50 | 0.20 | avg_cc=2.97, max_cc=30, duplication=68.04%, dead_code=0 |
+| Code Quality | `F` | 52.50 | 0.20 | avg_cc=2.92, max_cc=30, duplication=66.26%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
-| Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=2.89, max_cognitive=57, fitness_violations=3, oversized_files=1 |
+| Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=2.75, max_cognitive=57, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `A` | 90.00 | 0.15 | workflows=2, operational_antipatterns=4, parallel_branches=True |
 | Security | `B` | 80.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (68.04) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (66.26) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (57.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (30.0) exceeds policy threshold (20.0).
 

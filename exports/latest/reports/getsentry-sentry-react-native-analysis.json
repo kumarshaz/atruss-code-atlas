@@ -1,19 +1,19 @@
 {
   "repository": "getsentry/sentry-react-native",
-  "sha": "b1f97eefa37b2c5a40bb38956c1bab624c810944",
+  "sha": "6de848e5cb8db7af256861b35b1ec0b4408d2588",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 605,
-    "loc": 103354,
-    "sloc": 79396,
+    "files_analyzed": 614,
+    "loc": 105779,
+    "sloc": 81413,
     "component_count": 133,
-    "avg_cyclomatic_complexity": 2.7,
+    "avg_cyclomatic_complexity": 2.76,
     "max_cyclomatic_complexity": 96,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.73,
+    "avg_cognitive_complexity": 1.87,
     "max_cognitive_complexity": 206,
-    "duplication_pct": 83.62,
-    "dead_code_count": 22,
+    "duplication_pct": 83.2,
+    "dead_code_count": 26,
     "dead_code_symbols": [
       {
         "name": "History",
@@ -64,6 +64,26 @@
         "name": "RNSentryCompositeOptionsConfiguration",
         "file": "packages/core/android/src/main/java/io/sentry/react/RNSentryCompositeOptionsConfiguration.java",
         "line": 8
+      },
+      {
+        "name": "RNSentryHermesSampler",
+        "file": "packages/core/android/src/main/java/io/sentry/react/RNSentryHermesSampler.java",
+        "line": 28
+      },
+      {
+        "name": "setProfiler",
+        "file": "packages/core/android/src/main/java/io/sentry/react/RNSentryHermesSampler.java",
+        "line": 242
+      },
+      {
+        "name": "RNSentryJSHangTracker",
+        "file": "packages/core/android/src/main/java/io/sentry/react/RNSentryJSHangTracker.java",
+        "line": 33
+      },
+      {
+        "name": "isRunning",
+        "file": "packages/core/android/src/main/java/io/sentry/react/RNSentryJSHangTracker.java",
+        "line": 113
       },
       {
         "name": "RNSentryJsonConverter",
@@ -129,9 +149,9 @@
     "file_complexities": [
       {
         "file": "packages/core/android/src/main/java/io/sentry/react/RNSentryModuleImpl.java",
-        "loc": 1718,
-        "cyclomatic": 203,
-        "cognitive": 274
+        "loc": 1784,
+        "cyclomatic": 214,
+        "cognitive": 284
       },
       {
         "file": "packages/core/src/js/tracing/integrations/appStart.ts",
@@ -164,6 +184,12 @@
         "cognitive": 148
       },
       {
+        "file": "packages/core/scripts/sentry-cli-env.js",
+        "loc": 359,
+        "cyclomatic": 93,
+        "cognitive": 107
+      },
+      {
         "file": "packages/core/src/js/replay/mobilereplay.ts",
         "loc": 797,
         "cyclomatic": 60,
@@ -186,6 +212,12 @@
         "loc": 392,
         "cyclomatic": 72,
         "cognitive": 88
+      },
+      {
+        "file": "packages/expo-upload-sourcemaps/cli.js",
+        "loc": 422,
+        "cyclomatic": 80,
+        "cognitive": 87
       },
       {
         "file": "packages/core/src/js/touchevents.tsx",
@@ -260,22 +292,10 @@
         "cognitive": 56
       },
       {
-        "file": "packages/expo-upload-sourcemaps/cli.js",
-        "loc": 343,
-        "cyclomatic": 66,
-        "cognitive": 55
-      },
-      {
-        "file": "packages/core/src/js/integrations/default.ts",
-        "loc": 211,
-        "cyclomatic": 45,
-        "cognitive": 53
-      },
-      {
-        "file": "packages/core/src/js/integrations/debugsymbolicatorutils.ts",
-        "loc": 221,
-        "cyclomatic": 25,
-        "cognitive": 53
+        "file": "packages/core/android/src/main/java/io/sentry/react/RNSentryJSHangTracker.java",
+        "loc": 327,
+        "cyclomatic": 43,
+        "cognitive": 54
       }
     ],
     "import_edges": [
@@ -316,6 +336,11 @@
       },
       {
         "source_file": "dev-packages/e2e-tests/cli.mjs",
+        "target_symbol": "now",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "dev-packages/e2e-tests/cli.mjs",
         "target_symbol": "path",
         "confidence": 0.5
       },
@@ -342,6 +367,11 @@
       {
         "source_file": "dev-packages/e2e-tests/maestro/utils/sentryApi.js",
         "target_symbol": "log",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "dev-packages/e2e-tests/maestro/utils/sentryApi.js",
+        "target_symbol": "now",
         "confidence": 0.8
       },
       {
@@ -768,19 +798,9 @@
         "source_file": "packages/core/android/expo-handler/src/main/java/io/sentry/react/expo/SentryReactNativeHostHandler.java",
         "target_symbol": "isEnabled",
         "confidence": 0.8
-      },
-      {
-        "source_file": "packages/core/android/expo-stubs/src/main/java/expo/modules/core/interfaces/Package.java",
-        "target_symbol": "Collections",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/core/android/expo-stubs/src/main/java/expo/modules/core/interfaces/Package.java",
-        "target_symbol": "Context",
-        "confidence": 0.5
       }
     ],
-    "test_file_count": 243,
+    "test_file_count": 248,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 12
@@ -1803,7 +1823,7 @@
       ],
       "jobs": {
         "changelog-preview": {
-          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@b2a6fa4904f37b46f34b82330e0f3bf02a40f681"
+          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@8a44f9201773f8c162ba046c9ac1b068de2a5386"
         }
       },
       "job_nodes": [
@@ -2179,18 +2199,18 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "languages": "${{ matrix.language }}"
               }
             },
             {
               "name": "Autobuild",
-              "uses": "github/codeql-action/autobuild@33d7b85da1a04171e211befe2c739303b9a4c066"
+              "uses": "github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934"
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066"
+              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934"
             }
           ]
         }
@@ -2291,7 +2311,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/danger@bce11fe6eaa86dbb9d360ab45a96e659828877f0",
+              "uses": "getsentry/github-workflows/danger@edc87d6f133ac6204e22dee5123167a5eff3ed79",
               "with": {
                 "extra-dangerfile": "scripts/check-additional-danger.js",
                 "extra-install-packages": "curl unzip openjdk-17-jre-headless"
@@ -2691,7 +2711,7 @@
               "run": "yarn install"
             },
             {
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "if": "${{ steps.platform-check.outputs.skip != 'true' && matrix.platform == 'ios' }}",
               "with": {
                 "ruby-version": "3.3.0"
@@ -3195,7 +3215,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "with": {
                 "working-directory": "samples/expo",
                 "ruby-version": "3.3.0",
@@ -3628,6 +3648,70 @@
       }
     },
     {
+      "id": "pr-classifiers.yml",
+      "path": ".github/workflows/pr-classifiers.yml",
+      "name": "PR classifiers",
+      "triggers": [
+        "pull_request_target"
+      ],
+      "jobs": {
+        "classify": {
+          "name": "PR classifiers",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 10,
+          "permissions": {
+            "contents": "read",
+            "pull-requests": "write"
+          },
+          "steps": [
+            {
+              "uses": "getsentry/github-workflows/pr-classifiers@edc87d6f133ac6204e22dee5123167a5eff3ed79",
+              "with": {
+                "app-client-id": "${{ vars.CLASSIFIERS_APP_CLIENT_ID }}",
+                "app-private-key": "${{ secrets.CLASSIFIERS_APP_KEY }}",
+                "ai-gateway-api-key": "${{ secrets.AI_GATEWAY_API_KEY }}",
+                "publish-comment": true
+              }
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "classify",
+          "name": "PR classifiers",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [],
+      "anti_patterns": [],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "classify": 0.0
+        },
+        "pagerank": {
+          "classify": 1.0
+        },
+        "downstream_impact": {
+          "classify": []
+        },
+        "critical_nodes": [
+          "classify"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
       "id": "ready-to-merge-workflow.yml",
       "path": ".github/workflows/ready-to-merge-workflow.yml",
       "name": "Ready to Merge Workflow",
@@ -3864,7 +3948,7 @@
             },
             {
               "name": "Prepare release",
-              "uses": "getsentry/craft@b2a6fa4904f37b46f34b82330e0f3bf02a40f681",
+              "uses": "getsentry/craft@8a44f9201773f8c162ba046c9ac1b068de2a5386",
               "env": {
                 "GITHUB_TOKEN": "${{ steps.token.outputs.token }}"
               },
@@ -4012,7 +4096,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "with": {
                 "working-directory": "samples/expo",
                 "ruby-version": "3.3.0",
@@ -4493,7 +4577,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "with": {
                 "working-directory": "${{ env.REACT_NATIVE_SAMPLE_PATH }}",
                 "ruby-version": "3.3.0",
@@ -4689,7 +4773,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "with": {
                 "working-directory": "samples/react-native-macos",
                 "ruby-version": "3.3.0",
@@ -4767,7 +4851,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "with": {
                 "working-directory": "samples/react-native-visionos",
                 "ruby-version": "3.3.0",
@@ -4848,7 +4932,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "with": {
                 "working-directory": "samples/react-native-tvos",
                 "ruby-version": "3.3.0",
@@ -4929,7 +5013,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "with": {
                 "working-directory": "${{ env.REACT_NATIVE_SAMPLE_PATH }}",
                 "ruby-version": "3.3.0",
@@ -5658,7 +5742,7 @@
               }
             },
             {
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "with": {
                 "working-directory": "${{ env.REACT_NATIVE_SAMPLE_PATH }}",
                 "ruby-version": "3.3.0",
@@ -6301,7 +6385,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0",
+              "uses": "ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f",
               "with": {
                 "working-directory": "samples/react-native",
                 "ruby-version": "3.3.0",
@@ -6542,6 +6626,7 @@
               "with": {
                 "path": "scripts/update-cli.sh",
                 "name": "CLI",
+                "pattern": "^cli@(?<version>[0-9.]+)$",
                 "ssh-key": "${{ secrets.CI_DEPLOY_KEY }}"
               }
             }
@@ -6740,7 +6825,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-deps.yml",
           "start_line": 54,
-          "end_line": 61,
+          "end_line": 62,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6750,8 +6835,8 @@
           "message": "Job 'sample-rn' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-deps.yml",
-          "start_line": 63,
-          "end_line": 72,
+          "start_line": 64,
+          "end_line": 73,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6761,8 +6846,8 @@
           "message": "Job 'maestro' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-deps.yml",
-          "start_line": 74,
-          "end_line": 83,
+          "start_line": 75,
+          "end_line": 84,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6772,8 +6857,8 @@
           "message": "Job 'sentry-android-gradle-plugin' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-deps.yml",
-          "start_line": 85,
-          "end_line": 94,
+          "start_line": 86,
+          "end_line": 95,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -6832,21 +6917,28 @@
       "jobs": {
         "build": {
           "name": "Build and run without and with the PR",
+          "if": "${{ inputs.links_only || (inputs.fetch_run_id == '' && inputs.probe_metric == '') }}",
           "runs-on": "ubuntu-latest",
           "timeout-minutes": 120,
           "permissions": {
             "contents": "read"
           },
+          "outputs": {
+            "without_event_ids": "${{ steps.event_ids.outputs.without_event_ids }}",
+            "with_event_ids": "${{ steps.event_ids.outputs.with_event_ids }}",
+            "without_transaction_ids": "${{ steps.event_ids.outputs.without_transaction_ids }}",
+            "with_transaction_ids": "${{ steps.event_ids.outputs.with_transaction_ids }}"
+          },
           "env": {
-            "SPIKE": ".github/verify-pr-spike/spike.py",
+            "SPIKE": "${{ github.workspace }}/main/.github/verify-pr-spike/spike.py",
+            "VERIFY_REF_DIR": "${{ github.workspace }}/ref",
             "VERIFY_PR": "${{ inputs.pr }}",
-            "MERGE_SHA": "${{ inputs.merge_sha }}",
+            "VERIFY_FLOW": "${{ inputs.flow }}",
+            "BASE_SHA": "${{ inputs.base_sha }}",
+            "VERIFY_TRANSACTIONS": "${{ inputs.transactions }}",
+            "VERIFY_LINKS_ONLY": "${{ inputs.links_only }}",
             "RUN_ID_WITHOUT": "gh${{ github.run_id }}-without",
             "RUN_ID_WITH": "gh${{ github.run_id }}-with"
-          },
-          "outputs": {
-            "without_event_id": "${{ steps.ids.outputs.without_event_id }}",
-            "with_event_id": "${{ steps.ids.outputs.with_event_id }}"
           },
           "steps": [
             {
@@ -6856,16 +6948,39 @@
               "env": {
                 "INPUT_REF": "${{ inputs.ref }}",
                 "INPUT_PR": "${{ inputs.pr }}",
-                "INPUT_MERGE_SHA": "${{ inputs.merge_sha }}"
+                "INPUT_BASE_SHA": "${{ inputs.base_sha }}",
+                "INPUT_FLOW": "${{ inputs.flow }}",
+                "INPUT_LINKS_ONLY": "${{ inputs.links_only }}",
+                "INPUT_TRANSACTIONS": "${{ inputs.transactions }}",
+                "INPUT_FETCH_RUN_ID": "${{ inputs.fetch_run_id }}",
+                "INPUT_FETCH_WITHOUT_IDS": "${{ inputs.fetch_without_ids }}",
+                "INPUT_FETCH_WITH_IDS": "${{ inputs.fetch_with_ids }}",
+                "INPUT_FETCH_WITHOUT_TRANSACTION_IDS": "${{ inputs.fetch_without_transaction_ids }}",
+                "INPUT_FETCH_WITH_TRANSACTION_IDS": "${{ inputs.fetch_with_transaction_ids }}",
+                "INPUT_PROBE_METRIC": "${{ inputs.probe_metric }}"
               },
-              "run": "import os\nimport re\nimport sys\n\nPATTERNS = {\n    \"ref\": (\"INPUT_REF\", r\"verify/[A-Za-z0-9._-]+\"),\n    \"pr\": (\"INPUT_PR\", r\"[0-9]+\"),\n    \"merge_sha\": (\"INPUT_MERGE_SHA\", r\"[0-9a-fA-F]{40}\"),\n}\n# Names only: an input's value is never printed.\ninvalid = [\n    name\n    for name, (variable, pattern) in PATTERNS.items()\n    if not re.fullmatch(pattern, os.environ[variable])\n]\nif invalid:\n    sys.exit(f\"invalid inputs: {', '.join(invalid)}\")\nprint(\"inputs are valid\")\n"
+              "run": "import os\nimport re\nimport sys\n\n# Each is refused with links_only when set. An unset boolean is \"false\".\nLINKS_ONLY_EXCLUSIVE = {\n    \"transactions\": \"INPUT_TRANSACTIONS\",\n    \"fetch_run_id\": \"INPUT_FETCH_RUN_ID\",\n    \"fetch_without_ids\": \"INPUT_FETCH_WITHOUT_IDS\",\n    \"fetch_with_ids\": \"INPUT_FETCH_WITH_IDS\",\n    \"fetch_without_transaction_ids\": \"INPUT_FETCH_WITHOUT_TRANSACTION_IDS\",\n    \"fetch_with_transaction_ids\": \"INPUT_FETCH_WITH_TRANSACTION_IDS\",\n    \"probe_metric\": \"INPUT_PROBE_METRIC\",\n}\nif os.environ[\"INPUT_LINKS_ONLY\"] == \"true\":\n    # Names only: an input's value is never printed.\n    combined = [\n        name\n        for name, variable in LINKS_ONLY_EXCLUSIVE.items()\n        if os.environ[variable] not in (\"\", \"false\")\n    ]\n    if combined:\n        sys.exit(f\"invalid inputs: links_only can't be combined with {', '.join(combined)}\")\n\nPATTERNS = {\n    \"ref\": (\"INPUT_REF\", r\"verify/[A-Za-z0-9._-]+\"),\n    \"pr\": (\"INPUT_PR\", r\"[0-9]+\"),\n    \"base_sha\": (\"INPUT_BASE_SHA\", r\"[0-9a-fA-F]{40}\"),\n    # No segment starts with a dot, so no \"..\".\n    \"flow\": (\n        \"INPUT_FLOW\",\n        r\"\\.agents/skills/verify-pr/flows/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*/)*\"\n        r\"[A-Za-z0-9_-][A-Za-z0-9._-]*\\.ya?ml\",\n    ),\n}\n# Names only: an input's value is never printed.\ninvalid = [\n    name\n    for name, (variable, pattern) in PATTERNS.items()\n    if not re.fullmatch(pattern, os.environ[variable])\n]\nif invalid:\n    sys.exit(f\"invalid inputs: {', '.join(invalid)}\")\nprint(\"inputs are valid\")\n"
             },
             {
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "ref": "${{ inputs.ref }}",
+                "path": "ref",
                 "persist-credentials": false
               }
+            },
+            {
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "ref": "main",
+                "path": "main",
+                "sparse-checkout": ".github",
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Check the flow is on the ref branch",
+              "run": "python3 \"$SPIKE\" flow"
             },
             {
               "name": "Mark job start",
@@ -6876,7 +6991,7 @@
               "run": "python3 \"$SPIKE\" disk start"
             },
             {
-              "uses": "./.github/actions/disk-cleanup"
+              "uses": "./main/.github/actions/disk-cleanup"
             },
             {
               "name": "Disk after cleanup",
@@ -6921,15 +7036,22 @@
             },
             {
               "name": "Install SDK Dependencies",
+              "working-directory": "ref",
               "run": "yarn install"
             },
             {
               "name": "Build SDK",
+              "working-directory": "ref",
               "run": "yarn build"
             },
             {
               "name": "Reverse-apply the PR",
               "run": "python3 \"$SPIKE\" revert"
+            },
+            {
+              "name": "Build packages/core without the PR",
+              "working-directory": "ref/packages/core",
+              "run": "yarn build"
             },
             {
               "name": "Build without the PR (clean)",
@@ -6940,8 +7062,17 @@
               "run": "python3 \"$SPIKE\" restore"
             },
             {
+              "name": "Build packages/core with the PR",
+              "working-directory": "ref/packages/core",
+              "run": "yarn build"
+            },
+            {
               "name": "Build with the PR (incremental)",
               "run": "python3 \"$SPIKE\" build with"
+            },
+            {
+              "name": "Check each APK bundles its own JavaScript",
+              "run": "python3 \"$SPIKE\" check-bundles"
             },
             {
               "name": "Disk after builds",
@@ -6971,8 +7102,8 @@
               }
             },
             {
-              "name": "Hand the event ids to the fetch job",
-              "id": "ids",
+              "name": "Pass the event ids to the fetch job",
+              "id": "event_ids",
               "run": "python3 \"$SPIKE\" outputs"
             },
             {
@@ -6998,8 +7129,9 @@
           ]
         },
         "fetch": {
-          "name": "Fetch the crash events from Sentry",
+          "name": "Fetch the events from Sentry",
           "needs": "build",
+          "if": "${{ !cancelled() && !inputs.links_only && (inputs.fetch_run_id != '' || inputs.probe_metric != '' || needs.build.result == 'success') }}",
           "runs-on": "ubuntu-latest",
           "timeout-minutes": 20,
           "permissions": {
@@ -7007,21 +7139,29 @@
           },
           "steps": [
             {
-              "name": "Fetch the two crash events",
+              "name": "Find and fetch each side's error events and transactions",
               "shell": "python",
               "env": {
                 "SENTRY_AUTH_TOKEN": "${{ secrets.SENTRY_AUTH_TOKEN }}",
-                "WITHOUT_EVENT_ID": "${{ needs.build.outputs.without_event_id }}",
-                "WITH_EVENT_ID": "${{ needs.build.outputs.with_event_id }}",
-                "EXPECTED_RUN_ID_WITHOUT": "gh${{ github.run_id }}-without",
-                "EXPECTED_RUN_ID_WITH": "gh${{ github.run_id }}-with",
+                "WORKFLOW_RUN_ID": "${{ github.run_id }}",
+                "BUILD_WITHOUT_IDS": "${{ needs.build.outputs.without_event_ids }}",
+                "BUILD_WITH_IDS": "${{ needs.build.outputs.with_event_ids }}",
+                "TRANSACTIONS": "${{ inputs.transactions }}",
+                "BUILD_WITHOUT_TRANSACTION_IDS": "${{ needs.build.outputs.without_transaction_ids }}",
+                "BUILD_WITH_TRANSACTION_IDS": "${{ needs.build.outputs.with_transaction_ids }}",
+                "FETCH_RUN_ID": "${{ inputs.fetch_run_id }}",
+                "FETCH_WITHOUT_IDS": "${{ inputs.fetch_without_ids }}",
+                "FETCH_WITH_IDS": "${{ inputs.fetch_with_ids }}",
+                "FETCH_WITHOUT_TRANSACTION_IDS": "${{ inputs.fetch_without_transaction_ids }}",
+                "FETCH_WITH_TRANSACTION_IDS": "${{ inputs.fetch_with_transaction_ids }}",
+                "PROBE_METRIC": "${{ inputs.probe_metric }}",
                 "FETCH_OUT": "${{ runner.temp }}/verify-pr-spike-events"
               },
-              "run": "\"\"\"Fetches each side's crash event and keeps only the fields the check needs.\n\nSame auth as dev-packages/e2e-tests/maestro/utils/sentryApi.js. Reads each event\nfrom two endpoints: /json/ (the raw event, which drops null-valued tags) and the\nevent detail endpoint (which keeps them). Prints only URLs, status codes and the\nsmall files it writes: never the token, the request headers or a response body.\n\"\"\"\n\nimport json\nimport os\nimport re\nimport sys\nimport time\nimport urllib.error\nimport urllib.request\nfrom pathlib import Path\n\nBASE_URL = \"https://sentry.io/api/0/projects/sentry-sdks/sentry-react-native\"\nJSON_ENDPOINT = \"/events/<id>/json/\"\nDETAIL_ENDPOINT = \"/events/<id>/\"\nSIDES = (\"without\", \"with\")\n# Per request, including the request itself. Four requests at most take 12 of\n# the job's 20 minutes.\nDEADLINE_SECONDS = 180\nRETRY_SECONDS = 5\nREQUEST_TIMEOUT_SECONDS = 30\n# The detail endpoint may refuse a token that /json/ accepts; fall back then.\nDETAIL_REFUSALS = (401, 403)\nEVENT_ID = re.compile(r\"[0-9a-f]{32}\")\nKEPT_TAG_PREFIXES = (\"verify.\", \"turbo_module.\")\nOUT = Path(os.environ[\"FETCH_OUT\"])\n\n\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n    # A followed redirect would carry the token to wherever it points.\n    def redirect_request(self, *args, **kwargs):\n        return None\n\n\nOPENER = urllib.request.build_opener(NoRedirect)\n\n\ndef fetch(endpoint, event_id, token, refusals=()):\n    \"\"\"(status, JSON) for an endpoint, retried until it exists or the deadline passes.\n\n    A status in `refusals` is returned with no JSON instead of failing.\n    \"\"\"\n    url = BASE_URL + endpoint.replace(\"<id>\", event_id)\n    request = urllib.request.Request(url, headers={\"Authorization\": f\"Bearer {token}\"})\n    deadline = time.monotonic() + DEADLINE_SECONDS\n    attempt = 0\n    while True:\n        attempt += 1\n        try:\n            remaining = max(1, deadline - time.monotonic())\n            timeout = min(REQUEST_TIMEOUT_SECONDS, remaining)\n            with OPENER.open(request, timeout=timeout) as response:\n                body = response.read()\n            print(f\"{url}: HTTP 200 on attempt {attempt}\", flush=True)\n            return 200, json.loads(body)\n        except urllib.error.HTTPError as error:\n            status = f\"HTTP {error.code}\"\n            error.close()\n            if error.code in refusals:\n                print(f\"{url}: {status}, falling back to {JSON_ENDPOINT}\", flush=True)\n                return error.code, None\n            # sentryApi.js gives up on 403 only; 401 and redirects cannot\n            # succeed on a retry either.\n            if error.code in (401, 403) or 300 <= error.code < 400:\n                raise RuntimeError(f\"{url}: {status}, not retrying\") from None\n        except OSError as error:\n            status = type(error).__name__\n        if time.monotonic() + RETRY_SECONDS > deadline:\n            raise RuntimeError(\n                f\"{url}: not available after {attempt} attempts in \"\n                f\"{DEADLINE_SECONDS} s, last result {status}\"\n            )\n        print(f\"{url}: {status} on attempt {attempt}, retrying\", flush=True)\n        time.sleep(RETRY_SECONDS)\n\n\ndef kept(tags):\n    keys = sorted(k for k in tags if isinstance(k, str) and k.startswith(KEPT_TAG_PREFIXES))\n    return {key: tags[key] for key in keys}\n\n\ndef raw_tags(event):\n    \"\"\"/json/ tags: [key, value] pairs, without the tags whose value is null.\"\"\"\n    tags = event.get(\"tags\") or []\n    pairs = tags.items() if isinstance(tags, dict) else tags\n    return {key: value for key, value in pairs}\n\n\ndef detail_tags(event):\n    \"\"\"Detail endpoint tags: {key, value} objects, null values kept.\"\"\"\n    return {tag.get(\"key\"): tag.get(\"value\") for tag in event.get(\"tags\") or []}\n\n\ndef error_fields(errors):\n    \"\"\"Each error's type and the field it names. Never its rejected value.\"\"\"\n    fields = []\n    for error in errors or []:\n        # /json/ has the name at the top level, the detail endpoint under \"data\".\n        name = error.get(\"name\") or (error.get(\"data\") or {}).get(\"name\")\n        fields.append({\"type\": error.get(\"type\"), \"name\": name})\n    return fields\n\n\ndef meta_error_codes(meta):\n    \"\"\"The error codes in /json/'s _meta.tags, without the original values.\n\n    Keys are paths into the event's raw tag list, such as \"3.1\" for the value\n    of the fourth tag.\n    \"\"\"\n    codes = {}\n\n    def walk(node, path):\n        for key, child in node.items():\n            if key == \"\":\n                errors = (child or {}).get(\"err\") or []\n                codes[\".\".join(path)] = [e[0] if isinstance(e, list) else e for e in errors]\n            elif isinstance(child, dict):\n                walk(child, [*path, key])\n\n    walk(meta, [])\n    return codes\n\n\ndef check_run_id(tags, event_id, run_id, endpoint):\n    if tags.get(\"verify.run_id\") != run_id:\n        raise RuntimeError(f\"{event_id}: refused, verify.run_id from {endpoint} is not {run_id}\")\n\n\ndef summarize(event_id, run_id, raw, detail_status, detail):\n    \"\"\"The fields under comparison, after checking both responses are this run's.\"\"\"\n    if raw.get(\"event_id\") != event_id:\n        raise RuntimeError(f\"{event_id}: the {JSON_ENDPOINT} response is for another event\")\n    tags = raw_tags(raw)\n    check_run_id(tags, event_id, run_id, JSON_ENDPOINT)\n    exceptions = (raw.get(\"exception\") or {}).get(\"values\") or []\n    summary = {\n        \"event_id\": event_id,\n        \"detail_status\": detail_status,\n        \"platform\": raw.get(\"platform\"),\n        # Sentry lists chained exceptions innermost first; the last is the\n        # one the issue is titled after.\n        \"exception_type\": exceptions[-1].get(\"type\") if exceptions else None,\n    }\n    source = {\n        \"event_id\": JSON_ENDPOINT,\n        \"platform\": JSON_ENDPOINT,\n        \"exception_type\": JSON_ENDPOINT,\n    }\n    if detail is not None:\n        if detail.get(\"eventID\") != event_id:\n            raise RuntimeError(f\"{event_id}: the {DETAIL_ENDPOINT} response is for another event\")\n        tags = detail_tags(detail)\n        check_run_id(tags, event_id, run_id, DETAIL_ENDPOINT)\n        summary[\"tags\"] = kept(tags)\n        summary[\"errors\"] = error_fields(detail.get(\"errors\"))\n        source[\"tags\"] = source[\"errors\"] = DETAIL_ENDPOINT\n    else:\n        summary[\"tags\"] = kept(tags)\n        summary[\"errors\"] = error_fields(raw.get(\"errors\"))\n        source[\"tags\"] = source[\"errors\"] = JSON_ENDPOINT\n        meta = (raw.get(\"_meta\") or {}).get(\"tags\")\n        if meta:\n            summary[\"_meta.tags\"] = meta_error_codes(meta)\n            source[\"_meta.tags\"] = JSON_ENDPOINT\n    summary[\"source\"] = source\n    return summary\n\n\ndef main():\n    token = os.environ.get(\"SENTRY_AUTH_TOKEN\", \"\")\n    if not token:\n        sys.exit(\"SENTRY_AUTH_TOKEN is empty\")\n    OUT.mkdir(parents=True, exist_ok=True)\n    failures = []\n    for side in SIDES:\n        event_id = os.environ[f\"{side.upper()}_EVENT_ID\"]\n        # Built in this job from github.run_id, not taken from the build job.\n        run_id = os.environ[f\"EXPECTED_RUN_ID_{side.upper()}\"]\n        if not EVENT_ID.fullmatch(event_id):\n            failures.append(f\"{side}: malformed event id from the build job\")\n            continue\n        try:\n            _, raw = fetch(JSON_ENDPOINT, event_id, token)\n            detail_status, detail = fetch(DETAIL_ENDPOINT, event_id, token, DETAIL_REFUSALS)\n            summary = summarize(event_id, run_id, raw, detail_status, detail)\n        except (RuntimeError, ValueError, AttributeError, TypeError) as error:\n            # None of these messages carries a response body.\n            failures.append(f\"{side}: {type(error).__name__}: {error}\")\n            continue\n        text = json.dumps(summary, indent=2) + \"\\n\"\n        (OUT / f\"{side}.json\").write_text(text)\n        print(f\"{side}.json:\\n{text}\", flush=True)\n    if failures:\n        sys.exit(\"\\n\".join(failures))\n\n\nmain()\n"
+              "run": "\"\"\"Reads each side's error events and transactions by id and keeps only the fields the check needs.\n\nSame auth as dev-packages/e2e-tests/maestro/utils/sentryApi.js. Takes each side's\nerror ids, and with `transactions` its transaction ids, from the build job, or\nfrom the inputs in fetch-only mode, and checks them before any request. Reads each\nevent from two endpoints: /json/ (the raw event, which drops null-valued tags) and\nthe event detail endpoint (which keeps them). Writes a side's error events under\n\"events\"; with `transactions`, its transactions under \"transactions\" and the ones\nnot available by the side's deadline under \"missing_transactions\". Prints only\nURLs, status codes and the files it writes: never the token, the request headers\nor a response body.\n\"\"\"\n\nimport json\nimport os\nimport re\nimport sys\nimport time\nimport urllib.error\nimport urllib.parse\nimport urllib.request\nfrom pathlib import Path\n\nAPI_URL = \"https://sentry.io/api/0\"\nORG = \"sentry-sdks\"\nPROJECT = \"sentry-react-native\"\nPROJECT_URL = f\"{API_URL}/projects/{ORG}/{PROJECT}\"\nJSON_ENDPOINT = \"/events/<id>/json/\"\nDETAIL_ENDPOINT = \"/events/<id>/\"\nSIDES = (\"without\", \"with\")\n# Per request, including the request itself. A 404 is retried until then: the\n# event may not be stored yet.\nDEADLINE_SECONDS = 180\nRETRY_SECONDS = 5\nREQUEST_TIMEOUT_SECONDS = 30\n# Error event ids accepted per side.\nMAX_EVENTS = 5\n# Transaction ids accepted per side; spike.py's MAX_TRANSACTIONS.\nMAX_TRANSACTIONS = 10\n# One deadline for all requests for a side's transactions. One not available\n# by then is recorded as missing, so the job's timeout bounds them.\nTRANSACTION_DEADLINE_SECONDS = 180\n# Each span's fields under comparison, as Sentry stored them.\nSPAN_FIELDS = (\n    \"op\", \"description\", \"status\", \"data\",\n    \"start_timestamp\", \"timestamp\", \"span_id\", \"parent_span_id\",\n)\n# The transaction's own span and its trace id, from contexts.trace.\nTRACE_FIELDS = (\"op\", \"status\", \"span_id\", \"trace_id\", \"data\")\n# Statuses no retry can change. A 404 is retried: the event may not be stored yet.\nFINAL_STATUSES = (400, 401, 403)\n# The token may be refused on the detail endpoint; /json/ has accepted it so far.\nREFUSALS = (401, 403)\nEVENT_ID = re.compile(r\"[0-9a-f]{32}\")\nDIGITS = re.compile(r\"[0-9]+\")\n# Probe mode: the org's Explore query endpoint with the tracemetrics dataset.\nPROBE_ENDPOINT = f\"/organizations/{ORG}/events/\"\n# Letters, digits, \"_\", \".\" and \"-\", such as react_native.long_task.duration: no\n# space, quote or colon, so the name can't change the search query around it.\nMETRIC_NAME = re.compile(r\"[A-Za-z0-9_][A-Za-z0-9_.-]{0,199}\")\nPROBE_FIELDS = (\"id\", \"trace\", \"timestamp\", \"metric.name\", \"metric.type\", \"value\")\nPROBE_ROWS = 5\nKEPT_TAG_PREFIXES = (\"verify.\", \"turbo_module.\")\nOUT = Path(os.environ[\"FETCH_OUT\"])\n\n\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n    # A followed redirect would carry the token to wherever it points.\n    def redirect_request(self, *args, **kwargs):\n        return None\n\n\nOPENER = urllib.request.build_opener(NoRedirect)\n\n\ndef request_once(url, token, deadline, refusals=()):\n    \"\"\"One request: (\"ok\", JSON), (\"refused\", status code), or (\"retry\", last result).\n\n    Raises on a status no retry can change.\n    \"\"\"\n    request = urllib.request.Request(url, headers={\"Authorization\": f\"Bearer {token}\"})\n    try:\n        remaining = max(1, deadline - time.monotonic())\n        timeout = min(REQUEST_TIMEOUT_SECONDS, remaining)\n        with OPENER.open(request, timeout=timeout) as response:\n            return \"ok\", json.loads(response.read())\n    except urllib.error.HTTPError as error:\n        status = f\"HTTP {error.code}\"\n        error.close()\n        if error.code in refusals:\n            return \"refused\", error.code\n        # sentryApi.js gives up on 403 only; 400, 401 and redirects cannot\n        # succeed on a retry either.\n        if error.code in FINAL_STATUSES or 300 <= error.code < 400:\n            raise RuntimeError(f\"{url}: {status}, not retrying\") from None\n        return \"retry\", status\n    except OSError as error:\n        return \"retry\", type(error).__name__\n\n\ndef fetch(url, token, refusals=(), deadline=None):\n    \"\"\"(status, JSON) for a URL, retried until it exists or the deadline passes.\n\n    A status in `refusals` is returned with no JSON instead of failing. The deadline\n    is DEADLINE_SECONDS from now unless given.\n    \"\"\"\n    start = time.monotonic()\n    if deadline is None:\n        deadline = start + DEADLINE_SECONDS\n    attempt = 0\n    while True:\n        attempt += 1\n        kind, value = request_once(url, token, deadline, refusals)\n        if kind == \"ok\":\n            print(f\"{url}: HTTP 200 on attempt {attempt}\", flush=True)\n            return 200, value\n        if kind == \"refused\":\n            return value, None\n        if time.monotonic() + RETRY_SECONDS > deadline:\n            raise RuntimeError(\n                f\"{url}: not available after {attempt} attempts in \"\n                f\"{round(deadline - start)} s, last result {value}\"\n            )\n        print(f\"{url}: {value} on attempt {attempt}, retrying\", flush=True)\n        time.sleep(RETRY_SECONDS)\n\n\ndef kept(tags):\n    keys = sorted(k for k in tags if isinstance(k, str) and k.startswith(KEPT_TAG_PREFIXES))\n    return {key: tags[key] for key in keys}\n\n\ndef raw_tags(event):\n    \"\"\"/json/ tags: [key, value] pairs, without the tags whose value is null.\"\"\"\n    tags = event.get(\"tags\") or []\n    pairs = tags.items() if isinstance(tags, dict) else tags\n    return {key: value for key, value in pairs}\n\n\ndef detail_tags(event):\n    \"\"\"Detail endpoint tags: {key, value} objects, null values kept.\"\"\"\n    return {tag.get(\"key\"): tag.get(\"value\") for tag in event.get(\"tags\") or []}\n\n\ndef error_fields(errors):\n    \"\"\"Each error's type and the field it names. Never its rejected value.\"\"\"\n    fields = []\n    for error in errors or []:\n        # /json/ has the name at the top level, the detail endpoint under \"data\".\n        name = error.get(\"name\") or (error.get(\"data\") or {}).get(\"name\")\n        fields.append({\"type\": error.get(\"type\"), \"name\": name})\n    return fields\n\n\ndef meta_error_codes(meta):\n    \"\"\"The error codes in /json/'s _meta.tags, without the original values.\n\n    Keys are paths into the event's raw tag list, such as \"3.1\" for the value\n    of the fourth tag.\n    \"\"\"\n    codes = {}\n\n    def walk(node, path):\n        for key, child in node.items():\n            if key == \"\":\n                errors = (child or {}).get(\"err\") or []\n                codes[\".\".join(path)] = [e[0] if isinstance(e, list) else e for e in errors]\n            elif isinstance(child, dict):\n                walk(child, [*path, key])\n\n    walk(meta, [])\n    return codes\n\n\ndef exception_frames(exceptions):\n    \"\"\"Each exception's type and frames, as Sentry stored them, oldest frame first.\n\n    Only filename, function and in_app: in_app is the stored value, after\n    Sentry's own in-app rules ran.\n    \"\"\"\n    return [\n        {\n            \"type\": exception.get(\"type\"),\n            \"frames\": [\n                {\n                    \"filename\": frame.get(\"filename\"),\n                    \"function\": frame.get(\"function\"),\n                    \"in_app\": frame.get(\"in_app\"),\n                }\n                for frame in (exception.get(\"stacktrace\") or {}).get(\"frames\") or []\n            ],\n        }\n        for exception in exceptions\n    ]\n\n\ndef check_run_id(tags, event_id, run_id, endpoint):\n    if tags.get(\"verify.run_id\") != run_id:\n        raise RuntimeError(f\"{event_id}: refused, verify.run_id from {endpoint} is not {run_id}\")\n\n\ndef checked_raw_tags(event_id, run_id, raw):\n    \"\"\"/json/ tags, after checking the response is this event's and this run's.\"\"\"\n    if raw.get(\"event_id\") != event_id:\n        raise RuntimeError(f\"{event_id}: the {JSON_ENDPOINT} response is for another event\")\n    tags = raw_tags(raw)\n    check_run_id(tags, event_id, run_id, JSON_ENDPOINT)\n    return tags\n\n\ndef add_tags_and_errors(summary, source, event_id, run_id, tags, raw, detail):\n    \"\"\"The kept tags and processing errors: from the detail endpoint, else /json/.\"\"\"\n    if detail is not None:\n        if detail.get(\"eventID\") != event_id:\n            raise RuntimeError(f\"{event_id}: the {DETAIL_ENDPOINT} response is for another event\")\n        tags = detail_tags(detail)\n        check_run_id(tags, event_id, run_id, DETAIL_ENDPOINT)\n        summary[\"tags\"] = kept(tags)\n        summary[\"errors\"] = error_fields(detail.get(\"errors\"))\n        source[\"tags\"] = source[\"errors\"] = DETAIL_ENDPOINT\n    else:\n        summary[\"tags\"] = kept(tags)\n        summary[\"errors\"] = error_fields(raw.get(\"errors\"))\n        source[\"tags\"] = source[\"errors\"] = JSON_ENDPOINT\n        meta = (raw.get(\"_meta\") or {}).get(\"tags\")\n        if meta:\n            summary[\"_meta.tags\"] = meta_error_codes(meta)\n            source[\"_meta.tags\"] = JSON_ENDPOINT\n    summary[\"source\"] = source\n    return summary\n\n\ndef summarize(event_id, run_id, raw, detail_status, detail):\n    \"\"\"An error event's fields under comparison, after checking both responses are this run's.\"\"\"\n    tags = checked_raw_tags(event_id, run_id, raw)\n    exceptions = (raw.get(\"exception\") or {}).get(\"values\") or []\n    summary = {\n        \"event_id\": event_id,\n        \"detail_status\": detail_status,\n        \"platform\": raw.get(\"platform\"),\n        # Sentry lists chained exceptions innermost first; the last is the\n        # one the issue is titled after.\n        \"exception_type\": exceptions[-1].get(\"type\") if exceptions else None,\n        \"exceptions\": exception_frames(exceptions),\n    }\n    source = {\n        \"event_id\": JSON_ENDPOINT,\n        \"platform\": JSON_ENDPOINT,\n        \"exception_type\": JSON_ENDPOINT,\n        \"exceptions\": JSON_ENDPOINT,\n    }\n    return add_tags_and_errors(summary, source, event_id, run_id, tags, raw, detail)\n\n\ndef summarize_transaction(event_id, run_id, raw, detail_status, detail):\n    \"\"\"A transaction's fields under comparison, after checking both responses are this run's.\n\n    The name, its own span from contexts.trace, and every child span, all from /json/\n    as Sentry stored them, in stored order.\n    \"\"\"\n    tags = checked_raw_tags(event_id, run_id, raw)\n    if raw.get(\"type\") != \"transaction\":\n        raise RuntimeError(f\"{event_id}: refused, the {JSON_ENDPOINT} response is not a transaction\")\n    trace = (raw.get(\"contexts\") or {}).get(\"trace\") or {}\n    summary = {\n        \"event_id\": event_id,\n        \"detail_status\": detail_status,\n        \"transaction\": raw.get(\"transaction\"),\n        \"trace\": {field: trace.get(field) for field in TRACE_FIELDS},\n        \"spans\": [{field: span.get(field) for field in SPAN_FIELDS} for span in raw.get(\"spans\") or []],\n    }\n    source = {\n        \"event_id\": JSON_ENDPOINT,\n        \"transaction\": JSON_ENDPOINT,\n        \"trace\": JSON_ENDPOINT,\n        \"spans\": JSON_ENDPOINT,\n    }\n    return add_tags_and_errors(summary, source, event_id, run_id, tags, raw, detail)\n\n\ndef read_event(event_id, run_id, token):\n    url = PROJECT_URL + JSON_ENDPOINT.replace(\"<id>\", event_id)\n    _, raw = fetch(url, token)\n    url = PROJECT_URL + DETAIL_ENDPOINT.replace(\"<id>\", event_id)\n    detail_status, detail = fetch(url, token, REFUSALS)\n    if detail is None:\n        print(f\"{url}: HTTP {detail_status}, falling back to {JSON_ENDPOINT}\", flush=True)\n    return summarize(event_id, run_id, raw, detail_status, detail)\n\n\ndef read_transactions(ids, run_id, token):\n    \"\"\"A side's transactions, and the ones not available by its deadline.\n\n    Polls /json/ of the ids not read yet in rounds, under one deadline for the side.\n    The detail endpoint shares it, and /json/ stands in when it can't be read.\n    Fails only when none could be read.\n    \"\"\"\n    deadline = time.monotonic() + TRANSACTION_DEADLINE_SECONDS\n    raws = {}\n    last = {event_id: None for event_id in ids}\n    attempt = 0\n    while True:\n        attempt += 1\n        for event_id in [event_id for event_id in ids if event_id not in raws]:\n            url = PROJECT_URL + JSON_ENDPOINT.replace(\"<id>\", event_id)\n            kind, value = request_once(url, token, deadline)\n            if kind == \"ok\":\n                print(f\"{url}: HTTP 200 on attempt {attempt}\", flush=True)\n                raws[event_id] = value\n            else:\n                print(f\"{url}: {value} on attempt {attempt}\", flush=True)\n                last[event_id] = value\n        if len(raws) == len(ids) or time.monotonic() + RETRY_SECONDS > deadline:\n            break\n        time.sleep(RETRY_SECONDS)\n    if not raws:\n        raise RuntimeError(f\"none of the {len(ids)} transactions available in {TRANSACTION_DEADLINE_SECONDS} s\")\n    transactions = []\n    for event_id in ids:\n        if event_id not in raws:\n            continue\n        url = PROJECT_URL + DETAIL_ENDPOINT.replace(\"<id>\", event_id)\n        try:\n            detail_status, detail = fetch(url, token, REFUSALS, max(deadline, time.monotonic() + 1))\n            if detail is None:\n                print(f\"{url}: HTTP {detail_status}, falling back to {JSON_ENDPOINT}\", flush=True)\n        except RuntimeError as error:\n            print(f\"{error}, falling back to {JSON_ENDPOINT}\", flush=True)\n            detail_status, detail = \"unavailable\", None\n        transactions.append(summarize_transaction(event_id, run_id, raws[event_id], detail_status, detail))\n    missing = [{\"event_id\": event_id, \"last_result\": last[event_id]} for event_id in ids if event_id not in raws]\n    return transactions, missing\n\n\ndef event_ids(side, value, limit=MAX_EVENTS, kind=\"event\", article=\"an\"):\n    \"\"\"A side's ids of one kind from a comma-separated list, maybe none. Never prints the value.\"\"\"\n    ids = [event_id.strip() for event_id in value.split(\",\")] if value else []\n    if len(ids) > limit:\n        raise ValueError(f\"{side}: {len(ids)} {kind} ids, at most {limit}\")\n    if not all(EVENT_ID.fullmatch(event_id) for event_id in ids):\n        raise ValueError(f\"{side}: {article} {kind} id is not 32 lowercase hex characters\")\n    return ids\n\n\ndef side_ids(side, source, with_transactions):\n    \"\"\"A side's error ids, and its transaction ids with `transactions`.\n\n    Without `transactions` a side needs an error id, and with it a transaction id.\n    \"\"\"\n    prefix = f\"{source}_{side.upper()}\"\n    errors = event_ids(side, os.environ[f\"{prefix}_IDS\"])\n    if not with_transactions:\n        if not errors:\n            raise ValueError(f\"{side}: no event ids\")\n        return errors, []\n    transactions = event_ids(\n        side, os.environ[f\"{prefix}_TRANSACTION_IDS\"], MAX_TRANSACTIONS, \"transaction\", \"a\"\n    )\n    if not transactions:\n        raise ValueError(f\"{side}: no transaction ids\")\n    return errors, transactions\n\n\ndef sides():\n    \"\"\"Whether `transactions` is on, and each side's expected run id, error ids and\n    transaction ids, checked before any request.\"\"\"\n    fetch_run_id = os.environ[\"FETCH_RUN_ID\"]\n    with_transactions = os.environ[\"TRANSACTIONS\"] == \"true\"\n    if fetch_run_id:\n        if not DIGITS.fullmatch(fetch_run_id):\n            raise ValueError(\"fetch_run_id is not digits\")\n        run, source = fetch_run_id, \"FETCH\"\n        # In fetch-only mode, transaction ids are enough to turn it on.\n        with_transactions = with_transactions or any(\n            os.environ[f\"FETCH_{side.upper()}_TRANSACTION_IDS\"] for side in SIDES\n        )\n    else:\n        run, source = os.environ[\"WORKFLOW_RUN_ID\"], \"BUILD\"\n    return with_transactions, {\n        # Built in this job; only the ids come from the build job or the inputs.\n        side: (f\"gh{run}-{side}\", *side_ids(side, source, with_transactions))\n        for side in SIDES\n    }\n\n\ndef probe(metric_name, token):\n    \"\"\"One request for the metric's rows of the last 24 hours.\n\n    Prints only the URL, the HTTP status, the number of rows and the first row's\n    keys: never a value or the response body.\n    \"\"\"\n    params = urllib.parse.urlencode(\n        [\n            (\"dataset\", \"tracemetrics\"),\n            (\"project\", PROJECT),\n            (\"statsPeriod\", \"24h\"),\n            (\"query\", f\"metric.name:{metric_name}\"),\n            (\"sort\", \"-timestamp\"),\n            (\"per_page\", str(PROBE_ROWS)),\n            *((\"field\", field) for field in PROBE_FIELDS),\n        ]\n    )\n    url = f\"{API_URL}{PROBE_ENDPOINT}?{params}\"\n    request = urllib.request.Request(url, headers={\"Authorization\": f\"Bearer {token}\"})\n    try:\n        with OPENER.open(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:\n            body = json.loads(response.read())\n    except urllib.error.HTTPError as error:\n        # Also a refused redirect: NoRedirect turns it into an HTTPError.\n        error.close()\n        print(f\"{url}: HTTP {error.code}\", flush=True)\n        sys.exit(f\"probe: HTTP {error.code}\")\n    except OSError as error:\n        print(f\"{url}: {type(error).__name__}\", flush=True)\n        sys.exit(f\"probe: {type(error).__name__}\")\n    rows = body.get(\"data\") or []\n    print(f\"{url}: HTTP 200\", flush=True)\n    print(f\"rows: {len(rows)}\", flush=True)\n    print(f\"first row keys: {', '.join(sorted(rows[0])) if rows else 'none'}\", flush=True)\n\n\ndef main():\n    metric_name = os.environ[\"PROBE_METRIC\"]\n    if metric_name:\n        if os.environ[\"FETCH_RUN_ID\"]:\n            sys.exit(\"invalid inputs: probe_metric and fetch_run_id are exclusive\")\n        if not METRIC_NAME.fullmatch(metric_name):\n            sys.exit(\"invalid inputs: probe_metric is not a metric name\")\n        token = os.environ.get(\"SENTRY_AUTH_TOKEN\", \"\")\n        if not token:\n            sys.exit(\"SENTRY_AUTH_TOKEN is empty\")\n        probe(metric_name, token)\n        return\n    try:\n        with_transactions, checked = sides()\n    except ValueError as error:\n        sys.exit(f\"invalid event ids or run id: {error}\")\n    token = os.environ.get(\"SENTRY_AUTH_TOKEN\", \"\")\n    if not token:\n        sys.exit(\"SENTRY_AUTH_TOKEN is empty\")\n    OUT.mkdir(parents=True, exist_ok=True)\n    failures = []\n    for side, (run_id, ids, transaction_ids) in checked.items():\n        try:\n            events = [read_event(event_id, run_id, token) for event_id in ids]\n            if with_transactions:\n                transactions, missing = read_transactions(transaction_ids, run_id, token)\n        except (RuntimeError, ValueError, AttributeError, TypeError) as error:\n            # None of these messages carries a response body.\n            failures.append(f\"{side}: {type(error).__name__}: {error}\")\n            continue\n        result = {\"run_id\": run_id, \"events\": events}\n        # Only with `transactions`, so an error run's file stays as it was.\n        if with_transactions:\n            result[\"transactions\"] = transactions\n            result[\"missing_transactions\"] = missing\n        text = json.dumps(result, indent=2) + \"\\n\"\n        (OUT / f\"{side}.json\").write_text(text)\n        print(f\"{side}.json:\\n{text}\", flush=True)\n    if failures:\n        sys.exit(\"\\n\".join(failures))\n\n\nmain()\n"
             },
             {
               "name": "Upload the fetched fields",
-              "if": "${{ always() }}",
+              "if": "${{ always() && inputs.probe_metric == '' }}",
               "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
               "with": {
                 "name": "verify-pr-spike-events",
@@ -7037,13 +7177,13 @@
           "id": "build",
           "name": "Build and run without and with the PR",
           "runner": "ubuntu-latest",
-          "steps_count": 26,
+          "steps_count": 31,
           "needs": [],
           "environment": null
         },
         {
           "id": "fetch",
-          "name": "Fetch the crash events from Sentry",
+          "name": "Fetch the events from Sentry",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": [
@@ -7069,8 +7209,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/verify-pr-spike.yml",
-          "start_line": 142,
-          "end_line": 142,
+          "start_line": 273,
+          "end_line": 273,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         }
       ],
@@ -8466,14 +8606,14 @@
     "overall_score": 28.66,
     "overall_grade": "F",
     "technical_debt_score": 71.34,
-    "remediation_hours": 186.06,
+    "remediation_hours": 186.97,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.70, max_cc=96, duplication=83.62%, dead_code=22"
+        "details": "avg_cc=2.76, max_cc=96, duplication=83.20%, dead_code=26"
       },
       "security": {
         "name": "Security",
@@ -8487,7 +8627,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.73, max_cognitive=206, fitness_violations=12, oversized_files=9"
+        "details": "avg_cognitive=1.87, max_cognitive=206, fitness_violations=12, oversized_files=9"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -8498,17 +8638,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 81.09,
+        "score": 81.1,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=294, outdated=0, vulnerable=23, has_lockfile=False"
+        "details": "dependencies=295, outdated=0, vulnerable=23, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=24, operational_antipatterns=51, parallel_branches=True"
+        "details": "workflows=25, operational_antipatterns=51, parallel_branches=True"
       }
     }
   },
@@ -8554,9 +8694,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.37.0",
+      "version": "8.38.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.38.0",
       "manifest_file": "dev-packages/e2e-tests/package.json",
       "line": 17,
       "is_direct": true,
@@ -9023,6 +9163,19 @@
       "vulnerability_ids": []
     },
     {
+      "name": "sentry",
+      "version": "4.0.1",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/sentry@4.0.1",
+      "manifest_file": "package.json",
+      "line": 43,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "com.facebook.react:react-android",
       "version": "0.72.0",
       "ecosystem": "Maven",
@@ -9145,19 +9298,6 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.facebook.react/react-native",
       "manifest_file": "packages/core/android/build.gradle",
-      "line": 192,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "io.sentry:sentry-android",
-      "version": "8.66.0",
-      "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry-android@8.66.0",
-      "manifest_file": "packages/core/android/build.gradle",
       "line": 193,
       "is_direct": true,
       "license": null,
@@ -9166,12 +9306,25 @@
       "vulnerability_ids": []
     },
     {
-      "name": "io.sentry:sentry-spotlight",
-      "version": "8.66.0",
+      "name": "io.sentry:sentry-android",
+      "version": "8.67.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry-spotlight@8.66.0",
+      "purl": "pkg:maven/io.sentry/sentry-android@8.67.0",
       "manifest_file": "packages/core/android/build.gradle",
       "line": 194,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "io.sentry:sentry-spotlight",
+      "version": "8.67.0",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/io.sentry/sentry-spotlight@8.67.0",
+      "manifest_file": "packages/core/android/build.gradle",
+      "line": 195,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9184,7 +9337,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/junit/junit@4.13.2",
       "manifest_file": "packages/core/android/build.gradle",
-      "line": 196,
+      "line": 197,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9197,7 +9350,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.mockito/mockito-core@5.12.0",
       "manifest_file": "packages/core/android/build.gradle",
-      "line": 197,
+      "line": 198,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9206,9 +9359,9 @@
     },
     {
       "name": "io.sentry:sentry-android",
-      "version": "8.66.0",
+      "version": "8.67.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry-android@8.66.0",
+      "purl": "pkg:maven/io.sentry/sentry-android@8.67.0",
       "manifest_file": "packages/core/android/expo-handler/build.gradle",
       "line": 23,
       "is_direct": true,
@@ -9232,9 +9385,9 @@
     },
     {
       "name": "io.sentry:sentry",
-      "version": "8.66.0",
+      "version": "8.67.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/io.sentry/sentry@8.66.0",
+      "purl": "pkg:maven/io.sentry/sentry@8.67.0",
       "manifest_file": "packages/core/android/replay-stubs/build.gradle",
       "line": 21,
       "is_direct": true,
@@ -9327,7 +9480,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40babel/core@7.26.7",
       "manifest_file": "packages/core/package.json",
-      "line": 99,
+      "line": 102,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9342,7 +9495,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40expo/config@11.0.8",
       "manifest_file": "packages/core/package.json",
-      "line": 100,
+      "line": 103,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9355,7 +9508,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40expo/config-types@53.0.3",
       "manifest_file": "packages/core/package.json",
-      "line": 101,
+      "line": 104,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9368,7 +9521,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40expo/metro-config@0.20.0",
       "manifest_file": "packages/core/package.json",
-      "line": 102,
+      "line": 105,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9381,7 +9534,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40microsoft/api-extractor@7.58.7",
       "manifest_file": "packages/core/package.json",
-      "line": 103,
+      "line": 106,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9394,7 +9547,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40mswjs/interceptors@0.25.15",
       "manifest_file": "packages/core/package.json",
-      "line": 104,
+      "line": 107,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9407,7 +9560,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40react-native/babel-preset@0.88.1",
       "manifest_file": "packages/core/package.json",
-      "line": 105,
+      "line": 108,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9420,7 +9573,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40react-native/jest-preset@0.88.1",
       "manifest_file": "packages/core/package.json",
-      "line": 106,
+      "line": 109,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9433,7 +9586,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40sentry/eslint-plugin-sdk@10.78.0",
       "manifest_file": "packages/core/package.json",
-      "line": 107,
+      "line": 110,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9446,7 +9599,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40sentry/typescript@10.78.0",
       "manifest_file": "packages/core/package.json",
-      "line": 108,
+      "line": 111,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9455,11 +9608,11 @@
     },
     {
       "name": "@sentry/wizard",
-      "version": "9.1.0",
+      "version": "9.2.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/wizard@9.1.0",
+      "purl": "pkg:npm/%40sentry/wizard@9.2.0",
       "manifest_file": "packages/core/package.json",
-      "line": 109,
+      "line": 112,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9472,7 +9625,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40testing-library/react-native@13.2.2",
       "manifest_file": "packages/core/package.json",
-      "line": 110,
+      "line": 113,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9485,7 +9638,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/jest@29.5.13",
       "manifest_file": "packages/core/package.json",
-      "line": 111,
+      "line": 114,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9498,7 +9651,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node@20.9.3",
       "manifest_file": "packages/core/package.json",
-      "line": 112,
+      "line": 115,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9511,7 +9664,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/react@19.2.0",
       "manifest_file": "packages/core/package.json",
-      "line": 113,
+      "line": 116,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9524,7 +9677,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/react-test-renderer@19.1.0",
       "manifest_file": "packages/core/package.json",
-      "line": 114,
+      "line": 117,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9537,7 +9690,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/uglify-js@3.17.2",
       "manifest_file": "packages/core/package.json",
-      "line": 115,
+      "line": 118,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9550,7 +9703,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/xmlhttprequest@1.8.2",
       "manifest_file": "packages/core/package.json",
-      "line": 116,
+      "line": 119,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9563,7 +9716,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/babel-jest@29.6.3",
       "manifest_file": "packages/core/package.json",
-      "line": 117,
+      "line": 120,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9576,7 +9729,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/babel-plugin-module-resolver@5.0.0",
       "manifest_file": "packages/core/package.json",
-      "line": 118,
+      "line": 121,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9589,7 +9742,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/babel-preset-fbjs@3.4.0",
       "manifest_file": "packages/core/package.json",
-      "line": 119,
+      "line": 122,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9602,7 +9755,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/downlevel-dts@0.11.0",
       "manifest_file": "packages/core/package.json",
-      "line": 120,
+      "line": 123,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9615,7 +9768,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/expo@53.0.0",
       "manifest_file": "packages/core/package.json",
-      "line": 121,
+      "line": 124,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9628,7 +9781,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/expo-module-scripts@3.1.0",
       "manifest_file": "packages/core/package.json",
-      "line": 122,
+      "line": 125,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9641,7 +9794,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jest@29.6.3",
       "manifest_file": "packages/core/package.json",
-      "line": 123,
+      "line": 126,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9654,7 +9807,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jest-environment-jsdom@29.6.2",
       "manifest_file": "packages/core/package.json",
-      "line": 124,
+      "line": 127,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9667,7 +9820,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jest-extended@4.0.2",
       "manifest_file": "packages/core/package.json",
-      "line": 125,
+      "line": 128,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9680,7 +9833,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/madge@6.1.0",
       "manifest_file": "packages/core/package.json",
-      "line": 126,
+      "line": 129,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9693,7 +9846,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/metro@0.84.4",
       "manifest_file": "packages/core/package.json",
-      "line": 127,
+      "line": 130,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9706,7 +9859,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/metro-config@0.84.4",
       "manifest_file": "packages/core/package.json",
-      "line": 128,
+      "line": 131,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9719,7 +9872,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/metro-resolver@0.84.4",
       "manifest_file": "packages/core/package.json",
-      "line": 129,
+      "line": 132,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9732,7 +9885,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/oxfmt@0.42.0",
       "manifest_file": "packages/core/package.json",
-      "line": 130,
+      "line": 133,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9745,7 +9898,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/oxlint@1.56.0",
       "manifest_file": "packages/core/package.json",
-      "line": 131,
+      "line": 134,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9758,7 +9911,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/oxlint-tsgolint@0.17.4",
       "manifest_file": "packages/core/package.json",
-      "line": 132,
+      "line": 135,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9771,7 +9924,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/promise@8.3.0",
       "manifest_file": "packages/core/package.json",
-      "line": 133,
+      "line": 136,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9784,7 +9937,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react@19.3.0",
       "manifest_file": "packages/core/package.json",
-      "line": 134,
+      "line": 137,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9797,7 +9950,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-native@0.88.1",
       "manifest_file": "packages/core/package.json",
-      "line": 135,
+      "line": 138,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9810,7 +9963,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/react-test-renderer@19.3.0",
       "manifest_file": "packages/core/package.json",
-      "line": 136,
+      "line": 139,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9823,7 +9976,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/rimraf@4.1.1",
       "manifest_file": "packages/core/package.json",
-      "line": 137,
+      "line": 140,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9836,7 +9989,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ts-jest@29.3.1",
       "manifest_file": "packages/core/package.json",
-      "line": 138,
+      "line": 141,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9849,7 +10002,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript@5.9.3",
       "manifest_file": "packages/core/package.json",
-      "line": 139,
+      "line": 142,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9862,7 +10015,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/uglify-js@3.17.4",
       "manifest_file": "packages/core/package.json",
-      "line": 140,
+      "line": 143,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9875,7 +10028,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/xmlhttprequest@1.8.0",
       "manifest_file": "packages/core/package.json",
-      "line": 141,
+      "line": 144,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9910,9 +10063,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.37.0",
+      "version": "8.38.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.38.0",
       "manifest_file": "samples/expo/package.json",
       "line": 27,
       "is_direct": true,
@@ -10333,9 +10486,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.37.0",
+      "version": "8.38.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.38.0",
       "manifest_file": "samples/react-native-macos/package.json",
       "line": 21,
       "is_direct": true,
@@ -10903,9 +11056,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.37.0",
+      "version": "8.38.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.38.0",
       "manifest_file": "samples/react-native-tvos/package.json",
       "line": 16,
       "is_direct": true,
@@ -11237,9 +11390,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.37.0",
+      "version": "8.38.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.38.0",
       "manifest_file": "samples/react-native-visionos/package.json",
       "line": 17,
       "is_direct": true,
@@ -11846,9 +11999,9 @@
     },
     {
       "name": "@sentry/react-native",
-      "version": "8.37.0",
+      "version": "8.38.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/react-native@8.37.0",
+      "purl": "pkg:npm/%40sentry/react-native@8.38.0",
       "manifest_file": "samples/react-native/package.json",
       "line": 53,
       "is_direct": true,
@@ -12407,7 +12560,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/core/package.json",
-      "line": 99
+      "line": 102
     },
     {
       "id": "GHSA-4x5r-pxfx-6jf8",
@@ -12884,7 +13037,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (83.62) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (83.2) exceeds policy threshold (15.0).",
       "source_component": "packages/core/android/src/main/java/io/sentry/react/RNSentryModuleImpl.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

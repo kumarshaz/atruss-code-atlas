@@ -91,17 +91,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.88/100)
-- **Technical Debt Score**: 64.12
-- **Estimated Remediation Effort**: 180.24h
+- **Overall Grade**: `F` (35.86/100)
+- **Technical Debt Score**: 64.14
+- **Estimated Remediation Effort**: 186.25h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 28.40 | 0.20 | avg_cc=7.40, max_cc=50, duplication=73.57%, dead_code=2 |
-| Dependency Health | `A` | 97.53 | 0.15 | dependencies=566, outdated=0, vulnerable=28, has_lockfile=True |
+| Dependency Health | `A` | 97.44 | 0.15 | dependencies=566, outdated=0, vulnerable=29, has_lockfile=True |
 | Maintainability | `F` | 23.77 | 0.15 | avg_cognitive=9.41, max_cognitive=84, fitness_violations=3, oversized_files=5 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=137, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=143, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -112,7 +112,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 566 | **Vulnerabilities**: 137 | **Secrets**: 0
+- **Dependencies Parsed**: 566 | **Vulnerabilities**: 143 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -199,18 +199,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_f35dbbd4_6980_4793_b62d_180e3109bd39["f35dbbd4-6980-4793-b62d-180e3109bd39"]:::atlasCategory
+        mod_0f413b61_8e58_47a8_8af1_98036593ca1d["0f413b61-8e58-47a8-8af1-98036593ca1d"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
-    mod_f35dbbd4_6980_4793_b62d_180e3109bd39 -->|PACKAGED_BY| art_Dockerfile
-    mod_f35dbbd4_6980_4793_b62d_180e3109bd39 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_0f413b61_8e58_47a8_8af1_98036593ca1d -->|PACKAGED_BY| art_Dockerfile
+    mod_0f413b61_8e58_47a8_8af1_98036593ca1d -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `f35dbbd4-6980-4793-b62d-180e3109bd39` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `f35dbbd4-6980-4793-b62d-180e3109bd39` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `0f413b61-8e58-47a8-8af1-98036593ca1d` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `0f413b61-8e58-47a8-8af1-98036593ca1d` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology

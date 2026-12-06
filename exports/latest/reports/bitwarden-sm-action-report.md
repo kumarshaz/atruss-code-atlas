@@ -60,25 +60,26 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (73.85/100)
-- **Technical Debt Score**: 26.15
-- **Estimated Remediation Effort**: 47.54h
+- **Overall Grade**: `C` (73.83/100)
+- **Technical Debt Score**: 26.17
+- **Estimated Remediation Effort**: 49.54h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 97.99 | 0.15 | dependencies=374, outdated=0, vulnerable=15, has_lockfile=True |
+| Dependency Health | `A` | 97.86 | 0.15 | dependencies=374, outdated=0, vulnerable=16, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=3, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=26, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=28, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 374 | **Vulnerabilities**: 26 | **Secrets**: 0
+- **Dependencies Parsed**: 374 | **Vulnerabilities**: 28 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c38w-74pg-36hr`** `rsa` `0.10.0-rc.18` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h2v8-394m-p7vv`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w44r-93j7-qv28`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -104,6 +105,7 @@ graph TD;
 - **[MEDIUM] `RUSTSEC-2026-0538`** `quinn-udp` `0.5.15` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.45` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0592`** `url` `2.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0620`** `curve25519-dalek` `5.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `anyhow` `1.0.102` (cargo, `Cargo.toml`)
@@ -148,21 +150,21 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_caca7388_0531_4e79_a6db_0f67348b253d["caca7388-0531-4e79-a6db-0f67348b253d"]:::atlasCategory
+        mod_d5e69d37_dfe0_42e6_921f_edc92b237cfe["d5e69d37-dfe0-42e6-921f-edc92b237cfe"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_test_yml_build["build-test.yml#build"]:::atlasJob
         job_lint_yml_lint["lint.yml#lint"]:::atlasJob
         job_version_bump_yml_bump_version["version-bump.yml#bump_version"]:::atlasJob
     end
-    mod_caca7388_0531_4e79_a6db_0f67348b253d -->|BUILT_BY| job_build_test_yml_build
-    mod_caca7388_0531_4e79_a6db_0f67348b253d -->|BUILT_BY| job_lint_yml_lint
-    mod_caca7388_0531_4e79_a6db_0f67348b253d -->|BUILT_BY| job_version_bump_yml_bump_version
+    mod_d5e69d37_dfe0_42e6_921f_edc92b237cfe -->|BUILT_BY| job_build_test_yml_build
+    mod_d5e69d37_dfe0_42e6_921f_edc92b237cfe -->|BUILT_BY| job_lint_yml_lint
+    mod_d5e69d37_dfe0_42e6_921f_edc92b237cfe -->|BUILT_BY| job_version_bump_yml_bump_version
 ```
 
-- `caca7388-0531-4e79-a6db-0f67348b253d` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
-- `caca7388-0531-4e79-a6db-0f67348b253d` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `caca7388-0531-4e79-a6db-0f67348b253d` (code_module) --[BUILT_BY]--> `version-bump.yml#bump_version` (ci_job)
+- `d5e69d37-dfe0-42e6-921f-edc92b237cfe` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
+- `d5e69d37-dfe0-42e6-921f-edc92b237cfe` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `d5e69d37-dfe0-42e6-921f-edc92b237cfe` (code_module) --[BUILT_BY]--> `version-bump.yml#bump_version` (ci_job)
 
 
 ## CI/CD Pipeline Topology

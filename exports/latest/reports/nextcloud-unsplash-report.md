@@ -59,7 +59,7 @@ graph TD;
 
 - **Overall Grade**: `F` (59.58/100)
 - **Technical Debt Score**: 40.42
-- **Estimated Remediation Effort**: 96.08h
+- **Estimated Remediation Effort**: 97.08h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -67,7 +67,7 @@ graph TD;
 | Dependency Health | `A` | 95.73 | 0.15 | dependencies=117, outdated=0, vulnerable=10, has_lockfile=True |
 | Maintainability | `A` | 92.50 | 0.15 | avg_cognitive=0.67, max_cognitive=21, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 39.00 | 0.15 | workflows=3, operational_antipatterns=7, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=58, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=59, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -76,7 +76,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 117 | **Vulnerabilities**: 58 | **Secrets**: 0
+- **Dependencies Parsed**: 117 | **Vulnerabilities**: 59 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2pr8-phx7-x9h3`** `protobufjs` `7.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -98,6 +98,7 @@ graph TD;
 - **[MEDIUM] `GHSA-6w3j-5fw6-r9vr`** `joi` `18.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-75px-5xx7-5xc7`** `protobufjs` `7.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-777c-7fjr-54vf`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7cfw-w2rf-f3jc`** `fast-xml-parser` `5.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7q8q-rj6j-mhjq`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-898c-q2cr-xwhg`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8r9p-f939-6h3c`** `follow-redirects` `1.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -118,7 +119,6 @@ graph TD;
 - **[MEDIUM] `GHSA-jggg-4jg4-v7c6`** `protobufjs` `7.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jqh4-m9w3-8hp9`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jvwf-75h9-cwgg`** `protobufjs` `7.5.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-m8m8-qj5v-23w3`** `axios` `1.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@nextcloud/e2e-test-server` `0.4.0` (npm, `package-lock.json`)
@@ -163,7 +163,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_960032fd_2f48_458c_a95a_e116efba7ff1["960032fd-2f48-458c-a95a-e116efba7ff1"]:::atlasCategory
+        mod_4a096b3a_0c68_4c6c_ae14_120f8b2eeca7["4a096b3a-0c68-4c6c-ae14-120f8b2eeca7"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_appstore_build_publish_yml_build_and_publish["appstore-build-publish.yml#build_and_publish"]:::atlasJob
@@ -171,16 +171,16 @@ flowchart LR
         job_playwright_yml_test["playwright.yml#test"]:::atlasJob
         job_release_relay_yml_notify["release-relay.yml#notify"]:::atlasJob
     end
-    mod_960032fd_2f48_458c_a95a_e116efba7ff1 -->|BUILT_BY| job_playwright_yml_get_branches
-    mod_960032fd_2f48_458c_a95a_e116efba7ff1 -->|BUILT_BY| job_playwright_yml_test
-    mod_960032fd_2f48_458c_a95a_e116efba7ff1 -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
-    mod_960032fd_2f48_458c_a95a_e116efba7ff1 -->|DEPLOYED_BY| job_release_relay_yml_notify
+    mod_4a096b3a_0c68_4c6c_ae14_120f8b2eeca7 -->|BUILT_BY| job_playwright_yml_get_branches
+    mod_4a096b3a_0c68_4c6c_ae14_120f8b2eeca7 -->|BUILT_BY| job_playwright_yml_test
+    mod_4a096b3a_0c68_4c6c_ae14_120f8b2eeca7 -->|DEPLOYED_BY| job_appstore_build_publish_yml_build_and_publish
+    mod_4a096b3a_0c68_4c6c_ae14_120f8b2eeca7 -->|DEPLOYED_BY| job_release_relay_yml_notify
 ```
 
-- `960032fd-2f48-458c-a95a-e116efba7ff1` (code_module) --[BUILT_BY]--> `playwright.yml#get-branches` (ci_job)
-- `960032fd-2f48-458c-a95a-e116efba7ff1` (code_module) --[BUILT_BY]--> `playwright.yml#test` (ci_job)
-- `960032fd-2f48-458c-a95a-e116efba7ff1` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
-- `960032fd-2f48-458c-a95a-e116efba7ff1` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
+- `4a096b3a-0c68-4c6c-ae14-120f8b2eeca7` (code_module) --[BUILT_BY]--> `playwright.yml#get-branches` (ci_job)
+- `4a096b3a-0c68-4c6c-ae14-120f8b2eeca7` (code_module) --[BUILT_BY]--> `playwright.yml#test` (ci_job)
+- `4a096b3a-0c68-4c6c-ae14-120f8b2eeca7` (code_module) --[DEPLOYED_BY]--> `appstore-build-publish.yml#build_and_publish` (ci_job)
+- `4a096b3a-0c68-4c6c-ae14-120f8b2eeca7` (code_module) --[DEPLOYED_BY]--> `release-relay.yml#notify` (ci_job)
 
 
 ## CI/CD Pipeline Topology

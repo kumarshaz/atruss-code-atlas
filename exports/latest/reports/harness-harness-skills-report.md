@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for harness/harness-skills
 # Repository Architecture Analysis: harness/harness-skills
 
 ## Metadata
-- **SHA**: `652f1aee1192a35c927d8ce7858322bf3b9ad19f`
+- **SHA**: `7e46ba1fcd1a69bc0a623cde37130d373b8ef707`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics

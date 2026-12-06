@@ -93,7 +93,7 @@ graph TD;
 
 - **Overall Grade**: `F` (39.35/100)
 - **Technical Debt Score**: 60.65
-- **Estimated Remediation Effort**: 273.58h
+- **Estimated Remediation Effort**: 294.58h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -101,7 +101,7 @@ graph TD;
 | Dependency Health | `A` | 96.66 | 0.15 | dependencies=539, outdated=0, vulnerable=36, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.64, max_cognitive=52, fitness_violations=3, oversized_files=17 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=24, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=176, secrets=0, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=197, secrets=0, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -112,7 +112,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 539 | **Vulnerabilities**: 176 | **Secrets**: 0
+- **Dependencies Parsed**: 539 | **Vulnerabilities**: 197 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -128,10 +128,12 @@ graph TD;
 - **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `3.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3xc5-wrhm-f963`** `github.com/go-git/go-git/v5` `5.16.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-45gg-vh54-h5m9`** `golang.org/x/crypto` `0.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-45rx-2jwx-cxfr`** `@opentelemetry/propagator-jaeger` `1.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4pf9-5fpx-xmr6`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.12.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52v5-jr5w-gjxr`** `sigstore` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -148,13 +150,11 @@ graph TD;
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-75px-5xx7-5xc7`** `protobufjs` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-78mq-xcr3-xm33`** `golang.org/x/crypto` `0.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7c32-79xj-j3jp`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7v5v-9h63-cj86`** `@grpc/grpc-js` `1.10.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-83g3-92jg-28cx`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8988-4f7v-96qf`** `@opentelemetry/core` `1.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-89gr-r52h-f8rx`** `golang.org/x/crypto` `0.45.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-8x88-c5mf-7j5w`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-99f4-grh7-6pcq`** `@grpc/grpc-js` `1.10.8` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `com.fasterxml.jackson.core:jackson-databind` `2.19.1` (Maven, `.cog/templates/java/extra/build.gradle`)

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/website
 # Repository Architecture Analysis: plausible/website
 
 ## Metadata
-- **SHA**: `7467b19d589067f318d7ef8a823c92c466474f2f`
+- **SHA**: `112c7058fade6c28d87c931eac76a0a6b7906034`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for plausible/website
 
 ## Context
 - **Repository**: `plausible/website`
-- **SHA**: `7467b19d589067f318d7ef8a823c92c466474f2f`
+- **SHA**: `112c7058fade6c28d87c931eac76a0a6b7906034`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby
 
@@ -56,22 +56,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (68.56/100)
-- **Technical Debt Score**: 31.44
-- **Estimated Remediation Effort**: 69.36h
+- **Overall Grade**: `D` (68.49/100)
+- **Technical Debt Score**: 31.51
+- **Estimated Remediation Effort**: 71.38h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 95.73 | 0.15 | dependencies=211, outdated=0, vulnerable=18, has_lockfile=True |
+| Dependency Health | `A` | 95.26 | 0.15 | dependencies=211, outdated=0, vulnerable=20, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `B` | 88.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=60, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=62, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 211 | **Vulnerabilities**: 60 | **Secrets**: 0
+- **Dependencies Parsed**: 211 | **Vulnerabilities**: 62 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -102,6 +102,8 @@ graph TD;
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-952p-6rrq-rcjv`** `micromatch` `4.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.20.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f8q6-p94x-37v3`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -112,8 +114,6 @@ graph TD;
 - **[MEDIUM] `GHSA-grv7-fg5c-xmjg`** `braces` `3.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hwj9-h5mp-3pm3`** `postcss` `7.0.32` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hwj9-h5mp-3pm3`** `postcss` `7.0.35` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mh29-5h37-fv8m`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `jekyll` `3.5` (gem, `Gemfile`)
@@ -158,7 +158,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_f97ebb53_c15f_431e_a173_b6b90ec495f7["f97ebb53-c15f-431e-a173-b6b90ec495f7"]:::atlasCategory
+        mod_ec6d52aa_5f2b_4601_ad27_97594a553c40["ec6d52aa-5f2b-4601-ad27-97594a553c40"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -172,19 +172,19 @@ flowchart LR
         env_production["production"]:::atlasTarget
     end
     job_jekyll_yml_deploy -->|DEPLOYS_TO| env_production
-    mod_f97ebb53_c15f_431e_a173_b6b90ec495f7 -->|BUILT_BY| job_jekyll_yml_build
-    mod_f97ebb53_c15f_431e_a173_b6b90ec495f7 -->|DEPLOYED_BY| job_jekyll_yml_deploy
-    mod_f97ebb53_c15f_431e_a173_b6b90ec495f7 -->|PACKAGED_BY| art_Dockerfile
-    mod_f97ebb53_c15f_431e_a173_b6b90ec495f7 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_ec6d52aa_5f2b_4601_ad27_97594a553c40 -->|BUILT_BY| job_jekyll_yml_build
+    mod_ec6d52aa_5f2b_4601_ad27_97594a553c40 -->|DEPLOYED_BY| job_jekyll_yml_deploy
+    mod_ec6d52aa_5f2b_4601_ad27_97594a553c40 -->|PACKAGED_BY| art_Dockerfile
+    mod_ec6d52aa_5f2b_4601_ad27_97594a553c40 -->|PACKAGED_BY| art_docker_compose_yml
     art_Dockerfile -->|DEPLOYED_BY| job_jekyll_yml_deploy
     art_docker_compose_yml -->|DEPLOYED_BY| job_jekyll_yml_deploy
 ```
 
 - `jekyll.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `production` (environment)
-- `f97ebb53-c15f-431e-a173-b6b90ec495f7` (code_module) --[BUILT_BY]--> `jekyll.yml#build` (ci_job)
-- `f97ebb53-c15f-431e-a173-b6b90ec495f7` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
-- `f97ebb53-c15f-431e-a173-b6b90ec495f7` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `f97ebb53-c15f-431e-a173-b6b90ec495f7` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `ec6d52aa-5f2b-4601-ad27-97594a553c40` (code_module) --[BUILT_BY]--> `jekyll.yml#build` (ci_job)
+- `ec6d52aa-5f2b-4601-ad27-97594a553c40` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
+- `ec6d52aa-5f2b-4601-ad27-97594a553c40` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `ec6d52aa-5f2b-4601-ad27-97594a553c40` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
 - `docker-compose.yml` (container) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
 

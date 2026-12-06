@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Starter
 # Repository Architecture Analysis: TryGhost/Starter
 
 ## Metadata
-- **SHA**: `df9ce611337d22cfdd519e309e9c0d97b0c67a02`
+- **SHA**: `7ffb32be3ea577b1d94c060a2634845244a92c0b`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/Starter
 
 ## Context
 - **Repository**: `TryGhost/Starter`
-- **SHA**: `df9ce611337d22cfdd519e309e9c0d97b0c67a02`
+- **SHA**: `7ffb32be3ea577b1d94c060a2634845244a92c0b`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -78,18 +78,18 @@ graph TD;
 - **Dependencies Parsed**: 14 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `@babel/core` `8.1.3` (npm, `package.json`)
-- `@babel/preset-env` `8.0.7` (npm, `package.json`)
-- `@rollup/plugin-babel` `7.1.0` (npm, `package.json`)
+- `@babel/core` `8.1.5` (npm, `package.json`)
+- `@babel/preset-env` `8.1.5` (npm, `package.json`)
+- `@rollup/plugin-babel` `7.2.0` (npm, `package.json`)
 - `@rollup/plugin-commonjs` `29.0.3` (npm, `package.json`)
 - `@rollup/plugin-node-resolve` `16.0.3` (npm, `package.json`)
 - `@rollup/plugin-terser` `1.0.2` (npm, `package.json`)
 - `bestzip` `4.0.4` (npm, `package.json`)
 - `gscan` `6.7.0` (npm, `package.json`)
-- `postcss` `8.5.33` (npm, `package.json`)
+- `postcss` `8.5.34` (npm, `package.json`)
 - `postcss-import` `17.0.1` (npm, `package.json`)
 - `postcss-preset-env` `11.6.3` (npm, `package.json`)
-- `rollup` `4.68.8` (npm, `package.json`)
+- `rollup` `4.69.3` (npm, `package.json`)
 - `rollup-plugin-livereload` `2.0.5` (npm, `package.json`)
 - `rollup-plugin-postcss` `4.0.2` (npm, `package.json`)
 
@@ -103,7 +103,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_4a233963_6e8e_45e5_8c71_9aa0e07d22ed["4a233963-6e8e-45e5-8c71-9aa0e07d22ed"]:::atlasCategory
+        mod_d6c241e3_0c9c_4e38_979e_ffaf0b31fd63["d6c241e3-0c9c-4e38-979e-ffaf0b31fd63"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_deploy_theme_yml_deploy["deploy-theme.yml#deploy"]:::atlasJob
@@ -111,16 +111,16 @@ flowchart LR
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_4a233963_6e8e_45e5_8c71_9aa0e07d22ed -->|BUILT_BY| job_deploy_theme_yml_test
-    mod_4a233963_6e8e_45e5_8c71_9aa0e07d22ed -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_4a233963_6e8e_45e5_8c71_9aa0e07d22ed -->|BUILT_BY| job_test_yml_test
-    mod_4a233963_6e8e_45e5_8c71_9aa0e07d22ed -->|DEPLOYED_BY| job_deploy_theme_yml_deploy
+    mod_d6c241e3_0c9c_4e38_979e_ffaf0b31fd63 -->|BUILT_BY| job_deploy_theme_yml_test
+    mod_d6c241e3_0c9c_4e38_979e_ffaf0b31fd63 -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_d6c241e3_0c9c_4e38_979e_ffaf0b31fd63 -->|BUILT_BY| job_test_yml_test
+    mod_d6c241e3_0c9c_4e38_979e_ffaf0b31fd63 -->|DEPLOYED_BY| job_deploy_theme_yml_deploy
 ```
 
-- `4a233963-6e8e-45e5-8c71-9aa0e07d22ed` (code_module) --[BUILT_BY]--> `deploy-theme.yml#test` (ci_job)
-- `4a233963-6e8e-45e5-8c71-9aa0e07d22ed` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `4a233963-6e8e-45e5-8c71-9aa0e07d22ed` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
-- `4a233963-6e8e-45e5-8c71-9aa0e07d22ed` (code_module) --[DEPLOYED_BY]--> `deploy-theme.yml#deploy` (ci_job)
+- `d6c241e3-0c9c-4e38-979e-ffaf0b31fd63` (code_module) --[BUILT_BY]--> `deploy-theme.yml#test` (ci_job)
+- `d6c241e3-0c9c-4e38-979e-ffaf0b31fd63` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `d6c241e3-0c9c-4e38-979e-ffaf0b31fd63` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `d6c241e3-0c9c-4e38-979e-ffaf0b31fd63` (code_module) --[DEPLOYED_BY]--> `deploy-theme.yml#deploy` (ci_job)
 
 
 ## CI/CD Pipeline Topology

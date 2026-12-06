@@ -57,17 +57,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (67.93/100)
-- **Technical Debt Score**: 32.07
-- **Estimated Remediation Effort**: 78.15h
+- **Overall Grade**: `D` (67.90/100)
+- **Technical Debt Score**: 32.10
+- **Estimated Remediation Effort**: 82.15h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.36, max_cc=7, duplication=85.64%, dead_code=0 |
-| Dependency Health | `A` | 97.84 | 0.15 | dependencies=487, outdated=0, vulnerable=21, has_lockfile=True |
+| Dependency Health | `A` | 97.64 | 0.15 | dependencies=487, outdated=0, vulnerable=23, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.78, max_cognitive=20, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=50, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=54, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -76,7 +76,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 487 | **Vulnerabilities**: 50 | **Secrets**: 0
+- **Dependencies Parsed**: 487 | **Vulnerabilities**: 54 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -107,18 +107,18 @@ graph TD;
 - **[MEDIUM] `GHSA-968p-4wvh-cqc8`** `@babel/runtime` `7.25.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-968p-4wvh-cqc8`** `@babel/runtime` `7.25.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c83g-rgw3-j3cx`** `browserslist` `4.24.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fjxv-7rqg-78g4`** `form-data` `2.5.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fv7c-fp4j-7gwp`** `@babel/plugin-transform-modules-systemjs` `7.25.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hmw2-7cc7-3qxx`** `form-data` `2.5.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-j3q9-mxjg-w52f`** `path-to-regexp` `8.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-m5mm-p8h7-m29v`** `serialize-javascript` `6.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mh29-5h37-fv8m`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@babel/cli` `7.25.7` (npm, `package-lock.json`)
@@ -163,15 +163,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_16112232_f5cc_41be_9cdd_bea18de9491f["16112232-f5cc-41be-9cdd-bea18de9491f"]:::atlasCategory
+        mod_71ebb0c6_b1c8_44c3_a210_7a83e89abdf3["71ebb0c6-b1c8-44c3-a210-7a83e89abdf3"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_node_js_yml_build["node.js.yml#build"]:::atlasJob
     end
-    mod_16112232_f5cc_41be_9cdd_bea18de9491f -->|BUILT_BY| job_node_js_yml_build
+    mod_71ebb0c6_b1c8_44c3_a210_7a83e89abdf3 -->|BUILT_BY| job_node_js_yml_build
 ```
 
-- `16112232-f5cc-41be-9cdd-bea18de9491f` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
+- `71ebb0c6-b1c8-44c3-a210-7a83e89abdf3` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for grafana/ai-sdk
 # Repository Architecture Analysis: grafana/ai-sdk
 
 ## Metadata
-- **SHA**: `876ec81fc7ed77e5536c03b4f988afeb75cd847f`
+- **SHA**: `0189b07a09c2ddd70f9ed1d243617f09d9dc07c1`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 26.17
-- **avg_cyclomatic_complexity**: 17.28
+- **avg_cognitive_complexity**: 27.2
+- **avg_cyclomatic_complexity**: 18.03
 - **component_count**: 256
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 6.24
+- **duplication_pct**: 6.55
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 980
+- **files_analyzed**: 1052
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Go Service
 - **import_edges**: 100 entry(ies)
-- **loc**: 230292
-- **max_cognitive_complexity**: 161
-- **max_cyclomatic_complexity**: 101
-- **sloc**: 204839
-- **test_file_count**: 1549
+- **loc**: 241590
+- **max_cognitive_complexity**: 168
+- **max_cyclomatic_complexity**: 106
+- **sloc**: 215417
+- **test_file_count**: 1726
 
 # Architecture: grafana/ai-sdk
 
 ## Context
 - **Repository**: `grafana/ai-sdk`
-- **SHA**: `876ec81fc7ed77e5536c03b4f988afeb75cd847f`
+- **SHA**: `0189b07a09c2ddd70f9ed1d243617f09d9dc07c1`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -50,20 +50,20 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["grafana/ai-sdk (256 components)"]):::atlasRoot
-    subgraph sg_dir_0_ai_gateway["ai-gateway (181)"]
+    subgraph sg_dir_0_ai_gateway["ai-gateway (172)"]
       direction TB
-      dir_0_ai_gateway["ai-gateway (181)"]:::atlasCategory
-      sub_0_0_pkg["pkg (100)"]:::atlasWorkflow
+      dir_0_ai_gateway["ai-gateway (172)"]:::atlasCategory
+      sub_0_0_pkg["pkg (89)"]:::atlasWorkflow
       dir_0_ai_gateway --> sub_0_0_pkg
       sub_0_1_internal["internal (39)"]:::atlasWorkflow
       dir_0_ai_gateway --> sub_0_1_internal
-      sub_0_2_openai["openai (17)"]:::atlasWorkflow
+      sub_0_2_openai["openai (19)"]:::atlasWorkflow
       dir_0_ai_gateway --> sub_0_2_openai
       sub_0_more["+4 more submodules (25)"]:::atlasMore
       dir_0_ai_gateway --> sub_0_more
     end
     repo_root --> dir_0_ai_gateway
-    dir_1__root_["(root) (71)"]:::atlasCategory
+    dir_1__root_["(root) (80)"]:::atlasCategory
     repo_root --> dir_1__root_
     dir_2_test["test (3)"]:::atlasCategory
     repo_root --> dir_2_test
@@ -75,8 +75,8 @@ graph TD;
 
 Showing top 60 representative components out of 256 across 4 module group(s):
 
-- **Module `ai-gateway`** (181 components — module: 179, MODULE: 2)
-- **Module `(root)`** (71 components — module: 71)
+- **Module `ai-gateway`** (172 components — module: 170, MODULE: 2)
+- **Module `(root)`** (80 components — module: 80)
 - **Module `test`** (3 components — MODULE: 3)
 - **Module `release`** (1 components — MODULE: 1)
 
@@ -94,12 +94,11 @@ Showing top 60 representative components out of 256 across 4 module group(s):
 - **adapter_test** (`ai-gateway/openai/chatcompletions/adapter_test.go`): module
 - **agent** (`agent.go`): module
 - **agent_test** (`agent_test.go`): module
+- **agent_ui_data_conversion_test** (`agent_ui_data_conversion_test.go`): module
 - **agent_ui_validation** (`agent_ui_validation.go`): module
 - **agent_ui_validation_test** (`agent_ui_validation_test.go`): module
 - **ai-sdk-release-tooling** (`release/tooling/package.json`): MODULE
 - **aigateway_manifest** (`ai-gateway/pkg/internal/manifestdata/aigateway_manifest.go`): module
-- **anthropic_policy** (`ai-gateway/pkg/internal/nativeoptions/anthropic_policy.go`): module
-- **anthropic_policy_test** (`ai-gateway/pkg/internal/nativeoptions/anthropic_policy_test.go`): module
 - **attempts** (`ai-gateway/internal/execution/attempts.go`): module
 - **attempts_test** (`ai-gateway/internal/execution/attempts_test.go`): module
 - **call_defaults_test** (`ai-gateway/pkg/internal/gateway/call_defaults_test.go`): module
@@ -140,26 +139,27 @@ Showing top 60 representative components out of 256 across 4 module group(s):
 - **dependency_test** (`ai-gateway/catalog/dependency_test.go`): module
 - **diagnostics** (`ai-gateway/openai/chatcompletions/diagnostics.go`): module
 - **discovery** (`ai-gateway/internal/host/discovery.go`): module
+- **doc** (`ai-gateway/catalog/doc.go`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (45.69/100)
-- **Technical Debt Score**: 54.31
-- **Estimated Remediation Effort**: 53.58h
+- **Overall Grade**: `F` (41.40/100)
+- **Technical Debt Score**: 58.60
+- **Estimated Remediation Effort**: 57.71h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 33.64 | 0.20 | avg_cc=17.28, max_cc=101, duplication=6.24%, dead_code=1 |
-| Dependency Health | `A` | 99.77 | 0.15 | dependencies=872, outdated=0, vulnerable=4, has_lockfile=True |
-| Maintainability | `F` | 18.00 | 0.15 | avg_cognitive=26.17, max_cognitive=161, fitness_violations=2, oversized_files=4 |
+| Code Quality | `F` | 33.17 | 0.20 | avg_cc=18.03, max_cc=106, duplication=6.55%, dead_code=1 |
+| Dependency Health | `A` | 99.78 | 0.15 | dependencies=901, outdated=0, vulnerable=4, has_lockfile=True |
+| Maintainability | `F` | 18.00 | 0.15 | avg_cognitive=27.20, max_cognitive=168, fitness_violations=2, oversized_files=4 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=29, parallel_branches=True |
-| Security | `F` | 54.00 | 0.20 | vulnerabilities=3, secrets=1, pipeline_security_findings=0 |
+| Security | `F` | 33.00 | 0.20 | vulnerabilities=6, secrets=1, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (161.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (101.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (168.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (106.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **@grafana/aigateway-app** (`ai-gateway`, react_ts_js, pnpm)
@@ -171,31 +171,36 @@ Showing top 60 representative components out of 256 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 872 | **Vulnerabilities**: 3 | **Secrets**: 1
+- **Dependencies Parsed**: 901 | **Vulnerabilities**: 6 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `14.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `2.7.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `14.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `ai-gateway/test/providerwire-v4/native-provider-proxy.ts:8` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
-- `github.com/anthropics/anthropic-sdk-go` `1.80.0` (golang, `ai-gateway/go.mod`)
 - `github.com/anthropics/anthropic-sdk-go` `1.80.0` (golang, `middleware/agentobservability/go.mod`)
-- `github.com/anthropics/anthropic-sdk-go` `1.80.0` (golang, `providers/anthropic/go.mod`)
-- `github.com/anthropics/anthropic-sdk-go` `1.80.0` (golang, `providers/azure/go.mod`)
-- `github.com/anthropics/anthropic-sdk-go` `1.80.0` (golang, `test/conformance/go.mod`)
-- `github.com/anthropics/anthropic-sdk-go` `1.80.0` (golang, `test/integration/testserver/go.mod`)
-- `github.com/aws/aws-sdk-go-v2` `1.47.4` (golang, `providers/bedrock/go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.10` (golang, `providers/bedrock/go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.20.10` (golang, `providers/bedrock/go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.20.10` (golang, `test/conformance/go.mod`)
+- `github.com/anthropics/anthropic-sdk-go/v2` `2.15.0` (golang, `ai-gateway/go.mod`)
+- `github.com/anthropics/anthropic-sdk-go/v2` `2.15.0` (golang, `providers/anthropic/go.mod`)
+- `github.com/anthropics/anthropic-sdk-go/v2` `2.15.0` (golang, `providers/azure/go.mod`)
+- `github.com/anthropics/anthropic-sdk-go/v2` `2.15.0` (golang, `test/conformance/go.mod`)
+- `github.com/anthropics/anthropic-sdk-go/v2` `2.15.0` (golang, `test/integration/testserver/go.mod`)
+- `github.com/aws/aws-sdk-go-v2` `1.48.1` (golang, `providers/bedrock/go.mod`)
+- `github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream` `1.7.28` (golang, `test/conformance/go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.22` (golang, `providers/bedrock/go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.4` (golang, `providers/bedrock/go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.4` (golang, `test/conformance/go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.4` (golang, `test/integration/testserver/go.mod`)
 - `github.com/go-jose/go-jose/v4` `4.1.9` (golang, `ai-gateway/go.mod`)
-- `github.com/grafana/agento11y/go` `0.20.0` (golang, `ai-gateway/go.mod`)
-- `github.com/grafana/agento11y/go` `0.20.0` (golang, `middleware/agentobservability/go.mod`)
-- `github.com/grafana/agento11y/go-providers/anthropic` `0.20.0` (golang, `middleware/agentobservability/go.mod`)
+- `github.com/grafana/agento11y/go` `0.20.1` (golang, `ai-gateway/go.mod`)
+- `github.com/grafana/agento11y/go` `0.20.1` (golang, `middleware/agentobservability/go.mod`)
+- `github.com/grafana/agento11y/go-providers/anthropic` `0.20.1` (golang, `middleware/agentobservability/go.mod`)
 - `github.com/grafana/ai-sdk` `0.1.0-alpha.5` (golang, `ai-gateway/go.mod`)
 - `github.com/grafana/ai-sdk` `0.1.0-alpha.5` (golang, `examples/agent-chat/go.mod`)
 - `github.com/grafana/ai-sdk` `0.1.0-alpha.5` (golang, `examples/structured-extraction/go.mod`)
@@ -210,9 +215,7 @@ Showing top 60 representative components out of 256 across 4 module group(s):
 - `github.com/grafana/ai-sdk` `0.1.0-alpha.5` (golang, `providers/openai-compatible/go.mod`)
 - `github.com/grafana/ai-sdk` `0.1.0-alpha.5` (golang, `providers/openai/go.mod`)
 - `github.com/grafana/ai-sdk` `0.1.0-alpha.5` (golang, `test/conformance/go.mod`)
-- `github.com/grafana/ai-sdk` `0.1.0-alpha.5` (golang, `test/integration/testserver/go.mod`)
-- `github.com/grafana/ai-sdk/middleware/agentobservability` `0.1.0-alpha.2` (golang, `ai-gateway/go.mod`)
-- ... (+842 more dependencies)
+- ... (+871 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -224,7 +227,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2eb331df_81db_44a1_8526_f15ce06d8626["2eb331df-81db-44a1-8526-f15ce06d8626"]:::atlasCategory
+        mod_8d9d3c03_46f6_4374_a326_017dc82588a9["8d9d3c03-46f6-4374-a326-017dc82588a9"]:::atlasCategory
         mod_ai_gateway["ai-gateway"]:::atlasCategory
         mod_ai_gateway__config["ai-gateway/.config"]:::atlasCategory
         mod_providers_anthropic["providers/anthropic"]:::atlasCategory
@@ -249,7 +252,7 @@ flowchart LR
         job_publish_ai_gateway_ops_yml_source_ci["publish-ai-gateway-ops.yml#source-ci"]:::atlasJob
         job_release_please_yml_release_please["release-please.yml#release-please"]:::atlasJob
     end
-    mod_2eb331df_81db_44a1_8526_f15ce06d8626 -->|PACKAGED_BY| art_ai_gateway__config_docker_compose_base_yaml
+    mod_8d9d3c03_46f6_4374_a326_017dc82588a9 -->|PACKAGED_BY| art_ai_gateway__config_docker_compose_base_yaml
     mod_ai_gateway -->|BUILT_BY| job_ci_yml_gateway_test
     mod_ai_gateway -->|BUILT_BY| job_ci_yml_module_resolution
     mod_ai_gateway -->|BUILT_BY| job_ci_yml_plugin_build
@@ -275,7 +278,7 @@ flowchart LR
     art_ai_gateway_docker_compose_yaml -->|BUILT_BY| job_ci_yml_plugin_validation
 ```
 
-- `2eb331df-81db-44a1-8526-f15ce06d8626` (code_module) --[PACKAGED_BY]--> `ai-gateway/.config/docker-compose-base.yaml` (container)
+- `8d9d3c03-46f6-4374-a326-017dc82588a9` (code_module) --[PACKAGED_BY]--> `ai-gateway/.config/docker-compose-base.yaml` (container)
 - `ai-gateway` (code_module) --[BUILT_BY]--> `ci.yml#gateway-test` (ci_job)
 - `ai-gateway` (code_module) --[BUILT_BY]--> `ci.yml#module-resolution` (ci_job)
 - `ai-gateway` (code_module) --[BUILT_BY]--> `ci.yml#plugin-build` (ci_job)

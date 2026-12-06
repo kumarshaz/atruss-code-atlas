@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for appwrite/sdk-for-cli
 # Repository Architecture Analysis: appwrite/sdk-for-cli
 
 ## Metadata
-- **SHA**: `e0f2942a8667095ea3954d9253b0622bde124243`
+- **SHA**: `9f0850a938c1a16a5ff6805319d618b69fb50c4a`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for appwrite/sdk-for-cli
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 3 entry(ies)
-- **loc**: 122201
+- **loc**: 122329
 - **max_cognitive_complexity**: 9
 - **max_cyclomatic_complexity**: 7
-- **sloc**: 97446
+- **sloc**: 97553
 - **test_file_count**: 99
 
 # Architecture: appwrite/sdk-for-cli
 
 ## Context
 - **Repository**: `appwrite/sdk-for-cli`
-- **SHA**: `e0f2942a8667095ea3954d9253b0622bde124243`
+- **SHA**: `9f0850a938c1a16a5ff6805319d618b69fb50c4a`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 

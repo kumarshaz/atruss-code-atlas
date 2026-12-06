@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "posthog-rs",
-  "sha": "b945978966a40a315a1c0e92f2694cb0b580e5d6",
-  "analyzed_at": "2026-11-29T16:13:13Z",
+  "sha": "b6e9b9219eb4ad231dc1ea6eb496bbbb753d94e1",
+  "analyzed_at": "2026-12-06T16:10:36Z",
   "workflows": [
     {
       "id": "ci.yaml",
@@ -24,7 +24,7 @@
           "id": "clippy",
           "name": "Clippy",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 9,
           "needs": []
         },
         {
@@ -38,7 +38,7 @@
           "id": "build",
           "name": "Build (${{ matrix.name }})",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": []
         },
         {
@@ -68,7 +68,7 @@
           "id": "ffi-msrv",
           "name": "C bindings (MSRV)",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": []
         },
         {
@@ -161,8 +161,8 @@
           "message": "CRITICAL: Job 'ffi-release-version' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 196,
-          "end_line": 210,
+          "start_line": 222,
+          "end_line": 236,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -172,8 +172,8 @@
           "message": "HIGH: Job 'ffi-release-dry-run' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 212,
-          "end_line": 218,
+          "start_line": 238,
+          "end_line": 244,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -183,8 +183,8 @@
           "message": "CRITICAL: Job 'package' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 235,
-          "end_line": 259,
+          "start_line": 264,
+          "end_line": 288,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -194,8 +194,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 196,
-          "end_line": 210,
+          "start_line": 222,
+          "end_line": 236,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -217,7 +217,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
           "start_line": 32,
-          "end_line": 63,
+          "end_line": 72,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -227,8 +227,8 @@
           "message": "Job 'public-api' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 65,
-          "end_line": 79,
+          "start_line": 74,
+          "end_line": 88,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -238,8 +238,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 81,
-          "end_line": 151,
+          "start_line": 90,
+          "end_line": 177,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -249,8 +249,8 @@
           "message": "Job 'ffi' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 153,
-          "end_line": 195,
+          "start_line": 179,
+          "end_line": 221,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -260,8 +260,8 @@
           "message": "Job 'ffi-release-version' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 196,
-          "end_line": 210,
+          "start_line": 222,
+          "end_line": 236,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -271,8 +271,8 @@
           "message": "Job 'ffi-msrv' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 220,
-          "end_line": 233,
+          "start_line": 246,
+          "end_line": 262,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -282,8 +282,8 @@
           "message": "Job 'package' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 235,
-          "end_line": 259,
+          "start_line": 264,
+          "end_line": 288,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -293,8 +293,8 @@
           "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 261,
-          "end_line": 342,
+          "start_line": 290,
+          "end_line": 409,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

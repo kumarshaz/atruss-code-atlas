@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for umami-software/umami
 # Repository Architecture Analysis: umami-software/umami
 
 ## Metadata
-- **SHA**: `dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a`
+- **SHA**: `71b7be542490e6b7b342e4cf6873af592fbc1833`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.73
-- **avg_cyclomatic_complexity**: 3.2
-- **component_count**: 595
-- **dead_code_count**: 6
-- **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 90.05
+- **avg_cognitive_complexity**: 2.75
+- **avg_cyclomatic_complexity**: 3.22
+- **component_count**: 613
+- **dead_code_count**: 4
+- **dead_code_symbols**: 4 entry(ies)
+- **duplication_pct**: 89.54
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1519
+- **files_analyzed**: 1559
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 183598
-- **max_cognitive_complexity**: 100
-- **max_cyclomatic_complexity**: 104
-- **sloc**: 157312
-- **test_file_count**: 254
+- **loc**: 190526
+- **max_cognitive_complexity**: 105
+- **max_cyclomatic_complexity**: 110
+- **sloc**: 162746
+- **test_file_count**: 267
 
 # Architecture: umami-software/umami
 
 ## Context
 - **Repository**: `umami-software/umami`
-- **SHA**: `dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a`
+- **SHA**: `71b7be542490e6b7b342e4cf6873af592fbc1833`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,13 +49,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["umami-software/umami (595 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (588)"]
+    repo_root(["umami-software/umami (613 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (606)"]
       direction TB
-      dir_0_src["src (588)"]:::atlasCategory
-      sub_0_0_app["app (471)"]:::atlasWorkflow
+      dir_0_src["src (606)"]:::atlasCategory
+      sub_0_0_app["app (488)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_app
-      sub_0_1_components["components (115)"]:::atlasWorkflow
+      sub_0_1_components["components (116)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_components
       sub_0_2_lib["lib (2)"]:::atlasWorkflow
       dir_0_src --> sub_0_2_lib
@@ -74,9 +74,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 595 across 5 module group(s):
+Showing top 60 representative components out of 613 across 5 module group(s):
 
-- **Module `src`** (588 components — UI_COMPONENT: 432, API_ROUTE: 154, SERVICE: 2)
+- **Module `src`** (606 components — UI_COMPONENT: 444, API_ROUTE: 160, SERVICE: 2)
 - **Module `packages`** (4 components — MODULE: 2, SERVICE: 2)
 - **Module `(root)`** (1 components — MODULE: 1)
 - **Module `scripts`** (1 components — SERVICE: 1)
@@ -91,20 +91,24 @@ Showing top 60 representative components out of 595 across 5 module group(s):
 - **TeamSettings** (`src/app/(main)/teams/[teamId]/TeamSettings.tsx`): UI_COMPONENT (deps: TeamEditForm, TeamManage, TeamMembersDataTable, TeamTwoFactorSettings, TeamsMemberAddButton)
 - **WebsiteSettings** (`src/app/(main)/websites/[websiteId]/settings/WebsiteSettings.tsx`): UI_COMPONENT (deps: WebsiteData, WebsiteEditForm, WebsiteReplaySettings, WebsiteShareForm, WebsiteTrackingCode)
 - **ErrorIssuePage** (`src/app/(main)/websites/[websiteId]/errors/[issueId]/ErrorIssuePage.tsx`): UI_COMPONENT (deps: ErrorFilters, ErrorStats, SessionModal, WebsiteControls)
+- **EventsPage** (`src/app/(main)/websites/[websiteId]/events/EventsPage.tsx`): UI_COMPONENT (deps: BoardEventProperties, EventProperties, EventsDataTable, EventsMetricsBar)
+- **FunnelMaximizeButton** (`src/app/(main)/websites/[websiteId]/(reports)/funnels/FunnelExpandedView.tsx`): UI_COMPONENT (deps: ConversionChart, FunnelBreakdown, FunnelChart, FunnelStepLabel)
+- **GoogleAdsPage** (`src/app/(main)/websites/[websiteId]/google-ads/GoogleAdsPage.tsx`): UI_COMPONENT (deps: AdsConnectionSelect, GoogleAdsChart, GoogleAdsConversionsTable, GoogleAdsTable)
 - **ReplaysDataTable** (`src/app/(main)/websites/[websiteId]/replays/ReplaysDataTable.tsx`): UI_COMPONENT (deps: ReplayFilterButton, ReplaysTable, SavedReplaysTable, SessionReplaysTable)
 - **ReplaysPage** (`src/app/(main)/websites/[websiteId]/replays/ReplaysPage.tsx`): UI_COMPONENT (deps: ReplayModal, ReplaysDataTable, SavedReplaysDataTable, SessionReplaysDataTable)
 - **SessionsPage** (`src/app/(main)/websites/[websiteId]/sessions/SessionsPage.tsx`): UI_COMPONENT (deps: RevenueSessionsDataTable, SessionModal, SessionProperties, SessionsDataTable)
 - **WebsitesPage** (`src/app/(main)/websites/WebsitesPage.tsx`): UI_COMPONENT (deps: AdminWebsitesDataTable, TeamWebsitesDataTable, WebsiteAddButton, WebsitesDataTable)
+- **BoardComponentSelect** (`src/app/(main)/boards/[boardId]/BoardComponentSelect.tsx`): UI_COMPONENT (deps: BoardComponentRenderer, BoardEventPropertyField, CATEGORIES)
 - **BoardDesignPage** (`src/app/(main)/boards/[boardId]/BoardEditPage.tsx`): UI_COMPONENT (deps: BoardControls, BoardDesignHeader, BoardEditBody)
 - **BoardEditColumn** (`src/app/(main)/boards/[boardId]/BoardEditColumn.tsx`): UI_COMPONENT (deps: BoardComponentRenderer, BoardComponentSelect, CATEGORIES)
 - **BoardViewColumn** (`src/app/(main)/boards/[boardId]/BoardViewColumn.tsx`): UI_COMPONENT (deps: BoardComponentRenderer, BoardEntityBadge, CATEGORIES)
 - **BoardViewPage** (`src/app/(main)/boards/[boardId]/BoardViewPage.tsx`): UI_COMPONENT (deps: BoardControls, BoardViewBody, BoardViewHeader)
 - **BoardsTable** (`src/app/(main)/boards/BoardsTable.tsx`): UI_COMPONENT (deps: BoardDeleteButton, BoardDesignButton, BoardEditButton)
+- **BreakdownPage** (`src/app/(main)/websites/[websiteId]/(reports)/breakdown/BreakdownPage.tsx`): UI_COMPONENT (deps: Breakdown, FunnelBreakdown, GoalBreakdown)
 - **ErrorsPage** (`src/app/(main)/websites/[websiteId]/errors/ErrorsPage.tsx`): UI_COMPONENT (deps: ErrorFilters, ErrorStats, WebsiteControls)
-- **EventsPage** (`src/app/(main)/websites/[websiteId]/events/EventsPage.tsx`): UI_COMPONENT (deps: EventProperties, EventsDataTable, EventsMetricsBar)
 - **FunnelsPage** (`src/app/(main)/websites/[websiteId]/(reports)/funnels/FunnelsPage.tsx`): UI_COMPONENT (deps: BoardFunnel, Funnel, FunnelAddButton)
+- **GoalMaximizeButton** (`src/app/(main)/websites/[websiteId]/(reports)/goals/GoalExpandedView.tsx`): UI_COMPONENT (deps: ConversionChart, FunnelChart, GoalBreakdown)
 - **GoalsPage** (`src/app/(main)/websites/[websiteId]/(reports)/goals/GoalsPage.tsx`): UI_COMPONENT (deps: BoardGoal, Goal, GoalAddButton)
-- **GoogleAdsPage** (`src/app/(main)/websites/[websiteId]/google-ads/GoogleAdsPage.tsx`): UI_COMPONENT (deps: GoogleAdsChart, GoogleAdsConversionsTable, GoogleAdsTable)
 - **UserPage** (`src/app/(main)/admin/users/[userId]/UserPage.tsx`): UI_COMPONENT (deps: UserContext, UserProvider, UserSettings)
 - **UserSettings** (`src/app/(main)/admin/users/[userId]/UserSettings.tsx`): UI_COMPONENT (deps: UserEditForm, UserTwoFactorSettings, UserWebsites)
 - **WebsiteData** (`src/app/(main)/websites/[websiteId]/settings/WebsiteData.tsx`): UI_COMPONENT (deps: WebsiteDeleteForm, WebsiteResetForm, WebsiteTransferForm)
@@ -112,13 +116,16 @@ Showing top 60 representative components out of 595 across 5 module group(s):
 - **AdminTeamsPage** (`src/app/(main)/admin/teams/AdminTeamsPage.tsx`): UI_COMPONENT (deps: AdminTeamsDataTable, TeamsAddButton)
 - **AnnotationsModal** (`src/app/(main)/websites/[websiteId]/annotations/AnnotationsModal.tsx`): UI_COMPONENT (deps: AnnotationDeleteButton, AnnotationEditForm)
 - **ApiKeysPage** (`src/app/(main)/settings/api-keys/ApiKeysPage.tsx`): UI_COMPONENT (deps: ApiKeyAddButton, ApiKeysTable)
-- **BoardComponentSelect** (`src/app/(main)/boards/[boardId]/BoardComponentSelect.tsx`): UI_COMPONENT (deps: BoardComponentRenderer, CATEGORIES)
 - **BoardShareDialog** (`src/app/(main)/boards/[boardId]/BoardShareDialog.tsx`): UI_COMPONENT (deps: BoardShareCreateForm, BoardSharesTable)
 - **BoardViewHeader** (`src/app/(main)/boards/[boardId]/BoardViewHeader.tsx`): UI_COMPONENT (deps: BoardCloneButton, BoardEntityBadge)
 - **BoardsPage** (`src/app/(main)/boards/BoardsPage.tsx`): UI_COMPONENT (deps: BoardAddButton, BoardsDataTable)
 - **CohortsDataTable** (`src/app/(main)/websites/[websiteId]/cohorts/CohortsDataTable.tsx`): UI_COMPONENT (deps: CohortAddButton, CohortsTable)
 - **DashboardEditPage** (`src/app/(main)/dashboard/DashboardEditPage.tsx`): UI_COMPONENT (deps: DashboardEditHeader, DashboardProvider)
 - **DashboardViewPage** (`src/app/(main)/dashboard/DashboardViewPage.tsx`): UI_COMPONENT (deps: DashboardProvider, DashboardViewHeader)
+- **Funnel** (`src/app/(main)/websites/[websiteId]/(reports)/funnels/Funnel.tsx`): UI_COMPONENT (deps: FunnelEditForm, FunnelMaximizeButton)
+- **Goal** (`src/app/(main)/websites/[websiteId]/(reports)/goals/Goal.tsx`): UI_COMPONENT (deps: GoalEditForm, GoalMaximizeButton)
+- **LinkAddButton** (`src/app/(main)/links/LinkAddButton.tsx`): UI_COMPONENT (deps: LinkEditForm, LinksUpgradePlaceholder)
+- **LinksPage** (`src/app/(main)/links/LinksPage.tsx`): UI_COMPONENT (deps: LinkAddButton, LinksUpgradePlaceholder)
 - **LinksTable** (`src/app/(main)/links/LinksTable.tsx`): UI_COMPONENT (deps: LinkDeleteButton, LinkEditButton)
 - **MobileNav** (`src/app/(main)/MobileNav.tsx`): UI_COMPONENT (deps: AdminNav, SettingsNav)
 - **PixelsPage** (`src/app/(main)/pixels/PixelsPage.tsx`): UI_COMPONENT (deps: PixelAddButton, PixelsDataTable)
@@ -135,34 +142,27 @@ Showing top 60 representative components out of 595 across 5 module group(s):
 - **TeamMembersTable** (`src/app/(main)/teams/[teamId]/TeamMembersTable.tsx`): UI_COMPONENT (deps: TeamMemberEditButton, TeamMemberRemoveButton)
 - **TeamsDataTable** (`src/app/(main)/teams/TeamsDataTable.tsx`): UI_COMPONENT (deps: AdminTeamsTable, TeamsTable)
 - **TeamsHeader** (`src/app/(main)/teams/TeamsHeader.tsx`): UI_COMPONENT (deps: TeamsAddButton, TeamsJoinButton)
-- **UTMPage** (`src/app/(main)/websites/[websiteId]/(reports)/utm/UTMPage.tsx`): UI_COMPONENT (deps: BoardUTM, UTM)
-- **UsersPage** (`src/app/(main)/admin/users/UsersPage.tsx`): UI_COMPONENT (deps: UserAddButton, UsersDataTable)
-- **WebsiteAddButton** (`src/app/(main)/websites/WebsiteAddButton.tsx`): UI_COMPONENT (deps: WebsiteAddForm, WebsiteTrackingCode)
-- **AdminTeamsDataTable** (`src/app/(main)/admin/teams/AdminTeamsDataTable.tsx`): UI_COMPONENT (deps: AdminTeamsTable)
-- **AdminTeamsTable** (`src/app/(main)/admin/teams/AdminTeamsTable.tsx`): UI_COMPONENT (deps: TeamDeleteForm)
-- **AdminWebsitesDataTable** (`src/app/(main)/admin/websites/AdminWebsitesDataTable.tsx`): UI_COMPONENT (deps: AdminWebsitesTable)
-- **AdminWebsitesPage** (`src/app/(main)/admin/websites/AdminWebsitesPage.tsx`): UI_COMPONENT (deps: AdminWebsitesDataTable)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (45.22/100)
-- **Technical Debt Score**: 54.78
-- **Estimated Remediation Effort**: 93.20h
+- **Overall Grade**: `F` (45.99/100)
+- **Technical Debt Score**: 54.01
+- **Estimated Remediation Effort**: 95.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 37.20 | 0.20 | avg_cc=3.20, max_cc=104, duplication=90.05%, dead_code=6 |
-| Dependency Health | `A` | 99.88 | 0.15 | dependencies=1266, outdated=0, vulnerable=3, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.73, max_cognitive=100, fitness_violations=3, oversized_files=9 |
+| Code Quality | `F` | 41.12 | 0.20 | avg_cc=3.22, max_cc=110, duplication=89.54%, dead_code=4 |
+| Dependency Health | `A` | 99.80 | 0.15 | dependencies=1253, outdated=0, vulnerable=5, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.75, max_cognitive=105, fitness_violations=3, oversized_files=10 |
 | Pipeline Health | `F` | 45.00 | 0.15 | workflows=5, operational_antipatterns=7, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=2, secrets=8, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=4, secrets=8, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.05) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (100.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (104.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.54) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (105.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (110.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **@umami/api-client** (`packages/api-client`, react_ts_js, pnpm)
@@ -170,27 +170,29 @@ Showing top 60 representative components out of 595 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1266 | **Vulnerabilities**: 2 | **Secrets**: 8
+- **Dependencies Parsed**: 1253 | **Vulnerabilities**: 4 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-7589-6fvf-x4pw`** `effect` `3.20.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vp56-6g26-6827`** `node-fetch` `3.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `6.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `public/intl/messages/ja-JP.json:483` (`"password-change-required": "アカウン***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `public/intl/messages/ja-JP.json:535` (`"api-key-created": "今すぐA***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `src/lib/auth.test.ts:112` (`const API_KEY = 'umam***REDACTED***';`)
-- **[HIGH] `ATRUSS-SEC-005`** at `src/lib/auth.test.ts:305` (`const systemUserPasswordHash = '$2b$***REDACTED***';`)
+- **[HIGH] `ATRUSS-SEC-005`** at `public/intl/messages/ja-JP.json:491` (`"password-change-required": "アカウン***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `public/intl/messages/ja-JP.json:543` (`"api-key-created": "今すぐA***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/lib/auth.test.ts:122` (`const API_KEY = 'umam***REDACTED***';`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/lib/auth.test.ts:315` (`const systemUserPasswordHash = '$2b$***REDACTED***';`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/lib/password.test.ts:42` (`password: '$2b$***REDACTED***',`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/lib/password.test.ts:56` (`password: '$2b$***REDACTED***',`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/lib/password.test.ts:69` (`password: '$2b$***REDACTED***',`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/lib/password.ts:5` (`const SYSTEM_USER_PASSWORD_HASH = '$2b$***REDACTED***';`)
 
 ### Inventory Sample
-- `@biomejs/biome` `2.5.15` (npm, `package.json`)
-- `@biomejs/biome` `2.5.15` (npm, `pnpm-lock.yaml`)
-- `@clickhouse/client` `1.24.0` (npm, `package.json`)
-- `@clickhouse/client` `1.24.0` (npm, `pnpm-lock.yaml`)
+- `@biomejs/biome` `2.6.8` (npm, `package.json`)
+- `@biomejs/biome` `2.6.8` (npm, `pnpm-lock.yaml`)
+- `@clickhouse/client` `1.25.0` (npm, `package.json`)
+- `@clickhouse/client` `1.25.0` (npm, `pnpm-lock.yaml`)
 - `@dicebear/core` `10.7.0` (npm, `package.json`)
 - `@dicebear/core` `10.7.0` (npm, `pnpm-lock.yaml`)
 - `@dicebear/styles` `10.6.0` (npm, `package.json`)
@@ -201,14 +203,14 @@ Showing top 60 representative components out of 595 across 5 module group(s):
 - `@modelcontextprotocol/client` `2.3.1` (npm, `pnpm-lock.yaml`)
 - `@modelcontextprotocol/server` `2.3.1` (npm, `packages/mcp/package.json`)
 - `@modelcontextprotocol/server` `2.3.1` (npm, `pnpm-lock.yaml`)
-- `@netlify/plugin-nextjs` `5.16.2` (npm, `package.json`)
-- `@netlify/plugin-nextjs` `5.16.2` (npm, `pnpm-lock.yaml`)
-- `@playwright/test` `1.64.0` (npm, `package.json`)
-- `@playwright/test` `1.64.0` (npm, `pnpm-lock.yaml`)
-- `@prisma/adapter-pg` `7.10.0` (npm, `package.json`)
-- `@prisma/adapter-pg` `7.10.0` (npm, `pnpm-lock.yaml`)
-- `@prisma/client` `7.10.0` (npm, `package.json`)
-- `@prisma/client` `7.10.0` (npm, `pnpm-lock.yaml`)
+- `@netlify/plugin-nextjs` `5.16.8` (npm, `package.json`)
+- `@netlify/plugin-nextjs` `5.16.8` (npm, `pnpm-lock.yaml`)
+- `@playwright/test` `1.65.1` (npm, `package.json`)
+- `@playwright/test` `1.65.1` (npm, `pnpm-lock.yaml`)
+- `@prisma/adapter-pg` `7.10.1` (npm, `package.json`)
+- `@prisma/adapter-pg` `7.10.1` (npm, `pnpm-lock.yaml`)
+- `@prisma/client` `7.10.1` (npm, `package.json`)
+- `@prisma/client` `7.10.1` (npm, `pnpm-lock.yaml`)
 - `@prisma/extension-read-replicas` `0.5.0` (npm, `package.json`)
 - `@prisma/extension-read-replicas` `0.5.0` (npm, `pnpm-lock.yaml`)
 - `@rollup/plugin-commonjs` `29.0.3` (npm, `package.json`)
@@ -217,7 +219,7 @@ Showing top 60 representative components out of 595 across 5 module group(s):
 - `@rollup/plugin-node-resolve` `16.0.3` (npm, `pnpm-lock.yaml`)
 - `@rollup/plugin-replace` `6.0.3` (npm, `package.json`)
 - `@rollup/plugin-replace` `6.0.3` (npm, `pnpm-lock.yaml`)
-- ... (+1236 more dependencies)
+- ... (+1223 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -229,7 +231,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_da1a77ae_ad2f_4b34_8ea3_a001994bba0f["da1a77ae-ad2f-4b34-8ea3-a001994bba0f"]:::atlasCategory
+        mod_2c2425f2_be68_42f4_bd3f_cb5f4c6daf66["2c2425f2-be68-42f4-bd3f-cb5f4c6daf66"]:::atlasCategory
         mod_packages_api_client["packages/api-client"]:::atlasCategory
         mod_packages_mcp["packages/mcp"]:::atlasCategory
         mod_tests_api["tests/api"]:::atlasCategory
@@ -242,10 +244,10 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_cd_yml_build["cd.yml#build"]:::atlasJob
     end
-    mod_da1a77ae_ad2f_4b34_8ea3_a001994bba0f -->|DEPLOYED_BY| job_cd_yml_build
-    mod_da1a77ae_ad2f_4b34_8ea3_a001994bba0f -->|PACKAGED_BY| art_Dockerfile
-    mod_da1a77ae_ad2f_4b34_8ea3_a001994bba0f -->|PACKAGED_BY| art_docker_compose_test_yml
-    mod_da1a77ae_ad2f_4b34_8ea3_a001994bba0f -->|PACKAGED_BY| art_docker_compose_yml
+    mod_2c2425f2_be68_42f4_bd3f_cb5f4c6daf66 -->|DEPLOYED_BY| job_cd_yml_build
+    mod_2c2425f2_be68_42f4_bd3f_cb5f4c6daf66 -->|PACKAGED_BY| art_Dockerfile
+    mod_2c2425f2_be68_42f4_bd3f_cb5f4c6daf66 -->|PACKAGED_BY| art_docker_compose_test_yml
+    mod_2c2425f2_be68_42f4_bd3f_cb5f4c6daf66 -->|PACKAGED_BY| art_docker_compose_yml
     mod_packages_api_client -->|PACKAGED_BY| art_Dockerfile
     mod_packages_mcp -->|PACKAGED_BY| art_Dockerfile
     mod_tests_api -->|PACKAGED_BY| art_Dockerfile
@@ -254,10 +256,10 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_cd_yml_build
 ```
 
-- `da1a77ae-ad2f-4b34-8ea3-a001994bba0f` (code_module) --[DEPLOYED_BY]--> `cd.yml#build` (ci_job)
-- `da1a77ae-ad2f-4b34-8ea3-a001994bba0f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `da1a77ae-ad2f-4b34-8ea3-a001994bba0f` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yml` (container)
-- `da1a77ae-ad2f-4b34-8ea3-a001994bba0f` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `2c2425f2-be68-42f4-bd3f-cb5f4c6daf66` (code_module) --[DEPLOYED_BY]--> `cd.yml#build` (ci_job)
+- `2c2425f2-be68-42f4-bd3f-cb5f4c6daf66` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `2c2425f2-be68-42f4-bd3f-cb5f4c6daf66` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yml` (container)
+- `2c2425f2-be68-42f4-bd3f-cb5f4c6daf66` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `packages/api-client` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/mcp` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests/api` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

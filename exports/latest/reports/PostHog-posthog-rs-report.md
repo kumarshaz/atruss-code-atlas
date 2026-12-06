@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-rs
 # Repository Architecture Analysis: PostHog/posthog-rs
 
 ## Metadata
-- **SHA**: `b945978966a40a315a1c0e92f2694cb0b580e5d6`
+- **SHA**: `b6e9b9219eb4ad231dc1ea6eb496bbbb753d94e1`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 168
+- **component_count**: 245
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 168
+- **files_analyzed**: 245
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 0 entry(ies)
-- **loc**: 64783
+- **loc**: 109898
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 49972
-- **test_file_count**: 51
+- **sloc**: 88254
+- **test_file_count**: 71
 
 # Architecture: PostHog/posthog-rs
 
 ## Context
 - **Repository**: `PostHog/posthog-rs`
-- **SHA**: `b945978966a40a315a1c0e92f2694cb0b580e5d6`
+- **SHA**: `b6e9b9219eb4ad231dc1ea6eb496bbbb753d94e1`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -49,34 +49,34 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/posthog-rs (168 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (110)"]
+    repo_root(["PostHog/posthog-rs (245 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (164)"]
       direction TB
-      dir_0_src["src (110)"]:::atlasCategory
+      dir_0_src["src (164)"]:::atlasCategory
       sub_0_0_mcp["mcp (68)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_mcp
-      sub_0_1_client["client (21)"]:::atlasWorkflow
+      sub_0_1_client["client (64)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_client
-      sub_0_2__module_root_["(module root) (15)"]:::atlasWorkflow
+      sub_0_2__module_root_["(module root) (16)"]:::atlasWorkflow
       dir_0_src --> sub_0_2__module_root_
-      sub_0_more["+1 more submodules (6)"]:::atlasMore
+      sub_0_more["+2 more submodules (16)"]:::atlasMore
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
-    subgraph sg_dir_1_tests["tests (44)"]
+    subgraph sg_dir_1_tests["tests (64)"]
       direction TB
-      dir_1_tests["tests (44)"]:::atlasCategory
-      sub_1_0__module_root_["(module root) (38)"]:::atlasWorkflow
+      dir_1_tests["tests (64)"]:::atlasCategory
+      sub_1_0__module_root_["(module root) (57)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0__module_root_
       sub_1_1_mcp_support["mcp_support (4)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_mcp_support
       sub_1_2_common["common (1)"]:::atlasWorkflow
       dir_1_tests --> sub_1_2_common
-      sub_1_more["+1 more submodules (1)"]:::atlasMore
+      sub_1_more["+2 more submodules (2)"]:::atlasMore
       dir_1_tests --> sub_1_more
     end
     repo_root --> dir_1_tests
-    dir_2_examples["examples (8)"]:::atlasCategory
+    dir_2_examples["examples (11)"]:::atlasCategory
     repo_root --> dir_2_examples
     dir_3_crates["crates (5)"]:::atlasCategory
     repo_root --> dir_3_crates
@@ -86,11 +86,11 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 168 across 5 module group(s):
+Showing top 60 representative components out of 245 across 5 module group(s):
 
-- **Module `src`** (110 components — module: 110)
-- **Module `tests`** (44 components — module: 44)
-- **Module `examples`** (8 components — module: 8)
+- **Module `src`** (164 components — module: 164)
+- **Module `tests`** (64 components — module: 64)
+- **Module `examples`** (11 components — module: 11)
 - **Module `crates`** (5 components — module: 5)
 - **Module `compliance`** (1 components — module: 1)
 
@@ -99,6 +99,8 @@ Showing top 60 representative components out of 168 across 5 module group(s):
 - **arguments** (`src/mcp/contract/arguments.rs`): module
 - **async_client** (`src/client/async_client.rs`): module
 - **async_emails** (`src/emails/async_emails.rs`): module
+- **autocapture** (`src/laravel/autocapture.rs`): module
+- **batch_tests** (`src/emails/batch_tests.rs`): module
 - **binary** (`src/mcp/privacy/binary.rs`): module
 - **blocking** (`src/client/blocking.rs`): module
 - **blocking_emails** (`src/emails/blocking_emails.rs`): module
@@ -106,17 +108,24 @@ Showing top 60 representative components out of 168 across 5 module group(s):
 - **call_tool** (`src/mcp/server/call_tool.rs`): module
 - **capture** (`src/client/capture.rs`): module
 - **capture_event** (`src/capture_event.rs`): module
+- **capture_event_stateful_tests** (`src/capture_event_stateful_tests.rs`): module
 - **cards** (`src/mcp/privacy/pii/cards.rs`): module
 - **catalog** (`src/mcp/tools/catalog.rs`): module
 - **client** (`src/mcp/session/client.rs`): module
+- **commands** (`src/laravel/commands.rs`): module
 - **common** (`src/client/common.rs`): module
 - **compression** (`src/compression.rs`): module
+- **config** (`src/client/stateful/config.rs`): module
 - **connection** (`src/mcp/session/connection.rs`): module
+- **consent** (`src/client/stateful/consent.rs`): module
 - **constants** (`src/constants.rs`): module
+- **context** (`src/laravel/context.rs`): module
 - **context** (`src/mcp/capture/context.rs`): module
 - **conversation** (`src/mcp/session/conversation.rs`): module
+- **cookie** (`src/laravel/cookie.rs`): module
 - **custom_http_clients** (`examples/custom_http_clients.rs`): module
 - **delivery** (`src/mcp/capture/delivery.rs`): module
+- **drain_lifecycle_tests** (`src/client/stateful/drain_lifecycle_tests.rs`): module
 - **embedded** (`src/mcp/privacy/urls/embedded.rs`): module
 - **endpoints** (`src/endpoints.rs`): module
 - **error** (`src/emails/error.rs`): module
@@ -133,38 +142,29 @@ Showing top 60 representative components out of 168 across 5 module group(s):
 - **feature_flag_evaluations** (`src/feature_flag_evaluations.rs`): module
 - **feature_flags** (`examples/feature_flags.rs`): module
 - **feature_flags** (`src/feature_flags.rs`): module
+- **features** (`src/laravel/features.rs`): module
 - **feedback** (`src/mcp/feedback.rs`): module
 - **ffi** (`crates/posthog-rs-ffi/tests/ffi.rs`): module
 - **fields** (`src/mcp/privacy/urls/fields.rs`): module
 - **finish** (`src/mcp/call/finish.rs`): module
-- **fragments** (`src/mcp/privacy/urls/fragments.rs`): module
-- **global** (`src/global.rs`): module
-- **handle_delivery** (`src/mcp/call/handle_delivery.rs`): module
-- **handler** (`src/mcp/server/handler.rs`): module
-- **http** (`tests/mcp_support/http.rs`): module
-- **identity** (`src/mcp/identity.rs`): module
-- **ids** (`src/mcp/session/ids.rs`): module
-- **initialize** (`src/mcp/server/initialize.rs`): module
-- **injection** (`src/mcp/tools/injection.rs`): module
-- **intent** (`src/mcp/call/intent.rs`): module
-- **json_members** (`src/mcp/privacy/json_members.rs`): module
-- **keys** (`src/mcp/privacy/keys.rs`): module
-- **lib** (`crates/posthog-rs-ffi/src/lib.rs`): module
-- **lib** (`crates/posthog-rs/src/lib.rs`): module
-- **lib** (`src/lib.rs`): module
-- **limits** (`src/mcp/contract/limits.rs`): module
-- **list_tools** (`src/mcp/server/list_tools.rs`): module
+- **flag_bootstrap** (`src/client/stateful/flag_bootstrap.rs`): module
+- **flag_bootstrap_tests** (`src/client/stateful/flag_bootstrap_tests.rs`): module
+- **flag_listener_tests** (`src/client/stateful/flag_listener_tests.rs`): module
+- **flag_listeners** (`src/client/stateful/flag_listeners.rs`): module
+- **flag_reads** (`src/client/stateful/flag_reads.rs`): module
+- **flag_reads_tests** (`src/client/stateful/flag_reads_tests.rs`): module
+- **flag_report** (`src/client/stateful/flag_report.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.05/100)
-- **Technical Debt Score**: 39.95
-- **Estimated Remediation Effort**: 90.99h
+- **Overall Grade**: `D` (60.20/100)
+- **Technical Debt Score**: 39.80
+- **Estimated Remediation Effort**: 90.95h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 97.02 | 0.15 | dependencies=386, outdated=0, vulnerable=23, has_lockfile=True |
+| Dependency Health | `A` | 98.00 | 0.15 | dependencies=576, outdated=0, vulnerable=23, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=24, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=50, secrets=6, pipeline_security_findings=1 |
@@ -180,7 +180,7 @@ Showing top 60 representative components out of 168 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 386 | **Vulnerabilities**: 50 | **Secrets**: 6
+- **Dependencies Parsed**: 576 | **Vulnerabilities**: 50 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -242,15 +242,19 @@ Showing top 60 representative components out of 168 across 5 module group(s):
 - `chrono` `0.4.19` (cargo, `Cargo.toml`)
 - `chrono` `0.4.35` (cargo, `crates/posthog-rs-ffi/Cargo.toml`)
 - `derive_builder` `0.20.2` (cargo, `Cargo.toml`)
+- `dirs` `5` (cargo, `Cargo.toml`)
 - `findshlibs` `0.10` (cargo, `Cargo.toml`)
 - `flate2` `1.0` (cargo, `Cargo.toml`)
 - `fs2` `0.4.3` (cargo, `Cargo.toml`)
 - `futures-util` `0.3` (cargo, `Cargo.toml`)
 - `http` `1` (cargo, `Cargo.toml`)
+- `jpeg-encoder` `0.6.1` (cargo, `Cargo.toml`)
+- `laravel-rust` `0.1.4` (cargo, `Cargo.toml`)
+- `opentelemetry` `0.33` (cargo, `Cargo.toml`)
 - `os_info` `3.14` (cargo, `Cargo.toml`)
 - `posthog` `*` (cargo, `compliance/adapter/Cargo.toml`)
-- `posthog` `1.7.1` (cargo, `crates/posthog-rs-ffi/Cargo.toml`)
-- `posthog` `1.7.1` (cargo, `crates/posthog-rs/Cargo.toml`)
+- `posthog` `1.17.0` (cargo, `crates/posthog-rs-ffi/Cargo.toml`)
+- `posthog` `1.17.0` (cargo, `crates/posthog-rs/Cargo.toml`)
 - `regex` `1.10` (cargo, `Cargo.toml`)
 - `reqwest` `0.13.2` (cargo, `Cargo.toml`)
 - `rmcp` `3.7` (cargo, `Cargo.toml`)
@@ -259,11 +263,7 @@ Showing top 60 representative components out of 168 across 5 module group(s):
 - `serde` `1.0.125` (cargo, `crates/posthog-rs-ffi/Cargo.toml`)
 - `serde_json` `1` (cargo, `compliance/adapter/Cargo.toml`)
 - `serde_json` `1.0.64` (cargo, `Cargo.toml`)
-- `serde_json` `1.0.64` (cargo, `crates/posthog-rs-ffi/Cargo.toml`)
-- `sha1` `0.10.7` (cargo, `Cargo.toml`)
-- `sha2` `0.10` (cargo, `Cargo.toml`)
-- `tokio` `1` (cargo, `Cargo.toml`)
-- ... (+356 more dependencies)
+- ... (+546 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-gitlab
 # Repository Architecture Analysis: mattermost/mattermost-plugin-gitlab
 
 ## Metadata
-- **SHA**: `6262e498993e3d918355568bff5c4c0892676622`
+- **SHA**: `023eb62132d2638ad3f130a960f5e5febb223f34`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 1.58
-- **avg_cyclomatic_complexity**: 2.24
+- **avg_cyclomatic_complexity**: 2.27
 - **component_count**: 12
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 70.68
+- **duplication_pct**: 70.18
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 96
+- **files_analyzed**: 103
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 8712
+- **loc**: 9612
 - **max_cognitive_complexity**: 33
 - **max_cyclomatic_complexity**: 33
-- **sloc**: 6774
-- **test_file_count**: 51
+- **sloc**: 7328
+- **test_file_count**: 57
 
 # Architecture: mattermost/mattermost-plugin-gitlab
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-gitlab`
-- **SHA**: `6262e498993e3d918355568bff5c4c0892676622`
+- **SHA**: `023eb62132d2638ad3f130a960f5e5febb223f34`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -92,44 +92,55 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.91/100)
-- **Technical Debt Score**: 43.09
-- **Estimated Remediation Effort**: 65.91h
+- **Overall Grade**: `F` (53.87/100)
+- **Technical Debt Score**: 46.13
+- **Estimated Remediation Effort**: 79.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 38.00 | 0.20 | avg_cc=2.24, max_cc=33, duplication=70.68%, dead_code=6 |
-| Dependency Health | `A` | 99.23 | 0.15 | dependencies=1372, outdated=0, vulnerable=21, has_lockfile=True |
+| Code Quality | `F` | 38.00 | 0.20 | avg_cc=2.27, max_cc=33, duplication=70.18%, dead_code=6 |
+| Dependency Health | `A` | 98.98 | 0.15 | dependencies=1376, outdated=0, vulnerable=28, has_lockfile=True |
 | Maintainability | `D` | 62.50 | 0.15 | avg_cognitive=1.58, max_cognitive=33, fitness_violations=3, oversized_files=0 |
-| Pipeline Health | `A` | 97.00 | 0.15 | workflows=3, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=30, secrets=0, pipeline_security_findings=3 |
+| Pipeline Health | `C` | 77.00 | 0.15 | workflows=4, operational_antipatterns=2, parallel_branches=False |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=41, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (70.68) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (70.18) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (33.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (33.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1372 | **Vulnerabilities**: 30 | **Secrets**: 0
+- **Dependencies Parsed**: 1376 | **Vulnerabilities**: 41 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.16` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-477h-4r7f-fvrx`** `pbkdf2` `3.1.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4p3w-j4w9-5jqw`** `moment` `2.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p2g-fcmc-qvqq`** `image-size` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5pm8-86m8-9m6r`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.47.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7pqw-9j4j-h8q3`** `extract-zip` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c475-qrg2-pj4r`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jmr9-qjv8-65gv`** `extract-zip` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r4jh-29pc-gfqr`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3rx-r6r6-pgpr`** `image-size` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w5hq-g745-h8pq`** `uuid` `13.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w5hq-g745-h8pq`** `uuid` `8.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -145,7 +156,6 @@ graph TD;
 - **[MEDIUM] `GO-2026-6612`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6617`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/Masterminds/semver/v3` `3.4.0` (golang, `go.mod`)
@@ -178,7 +188,7 @@ graph TD;
 - `@babel/preset-env` `7.26.0` (npm, `webapp/package.json`)
 - `@babel/preset-react` `7.26.3` (npm, `webapp/package-lock.json`)
 - `@babel/preset-react` `7.26.3` (npm, `webapp/package.json`)
-- ... (+1342 more dependencies)
+- ... (+1346 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -219,20 +229,39 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["mattermost/mattermost-plugin-gitlab"]):::atlasRoot
-  subgraph ci_0["ci"]
+  pipeline_root(["mattermost/mattermost-plugin-gitlab (4 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (3 workflows · 3 jobs)"]
     direction TB
-    0_plugin_ci["plugin-ci"]:::atlasJob
+    subgraph sg_wf_0_ci["ci (1 jobs)"]
+      direction TB
+      wf_0_ci(["Trigger: ci"]):::atlasWorkflow
+      job_0_plugin_ci["plugin-ci"]:::atlasJob
+      wf_0_ci --> job_0_plugin_ci
+    end
+    pipeline_root --> wf_0_ci
+    subgraph sg_wf_2_e2e_upgrade["e2e-upgrade (1 jobs)"]
+      direction TB
+      wf_2_e2e_upgrade(["Trigger: e2e-upgrade"]):::atlasWorkflow
+      job_2_upgrade["upgrade"]:::atlasJob
+      wf_2_e2e_upgrade --> job_2_upgrade
+    end
+    pipeline_root --> wf_2_e2e_upgrade
+    subgraph sg_wf_3_e2e["e2e (1 jobs)"]
+      direction TB
+      wf_3_e2e(["Trigger: e2e"]):::atlasWorkflow
+      job_3_playwright["playwright"]:::atlasJob
+      wf_3_e2e --> job_3_playwright
+    end
+    pipeline_root --> wf_3_e2e
   end
-  pipeline_root --> 0_plugin_ci
-  subgraph CodeQL_1["CodeQL"]
+  subgraph sg_grp_1_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    1_analyze["analyze"]:::atlasJob
+    subgraph sg_wf_1_CodeQL["CodeQL (1 jobs)"]
+      direction TB
+      wf_1_CodeQL(["Trigger: CodeQL"]):::atlasWorkflow
+      job_1_analyze["analyze"]:::atlasJob
+      wf_1_CodeQL --> job_1_analyze
+    end
+    pipeline_root --> wf_1_CodeQL
   end
-  pipeline_root --> 1_analyze
-  subgraph e2e_2["e2e"]
-    direction TB
-    2_playwright["playwright"]:::atlasJob
-  end
-  pipeline_root --> 2_playwright
 ```

@@ -93,7 +93,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_29a8fcf8_1c40_4952_a7c7_250825294461["29a8fcf8-1c40-4952-a7c7-250825294461"]:::atlasCategory
+        mod_f3d6344d_232c_4668_8307_b05fa4130f5d["f3d6344d-232c-4668-8307-b05fa4130f5d"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_docker_compose_nginx_yml["docker-compose.nginx.yml"]:::atlasWorkflow
@@ -105,10 +105,10 @@ flowchart LR
         job_docker_test_yml_validate_compose_files["docker-test.yml#validate-compose-files"]:::atlasJob
         job_shellcheck_yml_shellcheck["shellcheck.yml#shellcheck"]:::atlasJob
     end
-    mod_29a8fcf8_1c40_4952_a7c7_250825294461 -->|BUILT_BY| job_shellcheck_yml_shellcheck
-    mod_29a8fcf8_1c40_4952_a7c7_250825294461 -->|PACKAGED_BY| art_docker_compose_nginx_yml
-    mod_29a8fcf8_1c40_4952_a7c7_250825294461 -->|PACKAGED_BY| art_docker_compose_without_nginx_yml
-    mod_29a8fcf8_1c40_4952_a7c7_250825294461 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_f3d6344d_232c_4668_8307_b05fa4130f5d -->|BUILT_BY| job_shellcheck_yml_shellcheck
+    mod_f3d6344d_232c_4668_8307_b05fa4130f5d -->|PACKAGED_BY| art_docker_compose_nginx_yml
+    mod_f3d6344d_232c_4668_8307_b05fa4130f5d -->|PACKAGED_BY| art_docker_compose_without_nginx_yml
+    mod_f3d6344d_232c_4668_8307_b05fa4130f5d -->|PACKAGED_BY| art_docker_compose_yml
     art_docker_compose_nginx_yml -->|BUILT_BY| job_docker_test_yml_validate_compose_files
     art_docker_compose_without_nginx_yml -->|BUILT_BY| job_docker_test_yml_validate_compose_files
     art_docker_compose_without_nginx_yml -->|DEPLOYED_BY| job_docker_test_yml_test_docker_deployment
@@ -116,10 +116,10 @@ flowchart LR
     art_docker_compose_yml -->|DEPLOYED_BY| job_docker_test_yml_test_docker_deployment
 ```
 
-- `29a8fcf8-1c40-4952-a7c7-250825294461` (code_module) --[BUILT_BY]--> `shellcheck.yml#shellcheck` (ci_job)
-- `29a8fcf8-1c40-4952-a7c7-250825294461` (code_module) --[PACKAGED_BY]--> `docker-compose.nginx.yml` (container)
-- `29a8fcf8-1c40-4952-a7c7-250825294461` (code_module) --[PACKAGED_BY]--> `docker-compose.without-nginx.yml` (container)
-- `29a8fcf8-1c40-4952-a7c7-250825294461` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `f3d6344d-232c-4668-8307-b05fa4130f5d` (code_module) --[BUILT_BY]--> `shellcheck.yml#shellcheck` (ci_job)
+- `f3d6344d-232c-4668-8307-b05fa4130f5d` (code_module) --[PACKAGED_BY]--> `docker-compose.nginx.yml` (container)
+- `f3d6344d-232c-4668-8307-b05fa4130f5d` (code_module) --[PACKAGED_BY]--> `docker-compose.without-nginx.yml` (container)
+- `f3d6344d-232c-4668-8307-b05fa4130f5d` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `docker-compose.nginx.yml` (container) --[BUILT_BY]--> `docker-test.yml#validate-compose-files` (ci_job)
 - `docker-compose.without-nginx.yml` (container) --[BUILT_BY]--> `docker-test.yml#validate-compose-files` (ci_job)
 - `docker-compose.without-nginx.yml` (container) --[DEPLOYED_BY]--> `docker-test.yml#test-docker-deployment` (ci_job)

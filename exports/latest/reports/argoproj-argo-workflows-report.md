@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-workflows
 # Repository Architecture Analysis: argoproj/argo-workflows
 
 ## Metadata
-- **SHA**: `f5d19ed0d37d22545bd40627e1949a032219871f`
+- **SHA**: `cc0332b89255c62bbfa30820d412d8794c5572bd`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for argoproj/argo-workflows
 - **component_count**: 290
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 0.16
+- **duplication_pct**: 0.15
 - **file_complexities**: 10 entry(ies)
-- **files_analyzed**: 1183
+- **files_analyzed**: 1305
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Go Service
 - **import_edges**: 73 entry(ies)
-- **loc**: 512343
+- **loc**: 547736
 - **max_cognitive_complexity**: 39
 - **max_cyclomatic_complexity**: 35
-- **sloc**: 464783
-- **test_file_count**: 879
+- **sloc**: 492646
+- **test_file_count**: 956
 
 # Architecture: argoproj/argo-workflows
 
 ## Context
 - **Repository**: `argoproj/argo-workflows`
-- **SHA**: `f5d19ed0d37d22545bd40627e1949a032219871f`
+- **SHA**: `cc0332b89255c62bbfa30820d412d8794c5572bd`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -50,27 +50,27 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["argoproj/argo-workflows (290 components)"]):::atlasRoot
-    subgraph sg_dir_0_cmd["cmd (130)"]
+    subgraph sg_dir_0_cmd["cmd (140)"]
       direction TB
-      dir_0_cmd["cmd (130)"]:::atlasCategory
-      sub_0_0_argo["argo (100)"]:::atlasWorkflow
+      dir_0_cmd["cmd (140)"]:::atlasCategory
+      sub_0_0_argo["argo (101)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_0_argo
-      sub_0_1_argoexec["argoexec (29)"]:::atlasWorkflow
+      sub_0_1_argoexec["argoexec (38)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_1_argoexec
       sub_0_2_workflow_controller["workflow-controller (1)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_2_workflow_controller
     end
     repo_root --> dir_0_cmd
-    subgraph sg_dir_1_pkg["pkg (55)"]
+    subgraph sg_dir_1_pkg["pkg (44)"]
       direction TB
-      dir_1_pkg["pkg (55)"]:::atlasCategory
-      sub_1_0_apiclient["apiclient (28)"]:::atlasWorkflow
+      dir_1_pkg["pkg (44)"]:::atlasCategory
+      sub_1_0_apiclient["apiclient (27)"]:::atlasWorkflow
       dir_1_pkg --> sub_1_0_apiclient
-      sub_1_1_apiclient_http1["apiclient/http1 (11)"]:::atlasWorkflow
-      dir_1_pkg --> sub_1_1_apiclient_http1
-      sub_1_2_apiclient_eventsource["apiclient/eventsource (4)"]:::atlasWorkflow
-      dir_1_pkg --> sub_1_2_apiclient_eventsource
-      sub_1_more["+4 more submodules (12)"]:::atlasMore
+      sub_1_1_apiclient_eventsource["apiclient/eventsource (4)"]:::atlasWorkflow
+      dir_1_pkg --> sub_1_1_apiclient_eventsource
+      sub_1_2_apiclient_artifact["apiclient/artifact (3)"]:::atlasWorkflow
+      dir_1_pkg --> sub_1_2_apiclient_artifact
+      sub_1_more["+4 more submodules (10)"]:::atlasMore
       dir_1_pkg --> sub_1_more
     end
     repo_root --> dir_1_pkg
@@ -85,16 +85,16 @@ graph TD;
       dir_2_manifests --> sub_2_2_cluster_install
     end
     repo_root --> dir_2_manifests
-    subgraph sg_dir_3_hack["hack (27)"]
+    subgraph sg_dir_3_hack["hack (28)"]
       direction TB
-      dir_3_hack["hack (27)"]:::atlasCategory
+      dir_3_hack["hack (28)"]:::atlasCategory
       sub_3_0_docs["docs (7)"]:::atlasWorkflow
       dir_3_hack --> sub_3_0_docs
       sub_3_1_api["api (6)"]:::atlasWorkflow
       dir_3_hack --> sub_3_1_api
       sub_3_2_featuregen["featuregen (5)"]:::atlasWorkflow
       dir_3_hack --> sub_3_2_featuregen
-      sub_3_more["+4 more submodules (9)"]:::atlasMore
+      sub_3_more["+5 more submodules (10)"]:::atlasMore
       dir_3_hack --> sub_3_more
     end
     repo_root --> dir_3_hack
@@ -115,10 +115,10 @@ graph TD;
 
 Showing top 60 representative components out of 290 across 12 module group(s):
 
-- **Module `cmd`** (130 components — module: 130)
-- **Module `pkg`** (55 components — module: 55)
+- **Module `cmd`** (140 components — module: 140)
+- **Module `pkg`** (44 components — module: 44)
 - **Module `manifests`** (38 components — module: 38)
-- **Module `hack`** (27 components — module: 27)
+- **Module `hack`** (28 components — module: 28)
 - **Module `persist`** (16 components — module: 16)
 - **Module `config`** (15 components — module: 15)
 - **Module `examples`** (3 components — module: 3)
@@ -178,7 +178,6 @@ Showing top 60 representative components out of 290 across 12 module group(s):
 - **backfill_nodes** (`persist/sqldb/backfill_nodes.go`): module
 - **build** (`cmd/argo/commands/executorplugin/build.go`): module
 - **cli** (`hack/docs/cli.go`): module
-- **cluster-workflow-template-service-client** (`pkg/apiclient/http1/cluster-workflow-template-service-client.go`): module
 - **cluster-workflow-template.pb** (`pkg/apiclient/clusterworkflowtemplate/cluster-workflow-template.pb.go`): module
 - **cluster-workflow-template.pb.gw** (`pkg/apiclient/clusterworkflowtemplate/cluster-workflow-template.pb.gw.go`): module
 - **cluster-workflow-template_grpc.pb** (`pkg/apiclient/clusterworkflowtemplate/cluster-workflow-template_grpc.pb.go`): module
@@ -188,6 +187,7 @@ Showing top 60 representative components out of 290 across 12 module group(s):
 - **components** (`hack/featuregen/components.go`): module
 - **config** (`config/config.go`): module
 - **config** (`hack/proto-export/config.go`): module
+- **config_test** (`config/config_test.go`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -197,8 +197,8 @@ Showing top 60 representative components out of 290 across 12 module group(s):
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 70.76 | 0.20 | avg_cc=4.00, max_cc=35, duplication=0.16%, dead_code=0 |
-| Dependency Health | `A` | 99.64 | 0.15 | dependencies=840, outdated=0, vulnerable=6, has_lockfile=True |
+| Code Quality | `C` | 70.78 | 0.20 | avg_cc=4.00, max_cc=35, duplication=0.15%, dead_code=0 |
+| Dependency Health | `A` | 99.64 | 0.15 | dependencies=842, outdated=0, vulnerable=6, has_lockfile=True |
 | Maintainability | `D` | 63.00 | 0.15 | avg_cognitive=3.32, max_cognitive=39, fitness_violations=2, oversized_files=0 |
 | Pipeline Health | `F` | 4.00 | 0.15 | workflows=18, operational_antipatterns=28, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=21, secrets=5, pipeline_security_findings=9 |
@@ -211,7 +211,7 @@ Showing top 60 representative components out of 290 across 12 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 840 | **Vulnerabilities**: 21 | **Secrets**: 5
+- **Dependencies Parsed**: 842 | **Vulnerabilities**: 21 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-4p3w-j4w9-5jqw`** `moment` `2.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -253,7 +253,7 @@ Showing top 60 representative components out of 290 across 12 module group(s):
 - `cloud.google.com/go/storage` `1.71.1` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.24.0` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/azidentity` `1.15.0` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/storage/azblob` `1.8.3` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/storage/azblob` `1.8.4` (golang, `go.mod`)
 - `github.com/Knetic/govaluate` `3.0.1-0.20250325060307-7625b7f8c03d+incompatible` (golang, `go.mod`)
 - `github.com/Masterminds/sprig/v3` `3.3.0` (golang, `go.mod`)
 - `github.com/TwiN/go-color` `1.4.1` (golang, `go.mod`)
@@ -262,19 +262,19 @@ Showing top 60 representative components out of 290 across 12 module group(s):
 - `github.com/aliyun/aliyun-oss-go-sdk` `3.0.2+incompatible` (golang, `go.mod`)
 - `github.com/aliyun/credentials-go` `1.4.14` (golang, `go.mod`)
 - `github.com/andybalholm/brotli` `1.3.0` (golang, `go.mod`)
-- `github.com/argoproj/argo-events` `1.9.11` (golang, `go.mod`)
+- `github.com/argoproj/argo-events` `1.9.12` (golang, `go.mod`)
 - `github.com/argoproj/argo-workflows/v4` `4.1.7` (golang, `sdks/go/alternate_auth/go.mod`)
 - `github.com/argoproj/argo-workflows/v4` `4.1.7` (golang, `sdks/go/basic-workflow/go.mod`)
 - `github.com/argoproj/argo-workflows/v4` `4.1.7` (golang, `sdks/go/grpc-client/go.mod`)
 - `github.com/argoproj/argo-workflows/v4` `4.1.7` (golang, `sdks/go/watch-workflow/go.mod`)
 - `github.com/argoproj/argo-workflows/v4` `4.1.7` (golang, `sdks/go/workflow-template/go.mod`)
 - `github.com/argoproj/pkg` `0.13.7-0.20250123033407-65f2d4777bfd` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.23` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.5` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/feature/rds/auth` `1.7.13` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sts` `1.53.2` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.26` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.7` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/feature/rds/auth` `1.7.15` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sts` `1.54.0` (golang, `go.mod`)
 - `github.com/blushft/go-diagrams` `0.0.0-20250322201119-d91ac4ca5de4` (golang, `go.mod`)
-- ... (+810 more dependencies)
+- ... (+812 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -289,7 +289,7 @@ flowchart LR
         mod__devcontainer_builder[".devcontainer/builder"]:::atlasCategory
         mod__github_pr_readiness[".github/pr-readiness"]:::atlasCategory
         mod__oss_scanner[".oss-scanner"]:::atlasCategory
-        mod_15807bc8_c43b_4f4b_bd6a_d647bc696a4c["15807bc8-c43b-4f4b-bd6a-d647bc696a4c"]:::atlasCategory
+        mod_81c4f544_7427_4a2b_91fb_fff450ea6f23["81c4f544-7427-4a2b-91fb-fff450ea6f23"]:::atlasCategory
         mod_dev_nix["dev/nix"]:::atlasCategory
         mod_docs["docs"]:::atlasCategory
         mod_manifests_base_argo_server["manifests/base/argo-server"]:::atlasCategory
@@ -342,10 +342,10 @@ flowchart LR
     mod__github_pr_readiness -->|BUILT_BY| job_pr_readiness_test_yaml_test
     mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile_dockerignore
-    mod_15807bc8_c43b_4f4b_bd6a_d647bc696a4c -->|BUILT_BY| job_release_yaml_build_linux
-    mod_15807bc8_c43b_4f4b_bd6a_d647bc696a4c -->|BUILT_BY| job_release_yaml_build_windows
-    mod_15807bc8_c43b_4f4b_bd6a_d647bc696a4c -->|PACKAGED_BY| art_Dockerfile
-    mod_15807bc8_c43b_4f4b_bd6a_d647bc696a4c -->|PACKAGED_BY| art_Dockerfile_windows
+    mod_81c4f544_7427_4a2b_91fb_fff450ea6f23 -->|BUILT_BY| job_release_yaml_build_linux
+    mod_81c4f544_7427_4a2b_91fb_fff450ea6f23 -->|BUILT_BY| job_release_yaml_build_windows
+    mod_81c4f544_7427_4a2b_91fb_fff450ea6f23 -->|PACKAGED_BY| art_Dockerfile
+    mod_81c4f544_7427_4a2b_91fb_fff450ea6f23 -->|PACKAGED_BY| art_Dockerfile_windows
     mod_dev_nix -->|BUILT_BY| job_update_gomod2nix_yml_gomod2nix
     mod_docs -->|BUILT_BY| job_docs_yaml_docs
     mod_docs -->|BUILT_BY| job_pr_feature_yaml_feature_pr_handling
@@ -403,10 +403,10 @@ flowchart LR
 - `.github/pr-readiness` (code_module) --[BUILT_BY]--> `pr-readiness-test.yaml#test` (ci_job)
 - `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile.dockerignore` (container)
-- `15807bc8-c43b-4f4b-bd6a-d647bc696a4c` (code_module) --[BUILT_BY]--> `release.yaml#build-linux` (ci_job)
-- `15807bc8-c43b-4f4b-bd6a-d647bc696a4c` (code_module) --[BUILT_BY]--> `release.yaml#build-windows` (ci_job)
-- `15807bc8-c43b-4f4b-bd6a-d647bc696a4c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `15807bc8-c43b-4f4b-bd6a-d647bc696a4c` (code_module) --[PACKAGED_BY]--> `Dockerfile.windows` (container)
+- `81c4f544-7427-4a2b-91fb-fff450ea6f23` (code_module) --[BUILT_BY]--> `release.yaml#build-linux` (ci_job)
+- `81c4f544-7427-4a2b-91fb-fff450ea6f23` (code_module) --[BUILT_BY]--> `release.yaml#build-windows` (ci_job)
+- `81c4f544-7427-4a2b-91fb-fff450ea6f23` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `81c4f544-7427-4a2b-91fb-fff450ea6f23` (code_module) --[PACKAGED_BY]--> `Dockerfile.windows` (container)
 - `dev/nix` (code_module) --[BUILT_BY]--> `update-gomod2nix.yml#gomod2nix` (ci_job)
 - `docs` (code_module) --[BUILT_BY]--> `docs.yaml#docs` (ci_job)
 - `docs` (code_module) --[BUILT_BY]--> `pr-feature.yaml#feature-pr-handling` (ci_job)

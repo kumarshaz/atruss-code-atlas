@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/ghost-docker
 # Repository Architecture Analysis: TryGhost/ghost-docker
 
 ## Metadata
-- **SHA**: `f4b3a71496b2e1a07acd5c7046b39da402a590cf`
+- **SHA**: `329881f1949196c2bdda39d23970d79a965e30ab`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/ghost-docker
 
 ## Context
 - **Repository**: `TryGhost/ghost-docker`
-- **SHA**: `f4b3a71496b2e1a07acd5c7046b39da402a590cf`
+- **SHA**: `329881f1949196c2bdda39d23970d79a965e30ab`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Docker Compose
 

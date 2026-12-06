@@ -1,6 +1,6 @@
 {
   "repository": "bitwarden/helm-charts",
-  "sha": "9140e03fdde101f42c080ff70ee05731e5247e98",
+  "sha": "767a7ffae522243f609551d55330f6a2ce7d1185",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 65,
@@ -1522,8 +1522,7 @@
       "triggers": [
         "push",
         "pull_request",
-        "workflow_dispatch",
-        "workflow_call"
+        "workflow_dispatch"
       ],
       "jobs": {
         "lint-sm-operator": {
@@ -1554,15 +1553,16 @@
             "contents": "read",
             "id-token": "write"
           },
+          "env": {
+            "_FORK_PR": "${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}"
+          },
           "steps": [
             {
               "name": "Checkout repo",
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "fetch-depth": 0,
-                "ref": "${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.sha || github.ref }}",
-                "persist-credentials": false,
-                "allow-unsafe-pr-checkout": true
+                "persist-credentials": false
               }
             },
             {
@@ -1601,6 +1601,7 @@
             },
             {
               "name": "Log in to Azure",
+              "if": "env._FORK_PR != 'true'",
               "uses": "bitwarden/gh-actions/azure-login@main",
               "with": {
                 "subscription_id": "${{ secrets.AZURE_SUBSCRIPTION_ID }}",
@@ -1610,6 +1611,7 @@
             },
             {
               "name": "Retrieve secrets",
+              "if": "env._FORK_PR != 'true'",
               "id": "retrieve-secrets",
               "uses": "bitwarden/gh-actions/get-keyvault-secrets@main",
               "with": {
@@ -1619,6 +1621,7 @@
             },
             {
               "name": "Log out from Azure",
+              "if": "env._FORK_PR != 'true'",
               "uses": "bitwarden/gh-actions/azure-logout@main"
             },
             {
@@ -1630,16 +1633,27 @@
             },
             {
               "name": "Test install (sm-operator)",
-              "run": "#For review purposes\necho \"*****DEPLOYMENTS*****\"\nkubectl get deployments\n\necho \"*****PODS*****\"\npods=$(kubectl get pods -l app.kubernetes.io/name=sm-operator | grep 1/1)\necho \"$pods\"\n\nif [[ -z \"$pods\" ]]; then\n  echo \"::error::No pods found.\"\n  exit 1\nfi\n\necho \"*****VERIFYING CUSTOM LABELS*****\"\n\n# Array of resource types to check for custom labels\nresource_types=(\"deployment\" \"service\" \"serviceaccount\" \"configmap\")\nfailed_resources=()\n\n# Loop through each resource type and verify custom labels\nfor resource_type in \"${resource_types[@]}\"; do\n  echo \"Checking $resource_type for custom labels...\"\n  labels=$(kubectl get \"$resource_type\" -l app.kubernetes.io/name=sm-operator -o jsonpath='{.items[0].metadata.labels}')\n  echo \"$resource_type labels: $labels\"\n\n  if ! echo \"$labels\" | grep -q \"test-label\"; then\n    echo \"::error::Custom label 'test-label' not found on $resource_type.\"\n    failed_resources+=(\"$resource_type\")\n  fi\ndone\n\n# Exit if any resources failed the check\nif [ ${#failed_resources[@]} -gt 0 ]; then\n  echo \"::error::Custom labels verification failed for: ${failed_resources[*]}\"\n  exit 1\nfi\n\necho \"Custom labels verified successfully on all resources!\"\n\necho \"*****CREATING AUTH SECRET*****\"\nkubectl create secret generic bw-auth-token -n bitwarden --from-literal=token=\"$AUTH_TOKEN\"\necho \"*****CREATING BW SECRET*****\"\nkubectl apply -f .github/config/sample-bw-secret.yaml\n\n# Sleeping while BitwardenSecret is being created and synced\nsleep 2s\n\necho \"*****LOGS*****\"\nlogs=$(kubectl logs -l app.kubernetes.io/name=sm-operator -c manager)\necho \"$logs\"\n\ncompleted=$(echo \"$logs\"| grep \"Completed sync for bitwarden/bitwardensecret-sample\")\n\nif [[ -z \"$completed\" ]]; then\n  echo \"::error::Secret did not sync.\"\n  exit 1\nfi\n\n# Sleeping to ensure everything completes\nsleep 2s\n\n\necho \"*****RESULTING SECRETS*****\"\nsecrets=$(kubectl get secrets)\necho \"$secrets\"\n\nsecretCreated=$(echo \"$secrets\" | grep -Po \"bw-sample-secret\\s+Opaque\\s+3\")\n\nif [[ -z \"$secretCreated\" ]]; then\n  echo \"::error::Secret not created correctly.\"\n  exit 1\nfi\n\necho \"*****OPERATOR OK*****\"\n",
+              "run": "#For review purposes\necho \"*****DEPLOYMENTS*****\"\nkubectl get deployments\n\necho \"*****PODS*****\"\npods=$(kubectl get pods -l app.kubernetes.io/name=sm-operator | grep 1/1)\necho \"$pods\"\n\nif [[ -z \"$pods\" ]]; then\n  echo \"::error::No pods found.\"\n  exit 1\nfi\n\necho \"*****VERIFYING CUSTOM LABELS*****\"\n\n# Array of resource types to check for custom labels\nresource_types=(\"deployment\" \"service\" \"serviceaccount\" \"configmap\")\nfailed_resources=()\n\n# Loop through each resource type and verify custom labels\nfor resource_type in \"${resource_types[@]}\"; do\n  echo \"Checking $resource_type for custom labels...\"\n  labels=$(kubectl get \"$resource_type\" -l app.kubernetes.io/name=sm-operator -o jsonpath='{.items[0].metadata.labels}')\n  echo \"$resource_type labels: $labels\"\n\n  if ! echo \"$labels\" | grep -q \"test-label\"; then\n    echo \"::error::Custom label 'test-label' not found on $resource_type.\"\n    failed_resources+=(\"$resource_type\")\n  fi\ndone\n\n# Exit if any resources failed the check\nif [ ${#failed_resources[@]} -gt 0 ]; then\n  echo \"::error::Custom labels verification failed for: ${failed_resources[*]}\"\n  exit 1\nfi\n\necho \"Custom labels verified successfully on all resources!\"\n"
+            },
+            {
+              "name": "Skip secret sync tests on fork PRs",
+              "if": "env._FORK_PR == 'true'",
+              "run": "echo \"::notice::Fork PR. Skipping the secret sync and replaced-token tests, which need the cloud test access token.\""
+            },
+            {
+              "name": "Test secret sync (sm-operator)",
+              "if": "env._FORK_PR != 'true'",
+              "run": "echo \"*****CREATING AUTH SECRET*****\"\nkubectl create secret generic bw-auth-token -n bitwarden --from-literal=token=\"$AUTH_TOKEN\"\necho \"*****CREATING BW SECRET*****\"\nkubectl apply -f .github/config/sample-bw-secret.yaml\n\n# Sleeping while BitwardenSecret is being created and synced\nsleep 2s\n\necho \"*****LOGS*****\"\nlogs=$(kubectl logs -l app.kubernetes.io/name=sm-operator -c manager)\necho \"$logs\"\n\ncompleted=$(echo \"$logs\"| grep \"Completed sync for bitwarden/bitwardensecret-sample\")\n\nif [[ -z \"$completed\" ]]; then\n  echo \"::error::Secret did not sync.\"\n  exit 1\nfi\n\n# Sleeping to ensure everything completes\nsleep 2s\n\n\necho \"*****RESULTING SECRETS*****\"\nsecrets=$(kubectl get secrets)\necho \"$secrets\"\n\nsecretCreated=$(echo \"$secrets\" | grep -Po \"bw-sample-secret\\s+Opaque\\s+3\")\n\nif [[ -z \"$secretCreated\" ]]; then\n  echo \"::error::Secret not created correctly.\"\n  exit 1\nfi\n\necho \"*****OPERATOR OK*****\"\n",
               "env": {
                 "AUTH_TOKEN": "${{ steps.retrieve-secrets.outputs.helm-sm-operator-ci-test-access-token }}"
               }
             },
             {
               "name": "Test failure paths (sm-operator)",
-              "run": "./scripts/sm-operator-failure-paths.sh all",
+              "run": "./scripts/sm-operator-failure-paths.sh \"$_FAILURE_PATHS\"",
               "env": {
-                "AUTH_TOKEN": "${{ steps.retrieve-secrets.outputs.helm-sm-operator-ci-test-access-token }}"
+                "AUTH_TOKEN": "${{ steps.retrieve-secrets.outputs.helm-sm-operator-ci-test-access-token }}",
+                "_FAILURE_PATHS": "${{ env._FORK_PR == 'true' && 'bad-token' || 'all' }}"
               }
             },
             {
@@ -1660,9 +1674,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "fetch-depth": 0,
-                "ref": "${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.sha || github.ref }}",
-                "persist-credentials": false,
-                "allow-unsafe-pr-checkout": true
+                "persist-credentials": false
               }
             },
             {
@@ -1745,6 +1757,7 @@
         },
         "build-sm-operator": {
           "name": "Build sm-operator chart",
+          "if": "${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}",
           "uses": "./.github/workflows/_build.yml",
           "permissions": {
             "contents": "read",
@@ -1787,7 +1800,7 @@
           "id": "test-sm-operator-kind",
           "name": "Test sm-operator chart with Kind",
           "runner": "ubuntu-24.04",
-          "steps_count": 14,
+          "steps_count": 16,
           "needs": [],
           "environment": null
         },
@@ -1837,8 +1850,8 @@
           "message": "CRITICAL: Job 'test-sm-operator-kind' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 50,
-          "end_line": 214,
+          "start_line": 42,
+          "end_line": 220,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1848,8 +1861,8 @@
           "message": "CRITICAL: Job 'test-sm-operator-selfhost-kind' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 215,
-          "end_line": 296,
+          "start_line": 221,
+          "end_line": 300,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1859,8 +1872,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 50,
-          "end_line": 214,
+          "start_line": 42,
+          "end_line": 220,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -1870,8 +1883,8 @@
           "message": "Job 'test-sm-operator-kind' step 8 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 91,
-          "end_line": 91,
+          "start_line": 86,
+          "end_line": 86,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1881,8 +1894,8 @@
           "message": "Job 'test-sm-operator-kind' step 9 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 99,
-          "end_line": 99,
+          "start_line": 95,
+          "end_line": 95,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1892,8 +1905,8 @@
           "message": "Job 'test-sm-operator-kind' step 10 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 105,
-          "end_line": 105,
+          "start_line": 102,
+          "end_line": 102,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1903,8 +1916,8 @@
           "message": "Job 'test-sm-operator-kind' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 50,
-          "end_line": 214,
+          "start_line": 42,
+          "end_line": 220,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1914,8 +1927,8 @@
           "message": "Job 'test-sm-operator-selfhost-kind' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sm-operator.yml",
-          "start_line": 215,
-          "end_line": 296,
+          "start_line": 221,
+          "end_line": 300,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1975,102 +1988,6 @@
           "test-sm-operator",
           "test-sm-operator-kind",
           "test-sm-operator-selfhost-kind"
-        ],
-        "max_blast_radius": 1
-      }
-    },
-    {
-      "id": "target.yml",
-      "path": ".github/workflows/target.yml",
-      "name": "Test Helm Charts (Fork PR)",
-      "triggers": [
-        "pull_request_target"
-      ],
-      "jobs": {
-        "check-run": {
-          "permissions": {
-            "contents": "read"
-          },
-          "name": "Check PR run",
-          "uses": "bitwarden/gh-actions/.github/workflows/check-run.yml@main"
-        },
-        "run-sm-operator-workflow": {
-          "permissions": {
-            "contents": "read",
-            "id-token": "write",
-            "pull-requests": "write"
-          },
-          "name": "SM Operator",
-          "needs": "check-run",
-          "if": "${{ github.event.pull_request.head.repo.full_name != github.repository }}",
-          "uses": "./.github/workflows/sm-operator.yml",
-          "secrets": {
-            "AZURE_SUBSCRIPTION_ID": "${{ secrets.AZURE_SUBSCRIPTION_ID }}",
-            "AZURE_TENANT_ID": "${{ secrets.AZURE_TENANT_ID }}",
-            "AZURE_CLIENT_ID": "${{ secrets.AZURE_CLIENT_ID }}"
-          }
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "check-run",
-          "name": "Check PR run",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [],
-          "environment": null
-        },
-        {
-          "id": "run-sm-operator-workflow",
-          "name": "SM Operator",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [
-            "check-run"
-          ],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
-        "is_valid_dag": true,
-        "max_depth": 1
-      },
-      "findings": [],
-      "anti_patterns": [],
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/target.yml",
-          "source_job": "check-run",
-          "target_workflow": "bitwarden/gh-actions/.github/workflows/check-run.yml",
-          "edge_type": "workflow_call"
-        },
-        {
-          "source_workflow": ".github/workflows/target.yml",
-          "source_job": "run-sm-operator-workflow",
-          "target_workflow": ".github/workflows/sm-operator.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "check-run": 0.0,
-          "run-sm-operator-workflow": 0.0
-        },
-        "pagerank": {
-          "check-run": 0.350877,
-          "run-sm-operator-workflow": 0.649123
-        },
-        "downstream_impact": {
-          "check-run": [
-            "run-sm-operator-workflow"
-          ],
-          "run-sm-operator-workflow": []
-        },
-        "critical_nodes": [
-          "run-sm-operator-workflow",
-          "check-run"
         ],
         "max_blast_radius": 1
       }
@@ -2935,7 +2852,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=13, operational_antipatterns=27, parallel_branches=True"
+        "details": "workflows=12, operational_antipatterns=27, parallel_branches=True"
       }
     }
   },

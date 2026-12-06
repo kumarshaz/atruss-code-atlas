@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/helm
 # Repository Architecture Analysis: woodpecker-ci/helm
 
 ## Metadata
-- **SHA**: `e8feb07d99f212b5cdbf477dc0ec12a665c2e23e`
+- **SHA**: `d6f5430f8a7383442f1ca95d1804f6bf3f3e5026`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/helm
 
 ## Context
 - **Repository**: `woodpecker-ci/helm`
-- **SHA**: `e8feb07d99f212b5cdbf477dc0ec12a665c2e23e`
+- **SHA**: `d6f5430f8a7383442f1ca95d1804f6bf3f3e5026`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 

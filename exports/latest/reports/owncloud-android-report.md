@@ -6,12 +6,12 @@ description: Arc42 and Pipeline report for owncloud/android
 # Repository Architecture Analysis: owncloud/android
 
 ## Metadata
-- **SHA**: `268c1284e0be4417a4adf01ca4a7785df7e75287`
+- **SHA**: `6cb485d910048c0a644e34eaa4531ea00de4c3da`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.56
+- **avg_cognitive_complexity**: 3.57
 - **avg_cyclomatic_complexity**: 6.0
 - **component_count**: 0
 - **dead_code_count**: 2
@@ -23,10 +23,10 @@ description: Arc42 and Pipeline report for owncloud/android
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 118145
+- **loc**: 118224
 - **max_cognitive_complexity**: 382
 - **max_cyclomatic_complexity**: 338
-- **sloc**: 77686
+- **sloc**: 77758
 - **test_file_count**: 119
 
 ## 6-Dimension Repository Scorecard
@@ -39,7 +39,7 @@ description: Arc42 and Pipeline report for owncloud/android
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 34.00 | 0.20 | avg_cc=6.00, max_cc=338, duplication=85.33%, dead_code=2 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=6, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.56, max_cognitive=382, fitness_violations=3, oversized_files=15 |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.57, max_cognitive=382, fitness_violations=3, oversized_files=15 |
 | Pipeline Health | `D` | 67.00 | 0.15 | workflows=11, operational_antipatterns=9, parallel_branches=False |
 | Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for TryGhost/express-hbs
 # Repository Architecture Analysis: TryGhost/express-hbs
 
 ## Metadata
-- **SHA**: `98a3dc82667a9de1ad047290177226f431da908f`
+- **SHA**: `3305510777785bfc1ba5e9c29a2acf696a13b864`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.24
-- **avg_cyclomatic_complexity**: 2.2
+- **avg_cognitive_complexity**: 3.25
+- **avg_cyclomatic_complexity**: 2.95
 - **component_count**: 20
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 74.21
-- **file_complexities**: 24 entry(ies)
-- **files_analyzed**: 24
+- **duplication_pct**: 73.9
+- **file_complexities**: 25 entry(ies)
+- **files_analyzed**: 25
 - **fitness_passed**: False
-- **fitness_violation_count**: 52
+- **fitness_violation_count**: 53
 - **framework**: Express / Node API
 - **import_edges**: 100 entry(ies)
-- **loc**: 3217
-- **max_cognitive_complexity**: 29
-- **max_cyclomatic_complexity**: 10
-- **sloc**: 2481
-- **test_file_count**: 95
+- **loc**: 3841
+- **max_cognitive_complexity**: 105
+- **max_cyclomatic_complexity**: 43
+- **sloc**: 2995
+- **test_file_count**: 119
 
 # Architecture: TryGhost/express-hbs
 
 ## Context
 - **Repository**: `TryGhost/express-hbs`
-- **SHA**: `98a3dc82667a9de1ad047290177226f431da908f`
+- **SHA**: `3305510777785bfc1ba5e9c29a2acf696a13b864`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Express / Node API
 
@@ -85,15 +85,15 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (68.90/100)
-- **Technical Debt Score**: 31.10
-- **Estimated Remediation Effort**: 155.62h
+- **Overall Grade**: `D` (63.90/100)
+- **Technical Debt Score**: 36.10
+- **Estimated Remediation Effort**: 159.81h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 75.00 | 0.20 | avg_cc=2.20, max_cc=10, duplication=74.21%, dead_code=0 |
+| Code Quality | `F` | 50.00 | 0.20 | avg_cc=2.95, max_cc=43, duplication=73.90%, dead_code=0 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=16, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.24, max_cognitive=29, fitness_violations=52, oversized_files=1 |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.25, max_cognitive=105, fitness_violations=53, oversized_files=2 |
 | Pipeline Health | `C` | 71.00 | 0.15 | workflows=2, operational_antipatterns=3, parallel_branches=False |
 | Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
@@ -140,7 +140,7 @@ graph TD;
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GET_collide -> GET_fruits -> GET_error -> GET_fruits_:name -> GET_replace -> GET_root -> GET_test2 -> GET_veggies -> GET_collide)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GET_collide -> GET_fruits -> GET_error -> GET_fruits_:name -> GET_replace -> GET_root -> GET_test2 -> GET_veggies -> GET_test1 -> GET_veggies_:name -> GET_collide)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GET_collide -> GET_fruits -> GET_error -> GET_fruits_:name -> GET_replace -> GET_root -> GET_test2 -> GET_veggies -> GET_test1 -> GET_veggies_:name -> GET_veggies_explicit-dir -> GET_collide)
-- ... (+12 more fitness violations)
+- ... (+13 more fitness violations)
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
@@ -157,8 +157,8 @@ graph TD;
 - `lodash` `4.18.1` (npm, `package.json`)
 - `mocha` `12.0.3` (npm, `package.json`)
 - `nyc` `18.0.0` (npm, `package.json`)
-- `oxfmt` `0.80.0` (npm, `package.json`)
-- `oxlint` `1.95.0` (npm, `package.json`)
+- `oxfmt` `0.81.0` (npm, `package.json`)
+- `oxlint` `1.96.0` (npm, `package.json`)
 - `readdirp` `3.6.0` (npm, `package.json`)
 - `rewire` `9.0.1` (npm, `package.json`)
 - `supertest` `7.3.2` (npm, `package.json`)

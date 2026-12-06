@@ -1,16 +1,16 @@
 {
   "repository": "harness/mcp-server",
-  "sha": "e1d53380ff486ddaeee78a5a8b9c56729f5f661a",
+  "sha": "890e25a36ef024d85232cde5651aeff3e1056e9d",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 485,
-    "loc": 545256,
-    "sloc": 522041,
+    "files_analyzed": 486,
+    "loc": 545534,
+    "sloc": 522286,
     "component_count": 25,
-    "avg_cyclomatic_complexity": 4.95,
+    "avg_cyclomatic_complexity": 4.94,
     "max_cyclomatic_complexity": 231,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 4.88,
+    "avg_cognitive_complexity": 4.87,
     "max_cognitive_complexity": 492,
     "duplication_pct": 96.05,
     "dead_code_count": 2,
@@ -680,7 +680,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 459,
+    "test_file_count": 460,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1762,31 +1762,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 44.39,
+    "overall_score": 44.38,
     "overall_grade": "F",
-    "technical_debt_score": 55.61,
-    "remediation_hours": 102.61,
+    "technical_debt_score": 55.62,
+    "remediation_hours": 105.62,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 38.2,
+        "score": 38.24,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=4.95, max_cc=231, duplication=96.05%, dead_code=2"
+        "details": "avg_cc=4.94, max_cc=231, duplication=96.05%, dead_code=2"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=14"
+        "details": "vulnerabilities=3, secrets=0, pipeline_security_findings=14"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=4.88, max_cognitive=492, fitness_violations=3, oversized_files=23"
+        "details": "avg_cognitive=4.87, max_cognitive=492, fitness_violations=3, oversized_files=23"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1797,10 +1797,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 100.0,
+        "score": 99.85,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=326, outdated=0, vulnerable=0, has_lockfile=True"
+        "details": "dependencies=326, outdated=0, vulnerable=1, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4111,7 +4111,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "debug",
@@ -6051,7 +6055,47 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 871
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 871
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 871
+    }
+  ],
   "secrets": [],
   "fitness_violations": [
     {
@@ -6096,14 +6140,14 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "ffdcf06e-93d0-4a0f-9c40-f39e2f1b1314",
+      "source": "2cad1b8e-6155-4d18-8651-1c3b9fb85d06",
       "source_type": "code_module",
       "target": "ci.yml#container-build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "ffdcf06e-93d0-4a0f-9c40-f39e2f1b1314",
+      "source": "2cad1b8e-6155-4d18-8651-1c3b9fb85d06",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

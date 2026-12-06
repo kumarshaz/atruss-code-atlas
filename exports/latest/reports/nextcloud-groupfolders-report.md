@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/groupfolders
 # Repository Architecture Analysis: nextcloud/groupfolders
 
 ## Metadata
-- **SHA**: `38f2e598472ff50c839d3380cdafb1a2a5553111`
+- **SHA**: `2a23ad33d0c3f90955f15febc37cbb3e82b2c318`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for nextcloud/groupfolders
 - **component_count**: 243
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 4.19
+- **duplication_pct**: 4.17
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 270
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 100 entry(ies)
-- **loc**: 37719
+- **loc**: 37886
 - **max_cognitive_complexity**: 6
 - **max_cyclomatic_complexity**: 6
-- **sloc**: 20128
+- **sloc**: 20234
 - **test_file_count**: 160
 
 # Architecture: nextcloud/groupfolders
 
 ## Context
 - **Repository**: `nextcloud/groupfolders`
-- **SHA**: `38f2e598472ff50c839d3380cdafb1a2a5553111`
+- **SHA**: `2a23ad33d0c3f90955f15febc37cbb3e82b2c318`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -154,33 +154,32 @@ Showing top 60 representative components out of 243 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (59.14/100)
-- **Technical Debt Score**: 40.86
-- **Estimated Remediation Effort**: 73.05h
+- **Overall Grade**: `F` (59.19/100)
+- **Technical Debt Score**: 40.81
+- **Estimated Remediation Effort**: 72.04h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 93.72 | 0.20 | avg_cc=1.48, max_cc=6, duplication=4.19%, dead_code=0 |
-| Dependency Health | `A` | 99.30 | 0.15 | dependencies=1002, outdated=0, vulnerable=14, has_lockfile=True |
+| Code Quality | `A` | 93.75 | 0.20 | avg_cc=1.48, max_cc=6, duplication=4.17%, dead_code=0 |
+| Dependency Health | `A` | 99.60 | 0.15 | dependencies=1000, outdated=0, vulnerable=8, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.52, max_cognitive=6, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=54, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=9, secrets=1, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=8, secrets=1, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1002 | **Vulnerabilities**: 9 | **Secrets**: 1
+- **Dependencies Parsed**: 1000 | **Vulnerabilities**: 8 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-f23m-r3pf-42rh`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-r5fr-rjxr-66jc`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.github/workflows/phpunit-sqlite-s3.yml:81` (`MINIO_ROOT_PASSWORD: bWlu***REDACTED***`)
@@ -216,7 +215,7 @@ Showing top 60 representative components out of 243 across 4 module group(s):
 - `@nextcloud/paths` `3.0.0` (npm, `package.json`)
 - `@nextcloud/paths` `3.1.0` (npm, `package-lock.json`)
 - `@nextcloud/router` `3.0.1` (npm, `package.json`)
-- ... (+972 more dependencies)
+- ... (+970 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/all-in-one
 # Repository Architecture Analysis: nextcloud/all-in-one
 
 ## Metadata
-- **SHA**: `5446eb3eb4f010c1449792df16ba05f4e45cd1fd`
+- **SHA**: `2cf28435755cc244e52c39b01c609d8b6e773ec7`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/all-in-one
 
 ## Context
 - **Repository**: `nextcloud/all-in-one`
-- **SHA**: `5446eb3eb4f010c1449792df16ba05f4e45cd1fd`
+- **SHA**: `2cf28435755cc244e52c39b01c609d8b6e773ec7`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -149,14 +149,14 @@ Showing top 60 representative components out of 69 across 3 module group(s):
 
 - **Overall Grade**: `F` (59.00/100)
 - **Technical Debt Score**: 41.00
-- **Estimated Remediation Effort**: 128.25h
+- **Estimated Remediation Effort**: 128.75h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=15, outdated=0, vulnerable=3, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=31, operational_antipatterns=34, parallel_branches=False |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=32, operational_antipatterns=35, parallel_branches=False |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=0, pipeline_security_findings=53 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -190,13 +190,13 @@ Showing top 60 representative components out of 69 across 3 module group(s):
 - `slim/psr7` `1.8` (composer, `php/composer.json`)
 - `slim/slim` `4.11` (composer, `php/composer.json`)
 - `slim/twig-view` `3.3` (composer, `php/composer.json`)
-- `@playwright/test` `1.65.1` (npm, `php/tests/package-lock.json`)
-- `@playwright/test` `1.65.1` (npm, `php/tests/package.json`)
+- `@playwright/test` `1.65.2` (npm, `php/tests/package-lock.json`)
+- `@playwright/test` `1.65.2` (npm, `php/tests/package.json`)
 - `sserbin/twig-linter` `*` (composer, `php/composer.json`)
 - `vimeo/psalm` `7.0` (composer, `php/composer.json`)
 - `wapmorgan/php-deprecation-detector` `dev-master` (composer, `php/composer.json`)
-- `playwright` `1.65.1` (npm, `php/tests/package-lock.json`)
-- `playwright-core` `1.65.1` (npm, `php/tests/package-lock.json`)
+- `playwright` `1.65.2` (npm, `php/tests/package-lock.json`)
+- `playwright-core` `1.65.2` (npm, `php/tests/package-lock.json`)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -468,7 +468,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["nextcloud/all-in-one (31 workflows)"]):::atlasRoot
+  pipeline_root(["nextcloud/all-in-one (32 workflows)"]):::atlasRoot
   subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (16 workflows · 16 jobs)"]
     direction TB
     subgraph sg_wf_11_Lint_Helm_Charts["Lint Helm Charts (1 jobs)"]
@@ -485,15 +485,15 @@ graph TD;
       wf_18_Playwright_Tests --> job_18_test
     end
     pipeline_root --> wf_18_Playwright_Tests
-    subgraph sg_wf_25_Update_Copyright["Update Copyright (1 jobs)"]
+    subgraph sg_wf_26_Update_Copyright["Update Copyright (1 jobs)"]
       direction TB
-      wf_25_Update_Copyright(["Trigger: Update Copyright"]):::atlasWorkflow
-      job_25_update_copyright["update-copyright"]:::atlasJob
-      wf_25_Update_Copyright --> job_25_update_copyright
+      wf_26_Update_Copyright(["Trigger: Update Copyright"]):::atlasWorkflow
+      job_26_update_copyright["update-copyright"]:::atlasJob
+      wf_26_Update_Copyright --> job_26_update_copyright
     end
-    pipeline_root --> wf_25_Update_Copyright
+    pipeline_root --> wf_26_Update_Copyright
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (11 workflows · 12 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (12 workflows · 13 jobs)"]
     direction TB
     subgraph sg_wf_0_Codespell["Codespell (1 jobs)"]
       direction TB
@@ -553,6 +553,6 @@ graph TD;
     end
     pipeline_root --> wf_14_Lock_Threads
   end
-  wf_more["+21 more workflows"]:::atlasMore
+  wf_more["+22 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

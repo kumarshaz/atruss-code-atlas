@@ -1,19 +1,19 @@
 {
   "repository": "getsentry/sentry-java",
-  "sha": "a8ff28280a67d31e4586c14a5325329b31217b18",
+  "sha": "8468266f9f6be38669fb18cf4a2686c657a62d0c",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 2383,
-    "loc": 380220,
-    "sloc": 301327,
+    "files_analyzed": 2388,
+    "loc": 383031,
+    "sloc": 303551,
     "component_count": 344,
-    "avg_cyclomatic_complexity": 2.95,
+    "avg_cyclomatic_complexity": 2.98,
     "max_cyclomatic_complexity": 256,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.76,
+    "avg_cognitive_complexity": 1.78,
     "max_cognitive_complexity": 167,
-    "duplication_pct": 91.12,
-    "dead_code_count": 80,
+    "duplication_pct": 90.96,
+    "dead_code_count": 79,
     "dead_code_symbols": [
       {
         "name": "getActivitiesWithOngoingTransactions",
@@ -293,7 +293,7 @@
       },
       {
         "file": "sentry/src/main/java/io/sentry/SentryOptions.java",
-        "loc": 4306,
+        "loc": 4296,
         "cyclomatic": 161,
         "cognitive": 198
       },
@@ -347,7 +347,7 @@
       },
       {
         "file": "build-logic/src/main/kotlin/io/sentry/gradle/MergeSpringMetadataAction.kt",
-        "loc": 294,
+        "loc": 295,
         "cyclomatic": 49,
         "cognitive": 124
       },
@@ -362,6 +362,12 @@
         "loc": 1504,
         "cyclomatic": 71,
         "cognitive": 110
+      },
+      {
+        "file": "sentry-android-integration-tests/sentry-samples-android/src/main/java/io/sentry/samples/android/navigation/nav3/Nav3PerformanceControls.kt",
+        "loc": 1380,
+        "cyclomatic": 104,
+        "cognitive": 107
       },
       {
         "file": "sentry-android-ndk-outproc/src/main/java/io/sentry/android/ndk/outproc/SentryNdkCrashService.java",
@@ -382,6 +388,12 @@
         "cognitive": 105
       },
       {
+        "file": "sentry-android-integration-tests/sentry-samples-android/src/main/java/io/sentry/samples/android/navigation/nav3/Nav3SessionLog.kt",
+        "loc": 754,
+        "cyclomatic": 115,
+        "cognitive": 101
+      },
+      {
         "file": "sentry/src/main/java/io/sentry/ProfilingTraceData.java",
         "loc": 649,
         "cyclomatic": 72,
@@ -400,22 +412,10 @@
         "cognitive": 99
       },
       {
-        "file": "sentry-android-integration-tests/sentry-samples-android/src/main/java/io/sentry/samples/android/navigation/nav3/Nav3PerformanceControls.kt",
-        "loc": 1272,
-        "cyclomatic": 84,
-        "cognitive": 96
-      },
-      {
         "file": "sentry/src/main/java/io/sentry/SentryEnvelopeItem.java",
         "loc": 748,
         "cyclomatic": 54,
         "cognitive": 93
-      },
-      {
-        "file": "sentry/src/main/java/io/sentry/cache/EnvelopeCache.java",
-        "loc": 539,
-        "cyclomatic": 50,
-        "cognitive": 92
       }
     ],
     "import_edges": [
@@ -546,6 +546,11 @@
       },
       {
         "source_file": "build-logic/src/main/kotlin/io/sentry/gradle/DependencyMatrixPlugin.kt",
+        "target_symbol": "current",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "build-logic/src/main/kotlin/io/sentry/gradle/DependencyMatrixPlugin.kt",
         "target_symbol": "file",
         "confidence": 0.8
       },
@@ -562,6 +567,11 @@
       {
         "source_file": "build-logic/src/main/kotlin/io/sentry/gradle/DependencyMatrixPlugin.kt",
         "target_symbol": "getValue",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "build-logic/src/main/kotlin/io/sentry/gradle/DependencyMatrixPlugin.kt",
+        "target_symbol": "map",
         "confidence": 0.8
       },
       {
@@ -587,6 +597,11 @@
       {
         "source_file": "build-logic/src/main/kotlin/io/sentry/gradle/DependencyMatrixPlugin.kt",
         "target_symbol": "test",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "build-logic/src/main/kotlin/io/sentry/gradle/DependencyMatrixPlugin.kt",
+        "target_symbol": "v",
         "confidence": 0.8
       },
       {
@@ -816,11 +831,6 @@
       },
       {
         "source_file": "build-logic/src/main/kotlin/io/sentry/gradle/OtelAgentTestsPlugin.kt",
-        "target_symbol": "name",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-logic/src/main/kotlin/io/sentry/gradle/OtelAgentTestsPlugin.kt",
         "target_symbol": "named",
         "confidence": 0.8
       },
@@ -908,19 +918,9 @@
         "source_file": "build-logic/src/main/kotlin/io/sentry/gradle/SentryApiValidationPlugin.kt",
         "target_symbol": "addAll",
         "confidence": 0.8
-      },
-      {
-        "source_file": "build-logic/src/main/kotlin/io/sentry/gradle/SentryApiValidationPlugin.kt",
-        "target_symbol": "apply",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "build-logic/src/main/kotlin/io/sentry/gradle/SentryApiValidationPlugin.kt",
-        "target_symbol": "create",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 844,
+    "test_file_count": 847,
     "framework": "Spring Boot",
     "fitness_passed": false,
     "fitness_violation_count": 53
@@ -1612,7 +1612,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea",
+              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "languages": "java"
               }
@@ -1623,7 +1623,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea"
+              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934"
             }
           ]
         }
@@ -1713,7 +1713,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/danger@36529d71129a14967bea1fb81bcaf2a5943cf877"
+              "uses": "getsentry/github-workflows/danger@81aaeda66dce00e85113047badc5581f5a8f5540"
             }
           ]
         }
@@ -1813,7 +1813,7 @@
             },
             {
               "name": "Enforce License Compliance",
-              "uses": "getsentry/action-enforce-license-compliance@48236a773346cb6552a7bda1ee370d2797365d87",
+              "uses": "getsentry/action-enforce-license-compliance@67612a11ed3f7818ba2ca84440c42c7bdb623a69",
               "with": {
                 "skip_checkout": "true",
                 "fossa_test_timeout_seconds": 3600,
@@ -2992,7 +2992,7 @@
             },
             {
               "name": "Prepare release",
-              "uses": "getsentry/craft@b2a6fa4904f37b46f34b82330e0f3bf02a40f681",
+              "uses": "getsentry/craft@8a44f9201773f8c162ba046c9ac1b068de2a5386",
               "env": {
                 "GITHUB_TOKEN": "${{ steps.token.outputs.token }}"
               },
@@ -3366,38 +3366,10 @@
         "pull_request"
       ],
       "jobs": {
-        "versions": {
-          "runs-on": "ubuntu-latest",
-          "name": "Spring Boot 2.x versions",
-          "outputs": {
-            "versions": "${{ steps.versions.outputs.versions }}"
-          },
-          "steps": [
-            {
-              "name": "Checkout Repo",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-              "with": {
-                "sparse-checkout": "gradle"
-              }
-            },
-            {
-              "name": "Read Spring Boot 2.x versions",
-              "id": "versions",
-              "run": "echo \"versions=$(jq -c .boot2 gradle/spring-boot-versions.json)\" >> \"$GITHUB_OUTPUT\""
-            }
-          ]
-        },
         "spring-boot-2-matrix": {
-          "needs": "versions",
           "timeout-minutes": 45,
           "runs-on": "ubuntu-latest",
-          "strategy": {
-            "fail-fast": false,
-            "matrix": {
-              "springboot-version": "${{ fromJSON(needs.versions.outputs.versions) }}"
-            }
-          },
-          "name": "Spring Boot ${{ matrix.springboot-version }}",
+          "name": "Spring Boot 2.x",
           "steps": [
             {
               "name": "Checkout Repo",
@@ -3417,17 +3389,14 @@
             },
             {
               "name": "Test integration suites",
-              "run": "task=\"allIntegrationTestsBoot${SPRINGBOOT_VERSION//./_}\"\n./gradlew \":sentry-spring:$task\" \":sentry-spring-boot:$task\"\n",
-              "env": {
-                "SPRINGBOOT_VERSION": "${{ matrix.springboot-version }}"
-              }
+              "run": "./gradlew :sentry-spring:springBootTest :sentry-spring-boot:springBootTest --continue"
             },
             {
               "name": "Upload test results",
               "if": "always()",
               "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
               "with": {
-                "name": "test-results-springboot-2-${{ matrix.springboot-version }}",
+                "name": "test-results-springboot-2",
                 "path": "**/build/reports/*\n**/build/test-results/**/*.xml\n"
               }
             },
@@ -3436,7 +3405,7 @@
               "uses": "phoenix-actions/test-reporting@7317eea6e13c47348dd0bb318669485157c518d6",
               "if": "always()",
               "with": {
-                "name": "JUnit Spring Boot 2.x ${{ matrix.springboot-version }}",
+                "name": "JUnit Spring Boot 2.x",
                 "path": "**/build/test-results/**/*.xml\n",
                 "reporter": "java-junit",
                 "output-to": "step-summary",
@@ -3448,34 +3417,23 @@
       },
       "job_nodes": [
         {
-          "id": "versions",
-          "name": "Spring Boot 2.x versions",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": [],
-          "environment": null
-        },
-        {
           "id": "spring-boot-2-matrix",
-          "name": "Spring Boot ${{ matrix.springboot-version }}",
+          "name": "Spring Boot 2.x",
           "runner": "ubuntu-latest",
           "steps_count": 6,
-          "needs": [
-            "versions"
-          ],
+          "needs": [],
           "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
+        "node_count": 1,
+        "edge_count": 0,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 0
       },
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'versions' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'spring-boot-2-matrix' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
       ],
       "anti_patterns": [
@@ -3486,8 +3444,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/spring-boot-2-matrix.yml",
-          "start_line": 31,
-          "end_line": 31,
+          "start_line": 38,
+          "end_line": 38,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -3502,49 +3460,32 @@
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'versions' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/spring-boot-2-matrix.yml",
-          "start_line": 17,
-          "end_line": 31,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-013",
           "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
           "severity": "MEDIUM",
           "message": "Job 'spring-boot-2-matrix' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/spring-boot-2-matrix.yml",
-          "start_line": 46,
-          "end_line": 46,
+          "start_line": 24,
+          "end_line": 24,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "spring-boot-2-matrix": 0.0,
-          "versions": 0.0
+          "spring-boot-2-matrix": 0.0
         },
         "pagerank": {
-          "spring-boot-2-matrix": 0.649123,
-          "versions": 0.350877
+          "spring-boot-2-matrix": 1.0
         },
         "downstream_impact": {
-          "spring-boot-2-matrix": [],
-          "versions": [
-            "spring-boot-2-matrix"
-          ]
+          "spring-boot-2-matrix": []
         },
         "critical_nodes": [
-          "spring-boot-2-matrix",
-          "versions"
+          "spring-boot-2-matrix"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 0
       }
     },
     {
@@ -3556,38 +3497,10 @@
         "pull_request"
       ],
       "jobs": {
-        "versions": {
-          "runs-on": "ubuntu-latest",
-          "name": "Spring Boot 3.x versions",
-          "outputs": {
-            "versions": "${{ steps.versions.outputs.versions }}"
-          },
-          "steps": [
-            {
-              "name": "Checkout Repo",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-              "with": {
-                "sparse-checkout": "gradle"
-              }
-            },
-            {
-              "name": "Read Spring Boot 3.x versions",
-              "id": "versions",
-              "run": "echo \"versions=$(jq -c .boot3 gradle/spring-boot-versions.json)\" >> \"$GITHUB_OUTPUT\""
-            }
-          ]
-        },
         "spring-boot-3-matrix": {
-          "needs": "versions",
           "timeout-minutes": 45,
           "runs-on": "ubuntu-latest",
-          "strategy": {
-            "fail-fast": false,
-            "matrix": {
-              "springboot-version": "${{ fromJSON(needs.versions.outputs.versions) }}"
-            }
-          },
-          "name": "Spring Boot ${{ matrix.springboot-version }}",
+          "name": "Spring Boot 3.x",
           "steps": [
             {
               "name": "Checkout Repo",
@@ -3607,17 +3520,14 @@
             },
             {
               "name": "Test integration suites",
-              "run": "task=\"allIntegrationTestsBoot${SPRINGBOOT_VERSION//./_}\"\n./gradlew \":sentry-spring-jakarta:$task\" \":sentry-spring-boot-jakarta:$task\"\n",
-              "env": {
-                "SPRINGBOOT_VERSION": "${{ matrix.springboot-version }}"
-              }
+              "run": "./gradlew :sentry-spring-jakarta:springBootTest :sentry-spring-boot-jakarta:springBootTest --continue"
             },
             {
               "name": "Upload test results",
               "if": "always()",
               "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
               "with": {
-                "name": "test-results-springboot-3-${{ matrix.springboot-version }}",
+                "name": "test-results-springboot-3",
                 "path": "**/build/reports/*\n**/build/test-results/**/*.xml\n"
               }
             },
@@ -3626,7 +3536,7 @@
               "uses": "phoenix-actions/test-reporting@7317eea6e13c47348dd0bb318669485157c518d6",
               "if": "always()",
               "with": {
-                "name": "JUnit Spring Boot 3.x ${{ matrix.springboot-version }}",
+                "name": "JUnit Spring Boot 3.x",
                 "path": "**/build/test-results/**/*.xml\n",
                 "reporter": "java-junit",
                 "output-to": "step-summary",
@@ -3638,34 +3548,23 @@
       },
       "job_nodes": [
         {
-          "id": "versions",
-          "name": "Spring Boot 3.x versions",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": [],
-          "environment": null
-        },
-        {
           "id": "spring-boot-3-matrix",
-          "name": "Spring Boot ${{ matrix.springboot-version }}",
+          "name": "Spring Boot 3.x",
           "runner": "ubuntu-latest",
           "steps_count": 6,
-          "needs": [
-            "versions"
-          ],
+          "needs": [],
           "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
+        "node_count": 1,
+        "edge_count": 0,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 0
       },
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'versions' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'spring-boot-3-matrix' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
       ],
       "anti_patterns": [
@@ -3676,8 +3575,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/spring-boot-3-matrix.yml",
-          "start_line": 31,
-          "end_line": 31,
+          "start_line": 38,
+          "end_line": 38,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -3692,49 +3591,32 @@
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'versions' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/spring-boot-3-matrix.yml",
-          "start_line": 17,
-          "end_line": 31,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-013",
           "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
           "severity": "MEDIUM",
           "message": "Job 'spring-boot-3-matrix' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/spring-boot-3-matrix.yml",
-          "start_line": 46,
-          "end_line": 46,
+          "start_line": 24,
+          "end_line": 24,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "spring-boot-3-matrix": 0.0,
-          "versions": 0.0
+          "spring-boot-3-matrix": 0.0
         },
         "pagerank": {
-          "spring-boot-3-matrix": 0.649123,
-          "versions": 0.350877
+          "spring-boot-3-matrix": 1.0
         },
         "downstream_impact": {
-          "spring-boot-3-matrix": [],
-          "versions": [
-            "spring-boot-3-matrix"
-          ]
+          "spring-boot-3-matrix": []
         },
         "critical_nodes": [
-          "spring-boot-3-matrix",
-          "versions"
+          "spring-boot-3-matrix"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 0
       }
     },
     {
@@ -3746,38 +3628,10 @@
         "pull_request"
       ],
       "jobs": {
-        "versions": {
-          "runs-on": "ubuntu-latest",
-          "name": "Spring Boot 4.x versions",
-          "outputs": {
-            "versions": "${{ steps.versions.outputs.versions }}"
-          },
-          "steps": [
-            {
-              "name": "Checkout Repo",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-              "with": {
-                "sparse-checkout": "gradle"
-              }
-            },
-            {
-              "name": "Read Spring Boot 4.x versions",
-              "id": "versions",
-              "run": "echo \"versions=$(jq -c .boot4 gradle/spring-boot-versions.json)\" >> \"$GITHUB_OUTPUT\""
-            }
-          ]
-        },
         "spring-boot-4-matrix": {
-          "needs": "versions",
           "timeout-minutes": 45,
           "runs-on": "ubuntu-latest",
-          "strategy": {
-            "fail-fast": false,
-            "matrix": {
-              "springboot-version": "${{ fromJSON(needs.versions.outputs.versions) }}"
-            }
-          },
-          "name": "Spring Boot ${{ matrix.springboot-version }}",
+          "name": "Spring Boot 4.x",
           "steps": [
             {
               "name": "Checkout Repo",
@@ -3797,17 +3651,14 @@
             },
             {
               "name": "Test integration suites",
-              "run": "task=\"allIntegrationTestsBoot${SPRINGBOOT_VERSION//./_}\"\n./gradlew \":sentry-spring-7:$task\" \":sentry-spring-boot-4:$task\"\n",
-              "env": {
-                "SPRINGBOOT_VERSION": "${{ matrix.springboot-version }}"
-              }
+              "run": "./gradlew :sentry-spring-7:springBootTest :sentry-spring-boot-4:springBootTest --continue"
             },
             {
               "name": "Upload test results",
               "if": "always()",
               "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
               "with": {
-                "name": "test-results-springboot-4-${{ matrix.springboot-version }}",
+                "name": "test-results-springboot-4",
                 "path": "**/build/reports/*\n**/build/test-results/**/*.xml\n"
               }
             },
@@ -3816,7 +3667,7 @@
               "uses": "phoenix-actions/test-reporting@7317eea6e13c47348dd0bb318669485157c518d6",
               "if": "always()",
               "with": {
-                "name": "JUnit Spring Boot 4.x ${{ matrix.springboot-version }}",
+                "name": "JUnit Spring Boot 4.x",
                 "path": "**/build/test-results/**/*.xml\n",
                 "reporter": "java-junit",
                 "output-to": "step-summary",
@@ -3828,34 +3679,23 @@
       },
       "job_nodes": [
         {
-          "id": "versions",
-          "name": "Spring Boot 4.x versions",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": [],
-          "environment": null
-        },
-        {
           "id": "spring-boot-4-matrix",
-          "name": "Spring Boot ${{ matrix.springboot-version }}",
+          "name": "Spring Boot 4.x",
           "runner": "ubuntu-latest",
           "steps_count": 6,
-          "needs": [
-            "versions"
-          ],
+          "needs": [],
           "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
+        "node_count": 1,
+        "edge_count": 0,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 0
       },
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-        "[LOW] NO_TIMEOUT: Job 'versions' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[MEDIUM] ARTIFACT_CREDENTIAL_PERSISTENCE: Job 'spring-boot-4-matrix' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
       ],
       "anti_patterns": [
@@ -3866,8 +3706,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/spring-boot-4-matrix.yml",
-          "start_line": 31,
-          "end_line": 31,
+          "start_line": 38,
+          "end_line": 38,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -3882,49 +3722,32 @@
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'versions' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/spring-boot-4-matrix.yml",
-          "start_line": 17,
-          "end_line": 31,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-013",
           "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
           "severity": "MEDIUM",
           "message": "Job 'spring-boot-4-matrix' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/spring-boot-4-matrix.yml",
-          "start_line": 46,
-          "end_line": 46,
+          "start_line": 24,
+          "end_line": 24,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "spring-boot-4-matrix": 0.0,
-          "versions": 0.0
+          "spring-boot-4-matrix": 0.0
         },
         "pagerank": {
-          "spring-boot-4-matrix": 0.649123,
-          "versions": 0.350877
+          "spring-boot-4-matrix": 1.0
         },
         "downstream_impact": {
-          "spring-boot-4-matrix": [],
-          "versions": [
-            "spring-boot-4-matrix"
-          ]
+          "spring-boot-4-matrix": []
         },
         "critical_nodes": [
-          "spring-boot-4-matrix",
-          "versions"
+          "spring-boot-4-matrix"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 0
       }
     },
     {
@@ -3940,7 +3763,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/updater@36529d71129a14967bea1fb81bcaf2a5943cf877",
+              "uses": "getsentry/github-workflows/updater@81aaeda66dce00e85113047badc5581f5a8f5540",
               "with": {
                 "path": "scripts/update-sentry-native-ndk.sh",
                 "name": "Native SDK",
@@ -6781,14 +6604,14 @@
     "overall_score": 28.74,
     "overall_grade": "F",
     "technical_debt_score": 71.26,
-    "remediation_hours": 405.54,
+    "remediation_hours": 403.76,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.95, max_cc=256, duplication=91.12%, dead_code=80"
+        "details": "avg_cc=2.98, max_cc=256, duplication=90.96%, dead_code=79"
       },
       "security": {
         "name": "Security",
@@ -6802,7 +6625,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.76, max_cognitive=167, fitness_violations=53, oversized_files=21"
+        "details": "avg_cognitive=1.78, max_cognitive=167, fitness_violations=53, oversized_files=21"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -6823,7 +6646,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=23, operational_antipatterns=36, parallel_branches=False"
+        "details": "workflows=23, operational_antipatterns=33, parallel_branches=False"
       }
     }
   },
@@ -11454,7 +11277,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (91.12) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.96) exceeds policy threshold (15.0).",
       "source_component": "sentry/src/main/java/io/sentry/SentryClient.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

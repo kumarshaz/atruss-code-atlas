@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for langfuse/langfuse-k8s
 # Repository Architecture Analysis: langfuse/langfuse-k8s
 
 ## Metadata
-- **SHA**: `1e562801ea52e1be1db1df0e4f3142d4f5160dda`
+- **SHA**: `4cfe9d89e3348cfda85b4fc0443389c0af8849a5`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 73
+- **component_count**: 75
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 73
+- **files_analyzed**: 75
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 8797
+- **loc**: 8944
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 7700
-- **test_file_count**: 42
+- **sloc**: 7833
+- **test_file_count**: 44
 
 # Architecture: langfuse/langfuse-k8s
 
 ## Context
 - **Repository**: `langfuse/langfuse-k8s`
-- **SHA**: `1e562801ea52e1be1db1df0e4f3142d4f5160dda`
+- **SHA**: `4cfe9d89e3348cfda85b4fc0443389c0af8849a5`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["langfuse/langfuse-k8s (73 components)"]):::atlasRoot
-    subgraph sg_dir_0_charts_langfuse_tests["charts/langfuse/tests (42)"]
+    repo_root(["langfuse/langfuse-k8s (75 components)"]):::atlasRoot
+    subgraph sg_dir_0_charts_langfuse_tests["charts/langfuse/tests (44)"]
       direction TB
-      dir_0_charts_langfuse_tests["charts/langfuse/tests (42)"]:::atlasCategory
-      sub_0_0__module_root_["(module root) (33)"]:::atlasWorkflow
+      dir_0_charts_langfuse_tests["charts/langfuse/tests (44)"]:::atlasCategory
+      sub_0_0__module_root_["(module root) (35)"]:::atlasWorkflow
       dir_0_charts_langfuse_tests --> sub_0_0__module_root_
       sub_0_1_values["values (9)"]:::atlasWorkflow
       dir_0_charts_langfuse_tests --> sub_0_1_values
@@ -78,9 +78,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 73 across 3 module group(s):
+Showing top 60 representative components out of 75 across 3 module group(s):
 
-- **Module `charts/langfuse/tests`** (42 components — module: 42)
+- **Module `charts/langfuse/tests`** (44 components — module: 44)
 - **Module `charts/langfuse/templates`** (27 components — module: 27)
 - **Module `charts/langfuse`** (4 components — module: 4)
 
@@ -89,6 +89,7 @@ Showing top 60 representative components out of 73 across 3 module group(s):
 - **auth-providers_test** (`charts/langfuse/tests/auth-providers_test.yaml`): module
 - **basic_test** (`charts/langfuse/tests/basic_test.yaml`): module
 - **bundled-store-auth_test** (`charts/langfuse/tests/bundled-store-auth_test.yaml`): module
+- **clickhouse-annotations_test** (`charts/langfuse/tests/clickhouse-annotations_test.yaml`): module
 - **clickhouse-cluster_test** (`charts/langfuse/tests/clickhouse-cluster_test.yaml`): module
 - **clickhouse-crd-preflight_test** (`charts/langfuse/tests/clickhouse-crd-preflight_test.yaml`): module
 - **clickhouse-external-secret_test** (`charts/langfuse/tests/clickhouse-external-secret_test.yaml`): module
@@ -143,7 +144,6 @@ Showing top 60 representative components out of 73 across 3 module group(s):
 - **scaled-object** (`charts/langfuse/templates/worker/scaled-object.yaml`): module
 - **seaweedfs-image_test** (`charts/langfuse/tests/seaweedfs-image_test.yaml`): module
 - **secret** (`charts/langfuse/templates/clickhouse/secret.yaml`): module
-- **secret** (`charts/langfuse/templates/s3/secret.yaml`): module
 
 ## 6-Dimension Repository Scorecard
 

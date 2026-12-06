@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/notifications
 # Repository Architecture Analysis: nextcloud/notifications
 
 ## Metadata
-- **SHA**: `55db9e322be4a0a0ff48e4f94b9a8931ff8e7531`
+- **SHA**: `b4fb73262b5e8ded6728bf2888bce55ccd85c14d`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 79
+- **component_count**: 84
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 79
+- **files_analyzed**: 84
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 0 entry(ies)
-- **loc**: 12391
+- **loc**: 12878
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 9105
-- **test_file_count**: 45
+- **sloc**: 9476
+- **test_file_count**: 48
 
 # Architecture: nextcloud/notifications
 
 ## Context
 - **Repository**: `nextcloud/notifications`
-- **SHA**: `55db9e322be4a0a0ff48e4f94b9a8931ff8e7531`
+- **SHA**: `b4fb73262b5e8ded6728bf2888bce55ccd85c14d`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -49,28 +49,28 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/notifications (79 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (49)"]
+    repo_root(["nextcloud/notifications (84 components)"]):::atlasRoot
+    subgraph sg_dir_0_lib["lib (51)"]
       direction TB
-      dir_0_lib["lib (49)"]:::atlasCategory
+      dir_0_lib["lib (51)"]:::atlasCategory
       sub_0_0__module_root_["(module root) (8)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0__module_root_
-      sub_0_1_Controller["Controller (6)"]:::atlasWorkflow
-      dir_0_lib --> sub_0_1_Controller
-      sub_0_2_Migration["Migration (6)"]:::atlasWorkflow
-      dir_0_lib --> sub_0_2_Migration
-      sub_0_more["+10 more submodules (29)"]:::atlasMore
+      sub_0_1_Migration["Migration (7)"]:::atlasWorkflow
+      dir_0_lib --> sub_0_1_Migration
+      sub_0_2_Controller["Controller (6)"]:::atlasWorkflow
+      dir_0_lib --> sub_0_2_Controller
+      sub_0_more["+10 more submodules (30)"]:::atlasMore
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (25)"]
+    subgraph sg_dir_1_tests["tests (28)"]
       direction TB
-      dir_1_tests["tests (25)"]:::atlasCategory
-      sub_1_0_Unit["Unit (18)"]:::atlasWorkflow
+      dir_1_tests["tests (28)"]:::atlasCategory
+      sub_1_0_Unit["Unit (20)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_Unit
       sub_1_1_Integration["Integration (6)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_Integration
-      sub_1_2_stubs["stubs (1)"]:::atlasWorkflow
+      sub_1_2_stubs["stubs (2)"]:::atlasWorkflow
       dir_1_tests --> sub_1_2_stubs
     end
     repo_root --> dir_1_tests
@@ -84,10 +84,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 79 across 5 module group(s):
+Showing top 60 representative components out of 84 across 5 module group(s):
 
-- **Module `lib`** (49 components — module: 49)
-- **Module `tests`** (25 components — module: 25)
+- **Module `lib`** (51 components — module: 51)
+- **Module `tests`** (28 components — module: 28)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `templates`** (2 components — module: 2)
 - **Module `composer`** (1 components — module: 1)
@@ -105,6 +105,8 @@ Showing top 60 representative components out of 79 across 5 module group(s):
 - **Application** (`lib/AppInfo/Application.php`): module
 - **Application** (`tests/Integration/app/lib/AppInfo/Application.php`): module
 - **ApplicationTest** (`tests/Unit/AppInfo/ApplicationTest.php`): module
+- **AuthTokenListener** (`lib/Listener/AuthTokenListener.php`): module
+- **AuthTokenListenerTest** (`tests/Unit/Listener/AuthTokenListenerTest.php`): module
 - **BeforeTemplateRenderedListener** (`lib/Listener/BeforeTemplateRenderedListener.php`): module
 - **CSPListener** (`lib/Listener/CSPListener.php`): module
 - **Capabilities** (`lib/Capabilities.php`): module
@@ -150,19 +152,17 @@ Showing top 60 representative components out of 79 across 5 module group(s):
 - **TestPush** (`lib/Command/TestPush.php`): module
 - **TokenScopeTest** (`tests/Unit/Controller/TokenScopeTest.php`): module
 - **TokenScopes** (`lib/TokenScopes.php`): module
-- **TokenValidation** (`lib/WebPush/TokenValidation.php`): module
-- **UserCreatedListener** (`lib/Listener/UserCreatedListener.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.39/100)
-- **Technical Debt Score**: 39.61
-- **Estimated Remediation Effort**: 66.40h
+- **Overall Grade**: `D` (60.43/100)
+- **Technical Debt Score**: 39.57
+- **Estimated Remediation Effort**: 66.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.25 | 0.15 | dependencies=928, outdated=0, vulnerable=14, has_lockfile=True |
+| Dependency Health | `A` | 99.52 | 0.15 | dependencies=929, outdated=0, vulnerable=9, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=50, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=9, secrets=4, pipeline_security_findings=6 |
@@ -170,29 +170,29 @@ Showing top 60 representative components out of 79 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 928 | **Vulnerabilities**: 9 | **Secrets**: 4
+- **Dependencies Parsed**: 929 | **Vulnerabilities**: 9 | **Secrets**: 4
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-f23m-r3pf-42rh`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-r5fr-rjxr-66jc`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/Unit/Controller/PushControllerTest.php:51` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `tests/Unit/Controller/WebPushControllerTest.php:50` (`protected static string $uaPublicKey = 'BCVx***REDACTED***';`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `tests/Unit/PushTest.php:693` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `tests/Unit/PushTest.php:840` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `tests/Unit/WebPushClientTest.php:24` (`protected static string $uaPublicKey = 'BCVx***REDACTED***';`)
 
 ### Inventory Sample
 - `bamarni/composer-bin-plugin` `1.9.1` (composer, `composer.json`)
 - `coenjacobs/mozart` `1.2.3` (composer, `vendor-bin/mozart/composer.json`)
-- `guzzlehttp/psr7` `3.4` (composer, `composer.json`)
+- `guzzlehttp/psr7` `3.6` (composer, `composer.json`)
 - `minishlink/web-push` `11.0` (composer, `composer.json`)
 - `@nextcloud/auth` `2.6.0` (npm, `package-lock.json`)
 - `@nextcloud/auth` `2.6.0` (npm, `package.json`)
@@ -220,7 +220,7 @@ Showing top 60 representative components out of 79 across 5 module group(s):
 - `@nextcloud/router` `3.2.0` (npm, `package-lock.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package-lock.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package.json`)
-- ... (+898 more dependencies)
+- ... (+899 more dependencies)
 
 
 ## CI/CD Pipeline Topology

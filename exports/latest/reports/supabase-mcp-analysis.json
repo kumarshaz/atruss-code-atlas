@@ -1,18 +1,18 @@
 {
   "repository": "supabase/mcp",
-  "sha": "47dd4eb86ecbcfd3319e65d47bb5484701c70937",
+  "sha": "627ee4968208b9ee8c4f3b23292b09e2c463d036",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 163,
-    "loc": 69843,
-    "sloc": 58161,
-    "component_count": 25,
-    "avg_cyclomatic_complexity": 3.39,
-    "max_cyclomatic_complexity": 81,
+    "files_analyzed": 212,
+    "loc": 83132,
+    "sloc": 68941,
+    "component_count": 37,
+    "avg_cyclomatic_complexity": 3.28,
+    "max_cyclomatic_complexity": 87,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 4.22,
-    "max_cognitive_complexity": 133,
-    "duplication_pct": 87.08,
+    "avg_cognitive_complexity": 3.61,
+    "max_cognitive_complexity": 135,
+    "duplication_pct": 85.86,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -24,27 +24,33 @@
       },
       {
         "file": "packages/mcp-server-supabase/src/server.ts",
-        "loc": 567,
-        "cyclomatic": 84,
-        "cognitive": 136
+        "loc": 640,
+        "cyclomatic": 90,
+        "cognitive": 138
       },
       {
         "file": "packages/mcp-ui/scripts/check-css.mjs",
-        "loc": 522,
-        "cyclomatic": 139,
-        "cognitive": 131
+        "loc": 539,
+        "cyclomatic": 144,
+        "cognitive": 134
       },
       {
         "file": "packages/mcp-utils/src/server.ts",
-        "loc": 748,
-        "cyclomatic": 45,
-        "cognitive": 102
+        "loc": 771,
+        "cyclomatic": 48,
+        "cognitive": 108
       },
       {
         "file": "packages/mcp-server-supabase/src/tools/database-operation-tools.ts",
         "loc": 695,
         "cyclomatic": 55,
         "cognitive": 94
+      },
+      {
+        "file": "packages/mcp-ui/src/views/show-issues/use-issues.ts",
+        "loc": 452,
+        "cyclomatic": 61,
+        "cognitive": 88
       },
       {
         "file": "packages/mcp-server-supabase/src/tools/destructive-sql.ts",
@@ -65,28 +71,46 @@
         "cognitive": 70
       },
       {
+        "file": "packages/mcp-server-supabase/src/tools/debugging-tools.ts",
+        "loc": 649,
+        "cyclomatic": 42,
+        "cognitive": 64
+      },
+      {
+        "file": "packages/mcp-server-supabase/src/transports/local-http-entry.ts",
+        "loc": 319,
+        "cyclomatic": 51,
+        "cognitive": 61
+      },
+      {
         "file": "packages/mcp-server-supabase/src/platform/api-platform.ts",
-        "loc": 1060,
+        "loc": 1056,
         "cyclomatic": 42,
         "cognitive": 59
       },
       {
+        "file": "packages/mcp-server-supabase/src/issues.ts",
+        "loc": 353,
+        "cyclomatic": 45,
+        "cognitive": 57
+      },
+      {
         "file": "packages/mcp-server-supabase/test/server-harness.ts",
-        "loc": 344,
+        "loc": 346,
         "cyclomatic": 28,
         "cognitive": 57
       },
       {
-        "file": "packages/mcp-server-supabase/src/tools/debugging-tools.ts",
-        "loc": 460,
-        "cyclomatic": 33,
-        "cognitive": 45
+        "file": "packages/mcp-ui/src/shared/use-mcp-view.ts",
+        "loc": 331,
+        "cyclomatic": 40,
+        "cognitive": 55
       },
       {
-        "file": "packages/mcp-server-supabase/src/transports/local-http-entry.ts",
-        "loc": 247,
-        "cyclomatic": 33,
-        "cognitive": 41
+        "file": "packages/mcp-ui/src/views/show-issues/issues-list.ts",
+        "loc": 341,
+        "cyclomatic": 36,
+        "cognitive": 42
       },
       {
         "file": "packages/mcp-server-supabase/src/tools/confirmation.ts",
@@ -95,16 +119,16 @@
         "cognitive": 39
       },
       {
+        "file": "packages/mcp-server-supabase/src/tools/account-tools.ts",
+        "loc": 515,
+        "cyclomatic": 28,
+        "cognitive": 38
+      },
+      {
         "file": "packages/mcp-server-supabase/src/tools/notebook-cells.ts",
         "loc": 147,
         "cyclomatic": 39,
         "cognitive": 37
-      },
-      {
-        "file": "packages/mcp-server-supabase/src/tools/account-tools.ts",
-        "loc": 490,
-        "cyclomatic": 25,
-        "cognitive": 33
       },
       {
         "file": "packages/mcp-server-supabase/src/tools/secret-tools.ts",
@@ -113,10 +137,16 @@
         "cognitive": 33
       },
       {
-        "file": "packages/mcp-server-supabase/src/issues.ts",
-        "loc": 191,
-        "cyclomatic": 22,
-        "cognitive": 28
+        "file": "packages/mcp-ui/src/shared/use-supersession.ts",
+        "loc": 172,
+        "cyclomatic": 19,
+        "cognitive": 29
+      },
+      {
+        "file": "packages/mcp-server-supabase/src/apps/with-app-view.ts",
+        "loc": 117,
+        "cyclomatic": 25,
+        "cognitive": 26
       },
       {
         "file": "packages/mcp-server-supabase/src/tools/branching-tools.ts",
@@ -135,36 +165,6 @@
         "loc": 204,
         "cyclomatic": 20,
         "cognitive": 23
-      },
-      {
-        "file": "packages/mcp-server-supabase/src/tools/sql-data-literals.ts",
-        "loc": 51,
-        "cyclomatic": 17,
-        "cognitive": 23
-      },
-      {
-        "file": "packages/mcp-server-supabase/test/stdio.integration.ts",
-        "loc": 418,
-        "cyclomatic": 22,
-        "cognitive": 22
-      },
-      {
-        "file": "packages/mcp-server-supabase/scripts/generate-management-api-types.mjs",
-        "loc": 80,
-        "cyclomatic": 20,
-        "cognitive": 22
-      },
-      {
-        "file": "packages/mcp-utils/src/util.ts",
-        "loc": 87,
-        "cyclomatic": 12,
-        "cognitive": 21
-      },
-      {
-        "file": "packages/mcp-server-supabase/test/mocks.ts",
-        "loc": 1727,
-        "cyclomatic": 93,
-        "cognitive": 20
       }
     ],
     "import_edges": [
@@ -339,6 +339,11 @@
         "confidence": 0.8
       },
       {
+        "source_file": "packages/mcp-server-postgrest/src/server.test.ts",
+        "target_symbol": "tools",
+        "confidence": 0.8
+      },
+      {
         "source_file": "packages/mcp-server-postgrest/src/server.ts",
         "target_symbol": "createMcpServer",
         "confidence": 1.0
@@ -362,6 +367,11 @@
         "source_file": "packages/mcp-server-postgrest/src/server.ts",
         "target_symbol": "jsonResourceResponse",
         "confidence": 1.0
+      },
+      {
+        "source_file": "packages/mcp-server-postgrest/src/server.ts",
+        "target_symbol": "optional",
+        "confidence": 0.8
       },
       {
         "source_file": "packages/mcp-server-postgrest/src/server.ts",
@@ -407,6 +417,11 @@
         "source_file": "packages/mcp-server-postgrest/src/server.ts",
         "target_symbol": "tool",
         "confidence": 1.0
+      },
+      {
+        "source_file": "packages/mcp-server-postgrest/src/server.ts",
+        "target_symbol": "tools",
+        "confidence": 0.8
       },
       {
         "source_file": "packages/mcp-server-postgrest/src/server.ts",
@@ -465,6 +480,16 @@
       },
       {
         "source_file": "packages/mcp-server-supabase/dev/mock-api.ts",
+        "target_symbol": "active",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/mcp-server-supabase/dev/mock-api.ts",
+        "target_symbol": "attributes",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/mcp-server-supabase/dev/mock-api.ts",
         "target_symbol": "components",
         "confidence": 1.0
       },
@@ -476,6 +501,26 @@
       {
         "source_file": "packages/mcp-server-supabase/dev/mock-api.ts",
         "target_symbol": "end",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/mcp-server-supabase/dev/mock-api.ts",
+        "target_symbol": "issues",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/mcp-server-supabase/dev/mock-api.ts",
+        "target_symbol": "lints",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/mcp-server-supabase/dev/mock-api.ts",
+        "target_symbol": "read",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "packages/mcp-server-supabase/dev/mock-api.ts",
+        "target_symbol": "reset",
         "confidence": 0.8
       },
       {
@@ -599,77 +644,32 @@
         "confidence": 0.5
       },
       {
+        "source_file": "packages/mcp-server-supabase/src/apps/index.test.ts",
+        "target_symbol": "describe",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/mcp-server-supabase/src/apps/index.test.ts",
+        "target_symbol": "expect",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "packages/mcp-server-supabase/src/apps/index.test.ts",
+        "target_symbol": "normalizeAppsTelemetry",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "packages/mcp-server-supabase/src/apps/index.test.ts",
+        "target_symbol": "test",
+        "confidence": 0.5
+      },
+      {
         "source_file": "packages/mcp-server-supabase/src/apps/index.ts",
         "target_symbol": "CLIENT_CAPABILITIES_META_KEY",
         "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/apps/index.ts",
-        "target_symbol": "EXTENSION_ID",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/apps/index.ts",
-        "target_symbol": "RESOURCE_MIME_TYPE",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/apps/index.ts",
-        "target_symbol": "ServerContext",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/apps/index.ts",
-        "target_symbol": "isSpecType",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/cli.ts",
-        "target_symbol": "createSupabaseApiPlatform",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/cli.ts",
-        "target_symbol": "createSupabaseMcpServer",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/cli.ts",
-        "target_symbol": "dashboardUrlForApiUrl",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/cli.ts",
-        "target_symbol": "main",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/cli.ts",
-        "target_symbol": "options",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/cli.ts",
-        "target_symbol": "packageJson",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/cli.ts",
-        "target_symbol": "parseArgs",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/cli.ts",
-        "target_symbol": "parseFeatureGroups",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "packages/mcp-server-supabase/src/cli.ts",
-        "target_symbol": "parseList",
-        "confidence": 1.0
       }
     ],
-    "test_file_count": 61,
+    "test_file_count": 81,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1112,6 +1112,10 @@
       "jobs": {
         "release-please": {
           "runs-on": "ubuntu-latest",
+          "outputs": {
+            "released": "${{ steps.release.outputs['packages/mcp-server-supabase--release_created'] }}",
+            "tag": "${{ steps.release.outputs['packages/mcp-server-supabase--tag_name'] }}"
+          },
           "steps": [
             {
               "name": "Generate GitHub App token",
@@ -1223,6 +1227,21 @@
               "run": "pnpm registry:publish"
             }
           ]
+        },
+        "published": {
+          "needs": "release-please",
+          "if": "needs.release-please.outputs.released == 'true'",
+          "runs-on": "ubuntu-latest",
+          "permissions": {},
+          "environment": "production",
+          "steps": [
+            {
+              "env": {
+                "TAG": "${{ needs.release-please.outputs.tag }}"
+              },
+              "run": "echo \"Published $TAG\""
+            }
+          ]
         }
       },
       "job_nodes": [
@@ -1233,18 +1252,31 @@
           "steps_count": 15,
           "needs": [],
           "environment": null
+        },
+        {
+          "id": "published",
+          "name": "published",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "release-please"
+          ],
+          "environment": "production"
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'release-please' performs deployment without upstream test gates ('needs:' block is empty).",
+        "[HIGH] NO_TEST_GATE: HIGH: Job 'published' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-        "[LOW] NO_TIMEOUT: Job 'release-please' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+        "[LOW] NO_TIMEOUT: Job 'release-please' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'published' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -1255,7 +1287,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 28,
-          "end_line": 216,
+          "end_line": 219,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'published' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 223,
+          "end_line": 232,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1265,9 +1308,20 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 105,
-          "end_line": 105,
+          "start_line": 108,
+          "end_line": 108,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-003",
+          "type": "NO_ARTIFACT_HANDOFF",
+          "severity": "MEDIUM",
+          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 28,
+          "end_line": 219,
+          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -1277,25 +1331,42 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 28,
-          "end_line": 216,
+          "end_line": 219,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'published' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 223,
+          "end_line": 232,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "published": 0.0,
           "release-please": 0.0
         },
         "pagerank": {
-          "release-please": 1.0
+          "published": 0.649123,
+          "release-please": 0.350877
         },
         "downstream_impact": {
-          "release-please": []
+          "published": [],
+          "release-please": [
+            "published"
+          ]
         },
         "critical_nodes": [
+          "published",
           "release-please"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       }
     },
     {
@@ -1687,7 +1758,7 @@
   ],
   "architecture_components": [
     {
-      "name": "4a837442-cb84-44d2-84e6-b6b08b53cd30",
+      "name": "da56b050-a67d-406c-b463-644bd3e2ce75",
       "type": "MODULE",
       "file": "package.json",
       "ecosystem": "react_ts_js",
@@ -1759,6 +1830,8 @@
         "AnnouncerProvider",
         "CheckIcon",
         "ChevronIcon",
+        "ChevronLeftIcon",
+        "ChevronRightIcon",
         "CopyField",
         "CopyIcon",
         "ExternalLinkIcon",
@@ -1778,6 +1851,8 @@
         "AnnouncerProvider",
         "CheckIcon",
         "ChevronIcon",
+        "ChevronLeftIcon",
+        "ChevronRightIcon",
         "CopyIcon",
         "ExternalLinkIcon",
         "RefreshIcon",
@@ -1801,6 +1876,8 @@
         "Badge",
         "CheckIcon",
         "ChevronIcon",
+        "ChevronLeftIcon",
+        "ChevronRightIcon",
         "CopyIcon",
         "ExternalLinkIcon",
         "RefreshIcon",
@@ -1851,6 +1928,20 @@
       "dependencies": []
     },
     {
+      "name": "ChevronLeftIcon",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/shared/icons.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "ChevronRightIcon",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/shared/icons.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "ExternalLinkIcon",
       "type": "UI_COMPONENT",
       "file": "packages/mcp-ui/src/shared/icons.tsx",
@@ -1894,6 +1985,13 @@
       ]
     },
     {
+      "name": "VIEWS_CHANNEL_PREFIX",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/shared/use-supersession.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "CreateBranch",
       "type": "UI_COMPONENT",
       "file": "packages/mcp-ui/src/views/create-branch/CreateBranch.tsx",
@@ -1918,34 +2016,169 @@
         "POLL_TIMEOUT_MS",
         "ProjectCard"
       ]
+    },
+    {
+      "name": "IssueRow",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/IssueRow.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "SeverityIndicator"
+      ]
+    },
+    {
+      "name": "IssuesList",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/IssuesList.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "CheckIcon",
+        "ChevronIcon",
+        "ChevronLeftIcon",
+        "ChevronRightIcon",
+        "CopyIcon",
+        "ExternalLinkIcon",
+        "IssueRow",
+        "Message",
+        "RefreshIcon",
+        "SpinnerIcon",
+        "XCircleIcon"
+      ]
+    },
+    {
+      "name": "Pager",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/Pager.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "CheckIcon",
+        "ChevronIcon",
+        "ChevronLeftIcon",
+        "ChevronRightIcon",
+        "CopyIcon",
+        "ExternalLinkIcon",
+        "RefreshIcon",
+        "SpinnerIcon",
+        "XCircleIcon"
+      ]
+    },
+    {
+      "name": "SelectionBar",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/SelectionBar.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "CheckIcon",
+        "ChevronIcon",
+        "ChevronLeftIcon",
+        "ChevronRightIcon",
+        "CopyIcon",
+        "ExternalLinkIcon",
+        "RefreshIcon",
+        "SpinnerIcon",
+        "XCircleIcon"
+      ]
+    },
+    {
+      "name": "SeverityIndicator",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/SeverityIndicator.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "RETIRED_NOTICE",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/ShowIssues.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "Announcer",
+        "AnnouncerProvider",
+        "CheckIcon",
+        "ChevronIcon",
+        "ChevronLeftIcon",
+        "ChevronRightIcon",
+        "CopyIcon",
+        "ExternalLinkIcon",
+        "IssuesList",
+        "Pager",
+        "RefreshIcon",
+        "SEND_FAILED_MESSAGE",
+        "SelectionBar",
+        "SpinnerIcon",
+        "TOO_LONG_MESSAGE",
+        "XCircleIcon"
+      ]
+    },
+    {
+      "name": "ShowIssues",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/ShowIssues.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "Announcer",
+        "AnnouncerProvider",
+        "CheckIcon",
+        "ChevronIcon",
+        "ChevronLeftIcon",
+        "ChevronRightIcon",
+        "CopyIcon",
+        "ExternalLinkIcon",
+        "IssuesList",
+        "Pager",
+        "RefreshIcon",
+        "SEND_FAILED_MESSAGE",
+        "SelectionBar",
+        "SpinnerIcon",
+        "TOO_LONG_MESSAGE",
+        "XCircleIcon"
+      ]
+    },
+    {
+      "name": "TOO_LONG_MESSAGE",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/use-issues.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "VIEWS_CHANNEL_PREFIX"
+      ]
+    },
+    {
+      "name": "SEND_FAILED_MESSAGE",
+      "type": "UI_COMPONENT",
+      "file": "packages/mcp-ui/src/views/show-issues/use-issues.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "VIEWS_CHANNEL_PREFIX"
+      ]
     }
   ],
   "scorecard": {
-    "overall_score": 42.15,
+    "overall_score": 40.11,
     "overall_grade": "F",
-    "technical_debt_score": 57.85,
-    "remediation_hours": 237.38,
+    "technical_debt_score": 59.89,
+    "remediation_hours": 261.14,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 48.44,
+        "score": 48.88,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.39, max_cc=81, duplication=87.08%, dead_code=0"
+        "details": "avg_cc=3.28, max_cc=87, duplication=85.86%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=164, secrets=5, pipeline_security_findings=2"
+        "details": "vulnerabilities=183, secrets=5, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=4.22, max_cognitive=133, fitness_violations=3, oversized_files=8"
+        "details": "avg_cognitive=3.61, max_cognitive=135, fitness_violations=3, oversized_files=9"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1956,17 +2189,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 95.43,
+        "score": 95.21,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=678, outdated=0, vulnerable=62, has_lockfile=True"
+        "details": "dependencies=678, outdated=0, vulnerable=65, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 14.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=7, operational_antipatterns=14, parallel_branches=True"
+        "details": "workflows=7, operational_antipatterns=17, parallel_branches=True"
       }
     }
   },
@@ -2240,7 +2473,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40mjackson/multipart-parser@0.10.1",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 57,
+      "line": 67,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2253,7 +2486,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40modelcontextprotocol/node",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 58,
+      "line": 68,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2268,7 +2501,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40supabase/mcp-utils",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 59,
+      "line": 69,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2281,7 +2514,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/common-tags@1.8.2",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 60,
+      "line": 70,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2294,7 +2527,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/gqlmin@0.3.1",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 61,
+      "line": 71,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2307,7 +2540,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/graphql@16.11.0",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 62,
+      "line": 72,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2320,7 +2553,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/openapi-fetch@0.13.5",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 63,
+      "line": 73,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2333,7 +2566,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40ai-sdk/anthropic",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 70,
+      "line": 80,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2346,7 +2579,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40ai-sdk/mcp",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 71,
+      "line": 81,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2359,7 +2592,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40electric-sql/pglite@0.2.17",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 72,
+      "line": 82,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2372,7 +2605,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40modelcontextprotocol/client",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 73,
+      "line": 83,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2384,11 +2617,11 @@
     },
     {
       "name": "@modelcontextprotocol/ext-apps",
-      "version": "2.0.4",
+      "version": "2.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40modelcontextprotocol/ext-apps@2.0.4",
+      "purl": "pkg:npm/%40modelcontextprotocol/ext-apps@2.1.0",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 74,
+      "line": 84,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2401,7 +2634,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40modelcontextprotocol/server",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 75,
+      "line": 85,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2419,7 +2652,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40supabase/mcp-ui",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 76,
+      "line": 86,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2432,7 +2665,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40total-typescript/tsconfig@1.0.4",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 77,
+      "line": 87,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2445,7 +2678,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/common-tags@1.8.4",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 78,
+      "line": 88,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2458,7 +2691,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40types/node@22.8.6",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 79,
+      "line": 89,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2471,7 +2704,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40vitest/coverage-v8@2.1.9",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 80,
+      "line": 90,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2484,7 +2717,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/ai",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 81,
+      "line": 91,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2499,7 +2732,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/date-fns@4.1.0",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 82,
+      "line": 92,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2512,7 +2745,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/dotenv@16.5.0",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 83,
+      "line": 93,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2525,7 +2758,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/msw@2.7.3",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 84,
+      "line": 94,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2538,7 +2771,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/nanoid@5.1.5",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 85,
+      "line": 95,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2555,7 +2788,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/openapi-typescript@7.5.0",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 86,
+      "line": 96,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2568,7 +2801,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/openapi-typescript-helpers@0.0.15",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 87,
+      "line": 97,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2581,7 +2814,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/prettier@3.3.3",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 88,
+      "line": 98,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2594,7 +2827,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/tsup@8.3.5",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 89,
+      "line": 99,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2607,7 +2840,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/tsx@4.19.2",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 90,
+      "line": 100,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2620,7 +2853,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/typescript@5.6.3",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 91,
+      "line": 101,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2633,7 +2866,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/vite@5.4.19",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92,
+      "line": 102,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2658,7 +2891,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/vitest@2.1.9",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 93,
+      "line": 103,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2674,7 +2907,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/zod",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 94,
+      "line": 104,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2715,9 +2948,9 @@
     },
     {
       "name": "@modelcontextprotocol/ext-apps",
-      "version": "2.0.4",
+      "version": "2.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40modelcontextprotocol/ext-apps@2.0.4",
+      "purl": "pkg:npm/%40modelcontextprotocol/ext-apps@2.1.0",
       "manifest_file": "packages/mcp-ui/package.json",
       "line": 22,
       "is_direct": true,
@@ -4515,9 +4748,9 @@
     },
     {
       "name": "@modelcontextprotocol/ext-apps",
-      "version": "2.0.4",
+      "version": "2.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40modelcontextprotocol/ext-apps@2.0.4",
+      "purl": "pkg:npm/%40modelcontextprotocol/ext-apps@2.1.0",
       "manifest_file": "pnpm-lock.yaml",
       "line": 852,
       "is_direct": true,
@@ -6765,7 +6998,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "csstype",
@@ -7487,7 +7724,8 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-5j98-mcp5-4vw2"
+        "GHSA-5j98-mcp5-4vw2",
+        "GHSA-c6wh-w8c3-cv3g"
       ]
     },
     {
@@ -8428,6 +8666,7 @@
         "GHSA-23c5-xmqv-rm74",
         "GHSA-3ppc-4f35-3m26",
         "GHSA-7r86-cg39-jmmj",
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -9973,16 +10212,29 @@
       "vulnerability_ids": [
         "GHSA-23hp-3jrh-7fpw",
         "GHSA-34x7-hfp2-rc4v",
+        "GHSA-7c32-79xj-j3jp",
         "GHSA-83g3-92jg-28cx",
         "GHSA-8qq5-rm4j-mr97",
         "GHSA-8x88-c5mf-7j5w",
+        "GHSA-9239-v992-p74f",
+        "GHSA-9hmx-4f52-v64x",
         "GHSA-9ppj-qmqm-q256",
+        "GHSA-ffhw-4r4q-5cwv",
+        "GHSA-gvrf-jx37-rjv5",
         "GHSA-gvwx-54wh-qm9j",
+        "GHSA-hqgx-p3r3-2cfg",
+        "GHSA-mhqm-9wj8-w7r4",
+        "GHSA-mpg7-vg3p-wc3m",
+        "GHSA-p96f-8xj2-g85p",
+        "GHSA-ph3c-p786-j4rp",
         "GHSA-qffp-2rhf-9h96",
+        "GHSA-qv2w-fc3h-pm27",
         "GHSA-r292-9mhp-454m",
         "GHSA-r6q2-hw4h-h46w",
         "GHSA-vmf3-w455-68vh",
-        "GHSA-w8wr-v893-vjvp"
+        "GHSA-w8wr-v893-vjvp",
+        "GHSA-wpwg-r92p-fjjh",
+        "GHSA-xm6h-2993-3ch9"
       ]
     },
     {
@@ -10784,7 +11036,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr"
+      ]
     },
     {
       "name": "ws",
@@ -11154,7 +11408,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 58
+      "line": 68
     },
     {
       "id": "GHSA-6prh-2h8m-c8cw",
@@ -11167,7 +11421,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 73
+      "line": 83
     },
     {
       "id": "GHSA-6qxp-vccf-f47h",
@@ -11180,7 +11434,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 73
+      "line": 83
     },
     {
       "id": "GHSA-46jr-4wx8-v453",
@@ -11193,7 +11447,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 75
+      "line": 85
     },
     {
       "id": "GHSA-f897-62hf-6gxq",
@@ -11206,7 +11460,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 75
+      "line": 85
     },
     {
       "id": "GHSA-jm63-cq47-j5jp",
@@ -11219,7 +11473,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 75
+      "line": 85
     },
     {
       "id": "GHSA-rvq5-wwqv-78pq",
@@ -11232,7 +11486,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 75
+      "line": 85
     },
     {
       "id": "GHSA-rwvc-j5jr-mgvh",
@@ -11245,7 +11499,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 81
+      "line": 91
     },
     {
       "id": "GHSA-28wg-ghj8-5hjv",
@@ -11258,7 +11512,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 85
+      "line": 95
     },
     {
       "id": "GHSA-2v37-7h3g-55p8",
@@ -11271,7 +11525,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 85
+      "line": 95
     },
     {
       "id": "GHSA-xwg4-73v4-xw9w",
@@ -11284,7 +11538,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 85
+      "line": 95
     },
     {
       "id": "GHSA-4w7w-66w2-5vf9",
@@ -11297,7 +11551,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92
+      "line": 102
     },
     {
       "id": "GHSA-587h-7wmj-h5pm",
@@ -11310,7 +11564,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92
+      "line": 102
     },
     {
       "id": "GHSA-698v-4r3x-3vcv",
@@ -11323,7 +11577,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92
+      "line": 102
     },
     {
       "id": "GHSA-93m4-6634-74q7",
@@ -11336,7 +11590,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92
+      "line": 102
     },
     {
       "id": "GHSA-9jrq-w75r-8gcw",
@@ -11349,7 +11603,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92
+      "line": 102
     },
     {
       "id": "GHSA-fx2h-pf6j-xcff",
@@ -11362,7 +11616,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92
+      "line": 102
     },
     {
       "id": "GHSA-g4jq-h2w9-997c",
@@ -11375,7 +11629,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92
+      "line": 102
     },
     {
       "id": "GHSA-jqfw-vq24-v9c3",
@@ -11388,7 +11642,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92
+      "line": 102
     },
     {
       "id": "GHSA-r825-w8mm-5pxw",
@@ -11401,7 +11655,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92
+      "line": 102
     },
     {
       "id": "GHSA-rq7h-c2jc-7f22",
@@ -11414,7 +11668,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92
+      "line": 102
     },
     {
       "id": "GHSA-v6wh-96g9-6wx3",
@@ -11427,7 +11681,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 92
+      "line": 102
     },
     {
       "id": "GHSA-5xrq-8626-4rwp",
@@ -11440,7 +11694,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 93
+      "line": 103
     },
     {
       "id": "GHSA-82fw-gwwq-j7x9",
@@ -11453,7 +11707,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 93
+      "line": 103
     },
     {
       "id": "GHSA-m95q-7qp3-xv42",
@@ -11466,7 +11720,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 94
+      "line": 104
     },
     {
       "id": "GHSA-mrhx-c7xc-m3w5",
@@ -11479,7 +11733,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "packages/mcp-server-supabase/package.json",
-      "line": 94
+      "line": 104
     },
     {
       "id": "GHSA-6prh-2h8m-c8cw",
@@ -12132,6 +12386,45 @@
       "line": 1528
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 1657
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 1657
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 1657
+    },
+    {
       "id": "GHSA-qr28-fpjm-wq7f",
       "package": "decode-uri-component",
       "purl": "pkg:npm/decode-uri-component@0.4.1",
@@ -12185,6 +12478,19 @@
     },
     {
       "id": "GHSA-5j98-mcp5-4vw2",
+      "package": "glob",
+      "purl": "pkg:npm/glob@10.4.5",
+      "installed_version": "10.4.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 1879
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@10.4.5",
       "installed_version": "10.4.5",
@@ -12354,6 +12660,19 @@
     },
     {
       "id": "GHSA-7r86-cg39-jmmj",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.5",
+      "installed_version": "9.0.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2185
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.5",
       "installed_version": "9.0.5",
@@ -12587,6 +12906,19 @@
       "line": 2655
     },
     {
+      "id": "GHSA-7c32-79xj-j3jp",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
       "id": "GHSA-83g3-92jg-28cx",
       "package": "tar",
       "purl": "pkg:npm/tar@7.4.3",
@@ -12626,7 +12958,59 @@
       "line": 2655
     },
     {
+      "id": "GHSA-9239-v992-p74f",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
+      "id": "GHSA-9hmx-4f52-v64x",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
       "id": "GHSA-9ppj-qmqm-q256",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
+      "id": "GHSA-ffhw-4r4q-5cwv",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
+      "id": "GHSA-gvrf-jx37-rjv5",
       "package": "tar",
       "purl": "pkg:npm/tar@7.4.3",
       "installed_version": "7.4.3",
@@ -12652,7 +13036,85 @@
       "line": 2655
     },
     {
+      "id": "GHSA-hqgx-p3r3-2cfg",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
+      "id": "GHSA-mhqm-9wj8-w7r4",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
+      "id": "GHSA-mpg7-vg3p-wc3m",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
+      "id": "GHSA-p96f-8xj2-g85p",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
+      "id": "GHSA-ph3c-p786-j4rp",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
       "id": "GHSA-qffp-2rhf-9h96",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
+      "id": "GHSA-qv2w-fc3h-pm27",
       "package": "tar",
       "purl": "pkg:npm/tar@7.4.3",
       "installed_version": "7.4.3",
@@ -12705,6 +13167,32 @@
     },
     {
       "id": "GHSA-w8wr-v893-vjvp",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
+      "id": "GHSA-wpwg-r92p-fjjh",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.4.3",
+      "installed_version": "7.4.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2655
+    },
+    {
+      "id": "GHSA-xm6h-2993-3ch9",
       "package": "tar",
       "purl": "pkg:npm/tar@7.4.3",
       "installed_version": "7.4.3",
@@ -13107,6 +13595,19 @@
       "line": 2897
     },
     {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.22.2",
+      "installed_version": "8.22.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2987
+    },
+    {
       "id": "GHSA-mrhx-c7xc-m3w5",
       "package": "zod",
       "purl": "pkg:npm/zod@3.25.76",
@@ -13139,8 +13640,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "packages/mcp-server-supabase/dev/mock-api.ts",
-      "start_line": 472,
-      "end_line": 472,
+      "start_line": 516,
+      "end_line": 516,
       "redacted_snippet": "api_key: 'eyJh***REDACTED***',",
       "entropy": 4.5449,
       "message": "High-entropy credential candidate (H=4.54 > 4.5) detected."
@@ -13150,8 +13651,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "packages/mcp-server-supabase/dev/mock-api.ts",
-      "start_line": 478,
-      "end_line": 478,
+      "start_line": 522,
+      "end_line": 522,
       "redacted_snippet": "api_key: 'sb_p***REDACTED***',",
       "entropy": 4.9694,
       "message": "High-entropy credential candidate (H=4.97 > 4.5) detected."
@@ -13161,8 +13662,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "packages/mcp-server-supabase/src/management-api/types.ts",
-      "start_line": 3801,
-      "end_line": 3801,
+      "start_line": 3818,
+      "end_line": 3818,
       "redacted_snippet": "password_required_characters: \"abcd***REDACTED***\" | \"abcdefghijklmnopqrstuvwxyz:ABCDEFGH...",
       "entropy": 5.9773,
       "message": "High-entropy credential candidate (H=5.98 > 4.5) detected."
@@ -13195,7 +13696,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (87.08) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (85.86) exceeds policy threshold (15.0).",
       "source_component": "packages/mcp-server-supabase/src/tools/notebook-tools.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -13208,7 +13709,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (133.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (135.0) exceeds policy threshold (25.0).",
       "source_component": "packages/mcp-server-supabase/src/tools/notebook-tools.ts",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -13221,7 +13722,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (81.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (87.0) exceeds policy threshold (20.0).",
       "source_component": "packages/mcp-server-supabase/src/tools/notebook-tools.ts",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -13240,14 +13741,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "4a837442-cb84-44d2-84e6-b6b08b53cd30",
+      "source": "release.yml#published",
+      "source_type": "ci_job",
+      "target": "production",
+      "target_type": "environment",
+      "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": "da56b050-a67d-406c-b463-644bd3e2ce75",
       "source_type": "code_module",
       "target": "tests.yml#coveralls",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "4a837442-cb84-44d2-84e6-b6b08b53cd30",
+      "source": "da56b050-a67d-406c-b463-644bd3e2ce75",
       "source_type": "code_module",
       "target": "lcov.info",
       "target_type": "container",

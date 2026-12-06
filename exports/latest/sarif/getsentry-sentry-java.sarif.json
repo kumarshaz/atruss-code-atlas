@@ -2231,10 +2231,10 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
           "message": {
-            "text": "Job 'versions' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'spring-boot-2-matrix' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
           },
           "locations": [
             {
@@ -2244,17 +2244,17 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17,
-                  "endLine": 31
+                  "startLine": 24,
+                  "endLine": 24
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
+            "severity": "MEDIUM",
             "category": "pipeline",
             "repository": "getsentry/sentry-java",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
           }
         },
         {
@@ -2271,8 +2271,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 31,
-                  "endLine": 31
+                  "startLine": 38,
+                  "endLine": 38
                 }
               }
             }
@@ -2282,33 +2282,6 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-java",
             "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-013",
-          "level": "warning",
-          "message": {
-            "text": "Job 'spring-boot-2-matrix' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/spring-boot-2-matrix.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 46,
-                  "endLine": 46
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-java",
-            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
           }
         },
         {
@@ -2336,60 +2309,6 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-java",
             "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'versions' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/spring-boot-3-matrix.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 17,
-                  "endLine": 31
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-java",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-002",
-          "level": "warning",
-          "message": {
-            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/spring-boot-3-matrix.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 31,
-                  "endLine": 31
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-java",
-            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
           }
         },
         {
@@ -2406,8 +2325,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 46,
-                  "endLine": 46
+                  "startLine": 24,
+                  "endLine": 24
                 }
               }
             }
@@ -2417,6 +2336,33 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-java",
             "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-002",
+          "level": "warning",
+          "message": {
+            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/spring-boot-3-matrix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "endLine": 38
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-java",
+            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
           }
         },
         {
@@ -2447,10 +2393,10 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
           "message": {
-            "text": "Job 'versions' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'spring-boot-4-matrix' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
           },
           "locations": [
             {
@@ -2460,17 +2406,17 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17,
-                  "endLine": 31
+                  "startLine": 24,
+                  "endLine": 24
                 }
               }
             }
           ],
           "properties": {
-            "severity": "LOW",
+            "severity": "MEDIUM",
             "category": "pipeline",
             "repository": "getsentry/sentry-java",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
           }
         },
         {
@@ -2487,8 +2433,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 31,
-                  "endLine": 31
+                  "startLine": 38,
+                  "endLine": 38
                 }
               }
             }
@@ -2498,33 +2444,6 @@
             "category": "pipeline",
             "repository": "getsentry/sentry-java",
             "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-013",
-          "level": "warning",
-          "message": {
-            "text": "Job 'spring-boot-4-matrix' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/spring-boot-4-matrix.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 46,
-                  "endLine": 46
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-java",
-            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
           }
         },
         {
@@ -6978,7 +6897,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (91.12) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (90.96) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

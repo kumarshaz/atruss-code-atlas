@@ -1005,10 +1005,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 53.6,
+    "overall_score": 53.56,
     "overall_grade": "F",
-    "technical_debt_score": 46.4,
-    "remediation_hours": 75.11,
+    "technical_debt_score": 46.44,
+    "remediation_hours": 83.12,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1022,7 +1022,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=29, secrets=1, pipeline_security_findings=4"
+        "details": "vulnerabilities=37, secrets=1, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1040,10 +1040,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.61,
+        "score": 97.36,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=397, outdated=0, vulnerable=19, has_lockfile=True"
+        "details": "dependencies=397, outdated=0, vulnerable=21, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1496,6 +1496,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -1861,7 +1862,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "debug",
@@ -4446,7 +4451,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "debug",
@@ -5480,6 +5489,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -6257,6 +6267,19 @@
   ],
   "vulnerabilities": [
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "installed_version": "10.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 550
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.6",
@@ -6268,6 +6291,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 550
+    },
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 913
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 913
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 913
     },
     {
       "id": "GHSA-jpvv-r467-5p4w",
@@ -6372,6 +6434,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pnpm-lock.yaml",
       "line": 227
+    },
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 285
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 285
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 285
     },
     {
       "id": "GHSA-3gg2-335m-rxc6",
@@ -6582,6 +6683,19 @@
       "line": 542
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "installed_version": "10.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 595
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.6",
@@ -6690,21 +6804,21 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "83c3c308-32cc-465c-bd4f-b3c469673ac2",
+      "source": "705cdc89-ab6c-4888-bb85-bf8c141e5dfc",
       "source_type": "code_module",
       "target": "ci.yml#npm-compatibility",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "83c3c308-32cc-465c-bd4f-b3c469673ac2",
+      "source": "705cdc89-ab6c-4888-bb85-bf8c141e5dfc",
       "source_type": "code_module",
       "target": "ci.yml#pnpm",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "83c3c308-32cc-465c-bd4f-b3c469673ac2",
+      "source": "705cdc89-ab6c-4888-bb85-bf8c141e5dfc",
       "source_type": "code_module",
       "target": "ci.yml#publish",
       "target_type": "ci_job",

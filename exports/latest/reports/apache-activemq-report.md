@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/activemq
 # Repository Architecture Analysis: apache/activemq
 
 ## Metadata
-- **SHA**: `2dae41f0fceb051c684e0b2365410cbf7924d1cf`
+- **SHA**: `bb147a7a22cdb53d5cb3446adc60161d47120a01`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for apache/activemq
 - **dead_code_symbols**: 24 entry(ies)
 - **duplication_pct**: 92.95
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4625
+- **files_analyzed**: 4626
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 769944
+- **loc**: 770047
 - **max_cognitive_complexity**: 144
 - **max_cyclomatic_complexity**: 68
-- **sloc**: 475958
-- **test_file_count**: 2702
+- **sloc**: 476027
+- **test_file_count**: 2703
 
 # Architecture: apache/activemq
 
 ## Context
 - **Repository**: `apache/activemq`
-- **SHA**: `2dae41f0fceb051c684e0b2365410cbf7924d1cf`
+- **SHA**: `bb147a7a22cdb53d5cb3446adc60161d47120a01`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -162,7 +162,7 @@ Showing top 60 representative components out of 79 across 40 module group(s):
 
 - **Overall Grade**: `F` (43.96/100)
 - **Technical Debt Score**: 56.04
-- **Estimated Remediation Effort**: 2145.10h
+- **Estimated Remediation Effort**: 2148.10h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -170,7 +170,7 @@ Showing top 60 representative components out of 79 across 40 module group(s):
 | Dependency Health | `D` | 69.07 | 0.15 | dependencies=634, outdated=0, vulnerable=202, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.29, max_cognitive=144, fitness_violations=3, oversized_files=25 |
 | Pipeline Health | `C` | 77.00 | 0.15 | workflows=6, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=2058, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2061, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -181,7 +181,7 @@ Showing top 60 representative components out of 79 across 40 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 634 | **Vulnerabilities**: 2058 | **Secrets**: 0
+- **Dependencies Parsed**: 634 | **Vulnerabilities**: 2061 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22wj-vf5f-wrvj`** `com.h2database:h2` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)

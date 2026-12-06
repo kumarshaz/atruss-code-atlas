@@ -1,18 +1,18 @@
 {
   "repository": "supabase/supabase-js",
-  "sha": "f39eb7232ac7b2ff7f85cc9d5b0ff250e41147af",
+  "sha": "4804bc062079f6e39e867beb63820ad8a6257bcf",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 364,
-    "loc": 102034,
-    "sloc": 71028,
-    "component_count": 44,
-    "avg_cyclomatic_complexity": 3.17,
+    "files_analyzed": 366,
+    "loc": 102456,
+    "sloc": 71362,
+    "component_count": 45,
+    "avg_cyclomatic_complexity": 3.18,
     "max_cyclomatic_complexity": 54,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.91,
     "max_cognitive_complexity": 79,
-    "duplication_pct": 84.44,
+    "duplication_pct": 84.42,
     "dead_code_count": 16,
     "dead_code_symbols": [
       {
@@ -125,7 +125,7 @@
         "file": "packages/core/realtime-js/src/RealtimeChannel.ts",
         "loc": 1447,
         "cyclomatic": 106,
-        "cognitive": 131
+        "cognitive": 130
       },
       {
         "file": "packages/core/auth-js/src/lib/webauthn.ts",
@@ -230,6 +230,12 @@
         "cognitive": 36
       },
       {
+        "file": "packages/core/supabase-js/src/lib/helpers.ts",
+        "loc": 269,
+        "cyclomatic": 36,
+        "cognitive": 31
+      },
+      {
         "file": "packages/shared/tracing/src/validate.ts",
         "loc": 108,
         "cyclomatic": 19,
@@ -239,12 +245,6 @@
         "file": "scripts/release-canary.ts",
         "loc": 184,
         "cyclomatic": 22,
-        "cognitive": 29
-      },
-      {
-        "file": "packages/core/postgrest-js/src/fetchWithRetry.ts",
-        "loc": 150,
-        "cyclomatic": 20,
         "cognitive": 29
       }
     ],
@@ -750,10 +750,10 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 265,
+    "test_file_count": 267,
     "framework": "Next.js",
     "fitness_passed": false,
-    "fitness_violation_count": 12
+    "fitness_violation_count": 13
   },
   "pipelines": [
     {
@@ -5275,6 +5275,7 @@
       "file": "packages/core/auth-js/src/GoTrueClient.ts",
       "ecosystem": "react_ts_js",
       "dependencies": [
+        "CLIENT_INFO_HEADER",
         "DEFAULT_AUTH_OPTIONS",
         "DEFAULT_DB_OPTIONS",
         "DEFAULT_GLOBAL_OPTIONS",
@@ -5349,6 +5350,7 @@
       "file": "packages/core/realtime-js/src/RealtimeClient.ts",
       "ecosystem": "react_ts_js",
       "dependencies": [
+        "CLIENT_INFO_HEADER",
         "DEFAULT_AUTH_OPTIONS",
         "DEFAULT_DB_OPTIONS",
         "DEFAULT_GLOBAL_OPTIONS",
@@ -5382,6 +5384,7 @@
       "ecosystem": "react_ts_js",
       "dependencies": [
         "BaseApiClient",
+        "CLIENT_INFO_HEADER",
         "DEFAULT_AUTH_OPTIONS",
         "DEFAULT_DB_OPTIONS",
         "DEFAULT_GLOBAL_OPTIONS",
@@ -5416,6 +5419,7 @@
       "file": "packages/core/supabase-js/src/SupabaseClient.ts",
       "ecosystem": "react_ts_js",
       "dependencies": [
+        "CLIENT_INFO_HEADER",
         "DEFAULT_AUTH_OPTIONS",
         "DEFAULT_DB_OPTIONS",
         "DEFAULT_GLOBAL_OPTIONS",
@@ -5432,6 +5436,7 @@
       "file": "packages/core/supabase-js/src/SupabaseClient.ts",
       "ecosystem": "react_ts_js",
       "dependencies": [
+        "CLIENT_INFO_HEADER",
         "DEFAULT_AUTH_OPTIONS",
         "DEFAULT_DB_OPTIONS",
         "DEFAULT_GLOBAL_OPTIONS",
@@ -5446,6 +5451,15 @@
       "name": "SupabaseAuthClient",
       "type": "SERVICE",
       "file": "packages/core/supabase-js/src/lib/SupabaseAuthClient.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "SIGN_OUT_SCOPES"
+      ]
+    },
+    {
+      "name": "CLIENT_INFO_HEADER",
+      "type": "UI_COMPONENT",
+      "file": "packages/core/supabase-js/src/lib/constants.ts",
       "ecosystem": "react_ts_js",
       "dependencies": [
         "SIGN_OUT_SCOPES"
@@ -5547,31 +5561,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 31.13,
+    "overall_score": 31.11,
     "overall_grade": "F",
-    "technical_debt_score": 68.87,
-    "remediation_hours": 415.61,
+    "technical_debt_score": 68.89,
+    "remediation_hours": 427.11,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 29.32,
+        "score": 29.28,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.17, max_cc=54, duplication=84.44%, dead_code=16"
+        "details": "avg_cc=3.18, max_cc=54, duplication=84.42%, dead_code=16"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=257, secrets=4, pipeline_security_findings=21"
+        "details": "vulnerabilities=266, secrets=4, pipeline_security_findings=21"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.91, max_cognitive=79, fitness_violations=12, oversized_files=13"
+        "details": "avg_cognitive=2.91, max_cognitive=79, fitness_violations=13, oversized_files=13"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -5582,10 +5596,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.42,
+        "score": 98.39,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1893, outdated=0, vulnerable=60, has_lockfile=True"
+        "details": "dependencies=1893, outdated=0, vulnerable=61, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -8257,6 +8271,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr",
         "GHSA-58qx-3vcg-4xpx",
         "GHSA-96hv-2xvq-fx4p"
       ]
@@ -19038,7 +19053,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "cssesc",
@@ -21508,7 +21527,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g"
       ]
     },
     {
@@ -21522,7 +21542,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ]
     },
     {
       "name": "global-directory",
@@ -25081,6 +25103,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -25122,6 +25145,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -30221,6 +30245,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr",
         "GHSA-58qx-3vcg-4xpx",
         "GHSA-96hv-2xvq-fx4p"
       ]
@@ -30982,6 +31007,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "packages/core/supabase-js/test/integration/expo/package.json",
       "line": 44
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.18.0",
+      "installed_version": "8.18.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "packages/core/supabase-js/test/integration/expo/package.json",
+      "line": 52
     },
     {
       "id": "GHSA-58qx-3vcg-4xpx",
@@ -32778,6 +32816,45 @@
       "line": 4193
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4533
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4533
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4533
+    },
+    {
       "id": "GHSA-g7r4-m6w7-qqqr",
       "package": "esbuild",
       "purl": "pkg:npm/esbuild@0.27.7",
@@ -33036,6 +33113,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pnpm-lock.yaml",
       "line": 5334
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@10.5.0",
+      "installed_version": "10.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5334
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@7.2.3",
+      "installed_version": "7.2.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 5339
     },
     {
       "id": "GHSA-8r5x-fm3f-whwj",
@@ -33402,6 +33505,19 @@
       "line": 6350
     },
     {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.5",
+      "installed_version": "10.2.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6427
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.5",
@@ -33413,6 +33529,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "pnpm-lock.yaml",
       "line": 6427
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 6438
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -33818,6 +33947,19 @@
       "line": 8025
     },
     {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.20.0",
+      "installed_version": "8.20.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 8178
+    },
+    {
       "id": "GHSA-58qx-3vcg-4xpx",
       "package": "ws",
       "purl": "pkg:npm/ws@8.20.0",
@@ -33904,6 +34046,19 @@
     }
   ],
   "fitness_violations": [
+    {
+      "rule_id": "ATRUSS-ARCH-004",
+      "type": "CIRCULAR_DEPENDENCY",
+      "severity": "HIGH",
+      "message": "Circular dependency detected between architectural components. (CLIENT_INFO_HEADER -> SIGN_OUT_SCOPES -> WebAuthnAbortService -> GoTrueClient -> CLIENT_INFO_HEADER)",
+      "source_component": "CLIENT_INFO_HEADER",
+      "target_component": "SIGN_OUT_SCOPES",
+      "source_layer": "UI_COMPONENT",
+      "target_layer": "UI_COMPONENT",
+      "file_source": "packages/core/supabase-js/src/lib/constants.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
     {
       "rule_id": "ATRUSS-ARCH-004",
       "type": "CIRCULAR_DEPENDENCY",
@@ -34025,7 +34180,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (84.44) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (84.42) exceeds policy threshold (15.0).",
       "source_component": "packages/core/auth-js/src/GoTrueClient.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

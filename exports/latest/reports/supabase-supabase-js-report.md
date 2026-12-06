@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/supabase-js
 # Repository Architecture Analysis: supabase/supabase-js
 
 ## Metadata
-- **SHA**: `f39eb7232ac7b2ff7f85cc9d5b0ff250e41147af`
+- **SHA**: `4804bc062079f6e39e867beb63820ad8a6257bcf`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.91
-- **avg_cyclomatic_complexity**: 3.17
-- **component_count**: 44
+- **avg_cyclomatic_complexity**: 3.18
+- **component_count**: 45
 - **dead_code_count**: 16
 - **dead_code_symbols**: 16 entry(ies)
-- **duplication_pct**: 84.44
+- **duplication_pct**: 84.42
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 364
+- **files_analyzed**: 366
 - **fitness_passed**: False
-- **fitness_violation_count**: 12
+- **fitness_violation_count**: 13
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 102034
+- **loc**: 102456
 - **max_cognitive_complexity**: 79
 - **max_cyclomatic_complexity**: 54
-- **sloc**: 71028
-- **test_file_count**: 265
+- **sloc**: 71362
+- **test_file_count**: 267
 
 # Architecture: supabase/supabase-js
 
 ## Context
 - **Repository**: `supabase/supabase-js`
-- **SHA**: `f39eb7232ac7b2ff7f85cc9d5b0ff250e41147af`
+- **SHA**: `4804bc062079f6e39e867beb63820ad8a6257bcf`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/supabase-js (44 components)"]):::atlasRoot
-    subgraph sg_dir_0_packages["packages (43)"]
+    repo_root(["supabase/supabase-js (45 components)"]):::atlasRoot
+    subgraph sg_dir_0_packages["packages (44)"]
       direction TB
-      dir_0_packages["packages (43)"]:::atlasCategory
-      sub_0_0_core["core (42)"]:::atlasWorkflow
+      dir_0_packages["packages (44)"]:::atlasCategory
+      sub_0_0_core["core (43)"]:::atlasWorkflow
       dir_0_packages --> sub_0_0_core
       sub_0_1_shared["shared (1)"]:::atlasWorkflow
       dir_0_packages --> sub_0_1_shared
@@ -79,7 +79,7 @@ graph TD;
 - **supabase-js-test-next** (`packages/core/supabase-js/test/integration/next/package.json`): MODULE
 - **websocket-playwright-tests** (`packages/core/supabase-js/test/integration/node-browser/package.json`): MODULE
 - **@supabase/tracing** (`packages/shared/tracing/package.json`): MODULE
-- **GoTrueClient** (`packages/core/auth-js/src/GoTrueClient.ts`): SERVICE (deps: DEFAULT_AUTH_OPTIONS, DEFAULT_DB_OPTIONS, DEFAULT_GLOBAL_OPTIONS, DEFAULT_HEADERS, DEFAULT_REALTIME_OPTIONS, DEFAULT_TRACE_PROPAGATION_OPTIONS, SIGN_OUT_SCOPES, WebAuthnAbortService)
+- **GoTrueClient** (`packages/core/auth-js/src/GoTrueClient.ts`): SERVICE (deps: CLIENT_INFO_HEADER, DEFAULT_AUTH_OPTIONS, DEFAULT_DB_OPTIONS, DEFAULT_GLOBAL_OPTIONS, DEFAULT_HEADERS, DEFAULT_REALTIME_OPTIONS, DEFAULT_TRACE_PROPAGATION_OPTIONS, SIGN_OUT_SCOPES, WebAuthnAbortService)
 - **SIGN_OUT_SCOPES** (`packages/core/auth-js/src/lib/types.ts`): UI_COMPONENT (deps: WebAuthnAbortService)
 - **WebAuthnAbortService** (`packages/core/auth-js/src/lib/webauthn.ts`): SERVICE (deps: GoTrueClient, SIGN_OUT_SCOPES)
 - **FunctionsClient** (`packages/core/functions-js/src/FunctionsClient.ts`): SERVICE (deps: SIGN_OUT_SCOPES)
@@ -87,15 +87,16 @@ graph TD;
 - **RootLayout** (`packages/core/realtime-js/example/app/layout.tsx`): UI_COMPONENT
 - **Home** (`packages/core/realtime-js/example/app/page.tsx`): UI_COMPONENT
 - **Chat** (`packages/core/realtime-js/example/components/chat.tsx`): UI_COMPONENT
-- **RealtimeClient** (`packages/core/realtime-js/src/RealtimeClient.ts`): SERVICE (deps: DEFAULT_AUTH_OPTIONS, DEFAULT_DB_OPTIONS, DEFAULT_GLOBAL_OPTIONS, DEFAULT_HEADERS, DEFAULT_REALTIME_OPTIONS, DEFAULT_TRACE_PROPAGATION_OPTIONS, SIGN_OUT_SCOPES)
+- **RealtimeClient** (`packages/core/realtime-js/src/RealtimeClient.ts`): SERVICE (deps: CLIENT_INFO_HEADER, DEFAULT_AUTH_OPTIONS, DEFAULT_DB_OPTIONS, DEFAULT_GLOBAL_OPTIONS, DEFAULT_HEADERS, DEFAULT_REALTIME_OPTIONS, DEFAULT_TRACE_PROPAGATION_OPTIONS, SIGN_OUT_SCOPES)
 - **StorageClient** (`packages/core/storage-js/src/StorageClient.ts`): SERVICE (deps: StorageAnalyticsClient, StorageVectorsClient)
 - **BaseApiClient** (`packages/core/storage-js/src/lib/common/BaseApiClient.ts`): SERVICE
-- **StorageAnalyticsClient** (`packages/core/storage-js/src/packages/StorageAnalyticsClient.ts`): SERVICE (deps: BaseApiClient, DEFAULT_AUTH_OPTIONS, DEFAULT_DB_OPTIONS, DEFAULT_GLOBAL_OPTIONS, DEFAULT_HEADERS, DEFAULT_REALTIME_OPTIONS, DEFAULT_TRACE_PROPAGATION_OPTIONS, SIGN_OUT_SCOPES)
+- **StorageAnalyticsClient** (`packages/core/storage-js/src/packages/StorageAnalyticsClient.ts`): SERVICE (deps: BaseApiClient, CLIENT_INFO_HEADER, DEFAULT_AUTH_OPTIONS, DEFAULT_DB_OPTIONS, DEFAULT_GLOBAL_OPTIONS, DEFAULT_HEADERS, DEFAULT_REALTIME_OPTIONS, DEFAULT_TRACE_PROPAGATION_OPTIONS, SIGN_OUT_SCOPES)
 - **StorageVectorsClient** (`packages/core/storage-js/src/packages/StorageVectorsClient.ts`): SERVICE (deps: SIGN_OUT_SCOPES)
 - **TestApiClient** (`packages/core/storage-js/test/common/BaseApiClient.test.ts`): SERVICE (deps: BaseApiClient, Index)
-- **SupabaseClient** (`packages/core/supabase-js/src/SupabaseClient.ts`): SERVICE (deps: DEFAULT_AUTH_OPTIONS, DEFAULT_DB_OPTIONS, DEFAULT_GLOBAL_OPTIONS, DEFAULT_HEADERS, DEFAULT_REALTIME_OPTIONS, DEFAULT_TRACE_PROPAGATION_OPTIONS, SIGN_OUT_SCOPES, SupabaseAuthClient)
-- **LargeSecureStore** (`packages/core/supabase-js/src/SupabaseClient.ts`): SERVICE (deps: DEFAULT_AUTH_OPTIONS, DEFAULT_DB_OPTIONS, DEFAULT_GLOBAL_OPTIONS, DEFAULT_HEADERS, DEFAULT_REALTIME_OPTIONS, DEFAULT_TRACE_PROPAGATION_OPTIONS, SIGN_OUT_SCOPES, SupabaseAuthClient)
+- **SupabaseClient** (`packages/core/supabase-js/src/SupabaseClient.ts`): SERVICE (deps: CLIENT_INFO_HEADER, DEFAULT_AUTH_OPTIONS, DEFAULT_DB_OPTIONS, DEFAULT_GLOBAL_OPTIONS, DEFAULT_HEADERS, DEFAULT_REALTIME_OPTIONS, DEFAULT_TRACE_PROPAGATION_OPTIONS, SIGN_OUT_SCOPES, SupabaseAuthClient)
+- **LargeSecureStore** (`packages/core/supabase-js/src/SupabaseClient.ts`): SERVICE (deps: CLIENT_INFO_HEADER, DEFAULT_AUTH_OPTIONS, DEFAULT_DB_OPTIONS, DEFAULT_GLOBAL_OPTIONS, DEFAULT_HEADERS, DEFAULT_REALTIME_OPTIONS, DEFAULT_TRACE_PROPAGATION_OPTIONS, SIGN_OUT_SCOPES, SupabaseAuthClient)
 - **SupabaseAuthClient** (`packages/core/supabase-js/src/lib/SupabaseAuthClient.ts`): SERVICE (deps: SIGN_OUT_SCOPES)
+- **CLIENT_INFO_HEADER** (`packages/core/supabase-js/src/lib/constants.ts`): UI_COMPONENT (deps: SIGN_OUT_SCOPES)
 - **DEFAULT_HEADERS** (`packages/core/supabase-js/src/lib/constants.ts`): UI_COMPONENT (deps: SIGN_OUT_SCOPES)
 - **DEFAULT_GLOBAL_OPTIONS** (`packages/core/supabase-js/src/lib/constants.ts`): UI_COMPONENT (deps: SIGN_OUT_SCOPES)
 - **DEFAULT_DB_OPTIONS** (`packages/core/supabase-js/src/lib/constants.ts`): UI_COMPONENT (deps: SIGN_OUT_SCOPES)
@@ -111,21 +112,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.13/100)
-- **Technical Debt Score**: 68.87
-- **Estimated Remediation Effort**: 415.61h
+- **Overall Grade**: `F` (31.11/100)
+- **Technical Debt Score**: 68.89
+- **Estimated Remediation Effort**: 427.11h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.32 | 0.20 | avg_cc=3.17, max_cc=54, duplication=84.44%, dead_code=16 |
-| Dependency Health | `A` | 98.42 | 0.15 | dependencies=1893, outdated=0, vulnerable=60, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.91, max_cognitive=79, fitness_violations=12, oversized_files=13 |
+| Code Quality | `F` | 29.28 | 0.20 | avg_cc=3.18, max_cc=54, duplication=84.42%, dead_code=16 |
+| Dependency Health | `A` | 98.39 | 0.15 | dependencies=1893, outdated=0, vulnerable=61, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.91, max_cognitive=79, fitness_violations=13, oversized_files=13 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=41, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=257, secrets=4, pipeline_security_findings=21 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=266, secrets=4, pipeline_security_findings=21 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (CLIENT_INFO_HEADER -> SIGN_OUT_SCOPES -> WebAuthnAbortService -> GoTrueClient -> CLIENT_INFO_HEADER)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (DEFAULT_AUTH_OPTIONS -> SIGN_OUT_SCOPES -> WebAuthnAbortService -> GoTrueClient -> DEFAULT_AUTH_OPTIONS)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (DEFAULT_DB_OPTIONS -> SIGN_OUT_SCOPES -> WebAuthnAbortService -> GoTrueClient -> DEFAULT_DB_OPTIONS)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (DEFAULT_GLOBAL_OPTIONS -> SIGN_OUT_SCOPES -> WebAuthnAbortService -> GoTrueClient -> DEFAULT_GLOBAL_OPTIONS)
@@ -135,7 +137,7 @@ graph TD;
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GoTrueClient -> SIGN_OUT_SCOPES -> WebAuthnAbortService -> GoTrueClient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GoTrueClient -> WebAuthnAbortService -> GoTrueClient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SIGN_OUT_SCOPES -> WebAuthnAbortService -> SIGN_OUT_SCOPES)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.44) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.42) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (79.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).
 
@@ -153,7 +155,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1893 | **Vulnerabilities**: 257 | **Secrets**: 4
+- **Dependencies Parsed**: 1893 | **Vulnerabilities**: 266 | **Secrets**: 4
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-223j-4rm8-mrmf`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -171,6 +173,8 @@ graph TD;
 - **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-36qx-fr4f-26g5`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.18.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.20.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-39w2-rjm5-chcv`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3f5c-4qxj-vmpf`** `next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -194,8 +198,6 @@ graph TD;
 - **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4xrf-jv44-h6hh`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `packages/core/auth-js/example/react/.env.local.ci:2` (`VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY=eyJh***REDACTED***`)

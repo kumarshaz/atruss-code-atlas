@@ -1,26 +1,26 @@
 {
   "repository": "PostHog/ai-plugin",
-  "sha": "242899208cc5409c1b1d6014f678d9fd6670a541",
+  "sha": "49fd320f1a32c2d80593f50c7fe83197318261cd",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 16,
-    "loc": 3938,
-    "sloc": 3205,
+    "files_analyzed": 17,
+    "loc": 4108,
+    "sloc": 3332,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 2.97,
+    "avg_cyclomatic_complexity": 2.92,
     "max_cyclomatic_complexity": 30,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.89,
+    "avg_cognitive_complexity": 2.75,
     "max_cognitive_complexity": 57,
-    "duplication_pct": 68.04,
+    "duplication_pct": 66.26,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
       {
         "file": "telemetry/posthog_llma/parser.py",
-        "loc": 383,
-        "cyclomatic": 82,
-        "cognitive": 137
+        "loc": 393,
+        "cyclomatic": 85,
+        "cognitive": 141
       },
       {
         "file": "telemetry/posthog_llma/event_builder.py",
@@ -30,27 +30,27 @@
       },
       {
         "file": "telemetry/scripts/llma_cc_ingest.py",
-        "loc": 230,
+        "loc": 229,
         "cyclomatic": 47,
         "cognitive": 76
+      },
+      {
+        "file": "telemetry/tests/test_session_parser.py",
+        "loc": 1327,
+        "cyclomatic": 50,
+        "cognitive": 33
+      },
+      {
+        "file": "tests/test_plugin_paths.py",
+        "loc": 402,
+        "cyclomatic": 37,
+        "cognitive": 33
       },
       {
         "file": "telemetry/posthog_llma/events.py",
         "loc": 221,
         "cyclomatic": 31,
         "cognitive": 33
-      },
-      {
-        "file": "telemetry/tests/test_session_parser.py",
-        "loc": 1296,
-        "cyclomatic": 48,
-        "cognitive": 31
-      },
-      {
-        "file": "tests/test_plugin_paths.py",
-        "loc": 326,
-        "cyclomatic": 27,
-        "cognitive": 30
       },
       {
         "file": "scripts/dev_test_session.py",
@@ -60,19 +60,19 @@
       },
       {
         "file": "telemetry/hooks/session-end-llma.py",
-        "loc": 105,
-        "cyclomatic": 17,
-        "cognitive": 17
+        "loc": 114,
+        "cyclomatic": 16,
+        "cognitive": 16
       },
       {
         "file": "telemetry/posthog_llma/sender.py",
-        "loc": 100,
+        "loc": 102,
         "cyclomatic": 10,
         "cognitive": 11
       },
       {
         "file": "telemetry/posthog_llma/sent_events.py",
-        "loc": 87,
+        "loc": 88,
         "cyclomatic": 11,
         "cognitive": 10
       },
@@ -89,22 +89,28 @@
         "cognitive": 7
       },
       {
+        "file": "telemetry/posthog_llma/paths.py",
+        "loc": 28,
+        "cyclomatic": 5,
+        "cognitive": 3
+      },
+      {
         "file": "tests/test_claude_code_plugin.py",
-        "loc": 90,
+        "loc": 89,
         "cyclomatic": 3,
         "cognitive": 3
+      },
+      {
+        "file": "tests/test_antigravity_plugin.py",
+        "loc": 55,
+        "cyclomatic": 4,
+        "cognitive": 2
       },
       {
         "file": "telemetry/tests/test_posthog_llma.py",
         "loc": 392,
         "cyclomatic": 2,
         "cognitive": 1
-      },
-      {
-        "file": "tests/test_antigravity_plugin.py",
-        "loc": 40,
-        "cyclomatic": 1,
-        "cognitive": 0
       },
       {
         "file": "telemetry/posthog_llma/__init__.py",
@@ -366,7 +372,22 @@
       },
       {
         "source_file": "telemetry/posthog_llma/parser.py",
+        "target_symbol": "claude_project_dir",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "telemetry/posthog_llma/parser.py",
+        "target_symbol": "claude_projects_dir",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "telemetry/posthog_llma/parser.py",
         "target_symbol": "json",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "telemetry/posthog_llma/parser.py",
+        "target_symbol": "os",
         "confidence": 0.5
       },
       {
@@ -375,9 +396,29 @@
         "confidence": 0.5
       },
       {
+        "source_file": "telemetry/posthog_llma/paths.py",
+        "target_symbol": "Path",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "telemetry/posthog_llma/paths.py",
+        "target_symbol": "os",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "telemetry/posthog_llma/paths.py",
+        "target_symbol": "re",
+        "confidence": 0.5
+      },
+      {
         "source_file": "telemetry/posthog_llma/sender.py",
         "target_symbol": "Optional",
         "confidence": 0.5
+      },
+      {
+        "source_file": "telemetry/posthog_llma/sender.py",
+        "target_symbol": "claude_config_dir",
+        "confidence": 1.0
       },
       {
         "source_file": "telemetry/posthog_llma/sender.py",
@@ -418,6 +459,11 @@
         "source_file": "telemetry/posthog_llma/sent_events.py",
         "target_symbol": "DEFAULT_HOST",
         "confidence": 0.8
+      },
+      {
+        "source_file": "telemetry/posthog_llma/sent_events.py",
+        "target_symbol": "claude_config_dir",
+        "confidence": 1.0
       },
       {
         "source_file": "telemetry/posthog_llma/sent_events.py",
@@ -472,6 +518,16 @@
       {
         "source_file": "telemetry/scripts/llma_cc_ingest.py",
         "target_symbol": "build_events",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "telemetry/scripts/llma_cc_ingest.py",
+        "target_symbol": "claude_project_dir",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "telemetry/scripts/llma_cc_ingest.py",
+        "target_symbol": "claude_projects_dir",
         "confidence": 1.0
       },
       {
@@ -563,56 +619,6 @@
         "source_file": "telemetry/tests/test_posthog_llma.py",
         "target_symbol": "send_batch",
         "confidence": 1.0
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "sender",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "sys",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "tempfile",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "timezone",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/tests/test_posthog_llma.py",
-        "target_symbol": "write_status",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "telemetry/tests/test_session_parser.py",
-        "target_symbol": "_FakeResponse",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "telemetry/tests/test_session_parser.py",
-        "target_symbol": "build_events",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "telemetry/tests/test_session_parser.py",
-        "target_symbol": "clean_trace_name",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "telemetry/tests/test_session_parser.py",
-        "target_symbol": "error",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "telemetry/tests/test_session_parser.py",
-        "target_symbol": "find_session_log",
-        "confidence": 1.0
       }
     ],
     "test_file_count": 8,
@@ -661,7 +667,7 @@
             {
               "name": "Check for changes and bump version",
               "id": "check",
-              "run": "git add -A commands/*.toml gemini-extension.json hooks/read-tools.txt\nif git diff --cached --quiet; then\n  echo \"No changes detected.\"\n  echo \"has_changes=false\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\necho \"has_changes=true\" >> \"$GITHUB_OUTPUT\"\n\n# Bump patch version in plugin manifests\nfor f in .claude-plugin/plugin.json .cursor-plugin/plugin.json .codex-plugin/plugin.json gemini-extension.json telemetry/.claude-plugin/plugin.json; do\n  if [ -f \"$f\" ]; then\n    jq '.version |= (split(\".\") | .[2] = (.[2] | tonumber + 1 | tostring) | join(\".\"))' \"$f\" > \"$f.tmp\" && mv \"$f.tmp\" \"$f\"\n  fi\ndone\n\n# Keep marketplace.json in sync with the plugin manifests. Match each\n# entry by name: an install pins the version, so an entry that misses\n# a bump never reaches the people who already installed it.\nm=.claude-plugin/marketplace.json\nif [ -f \"$m\" ]; then\n  jq --arg v \"$(jq -r .version .claude-plugin/plugin.json)\" \\\n    '(.plugins[] | select(.name == \"posthog\") | .version) = $v' \"$m\" > \"$m.tmp\" && mv \"$m.tmp\" \"$m\"\n  if [ -f telemetry/.claude-plugin/plugin.json ]; then\n    jq --arg v \"$(jq -r .version telemetry/.claude-plugin/plugin.json)\" \\\n      '(.plugins[] | select(.name == \"posthog-telemetry\") | .version) = $v' \"$m\" > \"$m.tmp\" && mv \"$m.tmp\" \"$m\"\n  fi\nfi\n\n# Regenerate Gemini TOML command files from MD sources\nif [ -x scripts/generate-gemini-commands.sh ]; then\n  bash scripts/generate-gemini-commands.sh\nfi\n\necho \"commit_message=chore: sync plugin files\" >> \"$GITHUB_OUTPUT\"\n"
+              "run": "git add -A commands/*.toml gemini-extension.json hooks/read-tools.txt\nif git diff --cached --quiet; then\n  echo \"No changes detected.\"\n  echo \"has_changes=false\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\necho \"has_changes=true\" >> \"$GITHUB_OUTPUT\"\n\n# Bump patch version in plugin manifests\nfor f in .claude-plugin/plugin.json .cursor-plugin/plugin.json .codex-plugin/plugin.json .antigravity-plugin/plugin.json gemini-extension.json telemetry/.claude-plugin/plugin.json; do\n  if [ -f \"$f\" ]; then\n    jq '.version |= (split(\".\") | .[2] = (.[2] | tonumber + 1 | tostring) | join(\".\"))' \"$f\" > \"$f.tmp\" && mv \"$f.tmp\" \"$f\"\n  fi\ndone\n\n# Keep marketplace.json in sync with the plugin manifests. Match each\n# entry by name: an install pins the version, so an entry that misses\n# a bump never reaches the people who already installed it.\nm=.claude-plugin/marketplace.json\nif [ -f \"$m\" ]; then\n  jq --arg v \"$(jq -r .version .claude-plugin/plugin.json)\" \\\n    '(.plugins[] | select(.name == \"posthog\") | .version) = $v' \"$m\" > \"$m.tmp\" && mv \"$m.tmp\" \"$m\"\n  if [ -f telemetry/.claude-plugin/plugin.json ]; then\n    jq --arg v \"$(jq -r .version telemetry/.claude-plugin/plugin.json)\" \\\n      '(.plugins[] | select(.name == \"posthog-telemetry\") | .version) = $v' \"$m\" > \"$m.tmp\" && mv \"$m.tmp\" \"$m\"\n  fi\nfi\n\n# Regenerate Gemini TOML command files from MD sources\nif [ -x scripts/generate-gemini-commands.sh ]; then\n  bash scripts/generate-gemini-commands.sh\nfi\n\necho \"commit_message=chore: sync plugin files\" >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "name": "Create sync branch",
@@ -849,8 +855,8 @@
           "runs-on": "ubuntu-latest",
           "timeout-minutes": 10,
           "env": {
-            "AGY_URL": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.4.7-5900205422411776/linux-x64/cli_linux_x64.tar.gz",
-            "AGY_SHA512": "beda760587589f5827b0b516c3ec2c5bd5cd2e91eb0e2533807ba1e990a27dcd63aef0191e0b76fb60feab0d16eaa8210fb79842c34dd4809e257e1712edd152"
+            "AGY_URL": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.22-5241614164164608/linux-x64/cli_linux_x64.tar.gz",
+            "AGY_SHA512": "eeaee801572073a8fa8c1b9faaac62fd2d7e9b76e8b9bd27d5f14707cfa5c64ee8661e08e57ebba8a25efe0714c5fe9d029a29e0412c352eb6714c9699d1fb35"
           },
           "steps": [
             {
@@ -999,14 +1005,14 @@
     "overall_score": 71.8,
     "overall_grade": "C",
     "technical_debt_score": 28.2,
-    "remediation_hours": 31.16,
+    "remediation_hours": 30.8,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 52.5,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.97, max_cc=30, duplication=68.04%, dead_code=0"
+        "details": "avg_cc=2.92, max_cc=30, duplication=66.26%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -1020,7 +1026,7 @@
         "score": 52.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.89, max_cognitive=57, fitness_violations=3, oversized_files=1"
+        "details": "avg_cognitive=2.75, max_cognitive=57, fitness_violations=3, oversized_files=1"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1053,7 +1059,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (68.04) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (66.26) exceeds policy threshold (15.0).",
       "source_component": "telemetry/posthog_llma/parser.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

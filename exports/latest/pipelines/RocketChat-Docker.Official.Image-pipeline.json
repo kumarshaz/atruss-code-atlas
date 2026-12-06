@@ -1,8 +1,8 @@
 {
   "org": "RocketChat",
   "repository": "Docker.Official.Image",
-  "sha": "ad21fe99681d38683aa4362559a3715d10fb5e78",
-  "analyzed_at": "2026-11-29T16:13:06Z",
+  "sha": "bc5c1f8e69295c78e7079164102035e50d0a34f8",
+  "analyzed_at": "2026-12-06T16:10:31Z",
   "workflows": [
     {
       "id": "automatic-updates.yml",
@@ -140,7 +140,7 @@
       "path": ".github/workflows/official-pr.yml",
       "name": "Create official images PR",
       "triggers": [
-        "pull_request_target",
+        "push",
         "workflow_dispatch"
       ],
       "jobs": [
@@ -148,7 +148,7 @@
           "id": "pr",
           "name": "pr",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 11,
           "needs": []
         }
       ],
@@ -183,7 +183,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/official-pr.yml",
           "start_line": 18,
-          "end_line": 92,
+          "end_line": 101,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

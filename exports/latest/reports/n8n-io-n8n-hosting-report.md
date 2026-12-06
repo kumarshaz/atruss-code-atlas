@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for n8n-io/n8n-hosting
 # Repository Architecture Analysis: n8n-io/n8n-hosting
 
 ## Metadata
-- **SHA**: `54952bf45279555fa548a3955a5c8c06f76a1340`
+- **SHA**: `07959613a8cc6d8e91ea4cbe7c791ea71b5041eb`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 190
+- **component_count**: 205
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 190
+- **files_analyzed**: 205
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 11175
+- **loc**: 11995
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 9370
-- **test_file_count**: 169
+- **sloc**: 10088
+- **test_file_count**: 187
 
 # Architecture: n8n-io/n8n-hosting
 
 ## Context
 - **Repository**: `n8n-io/n8n-hosting`
-- **SHA**: `54952bf45279555fa548a3955a5c8c06f76a1340`
+- **SHA**: `07959613a8cc6d8e91ea4cbe7c791ea71b5041eb`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -49,17 +49,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["n8n-io/n8n-hosting (190 components)"]):::atlasRoot
-    subgraph sg_dir_0_charts["charts (186)"]
+    repo_root(["n8n-io/n8n-hosting (205 components)"]):::atlasRoot
+    subgraph sg_dir_0_charts["charts (201)"]
       direction TB
-      dir_0_charts["charts (186)"]:::atlasCategory
-      sub_0_0_n8n_tests["n8n/tests (130)"]:::atlasWorkflow
+      dir_0_charts["charts (201)"]:::atlasCategory
+      sub_0_0_n8n_tests["n8n/tests (143)"]:::atlasWorkflow
       dir_0_charts --> sub_0_0_n8n_tests
       sub_0_1_n8n_templates["n8n/templates (23)"]:::atlasWorkflow
       dir_0_charts --> sub_0_1_n8n_templates
-      sub_0_2_n8n_ci["n8n/ci (18)"]:::atlasWorkflow
+      sub_0_2_n8n_ci["n8n/ci (19)"]:::atlasWorkflow
       dir_0_charts --> sub_0_2_n8n_ci
-      sub_0_more["+2 more submodules (15)"]:::atlasMore
+      sub_0_more["+2 more submodules (16)"]:::atlasMore
       dir_0_charts --> sub_0_more
     end
     repo_root --> dir_0_charts
@@ -71,13 +71,23 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 190 across 3 module group(s):
+Showing top 60 representative components out of 205 across 3 module group(s):
 
-- **Module `charts`** (186 components — module: 186)
+- **Module `charts`** (201 components — module: 201)
 - **Module `docker-compose`** (3 components — module: 3)
 - **Module `docker-caddy`** (1 components — module: 1)
 
 - **Chart** (`charts/n8n/Chart.yaml`): module
+- **autoscaling-keda-hpa-split.in** (`charts/n8n/tests/migrate-values/cases/autoscaling-keda-hpa-split.in.yaml`): module
+- **autoscaling-keda-hpa-split.out** (`charts/n8n/tests/migrate-values/cases/autoscaling-keda-hpa-split.out.yaml`): module
+- **autoscaling-webhook-hpa-and-keda.in** (`charts/n8n/tests/migrate-values/cases/autoscaling-webhook-hpa-and-keda.in.yaml`): module
+- **autoscaling-webhook-hpa-and-keda.out** (`charts/n8n/tests/migrate-values/cases/autoscaling-webhook-hpa-and-keda.out.yaml`): module
+- **autoscaling-worker-enabled-no-triggers.in** (`charts/n8n/tests/migrate-values/cases/autoscaling-worker-enabled-no-triggers.in.yaml`): module
+- **autoscaling-worker-enabled-no-triggers.out** (`charts/n8n/tests/migrate-values/cases/autoscaling-worker-enabled-no-triggers.out.yaml`): module
+- **autoscaling-worker-hpa-and-keda.in** (`charts/n8n/tests/migrate-values/cases/autoscaling-worker-hpa-and-keda.in.yaml`): module
+- **autoscaling-worker-hpa-and-keda.out** (`charts/n8n/tests/migrate-values/cases/autoscaling-worker-hpa-and-keda.out.yaml`): module
+- **autoscaling-worker-no-triggers-hpa.in** (`charts/n8n/tests/migrate-values/cases/autoscaling-worker-no-triggers-hpa.in.yaml`): module
+- **autoscaling-worker-no-triggers-hpa.out** (`charts/n8n/tests/migrate-values/cases/autoscaling-worker-no-triggers-hpa.out.yaml`): module
 - **binary-data-queue-s3.in** (`charts/n8n/tests/migrate-values/cases/binary-data-queue-s3.in.yaml`): module
 - **binary-data-queue-s3.out** (`charts/n8n/tests/migrate-values/cases/binary-data-queue-s3.out.yaml`): module
 - **binary-data-queue.in** (`charts/n8n/tests/migrate-values/cases/binary-data-queue.in.yaml`): module
@@ -127,16 +137,6 @@ Showing top 60 representative components out of 190 across 3 module group(s):
 - **env-main-not-a-map** (`charts/n8n/tests/values/env-main-not-a-map.yaml`): module
 - **env-maps_test** (`charts/n8n/tests/env-maps_test.yaml`): module
 - **env-not-a-map** (`charts/n8n/tests/values/env-not-a-map.yaml`): module
-- **env-overrides_test** (`charts/n8n/tests/env-overrides_test.yaml`): module
-- **env-precedence.in** (`charts/n8n/tests/migrate-values/cases/env-precedence.in.yaml`): module
-- **env-precedence.out** (`charts/n8n/tests/migrate-values/cases/env-precedence.out.yaml`): module
-- **extra-objects** (`charts/n8n/ci/install/extra-objects.yaml`): module
-- **extra-objects** (`charts/n8n/examples/extra-objects.yaml`): module
-- **extra-objects** (`charts/n8n/templates/extra-objects.yaml`): module
-- **extra-objects_test** (`charts/n8n/tests/extra-objects_test.yaml`): module
-- **extraContainers-values** (`charts/n8n/ci/extraContainers-values.yaml`): module
-- **gateway-httproute** (`charts/n8n/ci/install/gateway-httproute.yaml`): module
-- **gateway-httproute** (`charts/n8n/examples/gateway-httproute.yaml`): module
 
 ## 6-Dimension Repository Scorecard
 

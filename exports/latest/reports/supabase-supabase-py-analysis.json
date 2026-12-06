@@ -1,79 +1,94 @@
 {
   "repository": "supabase/supabase-py",
-  "sha": "54af20697b2bb18f5cabc095b1074d76c8b92ed9",
+  "sha": "a93611027d5b4280af10bf87fde32ed03b271447",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 291,
-    "loc": 71145,
-    "sloc": 57588,
-    "component_count": 182,
-    "avg_cyclomatic_complexity": 1.46,
-    "max_cyclomatic_complexity": 20,
+    "files_analyzed": 347,
+    "loc": 92683,
+    "sloc": 75619,
+    "component_count": 262,
+    "avg_cyclomatic_complexity": 1.52,
+    "max_cyclomatic_complexity": 23,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 0.56,
-    "max_cognitive_complexity": 46,
-    "duplication_pct": 87.71,
-    "dead_code_count": 18,
+    "avg_cognitive_complexity": 0.63,
+    "max_cognitive_complexity": 53,
+    "duplication_pct": 87.46,
+    "dead_code_count": 21,
     "dead_code_symbols": [
+      {
+        "name": "archive_stale_projects",
+        "file": "examples/taskboard/src/taskboard/admin.py",
+        "line": 58
+      },
       {
         "name": "_str_from_base64url",
         "file": "src/auth/src/supabase_auth/helpers.py",
-        "line": 234
+        "line": 244
       },
       {
         "name": "_realtime_filter",
         "file": "src/postgrest/src/postgrest/filter.py",
-        "line": 985
+        "line": 1140
+      },
+      {
+        "name": "_projected_table",
+        "file": "src/postgrest/src/postgrest/typed_builder.py",
+        "line": 54
+      },
+      {
+        "name": "_projected_model",
+        "file": "src/postgrest/src/postgrest/typed_builder.py",
+        "line": 56
       },
       {
         "name": "_receive",
         "file": "src/realtime/src/realtime/channel.py",
-        "line": 355
+        "line": 457
       },
       {
         "name": "_on_connection_lost",
         "file": "src/realtime/src/realtime/channel.py",
-        "line": 436
+        "line": 553
       },
       {
         "name": "_on_client_stopped",
         "file": "src/realtime/src/realtime/channel.py",
-        "line": 450
+        "line": 561
       },
       {
         "name": "_rejoin",
         "file": "src/realtime/src/realtime/channel.py",
-        "line": 592
+        "line": 711
       },
       {
         "name": "_close_if_unused",
         "file": "src/realtime/src/realtime/client.py",
-        "line": 394
+        "line": 407
       },
       {
         "name": "_next_message",
         "file": "src/realtime/src/realtime/client.py",
-        "line": 578
+        "line": 600
       },
       {
         "name": "_remove_channel",
         "file": "src/realtime/src/realtime/client.py",
-        "line": 688
+        "line": 718
       },
       {
         "name": "_access_token",
         "file": "src/realtime/src/realtime/client.py",
-        "line": 749
+        "line": 779
       },
       {
         "name": "_send_token_if_changed",
         "file": "src/realtime/src/realtime/client.py",
-        "line": 771
+        "line": 801
       },
       {
         "name": "_send_no_wait",
         "file": "src/realtime/src/realtime/client.py",
-        "line": 829
+        "line": 861
       },
       {
         "name": "_on_join",
@@ -98,73 +113,103 @@
       {
         "name": "_metadata",
         "file": "src/realtime/src/realtime/types.py",
-        "line": 235
+        "line": 271
       },
       {
         "name": "_query",
         "file": "src/realtime/src/realtime/types.py",
-        "line": 238
+        "line": 274
       }
     ],
     "file_complexities": [
       {
+        "file": "src/typegen/src/supabase_typegen/_generator.py",
+        "loc": 1890,
+        "cyclomatic": 266,
+        "cognitive": 303
+      },
+      {
         "file": "src/auth/src/supabase_auth/client.py",
-        "loc": 1975,
-        "cyclomatic": 177,
-        "cognitive": 233
+        "loc": 2074,
+        "cyclomatic": 183,
+        "cognitive": 241
       },
       {
         "file": "src/realtime/src/realtime/channel.py",
-        "loc": 1117,
-        "cyclomatic": 107,
-        "cognitive": 141
+        "loc": 1314,
+        "cyclomatic": 132,
+        "cognitive": 168
       },
       {
         "file": "src/storage/src/storage3/resumable.py",
-        "loc": 698,
-        "cyclomatic": 101,
-        "cognitive": 137
+        "loc": 730,
+        "cyclomatic": 103,
+        "cognitive": 142
+      },
+      {
+        "file": "src/postgrest/src/postgrest/request_builder.py",
+        "loc": 1803,
+        "cyclomatic": 135,
+        "cognitive": 139
       },
       {
         "file": "src/realtime/src/realtime/client.py",
-        "loc": 837,
-        "cyclomatic": 117,
-        "cognitive": 136
+        "loc": 869,
+        "cyclomatic": 119,
+        "cognitive": 139
       },
       {
         "file": "src/utils/src/supabase_utils/http/io.py",
-        "loc": 594,
+        "loc": 595,
         "cyclomatic": 68,
         "cognitive": 115
       },
       {
-        "file": "src/postgrest/src/postgrest/request_builder.py",
-        "loc": 1674,
-        "cyclomatic": 111,
-        "cognitive": 112
+        "file": "src/typegen/src/supabase_typegen/_check_constraints.py",
+        "loc": 377,
+        "cyclomatic": 72,
+        "cognitive": 86
+      },
+      {
+        "file": "src/typegen/src/supabase_typegen/_source.py",
+        "loc": 294,
+        "cyclomatic": 72,
+        "cognitive": 78
       },
       {
         "file": "src/postgrest/src/postgrest/_projection.py",
-        "loc": 373,
+        "loc": 375,
         "cyclomatic": 70,
         "cognitive": 77
       },
       {
         "file": "src/auth/src/supabase_auth/session.py",
-        "loc": 715,
+        "loc": 721,
         "cyclomatic": 73,
         "cognitive": 75
       },
       {
         "file": "src/postgrest/src/postgrest/table_executor.py",
-        "loc": 524,
-        "cyclomatic": 77,
-        "cognitive": 69
+        "loc": 529,
+        "cyclomatic": 80,
+        "cognitive": 70
+      },
+      {
+        "file": "src/storage/src/storage3/file_api.py",
+        "loc": 1370,
+        "cyclomatic": 62,
+        "cognitive": 66
       },
       {
         "file": "src/supabase/src/supabase/client.py",
-        "loc": 941,
+        "loc": 1220,
         "cyclomatic": 62,
+        "cognitive": 63
+      },
+      {
+        "file": "src/auth/src/supabase_auth/helpers.py",
+        "loc": 433,
+        "cyclomatic": 61,
         "cognitive": 63
       },
       {
@@ -174,34 +219,28 @@
         "cognitive": 62
       },
       {
-        "file": "src/auth/src/supabase_auth/helpers.py",
-        "loc": 415,
-        "cyclomatic": 59,
-        "cognitive": 61
-      },
-      {
-        "file": "src/storage/src/storage3/file_api.py",
-        "loc": 1215,
-        "cyclomatic": 53,
-        "cognitive": 57
-      },
-      {
-        "file": "src/postgrest/src/postgrest/relation.py",
-        "loc": 506,
-        "cyclomatic": 34,
-        "cognitive": 42
+        "file": "src/utils/src/supabase_utils/http/retry.py",
+        "loc": 429,
+        "cyclomatic": 55,
+        "cognitive": 55
       },
       {
         "file": "src/postgrest/src/postgrest/filter.py",
-        "loc": 1193,
-        "cyclomatic": 63,
-        "cognitive": 39
+        "loc": 1355,
+        "cyclomatic": 74,
+        "cognitive": 50
+      },
+      {
+        "file": "src/postgrest/src/postgrest/relation.py",
+        "loc": 572,
+        "cyclomatic": 35,
+        "cognitive": 43
       },
       {
         "file": "src/storage/tests/test_resumable.py",
-        "loc": 773,
-        "cyclomatic": 28,
-        "cognitive": 38
+        "loc": 928,
+        "cyclomatic": 31,
+        "cognitive": 41
       },
       {
         "file": ".github/scripts/check_docstrings.py",
@@ -210,52 +249,28 @@
         "cognitive": 38
       },
       {
-        "file": "src/postgrest/src/postgrest/partial_row.py",
-        "loc": 358,
-        "cyclomatic": 46,
+        "file": "src/postgrest/src/postgrest/utils.py",
+        "loc": 277,
+        "cyclomatic": 42,
         "cognitive": 36
       },
       {
-        "file": "src/postgrest/src/postgrest/utils.py",
-        "loc": 275,
-        "cyclomatic": 41,
-        "cognitive": 35
+        "file": "src/postgrest/src/postgrest/table.py",
+        "loc": 406,
+        "cyclomatic": 25,
+        "cognitive": 36
       },
       {
-        "file": "src/utils/src/supabase_utils/http/retry.py",
-        "loc": 208,
-        "cyclomatic": 31,
-        "cognitive": 32
+        "file": "src/postgrest/src/postgrest/partial_row.py",
+        "loc": 341,
+        "cyclomatic": 48,
+        "cognitive": 34
       },
       {
         "file": "src/postgrest/src/postgrest/exceptions.py",
         "loc": 164,
         "cyclomatic": 29,
         "cognitive": 32
-      },
-      {
-        "file": ".github/scripts/check_markdown_snippets.py",
-        "loc": 200,
-        "cyclomatic": 25,
-        "cognitive": 29
-      },
-      {
-        "file": "src/utils/src/supabase_utils/http/adapters/httpx.py",
-        "loc": 272,
-        "cyclomatic": 27,
-        "cognitive": 25
-      },
-      {
-        "file": "src/functions/src/supabase_functions/client.py",
-        "loc": 393,
-        "cyclomatic": 23,
-        "cognitive": 22
-      },
-      {
-        "file": "src/realtime/src/realtime/_serializer.py",
-        "loc": 124,
-        "cyclomatic": 20,
-        "cognitive": 21
       }
     ],
     "import_edges": [
@@ -271,12 +286,27 @@
       },
       {
         "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "body",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "docstring",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
         "target_symbol": "end",
         "confidence": 0.8
       },
       {
         "source_file": ".github/scripts/check_docstrings.py",
         "target_symbol": "get",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_docstrings.py",
+        "target_symbol": "lines",
         "confidence": 0.8
       },
       {
@@ -341,6 +371,16 @@
       },
       {
         "source_file": ".github/scripts/check_markdown_snippets.py",
+        "target_symbol": "block",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_markdown_snippets.py",
+        "target_symbol": "body",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/check_markdown_snippets.py",
         "target_symbol": "dataclass",
         "confidence": 0.5
       },
@@ -358,6 +398,11 @@
         "source_file": ".github/scripts/check_markdown_snippets.py",
         "target_symbol": "json",
         "confidence": 1.0
+      },
+      {
+        "source_file": ".github/scripts/check_markdown_snippets.py",
+        "target_symbol": "lines",
+        "confidence": 0.8
       },
       {
         "source_file": ".github/scripts/check_markdown_snippets.py",
@@ -410,6 +455,11 @@
         "confidence": 0.5
       },
       {
+        "source_file": ".github/scripts/check_markdown_snippets.py",
+        "target_symbol": "words",
+        "confidence": 0.8
+      },
+      {
         "source_file": ".github/scripts/ci_matrix.py",
         "target_symbol": "fnmatch",
         "confidence": 0.5
@@ -431,6 +481,11 @@
       },
       {
         "source_file": ".github/scripts/ci_matrix.py",
+        "target_symbol": "matches",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/ci_matrix.py",
         "target_symbol": "paths",
         "confidence": 0.8
       },
@@ -443,6 +498,96 @@
         "source_file": ".github/scripts/ci_matrix.py",
         "target_symbol": "sys",
         "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "Path",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "argparse",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "body",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "count",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "end",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "file",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "index",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "list",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "main",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "match",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "range",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "re",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "run",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "search",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "start",
+        "confidence": 0.8
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "subprocess",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "sys",
+        "confidence": 0.5
+      },
+      {
+        "source_file": ".github/scripts/generate_select_overloads.py",
+        "target_symbol": "values",
+        "confidence": 0.8
       },
       {
         "source_file": ".github/scripts/import_without_httpx.py",
@@ -465,305 +610,175 @@
         "confidence": 0.5
       },
       {
-        "source_file": "src/auth/scripts/run-unasync.py",
-        "target_symbol": "Path",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "AsyncClient",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "AsyncIterator",
         "confidence": 0.5
       },
       {
-        "source_file": "src/auth/scripts/run-unasync.py",
-        "target_symbol": "list",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/auth/scripts/run-unasync.py",
-        "target_symbol": "paths",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "src/auth/scripts/run-unasync.py",
-        "target_symbol": "unasync",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AMREntry",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AdminUserAttributes",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AsyncMemoryStorage",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AsyncSupabaseAuthAdmin",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AsyncSupabaseAuthClient",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AsyncSupportedStorage",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
         "target_symbol": "AuthApiError",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthChangeEvent",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "Board",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthError",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "Mapping",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "MemberRole",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthFlowType",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "NewTask",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthImplicitGrantRedirectError",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "ProjectsColor",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthInvalidCredentialsError",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "RealtimePostgresChangesListenEvent",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthInvalidJwtError",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "Sequence",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "Settings",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthMFAAdminDeleteFactorResponse",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "SignInWithPassword",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthMFAAdminListFactorsResponse",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "SignUpWithPassword",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthMFAAdminListFactorsResponseParser",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "TYPE_CHECKING",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "TaskChange",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthMFAChallengeResponse",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "TaskStatus",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthMFAEnrollResponse",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "TasksRow",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthMFAEnrollResponseTotp",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "add_task",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "add_tasks",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "alice",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "argparse",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "asyncio",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "attach",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "auth",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "board",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "bob",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "body",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "change",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "changes",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "client",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "comment",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "create_app",
         "confidence": 1.0
       },
       {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthMFAGetAuthenticatorAssuranceLevelResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthMFAListFactorsResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthMFAUnenrollResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthMFAVerifyResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthOtpResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthPKCECodeVerifierMissingError",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthRetryableError",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthSessionMissingError",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthStateChange",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthUnknownError",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthWeakPasswordError",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "AuthenticatorAssuranceLevels",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "CaptchaToken",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "ClaimsResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "CreateOAuthClientParams",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "EmailOtpType",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "ErrorCode",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "Factor",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "GenerateLinkBody",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "GenerateLinkParams",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "GenerateLinkProperties",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "GenerateLinkResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "GenerateLinkType",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "IdentitiesResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "JWK",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "JWKSet",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "JWTHeader",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "JWTPayload",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "LinkIdentityResponse",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "MFAEnroll",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "MFAEnrollParams",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "MFAEnrollPhoneParams",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "MFAEnrollTOTPParams",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "OAuthClient",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "src/auth/src/supabase_auth/__init__.py",
-        "target_symbol": "OAuthClientGrantType",
+        "source_file": "examples/taskboard/src/taskboard/__main__.py",
+        "target_symbol": "create_async_client",
         "confidence": 1.0
       }
     ],
-    "test_file_count": 201,
-    "framework": "Unknown",
+    "test_file_count": 237,
+    "framework": "FastAPI",
     "fitness_passed": false,
-    "fitness_violation_count": 2
+    "fitness_violation_count": 73
   },
   "pipelines": [
     {
@@ -782,6 +797,7 @@
           "outputs": {
             "matrix": "${{ steps.matrix.outputs.matrix }}",
             "has-tests": "${{ steps.matrix.outputs.has-tests }}",
+            "examples": "${{ steps.matrix.outputs.examples }}",
             "coverage-flags": "${{ steps.matrix.outputs.coverage-flags }}"
           },
           "steps": [
@@ -809,9 +825,22 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "id": "setup-uv",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "timeout-minutes": 3,
+              "continue-on-error": true,
               "with": {
-                "python-version": "3.12"
+                "python-version": "${{ env.PYTHON_VERSION }}"
+              }
+            },
+            {
+              "name": "Retry installing uv",
+              "if": "${{ steps.setup-uv.outcome == 'failure' }}",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "timeout-minutes": 3,
+              "with": {
+                "python-version": "${{ env.PYTHON_VERSION }}",
+                "download-from-astral-mirror": false
               }
             },
             {
@@ -829,6 +858,10 @@
             {
               "name": "Check docstrings against signatures",
               "run": "uv run --frozen pydoclint --quiet src/*/src"
+            },
+            {
+              "name": "Check generated select() overloads",
+              "run": "uv run --frozen python .github/scripts/generate_select_overloads.py --check"
             }
           ]
         },
@@ -842,9 +875,22 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "id": "setup-uv",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "timeout-minutes": 3,
+              "continue-on-error": true,
               "with": {
-                "python-version": "3.12"
+                "python-version": "${{ env.PYTHON_VERSION }}"
+              }
+            },
+            {
+              "name": "Retry installing uv",
+              "if": "${{ steps.setup-uv.outcome == 'failure' }}",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "timeout-minutes": 3,
+              "with": {
+                "python-version": "${{ env.PYTHON_VERSION }}",
+                "download-from-astral-mirror": false
               }
             },
             {
@@ -863,9 +909,22 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "id": "setup-uv",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "timeout-minutes": 3,
+              "continue-on-error": true,
               "with": {
-                "python-version": "3.12"
+                "python-version": "${{ env.PYTHON_VERSION }}"
+              }
+            },
+            {
+              "name": "Retry installing uv",
+              "if": "${{ steps.setup-uv.outcome == 'failure' }}",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "timeout-minutes": 3,
+              "with": {
+                "python-version": "${{ env.PYTHON_VERSION }}",
+                "download-from-astral-mirror": false
               }
             },
             {
@@ -873,8 +932,33 @@
               "run": "uv sync --frozen --all-packages --all-extras"
             },
             {
-              "name": "Type-check the Python snippets of the Markdown files",
+              "name": "Type-check the Python snippets and check code block line lengths",
               "run": "uv run --frozen --no-sync python .github/scripts/check_markdown_snippets.py"
+            }
+          ]
+        },
+        "markdown-format": {
+          "name": "Markdown format",
+          "runs-on": "ubuntu-latest",
+          "steps": [
+            {
+              "name": "Clone Repository",
+              "uses": "actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0"
+            },
+            {
+              "name": "Setup Bun",
+              "uses": "oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "with": {
+                "bun-version-file": "package.json"
+              }
+            },
+            {
+              "name": "Install oxfmt",
+              "run": "bun install --frozen-lockfile"
+            },
+            {
+              "name": "Check the format of the Markdown files",
+              "run": "bun run format:check"
             }
           ]
         },
@@ -889,6 +973,7 @@
           "runs-on": "ubuntu-latest",
           "timeout-minutes": 20,
           "env": {
+            "PYTHON_VERSION": "${{ matrix.python-version }}",
             "UV_RESOLUTION": "${{ matrix.resolution }}",
             "USES_SUPABASE_CLI": "${{ contains(fromJSON('[\"realtime\", \"storage\", \"auth\", \"postgrest\"]'), matrix.package) }}"
           },
@@ -913,9 +998,22 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "id": "setup-uv",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "timeout-minutes": 3,
+              "continue-on-error": true,
               "with": {
-                "python-version": "${{ matrix.python-version }}"
+                "python-version": "${{ env.PYTHON_VERSION }}"
+              }
+            },
+            {
+              "name": "Retry installing uv",
+              "if": "${{ steps.setup-uv.outcome == 'failure' }}",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "timeout-minutes": 3,
+              "with": {
+                "python-version": "${{ env.PYTHON_VERSION }}",
+                "download-from-astral-mirror": false
               }
             },
             {
@@ -963,6 +1061,70 @@
             }
           ]
         },
+        "examples": {
+          "name": "Examples",
+          "needs": "changes",
+          "if": "${{ needs.changes.outputs.examples == 'true' }}",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 20,
+          "defaults": {
+            "run": {
+              "working-directory": "examples"
+            }
+          },
+          "steps": [
+            {
+              "name": "Clone Repository",
+              "uses": "actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0"
+            },
+            {
+              "name": "Install uv",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "with": {
+                "python-version": "3.12"
+              }
+            },
+            {
+              "name": "Reserve infra ports",
+              "run": "sudo sysctl -w net.ipv4.ip_local_reserved_ports=58320-58329"
+            },
+            {
+              "name": "Cache docker images",
+              "id": "docker-images",
+              "uses": "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "with": {
+                "path": "/tmp/docker-images",
+                "key": "docker-images-examples-${{ hashFiles('examples/Makefile', 'examples/supabase/config.jsonc') }}"
+              }
+            },
+            {
+              "name": "Load cached docker images",
+              "if": "${{ steps.docker-images.outputs.cache-hit == 'true' }}",
+              "run": "zstd -d --stdout /tmp/docker-images/images.tar.zst | docker image load"
+            },
+            {
+              "name": "Install dependencies",
+              "run": "uv sync --frozen --package taskboard"
+            },
+            {
+              "name": "Start the local stack",
+              "run": "make start"
+            },
+            {
+              "name": "Check the generated types",
+              "run": "make check-types"
+            },
+            {
+              "name": "Run Tests",
+              "run": "make env tests"
+            },
+            {
+              "name": "Save docker images to cache",
+              "if": "${{ steps.docker-images.outputs.cache-hit != 'true' }}",
+              "run": "mkdir -p /tmp/docker-images\ndocker ps --all --format '{{.Image}}' | sort -u \\\n  | xargs docker image save \\\n  | zstd -T0 > /tmp/docker-images/images.tar.zst\n"
+            }
+          ]
+        },
         "finish_tests": {
           "needs": [
             "changes",
@@ -991,7 +1153,9 @@
             "lint",
             "import-without-httpx",
             "markdown-snippets",
-            "test"
+            "markdown-format",
+            "test",
+            "examples"
           ],
           "if": "${{ always() }}",
           "runs-on": "ubuntu-latest",
@@ -1003,9 +1167,11 @@
                 "LINT": "${{ needs.lint.result }}",
                 "IMPORTS": "${{ needs.import-without-httpx.result }}",
                 "SNIPPETS": "${{ needs.markdown-snippets.result }}",
-                "TEST": "${{ needs.test.result }}"
+                "MARKDOWN": "${{ needs.markdown-format.result }}",
+                "TEST": "${{ needs.test.result }}",
+                "EXAMPLES": "${{ needs.examples.result }}"
               },
-              "run": "echo \"changes=$CHANGES lint=$LINT imports=$IMPORTS snippets=$SNIPPETS test=$TEST\"\n[ \"$CHANGES\" = success ] && [ \"$LINT\" = success ] && [ \"$IMPORTS\" = success ] \\\n  && [ \"$SNIPPETS\" = success ] \\\n  && { [ \"$TEST\" = success ] || [ \"$TEST\" = skipped ]; }\n"
+              "run": "echo \"changes=$CHANGES lint=$LINT imports=$IMPORTS snippets=$SNIPPETS markdown=$MARKDOWN test=$TEST examples=$EXAMPLES\"\n[ \"$CHANGES\" = success ] && [ \"$LINT\" = success ] && [ \"$IMPORTS\" = success ] \\\n  && [ \"$SNIPPETS\" = success ] && [ \"$MARKDOWN\" = success ] \\\n  && { [ \"$TEST\" = success ] || [ \"$TEST\" = skipped ]; } \\\n  && { [ \"$EXAMPLES\" = success ] || [ \"$EXAMPLES\" = skipped ]; }\n"
             }
           ]
         },
@@ -1029,7 +1195,7 @@
             {
               "name": "Generate token",
               "id": "app-token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "app-id": "${{ secrets.GH_APP_ID }}",
                 "private-key": "${{ secrets.GH_APP_PRIVATE_KEY }}"
@@ -1071,9 +1237,22 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "id": "setup-uv",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "timeout-minutes": 3,
+              "continue-on-error": true,
               "with": {
-                "python-version": "3.12"
+                "python-version": "${{ env.PYTHON_VERSION }}"
+              }
+            },
+            {
+              "name": "Retry installing uv",
+              "if": "${{ steps.setup-uv.outcome == 'failure' }}",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "timeout-minutes": 3,
+              "with": {
+                "python-version": "${{ env.PYTHON_VERSION }}",
+                "download-from-astral-mirror": false
               }
             },
             {
@@ -1096,7 +1275,7 @@
           "id": "lint",
           "name": "Lint",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 8,
           "needs": [],
           "environment": null
         },
@@ -1104,13 +1283,21 @@
           "id": "import-without-httpx",
           "name": "Import without httpx",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": [],
           "environment": null
         },
         {
           "id": "markdown-snippets",
           "name": "Markdown snippets",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": [],
+          "environment": null
+        },
+        {
+          "id": "markdown-format",
+          "name": "Markdown format",
           "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [],
@@ -1120,7 +1307,17 @@
           "id": "test",
           "name": "py${{ matrix.python-version }} | ${{ matrix.package }}${{ matrix.resolution == 'lowest-direct' && ' | lowest' || '' }}",
           "runner": "ubuntu-latest",
-          "steps_count": 11,
+          "steps_count": 12,
+          "needs": [
+            "changes"
+          ],
+          "environment": null
+        },
+        {
+          "id": "examples",
+          "name": "Examples",
+          "runner": "ubuntu-latest",
+          "steps_count": 10,
           "needs": [
             "changes"
           ],
@@ -1147,7 +1344,9 @@
             "lint",
             "import-without-httpx",
             "markdown-snippets",
-            "test"
+            "markdown-format",
+            "test",
+            "examples"
           ],
           "environment": null
         },
@@ -1166,7 +1365,7 @@
           "id": "publish",
           "name": "Publish to PyPi",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": [
             "release-please"
           ],
@@ -1174,8 +1373,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 9,
-        "edge_count": 11,
+        "node_count": 11,
+        "edge_count": 14,
         "is_valid_dag": true,
         "max_depth": 3
       },
@@ -1185,6 +1384,7 @@
         "[LOW] NO_TIMEOUT: Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'import-without-httpx' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'markdown-snippets' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'markdown-format' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'finish_tests' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'ci-passed' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'release-please' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -1198,8 +1398,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 234,
-          "end_line": 258,
+          "start_line": 326,
+          "end_line": 350,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -1209,8 +1409,8 @@
           "message": "Job 'changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 21,
-          "end_line": 45,
+          "start_line": 24,
+          "end_line": 49,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1220,8 +1420,8 @@
           "message": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 46,
-          "end_line": 68,
+          "start_line": 50,
+          "end_line": 90,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1231,8 +1431,8 @@
           "message": "Job 'import-without-httpx' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 70,
-          "end_line": 98,
+          "start_line": 92,
+          "end_line": 118,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1242,8 +1442,19 @@
           "message": "Job 'markdown-snippets' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 99,
-          "end_line": 115,
+          "start_line": 119,
+          "end_line": 133,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'markdown-format' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 135,
+          "end_line": 151,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1253,8 +1464,8 @@
           "message": "Job 'finish_tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 199,
-          "end_line": 213,
+          "start_line": 288,
+          "end_line": 302,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1264,8 +1475,8 @@
           "message": "Job 'ci-passed' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 215,
-          "end_line": 233,
+          "start_line": 304,
+          "end_line": 325,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1275,8 +1486,8 @@
           "message": "Job 'release-please' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 234,
-          "end_line": 258,
+          "start_line": 326,
+          "end_line": 350,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1286,8 +1497,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 259,
-          "end_line": 283,
+          "start_line": 351,
+          "end_line": 373,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1296,34 +1507,42 @@
         "betweenness_centrality": {
           "changes": 0.0,
           "ci-passed": 0.0,
+          "examples": 0.0,
           "finish_tests": 0.0,
           "import-without-httpx": 0.0,
           "lint": 0.0,
+          "markdown-format": 0.0,
           "markdown-snippets": 0.0,
           "publish": 0.0,
-          "release-please": 0.053571,
-          "test": 0.035714
+          "release-please": 0.033333,
+          "test": 0.022222
         },
         "pagerank": {
-          "changes": 0.066617,
-          "ci-passed": 0.251277,
-          "finish_tests": 0.109715,
-          "import-without-httpx": 0.066617,
-          "lint": 0.066617,
-          "markdown-snippets": 0.066617,
-          "publish": 0.167896,
-          "release-please": 0.119152,
-          "test": 0.085492
+          "changes": 0.053151,
+          "ci-passed": 0.295604,
+          "examples": 0.064445,
+          "finish_tests": 0.082704,
+          "import-without-httpx": 0.053151,
+          "lint": 0.053151,
+          "markdown-format": 0.053151,
+          "markdown-snippets": 0.053151,
+          "publish": 0.13305,
+          "release-please": 0.093999,
+          "test": 0.064445
         },
         "downstream_impact": {
           "changes": [
             "ci-passed",
+            "examples",
             "finish_tests",
             "publish",
             "release-please",
             "test"
           ],
           "ci-passed": [],
+          "examples": [
+            "ci-passed"
+          ],
           "finish_tests": [],
           "import-without-httpx": [
             "ci-passed"
@@ -1332,6 +1551,9 @@
             "ci-passed",
             "publish",
             "release-please"
+          ],
+          "markdown-format": [
+            "ci-passed"
           ],
           "markdown-snippets": [
             "ci-passed"
@@ -1349,16 +1571,18 @@
         },
         "critical_nodes": [
           "ci-passed",
-          "release-please",
           "publish",
+          "release-please",
           "test",
           "finish_tests",
+          "examples",
           "changes",
           "lint",
           "import-without-httpx",
+          "markdown-format",
           "markdown-snippets"
         ],
-        "max_blast_radius": 5
+        "max_blast_radius": 6
       }
     },
     {
@@ -1388,7 +1612,7 @@
             },
             {
               "name": "Install uv",
-              "uses": "astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2",
+              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
               "with": {
                 "python-version": "3.12"
               }
@@ -1456,7 +1680,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6",
+              "uses": "amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5",
               "env": {
                 "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
               },
@@ -1676,7 +1900,7 @@
             "contents": "write",
             "pull-requests": "write"
           },
-          "uses": "supabase/sdk/.github/workflows/sync-sdk-compliance.yml@9fa01486d9d7b03732bceb7c72d39ea735d134c4",
+          "uses": "supabase/sdk/.github/workflows/sync-sdk-compliance.yml@94614aedc4a208c3489b5d3cec13f636540bd497",
           "secrets": {
             "client-id": "${{ secrets.GH_APP_ID }}",
             "private-key": "${{ secrets.GH_APP_PRIVATE_KEY }}"
@@ -1735,7 +1959,7 @@
       ],
       "jobs": {
         "validate": {
-          "uses": "supabase/sdk/.github/workflows/validate-sdk-compliance-python.yml@9fa01486d9d7b03732bceb7c72d39ea735d134c4"
+          "uses": "supabase/sdk/.github/workflows/validate-sdk-compliance-python.yml@94614aedc4a208c3489b5d3cec13f636540bd497"
         }
       },
       "job_nodes": [
@@ -1782,6 +2006,337 @@
     }
   ],
   "architecture_components": [
+    {
+      "name": "ProjectIn",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "InviteIn",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "TaskIn",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "TaskPatch",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "CommentIn",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "me",
+      "type": "API_ROUTE",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "list_projects",
+      "type": "API_ROUTE",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "create_project",
+      "type": "API_ROUTE",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "invite",
+      "type": "API_ROUTE",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "get_board",
+      "type": "API_ROUTE",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "add_task",
+      "type": "API_ROUTE",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "get_task",
+      "type": "API_ROUTE",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "update_task",
+      "type": "API_ROUTE",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "comment",
+      "type": "API_ROUTE",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "search",
+      "type": "API_ROUTE",
+      "file": "examples/taskboard/src/taskboard/api.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "ProfilesRow",
+        "ProjectMembersRow",
+        "ProjectOverviewRow",
+        "ProjectsRow",
+        "ProjectsSettings",
+        "TaskCommentsRow",
+        "TasksRow"
+      ]
+    },
+    {
+      "name": "Person",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/models.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "Projection"
+      ]
+    },
+    {
+      "name": "Digest",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/models.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "Projection"
+      ]
+    },
+    {
+      "name": "Comment",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/models.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "Projection"
+      ]
+    },
+    {
+      "name": "Attachment",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/models.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "Projection"
+      ]
+    },
+    {
+      "name": "ProjectsSettingsNotifications",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ProjectsSettings",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ProfilesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ProjectMembersRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ProjectsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "TaskAttachmentsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "TaskCommentsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "TasksRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ProjectOverviewRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "StatusCountsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "examples/taskboard/src/taskboard/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
     {
       "name": "WeakPasswordReasons",
       "type": "DATA_ACCESS_LAYER",
@@ -2122,6 +2677,146 @@
       "dependencies": []
     },
     {
+      "name": "OAuthAuthorizationClient",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "OAuthAuthorizationUser",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "OAuthAuthorizationDetails",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "OAuthRedirect",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "OAuthGrant",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "OIDCDiscoveryDocument",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "_CustomProviderSettings",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "_CustomOAuthProviderList",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "SAMLAttribute",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "SAMLAttributeMapping",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "SAMLProvider",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "_SSODomain",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "SSOProvider",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "_SSOProviderList",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "CreateSSOProviderParams",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "UpdateSSOProviderParams",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/auth/src/supabase_auth/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Task",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/functions/tests/_async/test_function_client.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Note",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/functions/tests/_async/test_function_client.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Task",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/functions/tests/_sync/test_function_client.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Note",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/functions/tests/_sync/test_function_client.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
       "name": "APIErrorFromJSON",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/src/postgrest/exceptions.py",
@@ -2129,6 +2824,20 @@
       "dependencies": [
         "Message"
       ]
+    },
+    {
+      "name": "Projection",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/src/postgrest/table.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "FilesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_bytea.py",
+      "ecosystem": "python",
+      "dependencies": []
     },
     {
       "name": "ItemRow",
@@ -2141,6 +2850,13 @@
       "name": "StrictItemRow",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_derived_expression.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "PricesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/test_numeric.py",
       "ecosystem": "python",
       "dependencies": []
     },
@@ -2176,175 +2892,108 @@
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "NovelsRow",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "ReviewsRow",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "AuthorName",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "EarlyCard",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "LateAuthor",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "NovelTitle",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "NovelAuthor",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "NovelCard",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "Rating",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
-      "name": "AuthorCard",
+      "name": "NovelTitle",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "TaggedRow",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "Tagged",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "Unknown",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "Mismatch",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "AuthorBirth",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "Book",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "Cycle",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "NovelOfCycle",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "Ambiguous",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "Card",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "Twice",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "Clash",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "AuthorsColumnRow",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/test_projection.py",
       "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "Empty",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/test_projection.py",
-      "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "AuthorsRow",
@@ -2380,7 +3029,8 @@
       "file": "src/postgrest/tests/test_typed_builder.py",
       "ecosystem": "python",
       "dependencies": [
-        "BooksRow"
+        "BooksRow",
+        "Projection"
       ]
     },
     {
@@ -2389,7 +3039,8 @@
       "file": "src/postgrest/tests/test_typed_builder.py",
       "ecosystem": "python",
       "dependencies": [
-        "BooksRow"
+        "BooksRow",
+        "Projection"
       ]
     },
     {
@@ -2398,7 +3049,8 @@
       "file": "src/postgrest/tests/test_typed_builder.py",
       "ecosystem": "python",
       "dependencies": [
-        "BooksRow"
+        "BooksRow",
+        "Projection"
       ]
     },
     {
@@ -2444,30 +3096,27 @@
       "dependencies": []
     },
     {
+      "name": "EventsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/typed_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "PricesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/postgrest/tests/typed_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
       "name": "AuthorCard",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/_async/test_relation_integration.py",
       "ecosystem": "python",
       "dependencies": [
-        "AuthorsRow"
-      ]
-    },
-    {
-      "name": "NovelCard",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/_async/test_relation_integration.py",
-      "ecosystem": "python",
-      "dependencies": [
-        "AuthorsRow"
-      ]
-    },
-    {
-      "name": "AuthorWithNovels",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/_async/test_relation_integration.py",
-      "ecosystem": "python",
-      "dependencies": [
-        "AuthorsRow"
+        "AuthorsRow",
+        "Projection"
       ]
     },
     {
@@ -2476,25 +3125,8 @@
       "file": "src/postgrest/tests/_sync/test_relation_integration.py",
       "ecosystem": "python",
       "dependencies": [
-        "AuthorsRow"
-      ]
-    },
-    {
-      "name": "NovelCard",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/_sync/test_relation_integration.py",
-      "ecosystem": "python",
-      "dependencies": [
-        "AuthorsRow"
-      ]
-    },
-    {
-      "name": "AuthorWithNovels",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/postgrest/tests/_sync/test_relation_integration.py",
-      "ecosystem": "python",
-      "dependencies": [
-        "AuthorsRow"
+        "AuthorsRow",
+        "Projection"
       ]
     },
     {
@@ -2502,14 +3134,18 @@
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/typecheck/projections.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
-      "name": "BookCard",
+      "name": "Untabled",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/postgrest/tests/typecheck/projections.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Projection"
+      ]
     },
     {
       "name": "Message",
@@ -2832,6 +3468,13 @@
       "dependencies": []
     },
     {
+      "name": "RealtimeChannelPostgresChangesOptions",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/src/realtime/types.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
       "name": "RealtimeChannelConfig",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/types.py",
@@ -2861,27 +3504,6 @@
     },
     {
       "name": "RawPresenceDiff",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/realtime/src/realtime/types.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "PresenceDiff",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/realtime/src/realtime/types.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "RealtimePresenceJoinPayload",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/realtime/src/realtime/types.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
-      "name": "RealtimePresenceLeavePayload",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/src/realtime/types.py",
       "ecosystem": "python",
@@ -2944,7 +3566,20 @@
       "type": "DATA_ACCESS_LAYER",
       "file": "src/realtime/tests/test_typed_postgres_changes.py",
       "ecosystem": "python",
-      "dependencies": []
+      "dependencies": [
+        "Message",
+        "PostgresChangesMessage"
+      ]
+    },
+    {
+      "name": "AuthorsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/realtime/tests/test_typed_postgres_changes.py",
+      "ecosystem": "python",
+      "dependencies": [
+        "Message",
+        "PostgresChangesMessage"
+      ]
     },
     {
       "name": "StorageApiErrorMessage",
@@ -3195,13 +3830,6 @@
       "dependencies": []
     },
     {
-      "name": "AnalyticsBucketDeleteResponse",
-      "type": "DATA_ACCESS_LAYER",
-      "file": "src/storage/src/storage3/types.py",
-      "ecosystem": "python",
-      "dependencies": []
-    },
-    {
       "name": "VectorBucketEncryptionConfiguration",
       "type": "DATA_ACCESS_LAYER",
       "file": "src/storage/src/storage3/types.py",
@@ -3241,6 +3869,323 @@
       "type": "DATA_ACCESS_LAYER",
       "file": "src/supabase/tests/test_typed_api.py",
       "ecosystem": "python",
+      "dependencies": [
+        "Projection"
+      ]
+    },
+    {
+      "name": "Address",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "Geo",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ChecksDoc",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ChecksOrganizationMemberNotificationPreferencesNotificationChannelsItem",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ChecksOrganizationMemberNotificationPreferencesEscalationPolicy",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ChecksOrganizationMemberNotificationPreferencesFallbackNotificationChannelsItem",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ChecksOrganizationMemberNotificationPreferencesÉscalationPolicy",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ChecksOrganizationMemberNotificationPreferences",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ChecksOptionsDictDeepItemItem",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ChecksOptionsDict_",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ChecksOptionsMaybe",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ChecksOptions",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "OtherItemsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ClassRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ChecksRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "DocumentTagsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "DocumentsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "FriendshipsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "FunctionsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "PeopleRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "TableRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "NoneRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "TagsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ReadOnlyRemoteRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "RemoteRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "LegacyViewRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "KeywordsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/hostile_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ProfilesSettingsNotifications",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ProfilesSettingsShortcutsItem",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ProfilesSettings",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "InventoryBooksRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "InventoryStockRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "AuthorsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "BooksRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ProfilesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "AuthorStatsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "BookPricesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "BookSubmissionsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "LoansRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ReviewRepliesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ReviewsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "BookSummariesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "AuthorBookCountsRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "BookTitlesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
+      "dependencies": []
+    },
+    {
+      "name": "ProfileStatusesRow",
+      "type": "DATA_ACCESS_LAYER",
+      "file": "src/typegen/tests/goldens/supabase_schema.py",
+      "ecosystem": "python",
       "dependencies": []
     },
     {
@@ -3252,17 +4197,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 53.89,
+    "overall_score": 46.09,
     "overall_grade": "F",
-    "technical_debt_score": 46.11,
-    "remediation_hours": 72.57,
+    "technical_debt_score": 53.91,
+    "remediation_hours": 253.72,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 47.5,
+        "score": 43.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.46, max_cc=20, duplication=87.71%, dead_code=18"
+        "details": "avg_cc=1.52, max_cc=23, duplication=87.46%, dead_code=21"
       },
       "security": {
         "name": "Security",
@@ -3273,10 +4218,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 43.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=0.56, max_cognitive=46, fitness_violations=2, oversized_files=13"
+        "details": "avg_cognitive=0.63, max_cognitive=53, fitness_violations=73, oversized_files=14"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -3290,18 +4235,135 @@
         "score": 98.27,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=202, outdated=0, vulnerable=7, has_lockfile=True"
+        "details": "dependencies=231, outdated=0, vulnerable=8, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 66.0,
+        "score": 63.0,
         "grade": "D",
         "weight": 0.15,
-        "details": "workflows=7, operational_antipatterns=12, parallel_branches=True"
+        "details": "workflows=7, operational_antipatterns=13, parallel_branches=True"
       }
     }
   },
   "dependencies": [
+    {
+      "name": "supabase",
+      "version": "",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/supabase",
+      "manifest_file": "examples/taskboard/pyproject.toml",
+      "line": 8,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "fastapi",
+      "version": "0.120",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/fastapi@0.120",
+      "manifest_file": "examples/taskboard/pyproject.toml",
+      "line": 9,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.38",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/uvicorn@0.38",
+      "manifest_file": "examples/taskboard/pyproject.toml",
+      "line": 10,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "supabase_typegen",
+      "version": "",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/supabase-typegen",
+      "manifest_file": "examples/taskboard/pyproject.toml",
+      "line": 18,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.0.3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pytest@9.0.3",
+      "manifest_file": "examples/taskboard/pyproject.toml",
+      "line": 19,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pytest-asyncio",
+      "version": "1.3.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pytest-asyncio@1.3.0",
+      "manifest_file": "examples/taskboard/pyproject.toml",
+      "line": 20,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pyrefly",
+      "version": "1.4.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pyrefly@1.4.0",
+      "manifest_file": "examples/taskboard/pyproject.toml",
+      "line": 21,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.12.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/ruff@0.12.1",
+      "manifest_file": "examples/taskboard/pyproject.toml",
+      "line": 22,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "oxfmt",
+      "version": "0.80.0",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/oxfmt@0.80.0",
+      "manifest_file": "package.json",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
     {
       "name": "python-lsp-ruff",
       "version": "2.2.2",
@@ -3359,9 +4421,9 @@
     },
     {
       "name": "supabase_utils",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a2",
       "manifest_file": "src/auth/pyproject.toml",
       "line": 26,
       "is_direct": true,
@@ -3554,9 +4616,9 @@
     },
     {
       "name": "supabase-utils",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a2",
       "manifest_file": "src/functions/pyproject.toml",
       "line": 26,
       "is_direct": true,
@@ -3723,9 +4785,9 @@
     },
     {
       "name": "supabase_utils",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a2",
       "manifest_file": "src/postgrest/pyproject.toml",
       "line": 30,
       "is_direct": true,
@@ -3918,9 +4980,9 @@
     },
     {
       "name": "postgrest",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/postgrest@3.0.0-a1",
+      "purl": "pkg:pypi/postgrest@3.0.0-a2",
       "manifest_file": "src/realtime/pyproject.toml",
       "line": 25,
       "is_direct": true,
@@ -3931,9 +4993,9 @@
     },
     {
       "name": "supabase_utils",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a2",
       "manifest_file": "src/realtime/pyproject.toml",
       "line": 26,
       "is_direct": true,
@@ -3956,12 +5018,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "typing-extensions",
+      "version": "4.12.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/typing-extensions@4.12.0",
+      "manifest_file": "src/realtime/pyproject.toml",
+      "line": 29,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "yarl",
       "version": "1.22.0",
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/yarl@1.22.0",
       "manifest_file": "src/realtime/pyproject.toml",
-      "line": 29,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3974,7 +5049,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/aiohttp@3.14.4",
       "manifest_file": "src/realtime/pyproject.toml",
-      "line": 40,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3987,7 +5062,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest@9.0.3",
       "manifest_file": "src/realtime/pyproject.toml",
-      "line": 41,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4000,7 +5075,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-cov@6.2.1",
       "manifest_file": "src/realtime/pyproject.toml",
-      "line": 42,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4013,7 +5088,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-dotenv@1.2.2",
       "manifest_file": "src/realtime/pyproject.toml",
-      "line": 43,
+      "line": 44,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4026,7 +5101,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-asyncio@1.3.0",
       "manifest_file": "src/realtime/pyproject.toml",
-      "line": 44,
+      "line": 45,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4039,7 +5114,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pudb@2025.1.5",
       "manifest_file": "src/realtime/pyproject.toml",
-      "line": 45,
+      "line": 46,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4052,7 +5127,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ruff@0.12.1",
       "manifest_file": "src/realtime/pyproject.toml",
-      "line": 48,
+      "line": 49,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4065,7 +5140,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydoclint@0.12.0",
       "manifest_file": "src/realtime/pyproject.toml",
-      "line": 49,
+      "line": 50,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4078,7 +5153,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyrefly@1.4.0",
       "manifest_file": "src/realtime/pyproject.toml",
-      "line": 51,
+      "line": 52,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4139,9 +5214,9 @@
     },
     {
       "name": "supabase_utils",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a2",
       "manifest_file": "src/storage/pyproject.toml",
       "line": 31,
       "is_direct": true,
@@ -4269,9 +5344,9 @@
     },
     {
       "name": "realtime",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/realtime@3.0.0-a1",
+      "purl": "pkg:pypi/realtime@3.0.0-a2",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 29,
       "is_direct": true,
@@ -4282,9 +5357,9 @@
     },
     {
       "name": "supabase_functions",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-functions@3.0.0-a1",
+      "purl": "pkg:pypi/supabase-functions@3.0.0-a2",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 30,
       "is_direct": true,
@@ -4295,9 +5370,9 @@
     },
     {
       "name": "storage3",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/storage3@3.0.0-a1",
+      "purl": "pkg:pypi/storage3@3.0.0-a2",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 31,
       "is_direct": true,
@@ -4308,9 +5383,9 @@
     },
     {
       "name": "supabase_auth",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-auth@3.0.0-a1",
+      "purl": "pkg:pypi/supabase-auth@3.0.0-a2",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 32,
       "is_direct": true,
@@ -4321,9 +5396,9 @@
     },
     {
       "name": "supabase_utils",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0-a1",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a2",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 33,
       "is_direct": true,
@@ -4334,9 +5409,9 @@
     },
     {
       "name": "postgrest",
-      "version": "3.0.0-a1",
+      "version": "3.0.0-a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/postgrest@3.0.0-a1",
+      "purl": "pkg:pypi/postgrest@3.0.0-a2",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 34,
       "is_direct": true,
@@ -4456,6 +5531,162 @@
       "purl": "pkg:pypi/pyrefly@1.4.0",
       "manifest_file": "src/supabase/pyproject.toml",
       "line": 67,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "python-lsp-ruff",
+      "version": "2.2.2",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/python-lsp-ruff@2.2.2",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 1,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "python-lsp-server",
+      "version": "1.12.2",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/python-lsp-server@1.12.2",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 1,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.12",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pydantic@2.12",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 21,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "supabase",
+      "version": "3.0.0-a2",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/supabase@3.0.0-a2",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 22,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.0.3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pytest@9.0.3",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 32,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pytest-cov",
+      "version": "6.2.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pytest-cov@6.2.1",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 33,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "postgrest",
+      "version": "3.0.0-a2",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/postgrest@3.0.0-a2",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 34,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "supabase_utils",
+      "version": "3.0.0-a2",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/supabase-utils@3.0.0-a2",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 35,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.12.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/ruff@0.12.1",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 38,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pyrefly",
+      "version": "1.4.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pyrefly@1.4.0",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 40,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "mypy",
+      "version": "2.4.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/mypy@2.4.1",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 41,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "pyright",
+      "version": "1.1.414",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/pyright@1.1.414",
+      "manifest_file": "src/typegen/pyproject.toml",
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4598,7 +5829,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/aiohappyeyeballs@2.6.1",
       "manifest_file": "uv.lock",
-      "line": 22,
+      "line": 24,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4611,7 +5842,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/aiohttp@3.14.4",
       "manifest_file": "uv.lock",
-      "line": 31,
+      "line": 33,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4624,7 +5855,20 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/aiosignal@1.4.0",
       "manifest_file": "uv.lock",
-      "line": 173,
+      "line": 175,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "manifest_file": "uv.lock",
+      "line": 188,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4637,7 +5881,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/annotated-types@0.7.0",
       "manifest_file": "uv.lock",
-      "line": 186,
+      "line": 197,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4650,7 +5894,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/anyio@4.14.2",
       "manifest_file": "uv.lock",
-      "line": 195,
+      "line": 206,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4663,7 +5907,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ast-serialize@0.13.1",
       "manifest_file": "uv.lock",
-      "line": 208,
+      "line": 219,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4676,7 +5920,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/attrs@25.4.0",
       "manifest_file": "uv.lock",
-      "line": 272,
+      "line": 283,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4689,7 +5933,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/black@26.10.1",
       "manifest_file": "uv.lock",
-      "line": 281,
+      "line": 292,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4702,7 +5946,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/cachetools@6.2.2",
       "manifest_file": "uv.lock",
-      "line": 313,
+      "line": 324,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4715,7 +5959,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/cattrs@25.3.0",
       "manifest_file": "uv.lock",
-      "line": 322,
+      "line": 333,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4728,7 +5972,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/certifi@2026.10.18",
       "manifest_file": "uv.lock",
-      "line": 335,
+      "line": 346,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4741,7 +5985,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/cffi@2.1.1",
       "manifest_file": "uv.lock",
-      "line": 344,
+      "line": 355,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4754,7 +5998,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/charset-normalizer@3.4.4",
       "manifest_file": "uv.lock",
-      "line": 429,
+      "line": 440,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4767,7 +6011,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/click@8.3.0",
       "manifest_file": "uv.lock",
-      "line": 486,
+      "line": 497,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4780,7 +6024,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/colorama@0.4.6",
       "manifest_file": "uv.lock",
-      "line": 498,
+      "line": 509,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4793,7 +6037,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/coverage@7.10.7",
       "manifest_file": "uv.lock",
-      "line": 507,
+      "line": 518,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4806,7 +6050,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/cryptography@50.0.0",
       "manifest_file": "uv.lock",
-      "line": 581,
+      "line": 592,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4819,7 +6063,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/docstring-parser-fork@0.0.16",
       "manifest_file": "uv.lock",
-      "line": 631,
+      "line": 642,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4832,7 +6076,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/docstring-to-markdown@0.17",
       "manifest_file": "uv.lock",
-      "line": 640,
+      "line": 651,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4845,7 +6089,20 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/faker@37.11.0",
       "manifest_file": "uv.lock",
-      "line": 653,
+      "line": 664,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "fastapi",
+      "version": "0.165.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/fastapi@0.165.0",
+      "manifest_file": "uv.lock",
+      "line": 676,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4858,7 +6115,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/frozenlist@1.8.0",
       "manifest_file": "uv.lock",
-      "line": 665,
+      "line": 694,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4871,7 +6128,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/fsspec@2026.6.0",
       "manifest_file": "uv.lock",
-      "line": 754,
+      "line": 783,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4884,7 +6141,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/future-fstrings@1.2.0",
       "manifest_file": "uv.lock",
-      "line": 763,
+      "line": 792,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4897,7 +6154,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/h11@0.16.0",
       "manifest_file": "uv.lock",
-      "line": 772,
+      "line": 801,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4910,7 +6167,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/h2@4.4.1",
       "manifest_file": "uv.lock",
-      "line": 781,
+      "line": 810,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4923,7 +6180,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/hpack@4.2.0",
       "manifest_file": "uv.lock",
-      "line": 794,
+      "line": 823,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4936,7 +6193,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/httpcore@1.0.9",
       "manifest_file": "uv.lock",
-      "line": 803,
+      "line": 832,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4949,7 +6206,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/httpx@0.28.1",
       "manifest_file": "uv.lock",
-      "line": 816,
+      "line": 845,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4962,7 +6219,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/hyperframe@6.1.0",
       "manifest_file": "uv.lock",
-      "line": 836,
+      "line": 865,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4975,7 +6232,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/idna@3.20",
       "manifest_file": "uv.lock",
-      "line": 845,
+      "line": 874,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -4988,7 +6245,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/importlib-metadata@8.7.0",
       "manifest_file": "uv.lock",
-      "line": 854,
+      "line": 883,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5001,7 +6258,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/iniconfig@2.1.0",
       "manifest_file": "uv.lock",
-      "line": 866,
+      "line": 895,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5014,7 +6271,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/jedi@0.19.2",
       "manifest_file": "uv.lock",
-      "line": 875,
+      "line": 904,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5027,7 +6284,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/librt@0.16.0",
       "manifest_file": "uv.lock",
-      "line": 887,
+      "line": 916,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5040,7 +6297,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/lsprotocol@2025.0.0",
       "manifest_file": "uv.lock",
-      "line": 988,
+      "line": 1017,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5053,7 +6310,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/markdown-it-py@4.0.0",
       "manifest_file": "uv.lock",
-      "line": 1001,
+      "line": 1030,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5066,7 +6323,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mdurl@0.1.2",
       "manifest_file": "uv.lock",
-      "line": 1013,
+      "line": 1042,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5079,7 +6336,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mmh3@5.3.1",
       "manifest_file": "uv.lock",
-      "line": 1022,
+      "line": 1051,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5092,7 +6349,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/multidict@6.9.1",
       "manifest_file": "uv.lock",
-      "line": 1153,
+      "line": 1182,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5105,7 +6362,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mypy@2.4.1",
       "manifest_file": "uv.lock",
-      "line": 1291,
+      "line": 1320,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5118,7 +6375,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/mypy-extensions@1.1.0",
       "manifest_file": "uv.lock",
-      "line": 1345,
+      "line": 1374,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5131,7 +6388,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/networkx@3.5",
       "manifest_file": "uv.lock",
-      "line": 1354,
+      "line": 1383,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5144,7 +6401,20 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/nodeenv@1.12.0",
       "manifest_file": "uv.lock",
-      "line": 1363,
+      "line": 1392,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.3",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.3",
+      "manifest_file": "uv.lock",
+      "line": 1401,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5157,7 +6427,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/packaging@25.0",
       "manifest_file": "uv.lock",
-      "line": 1372,
+      "line": 1413,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5170,7 +6440,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/parso@0.8.5",
       "manifest_file": "uv.lock",
-      "line": 1381,
+      "line": 1422,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5183,7 +6453,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pathspec@1.1.1",
       "manifest_file": "uv.lock",
-      "line": 1390,
+      "line": 1431,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5196,7 +6466,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/platformdirs@4.5.0",
       "manifest_file": "uv.lock",
-      "line": 1399,
+      "line": 1440,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5209,7 +6479,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pluggy@1.6.0",
       "manifest_file": "uv.lock",
-      "line": 1408,
+      "line": 1449,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5218,11 +6488,11 @@
     },
     {
       "name": "postgrest",
-      "version": "3.0.0a1",
+      "version": "3.0.0a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/postgrest@3.0.0a1",
+      "purl": "pkg:pypi/postgrest@3.0.0a2",
       "manifest_file": "uv.lock",
-      "line": 1417,
+      "line": 1458,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5235,7 +6505,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/propcache@0.4.1",
       "manifest_file": "uv.lock",
-      "line": 1504,
+      "line": 1545,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5248,7 +6518,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pudb@2025.1.5",
       "manifest_file": "uv.lock",
-      "line": 1588,
+      "line": 1629,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5261,7 +6531,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyarrow@26.0.1",
       "manifest_file": "uv.lock",
-      "line": 1605,
+      "line": 1646,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5274,7 +6544,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pycparser@2.23",
       "manifest_file": "uv.lock",
-      "line": 1655,
+      "line": 1696,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5287,7 +6557,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic@2.14.2",
       "manifest_file": "uv.lock",
-      "line": 1664,
+      "line": 1705,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5300,7 +6570,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydantic-core@2.50.2",
       "manifest_file": "uv.lock",
-      "line": 1679,
+      "line": 1720,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5313,7 +6583,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pydoclint@0.12.0",
       "manifest_file": "uv.lock",
-      "line": 1785,
+      "line": 1826,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5326,7 +6596,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pygments@2.20.0",
       "manifest_file": "uv.lock",
-      "line": 1798,
+      "line": 1839,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5339,7 +6609,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyiceberg@0.12.0",
       "manifest_file": "uv.lock",
-      "line": 1807,
+      "line": 1848,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5352,7 +6622,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyjwt@2.15.1",
       "manifest_file": "uv.lock",
-      "line": 1855,
+      "line": 1896,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5365,7 +6635,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyotp@2.9.0",
       "manifest_file": "uv.lock",
-      "line": 1869,
+      "line": 1910,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5378,7 +6648,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyparsing@3.2.5",
       "manifest_file": "uv.lock",
-      "line": 1878,
+      "line": 1919,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5391,7 +6661,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyrefly@1.4.0",
       "manifest_file": "uv.lock",
-      "line": 1887,
+      "line": 1928,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5404,7 +6674,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyright@1.1.414",
       "manifest_file": "uv.lock",
-      "line": 1906,
+      "line": 1947,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5417,7 +6687,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyroaring@1.2.0",
       "manifest_file": "uv.lock",
-      "line": 1919,
+      "line": 1960,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5430,7 +6700,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyrsistent@0.20.0",
       "manifest_file": "uv.lock",
-      "line": 1999,
+      "line": 2040,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5443,7 +6713,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest@9.2.0",
       "manifest_file": "uv.lock",
-      "line": 2014,
+      "line": 2055,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5456,7 +6726,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-asyncio@1.4.1.post1",
       "manifest_file": "uv.lock",
-      "line": 2030,
+      "line": 2071,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5469,7 +6739,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-cov@6.3.0",
       "manifest_file": "uv.lock",
-      "line": 2043,
+      "line": 2084,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5482,7 +6752,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-depends@1.0.1",
       "manifest_file": "uv.lock",
-      "line": 2057,
+      "line": 2098,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5495,7 +6765,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest-mock@3.15.1",
       "manifest_file": "uv.lock",
-      "line": 2072,
+      "line": 2113,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5508,7 +6778,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
       "manifest_file": "uv.lock",
-      "line": 2084,
+      "line": 2125,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5521,7 +6791,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-dotenv@1.2.4",
       "manifest_file": "uv.lock",
-      "line": 2096,
+      "line": 2137,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5534,7 +6804,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-lsp-jsonrpc@1.1.2",
       "manifest_file": "uv.lock",
-      "line": 2105,
+      "line": 2146,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5547,7 +6817,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-lsp-ruff@2.3.0",
       "manifest_file": "uv.lock",
-      "line": 2117,
+      "line": 2158,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5560,7 +6830,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/python-lsp-server@1.13.1",
       "manifest_file": "uv.lock",
-      "line": 2132,
+      "line": 2173,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5573,7 +6843,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytokens@0.4.1",
       "manifest_file": "uv.lock",
-      "line": 2149,
+      "line": 2190,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5582,11 +6852,11 @@
     },
     {
       "name": "realtime",
-      "version": "3.0.0a1",
+      "version": "3.0.0a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/realtime@3.0.0a1",
+      "purl": "pkg:pypi/realtime@3.0.0a2",
       "manifest_file": "uv.lock",
-      "line": 2178,
+      "line": 2219,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5599,7 +6869,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/requests@2.34.2",
       "manifest_file": "uv.lock",
-      "line": 2259,
+      "line": 2302,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5612,7 +6882,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/rich@14.2.0",
       "manifest_file": "uv.lock",
-      "line": 2274,
+      "line": 2317,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5625,7 +6895,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ruff@0.14.0",
       "manifest_file": "uv.lock",
-      "line": 2287,
+      "line": 2330,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5638,7 +6908,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/setuptools@84.1.0",
       "manifest_file": "uv.lock",
-      "line": 2313,
+      "line": 2356,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5651,7 +6921,20 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/six@1.17.0",
       "manifest_file": "uv.lock",
-      "line": 2322,
+      "line": 2365,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "manifest_file": "uv.lock",
+      "line": 2374,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5660,11 +6943,11 @@
     },
     {
       "name": "storage3",
-      "version": "3.0.0a1",
+      "version": "3.0.0a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/storage3@3.0.0a1",
+      "purl": "pkg:pypi/storage3@3.0.0a2",
       "manifest_file": "uv.lock",
-      "line": 2331,
+      "line": 2387,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5677,7 +6960,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/strictyaml@1.7.3",
       "manifest_file": "uv.lock",
-      "line": 2423,
+      "line": 2479,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5686,11 +6969,11 @@
     },
     {
       "name": "supabase",
-      "version": "3.0.0a1",
+      "version": "3.0.0a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase@3.0.0a1",
+      "purl": "pkg:pypi/supabase@3.0.0a2",
       "manifest_file": "uv.lock",
-      "line": 2435,
+      "line": 2491,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5699,11 +6982,11 @@
     },
     {
       "name": "supabase-auth",
-      "version": "3.0.0a1",
+      "version": "3.0.0a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-auth@3.0.0a1",
+      "purl": "pkg:pypi/supabase-auth@3.0.0a2",
       "manifest_file": "uv.lock",
-      "line": 2527,
+      "line": 2583,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5712,11 +6995,24 @@
     },
     {
       "name": "supabase-functions",
-      "version": "3.0.0a1",
+      "version": "3.0.0a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-functions@3.0.0a1",
+      "purl": "pkg:pypi/supabase-functions@3.0.0a2",
       "manifest_file": "uv.lock",
-      "line": 2616,
+      "line": 2672,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "supabase-typegen",
+      "version": "3.0.0a2",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/supabase-typegen@3.0.0a2",
+      "manifest_file": "uv.lock",
+      "line": 2745,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5725,11 +7021,24 @@
     },
     {
       "name": "supabase-utils",
-      "version": "3.0.0a1",
+      "version": "3.0.0a2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/supabase-utils@3.0.0a1",
+      "purl": "pkg:pypi/supabase-utils@3.0.0a2",
       "manifest_file": "uv.lock",
-      "line": 2689,
+      "line": 2816,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "taskboard",
+      "version": "0.1.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/taskboard@0.1.0",
+      "manifest_file": "uv.lock",
+      "line": 2882,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5738,11 +7047,11 @@
     },
     {
       "name": "tenacity",
-      "version": "9.1.2",
+      "version": "9.2.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/tenacity@9.1.2",
+      "purl": "pkg:pypi/tenacity@9.2.1",
       "manifest_file": "uv.lock",
-      "line": 2755,
+      "line": 2917,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5755,7 +7064,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tokenize-rt@6.2.0",
       "manifest_file": "uv.lock",
-      "line": 2764,
+      "line": 2926,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5768,7 +7077,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/typing-extensions@4.16.0",
       "manifest_file": "uv.lock",
-      "line": 2773,
+      "line": 2935,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5781,7 +7090,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/typing-inspection@0.4.4",
       "manifest_file": "uv.lock",
-      "line": 2782,
+      "line": 2944,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5794,7 +7103,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tzdata@2025.2",
       "manifest_file": "uv.lock",
-      "line": 2794,
+      "line": 2956,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5807,7 +7116,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/ujson@5.13.0",
       "manifest_file": "uv.lock",
-      "line": 2803,
+      "line": 2965,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5820,7 +7129,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/unasync@0.6.0",
       "manifest_file": "uv.lock",
-      "line": 2869,
+      "line": 3031,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5833,7 +7142,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/urllib3@2.8.0",
       "manifest_file": "uv.lock",
-      "line": 2882,
+      "line": 3044,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5846,7 +7155,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/urwid@4.0.7",
       "manifest_file": "uv.lock",
-      "line": 2891,
+      "line": 3053,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5859,7 +7168,20 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/urwid-readline@0.15.1",
       "manifest_file": "uv.lock",
-      "line": 2904,
+      "line": 3066,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/uvicorn@0.55.0",
+      "manifest_file": "uv.lock",
+      "line": 3075,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5872,7 +7194,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/wcwidth@0.8.1",
       "manifest_file": "uv.lock",
-      "line": 2913,
+      "line": 3088,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5885,7 +7207,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/websockets@17.4",
       "manifest_file": "uv.lock",
-      "line": 2922,
+      "line": 3097,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5898,7 +7220,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/yarl@1.25.1",
       "manifest_file": "uv.lock",
-      "line": 3057,
+      "line": 3232,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5911,7 +7233,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/zipp@3.23.0",
       "manifest_file": "uv.lock",
-      "line": 3173,
+      "line": 3348,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5924,7 +7246,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/zstandard@0.25.0",
       "manifest_file": "uv.lock",
-      "line": 3182,
+      "line": 3357,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -5966,8 +7288,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "src/functions/tests/_async/test_function_client.py",
-      "start_line": 104,
-      "end_line": 104,
+      "start_line": 107,
+      "end_line": 107,
       "redacted_snippet": "valid_token = \"eyJh***REDACTED***\"",
       "entropy": 5.3318,
       "message": "High-entropy credential candidate (H=5.33 > 4.5) detected."
@@ -5977,8 +7299,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "src/functions/tests/_sync/test_function_client.py",
-      "start_line": 100,
-      "end_line": 100,
+      "start_line": 103,
+      "end_line": 103,
       "redacted_snippet": "valid_token = \"eyJh***REDACTED***\"",
       "entropy": 5.3318,
       "message": "High-entropy credential candidate (H=5.33 > 4.5) detected."
@@ -6008,15 +7330,912 @@
   ],
   "fitness_violations": [
     {
-      "rule_id": "ATRUSS-ARCH-005",
-      "type": "COMPLEXITY_THRESHOLD",
-      "severity": "MEDIUM",
-      "message": "Repository duplication_pct (87.71) exceeds policy threshold (15.0).",
-      "source_component": "src/auth/src/supabase_auth/client.py",
-      "target_component": "duplication_pct",
-      "source_layer": "REPOSITORY",
-      "target_layer": "THRESHOLD",
-      "file_source": "src/auth/src/supabase_auth/client.py",
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProfilesRow)",
+      "source_component": "add_task",
+      "target_component": "ProfilesRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectMembersRow)",
+      "source_component": "add_task",
+      "target_component": "ProjectMembersRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectOverviewRow)",
+      "source_component": "add_task",
+      "target_component": "ProjectOverviewRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectsRow)",
+      "source_component": "add_task",
+      "target_component": "ProjectsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> ProjectsSettings)",
+      "source_component": "add_task",
+      "target_component": "ProjectsSettings",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> TaskCommentsRow)",
+      "source_component": "add_task",
+      "target_component": "TaskCommentsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (add_task -> TasksRow)",
+      "source_component": "add_task",
+      "target_component": "TasksRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProfilesRow)",
+      "source_component": "comment",
+      "target_component": "ProfilesRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectMembersRow)",
+      "source_component": "comment",
+      "target_component": "ProjectMembersRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectOverviewRow)",
+      "source_component": "comment",
+      "target_component": "ProjectOverviewRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectsRow)",
+      "source_component": "comment",
+      "target_component": "ProjectsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> ProjectsSettings)",
+      "source_component": "comment",
+      "target_component": "ProjectsSettings",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> TaskCommentsRow)",
+      "source_component": "comment",
+      "target_component": "TaskCommentsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (comment -> TasksRow)",
+      "source_component": "comment",
+      "target_component": "TasksRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProfilesRow)",
+      "source_component": "create_project",
+      "target_component": "ProfilesRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectMembersRow)",
+      "source_component": "create_project",
+      "target_component": "ProjectMembersRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectOverviewRow)",
+      "source_component": "create_project",
+      "target_component": "ProjectOverviewRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectsRow)",
+      "source_component": "create_project",
+      "target_component": "ProjectsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> ProjectsSettings)",
+      "source_component": "create_project",
+      "target_component": "ProjectsSettings",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> TaskCommentsRow)",
+      "source_component": "create_project",
+      "target_component": "TaskCommentsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (create_project -> TasksRow)",
+      "source_component": "create_project",
+      "target_component": "TasksRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProfilesRow)",
+      "source_component": "get_board",
+      "target_component": "ProfilesRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectMembersRow)",
+      "source_component": "get_board",
+      "target_component": "ProjectMembersRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectOverviewRow)",
+      "source_component": "get_board",
+      "target_component": "ProjectOverviewRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectsRow)",
+      "source_component": "get_board",
+      "target_component": "ProjectsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> ProjectsSettings)",
+      "source_component": "get_board",
+      "target_component": "ProjectsSettings",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> TaskCommentsRow)",
+      "source_component": "get_board",
+      "target_component": "TaskCommentsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_board -> TasksRow)",
+      "source_component": "get_board",
+      "target_component": "TasksRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProfilesRow)",
+      "source_component": "get_task",
+      "target_component": "ProfilesRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectMembersRow)",
+      "source_component": "get_task",
+      "target_component": "ProjectMembersRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectOverviewRow)",
+      "source_component": "get_task",
+      "target_component": "ProjectOverviewRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectsRow)",
+      "source_component": "get_task",
+      "target_component": "ProjectsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> ProjectsSettings)",
+      "source_component": "get_task",
+      "target_component": "ProjectsSettings",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> TaskCommentsRow)",
+      "source_component": "get_task",
+      "target_component": "TaskCommentsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (get_task -> TasksRow)",
+      "source_component": "get_task",
+      "target_component": "TasksRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProfilesRow)",
+      "source_component": "invite",
+      "target_component": "ProfilesRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectMembersRow)",
+      "source_component": "invite",
+      "target_component": "ProjectMembersRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectOverviewRow)",
+      "source_component": "invite",
+      "target_component": "ProjectOverviewRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectsRow)",
+      "source_component": "invite",
+      "target_component": "ProjectsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> ProjectsSettings)",
+      "source_component": "invite",
+      "target_component": "ProjectsSettings",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> TaskCommentsRow)",
+      "source_component": "invite",
+      "target_component": "TaskCommentsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (invite -> TasksRow)",
+      "source_component": "invite",
+      "target_component": "TasksRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProfilesRow)",
+      "source_component": "list_projects",
+      "target_component": "ProfilesRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProjectMembersRow)",
+      "source_component": "list_projects",
+      "target_component": "ProjectMembersRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProjectOverviewRow)",
+      "source_component": "list_projects",
+      "target_component": "ProjectOverviewRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProjectsRow)",
+      "source_component": "list_projects",
+      "target_component": "ProjectsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> ProjectsSettings)",
+      "source_component": "list_projects",
+      "target_component": "ProjectsSettings",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> TaskCommentsRow)",
+      "source_component": "list_projects",
+      "target_component": "TaskCommentsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (list_projects -> TasksRow)",
+      "source_component": "list_projects",
+      "target_component": "TasksRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> ProfilesRow)",
+      "source_component": "me",
+      "target_component": "ProfilesRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> ProjectMembersRow)",
+      "source_component": "me",
+      "target_component": "ProjectMembersRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> ProjectOverviewRow)",
+      "source_component": "me",
+      "target_component": "ProjectOverviewRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> ProjectsRow)",
+      "source_component": "me",
+      "target_component": "ProjectsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> ProjectsSettings)",
+      "source_component": "me",
+      "target_component": "ProjectsSettings",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> TaskCommentsRow)",
+      "source_component": "me",
+      "target_component": "TaskCommentsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (me -> TasksRow)",
+      "source_component": "me",
+      "target_component": "TasksRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> ProfilesRow)",
+      "source_component": "search",
+      "target_component": "ProfilesRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> ProjectMembersRow)",
+      "source_component": "search",
+      "target_component": "ProjectMembersRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> ProjectOverviewRow)",
+      "source_component": "search",
+      "target_component": "ProjectOverviewRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> ProjectsRow)",
+      "source_component": "search",
+      "target_component": "ProjectsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> ProjectsSettings)",
+      "source_component": "search",
+      "target_component": "ProjectsSettings",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> TaskCommentsRow)",
+      "source_component": "search",
+      "target_component": "TaskCommentsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (search -> TasksRow)",
+      "source_component": "search",
+      "target_component": "TasksRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> ProfilesRow)",
+      "source_component": "update_task",
+      "target_component": "ProfilesRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> ProjectMembersRow)",
+      "source_component": "update_task",
+      "target_component": "ProjectMembersRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> ProjectOverviewRow)",
+      "source_component": "update_task",
+      "target_component": "ProjectOverviewRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> ProjectsRow)",
+      "source_component": "update_task",
+      "target_component": "ProjectsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> ProjectsSettings)",
+      "source_component": "update_task",
+      "target_component": "ProjectsSettings",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> TaskCommentsRow)",
+      "source_component": "update_task",
+      "target_component": "TaskCommentsRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-001",
+      "type": "LAYER_VIOLATION",
+      "severity": "HIGH",
+      "message": "API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (update_task -> TasksRow)",
+      "source_component": "update_task",
+      "target_component": "TasksRow",
+      "source_layer": "API_ROUTE",
+      "target_layer": "DATA_ACCESS_LAYER",
+      "file_source": "examples/taskboard/src/taskboard/api.py",
       "start_line": 1,
       "end_line": 1
     },
@@ -6024,12 +8243,38 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (46.0) exceeds policy threshold (25.0).",
-      "source_component": "src/auth/src/supabase_auth/client.py",
+      "message": "Repository duplication_pct (87.46) exceeds policy threshold (15.0).",
+      "source_component": "src/typegen/src/supabase_typegen/_generator.py",
+      "target_component": "duplication_pct",
+      "source_layer": "REPOSITORY",
+      "target_layer": "THRESHOLD",
+      "file_source": "src/typegen/src/supabase_typegen/_generator.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-005",
+      "type": "COMPLEXITY_THRESHOLD",
+      "severity": "MEDIUM",
+      "message": "Repository max_cognitive_complexity (53.0) exceeds policy threshold (25.0).",
+      "source_component": "src/typegen/src/supabase_typegen/_generator.py",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
       "target_layer": "THRESHOLD",
-      "file_source": "src/auth/src/supabase_auth/client.py",
+      "file_source": "src/typegen/src/supabase_typegen/_generator.py",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "rule_id": "ATRUSS-ARCH-005",
+      "type": "COMPLEXITY_THRESHOLD",
+      "severity": "MEDIUM",
+      "message": "Repository max_cyclomatic_complexity (23.0) exceeds policy threshold (20.0).",
+      "source_component": "src/typegen/src/supabase_typegen/_generator.py",
+      "target_component": "max_cyclomatic_complexity",
+      "source_layer": "REPOSITORY",
+      "target_layer": "THRESHOLD",
+      "file_source": "src/typegen/src/supabase_typegen/_generator.py",
       "start_line": 1,
       "end_line": 1
     }
@@ -6041,9 +8286,25 @@
       "target": "pypi",
       "target_type": "environment",
       "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": "examples/taskboard",
+      "source_type": "code_module",
+      "target": "ci.yml#examples",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
     }
   ],
   "workspace_packages": [
+    {
+      "name": "taskboard",
+      "path": "examples/taskboard",
+      "ecosystem": "python",
+      "manager": "uv",
+      "internal_dependencies": [
+        "supabase"
+      ]
+    },
     {
       "name": "supabase_auth",
       "path": "src/auth",
@@ -6101,6 +8362,17 @@
         "storage3",
         "supabase_auth",
         "supabase_functions",
+        "supabase_utils"
+      ]
+    },
+    {
+      "name": "supabase_typegen",
+      "path": "src/typegen",
+      "ecosystem": "python",
+      "manager": "uv",
+      "internal_dependencies": [
+        "postgrest",
+        "supabase",
         "supabase_utils"
       ]
     },

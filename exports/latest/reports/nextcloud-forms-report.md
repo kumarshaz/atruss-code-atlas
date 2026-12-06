@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/forms
 # Repository Architecture Analysis: nextcloud/forms
 
 ## Metadata
-- **SHA**: `07b94189848b5e28e66b18422a625c078752fe40`
+- **SHA**: `11e5a2f7e26e69655819ad6ad3b14b3c8a61e82f`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 152
+- **component_count**: 156
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 152
+- **files_analyzed**: 156
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 30942
+- **loc**: 34579
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 22230
-- **test_file_count**: 66
+- **sloc**: 25090
+- **test_file_count**: 78
 
 # Architecture: nextcloud/forms
 
 ## Context
 - **Repository**: `nextcloud/forms`
-- **SHA**: `07b94189848b5e28e66b18422a625c078752fe40`
+- **SHA**: `11e5a2f7e26e69655819ad6ad3b14b3c8a61e82f`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,24 +49,24 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/forms (152 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (100)"]
+    repo_root(["nextcloud/forms (156 components)"]):::atlasRoot
+    subgraph sg_dir_0_lib["lib (102)"]
       direction TB
-      dir_0_lib["lib (100)"]:::atlasCategory
+      dir_0_lib["lib (102)"]:::atlasCategory
       sub_0_0_Migration["Migration (41)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0_Migration
       sub_0_1_Db["Db (14)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_Db
       sub_0_2_Activity["Activity (8)"]:::atlasWorkflow
       dir_0_lib --> sub_0_2_Activity
-      sub_0_more["+15 more submodules (37)"]:::atlasMore
+      sub_0_more["+15 more submodules (39)"]:::atlasMore
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (47)"]
+    subgraph sg_dir_1_tests["tests (49)"]
       direction TB
-      dir_1_tests["tests (47)"]:::atlasCategory
-      sub_1_0_Unit["Unit (36)"]:::atlasWorkflow
+      dir_1_tests["tests (49)"]:::atlasCategory
+      sub_1_0_Unit["Unit (38)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_Unit
       sub_1_1_Integration["Integration (7)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_Integration
@@ -84,10 +84,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 152 across 4 module group(s):
+Showing top 60 representative components out of 156 across 4 module group(s):
 
-- **Module `lib`** (100 components — module: 100)
-- **Module `tests`** (47 components — module: 47)
+- **Module `lib`** (102 components — module: 102)
+- **Module `tests`** (49 components — module: 49)
 - **Module `(root)`** (3 components — module: 3)
 - **Module `templates`** (2 components — module: 2)
 
@@ -140,6 +140,10 @@ Showing top 60 representative components out of 152 across 4 module group(s):
 - **FormsService** (`lib/Service/FormsService.php`): module
 - **FormsServiceTest** (`tests/Unit/Service/FormsServiceTest.php`): module
 - **IntegrationBase** (`tests/Integration/IntegrationBase.php`): module
+- **JumpHelper** (`lib/Helper/JumpHelper.php`): module
+- **JumpHelperTest** (`tests/Unit/Helper/JumpHelperTest.php`): module
+- **MediaService** (`lib/Service/MediaService.php`): module
+- **MediaServiceTest** (`tests/Unit/Service/MediaServiceTest.php`): module
 - **MockedMapperException** (`tests/Unit/MockedMapperException.php`): module
 - **NewShare** (`lib/Activity/Settings/NewShare.php`): module
 - **NewShareTest** (`tests/Unit/Activity/Settings/NewShareTest.php`): module
@@ -147,29 +151,25 @@ Showing top 60 representative components out of 152 across 4 module group(s):
 - **NewSharedSubmissionTest** (`tests/Unit/Activity/Settings/NewSharedSubmissionTest.php`): module
 - **NewSubmission** (`lib/Activity/Settings/NewSubmission.php`): module
 - **NewSubmissionTest** (`tests/Unit/Activity/Settings/NewSubmissionTest.php`): module
-- **NoSuchFormException** (`lib/Exception/NoSuchFormException.php`): module
-- **Operation** (`lib/AuditLog/Operation.php`): module
-- **OperationTest** (`tests/Unit/AuditLog/OperationTest.php`): module
-- **Option** (`lib/Db/Option.php`): module
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `D` (60.41/100)
 - **Technical Debt Score**: 39.59
-- **Estimated Remediation Effort**: 97.90h
+- **Estimated Remediation Effort**: 101.90h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.42 | 0.15 | dependencies=1034, outdated=0, vulnerable=12, has_lockfile=True |
+| Dependency Health | `A` | 99.42 | 0.15 | dependencies=1027, outdated=0, vulnerable=12, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=51, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=23, secrets=7, pipeline_security_findings=10 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=27, secrets=7, pipeline_security_findings=10 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1034 | **Vulnerabilities**: 23 | **Secrets**: 7
+- **Dependencies Parsed**: 1027 | **Vulnerabilities**: 27 | **Secrets**: 7
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2mrg-gjxq-2gvr`** `phpoffice/phpspreadsheet` `5.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -183,6 +183,10 @@ Showing top 60 representative components out of 152 across 4 module group(s):
 - **[MEDIUM] `GHSA-7c6m-4442-2x6m`** `phpoffice/phpspreadsheet` `5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-84wq-86v6-x5j6`** `phpoffice/phpspreadsheet` `5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -197,13 +201,13 @@ Showing top 60 representative components out of 152 across 4 module group(s):
 - **[MEDIUM] `GHSA-xh5m-36r6-47m3`** `phpoffice/phpspreadsheet` `5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `docs/API_v3.md:705` (`"token": "abcd***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.js:276` (`"Set the public share link token to something easy to remember or generate a new token." : "将公开共***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.json:274` (`"Set the public share link token to something easy to remember or generate a new token." : "将公开共***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:276` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:274` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_TW.js:276` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_TW.json:274` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `docs/API_v3.md:723` (`"token": "abcd***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.js:282` (`"Set the public share link token to something easy to remember or generate a new token." : "将公开共***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.json:280` (`"Set the public share link token to something easy to remember or generate a new token." : "将公开共***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:293` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:291` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_TW.js:329` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_TW.json:327` (`"Set the public share link token to something easy to remember or generate a new token." : "將公開分***REDACTED***",`)
 
 ### Inventory Sample
 - `maennchen/zipstream-php` `2.4` (composer, `composer.json`)
@@ -236,7 +240,7 @@ Showing top 60 representative components out of 152 across 4 module group(s):
 - `@nextcloud/moment` `1.3.5` (npm, `package-lock.json`)
 - `@nextcloud/moment` `1.3.5` (npm, `package.json`)
 - `@nextcloud/prettier-config` `1.2.0` (npm, `package-lock.json`)
-- ... (+1004 more dependencies)
+- ... (+997 more dependencies)
 
 
 ## CI/CD Pipeline Topology

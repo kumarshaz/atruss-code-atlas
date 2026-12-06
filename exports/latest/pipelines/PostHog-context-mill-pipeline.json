@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "context-mill",
-  "sha": "e5f35624bd90ae750f63ff9b9e44ecd89cde2bd4",
-  "analyzed_at": "2026-11-29T16:13:12Z",
+  "sha": "5f1da19242d464bc47895b33e43a03d54e3de328",
+  "analyzed_at": "2026-12-06T16:10:36Z",
   "workflows": [
     {
       "id": "build-release.yml",
@@ -24,7 +24,7 @@
           "id": "build-and-release",
           "name": "Build, tag, upload assets, publish release",
           "runner": "ubuntu-latest",
-          "steps_count": 22,
+          "steps_count": 18,
           "needs": [
             "check-version"
           ]
@@ -100,7 +100,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-release.yml",
           "start_line": 83,
-          "end_line": 405,
+          "end_line": 326,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -266,59 +266,6 @@
           "start_line": 44,
           "end_line": 44,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
-        }
-      ]
-    },
-    {
-      "id": "install-skill-evals.yml",
-      "path": ".github/workflows/install-skill-evals.yml",
-      "name": "Install skill evals",
-      "triggers": [
-        "schedule",
-        "workflow_dispatch"
-      ],
-      "jobs": [
-        {
-          "id": "run",
-          "name": "run",
-          "runner": "ubuntu-latest",
-          "steps_count": 7,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "run": 0.0
-        },
-        "pagerank": {
-          "run": 1.0
-        },
-        "downstream_impact": {
-          "run": []
-        },
-        "critical_nodes": [
-          "run"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-002",
-          "type": "NO_CACHE",
-          "severity": "MEDIUM",
-          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/install-skill-evals.yml",
-          "start_line": 50,
-          "end_line": 50,
-          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         }
       ]
     },

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:87971dbd-a88d-43da-8ae6-5769bdaf3e0f",
+  "serialNumber": "urn:uuid:003adae8-2d5c-4a8f-a35d-413eabf23464",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,18 +16,128 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/immich-app/immich@b4b0f78a5955200a0cbb0c210abed17579f74695",
+      "bom-ref": "pkg:github/immich-app/immich@a703878dd77033f004c065951ab13622e35190bf",
       "name": "immich-app/immich",
-      "version": "b4b0f78a5955200a0cbb0c210abed17579f74695"
+      "version": "a703878dd77033f004c065951ab13622e35190bf"
     }
   },
   "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/addr2line@0.27.1",
+      "name": "addr2line",
+      "version": "0.27.1",
+      "purl": "pkg:cargo/addr2line@0.27.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/adler2@2.0.1",
+      "name": "adler2",
+      "version": "2.0.1",
+      "purl": "pkg:cargo/adler2@2.0.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/adler32@1.2.0",
+      "name": "adler32",
+      "version": "1.2.0",
+      "purl": "pkg:cargo/adler32@1.2.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
     {
       "type": "library",
       "bom-ref": "pkg:cargo/ahash@0.8.12",
       "name": "ahash",
       "version": "0.8.12",
       "purl": "pkg:cargo/ahash@0.8.12",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/allocator-api2@0.2.22",
+      "name": "allocator-api2",
+      "version": "0.2.22",
+      "purl": "pkg:cargo/allocator-api2@0.2.22",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/android_system_properties@0.1.6",
+      "name": "android_system_properties",
+      "version": "0.1.6",
+      "purl": "pkg:cargo/android_system_properties@0.1.6",
       "scope": "optional",
       "properties": [
         {
@@ -178,6 +288,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/backtrace@0.3.77",
+      "name": "backtrace",
+      "version": "0.3.77",
+      "purl": "pkg:cargo/backtrace@0.3.77",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/bitflags@2.13.1",
       "name": "bitflags",
       "version": "2.13.1",
@@ -222,10 +354,98 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/bitstream-io@4.10.0",
+      "name": "bitstream-io",
+      "version": "4.10.0",
+      "purl": "pkg:cargo/bitstream-io@4.10.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/bumpalo@3.20.4",
+      "name": "bumpalo",
+      "version": "3.20.4",
+      "purl": "pkg:cargo/bumpalo@3.20.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/byte-slice-cast@1.2.3",
       "name": "byte-slice-cast",
       "version": "1.2.3",
       "purl": "pkg:cargo/byte-slice-cast@1.2.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/bytemuck@1.25.2",
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "purl": "pkg:cargo/bytemuck@1.25.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/byteorder-lite@0.1.0",
+      "name": "byteorder-lite",
+      "version": "0.1.0",
+      "purl": "pkg:cargo/byteorder-lite@0.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -375,6 +595,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/chrono@0.4.45",
+      "name": "chrono",
+      "version": "0.4.45",
+      "purl": "pkg:cargo/chrono@0.4.45",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/codecs",
       "name": "codecs",
       "purl": "pkg:cargo/codecs",
@@ -462,6 +704,50 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/core-foundation-sys@0.8.7",
+      "name": "core-foundation-sys",
+      "version": "0.8.7",
+      "purl": "pkg:cargo/core-foundation-sys@0.8.7",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/crc32fast@1.5.6",
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "purl": "pkg:cargo/crc32fast@1.5.6",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/crossbeam-deque@0.8.8",
       "name": "crossbeam-deque",
       "version": "0.8.8",
@@ -528,6 +814,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/crunchy@0.2.4",
+      "name": "crunchy",
+      "version": "0.2.4",
+      "purl": "pkg:cargo/crunchy@0.2.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/ctor-proc-macro@0.0.7",
       "name": "ctor-proc-macro",
       "version": "0.0.7",
@@ -554,6 +862,72 @@
       "name": "ctor",
       "version": "0.6.3",
       "purl": "pkg:cargo/ctor@0.6.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/dary_heap@0.3.9",
+      "name": "dary_heap",
+      "version": "0.3.9",
+      "purl": "pkg:cargo/dary_heap@0.3.9",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/dirs-sys@0.5.0",
+      "name": "dirs-sys",
+      "version": "0.5.0",
+      "purl": "pkg:cargo/dirs-sys@0.5.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/dirs@6.0.0",
+      "name": "dirs",
+      "version": "6.0.0",
+      "purl": "pkg:cargo/dirs@6.0.0",
       "scope": "optional",
       "properties": [
         {
@@ -620,6 +994,28 @@
       "name": "either",
       "version": "1.19.0",
       "purl": "pkg:cargo/either@1.19.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/enumn@0.1.14",
+      "name": "enumn",
+      "version": "0.1.14",
+      "purl": "pkg:cargo/enumn@0.1.14",
       "scope": "optional",
       "properties": [
         {
@@ -730,6 +1126,28 @@
       "name": "find-msvc-tools",
       "version": "0.1.15",
       "purl": "pkg:cargo/find-msvc-tools@0.1.15",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/foldhash@0.2.0",
+      "name": "foldhash",
+      "version": "0.2.0",
+      "purl": "pkg:cargo/foldhash@0.2.0",
       "scope": "optional",
       "properties": [
         {
@@ -968,10 +1386,98 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/gimli@0.34.0",
+      "name": "gimli",
+      "version": "0.34.0",
+      "purl": "pkg:cargo/gimli@0.34.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/glob@0.3.4",
+      "name": "glob",
+      "version": "0.3.4",
+      "purl": "pkg:cargo/glob@0.3.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/half@2.7.1",
+      "name": "half",
+      "version": "2.7.1",
+      "purl": "pkg:cargo/half@2.7.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/hashbrown@0.13.2",
       "name": "hashbrown",
       "version": "0.13.2",
       "purl": "pkg:cargo/hashbrown@0.13.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/hashbrown@0.16.1",
+      "name": "hashbrown",
+      "version": "0.16.1",
+      "purl": "pkg:cargo/hashbrown@0.16.1",
       "scope": "optional",
       "properties": [
         {
@@ -1034,10 +1540,120 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/hex@0.4.3",
+      "name": "hex",
+      "version": "0.4.3",
+      "purl": "pkg:cargo/hex@0.4.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/iana-time-zone-haiku@0.1.2",
+      "name": "iana-time-zone-haiku",
+      "version": "0.1.2",
+      "purl": "pkg:cargo/iana-time-zone-haiku@0.1.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/iana-time-zone@0.1.65",
+      "name": "iana-time-zone",
+      "version": "0.1.65",
+      "purl": "pkg:cargo/iana-time-zone@0.1.65",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/image@0.25.10",
+      "name": "image",
+      "version": "0.25.10",
+      "purl": "pkg:cargo/image@0.25.10",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/indexmap@2.14.1",
       "name": "indexmap",
       "version": "2.14.1",
       "purl": "pkg:cargo/indexmap@2.14.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/itertools@0.14.0",
+      "name": "itertools",
+      "version": "0.14.0",
+      "purl": "pkg:cargo/itertools@0.14.0",
       "scope": "optional",
       "properties": [
         {
@@ -1188,6 +1804,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/js-sys@0.3.107",
+      "name": "js-sys",
+      "version": "0.3.107",
+      "purl": "pkg:cargo/js-sys@0.3.107",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/jxl",
       "name": "jxl",
       "purl": "pkg:cargo/jxl",
@@ -1297,6 +1935,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/lazy_static@1.5.1",
+      "name": "lazy_static",
+      "version": "1.5.1",
+      "purl": "pkg:cargo/lazy_static@1.5.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/libc",
       "name": "libc",
       "purl": "pkg:cargo/libc",
@@ -1340,10 +2000,98 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/libflate@2.3.2",
+      "name": "libflate",
+      "version": "2.3.2",
+      "purl": "pkg:cargo/libflate@2.3.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/libflate_lz77@2.3.0",
+      "name": "libflate_lz77",
+      "version": "2.3.0",
+      "purl": "pkg:cargo/libflate_lz77@2.3.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/libloading@0.8.9",
+      "name": "libloading",
+      "version": "0.8.9",
+      "purl": "pkg:cargo/libloading@0.8.9",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/libloading@0.9.0",
       "name": "libloading",
       "version": "0.9.0",
       "purl": "pkg:cargo/libloading@0.9.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/libredox@0.1.25",
+      "name": "libredox",
+      "version": "0.1.25",
+      "purl": "pkg:cargo/libredox@0.1.25",
       "scope": "optional",
       "properties": [
         {
@@ -1428,10 +2176,76 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/md5@0.8.1",
+      "name": "md5",
+      "version": "0.8.1",
+      "purl": "pkg:cargo/md5@0.8.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/memchr@2.8.3",
       "name": "memchr",
       "version": "2.8.3",
       "purl": "pkg:cargo/memchr@2.8.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/memmap2@0.9.12",
+      "name": "memmap2",
+      "version": "0.9.12",
+      "purl": "pkg:cargo/memmap2@0.9.12",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/miniz_oxide@0.9.1",
+      "name": "miniz_oxide",
+      "version": "0.9.1",
+      "purl": "pkg:cargo/miniz_oxide@0.9.1",
       "scope": "optional",
       "properties": [
         {
@@ -1466,6 +2280,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "native/crates/codecs/Cargo.toml,native/crates/native_core/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/moxcms@0.8.1",
+      "name": "moxcms",
+      "version": "0.8.1",
+      "purl": "pkg:cargo/moxcms@0.8.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
         }
       ]
     },
@@ -1518,6 +2354,50 @@
       "name": "mp4parse",
       "version": "0.17.0",
       "purl": "pkg:cargo/mp4parse@0.17.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/multiversion-macros@0.9.2",
+      "name": "multiversion-macros",
+      "version": "0.9.2",
+      "purl": "pkg:cargo/multiversion-macros@0.9.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/multiversion@0.9.2",
+      "name": "multiversion",
+      "version": "0.9.2",
+      "purl": "pkg:cargo/multiversion@0.9.2",
       "scope": "optional",
       "properties": [
         {
@@ -1818,6 +2698,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/no_std_io2@0.9.4",
+      "name": "no_std_io2",
+      "version": "0.9.4",
+      "purl": "pkg:cargo/no_std_io2@0.9.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/nohash-hasher@0.2.0",
       "name": "nohash-hasher",
       "version": "0.2.0",
@@ -1844,6 +2746,28 @@
       "name": "num-bigint",
       "version": "0.4.8",
       "purl": "pkg:cargo/num-bigint@0.4.8",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/num-complex@0.4.6",
+      "name": "num-complex",
+      "version": "0.4.6",
+      "purl": "pkg:cargo/num-complex@0.4.6",
       "scope": "optional",
       "properties": [
         {
@@ -1906,6 +2830,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/num-iter@0.1.46",
+      "name": "num-iter",
+      "version": "0.1.46",
+      "purl": "pkg:cargo/num-iter@0.1.46",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/num-rational@0.4.2",
       "name": "num-rational",
       "version": "0.4.2",
@@ -1950,10 +2896,120 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/num@0.4.3",
+      "name": "num",
+      "version": "0.4.3",
+      "purl": "pkg:cargo/num@0.4.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/num_enum@0.7.6",
+      "name": "num_enum",
+      "version": "0.7.6",
+      "purl": "pkg:cargo/num_enum@0.7.6",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/num_enum_derive@0.7.6",
+      "name": "num_enum_derive",
+      "version": "0.7.6",
+      "purl": "pkg:cargo/num_enum_derive@0.7.6",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/object@0.40.0",
+      "name": "object",
+      "version": "0.40.0",
+      "purl": "pkg:cargo/object@0.40.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/once_cell@1.21.4",
       "name": "once_cell",
       "version": "1.21.4",
       "purl": "pkg:cargo/once_cell@1.21.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/option-ext@0.2.0",
+      "name": "option-ext",
+      "version": "0.2.0",
+      "purl": "pkg:cargo/option-ext@0.2.0",
       "scope": "optional",
       "properties": [
         {
@@ -2059,10 +3115,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/pic-scale@0.7.12",
+      "bom-ref": "pkg:cargo/pic-scale@0.7.14",
       "name": "pic-scale",
-      "version": "0.7.12",
-      "purl": "pkg:cargo/pic-scale@0.7.12",
+      "version": "0.7.14",
+      "purl": "pkg:cargo/pic-scale@0.7.14",
       "scope": "optional",
       "properties": [
         {
@@ -2107,6 +3163,28 @@
       "name": "pkg-config",
       "version": "0.3.34",
       "purl": "pkg:cargo/pkg-config@0.3.34",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/proc-macro-crate@3.5.0",
+      "name": "proc-macro-crate",
+      "version": "3.5.0",
+      "purl": "pkg:cargo/proc-macro-crate@3.5.0",
       "scope": "optional",
       "properties": [
         {
@@ -2321,6 +3399,49 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/rawler",
+      "name": "rawler",
+      "purl": "pkg:cargo/rawler",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/crates/native_core/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/rawler@0.8.0",
+      "name": "rawler",
+      "version": "0.8.0",
+      "purl": "pkg:cargo/rawler@0.8.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/rayon",
       "name": "rayon",
       "purl": "pkg:cargo/rayon",
@@ -2408,6 +3529,50 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/redox_users@0.5.3",
+      "name": "redox_users",
+      "version": "0.5.3",
+      "purl": "pkg:cargo/redox_users@0.5.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/rle-decode-fast@1.0.3",
+      "name": "rle-decode-fast",
+      "version": "1.0.3",
+      "purl": "pkg:cargo/rle-decode-fast@1.0.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/rs-vips",
       "name": "rs-vips",
       "purl": "pkg:cargo/rs-vips",
@@ -2433,6 +3598,28 @@
       "name": "rs-vips",
       "version": "0.7.0",
       "purl": "pkg:cargo/rs-vips@0.7.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/rustc-demangle@0.1.28",
+      "name": "rustc-demangle",
+      "version": "0.1.28",
+      "purl": "pkg:cargo/rustc-demangle@0.1.28",
       "scope": "optional",
       "properties": [
         {
@@ -2499,6 +3686,28 @@
       "name": "rustix",
       "version": "1.1.4",
       "purl": "pkg:cargo/rustix@1.1.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/rustversion@1.0.23",
+      "name": "rustversion",
+      "version": "1.0.23",
+      "purl": "pkg:cargo/rustversion@1.0.23",
       "scope": "optional",
       "properties": [
         {
@@ -2653,6 +3862,28 @@
       "name": "serde_json",
       "version": "1.0.151",
       "purl": "pkg:cargo/serde_json@1.0.151",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/serde_spanned@0.6.9",
+      "name": "serde_spanned",
+      "version": "0.6.9",
+      "purl": "pkg:cargo/serde_spanned@0.6.9",
       "scope": "optional",
       "properties": [
         {
@@ -3001,10 +4232,54 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/toml@0.8.23",
+      "name": "toml",
+      "version": "0.8.23",
+      "purl": "pkg:cargo/toml@0.8.23",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/toml@0.9.12+spec-1.1.0",
       "name": "toml",
       "version": "0.9.12+spec-1.1.0",
       "purl": "pkg:cargo/toml@0.9.12+spec-1.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/toml_datetime@0.6.11",
+      "name": "toml_datetime",
+      "version": "0.6.11",
+      "purl": "pkg:cargo/toml_datetime@0.6.11",
       "scope": "optional",
       "properties": [
         {
@@ -3045,10 +4320,98 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/toml_datetime@1.1.3+spec-1.1.0",
+      "name": "toml_datetime",
+      "version": "1.1.3+spec-1.1.0",
+      "purl": "pkg:cargo/toml_datetime@1.1.3+spec-1.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/toml_edit@0.22.27",
+      "name": "toml_edit",
+      "version": "0.22.27",
+      "purl": "pkg:cargo/toml_edit@0.22.27",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/toml_edit@0.25.15+spec-1.1.0",
+      "name": "toml_edit",
+      "version": "0.25.15+spec-1.1.0",
+      "purl": "pkg:cargo/toml_edit@0.25.15+spec-1.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/toml_parser@1.1.3+spec-1.1.0",
       "name": "toml_parser",
       "version": "1.1.3+spec-1.1.0",
       "purl": "pkg:cargo/toml_parser@1.1.3+spec-1.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/toml_write@0.1.2",
+      "name": "toml_write",
+      "version": "0.1.2",
+      "purl": "pkg:cargo/toml_write@0.1.2",
       "scope": "optional",
       "properties": [
         {
@@ -3133,6 +4496,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/uuid@1.29.3",
+      "name": "uuid",
+      "version": "1.29.3",
+      "purl": "pkg:cargo/uuid@1.29.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/version_check@0.9.5",
       "name": "version_check",
       "version": "0.9.5",
@@ -3177,6 +4562,116 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/wasm-bindgen-macro-support@0.2.130",
+      "name": "wasm-bindgen-macro-support",
+      "version": "0.2.130",
+      "purl": "pkg:cargo/wasm-bindgen-macro-support@0.2.130",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/wasm-bindgen-macro@0.2.130",
+      "name": "wasm-bindgen-macro",
+      "version": "0.2.130",
+      "purl": "pkg:cargo/wasm-bindgen-macro@0.2.130",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/wasm-bindgen-shared@0.2.130",
+      "name": "wasm-bindgen-shared",
+      "version": "0.2.130",
+      "purl": "pkg:cargo/wasm-bindgen-shared@0.2.130",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/wasm-bindgen@0.2.130",
+      "name": "wasm-bindgen",
+      "version": "0.2.130",
+      "purl": "pkg:cargo/wasm-bindgen@0.2.130",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/weezl@0.1.12",
+      "name": "weezl",
+      "version": "0.1.12",
+      "purl": "pkg:cargo/weezl@0.1.12",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/winapi-util@0.1.11",
       "name": "winapi-util",
       "version": "0.1.11",
@@ -3199,10 +4694,120 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/windows-core@0.62.2",
+      "name": "windows-core",
+      "version": "0.62.2",
+      "purl": "pkg:cargo/windows-core@0.62.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/windows-implement@0.60.2",
+      "name": "windows-implement",
+      "version": "0.60.2",
+      "purl": "pkg:cargo/windows-implement@0.60.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/windows-interface@0.59.3",
+      "name": "windows-interface",
+      "version": "0.59.3",
+      "purl": "pkg:cargo/windows-interface@0.59.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/windows-link@0.2.1",
       "name": "windows-link",
       "version": "0.2.1",
       "purl": "pkg:cargo/windows-link@0.2.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/windows-result@0.4.1",
+      "name": "windows-result",
+      "version": "0.4.1",
+      "purl": "pkg:cargo/windows-result@0.4.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/windows-strings@0.5.1",
+      "name": "windows-strings",
+      "version": "0.5.1",
+      "purl": "pkg:cargo/windows-strings@0.5.1",
       "scope": "optional",
       "properties": [
         {
@@ -3308,10 +4913,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/yuv@0.8.20",
+      "bom-ref": "pkg:cargo/yuv@0.8.21",
       "name": "yuv",
-      "version": "0.8.20",
-      "purl": "pkg:cargo/yuv@0.8.20",
+      "version": "0.8.21",
+      "purl": "pkg:cargo/yuv@0.8.21",
       "scope": "optional",
       "properties": [
         {
@@ -3422,6 +5027,50 @@
       "name": "zmij",
       "version": "1.0.23",
       "purl": "pkg:cargo/zmij@1.0.23",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/zune-core@0.5.4",
+      "name": "zune-core",
+      "version": "0.5.4",
+      "purl": "pkg:cargo/zune-core@0.5.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/zune-jpeg@0.5.15",
+      "name": "zune-jpeg",
+      "version": "0.5.15",
+      "purl": "pkg:cargo/zune-jpeg@0.5.15",
       "scope": "optional",
       "properties": [
         {
@@ -3788,10 +5437,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40futo-org/backups-orchestrator-api@1.18.1",
+      "bom-ref": "pkg:npm/%40futo-org/backups-orchestrator-api@1.34.1",
       "name": "@futo-org/backups-orchestrator-api",
-      "version": "1.18.1",
-      "purl": "pkg:npm/%40futo-org/backups-orchestrator-api@1.18.1",
+      "version": "1.34.1",
+      "purl": "pkg:npm/%40futo-org/backups-orchestrator-api@1.34.1",
       "scope": "required",
       "properties": [
         {
@@ -3810,10 +5459,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40futo-org/backups-orchestrator-ui@1.18.1",
+      "bom-ref": "pkg:npm/%40futo-org/backups-orchestrator-ui@1.34.1",
       "name": "@futo-org/backups-orchestrator-ui",
-      "version": "1.18.1",
-      "purl": "pkg:npm/%40futo-org/backups-orchestrator-ui@1.18.1",
+      "version": "1.34.1",
+      "purl": "pkg:npm/%40futo-org/backups-orchestrator-ui@1.34.1",
       "scope": "required",
       "properties": [
         {
@@ -4487,10 +6136,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40openapitools/openapi-generator-cli@2.42.2",
+      "bom-ref": "pkg:npm/%40openapitools/openapi-generator-cli@2.43.0",
       "name": "@openapitools/openapi-generator-cli",
-      "version": "2.42.2",
-      "purl": "pkg:npm/%40openapitools/openapi-generator-cli@2.42.2",
+      "version": "2.43.0",
+      "purl": "pkg:npm/%40openapitools/openapi-generator-cli@2.43.0",
       "scope": "required",
       "properties": [
         {
@@ -4503,7 +6152,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".mise/locks/npm-openapitools-openapi-generator-cli/2.42.2/package.json"
+          "value": ".mise/locks/npm-openapitools-openapi-generator-cli/2.43.0/package.json"
         }
       ]
     },
@@ -5103,10 +6752,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40sveltejs/vite-plugin-svelte@7.3.1",
+      "bom-ref": "pkg:npm/%40sveltejs/vite-plugin-svelte@7.3.2",
       "name": "@sveltejs/vite-plugin-svelte",
-      "version": "7.3.1",
-      "purl": "pkg:npm/%40sveltejs/vite-plugin-svelte@7.3.1",
+      "version": "7.3.2",
+      "purl": "pkg:npm/%40sveltejs/vite-plugin-svelte@7.3.2",
       "scope": "required",
       "properties": [
         {
@@ -5257,10 +6906,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40types/body-parser@1.19.6",
+      "bom-ref": "pkg:npm/%40types/body-parser@2.0.0",
       "name": "@types/body-parser",
-      "version": "1.19.6",
-      "purl": "pkg:npm/%40types/body-parser@1.19.6",
+      "version": "2.0.0",
+      "purl": "pkg:npm/%40types/body-parser@2.0.0",
       "scope": "required",
       "properties": [
         {
@@ -5675,10 +7324,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40types/node@26.6.6",
+      "bom-ref": "pkg:npm/%40types/node@26.6.11",
       "name": "@types/node",
-      "version": "26.6.6",
-      "purl": "pkg:npm/%40types/node@26.6.6",
+      "version": "26.6.11",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "scope": "required",
       "properties": [
         {
@@ -5983,10 +7632,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vitest/browser-playwright@5.1.1",
+      "bom-ref": "pkg:npm/%40vitest/browser-playwright@5.1.2",
       "name": "@vitest/browser-playwright",
-      "version": "5.1.1",
-      "purl": "pkg:npm/%40vitest/browser-playwright@5.1.1",
+      "version": "5.1.2",
+      "purl": "pkg:npm/%40vitest/browser-playwright@5.1.2",
       "scope": "required",
       "properties": [
         {
@@ -6027,10 +7676,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40zoom-image/core@0.43.0",
+      "bom-ref": "pkg:npm/%40zoom-image/core@0.43.1",
       "name": "@zoom-image/core",
-      "version": "0.43.0",
-      "purl": "pkg:npm/%40zoom-image/core@0.43.0",
+      "version": "0.43.1",
+      "purl": "pkg:npm/%40zoom-image/core@0.43.1",
       "scope": "required",
       "properties": [
         {
@@ -8513,10 +10162,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/svelte@5.58.0",
+      "bom-ref": "pkg:npm/svelte@5.59.2",
       "name": "svelte",
-      "version": "5.58.0",
-      "purl": "pkg:npm/svelte@5.58.0",
+      "version": "5.59.2",
+      "purl": "pkg:npm/svelte@5.59.2",
       "scope": "required",
       "properties": [
         {
@@ -8755,10 +10404,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/tsc-alias@1.9.10",
+      "bom-ref": "pkg:npm/tsc-alias@1.9.11",
       "name": "tsc-alias",
-      "version": "1.9.10",
-      "purl": "pkg:npm/tsc-alias@1.9.10",
+      "version": "1.9.11",
+      "purl": "pkg:npm/tsc-alias@1.9.11",
       "scope": "required",
       "properties": [
         {
@@ -8843,10 +10492,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/typescript-eslint@8.73.0",
+      "bom-ref": "pkg:npm/typescript-eslint@8.74.0",
       "name": "typescript-eslint",
-      "version": "8.73.0",
-      "purl": "pkg:npm/typescript-eslint@8.73.0",
+      "version": "8.74.0",
+      "purl": "pkg:npm/typescript-eslint@8.74.0",
       "scope": "required",
       "properties": [
         {
@@ -9190,6 +10839,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "e2e/package.json,packages/cli/package.json,packages/scripts/package.json,server/package.json,web/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/wrangler@4.168.0",
+      "name": "wrangler",
+      "version": "4.168.0",
+      "purl": "pkg:npm/wrangler@4.168.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": ".mise/locks/wrangler/4.168.0~d1f80b8e/package.json"
         }
       ]
     },
@@ -9635,10 +11306,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/fastapi@0.163.1",
+      "bom-ref": "pkg:pypi/fastapi@0.165.0",
       "name": "fastapi",
-      "version": "0.163.1",
-      "purl": "pkg:pypi/fastapi@0.163.1",
+      "version": "0.165.0",
+      "purl": "pkg:pypi/fastapi@0.165.0",
       "scope": "required",
       "properties": [
         {
@@ -9899,10 +11570,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/gunicorn@26.2.0",
+      "bom-ref": "pkg:pypi/gunicorn@27.0.1",
       "name": "gunicorn",
-      "version": "26.2.0",
-      "purl": "pkg:pypi/gunicorn@26.2.0",
+      "version": "27.0.1",
+      "purl": "pkg:pypi/gunicorn@27.0.1",
       "scope": "required",
       "properties": [
         {
@@ -10514,10 +12185,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/numpy@2.5.4",
+      "bom-ref": "pkg:pypi/numpy@2.5.5",
       "name": "numpy",
-      "version": "2.5.4",
-      "purl": "pkg:pypi/numpy@2.5.4",
+      "version": "2.5.5",
+      "purl": "pkg:pypi/numpy@2.5.5",
       "scope": "required",
       "properties": [
         {
@@ -10976,10 +12647,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/opentelemetry-api@1.45.1",
+      "bom-ref": "pkg:pypi/opentelemetry-api@1.45.2",
       "name": "opentelemetry-api",
-      "version": "1.45.1",
-      "purl": "pkg:pypi/opentelemetry-api@1.45.1",
+      "version": "1.45.2",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.2",
       "scope": "optional",
       "properties": [
         {
@@ -11306,10 +12977,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/pydantic-core@2.50.4",
+      "bom-ref": "pkg:pypi/pydantic-core@2.50.5",
       "name": "pydantic-core",
-      "version": "2.50.4",
-      "purl": "pkg:pypi/pydantic-core@2.50.4",
+      "version": "2.50.5",
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
       "scope": "optional",
       "properties": [
         {
@@ -11328,10 +12999,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/pydantic-settings@2.16.2",
+      "bom-ref": "pkg:pypi/pydantic-settings@2.16.3",
       "name": "pydantic-settings",
-      "version": "2.16.2",
-      "purl": "pkg:pypi/pydantic-settings@2.16.2",
+      "version": "2.16.3",
+      "purl": "pkg:pypi/pydantic-settings@2.16.3",
       "scope": "required",
       "properties": [
         {
@@ -11394,10 +13065,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/pydantic@2.14.3",
+      "bom-ref": "pkg:pypi/pydantic@2.14.4",
       "name": "pydantic",
-      "version": "2.14.3",
-      "purl": "pkg:pypi/pydantic@2.14.3",
+      "version": "2.14.4",
+      "purl": "pkg:pypi/pydantic@2.14.4",
       "scope": "required",
       "properties": [
         {
@@ -11460,10 +13131,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/pytest-asyncio@1.4.1.post1",
+      "bom-ref": "pkg:pypi/pytest-asyncio@1.5.0",
       "name": "pytest-asyncio",
-      "version": "1.4.1.post1",
-      "purl": "pkg:pypi/pytest-asyncio@1.4.1.post1",
+      "version": "1.5.0",
+      "purl": "pkg:pypi/pytest-asyncio@1.5.0",
       "scope": "required",
       "properties": [
         {
@@ -11658,10 +13329,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/python-multipart@0.0.33",
+      "bom-ref": "pkg:pypi/python-multipart@0.0.34",
       "name": "python-multipart",
-      "version": "0.0.33",
-      "purl": "pkg:pypi/python-multipart@0.0.33",
+      "version": "0.0.34",
+      "purl": "pkg:pypi/python-multipart@0.0.34",
       "scope": "required",
       "properties": [
         {
@@ -11922,10 +13593,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/ruff@0.17.4",
+      "bom-ref": "pkg:pypi/ruff@0.17.6",
       "name": "ruff",
-      "version": "0.17.4",
-      "purl": "pkg:pypi/ruff@0.17.4",
+      "version": "0.17.6",
+      "purl": "pkg:pypi/ruff@0.17.6",
       "scope": "required",
       "properties": [
         {
@@ -12075,10 +13746,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/starlette@1.3.1",
+      "bom-ref": "pkg:pypi/starlette@1.10.0",
       "name": "starlette",
-      "version": "1.3.1",
-      "purl": "pkg:pypi/starlette@1.3.1",
+      "version": "1.10.0",
+      "purl": "pkg:pypi/starlette@1.10.0",
       "scope": "optional",
       "properties": [
         {
@@ -12207,10 +13878,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/types-pyyaml@6.0.12.20261113",
+      "bom-ref": "pkg:pypi/types-pyyaml@6.0.12.20261122",
       "name": "types-pyyaml",
-      "version": "6.0.12.20261113",
-      "purl": "pkg:pypi/types-pyyaml@6.0.12.20261113",
+      "version": "6.0.12.20261122",
+      "purl": "pkg:pypi/types-pyyaml@6.0.12.20261122",
       "scope": "required",
       "properties": [
         {
@@ -12295,10 +13966,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/types-setuptools@84.2.0.20261104",
+      "bom-ref": "pkg:pypi/types-setuptools@84.2.0.20261122",
       "name": "types-setuptools",
-      "version": "84.2.0.20261104",
-      "purl": "pkg:pypi/types-setuptools@84.2.0.20261104",
+      "version": "84.2.0.20261122",
+      "purl": "pkg:pypi/types-setuptools@84.2.0.20261122",
       "scope": "required",
       "properties": [
         {
@@ -12339,10 +14010,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/types-simplejson@4.2.0.20261104",
+      "bom-ref": "pkg:pypi/types-simplejson@4.3.0.20261112",
       "name": "types-simplejson",
-      "version": "4.2.0.20261104",
-      "purl": "pkg:pypi/types-simplejson@4.2.0.20261104",
+      "version": "4.3.0.20261112",
+      "purl": "pkg:pypi/types-simplejson@4.3.0.20261112",
       "scope": "required",
       "properties": [
         {
@@ -12735,7 +14406,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/immich-app/immich@b4b0f78a5955200a0cbb0c210abed17579f74695",
+      "ref": "pkg:github/immich-app/immich@a703878dd77033f004c065951ab13622e35190bf",
       "dependsOn": [
         "pkg:cargo/codecs",
         "pkg:cargo/jxl",
@@ -12748,6 +14419,7 @@
         "pkg:cargo/pic-scale",
         "pkg:cargo/quick_cache",
         "pkg:cargo/rav1d",
+        "pkg:cargo/rawler",
         "pkg:cargo/rayon",
         "pkg:cargo/rs-vips",
         "pkg:cargo/yuv",
@@ -12767,8 +14439,8 @@
         "pkg:npm/%40extism/js-pdk@1.0.1",
         "pkg:npm/%40extism/js-pdk@1.1.1",
         "pkg:npm/%40formatjs/icu-messageformat-parser@3.0.0",
-        "pkg:npm/%40futo-org/backups-orchestrator-api@1.18.1",
-        "pkg:npm/%40futo-org/backups-orchestrator-ui@1.18.1",
+        "pkg:npm/%40futo-org/backups-orchestrator-api@1.34.1",
+        "pkg:npm/%40futo-org/backups-orchestrator-ui@1.34.1",
         "pkg:npm/%40ianvs/prettier-plugin-sort-imports@4.7.1",
         "pkg:npm/%40immich/cli",
         "pkg:npm/%40immich/e2e-auth-server",
@@ -12799,7 +14471,7 @@
         "pkg:npm/%40nestjs/websockets@12.0.0",
         "pkg:npm/%40noble/hashes@2.2.0",
         "pkg:npm/%40oazapfts/runtime@1.0.2",
-        "pkg:npm/%40openapitools/openapi-generator-cli@2.42.2",
+        "pkg:npm/%40openapitools/openapi-generator-cli@2.43.0",
         "pkg:npm/%40opentelemetry/api@1.10.0",
         "pkg:npm/%40opentelemetry/context-async-hooks@3.0.0",
         "pkg:npm/%40opentelemetry/exporter-prometheus@0.301.0",
@@ -12827,14 +14499,14 @@
         "pkg:npm/%40sveltejs/adapter-static@4.0.0",
         "pkg:npm/%40sveltejs/enhanced-img@1.0.0",
         "pkg:npm/%40sveltejs/kit@3.0.0",
-        "pkg:npm/%40sveltejs/vite-plugin-svelte@7.3.1",
+        "pkg:npm/%40sveltejs/vite-plugin-svelte@7.3.2",
         "pkg:npm/%40swc/core@1.4.14",
         "pkg:npm/%40tailwindcss/vite@4.2.4",
         "pkg:npm/%40tanstack/svelte-query@6.3.2",
         "pkg:npm/%40types/archiver@8.0.0",
         "pkg:npm/%40types/async-lock@1.4.2",
         "pkg:npm/%40types/bcrypt@6.0.0",
-        "pkg:npm/%40types/body-parser@1.19.6",
+        "pkg:npm/%40types/body-parser@2.0.0",
         "pkg:npm/%40types/byte-size@8.1.0",
         "pkg:npm/%40types/chromecast-caf-sender@1.0.11",
         "pkg:npm/%40types/cli-progress@3.11.0",
@@ -12853,7 +14525,7 @@
         "pkg:npm/%40types/luxon@3.6.2",
         "pkg:npm/%40types/micromatch@4.0.9",
         "pkg:npm/%40types/multer@2.0.0",
-        "pkg:npm/%40types/node@26.6.6",
+        "pkg:npm/%40types/node@26.6.11",
         "pkg:npm/%40types/nodemailer@8.0.0",
         "pkg:npm/%40types/oidc-provider@9.0.0",
         "pkg:npm/%40types/pg@8.15.1",
@@ -12867,9 +14539,9 @@
         "pkg:npm/%40types/ua-parser-js@0.7.36",
         "pkg:npm/%40types/validator@13.15.2",
         "pkg:npm/%40typescript/native@7.0.2",
-        "pkg:npm/%40vitest/browser-playwright@5.1.1",
+        "pkg:npm/%40vitest/browser-playwright@5.1.2",
         "pkg:npm/%40vitest/coverage-v8@5.0.0",
-        "pkg:npm/%40zoom-image/core@0.43.0",
+        "pkg:npm/%40zoom-image/core@0.43.1",
         "pkg:npm/%40zoom-image/svelte@0.3.0",
         "pkg:npm/aaguids@0.0.74",
         "pkg:npm/archiver@8.0.0",
@@ -12982,7 +14654,7 @@
         "pkg:npm/svelte-jsoneditor@3.10.0",
         "pkg:npm/svelte-maplibre@2.0.0",
         "pkg:npm/svelte-persisted-store@0.12.0",
-        "pkg:npm/svelte@5.58.0",
+        "pkg:npm/svelte@5.59.2",
         "pkg:npm/tabbable@6.2.0",
         "pkg:npm/tailwind-merge@3.5.0",
         "pkg:npm/tailwind-variants@3.2.2",
@@ -12993,11 +14665,11 @@
         "pkg:npm/testcontainers@12.0.0",
         "pkg:npm/thumbhash@0.1.1",
         "pkg:npm/transformation-matrix@3.1.0",
-        "pkg:npm/tsc-alias@1.9.10",
+        "pkg:npm/tsc-alias@1.9.11",
         "pkg:npm/tsx@4.20.6",
         "pkg:npm/typescript-eslint@8.28.0",
         "pkg:npm/typescript-eslint@8.58.0",
-        "pkg:npm/typescript-eslint@8.73.0",
+        "pkg:npm/typescript-eslint@8.74.0",
         "pkg:npm/typescript@6.0.2",
         "pkg:npm/typescript@7.0.0",
         "pkg:npm/ua-parser-js@2.0.0",
@@ -13013,13 +14685,14 @@
         "pkg:npm/vitest-browser-svelte@3.1.0",
         "pkg:npm/vitest-fetch-mock@0.4.0",
         "pkg:npm/vitest@5.0.0",
+        "pkg:npm/wrangler@4.168.0",
         "pkg:npm/yaml@2.3.1",
         "pkg:npm/yaml@2.9.1",
         "pkg:npm/zod@4.6.7",
-        "pkg:pypi/fastapi@0.163.1",
+        "pkg:pypi/fastapi@0.165.0",
         "pkg:pypi/fastapi@0.95.2",
         "pkg:pypi/gunicorn@21.1.0",
-        "pkg:pypi/gunicorn@26.2.0",
+        "pkg:pypi/gunicorn@27.0.1",
         "pkg:pypi/httpx@0.24.1",
         "pkg:pypi/httpx@0.28.1",
         "pkg:pypi/huggingface-hub@1.0",
@@ -13031,7 +14704,7 @@
         "pkg:pypi/mypy@1.3.0",
         "pkg:pypi/mypy@2.4.1",
         "pkg:pypi/numpy@2.4.0",
-        "pkg:pypi/numpy@2.5.4",
+        "pkg:pypi/numpy@2.5.5",
         "pkg:pypi/nvidia-cublas-cu12@12.2.5.6",
         "pkg:pypi/nvidia-cuda-nvrtc-cu12@12.2.140",
         "pkg:pypi/nvidia-cuda-runtime-cu12@12.2.140",
@@ -13055,38 +14728,38 @@
         "pkg:pypi/pillow-jxl-plugin@1.3.8",
         "pkg:pypi/pillow@13",
         "pkg:pypi/pillow@13.0.0",
-        "pkg:pypi/pydantic-settings@2.16.2",
+        "pkg:pypi/pydantic-settings@2.16.3",
         "pkg:pypi/pydantic-settings@2.5.2",
         "pkg:pypi/pydantic@2.0.0",
-        "pkg:pypi/pydantic@2.14.3",
+        "pkg:pypi/pydantic@2.14.4",
         "pkg:pypi/pytest-asyncio@0.21.0",
-        "pkg:pypi/pytest-asyncio@1.4.1.post1",
+        "pkg:pypi/pytest-asyncio@1.5.0",
         "pkg:pypi/pytest-cov@4.1.0",
         "pkg:pypi/pytest-cov@7.1.0",
         "pkg:pypi/pytest-mock@3.11.1",
         "pkg:pypi/pytest-mock@3.17.0",
         "pkg:pypi/pytest@7.3.1",
         "pkg:pypi/pytest@9.2.0",
-        "pkg:pypi/python-multipart@0.0.33",
+        "pkg:pypi/python-multipart@0.0.34",
         "pkg:pypi/python-multipart@0.0.6",
         "pkg:pypi/rapidocr@3.1.0",
         "pkg:pypi/rapidocr@3.10.0",
         "pkg:pypi/rich@13.4.2",
         "pkg:pypi/rich@15.0.0",
         "pkg:pypi/ruff@0.0.272",
-        "pkg:pypi/ruff@0.17.4",
+        "pkg:pypi/ruff@0.17.6",
         "pkg:pypi/setuptools",
         "pkg:pypi/setuptools@80.9.0",
         "pkg:pypi/tokenizers@0.15.0",
         "pkg:pypi/tokenizers@0.23.3",
         "pkg:pypi/types-pyyaml@6.0.12.20241230",
-        "pkg:pypi/types-pyyaml@6.0.12.20261113",
+        "pkg:pypi/types-pyyaml@6.0.12.20261122",
         "pkg:pypi/types-requests@2.32.0.20250306",
         "pkg:pypi/types-requests@2.33.0.20261030",
         "pkg:pypi/types-setuptools@75.8.2.20250305",
-        "pkg:pypi/types-setuptools@84.2.0.20261104",
+        "pkg:pypi/types-setuptools@84.2.0.20261122",
         "pkg:pypi/types-simplejson@3.20.0.20250218",
-        "pkg:pypi/types-simplejson@4.2.0.20261104",
+        "pkg:pypi/types-simplejson@4.3.0.20261112",
         "pkg:pypi/types-ujson@5.10.0.20240515",
         "pkg:pypi/types-ujson@5.10.0.20250822",
         "pkg:pypi/uvicorn@0.22.0",
@@ -13096,7 +14769,27 @@
       ]
     },
     {
+      "ref": "pkg:cargo/addr2line@0.27.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/adler2@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/adler32@1.2.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/ahash@0.8.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/allocator-api2@0.2.22",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/android_system_properties@0.1.6",
       "dependsOn": []
     },
     {
@@ -13124,6 +14817,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/backtrace@0.3.77",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/bitflags@2.13.1",
       "dependsOn": []
     },
@@ -13132,7 +14829,23 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/bitstream-io@4.10.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/bumpalo@3.20.4",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/byte-slice-cast@1.2.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/bytemuck@1.25.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/byteorder-lite@0.1.0",
       "dependsOn": []
     },
     {
@@ -13160,6 +14873,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/chrono@0.4.45",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/codecs",
       "dependsOn": []
     },
@@ -13176,6 +14893,14 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/core-foundation-sys@0.8.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/crc32fast@1.5.6",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/crossbeam-deque@0.8.8",
       "dependsOn": []
     },
@@ -13188,11 +14913,27 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/crunchy@0.2.4",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/ctor-proc-macro@0.0.7",
       "dependsOn": []
     },
     {
       "ref": "pkg:cargo/ctor@0.6.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/dary_heap@0.3.9",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/dirs-sys@0.5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/dirs@6.0.0",
       "dependsOn": []
     },
     {
@@ -13205,6 +14946,10 @@
     },
     {
       "ref": "pkg:cargo/either@1.19.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/enumn@0.1.14",
       "dependsOn": []
     },
     {
@@ -13225,6 +14970,10 @@
     },
     {
       "ref": "pkg:cargo/find-msvc-tools@0.1.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/foldhash@0.2.0",
       "dependsOn": []
     },
     {
@@ -13268,7 +15017,23 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/gimli@0.34.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/glob@0.3.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/half@2.7.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/hashbrown@0.13.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/hashbrown@0.16.1",
       "dependsOn": []
     },
     {
@@ -13280,7 +15045,27 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/hex@0.4.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/iana-time-zone-haiku@0.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/iana-time-zone@0.1.65",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/image@0.25.10",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/indexmap@2.14.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/itertools@0.14.0",
       "dependsOn": []
     },
     {
@@ -13308,6 +15093,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/js-sys@0.3.107",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/jxl",
       "dependsOn": []
     },
@@ -13328,6 +15117,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/lazy_static@1.5.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/libc",
       "dependsOn": []
     },
@@ -13336,7 +15129,23 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/libflate@2.3.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/libflate_lz77@2.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/libloading@0.8.9",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/libloading@0.9.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/libredox@0.1.25",
       "dependsOn": []
     },
     {
@@ -13352,11 +15161,27 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/md5@0.8.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/memchr@2.8.3",
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/memmap2@0.9.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/miniz_oxide@0.9.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/moxcms",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/moxcms@0.8.1",
       "dependsOn": []
     },
     {
@@ -13369,6 +15194,14 @@
     },
     {
       "ref": "pkg:cargo/mp4parse@0.17.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/multiversion-macros@0.9.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/multiversion@0.9.2",
       "dependsOn": []
     },
     {
@@ -13424,11 +15257,19 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/no_std_io2@0.9.4",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/nohash-hasher@0.2.0",
       "dependsOn": []
     },
     {
       "ref": "pkg:cargo/num-bigint@0.4.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/num-complex@0.4.6",
       "dependsOn": []
     },
     {
@@ -13440,6 +15281,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/num-iter@0.1.46",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/num-rational@0.4.2",
       "dependsOn": []
     },
@@ -13448,7 +15293,27 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/num@0.4.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/num_enum@0.7.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/num_enum_derive@0.7.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/object@0.40.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/once_cell@1.21.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/option-ext@0.2.0",
       "dependsOn": []
     },
     {
@@ -13468,7 +15333,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/pic-scale@0.7.12",
+      "ref": "pkg:cargo/pic-scale@0.7.14",
       "dependsOn": []
     },
     {
@@ -13477,6 +15342,10 @@
     },
     {
       "ref": "pkg:cargo/pkg-config@0.3.34",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/proc-macro-crate@3.5.0",
       "dependsOn": []
     },
     {
@@ -13516,6 +15385,14 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/rawler",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/rawler@0.8.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/rayon",
       "dependsOn": []
     },
@@ -13532,11 +15409,23 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/redox_users@0.5.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/rle-decode-fast@1.0.3",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/rs-vips",
       "dependsOn": []
     },
     {
       "ref": "pkg:cargo/rs-vips@0.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/rustc-demangle@0.1.28",
       "dependsOn": []
     },
     {
@@ -13549,6 +15438,10 @@
     },
     {
       "ref": "pkg:cargo/rustix@1.1.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/rustversion@1.0.23",
       "dependsOn": []
     },
     {
@@ -13577,6 +15470,10 @@
     },
     {
       "ref": "pkg:cargo/serde_json@1.0.151",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/serde_spanned@0.6.9",
       "dependsOn": []
     },
     {
@@ -13640,7 +15537,15 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/toml@0.8.23",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/toml@0.9.12+spec-1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/toml_datetime@0.6.11",
       "dependsOn": []
     },
     {
@@ -13648,7 +15553,23 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/toml_datetime@1.1.3+spec-1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/toml_edit@0.22.27",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/toml_edit@0.25.15+spec-1.1.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/toml_parser@1.1.3+spec-1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/toml_write@0.1.2",
       "dependsOn": []
     },
     {
@@ -13664,6 +15585,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/uuid@1.29.3",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/version_check@0.9.5",
       "dependsOn": []
     },
@@ -13672,11 +15597,51 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/wasm-bindgen-macro-support@0.2.130",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/wasm-bindgen-macro@0.2.130",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/wasm-bindgen-shared@0.2.130",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/wasm-bindgen@0.2.130",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/weezl@0.1.12",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/winapi-util@0.1.11",
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/windows-core@0.62.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/windows-implement@0.60.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/windows-interface@0.59.3",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/windows-link@0.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/windows-result@0.4.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/windows-strings@0.5.1",
       "dependsOn": []
     },
     {
@@ -13696,7 +15661,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/yuv@0.8.20",
+      "ref": "pkg:cargo/yuv@0.8.21",
       "dependsOn": []
     },
     {
@@ -13717,6 +15682,14 @@
     },
     {
       "ref": "pkg:cargo/zmij@1.0.23",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/zune-core@0.5.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/zune-jpeg@0.5.15",
       "dependsOn": []
     },
     {
@@ -13784,11 +15757,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40futo-org/backups-orchestrator-api@1.18.1",
+      "ref": "pkg:npm/%40futo-org/backups-orchestrator-api@1.34.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40futo-org/backups-orchestrator-ui@1.18.1",
+      "ref": "pkg:npm/%40futo-org/backups-orchestrator-ui@1.34.1",
       "dependsOn": []
     },
     {
@@ -13912,7 +15885,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40openapitools/openapi-generator-cli@2.42.2",
+      "ref": "pkg:npm/%40openapitools/openapi-generator-cli@2.43.0",
       "dependsOn": []
     },
     {
@@ -14024,7 +15997,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40sveltejs/vite-plugin-svelte@7.3.1",
+      "ref": "pkg:npm/%40sveltejs/vite-plugin-svelte@7.3.2",
       "dependsOn": []
     },
     {
@@ -14052,7 +16025,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40types/body-parser@1.19.6",
+      "ref": "pkg:npm/%40types/body-parser@2.0.0",
       "dependsOn": []
     },
     {
@@ -14128,7 +16101,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40types/node@26.6.6",
+      "ref": "pkg:npm/%40types/node@26.6.11",
       "dependsOn": []
     },
     {
@@ -14184,7 +16157,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vitest/browser-playwright@5.1.1",
+      "ref": "pkg:npm/%40vitest/browser-playwright@5.1.2",
       "dependsOn": []
     },
     {
@@ -14192,7 +16165,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40zoom-image/core@0.43.0",
+      "ref": "pkg:npm/%40zoom-image/core@0.43.1",
       "dependsOn": []
     },
     {
@@ -14644,7 +16617,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/svelte@5.58.0",
+      "ref": "pkg:npm/svelte@5.59.2",
       "dependsOn": []
     },
     {
@@ -14688,7 +16661,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/tsc-alias@1.9.10",
+      "ref": "pkg:npm/tsc-alias@1.9.11",
       "dependsOn": []
     },
     {
@@ -14704,7 +16677,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/typescript-eslint@8.73.0",
+      "ref": "pkg:npm/typescript-eslint@8.74.0",
       "dependsOn": []
     },
     {
@@ -14765,6 +16738,10 @@
     },
     {
       "ref": "pkg:npm/vitest@5.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/wrangler@4.168.0",
       "dependsOn": []
     },
     {
@@ -14848,7 +16825,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/fastapi@0.163.1",
+      "ref": "pkg:pypi/fastapi@0.165.0",
       "dependsOn": []
     },
     {
@@ -14896,7 +16873,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/gunicorn@26.2.0",
+      "ref": "pkg:pypi/gunicorn@27.0.1",
       "dependsOn": []
     },
     {
@@ -15008,7 +16985,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/numpy@2.5.4",
+      "ref": "pkg:pypi/numpy@2.5.5",
       "dependsOn": []
     },
     {
@@ -15092,7 +17069,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/opentelemetry-api@1.45.1",
+      "ref": "pkg:pypi/opentelemetry-api@1.45.2",
       "dependsOn": []
     },
     {
@@ -15152,11 +17129,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/pydantic-core@2.50.4",
+      "ref": "pkg:pypi/pydantic-core@2.50.5",
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/pydantic-settings@2.16.2",
+      "ref": "pkg:pypi/pydantic-settings@2.16.3",
       "dependsOn": []
     },
     {
@@ -15168,7 +17145,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/pydantic@2.14.3",
+      "ref": "pkg:pypi/pydantic@2.14.4",
       "dependsOn": []
     },
     {
@@ -15180,7 +17157,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/pytest-asyncio@1.4.1.post1",
+      "ref": "pkg:pypi/pytest-asyncio@1.5.0",
       "dependsOn": []
     },
     {
@@ -15216,7 +17193,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/python-multipart@0.0.33",
+      "ref": "pkg:pypi/python-multipart@0.0.34",
       "dependsOn": []
     },
     {
@@ -15264,7 +17241,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/ruff@0.17.4",
+      "ref": "pkg:pypi/ruff@0.17.6",
       "dependsOn": []
     },
     {
@@ -15292,7 +17269,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/starlette@1.3.1",
+      "ref": "pkg:pypi/starlette@1.10.0",
       "dependsOn": []
     },
     {
@@ -15316,7 +17293,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/types-pyyaml@6.0.12.20261113",
+      "ref": "pkg:pypi/types-pyyaml@6.0.12.20261122",
       "dependsOn": []
     },
     {
@@ -15332,7 +17309,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/types-setuptools@84.2.0.20261104",
+      "ref": "pkg:pypi/types-setuptools@84.2.0.20261122",
       "dependsOn": []
     },
     {
@@ -15340,7 +17317,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/types-simplejson@4.2.0.20261104",
+      "ref": "pkg:pypi/types-simplejson@4.3.0.20261112",
       "dependsOn": []
     },
     {
@@ -15413,6 +17390,39 @@
     }
   ],
   "vulnerabilities": [
+    {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-22wc-j8c9-7gxg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
     {
       "id": "GHSA-27r3-jxmh-p828",
       "source": {
@@ -15569,6 +17579,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-386w-3w6q-9c53",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-386w-3w6q-9c53"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
         }
       ]
     },
@@ -15936,6 +17979,39 @@
       ]
     },
     {
+      "id": "GHSA-57mc-wxv7-332q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-57mc-wxv7-332q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-587h-7wmj-h5pm",
       "source": {
         "name": "OSV",
@@ -16064,6 +18140,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "machine-learning/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5qxg-3g64-7g62"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
         }
       ]
     },
@@ -16227,6 +18336,39 @@
       ]
     },
     {
+      "id": "GHSA-69rv-9gxw-r2jh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-69rv-9gxw-r2jh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-6cf5-gc4q-fm3x",
       "source": {
         "name": "OSV",
@@ -16289,6 +18431,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "docs/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6hxh-7x44-pwfg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
         }
       ]
     },
@@ -16392,6 +18567,39 @@
       ]
     },
     {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6w8w-m5rc-xhvp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-724g-mxrg-4qvm",
       "source": {
         "name": "OSV",
@@ -16491,6 +18699,39 @@
       ]
     },
     {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7mx6-8qvh-pvc4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-7rx3-28cr-v5wh",
       "source": {
         "name": "OSV",
@@ -16586,6 +18827,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8f2v-28m2-26xx"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8gxc-gmm5-cjc4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
         }
       ]
     },
@@ -16881,6 +19188,72 @@
       ]
     },
     {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c7vg-7rqj-fjhq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-cx2x-xp53-fq3w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-cx63-2mw6-8hw5",
       "source": {
         "name": "OSV",
@@ -16904,6 +19277,138 @@
         {
           "name": "atruss:manifest_file",
           "value": "machine-learning/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f37p-fqrx-f498"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f65c-c2qh-wf3m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fff3-xpx8-wvvv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fmp2-7mgr-gp5h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
         }
       ]
     },
@@ -17139,6 +19644,72 @@
       ]
     },
     {
+      "id": "GHSA-gqj6-5294-r46r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gqj6-5294-r46r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gvhc-qmqx-22pq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gvhc-qmqx-22pq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-h35f-9h28-mq5c",
       "source": {
         "name": "OSV",
@@ -17182,6 +19753,39 @@
           "versions": [
             {
               "version": "80.9.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-h4mc-mqxc-5vrm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
               "status": "affected"
             }
           ]
@@ -17265,6 +19869,39 @@
       ]
     },
     {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hjx8-83j4-9x3q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-hx9q-6w63-j58v",
       "source": {
         "name": "OSV",
@@ -17294,6 +19931,105 @@
         {
           "name": "atruss:manifest_file",
           "value": "machine-learning/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-j77v-qg7h-37qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jcf5-mpj4-xfg8",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jcf5-mpj4-xfg8"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jcqr-c9r9-vgjh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
         }
       ]
     },
@@ -17364,6 +20100,39 @@
       ]
     },
     {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jw9g-h6rh-jp8v"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-m943-m63m-w62w",
       "source": {
         "name": "OSV",
@@ -17426,39 +20195,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "web/package.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-mf5v-w3w3-f6cg",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-mf5v-w3w3-f6cg"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:pypi/opentelemetry-api@1.45.1",
-          "versions": [
-            {
-              "version": "1.45.1",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "machine-learning/uv.lock"
         }
       ]
     },
@@ -17760,6 +20496,39 @@
       ]
     },
     {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q5j8-xrw5-8mhf"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-q7qp-rjg7-q26m",
       "source": {
         "name": "OSV",
@@ -17789,6 +20558,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qg3h-xpfc-449f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qhq2-c99f-cqjv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
         }
       ]
     },
@@ -18441,6 +21276,39 @@
       ]
     },
     {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v72p-9mx4-gh3c"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-v9pg-7xvm-68hf",
       "source": {
         "name": "OSV",
@@ -18536,6 +21404,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "machine-learning/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-vggp-mrgc-7g8j"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
         }
       ]
     },
@@ -18734,6 +21635,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "server/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-x3f4-g3q6-f985"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@4.2.1",
+          "versions": [
+            {
+              "version": "4.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "machine-learning/uv.lock"
         }
       ]
     },
@@ -19828,6 +22762,39 @@
           "versions": [
             {
               "version": "1.1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0543"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/chrono@0.4.45",
+          "versions": [
+            {
+              "version": "0.4.45",
               "status": "affected"
             }
           ]

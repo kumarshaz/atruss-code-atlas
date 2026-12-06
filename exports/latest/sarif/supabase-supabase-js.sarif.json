@@ -399,6 +399,22 @@
               }
             },
             {
+              "id": "GHSA-37g9-w4hg-h9qr",
+              "name": "VULNERABILITY_GHSA-37g9-w4hg-h9qr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-37g9-w4hg-h9qr affecting ws."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-39w2-rjm5-chcv",
               "name": "VULNERABILITY_GHSA-39w2-rjm5-chcv",
               "shortDescription": {
@@ -1519,6 +1535,38 @@
               }
             },
             {
+              "id": "GHSA-c6wh-w8c3-cv3g",
+              "name": "VULNERABILITY_GHSA-c6wh-w8c3-cv3g",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-c6wh-w8c3-cv3g affecting glob."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-c859-jr93-m5j4",
+              "name": "VULNERABILITY_GHSA-c859-jr93-m5j4",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-c859-jr93-m5j4 affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-cjq9-62q9-8jv4",
               "name": "VULNERABILITY_GHSA-cjq9-62q9-8jv4",
               "shortDescription": {
@@ -1839,6 +1887,22 @@
               }
             },
             {
+              "id": "GHSA-ghv9-86vm-4v8m",
+              "name": "VULNERABILITY_GHSA-ghv9-86vm-4v8m",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-ghv9-86vm-4v8m affecting cross-spawn."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-gp8f-8m3g-qvj9",
               "name": "VULNERABILITY_GHSA-gp8f-8m3g-qvj9",
               "shortDescription": {
@@ -2147,6 +2211,22 @@
               "name": "VULNERABILITY_GHSA-m34x-wgrh-g897",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-m34x-wgrh-g897 affecting next."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-m6qr-m48x-3xhh",
+              "name": "VULNERABILITY_GHSA-m6qr-m48x-3xhh",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-m6qr-m48x-3xhh affecting cross-spawn."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -3107,6 +3187,22 @@
               "name": "VULNERABILITY_GHSA-w37m-7fhw-fmv9",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-w37m-7fhw-fmv9 affecting next."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-w3gc-668g-rf8f",
+              "name": "VULNERABILITY_GHSA-w3gc-668g-rf8f",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-w3gc-668g-rf8f affecting cross-spawn."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -5520,7 +5616,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (84.44) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (84.42) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -6171,6 +6267,32 @@
           "ruleId": "ATRUSS-ARCH-004",
           "level": "error",
           "message": {
+            "text": "Circular dependency detected between architectural components. (CLIENT_INFO_HEADER -> SIGN_OUT_SCOPES -> WebAuthnAbortService -> GoTrueClient -> CLIENT_INFO_HEADER)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/supabase-js/src/lib/constants.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-js"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-004",
+          "level": "error",
+          "message": {
             "text": "Circular dependency detected between architectural components. (DEFAULT_AUTH_OPTIONS -> SIGN_OUT_SCOPES -> WebAuthnAbortService -> GoTrueClient -> DEFAULT_AUTH_OPTIONS)"
           },
           "locations": [
@@ -6366,6 +6488,32 @@
                 "region": {
                   "startLine": 44,
                   "endLine": 44
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-js"
+          }
+        },
+        {
+          "ruleId": "GHSA-37g9-w4hg-h9qr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-37g9-w4hg-h9qr] ws 8.18.0: Vulnerable package ws"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/supabase-js/test/integration/expo/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "endLine": 52
                 }
               }
             }
@@ -9965,6 +10113,84 @@
           }
         },
         {
+          "ruleId": "GHSA-ghv9-86vm-4v8m",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-ghv9-86vm-4v8m] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4533,
+                  "endLine": 4533
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-js"
+          }
+        },
+        {
+          "ruleId": "GHSA-m6qr-m48x-3xhh",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-m6qr-m48x-3xhh] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4533,
+                  "endLine": 4533
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-js"
+          }
+        },
+        {
+          "ruleId": "GHSA-w3gc-668g-rf8f",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-w3gc-668g-rf8f] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4533,
+                  "endLine": 4533
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-js"
+          }
+        },
+        {
           "ruleId": "GHSA-g7r4-m6w7-qqqr",
           "level": "warning",
           "message": {
@@ -10474,6 +10700,58 @@
                 "region": {
                   "startLine": 5334,
                   "endLine": 5334
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-js"
+          }
+        },
+        {
+          "ruleId": "GHSA-c6wh-w8c3-cv3g",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c6wh-w8c3-cv3g] glob 10.5.0: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5334,
+                  "endLine": 5334
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-js"
+          }
+        },
+        {
+          "ruleId": "GHSA-c6wh-w8c3-cv3g",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c6wh-w8c3-cv3g] glob 7.2.3: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5339,
+                  "endLine": 5339
                 }
               }
             }
@@ -11213,6 +11491,32 @@
           }
         },
         {
+          "ruleId": "GHSA-c859-jr93-m5j4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c859-jr93-m5j4] minimatch 10.2.5: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6427,
+                  "endLine": 6427
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-js"
+          }
+        },
+        {
           "ruleId": "GHSA-g3hv-75wg-m249",
           "level": "warning",
           "message": {
@@ -11228,6 +11532,32 @@
                 "region": {
                   "startLine": 6427,
                   "endLine": 6427
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-js"
+          }
+        },
+        {
+          "ruleId": "GHSA-c859-jr93-m5j4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c859-jr93-m5j4] minimatch 9.0.9: Vulnerable package minimatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6438,
+                  "endLine": 6438
                 }
               }
             }
@@ -12034,6 +12364,32 @@
                 "region": {
                   "startLine": 8025,
                   "endLine": 8025
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-js"
+          }
+        },
+        {
+          "ruleId": "GHSA-37g9-w4hg-h9qr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-37g9-w4hg-h9qr] ws 8.20.0: Vulnerable package ws"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8178,
+                  "endLine": 8178
                 }
               }
             }

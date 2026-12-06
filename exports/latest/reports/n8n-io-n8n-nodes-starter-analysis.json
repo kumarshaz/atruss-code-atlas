@@ -735,10 +735,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 65.44,
+    "overall_score": 65.43,
     "overall_grade": "D",
-    "technical_debt_score": 34.56,
-    "remediation_hours": 101.76,
+    "technical_debt_score": 34.57,
+    "remediation_hours": 106.77,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -752,7 +752,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=71, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=76, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -770,10 +770,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.29,
+        "score": 98.22,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=702, outdated=0, vulnerable=24, has_lockfile=True"
+        "details": "dependencies=702, outdated=0, vulnerable=25, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4291,7 +4291,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "crypt",
@@ -5686,7 +5690,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g"
       ]
     },
     {
@@ -7053,6 +7058,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -10258,6 +10264,45 @@
       "line": 3805
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4366
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4366
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 4366
+    },
+    {
       "id": "GHSA-3jxr-9vmj-r5cp",
       "package": "brace-expansion",
       "purl": "pkg:npm/brace-expansion@1.1.12",
@@ -10451,6 +10496,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 5754
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@11.1.0",
+      "installed_version": "11.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 5754
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.4",
+      "installed_version": "10.2.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 7043
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -10939,21 +11010,21 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "f0b38cae-1cd7-457b-a61e-e34e0b7cf36d",
+      "source": "36c937cc-d97b-4495-bd89-19849fa8aa3c",
       "source_type": "code_module",
       "target": "ci-cla-check.yml#cla-check",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "f0b38cae-1cd7-457b-a61e-e34e0b7cf36d",
+      "source": "36c937cc-d97b-4495-bd89-19849fa8aa3c",
       "source_type": "code_module",
       "target": "ci.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "f0b38cae-1cd7-457b-a61e-e34e0b7cf36d",
+      "source": "36c937cc-d97b-4495-bd89-19849fa8aa3c",
       "source_type": "code_module",
       "target": "publish.yml#publish",
       "target_type": "ci_job",

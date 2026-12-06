@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "mcp",
-  "sha": "47dd4eb86ecbcfd3319e65d47bb5484701c70937",
-  "analyzed_at": "2026-11-29T16:13:07Z",
+  "sha": "627ee4968208b9ee8c4f3b23292b09e2c463d036",
+  "analyzed_at": "2026-12-06T16:10:32Z",
   "workflows": [
     {
       "id": "auto-approve-management-api-types.yml",
@@ -267,29 +267,44 @@
           "runner": "ubuntu-latest",
           "steps_count": 15,
           "needs": []
+        },
+        {
+          "id": "published",
+          "name": "published",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "release-please"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "published": 0.0,
           "release-please": 0.0
         },
         "pagerank": {
-          "release-please": 1.0
+          "published": 0.649123,
+          "release-please": 0.350877
         },
         "downstream_impact": {
-          "release-please": []
+          "published": [],
+          "release-please": [
+            "published"
+          ]
         },
         "critical_nodes": [
+          "published",
           "release-please"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       },
       "anti_patterns": [
         {
@@ -300,7 +315,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 28,
-          "end_line": 216,
+          "end_line": 219,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'published' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 223,
+          "end_line": 232,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -310,9 +336,20 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 105,
-          "end_line": 105,
+          "start_line": 108,
+          "end_line": 108,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-003",
+          "type": "NO_ARTIFACT_HANDOFF",
+          "severity": "MEDIUM",
+          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 28,
+          "end_line": 219,
+          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -322,7 +359,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 28,
-          "end_line": 216,
+          "end_line": 219,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'published' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yml",
+          "start_line": 223,
+          "end_line": 232,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

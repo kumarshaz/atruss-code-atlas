@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-java
 # Repository Architecture Analysis: langfuse/langfuse-java
 
 ## Metadata
-- **SHA**: `6226206f2d92901157595acff3057459f753c682`
+- **SHA**: `58ecf1ce4efe564722a054b070876e5e38d4c560`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for langfuse/langfuse-java
 
 ## Context
 - **Repository**: `langfuse/langfuse-java`
-- **SHA**: `6226206f2d92901157595acff3057459f753c682`
+- **SHA**: `58ecf1ce4efe564722a054b070876e5e38d4c560`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -119,21 +119,21 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_9243f6f7_c4c9_48f0_884a_4d06b882ae23["9243f6f7-c4c9-48f0-884a-4d06b882ae23"]:::atlasCategory
+        mod_7a3aa3fa_52c1_4ed5_9c9c_360a45e3ac40["7a3aa3fa-52c1-4ed5-9c9c-360a45e3ac40"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_yml_build["build.yml#build"]:::atlasJob
         job_deploy_yml_publish["deploy.yml#publish"]:::atlasJob
         job_zizmor_yml_zizmor["zizmor.yml#zizmor"]:::atlasJob
     end
-    mod_9243f6f7_c4c9_48f0_884a_4d06b882ae23 -->|BUILT_BY| job_build_yml_build
-    mod_9243f6f7_c4c9_48f0_884a_4d06b882ae23 -->|BUILT_BY| job_zizmor_yml_zizmor
-    mod_9243f6f7_c4c9_48f0_884a_4d06b882ae23 -->|DEPLOYED_BY| job_deploy_yml_publish
+    mod_7a3aa3fa_52c1_4ed5_9c9c_360a45e3ac40 -->|BUILT_BY| job_build_yml_build
+    mod_7a3aa3fa_52c1_4ed5_9c9c_360a45e3ac40 -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_7a3aa3fa_52c1_4ed5_9c9c_360a45e3ac40 -->|DEPLOYED_BY| job_deploy_yml_publish
 ```
 
-- `9243f6f7-c4c9-48f0-884a-4d06b882ae23` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
-- `9243f6f7-c4c9-48f0-884a-4d06b882ae23` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
-- `9243f6f7-c4c9-48f0-884a-4d06b882ae23` (code_module) --[DEPLOYED_BY]--> `deploy.yml#publish` (ci_job)
+- `7a3aa3fa-52c1-4ed5-9c9c-360a45e3ac40` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `7a3aa3fa-52c1-4ed5-9c9c-360a45e3ac40` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `7a3aa3fa-52c1-4ed5-9c9c-360a45e3ac40` (code_module) --[DEPLOYED_BY]--> `deploy.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -1,19 +1,19 @@
 {
   "repository": "getsentry/sentry-dotnet",
-  "sha": "a00b02587b41a5145f0a7523ce8ab1b6174a2d80",
+  "sha": "b30a1993ee33cdb70eca6f6fd60eac03bd6325c5",
   "ecosystem": ".NET",
   "metrics": {
-    "files_analyzed": 1406,
-    "loc": 164497,
-    "sloc": 120201,
+    "files_analyzed": 1420,
+    "loc": 166304,
+    "sloc": 121465,
     "component_count": 157,
-    "avg_cyclomatic_complexity": 1.62,
-    "max_cyclomatic_complexity": 52,
+    "avg_cyclomatic_complexity": 1.63,
+    "max_cyclomatic_complexity": 53,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.66,
     "max_cognitive_complexity": 41,
-    "duplication_pct": 88.77,
-    "dead_code_count": 511,
+    "duplication_pct": 88.79,
+    "dead_code_count": 516,
     "dead_code_symbols": [
       {
         "name": "Constants",
@@ -128,62 +128,62 @@
       {
         "name": "FilterExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 145
+        "line": 143
       },
       {
         "name": "MergeInterface",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 157
+        "line": 155
       },
       {
         "name": "RemoveEnum",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 210
+        "line": 208
       },
       {
         "name": "RemoveDelegate",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 217
+        "line": 215
       },
       {
         "name": "VerifyModel",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 360
+        "line": 349
       },
       {
         "name": "RenameBaseType",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 381
+        "line": 370
       },
       {
         "name": "RenameInterface",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 392
+        "line": 381
       },
       {
         "name": "RenameProtocol",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 403
+        "line": 392
       },
       {
         "name": "RenameProperty",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 456
+        "line": 445
       },
       {
         "name": "SyntaxNodeExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 498
+        "line": 487
       },
       {
         "name": "AttributeListExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 573
+        "line": 562
       },
       {
         "name": "WildcardExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 586
+        "line": 575
       },
       {
         "name": "AndroidAssemblyReader",
@@ -317,7 +317,7 @@
       },
       {
         "file": "test/Sentry.Tests/HubTests.cs",
-        "loc": 3180,
+        "loc": 3176,
         "cyclomatic": 56,
         "cognitive": 77
       },
@@ -328,16 +328,16 @@
         "cognitive": 76
       },
       {
+        "file": "src/Sentry.Hangfire/SentryServerFilter.cs",
+        "loc": 389,
+        "cyclomatic": 67,
+        "cognitive": 63
+      },
+      {
         "file": "src/Sentry/Scope.cs",
         "loc": 876,
         "cyclomatic": 70,
         "cognitive": 61
-      },
-      {
-        "file": "src/Sentry.Hangfire/SentryServerFilter.cs",
-        "loc": 349,
-        "cyclomatic": 62,
-        "cognitive": 59
       },
       {
         "file": "src/Sentry/Protocol/Envelopes/Envelope.cs",
@@ -371,7 +371,7 @@
       },
       {
         "file": "src/Sentry/Internal/MainSentryEventProcessor.cs",
-        "loc": 224,
+        "loc": 226,
         "cyclomatic": 32,
         "cognitive": 45
       },
@@ -395,7 +395,7 @@
       },
       {
         "file": "scripts/patch-cocoa-bindings.cs",
-        "loc": 620,
+        "loc": 609,
         "cyclomatic": 41,
         "cognitive": 41
       },
@@ -920,7 +920,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 849,
+    "test_file_count": 854,
     "framework": "ASP.NET Core",
     "fitness_passed": false,
     "fitness_violation_count": 5
@@ -1405,7 +1405,7 @@
             {
               "name": "Integration test",
               "if": "matrix.rid == 'linux-arm64' || matrix.rid == 'macos'",
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@81aaeda66dce00e85113047badc5581f5a8f5540",
               "env": {
                 "SKIP_MAUI_TESTS": "${{ runner.os == 'macOS' && !startsWith(github.ref_name, 'release/') }}",
                 "ContainerBaseImage": "${{ env.CONTAINER_BASE_IMAGE_GLIBC }}"
@@ -1417,7 +1417,7 @@
             {
               "name": "Integration test (musl)",
               "if": "matrix.rid == 'linux-musl-x64' || matrix.rid == 'linux-musl-arm64'",
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@81aaeda66dce00e85113047badc5581f5a8f5540",
               "env": {
                 "ContainerBaseImage": "${{ env.CONTAINER_BASE_IMAGE_MUSL }}"
               },
@@ -1447,7 +1447,7 @@
             {
               "name": "Test AOT on an unsupported runtime",
               "if": "matrix.rid == 'linux-arm64' || matrix.rid == 'win-x64'",
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@81aaeda66dce00e85113047badc5581f5a8f5540",
               "env": {
                 "RuntimeIdentifier": "${{ matrix.rid == 'linux-arm64' && 'linux-arm' || 'win-x86' }}",
                 "ContainerBaseImage": "${{ env.CONTAINER_BASE_IMAGE_GLIBC }}"
@@ -1542,7 +1542,7 @@
             },
             {
               "name": "Integration test",
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@81aaeda66dce00e85113047badc5581f5a8f5540",
               "env": {
                 "ContainerBaseImage": "${{ env.CONTAINER_BASE_IMAGE_GLIBC }}"
               },
@@ -1600,7 +1600,7 @@
             },
             {
               "name": "Test MSBuild",
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@81aaeda66dce00e85113047badc5581f5a8f5540",
               "with": {
                 "path": "integration-test/msbuild.Tests.ps1"
               }
@@ -2139,7 +2139,7 @@
       "jobs": {
         "changelog-preview": {
           "if": false,
-          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@0da9309228741a4c300d3c87ed7dcafa8f703525",
+          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@8a44f9201773f8c162ba046c9ac1b068de2a5386",
           "secrets": "inherit"
         }
       },
@@ -2228,7 +2228,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "languages": "csharp"
               }
@@ -2243,7 +2243,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "category": "/language:csharp"
               }
@@ -2325,7 +2325,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "getsentry/github-workflows/danger@36529d71129a14967bea1fb81bcaf2a5943cf877"
+              "uses": "getsentry/github-workflows/danger@81aaeda66dce00e85113047badc5581f5a8f5540"
             }
           ]
         }
@@ -2911,7 +2911,7 @@
               "id": "first-integration-test-run",
               "continue-on-error": true,
               "timeout-minutes": 40,
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@81aaeda66dce00e85113047badc5581f5a8f5540",
               "with": {
                 "path": "integration-test/ios.Tests.ps1"
               }
@@ -2920,7 +2920,7 @@
               "name": "Retry Integration Tests (if previous failed to run)",
               "if": "steps.first-integration-test-run.outcome == 'failure'",
               "timeout-minutes": 40,
-              "uses": "getsentry/github-workflows/sentry-cli/integration-test@36529d71129a14967bea1fb81bcaf2a5943cf877",
+              "uses": "getsentry/github-workflows/sentry-cli/integration-test@81aaeda66dce00e85113047badc5581f5a8f5540",
               "with": {
                 "path": "integration-test/ios.Tests.ps1"
               }
@@ -3665,7 +3665,7 @@
             {
               "name": "Get auth token",
               "id": "token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ vars.SENTRY_RELEASE_BOT_CLIENT_ID }}",
                 "private-key": "${{ secrets.SENTRY_RELEASE_BOT_PRIVATE_KEY }}"
@@ -3804,7 +3804,7 @@
           },
           "steps": [
             {
-              "uses": "getsentry/github-workflows/updater@36529d71129a14967bea1fb81bcaf2a5943cf877",
+              "uses": "getsentry/github-workflows/updater@81aaeda66dce00e85113047badc5581f5a8f5540",
               "with": {
                 "name": "${{ matrix.name }}",
                 "path": "${{ matrix.path }}",
@@ -5857,17 +5857,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 30.88,
+    "overall_score": 30.87,
     "overall_grade": "F",
-    "technical_debt_score": 69.12,
-    "remediation_hours": 257.28,
+    "technical_debt_score": 69.13,
+    "remediation_hours": 258.54,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.62, max_cc=52, duplication=88.77%, dead_code=511"
+        "details": "avg_cc=1.63, max_cc=53, duplication=88.79%, dead_code=516"
       },
       "security": {
         "name": "Security",
@@ -5892,10 +5892,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 82.86,
+        "score": 82.83,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=257, outdated=0, vulnerable=11, has_lockfile=False"
+        "details": "dependencies=253, outdated=0, vulnerable=11, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -6056,7 +6056,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Microsoft.AspNetCore.Components.WebAssembly@11.0.0",
       "manifest_file": "samples/Sentry.Samples.AspNetCore.Blazor.Wasm/Sentry.Samples.AspNetCore.Blazor.Wasm.csproj",
-      "line": 21,
+      "line": 22,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -6064,12 +6064,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "Microsoft.AspNetCore.Components.WebAssembly.DevServer",
+      "name": "Microsoft.AspNetCore.Components.Gateway",
       "version": "11.0.0",
       "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.AspNetCore.Components.WebAssembly.DevServer@11.0.0",
+      "purl": "pkg:nuget/Microsoft.AspNetCore.Components.Gateway@11.0.0",
       "manifest_file": "samples/Sentry.Samples.AspNetCore.Blazor.Wasm/Sentry.Samples.AspNetCore.Blazor.Wasm.csproj",
-      "line": 22,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7096,7 +7096,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Lifecycle.Process@2.11.0.1",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 75,
+      "line": 72,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7109,7 +7109,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Lifecycle.Common.Java8@2.11.0.1",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 76,
+      "line": 73,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7122,7 +7122,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.AndroidX.Core@1.17.0",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 77,
+      "line": 74,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7135,7 +7135,7 @@
       "ecosystem": "NuGet",
       "purl": "pkg:nuget/Xamarin.Kotlin.StdLib.Jdk8@2.2.20",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 79,
+      "line": 76,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7188,58 +7188,6 @@
       "purl": "pkg:nuget/Xamarin.Kotlin.StdLib.Jdk8@2.2.20",
       "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
       "line": 91,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "Xamarin.AndroidX.Lifecycle.Process",
-      "version": "2.8.7.2",
-      "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Xamarin.AndroidX.Lifecycle.Process@2.8.7.2",
-      "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 98,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "Xamarin.AndroidX.Lifecycle.Common.Java8",
-      "version": "2.8.7.2",
-      "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Xamarin.AndroidX.Lifecycle.Common.Java8@2.8.7.2",
-      "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 99,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "Xamarin.AndroidX.Core",
-      "version": "1.15.0.2",
-      "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Xamarin.AndroidX.Core@1.15.0.2",
-      "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 101,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "Xamarin.Kotlin.StdLib.Jdk8",
-      "version": "2.0.0",
-      "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Xamarin.Kotlin.StdLib.Jdk8@2.0.0",
-      "manifest_file": "src/Sentry.Bindings.Android/Sentry.Bindings.Android.csproj",
-      "line": 103,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -9395,7 +9343,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (88.77) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (88.79) exceeds policy threshold (15.0).",
       "source_component": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -9421,7 +9369,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (52.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (53.0) exceeds policy threshold (20.0).",
       "source_component": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",

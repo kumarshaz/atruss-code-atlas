@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "forms",
-  "sha": "07b94189848b5e28e66b18422a625c078752fe40",
-  "analyzed_at": "2026-11-29T16:13:09Z",
+  "sha": "11e5a2f7e26e69655819ad6ad3b14b3c8a61e82f",
+  "analyzed_at": "2026-12-06T16:10:33Z",
   "workflows": [
     {
       "id": "ai-policy.yml",
@@ -15,7 +15,7 @@
         {
           "id": "check-ai-trailers",
           "name": "check-ai-trailers",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 8,
           "needs": []
         }
@@ -89,7 +89,7 @@
         {
           "id": "build_and_publish",
           "name": "build_and_publish",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 24,
           "needs": []
         }
@@ -179,13 +179,13 @@
       "path": ".github/workflows/dependabot-approve-merge.yml",
       "name": "Auto approve Dependabot PRs",
       "triggers": [
-        "pull_request_target"
+        "pull_request"
       ],
       "jobs": [
         {
           "id": "auto-approve-merge",
           "name": "auto-approve-merge",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 6,
           "needs": []
         }
@@ -237,7 +237,7 @@
         {
           "id": "commit-message-check",
           "name": "Block fixup and squash commits",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": []
         }
@@ -289,14 +289,14 @@
         {
           "id": "changes",
           "name": "changes",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": []
         },
         {
           "id": "lint",
           "name": "NPM lint",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 6,
           "needs": [
             "changes"
@@ -305,7 +305,7 @@
         {
           "id": "summary",
           "name": "eslint",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes",
@@ -406,7 +406,7 @@
         {
           "id": "xml-linters",
           "name": "info.xml lint",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 3,
           "needs": []
         }
@@ -458,7 +458,7 @@
         {
           "id": "lint",
           "name": "php-cs",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 6,
           "needs": []
         }
@@ -510,14 +510,14 @@
         {
           "id": "matrix",
           "name": "matrix",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 2,
           "needs": []
         },
         {
           "id": "php-lint",
           "name": "php-lint",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 3,
           "needs": [
             "matrix"
@@ -526,7 +526,7 @@
         {
           "id": "summary",
           "name": "php-lint-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "php-lint"
@@ -626,7 +626,7 @@
         {
           "id": "lint",
           "name": "stylelint",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 6,
           "needs": []
         }
@@ -690,14 +690,14 @@
         {
           "id": "changes",
           "name": "changes",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": []
         },
         {
           "id": "test",
           "name": "test",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 8,
           "needs": [
             "changes"
@@ -706,7 +706,7 @@
         {
           "id": "summary",
           "name": "test-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes",
@@ -807,7 +807,7 @@
         {
           "id": "openapi",
           "name": "openapi",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 12,
           "needs": []
         }
@@ -870,14 +870,14 @@
         {
           "id": "changes-and-matrix",
           "name": "changes-and-matrix",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 3,
           "needs": []
         },
         {
           "id": "phpunit-mariadb",
           "name": "MariaDB ${{ matrix.mariadb-versions }} PHP ${{ matrix.php-versions }} Nextcloud ${{ matrix.server-versions }}",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 17,
           "needs": [
             "changes-and-matrix"
@@ -886,7 +886,7 @@
         {
           "id": "summary",
           "name": "phpunit-mariadb-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes-and-matrix",
@@ -987,14 +987,14 @@
         {
           "id": "changes-and-matrix",
           "name": "changes-and-matrix",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 3,
           "needs": []
         },
         {
           "id": "phpunit-mysql",
           "name": "MySQL ${{ matrix.mysql-versions }} PHP ${{ matrix.php-versions }} Nextcloud ${{ matrix.server-versions }}",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 17,
           "needs": [
             "changes-and-matrix"
@@ -1003,7 +1003,7 @@
         {
           "id": "summary",
           "name": "phpunit-mysql-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes-and-matrix",
@@ -1104,14 +1104,14 @@
         {
           "id": "changes-and-matrix",
           "name": "changes-and-matrix",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 3,
           "needs": []
         },
         {
           "id": "phpunit-oci",
           "name": "OCI ${{ matrix.oci-versions }} PHP ${{ matrix.php-versions }} Nextcloud ${{ matrix.server-versions }}",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 16,
           "needs": [
             "changes-and-matrix"
@@ -1120,7 +1120,7 @@
         {
           "id": "summary",
           "name": "phpunit-oci-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes-and-matrix",
@@ -1221,14 +1221,14 @@
         {
           "id": "changes-and-matrix",
           "name": "changes-and-matrix",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 3,
           "needs": []
         },
         {
           "id": "phpunit-pgsql",
           "name": "PostgreSQL PHP ${{ matrix.php-versions }} Nextcloud ${{ matrix.server-versions }}",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 16,
           "needs": [
             "changes-and-matrix"
@@ -1237,7 +1237,7 @@
         {
           "id": "summary",
           "name": "phpunit-pgsql-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes-and-matrix",
@@ -1338,14 +1338,14 @@
         {
           "id": "changes-and-matrix",
           "name": "changes-and-matrix",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 3,
           "needs": []
         },
         {
           "id": "phpunit-sqlite",
           "name": "SQLite PHP ${{ matrix.php-versions }} Nextcloud ${{ matrix.server-versions }}",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 19,
           "needs": [
             "changes-and-matrix"
@@ -1354,7 +1354,7 @@
         {
           "id": "summary",
           "name": "phpunit-sqlite-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "changes-and-matrix",
@@ -1455,14 +1455,14 @@
         {
           "id": "playwright-setup",
           "name": "Playwright setup",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 8,
           "needs": []
         },
         {
           "id": "playwright-tests",
           "name": "Playwright tests ${{ matrix.shardIndex }} / ${{ matrix.shardTotal }}",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 9,
           "needs": [
             "playwright-setup"
@@ -1471,7 +1471,7 @@
         {
           "id": "summary",
           "name": "playwright-test-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "playwright-tests"
@@ -1549,7 +1549,7 @@
         {
           "id": "pr-feedback",
           "name": "pr-feedback",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 3,
           "needs": []
         }
@@ -1601,14 +1601,14 @@
         {
           "id": "matrix",
           "name": "matrix",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 3,
           "needs": []
         },
         {
           "id": "static-analysis",
           "name": "static-psalm-analysis ${{ matrix.ocp-version }}",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 6,
           "needs": [
             "matrix"
@@ -1617,7 +1617,7 @@
         {
           "id": "summary",
           "name": "static-psalm-analysis-summary",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 1,
           "needs": [
             "static-analysis"
@@ -1718,7 +1718,7 @@
         {
           "id": "build",
           "name": "rector-apply",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 6,
           "needs": []
         }
@@ -1770,7 +1770,7 @@
         {
           "id": "notify",
           "name": "Dispatch release to release-relay",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 2,
           "needs": []
         }
@@ -1833,7 +1833,7 @@
         {
           "id": "reuse-compliance-check",
           "name": "reuse-compliance-check",
-          "runner": "ubuntu-latest-low",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
           "steps_count": 2,
           "needs": []
         }
@@ -1885,7 +1885,7 @@
         {
           "id": "dispatch",
           "name": "Update workflows in ${{ matrix.branches }}",
-          "runner": "ubuntu-latest",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "steps_count": 6,
           "needs": []
         }

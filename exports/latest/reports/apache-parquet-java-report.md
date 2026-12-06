@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/parquet-java
 # Repository Architecture Analysis: apache/parquet-java
 
 ## Metadata
-- **SHA**: `801fb5dcacbd95dc2eb0ce2bb56300e636353cfd`
+- **SHA**: `388c7f6d3987343b941295c61d1be61eb9cb7e2b`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for apache/parquet-java
 - **dead_code_symbols**: 50 entry(ies)
 - **duplication_pct**: 93.5
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 973
+- **files_analyzed**: 974
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 233177
+- **loc**: 233139
 - **max_cognitive_complexity**: 77
 - **max_cyclomatic_complexity**: 56
-- **sloc**: 164821
-- **test_file_count**: 390
+- **sloc**: 164728
+- **test_file_count**: 391
 
 # Architecture: apache/parquet-java
 
 ## Context
 - **Repository**: `apache/parquet-java`
-- **SHA**: `801fb5dcacbd95dc2eb0ce2bb56300e636353cfd`
+- **SHA**: `388c7f6d3987343b941295c61d1be61eb9cb7e2b`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -110,14 +110,14 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (33.51/100)
-- **Technical Debt Score**: 66.49
+- **Overall Grade**: `F` (33.50/100)
+- **Technical Debt Score**: 66.50
 - **Estimated Remediation Effort**: 349.07h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=56, duplication=93.50%, dead_code=89 |
-| Dependency Health | `C` | 76.37 | 0.15 | dependencies=168, outdated=0, vulnerable=29, has_lockfile=False |
+| Dependency Health | `C` | 76.32 | 0.15 | dependencies=167, outdated=0, vulnerable=29, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.96, max_cognitive=77, fitness_violations=3, oversized_files=22 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=12, parallel_branches=False |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=242, secrets=0, pipeline_security_findings=0 |
@@ -131,7 +131,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 168 | **Vulnerabilities**: 242 | **Secrets**: 0
+- **Dependencies Parsed**: 167 | **Vulnerabilities**: 242 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27xj-rqx5-2255`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -206,7 +206,7 @@ graph TD;
 - `com.google.protobuf:protobuf-java` `4.36.2` (Maven, `parquet-cli/pom.xml`)
 - `com.google.protobuf:protobuf-java` `4.36.2` (Maven, `parquet-protobuf/pom.xml`)
 - `com.google.protobuf:protobuf-java-util` `4.36.2` (Maven, `parquet-protobuf/pom.xml`)
-- ... (+138 more dependencies)
+- ... (+137 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

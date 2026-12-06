@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/supavisor
 # Repository Architecture Analysis: supabase/supavisor
 
 ## Metadata
-- **SHA**: `2f91cd5c05d7cc0bc1066613f3858f9962adebbc`
+- **SHA**: `cfda85426408f8e4ce99fcd60fb9a3aa3d51e658`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for supabase/supavisor
 - **component_count**: 254
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 4.28
+- **duplication_pct**: 4.1
 - **file_complexities**: 4 entry(ies)
-- **files_analyzed**: 349
+- **files_analyzed**: 358
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Phoenix
 - **import_edges**: 18 entry(ies)
-- **loc**: 51572
+- **loc**: 53749
 - **max_cognitive_complexity**: 23
 - **max_cyclomatic_complexity**: 16
-- **sloc**: 40220
-- **test_file_count**: 153
+- **sloc**: 41916
+- **test_file_count**: 158
 
 # Architecture: supabase/supavisor
 
 ## Context
 - **Repository**: `supabase/supavisor`
-- **SHA**: `2f91cd5c05d7cc0bc1066613f3858f9962adebbc`
+- **SHA**: `cfda85426408f8e4ce99fcd60fb9a3aa3d51e658`
 - **Ecosystem**: Elixir
 - **Framework**: Phoenix
 
@@ -50,12 +50,12 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["supabase/supavisor (254 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (179)"]
+    subgraph sg_dir_0_lib["lib (183)"]
       direction TB
-      dir_0_lib["lib (179)"]:::atlasCategory
-      sub_0_0_supavisor["supavisor (150)"]:::atlasWorkflow
+      dir_0_lib["lib (183)"]:::atlasCategory
+      sub_0_0_supavisor["supavisor (152)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0_supavisor
-      sub_0_1_supavisor_web["supavisor_web (24)"]:::atlasWorkflow
+      sub_0_1_supavisor_web["supavisor_web (26)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_supavisor_web
       sub_0_2__module_root_["(module root) (2)"]:::atlasWorkflow
       dir_0_lib --> sub_0_2__module_root_
@@ -63,24 +63,24 @@ graph TD;
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_test["test (31)"]
+    subgraph sg_dir_1_priv["priv (30)"]
       direction TB
-      dir_1_test["test (31)"]:::atlasCategory
-      sub_1_0_integration["integration (28)"]:::atlasWorkflow
-      dir_1_test --> sub_1_0_integration
-      sub_1_1__module_root_["(module root) (3)"]:::atlasWorkflow
-      dir_1_test --> sub_1_1__module_root_
+      dir_1_priv["priv (30)"]:::atlasCategory
+      sub_1_0_repo_migrations["repo/migrations (27)"]:::atlasWorkflow
+      dir_1_priv --> sub_1_0_repo_migrations
+      sub_1_1_repo["repo (3)"]:::atlasWorkflow
+      dir_1_priv --> sub_1_1_repo
     end
-    repo_root --> dir_1_test
-    subgraph sg_dir_2_priv["priv (30)"]
+    repo_root --> dir_1_priv
+    subgraph sg_dir_2_test["test (27)"]
       direction TB
-      dir_2_priv["priv (30)"]:::atlasCategory
-      sub_2_0_repo_migrations["repo/migrations (27)"]:::atlasWorkflow
-      dir_2_priv --> sub_2_0_repo_migrations
-      sub_2_1_repo["repo (3)"]:::atlasWorkflow
-      dir_2_priv --> sub_2_1_repo
+      dir_2_test["test (27)"]:::atlasCategory
+      sub_2_0_integration["integration (24)"]:::atlasWorkflow
+      dir_2_test --> sub_2_0_integration
+      sub_2_1__module_root_["(module root) (3)"]:::atlasWorkflow
+      dir_2_test --> sub_2_1__module_root_
     end
-    repo_root --> dir_2_priv
+    repo_root --> dir_2_test
     dir_3_config["config (5)"]:::atlasCategory
     repo_root --> dir_3_config
     dir_4__root_["(root) (4)"]:::atlasCategory
@@ -93,9 +93,9 @@ graph TD;
 
 Showing top 60 representative components out of 254 across 7 module group(s):
 
-- **Module `lib`** (179 components — module: 179)
-- **Module `test`** (31 components — module: 30, MODULE: 1)
+- **Module `lib`** (183 components — module: 183)
 - **Module `priv`** (30 components — module: 30)
+- **Module `test`** (27 components — module: 26, MODULE: 1)
 - **Module `config`** (5 components — module: 5)
 - **Module `(root)`** (4 components — module: 4)
 - **Module `bench`** (4 components — module: 4)
@@ -164,22 +164,22 @@ Showing top 60 representative components out of 254 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.56/100)
-- **Technical Debt Score**: 43.44
-- **Estimated Remediation Effort**: 80.47h
+- **Overall Grade**: `F` (56.61/100)
+- **Technical Debt Score**: 43.39
+- **Estimated Remediation Effort**: 82.42h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 90.08 | 0.20 | avg_cc=2.73, max_cc=16, duplication=4.28%, dead_code=1 |
+| Code Quality | `A` | 90.35 | 0.20 | avg_cc=2.73, max_cc=16, duplication=4.10%, dead_code=1 |
 | Dependency Health | `A` | 96.45 | 0.15 | dependencies=141, outdated=0, vulnerable=10, has_lockfile=True |
 | Maintainability | `A` | 90.50 | 0.15 | avg_cognitive=2.67, max_cognitive=23, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=27, secrets=9, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=29, secrets=9, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 141 | **Vulnerabilities**: 27 | **Secrets**: 9
+- **Dependencies Parsed**: 141 | **Vulnerabilities**: 29 | **Secrets**: 9
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `EEF-CVE-2026-109823`** `tidewave` `0.9.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -198,6 +198,8 @@ Showing top 60 representative components out of 254 across 7 module group(s):
 - **[MEDIUM] `EEF-CVE-2026-92103`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-94194`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-94206`** `cloak_ecto` `1.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `1.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -264,7 +266,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_9f901839_f10b_44f9_9cc8_db6831744666["9f901839-f10b-44f9-9cc8-db6831744666"]:::atlasCategory
+        mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a["9a1b4471-2d35-4405-bc3c-45aeacb39f8a"]:::atlasCategory
         mod_native["native"]:::atlasCategory
         mod_priv_jit["priv/jit"]:::atlasCategory
         mod_priv_jit_jit_api_service["priv/jit/jit_api_service"]:::atlasCategory
@@ -290,11 +292,11 @@ flowchart LR
         job_publish_docker_yml_build_image["publish_docker.yml#build_image"]:::atlasJob
         job_publish_docker_yml_settings["publish_docker.yml#settings"]:::atlasJob
     end
-    mod_9f901839_f10b_44f9_9cc8_db6831744666 -->|BUILT_BY| job_publish_docker_yml_build_image
-    mod_9f901839_f10b_44f9_9cc8_db6831744666 -->|PACKAGED_BY| art_Dockerfile
-    mod_9f901839_f10b_44f9_9cc8_db6831744666 -->|PACKAGED_BY| art_docker_compose_db_yml
-    mod_9f901839_f10b_44f9_9cc8_db6831744666 -->|PACKAGED_BY| art_docker_compose_jit_yml
-    mod_9f901839_f10b_44f9_9cc8_db6831744666 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a -->|BUILT_BY| job_publish_docker_yml_build_image
+    mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a -->|PACKAGED_BY| art_Dockerfile
+    mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a -->|PACKAGED_BY| art_docker_compose_db_yml
+    mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a -->|PACKAGED_BY| art_docker_compose_jit_yml
+    mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a -->|PACKAGED_BY| art_docker_compose_yml
     mod_native -->|PACKAGED_BY| art_Dockerfile
     mod_priv_jit -->|PACKAGED_BY| art_docker_compose_jit_yml
     mod_priv_jit -->|PACKAGED_BY| art_priv_jit_Dockerfile_builder
@@ -316,11 +318,11 @@ flowchart LR
     art_docker_compose_db_yml -->|BUILT_BY| job_elixir_yml_tests
 ```
 
-- `9f901839-f10b-44f9-9cc8-db6831744666` (code_module) --[BUILT_BY]--> `publish_docker.yml#build_image` (ci_job)
-- `9f901839-f10b-44f9-9cc8-db6831744666` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `9f901839-f10b-44f9-9cc8-db6831744666` (code_module) --[PACKAGED_BY]--> `docker-compose.db.yml` (container)
-- `9f901839-f10b-44f9-9cc8-db6831744666` (code_module) --[PACKAGED_BY]--> `docker-compose.jit.yml` (container)
-- `9f901839-f10b-44f9-9cc8-db6831744666` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `9a1b4471-2d35-4405-bc3c-45aeacb39f8a` (code_module) --[BUILT_BY]--> `publish_docker.yml#build_image` (ci_job)
+- `9a1b4471-2d35-4405-bc3c-45aeacb39f8a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `9a1b4471-2d35-4405-bc3c-45aeacb39f8a` (code_module) --[PACKAGED_BY]--> `docker-compose.db.yml` (container)
+- `9a1b4471-2d35-4405-bc3c-45aeacb39f8a` (code_module) --[PACKAGED_BY]--> `docker-compose.jit.yml` (container)
+- `9a1b4471-2d35-4405-bc3c-45aeacb39f8a` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `native` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `priv/jit` (code_module) --[PACKAGED_BY]--> `docker-compose.jit.yml` (container)
 - `priv/jit` (code_module) --[PACKAGED_BY]--> `priv/jit/Dockerfile.builder` (container)

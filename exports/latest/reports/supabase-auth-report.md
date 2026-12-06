@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/auth
 # Repository Architecture Analysis: supabase/auth
 
 ## Metadata
-- **SHA**: `0725a1d90cd9fbbb2a26f3baf18afd400a436f66`
+- **SHA**: `0c8e2523a25d295cc56ad8dda3175bb0d131fcae`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for supabase/auth
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 106781
+- **loc**: 107056
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 83232
+- **sloc**: 83435
 - **test_file_count**: 172
 
 # Architecture: supabase/auth
 
 ## Context
 - **Repository**: `supabase/auth`
-- **SHA**: `0725a1d90cd9fbbb2a26f3baf18afd400a436f66`
+- **SHA**: `0c8e2523a25d295cc56ad8dda3175bb0d131fcae`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -278,7 +278,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_3940d608_fad7_44bb_b308_146bda113173["3940d608-fad7-44bb-b308-146bda113173"]:::atlasCategory
+        mod_7a6680cc_c005_4045_9e8c_94a71b89c635["7a6680cc-c005-4045-9e8c-94a71b89c635"]:::atlasCategory
         mod_internal_forks_godotenv["internal/forks/godotenv"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -295,11 +295,11 @@ flowchart LR
         env_aws["aws"]:::atlasTarget
     end
     job_release_yml_release_please -->|DEPLOYS_TO| env_aws
-    mod_3940d608_fad7_44bb_b308_146bda113173 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_3940d608_fad7_44bb_b308_146bda113173 -->|PACKAGED_BY| art_Dockerfile
-    mod_3940d608_fad7_44bb_b308_146bda113173 -->|PACKAGED_BY| art_Dockerfile_dev
-    mod_3940d608_fad7_44bb_b308_146bda113173 -->|PACKAGED_BY| art_Dockerfile_postgres_dev
-    mod_3940d608_fad7_44bb_b308_146bda113173 -->|PACKAGED_BY| art_docker_compose_dev_yml
+    mod_7a6680cc_c005_4045_9e8c_94a71b89c635 -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_7a6680cc_c005_4045_9e8c_94a71b89c635 -->|PACKAGED_BY| art_Dockerfile
+    mod_7a6680cc_c005_4045_9e8c_94a71b89c635 -->|PACKAGED_BY| art_Dockerfile_dev
+    mod_7a6680cc_c005_4045_9e8c_94a71b89c635 -->|PACKAGED_BY| art_Dockerfile_postgres_dev
+    mod_7a6680cc_c005_4045_9e8c_94a71b89c635 -->|PACKAGED_BY| art_docker_compose_dev_yml
     mod_internal_forks_godotenv -->|PACKAGED_BY| art_Dockerfile
     mod_internal_forks_godotenv -->|PACKAGED_BY| art_Dockerfile_dev
     art_Dockerfile -->|BUILT_BY| job_publish_yml_publish
@@ -307,11 +307,11 @@ flowchart LR
 ```
 
 - `release.yml#release_please` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
-- `3940d608-fad7-44bb-b308-146bda113173` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `3940d608-fad7-44bb-b308-146bda113173` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `3940d608-fad7-44bb-b308-146bda113173` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
-- `3940d608-fad7-44bb-b308-146bda113173` (code_module) --[PACKAGED_BY]--> `Dockerfile.postgres.dev` (container)
-- `3940d608-fad7-44bb-b308-146bda113173` (code_module) --[PACKAGED_BY]--> `docker-compose-dev.yml` (container)
+- `7a6680cc-c005-4045-9e8c-94a71b89c635` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `7a6680cc-c005-4045-9e8c-94a71b89c635` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `7a6680cc-c005-4045-9e8c-94a71b89c635` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
+- `7a6680cc-c005-4045-9e8c-94a71b89c635` (code_module) --[PACKAGED_BY]--> `Dockerfile.postgres.dev` (container)
+- `7a6680cc-c005-4045-9e8c-94a71b89c635` (code_module) --[PACKAGED_BY]--> `docker-compose-dev.yml` (container)
 - `internal/forks/godotenv` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `internal/forks/godotenv` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `publish.yml#publish` (ci_job)

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for apache/auron
 # Repository Architecture Analysis: apache/auron
 
 ## Metadata
-- **SHA**: `62b377cd115ef0c9011f7a3885e656cebe6c176c`
+- **SHA**: `5cc54d538d19246f1dc99da046db0661cc18020c`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.59
 - **avg_cyclomatic_complexity**: 1.47
-- **component_count**: 239
+- **component_count**: 247
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 17.94
+- **duplication_pct**: 17.07
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 350
+- **files_analyzed**: 358
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 105435
+- **loc**: 110884
 - **max_cognitive_complexity**: 40
 - **max_cyclomatic_complexity**: 34
-- **sloc**: 82600
-- **test_file_count**: 592
+- **sloc**: 87111
+- **test_file_count**: 597
 
 # Architecture: apache/auron
 
 ## Context
 - **Repository**: `apache/auron`
-- **SHA**: `62b377cd115ef0c9011f7a3885e656cebe6c176c`
+- **SHA**: `5cc54d538d19246f1dc99da046db0661cc18020c`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["apache/auron (239 components)"]):::atlasRoot
-    subgraph sg_dir_0_native_engine["native-engine (208)"]
+    repo_root(["apache/auron (247 components)"]):::atlasRoot
+    subgraph sg_dir_0_native_engine["native-engine (216)"]
       direction TB
-      dir_0_native_engine["native-engine (208)"]:::atlasCategory
-      sub_0_0_datafusion_ext_plans["datafusion-ext-plans (116)"]:::atlasWorkflow
+      dir_0_native_engine["native-engine (216)"]:::atlasCategory
+      sub_0_0_datafusion_ext_plans["datafusion-ext-plans (124)"]:::atlasWorkflow
       dir_0_native_engine --> sub_0_0_datafusion_ext_plans
       sub_0_1_datafusion_ext_commons["datafusion-ext-commons (29)"]:::atlasWorkflow
       dir_0_native_engine --> sub_0_1_datafusion_ext_commons
@@ -88,9 +88,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 239 across 13 module group(s):
+Showing top 60 representative components out of 247 across 13 module group(s):
 
-- **Module `native-engine`** (208 components — module: 208)
+- **Module `native-engine`** (216 components — module: 216)
 - **Module `auron-spark-tests`** (9 components — MODULE: 9)
 - **Module `thirdparty`** (6 components — MODULE: 6)
 - **Module `auron-flink-extension`** (4 components — MODULE: 4)
@@ -106,11 +106,14 @@ Showing top 60 representative components out of 239 across 13 module group(s):
 - **acc** (`native-engine/datafusion-ext-plans/src/agg/acc.rs`): module
 - **adapters** (`native-engine/datafusion-ext-functions/src/adapters.rs`): module
 - **agg** (`native-engine/datafusion-ext-plans/src/agg/agg.rs`): module
+- **agg_binary_hash_map** (`native-engine/datafusion-ext-plans/src/agg/agg_binary_hash_map.rs`): module
 - **agg_ctx** (`native-engine/datafusion-ext-plans/src/agg/agg_ctx.rs`): module
 - **agg_exec** (`native-engine/datafusion-ext-plans/src/agg_exec.rs`): module
 - **agg_hash_map** (`native-engine/datafusion-ext-plans/src/agg/agg_hash_map.rs`): module
 - **agg_idx_cache** (`native-engine/datafusion-ext-plans/benches/agg_idx_cache.rs`): module
+- **agg_prim_hash_map** (`native-engine/datafusion-ext-plans/src/agg/agg_prim_hash_map.rs`): module
 - **agg_processor** (`native-engine/datafusion-ext-plans/src/window/processors/agg_processor.rs`): module
+- **agg_row_based_hash_map** (`native-engine/datafusion-ext-plans/src/agg/agg_row_based_hash_map.rs`): module
 - **agg_table** (`native-engine/datafusion-ext-plans/src/agg/agg_table.rs`): module
 - **alloc** (`native-engine/auron/src/alloc.rs`): module
 - **array_size** (`native-engine/datafusion-ext-commons/src/arrow/array_size.rs`): module
@@ -152,6 +155,7 @@ Showing top 60 representative components out of 239 across 13 module group(s):
 - **bucketed_group** (`native-engine/datafusion-ext-plans/src/joins/bucketed_group.rs`): module
 - **buffered_data** (`native-engine/datafusion-ext-plans/src/shuffle/buffered_data.rs`): module
 - **build** (`native-engine/auron-planner/build.rs`): module
+- **byte_key_table** (`native-engine/datafusion-ext-plans/src/agg/byte_key_table.rs`): module
 - **cached_exprs_evaluator** (`native-engine/datafusion-ext-plans/src/common/cached_exprs_evaluator.rs`): module
 - **cast** (`native-engine/datafusion-ext-commons/src/arrow/cast.rs`): module
 - **cast** (`native-engine/datafusion-ext-exprs/src/cast.rs`): module
@@ -159,20 +163,16 @@ Showing top 60 representative components out of 239 across 13 module group(s):
 - **collect** (`native-engine/datafusion-ext-plans/src/agg/brickhouse/collect.rs`): module
 - **collect** (`native-engine/datafusion-ext-plans/src/agg/collect.rs`): module
 - **column_pruning** (`native-engine/datafusion-ext-plans/src/common/column_pruning.rs`): module
-- **combine_unique** (`native-engine/datafusion-ext-plans/src/agg/brickhouse/combine_unique.rs`): module
-- **conf** (`native-engine/auron-jni-bridge/src/conf.rs`): module
-- **count** (`native-engine/datafusion-ext-plans/src/agg/count.rs`): module
-- **cume_dist_processor** (`native-engine/datafusion-ext-plans/src/window/processors/cume_dist_processor.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `F` (48.78/100)
 - **Technical Debt Score**: 51.22
-- **Estimated Remediation Effort**: 305.89h
+- **Estimated Remediation Effort**: 305.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 50.00 | 0.20 | avg_cc=1.47, max_cc=34, duplication=17.94%, dead_code=0 |
+| Code Quality | `F` | 50.00 | 0.20 | avg_cc=1.47, max_cc=34, duplication=17.07%, dead_code=0 |
 | Dependency Health | `A` | 94.51 | 0.15 | dependencies=874, outdated=0, vulnerable=96, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.59, max_cognitive=40, fitness_violations=3, oversized_files=5 |
 | Pipeline Health | `F` | 57.00 | 0.15 | workflows=18, operational_antipatterns=16, parallel_branches=True |
@@ -181,7 +181,7 @@ Showing top 60 representative components out of 239 across 13 module group(s):
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (17.94) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (17.07) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (40.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (34.0) exceeds policy threshold (20.0).
 

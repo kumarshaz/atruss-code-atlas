@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for saleor/saleor
 # Repository Architecture Analysis: saleor/saleor
 
 ## Metadata
-- **SHA**: `e1ccf4d580025b06c2ff01441a1e798dc4635f24`
+- **SHA**: `f2f4d44476e0237916c37ff3cffcda2e8b87af8e`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for saleor/saleor
 - **component_count**: 97
 - **dead_code_count**: 85
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 93.17
+- **duplication_pct**: 93.18
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4387
+- **files_analyzed**: 4392
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Django
 - **import_edges**: 100 entry(ies)
-- **loc**: 863197
+- **loc**: 865652
 - **max_cognitive_complexity**: 84
 - **max_cyclomatic_complexity**: 37
-- **sloc**: 706696
-- **test_file_count**: 1872
+- **sloc**: 708803
+- **test_file_count**: 1873
 
 # Architecture: saleor/saleor
 
 ## Context
 - **Repository**: `saleor/saleor`
-- **SHA**: `e1ccf4d580025b06c2ff01441a1e798dc4635f24`
+- **SHA**: `f2f4d44476e0237916c37ff3cffcda2e8b87af8e`
 - **Ecosystem**: Python
 - **Framework**: Django
 
@@ -144,31 +144,32 @@ Showing top 60 representative components out of 97 across 3 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.88/100)
-- **Technical Debt Score**: 63.12
-- **Estimated Remediation Effort**: 230.66h
+- **Overall Grade**: `F` (36.89/100)
+- **Technical Debt Score**: 63.11
+- **Estimated Remediation Effort**: 257.66h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=37, duplication=93.17%, dead_code=85 |
-| Dependency Health | `A` | 98.85 | 0.15 | dependencies=564, outdated=0, vulnerable=13, has_lockfile=True |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=37, duplication=93.18%, dead_code=85 |
+| Dependency Health | `A` | 98.94 | 0.15 | dependencies=564, outdated=0, vulnerable=12, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.95, max_cognitive=84, fitness_violations=3, oversized_files=21 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=54, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=81, secrets=1, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=108, secrets=1, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.17) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.18) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (84.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (37.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 564 | **Vulnerabilities**: 81 | **Secrets**: 1
+- **Dependencies Parsed**: 564 | **Vulnerabilities**: 108 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jq-vg5j-6vgg`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2gqq-gqf2-x968`** `undici` `7.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `7.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -179,35 +180,34 @@ Showing top 60 representative components out of 97 across 3 module group(s):
 - **[MEDIUM] `GHSA-2vr4-cq9g-pvrc`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `6.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `7.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3jp2-3mrg-2vxc`** `oauthlib` `4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-3jp2-3mrg-2vxc`** `oauthlib` `4.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-386w-3w6q-9c53`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3v7f-55p6-f55p`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4992-7rv2-5pvq`** `undici` `6.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4992-7rv2-5pvq`** `undici` `7.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4cwx-7wf7-3272`** `undici` `7.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4j63-6c4x-wfg4`** `soupsieve` `2.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4qv8-2p9j-2685`** `undici` `6.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4qv8-2p9j-2685`** `undici` `7.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4w7w-5xrc-9h26`** `undici` `7.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4xrf-jv44-h6hh`** `ip-address` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-57mc-wxv7-332q`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5pm8-86m8-9m6r`** `basic-ftp` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5qxg-3g64-7g62`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5rq4-664w-9x2c`** `basic-ftp` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6655-6qjp-jx7x`** `soupsieve` `2.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-69rv-9gxw-r2jh`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6hxh-7x44-pwfg`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6v7q-wjvx-w8wg`** `basic-ftp` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7g44-g9rc-x53w`** `soupsieve` `2.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6w8w-m5rc-xhvp`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7mx6-8qvh-pvc4`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8436-99hf-9mmv`** `undici` `7.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8f2v-28m2-26xx`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8gxc-gmm5-cjc4`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8xcm-r25x-g524`** `undici` `6.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8xcm-r25x-g524`** `undici` `7.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9fm3-97px-rjf6`** `undici` `6.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9fm3-97px-rjf6`** `undici` `7.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `2.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c475-qrg2-pj4r`** `basic-ftp` `5.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-f269-vfmq-vjvj`** `undici` `6.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-f269-vfmq-vjvj`** `undici` `7.14.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `saleor/app/tests/cassettes/test_app_commands/test_creates_app_from_manifest_app_has_all_required_permissions.yaml:105` (`body: '{"auth_token": "woTs***REDACTED***"}'`)
@@ -216,8 +216,8 @@ Showing top 60 representative components out of 97 across 3 module group(s):
 - `Rx` `1.6.3` (PyPI, `pyproject.toml`)
 - `asgiref` `3.11.1` (PyPI, `pyproject.toml`)
 - `asgiref` `3.11.1` (PyPI, `uv.lock`)
-- `authlib` `1.9.2` (PyPI, `pyproject.toml`)
-- `authlib` `1.9.2` (PyPI, `uv.lock`)
+- `authlib` `1.9.10` (PyPI, `pyproject.toml`)
+- `authlib` `1.9.10` (PyPI, `uv.lock`)
 - `azure-common` `1.1.28` (PyPI, `pyproject.toml`)
 - `azure-common` `1.1.28` (PyPI, `uv.lock`)
 - `azure-storage-blob` `12.29.0` (PyPI, `pyproject.toml`)
@@ -234,15 +234,15 @@ Showing top 60 representative components out of 97 across 3 module group(s):
 - `celery` `5.6.3` (PyPI, `uv.lock`)
 - `coverage` `7.14` (PyPI, `pyproject.toml`)
 - `coverage` `7.14.0` (PyPI, `uv.lock`)
-- `cryptography` `50.0.2` (PyPI, `pyproject.toml`)
-- `cryptography` `50.0.2` (PyPI, `uv.lock`)
+- `cryptography` `51.0.0` (PyPI, `pyproject.toml`)
+- `cryptography` `51.0.0` (PyPI, `uv.lock`)
 - `deptry` `0.23.0` (PyPI, `pyproject.toml`)
 - `deptry` `0.23.1` (PyPI, `uv.lock`)
 - `dj-database-url` `3.1.2` (PyPI, `pyproject.toml`)
 - `dj-database-url` `3.1.2` (PyPI, `uv.lock`)
 - `dj-email-url` `1` (PyPI, `pyproject.toml`)
 - `dj-email-url` `1.0.6` (PyPI, `uv.lock`)
-- `django` `5.2.19` (PyPI, `pyproject.toml`)
+- `django` `5.2.20` (PyPI, `pyproject.toml`)
 - ... (+534 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
@@ -257,7 +257,7 @@ flowchart LR
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
         mod__worktree_container[".worktree-container"]:::atlasCategory
-        mod_cb59397e_7e7b_4ee2_b550_6f1f4eb6aa27["cb59397e-7e7b-4ee2-b550-6f1f4eb6aa27"]:::atlasCategory
+        mod_5d97f610_2b48_470c_9c29_925630d2cefd["5d97f610-2b48-470c-9c29-925630d2cefd"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__devcontainer_Dockerfile[".devcontainer/Dockerfile"]:::atlasWorkflow
@@ -303,7 +303,7 @@ flowchart LR
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_docker_compose_yml
     mod__devcontainer -->|PACKAGED_BY| art__worktree_container_docker_compose_yml
     mod__worktree_container -->|PACKAGED_BY| art__worktree_container_docker_compose_yml
-    mod_cb59397e_7e7b_4ee2_b550_6f1f4eb6aa27 -->|PACKAGED_BY| art_Dockerfile
+    mod_5d97f610_2b48_470c_9c29_925630d2cefd -->|PACKAGED_BY| art_Dockerfile
 ```
 
 - `create-tag-with-release-pr.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `release-deploy` (environment)
@@ -321,7 +321,7 @@ flowchart LR
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/docker-compose.yml` (container)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.worktree-container/docker-compose.yml` (container)
 - `.worktree-container` (code_module) --[PACKAGED_BY]--> `.worktree-container/docker-compose.yml` (container)
-- `cb59397e-7e7b-4ee2-b550-6f1f4eb6aa27` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `5d97f610-2b48-470c-9c29-925630d2cefd` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

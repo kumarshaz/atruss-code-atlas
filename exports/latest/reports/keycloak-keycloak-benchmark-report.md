@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for keycloak/keycloak-benchmark
 # Repository Architecture Analysis: keycloak/keycloak-benchmark
 
 ## Metadata
-- **SHA**: `40f02ab18ae4c3664e325f0bc019a2b02ff0527e`
+- **SHA**: `bcb4f65b53d53a9892e3eed42adb98d0f803a79f`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.73
 - **avg_cyclomatic_complexity**: 2.78
-- **component_count**: 73
+- **component_count**: 59
 - **dead_code_count**: 4
 - **dead_code_symbols**: 4 entry(ies)
-- **duplication_pct**: 58.58
+- **duplication_pct**: 61.47
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 131
+- **files_analyzed**: 117
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Quarkus
 - **import_edges**: 100 entry(ies)
-- **loc**: 11283
+- **loc**: 10753
 - **max_cognitive_complexity**: 53
 - **max_cyclomatic_complexity**: 34
-- **sloc**: 8646
+- **sloc**: 8116
 - **test_file_count**: 20
 
 # Architecture: keycloak/keycloak-benchmark
 
 ## Context
 - **Repository**: `keycloak/keycloak-benchmark`
-- **SHA**: `40f02ab18ae4c3664e325f0bc019a2b02ff0527e`
+- **SHA**: `bcb4f65b53d53a9892e3eed42adb98d0f803a79f`
 - **Ecosystem**: Java
 - **Framework**: Quarkus
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["keycloak/keycloak-benchmark (73 components)"]):::atlasRoot
-    subgraph sg_dir_0_provision["provision (69)"]
+    repo_root(["keycloak/keycloak-benchmark (59 components)"]):::atlasRoot
+    subgraph sg_dir_0_provision["provision (55)"]
       direction TB
-      dir_0_provision["provision (69)"]:::atlasCategory
-      sub_0_0_minikube["minikube (48)"]:::atlasWorkflow
+      dir_0_provision["provision (55)"]:::atlasCategory
+      sub_0_0_minikube["minikube (34)"]:::atlasWorkflow
       dir_0_provision --> sub_0_0_minikube
       sub_0_1_keycloak_tasks["keycloak-tasks (7)"]:::atlasWorkflow
       dir_0_provision --> sub_0_1_keycloak_tasks
@@ -74,94 +74,84 @@ graph TD;
 ```
 
 ## Component Details
-
-Showing top 60 representative components out of 73 across 5 module group(s):
-
-- **Module `provision`** (69 components — module: 67, MODULE: 2)
-- **Module `(root)`** (1 components — MODULE: 1)
-- **Module `antora`** (1 components — MODULE: 1)
-- **Module `benchmark`** (1 components — MODULE: 1)
-- **Module `dataset`** (1 components — MODULE: 1)
-
-- **Chart** (`provision/chaos-mesh/network/Chart.yaml`): module
-- **Chart** (`provision/infinispan/ispn-helm/Chart.yaml`): module
-- **Chart** (`provision/keycloak-tasks/keycloak-image-helm/Chart.yaml`): module
-- **Chart** (`provision/minikube/keycloak/Chart.yaml`): module
-- **Chart** (`provision/minikube/monitoring/Chart.yaml`): module
-- **Chart** (`provision/openshift/monitoring/Chart.yaml`): module
-- **aurora-service** (`provision/minikube/keycloak/templates/aurora/aurora-service.yaml`): module
-- **cadvisor** (`provision/minikube/monitoring/templates/cadvisor.yaml`): module
-- **cadvisor-podmonitor** (`provision/minikube/monitoring/templates/cadvisor-podmonitor.yaml`): module
-- **cryostat-command-service** (`provision/minikube/keycloak/templates/cryostat/cryostat-command-service.yaml`): module
-- **cryostat-cr** (`provision/minikube/keycloak/templates/cryostat/cryostat-cr.yaml`): module
-- **cryostat-deployment** (`provision/minikube/keycloak/templates/cryostat/cryostat-deployment.yaml`): module
-- **cryostat-grafana-basic** (`provision/minikube/keycloak/templates/cryostat/cryostat-grafana-basic.yaml`): module
-- **cryostat-grafana-service** (`provision/minikube/keycloak/templates/cryostat/cryostat-grafana-service.yaml`): module
-- **cryostat-ingress** (`provision/minikube/keycloak/templates/cryostat/cryostat-ingress.yaml`): module
-- **cryostat-jfr** (`provision/minikube/keycloak/templates/cryostat/cryostat-jfr.yaml`): module
-- **cryostat-pvc** (`provision/minikube/keycloak/templates/cryostat/cryostat-pvc.yaml`): module
-- **cryostat-rolebindings** (`provision/minikube/keycloak/templates/cryostat/cryostat-rolebindings.yaml`): module
-- **cryostat-roles** (`provision/minikube/keycloak/templates/cryostat/cryostat-roles.yaml`): module
-- **cryostat-service** (`provision/minikube/keycloak/templates/cryostat/cryostat-service.yaml`): module
-- **cryostat-serviceaccount** (`provision/minikube/keycloak/templates/cryostat/cryostat-serviceaccount.yaml`): module
-- **dashboards-json-configmap** (`provision/minikube/monitoring/templates/dashboards-json-configmap.yaml`): module
-- **dashboards-json-configmap** (`provision/openshift/monitoring/templates/dashboards-json-configmap.yaml`): module
-- **delay** (`provision/chaos-mesh/network/templates/delay.yaml`): module
-- **grafana-ingress** (`provision/minikube/monitoring/templates/grafana-ingress.yaml`): module
-- **graphite-configmap** (`provision/minikube/monitoring/templates/graphite-configmap.yaml`): module
-- **graphite-exporter** (`provision/minikube/monitoring/templates/graphite-exporter.yaml`): module
-- **graphite_mapping** (`provision/minikube/monitoring/config/graphite_mapping.yaml`): module
-- **identities** (`provision/infinispan/ispn-helm/identities.yaml`): module
-- **infinispan** (`provision/infinispan/ispn-helm/templates/infinispan.yaml`): module
-- **infinispan-alerts** (`provision/infinispan/ispn-helm/templates/infinispan-alerts.yaml`): module
-- **intellij-asciidoc-plugin-docs** (`antora/package.json`): MODULE
-- **jaeger-ingress** (`provision/minikube/monitoring/templates/jaeger-ingress.yaml`): module
-- **jaeger-nodeport** (`provision/minikube/monitoring/templates/jaeger-nodeport.yaml`): module
-- **jaeger-pvc** (`provision/minikube/monitoring/templates/jaeger-pvc.yaml`): module
-- **java-instrumentation-tool** (`provision/tlsdisableagent/java-instrumentation-tool/pom.xml`): MODULE
-- **keycloak** (`provision/minikube/keycloak/templates/keycloak.yaml`): module
-- **keycloak-aurora-rootcert** (`provision/minikube/keycloak/templates/keycloak-aurora-rootcert.yaml`): module
 - **keycloak-benchmark** (`benchmark/pom.xml`): MODULE
-- **keycloak-benchmark-crossdc-tests** (`provision/rosa-cross-dc/keycloak-benchmark-crossdc-tests/pom.xml`): MODULE
 - **keycloak-benchmark-dataset** (`dataset/pom.xml`): MODULE
 - **keycloak-benchmark-parent** (`pom.xml`): MODULE
+- **keycloak-benchmark-crossdc-tests** (`provision/rosa-cross-dc/keycloak-benchmark-crossdc-tests/pom.xml`): MODULE
+- **java-instrumentation-tool** (`provision/tlsdisableagent/java-instrumentation-tool/pom.xml`): MODULE
+- **intellij-asciidoc-plugin-docs** (`antora/package.json`): MODULE
+- **Chart** (`provision/chaos-mesh/network/Chart.yaml`): module
+- **values** (`provision/chaos-mesh/network/values.yaml`): module
+- **delay** (`provision/chaos-mesh/network/templates/delay.yaml`): module
+- **Chart** (`provision/infinispan/ispn-helm/Chart.yaml`): module
+- **identities** (`provision/infinispan/ispn-helm/identities.yaml`): module
+- **values** (`provision/infinispan/ispn-helm/values.yaml`): module
+- **infinispan-alerts** (`provision/infinispan/ispn-helm/templates/infinispan-alerts.yaml`): module
+- **infinispan** (`provision/infinispan/ispn-helm/templates/infinispan.yaml`): module
+- **Chart** (`provision/keycloak-tasks/keycloak-image-helm/Chart.yaml`): module
+- **values** (`provision/keycloak-tasks/keycloak-image-helm/values.yaml`): module
 - **keycloak-build-config** (`provision/keycloak-tasks/keycloak-image-helm/templates/keycloak-build-config.yaml`): module
-- **keycloak-db-secret** (`provision/minikube/keycloak/templates/keycloak-db-secret.yaml`): module
 - **keycloak-imagestream** (`provision/keycloak-tasks/keycloak-image-helm/templates/keycloak-imagestream.yaml`): module
+- **keycloak-operator-build-config** (`provision/keycloak-tasks/keycloak-image-helm/templates/keycloak-operator-build-config.yaml`): module
+- **keycloak-with-AWS-JDBC-wrapper** (`provision/keycloak-tasks/keycloak-image-helm/templates/keycloak-with-AWS-JDBC-wrapper.yaml`): module
+- **ubi9-imagestream** (`provision/keycloak-tasks/keycloak-image-helm/templates/ubi9-imagestream.yaml`): module
+- **Chart** (`provision/minikube/keycloak/Chart.yaml`): module
+- **values** (`provision/minikube/keycloak/values.yaml`): module
+- **pgexporter-queries** (`provision/minikube/keycloak/config/pgexporter-queries.yaml`): module
+- **keycloak-aurora-rootcert** (`provision/minikube/keycloak/templates/keycloak-aurora-rootcert.yaml`): module
+- **keycloak-db-secret** (`provision/minikube/keycloak/templates/keycloak-db-secret.yaml`): module
 - **keycloak-infinispan-configmap** (`provision/minikube/keycloak/templates/keycloak-infinispan-configmap.yaml`): module
 - **keycloak-initial-admin-secret** (`provision/minikube/keycloak/templates/keycloak-initial-admin-secret.yaml`): module
-- **keycloak-jfr-service** (`provision/minikube/keycloak/templates/keycloak-jfr-service.yaml`): module
 - **keycloak-jvmdebug-service** (`provision/minikube/keycloak/templates/keycloak-jvmdebug-service.yaml`): module
-- **keycloak-operator-build-config** (`provision/keycloak-tasks/keycloak-image-helm/templates/keycloak-operator-build-config.yaml`): module
 - **keycloak-providers-configmap** (`provision/minikube/keycloak/templates/keycloak-providers-configmap.yaml`): module
 - **keycloak-routes** (`provision/minikube/keycloak/templates/keycloak-routes.yaml`): module
 - **keycloak-tls-secret** (`provision/minikube/keycloak/templates/keycloak-tls-secret.yaml`): module
-- **keycloak-with-AWS-JDBC-wrapper** (`provision/keycloak-tasks/keycloak-image-helm/templates/keycloak-with-AWS-JDBC-wrapper.yaml`): module
-- **kubebox** (`provision/minikube/monitoring/templates/kubebox.yaml`): module
+- **keycloak** (`provision/minikube/keycloak/templates/keycloak.yaml`): module
+- **aurora-service** (`provision/minikube/keycloak/templates/aurora/aurora-service.yaml`): module
+- **remote-store-secret** (`provision/minikube/keycloak/templates/infinispan/remote-store-secret.yaml`): module
 - **mysql-deployment** (`provision/minikube/keycloak/templates/mysql/mysql-deployment.yaml`): module
 - **mysql-service** (`provision/minikube/keycloak/templates/mysql/mysql-service.yaml`): module
-- **pgexporter-queries** (`provision/minikube/keycloak/config/pgexporter-queries.yaml`): module
 - **postgres-deployment** (`provision/minikube/keycloak/templates/postgres/postgres-deployment.yaml`): module
+- **postgres-exporter-configmap** (`provision/minikube/keycloak/templates/postgres/postgres-exporter-configmap.yaml`): module
 - **postgres-exporter** (`provision/minikube/keycloak/templates/postgres/postgres-exporter.yaml`): module
+- **postgres-nodeport** (`provision/minikube/keycloak/templates/postgres/postgres-nodeport.yaml`): module
+- **postgres-service** (`provision/minikube/keycloak/templates/postgres/postgres-service.yaml`): module
+- **Chart** (`provision/minikube/monitoring/Chart.yaml`): module
+- **values** (`provision/minikube/monitoring/values.yaml`): module
+- **graphite_mapping** (`provision/minikube/monitoring/config/graphite_mapping.yaml`): module
+- **cadvisor-podmonitor** (`provision/minikube/monitoring/templates/cadvisor-podmonitor.yaml`): module
+- **cadvisor** (`provision/minikube/monitoring/templates/cadvisor.yaml`): module
+- **dashboards-json-configmap** (`provision/minikube/monitoring/templates/dashboards-json-configmap.yaml`): module
+- **grafana-ingress** (`provision/minikube/monitoring/templates/grafana-ingress.yaml`): module
+- **graphite-configmap** (`provision/minikube/monitoring/templates/graphite-configmap.yaml`): module
+- **graphite-exporter** (`provision/minikube/monitoring/templates/graphite-exporter.yaml`): module
+- **jaeger-ingress** (`provision/minikube/monitoring/templates/jaeger-ingress.yaml`): module
+- **jaeger-nodeport** (`provision/minikube/monitoring/templates/jaeger-nodeport.yaml`): module
+- **jaeger-pvc** (`provision/minikube/monitoring/templates/jaeger-pvc.yaml`): module
+- **prometheus-ingress** (`provision/minikube/monitoring/templates/prometheus-ingress.yaml`): module
+- **Chart** (`provision/openshift/monitoring/Chart.yaml`): module
+- **values** (`provision/openshift/monitoring/values.yaml`): module
+- **dashboards-json-configmap** (`provision/openshift/monitoring/templates/dashboards-json-configmap.yaml`): module
+- **tempo** (`provision/openshift/monitoring/templates/tempo.yaml`): module
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `F` (37.74/100)
 - **Technical Debt Score**: 62.26
-- **Estimated Remediation Effort**: 385.28h
+- **Estimated Remediation Effort**: 314.36h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 42.00 | 0.20 | avg_cc=2.78, max_cc=34, duplication=58.58%, dead_code=4 |
+| Code Quality | `F` | 42.00 | 0.20 | avg_cc=2.78, max_cc=34, duplication=61.47%, dead_code=4 |
 | Dependency Health | `C` | 73.57 | 0.15 | dependencies=35, outdated=0, vulnerable=8, has_lockfile=False |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=2.73, max_cognitive=53, fitness_violations=3, oversized_files=1 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=30, operational_antipatterns=55, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=184, secrets=1, pipeline_security_findings=80 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=30, operational_antipatterns=59, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=184, secrets=1, pipeline_security_findings=28 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (58.58) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (61.47) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (53.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (34.0) exceeds policy threshold (20.0).
 
@@ -243,7 +233,7 @@ Showing top 60 representative components out of 73 across 5 module group(s):
 - `playwright` `1.45.1` (PyPI, `benchmark/src/main/python/requirements.txt`)
 - `requests` `2.32.3` (PyPI, `benchmark/src/main/python/requirements.txt`)
 - `typing_extensions` `4.7.1` (PyPI, `benchmark/src/main/python/requirements.txt`)
-- `@antora/cli` `3.2.1` (npm, `antora/package.json`)
+- `@antora/cli` `3.2.3` (npm, `antora/package.json`)
 - `@antora/collector-extension` `1.0.3` (npm, `antora/package.json`)
 - ... (+5 more dependencies)
 

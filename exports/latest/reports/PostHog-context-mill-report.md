@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/context-mill
 # Repository Architecture Analysis: PostHog/context-mill
 
 ## Metadata
-- **SHA**: `e5f35624bd90ae750f63ff9b9e44ecd89cde2bd4`
+- **SHA**: `5f1da19242d464bc47895b33e43a03d54e3de328`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.11
+- **avg_cognitive_complexity**: 3.1
 - **avg_cyclomatic_complexity**: 3.02
 - **component_count**: 230
 - **dead_code_count**: 17
 - **dead_code_symbols**: 17 entry(ies)
-- **duplication_pct**: 67.87
+- **duplication_pct**: 68.28
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 426
+- **files_analyzed**: 424
 - **fitness_passed**: False
 - **fitness_violation_count**: 20
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 31605
+- **loc**: 31446
 - **max_cognitive_complexity**: 139
 - **max_cyclomatic_complexity**: 75
-- **sloc**: 25210
-- **test_file_count**: 49
+- **sloc**: 25083
+- **test_file_count**: 50
 
 # Architecture: PostHog/context-mill
 
 ## Context
 - **Repository**: `PostHog/context-mill`
-- **SHA**: `e5f35624bd90ae750f63ff9b9e44ecd89cde2bd4`
+- **SHA**: `5f1da19242d464bc47895b33e43a03d54e3de328`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -141,17 +141,17 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.30/100)
-- **Technical Debt Score**: 68.70
-- **Estimated Remediation Effort**: 2991.50h
+- **Overall Grade**: `F` (32.19/100)
+- **Technical Debt Score**: 67.81
+- **Estimated Remediation Effort**: 3296.36h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.92 | 0.20 | avg_cc=3.02, max_cc=75, duplication=67.87%, dead_code=17 |
-| Dependency Health | `A` | 96.80 | 0.15 | dependencies=13932, outdated=0, vulnerable=893, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.11, max_cognitive=139, fitness_violations=20, oversized_files=1 |
-| Pipeline Health | `F` | 2.00 | 0.15 | workflows=9, operational_antipatterns=16, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=2889, secrets=0, pipeline_security_findings=4 |
+| Code Quality | `F` | 29.92 | 0.20 | avg_cc=3.02, max_cc=75, duplication=68.28%, dead_code=17 |
+| Dependency Health | `A` | 96.71 | 0.15 | dependencies=13934, outdated=0, vulnerable=918, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.10, max_cognitive=139, fitness_violations=20, oversized_files=1 |
+| Pipeline Health | `F` | 8.00 | 0.15 | workflows=8, operational_antipatterns=15, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3195, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -173,13 +173,13 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ErrorBoundary -> Layout -> ErrorBoundary)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (HomeScreen -> RootNavigator -> HomeScreen)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ProfileScreen -> RootNavigator -> ProfileScreen)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (67.87) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (68.28) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (139.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (75.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 13932 | **Vulnerabilities**: 2889 | **Secrets**: 0
+- **Dependencies Parsed**: 13934 | **Vulnerabilities**: 3195 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `EEF-CVE-2026-105659`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -254,7 +254,7 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - `python-multipart` `0.0.9` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `sqlalchemy` `2.0.0` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `uvicorn` `0.27.0` (PyPI, `example-apps/fastapi/requirements.txt`)
-- ... (+13902 more dependencies)
+- ... (+13904 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -289,8 +289,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["PostHog/context-mill (9 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (5 workflows · 8 jobs)"]
+  pipeline_root(["PostHog/context-mill (8 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (4 workflows · 7 jobs)"]
     direction TB
     subgraph sg_wf_2_PostHog_Context_Mill___E2E_tests["PostHog Context Mill - E2E tests (2 jobs)"]
       direction TB
@@ -301,38 +301,31 @@ graph TD;
       job_2_discover --> job_2_test
     end
     pipeline_root --> wf_2_PostHog_Context_Mill___E2E_tests
-    subgraph sg_wf_3_Install_skill_evals["Install skill evals (1 jobs)"]
+    subgraph sg_wf_3_PostHog_Context_Mill___Integration_tests["PostHog Context Mill - Integration tests (2 jobs)"]
       direction TB
-      wf_3_Install_skill_evals(["Trigger: Install skill evals"]):::atlasWorkflow
-      job_3_run["run"]:::atlasJob
-      wf_3_Install_skill_evals --> job_3_run
+      wf_3_PostHog_Context_Mill___Integration_tests(["Trigger: PostHog Context Mill - Integration tests"]):::atlasWorkflow
+      job_3_discover["discover"]:::atlasJob
+      job_3_test["test"]:::atlasJob
+      wf_3_PostHog_Context_Mill___Integration_tests --> job_3_discover
+      job_3_discover --> job_3_test
     end
-    pipeline_root --> wf_3_Install_skill_evals
-    subgraph sg_wf_4_PostHog_Context_Mill___Integration_tests["PostHog Context Mill - Integration tests (2 jobs)"]
+    pipeline_root --> wf_3_PostHog_Context_Mill___Integration_tests
+    subgraph sg_wf_4_Mirror_dry_run["Mirror dry run (1 jobs)"]
       direction TB
-      wf_4_PostHog_Context_Mill___Integration_tests(["Trigger: PostHog Context Mill - Integration tests"]):::atlasWorkflow
-      job_4_discover["discover"]:::atlasJob
-      job_4_test["test"]:::atlasJob
-      wf_4_PostHog_Context_Mill___Integration_tests --> job_4_discover
-      job_4_discover --> job_4_test
+      wf_4_Mirror_dry_run(["Trigger: Mirror dry run"]):::atlasWorkflow
+      job_4_dry_run["dry-run"]:::atlasJob
+      wf_4_Mirror_dry_run --> job_4_dry_run
     end
-    pipeline_root --> wf_4_PostHog_Context_Mill___Integration_tests
-    subgraph sg_wf_5_Mirror_dry_run["Mirror dry run (1 jobs)"]
+    pipeline_root --> wf_4_Mirror_dry_run
+    subgraph sg_wf_7_Wizard_CI_Trigger["Wizard CI Trigger (2 jobs)"]
       direction TB
-      wf_5_Mirror_dry_run(["Trigger: Mirror dry run"]):::atlasWorkflow
-      job_5_dry_run["dry-run"]:::atlasJob
-      wf_5_Mirror_dry_run --> job_5_dry_run
+      wf_7_Wizard_CI_Trigger(["Trigger: Wizard CI Trigger"]):::atlasWorkflow
+      job_7_post_welcome["post-welcome"]:::atlasJob
+      job_7_handle_command["handle-command"]:::atlasJob
+      wf_7_Wizard_CI_Trigger --> job_7_post_welcome
+      wf_7_Wizard_CI_Trigger --> job_7_handle_command
     end
-    pipeline_root --> wf_5_Mirror_dry_run
-    subgraph sg_wf_8_Wizard_CI_Trigger["Wizard CI Trigger (2 jobs)"]
-      direction TB
-      wf_8_Wizard_CI_Trigger(["Trigger: Wizard CI Trigger"]):::atlasWorkflow
-      job_8_post_welcome["post-welcome"]:::atlasJob
-      job_8_handle_command["handle-command"]:::atlasJob
-      wf_8_Wizard_CI_Trigger --> job_8_post_welcome
-      wf_8_Wizard_CI_Trigger --> job_8_handle_command
-    end
-    pipeline_root --> wf_8_Wizard_CI_Trigger
+    pipeline_root --> wf_7_Wizard_CI_Trigger
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 3 jobs)"]
     direction TB
@@ -345,13 +338,13 @@ graph TD;
       job_0_check_version --> job_0_build_and_release
     end
     pipeline_root --> wf_0_Build_and_release
-    subgraph sg_wf_6_release_please["release-please (1 jobs)"]
+    subgraph sg_wf_5_release_please["release-please (1 jobs)"]
       direction TB
-      wf_6_release_please(["Trigger: release-please"]):::atlasWorkflow
-      job_6_release_please["release-please"]:::atlasJob
-      wf_6_release_please --> job_6_release_please
+      wf_5_release_please(["Trigger: release-please"]):::atlasWorkflow
+      job_5_release_please["release-please"]:::atlasJob
+      wf_5_release_please --> job_5_release_please
     end
-    pipeline_root --> wf_6_release_please
+    pipeline_root --> wf_5_release_please
   end
   subgraph sg_grp_2_CI___Verification["CI & Verification (1 workflows · 1 jobs)"]
     direction TB
@@ -365,12 +358,12 @@ graph TD;
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_7_Security["Security (1 jobs)"]
+    subgraph sg_wf_6_Security["Security (1 jobs)"]
       direction TB
-      wf_7_Security(["Trigger: Security"]):::atlasWorkflow
-      job_7_semgrep_general["semgrep-general"]:::atlasJob
-      wf_7_Security --> job_7_semgrep_general
+      wf_6_Security(["Trigger: Security"]):::atlasWorkflow
+      job_6_semgrep_general["semgrep-general"]:::atlasJob
+      wf_6_Security --> job_6_semgrep_general
     end
-    pipeline_root --> wf_7_Security
+    pipeline_root --> wf_6_Security
   end
 ```

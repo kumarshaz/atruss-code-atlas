@@ -480,10 +480,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 66.3,
+    "overall_score": 66.28,
     "overall_grade": "D",
-    "technical_debt_score": 33.7,
-    "remediation_hours": 104.44,
+    "technical_debt_score": 33.72,
+    "remediation_hours": 108.44,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -497,7 +497,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=74, secrets=0, pipeline_security_findings=2"
+        "details": "vulnerabilities=78, secrets=0, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -515,10 +515,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 96.0,
+        "score": 95.89,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=475, outdated=0, vulnerable=38, has_lockfile=True"
+        "details": "dependencies=475, outdated=0, vulnerable=39, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2606,7 +2606,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3xgq-45jj-v275"
+        "GHSA-3xgq-45jj-v275",
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-w3gc-668g-rf8f"
       ]
     },
     {
@@ -3652,7 +3654,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ]
     },
     {
       "name": "glob-parent",
@@ -6418,6 +6422,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr",
         "GHSA-3h5v-q93c-6h6q",
         "GHSA-96hv-2xvq-fx4p"
       ]
@@ -7145,6 +7150,32 @@
       "line": 1974
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.3",
+      "installed_version": "7.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1974
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.3",
+      "installed_version": "7.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1974
+    },
+    {
       "id": "GHSA-73rr-hh4g-fpgx",
       "package": "diff",
       "purl": "pkg:npm/diff@4.0.2",
@@ -7299,6 +7330,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package-lock.json",
       "line": 2795
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@7.2.0",
+      "installed_version": "7.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 2880
     },
     {
       "id": "GHSA-h3mg-xc3c-68pw",
@@ -7717,6 +7761,19 @@
       "line": 5388
     },
     {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@7.5.6",
+      "installed_version": "7.5.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 5432
+    },
+    {
       "id": "GHSA-3h5v-q93c-6h6q",
       "package": "ws",
       "purl": "pkg:npm/ws@7.5.6",
@@ -7800,14 +7857,14 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "d6b48422-b89a-44f2-b047-c0004735d2ac",
+      "source": "b12c079c-180e-46d6-a11e-963f1e721823",
       "source_type": "code_module",
       "target": "release.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "d6b48422-b89a-44f2-b047-c0004735d2ac",
+      "source": "b12c079c-180e-46d6-a11e-963f1e721823",
       "source_type": "code_module",
       "target": "test.yml#build",
       "target_type": "ci_job",

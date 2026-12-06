@@ -259,6 +259,22 @@
               }
             },
             {
+              "id": "GHSA-37g9-w4hg-h9qr",
+              "name": "VULNERABILITY_GHSA-37g9-w4hg-h9qr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-37g9-w4hg-h9qr affecting ws."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-3gg2-335m-rxc6",
               "name": "VULNERABILITY_GHSA-3gg2-335m-rxc6",
               "shortDescription": {
@@ -503,22 +519,6 @@
               "name": "VULNERABILITY_GHSA-4c96-w8v2-p28j",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-4c96-w8v2-p28j affecting deno."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-4grx-2x9w-596c",
-              "name": "VULNERABILITY_GHSA-4grx-2x9w-596c",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-4grx-2x9w-596c affecting rsa."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -1607,6 +1607,22 @@
               "name": "VULNERABILITY_GHSA-c38w-74pg-36hr",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-c38w-74pg-36hr affecting rsa."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-c6wh-w8c3-cv3g",
+              "name": "VULNERABILITY_GHSA-c6wh-w8c3-cv3g",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-c6wh-w8c3-cv3g affecting glob."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -4643,22 +4659,6 @@
               }
             },
             {
-              "id": "RUSTSEC-2026-0249",
-              "name": "VULNERABILITY_RUSTSEC-2026-0249",
-              "shortDescription": {
-                "text": "Known vulnerability RUSTSEC-2026-0249 affecting smartstring."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "RUSTSEC-2026-0258",
               "name": "VULNERABILITY_RUSTSEC-2026-0258",
               "shortDescription": {
@@ -5463,6 +5463,22 @@
               "name": "VULNERABILITY_RUSTSEC-2026-0592",
               "shortDescription": {
                 "text": "Known vulnerability RUSTSEC-2026-0592 affecting url."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0620",
+              "name": "VULNERABILITY_RUSTSEC-2026-0620",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0620 affecting curve25519-dalek."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -6320,6 +6336,32 @@
                 "region": {
                   "startLine": 146,
                   "endLine": 146
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/edge-runtime"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0620",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0620] curve25519-dalek 4.1.3: Vulnerable package curve25519-dalek"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 151,
+                  "endLine": 151
                 }
               }
             }
@@ -8515,6 +8557,32 @@
           }
         },
         {
+          "ruleId": "GHSA-c38w-74pg-36hr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c38w-74pg-36hr] rsa 0.9.10: Vulnerable package rsa"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 564,
+                  "endLine": 564
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/edge-runtime"
+          }
+        },
+        {
           "ruleId": "RUSTSEC-2023-0071",
           "level": "warning",
           "message": {
@@ -9596,32 +9664,6 @@
                 "region": {
                   "startLine": 585,
                   "endLine": 585
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "supabase/edge-runtime"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0249",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0249] smartstring 1.0.1: Vulnerable package smartstring"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 635,
-                  "endLine": 635
                 }
               }
             }
@@ -16538,6 +16580,32 @@
                 "region": {
                   "startLine": 6,
                   "endLine": 6
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/edge-runtime"
+          }
+        },
+        {
+          "ruleId": "GHSA-37g9-w4hg-h9qr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-37g9-w4hg-h9qr] ws 8.18.1: Vulnerable package ws"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/base/test_cases/commonjs-ws-websocket/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "endLine": 5
                 }
               }
             }
@@ -28433,32 +28501,6 @@
           }
         },
         {
-          "ruleId": "GHSA-4grx-2x9w-596c",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-4grx-2x9w-596c] rsa : Vulnerable package rsa"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "ext/node/Cargo.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 1
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "supabase/edge-runtime"
-          }
-        },
-        {
           "ruleId": "GHSA-4p46-pwfr-66x6",
           "level": "warning",
           "message": {
@@ -33191,6 +33233,32 @@
           }
         },
         {
+          "ruleId": "GHSA-c6wh-w8c3-cv3g",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c6wh-w8c3-cv3g] glob 7.2.3: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k6/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1217,
+                  "endLine": 1217
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/edge-runtime"
+          }
+        },
+        {
           "ruleId": "GHSA-952p-6rrq-rcjv",
           "level": "warning",
           "message": {
@@ -33793,32 +33861,6 @@
           "level": "warning",
           "message": {
             "text": "[GHSA-2grh-hm3w-w7hv] tokio : Vulnerable package tokio"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "vendor/deno_crypto/Cargo.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 1
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "supabase/edge-runtime"
-          }
-        },
-        {
-          "ruleId": "GHSA-4grx-2x9w-596c",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-4grx-2x9w-596c] rsa : Vulnerable package rsa"
           },
           "locations": [
             {
@@ -34506,6 +34548,32 @@
                 "region": {
                   "startLine": 18,
                   "endLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/edge-runtime"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0620",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0620] curve25519-dalek 4.1.3: Vulnerable package curve25519-dalek"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/deno_crypto/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 24,
+                  "endLine": 24
                 }
               }
             }

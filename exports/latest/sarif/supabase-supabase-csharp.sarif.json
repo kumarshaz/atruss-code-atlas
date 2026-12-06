@@ -156,6 +156,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-013",
+              "name": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+              "shortDescription": {
+                "text": "actions/checkout persists git credentials in job that uploads artifacts."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+              }
+            },
+            {
               "id": "ATRUSS-SEC-005",
               "name": "HIGH_ENTROPY_SECRET",
               "shortDescription": {
@@ -179,6 +198,22 @@
               "name": "VULNERABILITY_GHSA-59j7-ghrg-fj52",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-59j7-ghrg-fj52 affecting System.IdentityModel.Tokens.Jwt."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-5crp-9r3c-p9vr",
+              "name": "VULNERABILITY_GHSA-5crp-9r3c-p9vr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5crp-9r3c-p9vr affecting Newtonsoft.Json."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -336,8 +371,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 30
+                  "startLine": 18,
+                  "endLine": 34
                 }
               }
             }
@@ -347,6 +382,195 @@
             "category": "pipeline",
             "repository": "supabase/supabase-csharp",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'gate-unit' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-and-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "endLine": 107
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'gate-unit' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-and-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'gate-e2e' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-and-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 109,
+                  "endLine": 164
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'gate-e2e' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-and-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 118,
+                  "endLine": 118
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'gate-e2e' step 3 uses unpinned action 'supabase/setup-cli@v3'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-and-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 126,
+                  "endLine": 126
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-002",
+          "level": "warning",
+          "message": {
+            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-and-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 140,
+                  "endLine": 140
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Job 'build-and-test' omits least-privilege 'permissions:' or sets write-all."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-and-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 166,
+                  "endLine": 184
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
           }
         },
         {
@@ -363,8 +587,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 32,
-                  "endLine": 106
+                  "startLine": 166,
+                  "endLine": 184
                 }
               }
             }
@@ -374,67 +598,13 @@
             "category": "pipeline",
             "repository": "supabase/supabase-csharp",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'build-and-test' step 3 uses unpinned action 'supabase/setup-cli@v3'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/build-and-test.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 53,
-                  "endLine": 53
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/supabase-csharp",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'build-and-test' step 6 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/build-and-test.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 95,
-                  "endLine": 95
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/supabase-csharp",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'baseline-tightened' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'scheduled-run-failure' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -444,8 +614,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 109,
-                  "endLine": 131
+                  "startLine": 186,
+                  "endLine": 208
                 }
               }
             }
@@ -455,6 +625,87 @@
             "category": "pipeline",
             "repository": "supabase/supabase-csharp",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'compare-baselines' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-and-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 210,
+                  "endLine": 232
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'quality-gate-tests' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-and-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 234,
+                  "endLine": 280
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'quality-gate-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build-and-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 242,
+                  "endLine": 242
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
           }
         },
         {
@@ -471,8 +722,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 135,
-                  "endLine": 161
+                  "startLine": 282,
+                  "endLine": 307
                 }
               }
             }
@@ -498,8 +749,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 32
+                  "startLine": 13,
+                  "endLine": 27
                 }
               }
             }
@@ -525,8 +776,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 74
+                  "startLine": 29,
+                  "endLine": 70
                 }
               }
             }
@@ -552,8 +803,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 63,
-                  "endLine": 63
+                  "startLine": 59,
+                  "endLine": 59
                 }
               }
             }
@@ -579,8 +830,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 32
+                  "startLine": 12,
+                  "endLine": 26
                 }
               }
             }
@@ -606,8 +857,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 73
+                  "startLine": 28,
+                  "endLine": 66
                 }
               }
             }
@@ -633,8 +884,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 63,
-                  "endLine": 63
+                  "startLine": 56,
+                  "endLine": 56
                 }
               }
             }
@@ -660,8 +911,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15,
-                  "endLine": 28
+                  "startLine": 13,
+                  "endLine": 27
                 }
               }
             }
@@ -687,8 +938,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 30,
-                  "endLine": 65
+                  "startLine": 29,
+                  "endLine": 61
                 }
               }
             }
@@ -715,7 +966,7 @@
                 },
                 "region": {
                   "startLine": 10,
-                  "endLine": 33
+                  "endLine": 34
                 }
               }
             }
@@ -742,7 +993,7 @@
                 },
                 "region": {
                   "startLine": 10,
-                  "endLine": 33
+                  "endLine": 34
                 }
               }
             }
@@ -769,7 +1020,7 @@
                 },
                 "region": {
                   "startLine": 10,
-                  "endLine": 33
+                  "endLine": 34
                 }
               }
             }
@@ -795,8 +1046,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 27,
-                  "endLine": 27
+                  "startLine": 28,
+                  "endLine": 28
                 }
               }
             }
@@ -806,33 +1057,6 @@
             "category": "pipeline",
             "repository": "supabase/supabase-csharp",
             "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/release.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 35,
-                  "endLine": 76
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "supabase/supabase-csharp",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
           }
         },
         {
@@ -849,8 +1073,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 35,
-                  "endLine": 76
+                  "startLine": 36,
+                  "endLine": 95
                 }
               }
             }
@@ -876,8 +1100,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 51,
-                  "endLine": 51
+                  "startLine": 53,
+                  "endLine": 53
                 }
               }
             }
@@ -887,33 +1111,6 @@
             "category": "pipeline",
             "repository": "supabase/supabase-csharp",
             "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-002",
-          "level": "warning",
-          "message": {
-            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/release.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 59,
-                  "endLine": 59
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "supabase/supabase-csharp",
-            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
           }
         },
         {
@@ -930,8 +1127,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 65,
-                  "endLine": 65
+                  "startLine": 84,
+                  "endLine": 84
                 }
               }
             }
@@ -957,8 +1154,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 77,
-                  "endLine": 112
+                  "startLine": 96,
+                  "endLine": 141
                 }
               }
             }
@@ -974,7 +1171,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'mark-api-shipped' step 4 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA."
+            "text": "Job 'mark-api-shipped' step 5 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -984,8 +1181,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 102,
-                  "endLine": 102
+                  "startLine": 127,
+                  "endLine": 127
                 }
               }
             }
@@ -1141,8 +1338,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 26,
-                  "endLine": 26
+                  "startLine": 27,
+                  "endLine": 27
                 }
               }
             }
@@ -1391,7 +1588,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (90.46) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (90.7) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -1417,7 +1614,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (49.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (37.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -1443,7 +1640,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (36.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (41.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -1833,6 +2030,32 @@
           }
         },
         {
+          "ruleId": "ATRUSS-ARCH-004",
+          "level": "error",
+          "message": {
+            "text": "Circular dependency detected between architectural components. (FailingChunkHandler -> InFlightCountingHandler -> FailingChunkHandler)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/Storage/Storage.Tests/FileBuckets/ResumableUpload/ResumableUploadLifecycleContractTests.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "supabase/supabase-csharp"
+          }
+        },
+        {
           "ruleId": "GHSA-8g4q-xg66-9fp4",
           "level": "warning",
           "message": {
@@ -2022,6 +2245,33 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
+            "text": "High-entropy credential candidate (H=4.78 > 4.5) detected. Snippet: private const string ServiceKey = \"sb_s***REDACTED***\";"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/Supabase/Supabase.Tests/TableChanges/TableChangesTests.cs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "supabase/supabase-csharp",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
             "text": "High-entropy credential candidate (H=4.63 > 4.5) detected. Snippet: private const string PublishableKey = \"sb_p***REDACTED***\";"
           },
           "locations": [
@@ -2043,6 +2293,162 @@
             "category": "secret",
             "repository": "supabase/supabase-csharp",
             "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "GHSA-5crp-9r3c-p9vr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5crp-9r3c-p9vr] Newtonsoft.Json 12.0.1: Vulnerable package Newtonsoft.Json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/quality-gate/fixtures/vuln-accepted/base/Sample/Sample.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-csharp"
+          }
+        },
+        {
+          "ruleId": "GHSA-5crp-9r3c-p9vr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5crp-9r3c-p9vr] Newtonsoft.Json 12.0.1: Vulnerable package Newtonsoft.Json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/quality-gate/fixtures/vuln-fixture-suppression-ignored/base/scripts/quality-gate/fixtures/decoy/Sample/Sample.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-csharp"
+          }
+        },
+        {
+          "ruleId": "GHSA-5crp-9r3c-p9vr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5crp-9r3c-p9vr] Newtonsoft.Json 12.0.1: Vulnerable package Newtonsoft.Json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/quality-gate/fixtures/vuln-fixture-suppression-ignored/overlay/Sample/Sample.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-csharp"
+          }
+        },
+        {
+          "ruleId": "GHSA-5crp-9r3c-p9vr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5crp-9r3c-p9vr] Newtonsoft.Json 12.0.1: Vulnerable package Newtonsoft.Json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/quality-gate/fixtures/vuln-shipped-existing/base/Sample/Sample.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-csharp"
+          }
+        },
+        {
+          "ruleId": "GHSA-5crp-9r3c-p9vr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5crp-9r3c-p9vr] Newtonsoft.Json 12.0.1: Vulnerable package Newtonsoft.Json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/quality-gate/fixtures/vuln-shipped-introduced/overlay/Sample/Sample.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-csharp"
+          }
+        },
+        {
+          "ruleId": "GHSA-5crp-9r3c-p9vr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5crp-9r3c-p9vr] Newtonsoft.Json 12.0.1: Vulnerable package Newtonsoft.Json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/quality-gate/fixtures/vuln-test-only/overlay/Sample.Tests/Sample.Tests.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-csharp"
           }
         }
       ]

@@ -1,12 +1,12 @@
 {
   "repository": "PostHog/posthog-go",
-  "sha": "197bb08cfb47ea1f3e37b545d2644af37dfcf688",
+  "sha": "e2b22ed2570020462fb13d36a296cae3db4a1425",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 235,
-    "loc": 78972,
-    "sloc": 65942,
-    "component_count": 235,
+    "files_analyzed": 247,
+    "loc": 86839,
+    "sloc": 72290,
+    "component_count": 247,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 126,
+    "test_file_count": 137,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -217,10 +217,10 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "name": "Set up Go 1.21",
+              "name": "Set up Go 1.24",
               "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
-                "go-version": 1.21
+                "go-version": 1.24
               }
             },
             {
@@ -238,10 +238,10 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "name": "Set up Go 1.21",
+              "name": "Set up Go 1.24",
               "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
-                "go-version": 1.21
+                "go-version": 1.24
               }
             },
             {
@@ -1462,7 +1462,7 @@
             "cancel-in-progress": "${{ github.event_name == 'pull_request' }}"
           },
           "env": {
-            "HARNESS_IMAGE": "ghcr.io/posthog/sdk-test-harness:1.33.0@sha256:c501156720c1f5a4daab18eabd6bd29507c340e8260c26d7bd7c87acac582c2f"
+            "HARNESS_IMAGE": "ghcr.io/posthog/sdk-test-harness:1.34.0@sha256:43f75861fbcf5bc6c3d35511caa2be2d55274054c6071ebeb943aca0bcd0633a"
           },
           "steps": [
             {
@@ -1665,7 +1665,7 @@
             "fail-fast": false,
             "matrix": {
               "go-version": [
-                "1.21",
+                "1.24",
                 "1.x"
               ]
             }
@@ -1814,7 +1814,7 @@
               "name": "Set up Go",
               "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
-                "go-version": "1.21"
+                "go-version": "1.24"
               }
             },
             {
@@ -1830,7 +1830,7 @@
             "fail-fast": false,
             "matrix": {
               "go-version": [
-                "1.21",
+                "1.24",
                 "1.x"
               ]
             }
@@ -1853,7 +1853,7 @@
             },
             {
               "name": "Test debug-image discovery",
-              "if": "matrix.go-version == '1.21'",
+              "if": "matrix.go-version == '1.24'",
               "env": {
                 "BUILD_ID_SEED": "${{ github.sha }}-${{ github.job }}-${{ matrix.go-version }}"
               },
@@ -1868,7 +1868,7 @@
             "fail-fast": false,
             "matrix": {
               "go-version": [
-                "1.21",
+                "1.24",
                 "1.x"
               ]
             }
@@ -1891,7 +1891,7 @@
             },
             {
               "name": "Race-test debug-image discovery",
-              "if": "matrix.go-version == '1.21'",
+              "if": "matrix.go-version == '1.24'",
               "env": {
                 "BUILD_ID_SEED": "${{ github.sha }}-${{ github.job }}-${{ matrix.go-version }}"
               },
@@ -1906,7 +1906,7 @@
             "fail-fast": false,
             "matrix": {
               "go-version": [
-                "1.21",
+                "1.24",
                 "1.x"
               ]
             }
@@ -2294,6 +2294,18 @@
       "line": 1
     },
     {
+      "name": "disable",
+      "type": "module",
+      "file": "disable.go",
+      "line": 1
+    },
+    {
+      "name": "disable_test",
+      "type": "module",
+      "file": "disable_test.go",
+      "line": 1
+    },
+    {
       "name": "emails",
       "type": "module",
       "file": "emails.go",
@@ -2312,6 +2324,18 @@
       "line": 1
     },
     {
+      "name": "emails_batch",
+      "type": "module",
+      "file": "emails_batch.go",
+      "line": 1
+    },
+    {
+      "name": "emails_batch_test",
+      "type": "module",
+      "file": "emails_batch_test.go",
+      "line": 1
+    },
+    {
       "name": "emails_error",
       "type": "module",
       "file": "emails_error.go",
@@ -2321,6 +2345,12 @@
       "name": "emails_fakes_test",
       "type": "module",
       "file": "emails_fakes_test.go",
+      "line": 1
+    },
+    {
+      "name": "emails_scheduled_test",
+      "type": "module",
+      "file": "emails_scheduled_test.go",
       "line": 1
     },
     {
@@ -2402,6 +2432,12 @@
       "line": 1
     },
     {
+      "name": "error_tracking_slog_properties_test",
+      "type": "module",
+      "file": "error_tracking_slog_properties_test.go",
+      "line": 1
+    },
+    {
       "name": "error_tracking_slog_test",
       "type": "module",
       "file": "error_tracking_slog_test.go",
@@ -2474,9 +2510,33 @@
       "line": 1
     },
     {
+      "name": "feature_flag_evaluations_failed_test",
+      "type": "module",
+      "file": "feature_flag_evaluations_failed_test.go",
+      "line": 1
+    },
+    {
+      "name": "feature_flag_evaluations_read_options_test",
+      "type": "module",
+      "file": "feature_flag_evaluations_read_options_test.go",
+      "line": 1
+    },
+    {
       "name": "feature_flag_evaluations_test",
       "type": "module",
       "file": "feature_flag_evaluations_test.go",
+      "line": 1
+    },
+    {
+      "name": "feature_flag_known_absent",
+      "type": "module",
+      "file": "feature_flag_known_absent.go",
+      "line": 1
+    },
+    {
+      "name": "feature_flag_payload_validation_test",
+      "type": "module",
+      "file": "feature_flag_payload_validation_test.go",
       "line": 1
     },
     {
@@ -2519,6 +2579,18 @@
       "name": "feature_flags_flags_test",
       "type": "module",
       "file": "feature_flags_flags_test.go",
+      "line": 1
+    },
+    {
+      "name": "feature_flags_group_key_test",
+      "type": "module",
+      "file": "feature_flags_group_key_test.go",
+      "line": 1
+    },
+    {
+      "name": "feature_flags_known_absent_test",
+      "type": "module",
+      "file": "feature_flags_known_absent_test.go",
       "line": 1
     },
     {
@@ -2675,6 +2747,12 @@
       "name": "flush_test",
       "type": "module",
       "file": "flush_test.go",
+      "line": 1
+    },
+    {
+      "name": "get_all_flags_fallback_test",
+      "type": "module",
+      "file": "get_all_flags_fallback_test.go",
       "line": 1
     },
     {
@@ -2906,18 +2984,6 @@
       "line": 1
     },
     {
-      "name": "timeout_15",
-      "type": "module",
-      "file": "timeout_15.go",
-      "line": 1
-    },
-    {
-      "name": "timeout_16",
-      "type": "module",
-      "file": "timeout_16.go",
-      "line": 1
-    },
-    {
       "name": "timestamp_test",
       "type": "module",
       "file": "timestamp_test.go",
@@ -3125,6 +3191,12 @@
       "name": "main_test",
       "type": "module",
       "file": "internal/cmd/reference/main_test.go",
+      "line": 1
+    },
+    {
+      "name": "reference_markdown_test",
+      "type": "module",
+      "file": "internal/cmd/reference/reference_markdown_test.go",
       "line": 1
     },
     {
@@ -3845,9 +3917,9 @@
     },
     {
       "name": "github.com/posthog/posthog-go/v2",
-      "version": "2.6.0",
+      "version": "2.14.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.6.0",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.14.0",
       "manifest_file": "otel/go.mod",
       "line": 6,
       "is_direct": true,
@@ -4796,9 +4868,9 @@
     },
     {
       "name": "github.com/posthog/posthog-go/v2",
-      "version": "2.6.0",
+      "version": "2.14.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.6.0",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.14.0",
       "manifest_file": "posthogmcpgo/go.mod",
       "line": 10,
       "is_direct": true,
@@ -5065,9 +5137,9 @@
     },
     {
       "name": "github.com/posthog/posthog-go/v2",
-      "version": "2.6.0",
+      "version": "2.14.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.6.0",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.14.0",
       "manifest_file": "posthogmcpsdk/go.mod",
       "line": 8,
       "is_direct": true,
@@ -5807,7 +5879,7 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "0b086a86-712e-40d8-8511-38d0b0acb25f",
+      "source": "c25033c9-24d6-4352-80bb-c45ac2740ba1",
       "source_type": "code_module",
       "target": "sdk-compliance.yml#compliance",
       "target_type": "ci_job",

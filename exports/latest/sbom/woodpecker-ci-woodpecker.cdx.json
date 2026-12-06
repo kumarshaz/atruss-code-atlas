@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:77107e6c-f8ac-456f-a10d-7e771186d95c",
+  "serialNumber": "urn:uuid:6e43c81a-7603-4482-831a-a765943a6093",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/woodpecker-ci/woodpecker@853b29cfbfa8e63d611fe8c0c68a954112542663",
+      "bom-ref": "pkg:github/woodpecker-ci/woodpecker@7326d070fe79255351418fef2914199c7892c68b",
       "name": "woodpecker-ci/woodpecker",
-      "version": "853b29cfbfa8e63d611fe8c0c68a954112542663"
+      "version": "7326d070fe79255351418fef2914199c7892c68b"
     }
   },
   "components": [
@@ -2048,10 +2048,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/golang-jwt/jwt/v5@5.3.1",
+      "bom-ref": "pkg:golang/github.com/golang-jwt/jwt/v5@5.4.0",
       "name": "github.com/golang-jwt/jwt/v5",
-      "version": "5.3.1",
-      "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@5.3.1",
+      "version": "5.4.0",
+      "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@5.4.0",
       "scope": "required",
       "properties": [
         {
@@ -3896,10 +3896,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/gitlab.com/gitlab-org/api/client-go/v3@3.57.0",
+      "bom-ref": "pkg:golang/gitlab.com/gitlab-org/api/client-go/v3@3.61.1",
       "name": "gitlab.com/gitlab-org/api/client-go/v3",
-      "version": "3.57.0",
-      "purl": "pkg:golang/gitlab.com/gitlab-org/api/client-go/v3@3.57.0",
+      "version": "3.61.1",
+      "purl": "pkg:golang/gitlab.com/gitlab-org/api/client-go/v3@3.61.1",
       "scope": "required",
       "properties": [
         {
@@ -6537,7 +6537,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/woodpecker-ci/woodpecker@853b29cfbfa8e63d611fe8c0c68a954112542663",
+      "ref": "pkg:github/woodpecker-ci/woodpecker@7326d070fe79255351418fef2914199c7892c68b",
       "dependsOn": [
         "pkg:golang/al.essio.dev/pkg/shellescape@1.6.1",
         "pkg:golang/charm.land/huh/v2@2.0.3",
@@ -6562,7 +6562,7 @@
         "pkg:golang/github.com/gitsight/go-vcsurl@1.0.1",
         "pkg:golang/github.com/go-sql-driver/mysql@1.11.0",
         "pkg:golang/github.com/go-viper/mapstructure/v2@2.5.0",
-        "pkg:golang/github.com/golang-jwt/jwt/v5@5.3.1",
+        "pkg:golang/github.com/golang-jwt/jwt/v5@5.4.0",
         "pkg:golang/github.com/google/go-github/v93@93.0.0",
         "pkg:golang/github.com/hashicorp/go-hclog@1.6.3",
         "pkg:golang/github.com/hashicorp/go-plugin@1.8.0",
@@ -6590,7 +6590,7 @@
         "pkg:golang/github.com/xeipuuv/gojsonschema@1.2.0",
         "pkg:golang/github.com/yaronf/httpsign@0.6.5",
         "pkg:golang/github.com/zalando/go-keyring@0.2.8",
-        "pkg:golang/gitlab.com/gitlab-org/api/client-go/v3@3.57.0",
+        "pkg:golang/gitlab.com/gitlab-org/api/client-go/v3@3.61.1",
         "pkg:golang/go.uber.org/multierr@1.11.0",
         "pkg:golang/go.yaml.in/yaml/v4@4.0.0",
         "pkg:golang/golang.org/x/image@0.48.0",
@@ -7056,7 +7056,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/golang-jwt/jwt/v5@5.3.1",
+      "ref": "pkg:golang/github.com/golang-jwt/jwt/v5@5.4.0",
       "dependsOn": []
     },
     {
@@ -7392,7 +7392,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/gitlab.com/gitlab-org/api/client-go/v3@3.57.0",
+      "ref": "pkg:golang/gitlab.com/gitlab-org/api/client-go/v3@3.61.1",
       "dependsOn": []
     },
     {
@@ -8501,6 +8501,39 @@
       ]
     },
     {
+      "id": "GHSA-7356-3q55-jvxm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7356-3q55-jvxm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vue-i18n@11.3.2",
+          "versions": [
+            {
+              "version": "11.3.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "web/package.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-777c-7fjr-54vf",
       "source": {
         "name": "OSV",
@@ -8530,6 +8563,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "docs/plugins/woodpecker-plugins/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-786j-gfwp-vhm5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-786j-gfwp-vhm5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vue-i18n@11.3.2",
+          "versions": [
+            {
+              "version": "11.3.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "web/package.json"
         }
       ]
     },
@@ -8715,6 +8781,39 @@
           "versions": [
             {
               "version": "8.0.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "web/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9qc3-h48f-7h96",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9qc3-h48f-7h96"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vue-i18n@11.3.2",
+          "versions": [
+            {
+              "version": "11.3.2",
               "status": "affected"
             }
           ]
@@ -8930,6 +9029,39 @@
       ]
     },
     {
+      "id": "GHSA-hrxw-jjj6-2g2j",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hrxw-jjj6-2g2j"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/dompurify@3.4.11",
+          "versions": [
+            {
+              "version": "3.4.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "web/package.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-j5f8-grm9-p9fc",
       "source": {
         "name": "OSV",
@@ -9091,6 +9223,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "docs/plugins/woodpecker-plugins/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mp7h-j8pr-w35w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mp7h-j8pr-w35w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vue-i18n@11.3.2",
+          "versions": [
+            {
+              "version": "11.3.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "web/package.json"
         }
       ]
     },
@@ -9322,6 +9487,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "docs/plugins/woodpecker-plugins/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qm7q-q8h9-jg8q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qm7q-q8h9-jg8q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/dompurify@3.4.11",
+          "versions": [
+            {
+              "version": "3.4.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "web/package.json"
         }
       ]
     },

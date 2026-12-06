@@ -1,11 +1,11 @@
 {
   "repository": "supabase/edge-runtime",
-  "sha": "279f91658eef8f7fbe96065a8b2bdec9959ff6cc",
+  "sha": "466c315f91310390546dfeb96d9cdc2e6ba50164",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 649,
-    "loc": 121961,
-    "sloc": 93951,
+    "files_analyzed": 650,
+    "loc": 121997,
+    "sloc": 93975,
     "component_count": 131,
     "avg_cyclomatic_complexity": 3.32,
     "max_cyclomatic_complexity": 117,
@@ -3053,10 +3053,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 35.61,
+    "overall_score": 35.59,
     "overall_grade": "F",
-    "technical_debt_score": 64.39,
-    "remediation_hours": 1427.79,
+    "technical_debt_score": 64.41,
+    "remediation_hours": 1429.79,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3070,7 +3070,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=1287, secrets=5, pipeline_security_findings=0"
+        "details": "vulnerabilities=1289, secrets=5, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3088,10 +3088,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 92.12,
+        "score": 91.97,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1643, outdated=0, vulnerable=259, has_lockfile=True"
+        "details": "dependencies=1643, outdated=0, vulnerable=264, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5088,7 +5088,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0620"
+      ]
     },
     {
       "name": "curve25519-dalek-derive",
@@ -10562,6 +10564,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c38w-74pg-36hr",
         "RUSTSEC-2023-0071"
       ]
     },
@@ -11535,9 +11538,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "RUSTSEC-2026-0249"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "socket2",
@@ -15971,6 +15972,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr",
         "GHSA-58qx-3vcg-4xpx",
         "GHSA-96hv-2xvq-fx4p"
       ]
@@ -20118,7 +20120,6 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-4grx-2x9w-596c",
         "GHSA-9c48-w39g-hm26",
         "GHSA-c38w-74pg-36hr",
         "RUSTSEC-2023-0071"
@@ -22830,7 +22831,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ]
     },
     {
       "name": "glob-parent",
@@ -24017,7 +24020,6 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-4grx-2x9w-596c",
         "GHSA-9c48-w39g-hm26",
         "GHSA-c38w-74pg-36hr",
         "RUSTSEC-2023-0071"
@@ -24224,7 +24226,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0620"
+      ]
     },
     {
       "name": "ed448-goldilocks",
@@ -26133,6 +26137,19 @@
       "line": 146
     },
     {
+      "id": "RUSTSEC-2026-0620",
+      "package": "curve25519-dalek",
+      "purl": "pkg:cargo/curve25519-dalek@4.1.3",
+      "installed_version": "4.1.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 151
+    },
+    {
       "id": "GHSA-2x3r-hwv5-p32x",
       "package": "deno",
       "purl": "pkg:cargo/deno@2.1.4",
@@ -27225,6 +27242,19 @@
       "line": 560
     },
     {
+      "id": "GHSA-c38w-74pg-36hr",
+      "package": "rsa",
+      "purl": "pkg:cargo/rsa@0.9.10",
+      "installed_version": "0.9.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 564
+    },
+    {
       "id": "RUSTSEC-2023-0071",
       "package": "rsa",
       "purl": "pkg:cargo/rsa@0.9.10",
@@ -27769,19 +27799,6 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "Cargo.lock",
       "line": 585
-    },
-    {
-      "id": "RUSTSEC-2026-0249",
-      "package": "smartstring",
-      "purl": "pkg:cargo/smartstring@1.0.1",
-      "installed_version": "1.0.1",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "Cargo.lock",
-      "line": 635
     },
     {
       "id": "GHSA-3pv8-6f4r-ffg2",
@@ -31240,6 +31257,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "crates/base/test_cases/commonjs-hono/package.json",
       "line": 6
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.18.1",
+      "installed_version": "8.18.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "crates/base/test_cases/commonjs-ws-websocket/package.json",
+      "line": 5
     },
     {
       "id": "GHSA-58qx-3vcg-4xpx",
@@ -37690,19 +37720,6 @@
       "line": 1
     },
     {
-      "id": "GHSA-4grx-2x9w-596c",
-      "package": "rsa",
-      "purl": "pkg:cargo/rsa",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "ext/node/Cargo.toml",
-      "line": 1
-    },
-    {
       "id": "GHSA-9c48-w39g-hm26",
       "package": "rsa",
       "purl": "pkg:cargo/rsa",
@@ -39497,6 +39514,19 @@
       "line": 939
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@7.2.3",
+      "installed_version": "7.2.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "k6/package-lock.json",
+      "line": 1217
+    },
+    {
       "id": "GHSA-952p-6rrq-rcjv",
       "package": "micromatch",
       "purl": "pkg:npm/micromatch@4.0.5",
@@ -39874,19 +39904,6 @@
       "line": 1
     },
     {
-      "id": "GHSA-4grx-2x9w-596c",
-      "package": "rsa",
-      "purl": "pkg:cargo/rsa",
-      "installed_version": "",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "vendor/deno_crypto/Cargo.toml",
-      "line": 1
-    },
-    {
       "id": "GHSA-9c48-w39g-hm26",
       "package": "rsa",
       "purl": "pkg:cargo/rsa",
@@ -40158,6 +40175,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "vendor/deno_crypto/Cargo.toml",
       "line": 18
+    },
+    {
+      "id": "RUSTSEC-2026-0620",
+      "package": "curve25519-dalek",
+      "purl": "pkg:cargo/curve25519-dalek@4.1.3",
+      "installed_version": "4.1.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor/deno_crypto/Cargo.toml",
+      "line": 24
     },
     {
       "id": "GHSA-4p46-pwfr-66x6",
@@ -42815,14 +42845,14 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "aaabf10c-2ec6-44f8-b47f-55c52a60b23a",
+      "source": "b74fd156-18ae-465f-beb6-b7130e612e2d",
       "source_type": "code_module",
       "target": "release.yml#publish_arm",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "aaabf10c-2ec6-44f8-b47f-55c52a60b23a",
+      "source": "b74fd156-18ae-465f-beb6-b7130e612e2d",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/unused
 # Repository Architecture Analysis: grafana/unused
 
 ## Metadata
-- **SHA**: `312ae11d31af594ef173eb7698109b069735fd20`
+- **SHA**: `af0134d517e7cc32aeca531db055eabc750038a6`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/unused
 
 ## Context
 - **Repository**: `grafana/unused`
-- **SHA**: `312ae11d31af594ef173eb7698109b069735fd20`
+- **SHA**: `af0134d517e7cc32aeca531db055eabc750038a6`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -127,27 +127,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (84.95/100)
-- **Technical Debt Score**: 15.05
-- **Estimated Remediation Effort**: 9.76h
+- **Overall Grade**: `B` (89.35/100)
+- **Technical Debt Score**: 10.65
+- **Estimated Remediation Effort**: 5.66h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 83.67 | 0.15 | dependencies=75, outdated=0, vulnerable=2, has_lockfile=False |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=76, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 74.00 | 0.15 | workflows=2, operational_antipatterns=3, parallel_branches=False |
-| Security | `C` | 79.00 | 0.20 | vulnerabilities=3, secrets=0, pipeline_security_findings=0 |
+| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 75 | **Vulnerabilities**: 3 | **Secrets**: 0
-
-### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-q7gw-24fr-5p69`** `go.opentelemetry.io/otel/trace` `1.44.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/trace` `1.44.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6975`** `go.opentelemetry.io/otel` `1.44.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **Dependencies Parsed**: 76 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
 - `charm.land/bubbles/v2` `2.1.1` (golang, `go.mod`)
@@ -160,7 +155,7 @@ graph TD;
 - `github.com/aws/aws-sdk-go-v2/credentials` `1.19.37` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2/service/ec2` `1.322.0` (golang, `go.mod`)
 - `github.com/aws/smithy-go` `1.27.8` (golang, `go.mod`)
-- `github.com/evertras/bubble-table` `0.22.3` (golang, `go.mod`)
+- `github.com/evertras/bubble-table` `0.24.0` (golang, `go.mod`)
 - `github.com/google/uuid` `1.6.0` (golang, `go.mod`)
 - `github.com/prometheus/client_golang` `1.24.1` (golang, `go.mod`)
 - `golang.org/x/sync` `0.25.0` (golang, `go.mod`)
@@ -180,7 +175,7 @@ graph TD;
 - `github.com/aws/aws-sdk-go-v2/service/internal/presigned-url` `1.13.38` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2/service/signin` `1.5.7` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2/service/sso` `1.33.7` (golang, `go.mod`)
-- ... (+45 more dependencies)
+- ... (+46 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -192,7 +187,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6331dffb_3f35_474e_9ce2_825adec85375["6331dffb-3f35-474e-9ce2-825adec85375"]:::atlasCategory
+        mod_0a58875c_89a6_4e7b_b166_768638c21269["0a58875c-89a6-4e7b-b166-768638c21269"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile_exporter["Dockerfile.exporter"]:::atlasWorkflow
@@ -201,15 +196,15 @@ flowchart LR
         job_go_yml_build["go.yml#build"]:::atlasJob
         job_publish_yml_publish["publish.yml#publish"]:::atlasJob
     end
-    mod_6331dffb_3f35_474e_9ce2_825adec85375 -->|BUILT_BY| job_go_yml_build
-    mod_6331dffb_3f35_474e_9ce2_825adec85375 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_6331dffb_3f35_474e_9ce2_825adec85375 -->|PACKAGED_BY| art_Dockerfile_exporter
+    mod_0a58875c_89a6_4e7b_b166_768638c21269 -->|BUILT_BY| job_go_yml_build
+    mod_0a58875c_89a6_4e7b_b166_768638c21269 -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_0a58875c_89a6_4e7b_b166_768638c21269 -->|PACKAGED_BY| art_Dockerfile_exporter
     art_Dockerfile_exporter -->|BUILT_BY| job_publish_yml_publish
 ```
 
-- `6331dffb-3f35-474e-9ce2-825adec85375` (code_module) --[BUILT_BY]--> `go.yml#build` (ci_job)
-- `6331dffb-3f35-474e-9ce2-825adec85375` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `6331dffb-3f35-474e-9ce2-825adec85375` (code_module) --[PACKAGED_BY]--> `Dockerfile.exporter` (container)
+- `0a58875c-89a6-4e7b-b166-768638c21269` (code_module) --[BUILT_BY]--> `go.yml#build` (ci_job)
+- `0a58875c-89a6-4e7b-b166-768638c21269` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `0a58875c-89a6-4e7b-b166-768638c21269` (code_module) --[PACKAGED_BY]--> `Dockerfile.exporter` (container)
 - `Dockerfile.exporter` (container) --[BUILT_BY]--> `publish.yml#publish` (ci_job)
 
 

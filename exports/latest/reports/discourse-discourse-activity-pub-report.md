@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for discourse/discourse-activity-pub
 # Repository Architecture Analysis: discourse/discourse-activity-pub
 
 ## Metadata
-- **SHA**: `bc08202aa94cdb74159c0aec1e3d2c47b88a8f66`
+- **SHA**: `6eb217f4399161d8236cf8c316b81ce272dd25d5`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for discourse/discourse-activity-pub
 
 ## Context
 - **Repository**: `discourse/discourse-activity-pub`
-- **SHA**: `bc08202aa94cdb74159c0aec1e3d2c47b88a8f66`
+- **SHA**: `6eb217f4399161d8236cf8c316b81ce272dd25d5`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby on Rails
 
@@ -171,22 +171,22 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (75.30/100)
-- **Technical Debt Score**: 24.70
-- **Estimated Remediation Effort**: 50.17h
+- **Overall Grade**: `C` (75.28/100)
+- **Technical Debt Score**: 24.72
+- **Estimated Remediation Effort**: 53.18h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 98.64 | 0.15 | dependencies=477, outdated=0, vulnerable=13, has_lockfile=True |
+| Dependency Health | `A` | 98.53 | 0.15 | dependencies=477, outdated=0, vulnerable=14, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=2, operational_antipatterns=0, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=41, secrets=0, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=44, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 477 | **Vulnerabilities**: 41 | **Secrets**: 0
+- **Dependencies Parsed**: 477 | **Vulnerabilities**: 44 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -209,9 +209,11 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **[MEDIUM] `GHSA-f65p-4m7j-42xc`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hrr3-gc8f-f4qj`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jqff-g426-hqxp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-p498-v437-472g`** `@humanfs/node` `0.16.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -224,11 +226,9 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 - **[MEDIUM] `GHSA-rj75-hqrm-r3gf`** `postcss-selector-parser` `7.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v2hh-gcrm-f6hx`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v39h-62p7-jpjc`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w5vr-8v7q-w6rv`** `baseline-browser-mapping` `2.10.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w74x-v6f9-j3xg`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-w7jw-789q-3m8p`** `shell-quote` `1.8.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-w9m9-85wc-3x92`** `postcss-selector-parser` `7.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-xhq7-xmqj-769h`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `rubocop-discourse` `*` (gem, `Gemfile`)
@@ -273,18 +273,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_74985f00_5dcf_4153_8d65_1d7faa4eeab1["74985f00-5dcf-4153-8d65-1d7faa4eeab1"]:::atlasCategory
+        mod_672324aa_0ae7_4c63_8669_33d61ed07470["672324aa-0ae7-4c63-8669-33d61ed07470"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_d_compat_branch_yml_ci["d-compat-branch.yml#ci"]:::atlasJob
         job_discourse_plugin_yml_ci["discourse-plugin.yml#ci"]:::atlasJob
     end
-    mod_74985f00_5dcf_4153_8d65_1d7faa4eeab1 -->|BUILT_BY| job_d_compat_branch_yml_ci
-    mod_74985f00_5dcf_4153_8d65_1d7faa4eeab1 -->|BUILT_BY| job_discourse_plugin_yml_ci
+    mod_672324aa_0ae7_4c63_8669_33d61ed07470 -->|BUILT_BY| job_d_compat_branch_yml_ci
+    mod_672324aa_0ae7_4c63_8669_33d61ed07470 -->|BUILT_BY| job_discourse_plugin_yml_ci
 ```
 
-- `74985f00-5dcf-4153-8d65-1d7faa4eeab1` (code_module) --[BUILT_BY]--> `d-compat-branch.yml#ci` (ci_job)
-- `74985f00-5dcf-4153-8d65-1d7faa4eeab1` (code_module) --[BUILT_BY]--> `discourse-plugin.yml#ci` (ci_job)
+- `672324aa-0ae7-4c63-8669-33d61ed07470` (code_module) --[BUILT_BY]--> `d-compat-branch.yml#ci` (ci_job)
+- `672324aa-0ae7-4c63-8669-33d61ed07470` (code_module) --[BUILT_BY]--> `discourse-plugin.yml#ci` (ci_job)
 
 
 ## CI/CD Pipeline Topology

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:0feb3cc4-cd18-426a-bdc5-6ce536be381d",
+  "serialNumber": "urn:uuid:08aee678-1af4-4489-a2dc-3f4e32c0275b",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,18 +16,18 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/grafana/ai-sdk@876ec81fc7ed77e5536c03b4f988afeb75cd847f",
+      "bom-ref": "pkg:github/grafana/ai-sdk@0189b07a09c2ddd70f9ed1d243617f09d9dc07c1",
       "name": "grafana/ai-sdk",
-      "version": "876ec81fc7ed77e5536c03b4f988afeb75cd847f"
+      "version": "0189b07a09c2ddd70f9ed1d243617f09d9dc07c1"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@0.3.0",
+      "bom-ref": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@0.3.1",
       "name": "cloud.google.com/go/auth/oauth2adapt",
-      "version": "0.3.0",
-      "purl": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@0.3.0",
+      "version": "0.3.1",
+      "purl": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@0.3.1",
       "scope": "optional",
       "properties": [
         {
@@ -46,10 +46,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/cloud.google.com/go/auth@0.24.1",
+      "bom-ref": "pkg:golang/cloud.google.com/go/auth@0.24.5",
       "name": "cloud.google.com/go/auth",
-      "version": "0.24.1",
-      "purl": "pkg:golang/cloud.google.com/go/auth@0.24.1",
+      "version": "0.24.5",
+      "purl": "pkg:golang/cloud.google.com/go/auth@0.24.5",
       "scope": "optional",
       "properties": [
         {
@@ -90,6 +90,50 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/azcore@1.24.0",
+      "name": "github.com/Azure/azure-sdk-for-go/sdk/azcore",
+      "version": "1.24.0",
+      "purl": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/azcore@1.24.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "test/conformance/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/internal@1.13.0",
+      "name": "github.com/Azure/azure-sdk-for-go/sdk/internal",
+      "version": "1.13.0",
+      "purl": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/internal@1.13.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "test/conformance/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:golang/github.com/BurntSushi/toml@1.6.0",
       "name": "github.com/BurntSushi/toml",
       "version": "1.6.0",
@@ -112,6 +156,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:golang/github.com/anthropics/anthropic-sdk-go/v2@2.15.0",
+      "name": "github.com/anthropics/anthropic-sdk-go/v2",
+      "version": "2.15.0",
+      "purl": "pkg:golang/github.com/anthropics/anthropic-sdk-go/v2@2.15.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:golang/github.com/anthropics/anthropic-sdk-go@1.80.0",
       "name": "github.com/anthropics/anthropic-sdk-go",
       "version": "1.80.0",
@@ -128,16 +194,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,middleware/agentobservability/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
+          "value": "middleware/agentobservability/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/apache/arrow-go/v18@18.8.0",
+      "bom-ref": "pkg:golang/github.com/apache/arrow-go/v18@18.9.0",
       "name": "github.com/apache/arrow-go/v18",
-      "version": "18.8.0",
-      "purl": "pkg:golang/github.com/apache/arrow-go/v18@18.8.0",
+      "version": "18.9.0",
+      "purl": "pkg:golang/github.com/apache/arrow-go/v18@18.9.0",
       "scope": "optional",
       "properties": [
         {
@@ -156,10 +222,32 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.10",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.28",
+      "name": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
+      "version": "1.7.28",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.28",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "test/conformance/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.22",
       "name": "github.com/aws/aws-sdk-go-v2/config",
-      "version": "1.33.10",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.10",
+      "version": "1.33.22",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.22",
       "scope": "required",
       "properties": [
         {
@@ -172,16 +260,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.20.10",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.4",
       "name": "github.com/aws/aws-sdk-go-v2/credentials",
-      "version": "1.20.10",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.20.10",
+      "version": "1.21.4",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.4",
       "scope": "required",
       "properties": [
         {
@@ -194,16 +282,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.4",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.10",
       "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-      "version": "1.20.4",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.4",
+      "version": "1.20.10",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.10",
       "scope": "optional",
       "properties": [
         {
@@ -216,16 +304,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.7",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.13",
       "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-      "version": "1.5.7",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.7",
+      "version": "1.5.13",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.13",
       "scope": "optional",
       "properties": [
         {
@@ -238,16 +326,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.7",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.13",
       "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-      "version": "2.8.7",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.7",
+      "version": "2.8.13",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.13",
       "scope": "optional",
       "properties": [
         {
@@ -260,16 +348,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.7",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.13",
       "name": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-      "version": "1.5.7",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.7",
+      "version": "1.5.13",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.13",
       "scope": "optional",
       "properties": [
         {
@@ -282,16 +370,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.22",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.26",
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-      "version": "1.13.22",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.22",
+      "version": "1.13.26",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.26",
       "scope": "optional",
       "properties": [
         {
@@ -304,16 +392,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.7",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.13",
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-      "version": "1.14.7",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.7",
+      "version": "1.14.13",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.13",
       "scope": "optional",
       "properties": [
         {
@@ -326,16 +414,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.10.5",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.14.1",
       "name": "github.com/aws/aws-sdk-go-v2/service/signin",
-      "version": "1.10.5",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.10.5",
+      "version": "1.14.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.14.1",
       "scope": "optional",
       "properties": [
         {
@@ -348,16 +436,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.38.5",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.39.6",
       "name": "github.com/aws/aws-sdk-go-v2/service/sso",
-      "version": "1.38.5",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.38.5",
+      "version": "1.39.6",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.39.6",
       "scope": "optional",
       "properties": [
         {
@@ -370,16 +458,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.43.5",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.44.6",
       "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-      "version": "1.43.5",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.43.5",
+      "version": "1.44.6",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.44.6",
       "scope": "optional",
       "properties": [
         {
@@ -392,16 +480,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.51.5",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.53.1",
       "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-      "version": "1.51.5",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.51.5",
+      "version": "1.53.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.53.1",
       "scope": "optional",
       "properties": [
         {
@@ -414,16 +502,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.47.4",
+      "bom-ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.48.1",
       "name": "github.com/aws/aws-sdk-go-v2",
-      "version": "1.47.4",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.47.4",
+      "version": "1.48.1",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.48.1",
       "scope": "required",
       "properties": [
         {
@@ -436,16 +524,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/aws/smithy-go@1.28.6",
+      "bom-ref": "pkg:golang/github.com/aws/smithy-go@1.28.10",
       "name": "github.com/aws/smithy-go",
-      "version": "1.28.6",
-      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.6",
+      "version": "1.28.10",
+      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.10",
       "scope": "optional",
       "properties": [
         {
@@ -458,7 +546,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -678,7 +766,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod,providers/bedrock/go.mod,providers/openai/go.mod,test/conformance/go.mod"
+          "value": "ai-gateway/go.mod,providers/bedrock/go.mod,providers/openai/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -794,10 +882,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.6",
+      "bom-ref": "pkg:golang/github.com/fxamacker/cbor/v2@2.10.0",
       "name": "github.com/fxamacker/cbor/v2",
-      "version": "2.9.6",
-      "purl": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.6",
+      "version": "2.10.0",
+      "purl": "pkg:golang/github.com/fxamacker/cbor/v2@2.10.0",
       "scope": "optional",
       "properties": [
         {
@@ -838,28 +926,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.6",
-      "name": "github.com/go-jose/go-jose/v4",
-      "version": "4.1.6",
-      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.6",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "providers/grafana/go.mod,test/integration/testserver/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.9",
       "name": "github.com/go-jose/go-jose/v4",
       "version": "4.1.9",
@@ -876,7 +942,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod"
+          "value": "ai-gateway/go.mod,providers/grafana/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -926,10 +992,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.3",
       "name": "github.com/go-openapi/jsonpointer",
-      "version": "1.0.2",
-      "purl": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.2",
+      "version": "1.0.3",
+      "purl": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.3",
       "scope": "optional",
       "properties": [
         {
@@ -1432,10 +1498,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.24",
+      "bom-ref": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.25",
       "name": "github.com/googleapis/enterprise-certificate-proxy",
-      "version": "0.3.24",
-      "purl": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.24",
+      "version": "0.3.25",
+      "purl": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.25",
       "scope": "optional",
       "properties": [
         {
@@ -1454,10 +1520,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/googleapis/gax-go/v2@2.26.2",
+      "bom-ref": "pkg:golang/github.com/googleapis/gax-go/v2@2.27.0",
       "name": "github.com/googleapis/gax-go/v2",
-      "version": "2.26.2",
-      "purl": "pkg:golang/github.com/googleapis/gax-go/v2@2.26.2",
+      "version": "2.27.0",
+      "purl": "pkg:golang/github.com/googleapis/gax-go/v2@2.27.0",
       "scope": "optional",
       "properties": [
         {
@@ -1476,10 +1542,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grafana/agento11y/go-providers/anthropic@0.20.0",
+      "bom-ref": "pkg:golang/github.com/grafana/agento11y/go-providers/anthropic@0.20.1",
       "name": "github.com/grafana/agento11y/go-providers/anthropic",
-      "version": "0.20.0",
-      "purl": "pkg:golang/github.com/grafana/agento11y/go-providers/anthropic@0.20.0",
+      "version": "0.20.1",
+      "purl": "pkg:golang/github.com/grafana/agento11y/go-providers/anthropic@0.20.1",
       "scope": "required",
       "properties": [
         {
@@ -1498,10 +1564,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grafana/agento11y/go@0.20.0",
+      "bom-ref": "pkg:golang/github.com/grafana/agento11y/go@0.20.1",
       "name": "github.com/grafana/agento11y/go",
-      "version": "0.20.0",
-      "purl": "pkg:golang/github.com/grafana/agento11y/go@0.20.0",
+      "version": "0.20.1",
+      "purl": "pkg:golang/github.com/grafana/agento11y/go@0.20.1",
       "scope": "required",
       "properties": [
         {
@@ -1624,7 +1690,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "test/conformance/go.mod"
+          "value": "test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -1690,7 +1756,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod,providers/bedrock/go.mod,test/conformance/go.mod"
+          "value": "ai-gateway/go.mod,providers/bedrock/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -1894,10 +1960,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.300.0",
+      "bom-ref": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.0",
       "name": "github.com/grafana/grafana-plugin-sdk-go",
-      "version": "0.300.0",
-      "purl": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.300.0",
+      "version": "0.303.0",
+      "purl": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.0",
       "scope": "required",
       "properties": [
         {
@@ -2202,10 +2268,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/klauspost/compress@1.20.3",
+      "bom-ref": "pkg:golang/github.com/klauspost/compress@1.20.5",
       "name": "github.com/klauspost/compress",
-      "version": "1.20.3",
-      "purl": "pkg:golang/github.com/klauspost/compress@1.20.3",
+      "version": "1.20.5",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.20.5",
       "scope": "optional",
       "properties": [
         {
@@ -2224,10 +2290,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/klauspost/cpuid/v2@2.4.1",
+      "bom-ref": "pkg:golang/github.com/klauspost/cpuid/v2@2.4.2",
       "name": "github.com/klauspost/cpuid/v2",
-      "version": "2.4.1",
-      "purl": "pkg:golang/github.com/klauspost/cpuid/v2@2.4.1",
+      "version": "2.4.2",
+      "purl": "pkg:golang/github.com/klauspost/cpuid/v2@2.4.2",
       "scope": "optional",
       "properties": [
         {
@@ -2576,10 +2642,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/openai/openai-go/v3@3.76.0",
+      "bom-ref": "pkg:golang/github.com/openai/openai-go/v3@3.108.0",
       "name": "github.com/openai/openai-go/v3",
-      "version": "3.76.0",
-      "purl": "pkg:golang/github.com/openai/openai-go/v3@3.76.0",
+      "version": "3.108.0",
+      "purl": "pkg:golang/github.com/openai/openai-go/v3@3.108.0",
       "scope": "required",
       "properties": [
         {
@@ -2592,7 +2658,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod,providers/bedrock/go.mod,providers/openai/go.mod,test/conformance/go.mod"
+          "value": "ai-gateway/go.mod,providers/bedrock/go.mod,providers/openai/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -2614,7 +2680,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod"
+          "value": "ai-gateway/go.mod,middleware/prometheus/go.mod"
         }
       ]
     },
@@ -2642,10 +2708,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/pb33f/go-yaml@0.1.1",
+      "bom-ref": "pkg:golang/github.com/pb33f/go-yaml@0.2.0",
       "name": "github.com/pb33f/go-yaml",
-      "version": "0.1.1",
-      "purl": "pkg:golang/github.com/pb33f/go-yaml@0.1.1",
+      "version": "0.2.0",
+      "purl": "pkg:golang/github.com/pb33f/go-yaml@0.2.0",
       "scope": "optional",
       "properties": [
         {
@@ -2686,10 +2752,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/pierrec/lz4/v4@4.1.33",
+      "bom-ref": "pkg:golang/github.com/pierrec/lz4/v4@4.1.34",
       "name": "github.com/pierrec/lz4/v4",
-      "version": "4.1.33",
-      "purl": "pkg:golang/github.com/pierrec/lz4/v4@4.1.33",
+      "version": "4.1.34",
+      "purl": "pkg:golang/github.com/pierrec/lz4/v4@4.1.34",
       "scope": "optional",
       "properties": [
         {
@@ -2774,10 +2840,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/prometheus/common@0.72.1",
+      "bom-ref": "pkg:golang/github.com/prometheus/common@0.74.0",
       "name": "github.com/prometheus/common",
-      "version": "0.72.1",
-      "purl": "pkg:golang/github.com/prometheus/common@0.72.1",
+      "version": "0.74.0",
+      "purl": "pkg:golang/github.com/prometheus/common@0.74.0",
       "scope": "optional",
       "properties": [
         {
@@ -2790,51 +2856,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "middleware/prometheus/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/prometheus/common@0.73.1",
-      "name": "github.com/prometheus/common",
-      "version": "0.73.1",
-      "purl": "pkg:golang/github.com/prometheus/common@0.73.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/prometheus/procfs@0.22.0",
-      "name": "github.com/prometheus/procfs",
-      "version": "0.22.0",
-      "purl": "pkg:golang/github.com/prometheus/procfs@0.22.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "middleware/prometheus/go.mod"
+          "value": "ai-gateway/go.mod,middleware/prometheus/go.mod"
         }
       ]
     },
@@ -2856,7 +2878,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod"
+          "value": "ai-gateway/go.mod,middleware/prometheus/go.mod"
         }
       ]
     },
@@ -2922,16 +2944,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,go.mod,providers/anthropic/go.mod,providers/bedrock/go.mod,providers/grafana/go.mod,providers/openai-compatible/go.mod,providers/openai/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
+          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,go.mod,providers/anthropic/go.mod,providers/azure/go.mod,providers/bedrock/go.mod,providers/grafana/go.mod,providers/openai-compatible/go.mod,providers/openai/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/spf13/pflag@1.0.10",
+      "bom-ref": "pkg:golang/github.com/spf13/pflag@1.1.0",
       "name": "github.com/spf13/pflag",
-      "version": "1.0.10",
-      "purl": "pkg:golang/github.com/spf13/pflag@1.0.10",
+      "version": "1.1.0",
+      "purl": "pkg:golang/github.com/spf13/pflag@1.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -2950,10 +2972,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/standard-webhooks/standard-webhooks/libraries@0.0.1",
+      "bom-ref": "pkg:golang/github.com/standard-webhooks/standard-webhooks/libraries@1.3.0",
       "name": "github.com/standard-webhooks/standard-webhooks/libraries",
-      "version": "0.0.1",
-      "purl": "pkg:golang/github.com/standard-webhooks/standard-webhooks/libraries@0.0.1",
+      "version": "1.3.0",
+      "purl": "pkg:golang/github.com/standard-webhooks/standard-webhooks/libraries@1.3.0",
       "scope": "optional",
       "properties": [
         {
@@ -2994,10 +3016,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/tidwall/gjson@1.20.0",
+      "bom-ref": "pkg:golang/github.com/tidwall/gjson@1.20.7",
       "name": "github.com/tidwall/gjson",
-      "version": "1.20.0",
-      "purl": "pkg:golang/github.com/tidwall/gjson@1.20.0",
+      "version": "1.20.7",
+      "purl": "pkg:golang/github.com/tidwall/gjson@1.20.7",
       "scope": "optional",
       "properties": [
         {
@@ -3038,10 +3060,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/tidwall/pretty@1.2.2",
+      "bom-ref": "pkg:golang/github.com/tidwall/pretty@1.3.1",
       "name": "github.com/tidwall/pretty",
-      "version": "1.2.2",
-      "purl": "pkg:golang/github.com/tidwall/pretty@1.2.2",
+      "version": "1.3.1",
+      "purl": "pkg:golang/github.com/tidwall/pretty@1.3.1",
       "scope": "optional",
       "properties": [
         {
@@ -3060,10 +3082,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/tidwall/sjson@1.2.5",
+      "bom-ref": "pkg:golang/github.com/tidwall/sjson@1.2.11",
       "name": "github.com/tidwall/sjson",
-      "version": "1.2.5",
-      "purl": "pkg:golang/github.com/tidwall/sjson@1.2.5",
+      "version": "1.2.11",
+      "purl": "pkg:golang/github.com/tidwall/sjson@1.2.11",
       "scope": "optional",
       "properties": [
         {
@@ -3214,10 +3236,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.1",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.2",
       "name": "go.opentelemetry.io/auto/sdk",
-      "version": "1.2.1",
-      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.1",
+      "version": "1.2.2",
+      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.2",
       "scope": "optional",
       "properties": [
         {
@@ -3566,10 +3588,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.yaml.in/yaml/v2@2.4.4",
+      "bom-ref": "pkg:golang/go.yaml.in/yaml/v2@2.4.5",
       "name": "go.yaml.in/yaml/v2",
-      "version": "2.4.4",
-      "purl": "pkg:golang/go.yaml.in/yaml/v2@2.4.4",
+      "version": "2.4.5",
+      "purl": "pkg:golang/go.yaml.in/yaml/v2@2.4.5",
       "scope": "optional",
       "properties": [
         {
@@ -3583,28 +3605,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "ai-gateway/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/go.yaml.in/yaml/v3@3.0.5",
-      "name": "go.yaml.in/yaml/v3",
-      "version": "3.0.5",
-      "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.5",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "examples/agent-chat/go.mod,examples/structured-extraction/go.mod,go.mod,middleware/agentobservability/go.mod,middleware/logger/go.mod,middleware/prometheus/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,providers/bedrock/go.mod,providers/grafana/go.mod,providers/openai-compatible/go.mod,providers/openai/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -3626,7 +3626,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod"
+          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,go.mod,middleware/agentobservability/go.mod,middleware/logger/go.mod,middleware/prometheus/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,providers/bedrock/go.mod,providers/grafana/go.mod,providers/openai-compatible/go.mod,providers/openai/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -3698,10 +3698,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/net@0.62.0",
+      "bom-ref": "pkg:golang/golang.org/x/net@0.63.0",
       "name": "golang.org/x/net",
-      "version": "0.62.0",
-      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "version": "0.63.0",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
       "scope": "optional",
       "properties": [
         {
@@ -3720,54 +3720,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/oauth2@0.37.0",
-      "name": "golang.org/x/oauth2",
-      "version": "0.37.0",
-      "purl": "pkg:golang/golang.org/x/oauth2@0.37.0",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "examples/agent-chat/go.mod,examples/structured-extraction/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/golang.org/x/oauth2@0.38.0",
       "name": "golang.org/x/oauth2",
       "version": "0.38.0",
       "purl": "pkg:golang/golang.org/x/oauth2@0.38.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/sync@0.24.0",
-      "name": "golang.org/x/sync",
-      "version": "0.24.0",
-      "purl": "pkg:golang/golang.org/x/sync@0.24.0",
       "scope": "required",
       "properties": [
         {
@@ -3777,28 +3733,6 @@
         {
           "name": "atruss:is_direct",
           "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "middleware/agentobservability/go.mod,providers/grafana/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/sync@0.25.0",
-      "name": "golang.org/x/sync",
-      "version": "0.25.0",
-      "purl": "pkg:golang/golang.org/x/sync@0.25.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
         },
         {
           "name": "atruss:manifest_files",
@@ -3808,11 +3742,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/sys@0.49.0",
-      "name": "golang.org/x/sys",
-      "version": "0.49.0",
-      "purl": "pkg:golang/golang.org/x/sys@0.49.0",
-      "scope": "optional",
+      "bom-ref": "pkg:golang/golang.org/x/sync@0.25.0",
+      "name": "golang.org/x/sync",
+      "version": "0.25.0",
+      "purl": "pkg:golang/golang.org/x/sync@0.25.0",
+      "scope": "required",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -3820,11 +3754,11 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "false"
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
-          "value": "middleware/agentobservability/go.mod,middleware/prometheus/go.mod,providers/grafana/go.mod"
+          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,middleware/agentobservability/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,providers/grafana/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -3846,7 +3780,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
+          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,middleware/agentobservability/go.mod,middleware/prometheus/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,providers/grafana/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -3874,10 +3808,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/text@0.43.0",
+      "bom-ref": "pkg:golang/golang.org/x/text@0.44.0",
       "name": "golang.org/x/text",
-      "version": "0.43.0",
-      "purl": "pkg:golang/golang.org/x/text@0.43.0",
+      "version": "0.44.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "scope": "required",
       "properties": [
         {
@@ -3890,29 +3824,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod,middleware/agentobservability/go.mod,providers/bedrock/go.mod,providers/grafana/go.mod,providers/openai-compatible/go.mod,providers/openai/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/text@0.44.0",
-      "name": "golang.org/x/text",
-      "version": "0.44.0",
-      "purl": "pkg:golang/golang.org/x/text@0.44.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
+          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,go.mod,middleware/agentobservability/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,providers/bedrock/go.mod,providers/grafana/go.mod,providers/openai-compatible/go.mod,providers/openai/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -3984,10 +3896,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/api@0.301.0",
+      "bom-ref": "pkg:golang/google.golang.org/api@0.317.0",
       "name": "google.golang.org/api",
-      "version": "0.301.0",
-      "purl": "pkg:golang/google.golang.org/api@0.301.0",
+      "version": "0.317.0",
+      "purl": "pkg:golang/google.golang.org/api@0.317.0",
       "scope": "optional",
       "properties": [
         {
@@ -4006,32 +3918,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261012220534-4341edf3f941",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261123191846-1e707ab9fbc2",
       "name": "google.golang.org/genproto/googleapis/api",
-      "version": "0.0.0-20261012220534-4341edf3f941",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261012220534-4341edf3f941",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "test/conformance/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261110000943-09e21b237f2c",
-      "name": "google.golang.org/genproto/googleapis/api",
-      "version": "0.0.0-20261110000943-09e21b237f2c",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261110000943-09e21b237f2c",
+      "version": "0.0.0-20261123191846-1e707ab9fbc2",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261123191846-1e707ab9fbc2",
       "scope": "optional",
       "properties": [
         {
@@ -4050,10 +3940,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261012220534-4341edf3f941",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261123191846-1e707ab9fbc2",
       "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "0.0.0-20261012220534-4341edf3f941",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261012220534-4341edf3f941",
+      "version": "0.0.0-20261123191846-1e707ab9fbc2",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261123191846-1e707ab9fbc2",
       "scope": "optional",
       "properties": [
         {
@@ -4066,51 +3956,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/agent-chat/go.mod,examples/structured-extraction/go.mod,middleware/agentobservability/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,providers/grafana/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261104224025-d1e00e9f33ab",
-      "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "0.0.0-20261104224025-d1e00e9f33ab",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261104224025-d1e00e9f33ab",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/grpc@1.84.0",
-      "name": "google.golang.org/grpc",
-      "version": "1.84.0",
-      "purl": "pkg:golang/google.golang.org/grpc@1.84.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "examples/agent-chat/go.mod,examples/structured-extraction/go.mod,middleware/agentobservability/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,providers/grafana/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
+          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,middleware/agentobservability/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,providers/grafana/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -4132,7 +3978,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/go.mod"
+          "value": "ai-gateway/go.mod,examples/agent-chat/go.mod,examples/structured-extraction/go.mod,middleware/agentobservability/go.mod,providers/anthropic/go.mod,providers/azure/go.mod,providers/grafana/go.mod,test/conformance/go.mod,test/integration/testserver/go.mod"
         }
       ]
     },
@@ -4226,10 +4072,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/api@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/api@0.37.3",
       "name": "k8s.io/api",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/api@0.37.2",
+      "version": "0.37.3",
+      "purl": "pkg:golang/k8s.io/api@0.37.3",
       "scope": "optional",
       "properties": [
         {
@@ -4248,10 +4094,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.3",
       "name": "k8s.io/apiextensions-apiserver",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
+      "version": "0.37.3",
+      "purl": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.3",
       "scope": "optional",
       "properties": [
         {
@@ -4270,10 +4116,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/apimachinery@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/apimachinery@0.37.3",
       "name": "k8s.io/apimachinery",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/apimachinery@0.37.2",
+      "version": "0.37.3",
+      "purl": "pkg:golang/k8s.io/apimachinery@0.37.3",
       "scope": "required",
       "properties": [
         {
@@ -4292,10 +4138,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/client-go@0.37.2",
+      "bom-ref": "pkg:golang/k8s.io/client-go@0.37.3",
       "name": "k8s.io/client-go",
-      "version": "0.37.2",
-      "purl": "pkg:golang/k8s.io/client-go@0.37.2",
+      "version": "0.37.3",
+      "purl": "pkg:golang/k8s.io/client-go@0.37.3",
       "scope": "required",
       "properties": [
         {
@@ -4468,10 +4314,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40ai-sdk/amazon-bedrock@5.0.146",
+      "bom-ref": "pkg:npm/%40ai-sdk/amazon-bedrock@5.0.150",
       "name": "@ai-sdk/amazon-bedrock",
-      "version": "5.0.146",
-      "purl": "pkg:npm/%40ai-sdk/amazon-bedrock@5.0.146",
+      "version": "5.0.150",
+      "purl": "pkg:npm/%40ai-sdk/amazon-bedrock@5.0.150",
       "scope": "required",
       "properties": [
         {
@@ -4484,16 +4330,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "test/conformance/tools/package.json"
+          "value": "test/conformance/tools/package.json,test/integration/package.json"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40ai-sdk/anthropic@4.0.107",
+      "bom-ref": "pkg:npm/%40ai-sdk/anthropic@4.0.111",
       "name": "@ai-sdk/anthropic",
-      "version": "4.0.107",
-      "purl": "pkg:npm/%40ai-sdk/anthropic@4.0.107",
+      "version": "4.0.111",
+      "purl": "pkg:npm/%40ai-sdk/anthropic@4.0.111",
       "scope": "required",
       "properties": [
         {
@@ -4506,16 +4352,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "test/conformance/tools/package.json"
+          "value": "test/conformance/tools/package.json,test/integration/package.json"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40ai-sdk/gateway@4.0.152",
+      "bom-ref": "pkg:npm/%40ai-sdk/gateway@4.0.157",
       "name": "@ai-sdk/gateway",
-      "version": "4.0.152",
-      "purl": "pkg:npm/%40ai-sdk/gateway@4.0.152",
+      "version": "4.0.157",
+      "purl": "pkg:npm/%40ai-sdk/gateway@4.0.157",
       "scope": "required",
       "properties": [
         {
@@ -4534,10 +4380,32 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40ai-sdk/openai-compatible@3.0.94",
+      "bom-ref": "pkg:npm/%40ai-sdk/google-vertex@5.0.149",
+      "name": "@ai-sdk/google-vertex",
+      "version": "5.0.149",
+      "purl": "pkg:npm/%40ai-sdk/google-vertex@5.0.149",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "test/conformance/tools/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40ai-sdk/openai-compatible@3.0.96",
       "name": "@ai-sdk/openai-compatible",
-      "version": "3.0.94",
-      "purl": "pkg:npm/%40ai-sdk/openai-compatible@3.0.94",
+      "version": "3.0.96",
+      "purl": "pkg:npm/%40ai-sdk/openai-compatible@3.0.96",
       "scope": "required",
       "properties": [
         {
@@ -4550,16 +4418,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "test/conformance/tools/package.json"
+          "value": "test/conformance/tools/package.json,test/integration/package.json"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40ai-sdk/openai@4.0.122",
+      "bom-ref": "pkg:npm/%40ai-sdk/openai@4.0.125",
       "name": "@ai-sdk/openai",
-      "version": "4.0.122",
-      "purl": "pkg:npm/%40ai-sdk/openai@4.0.122",
+      "version": "4.0.125",
+      "purl": "pkg:npm/%40ai-sdk/openai@4.0.125",
       "scope": "required",
       "properties": [
         {
@@ -4572,16 +4440,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "test/conformance/tools/package.json"
+          "value": "test/conformance/tools/package.json,test/integration/package.json"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40ai-sdk/provider-utils@5.0.83",
+      "bom-ref": "pkg:npm/%40ai-sdk/provider-utils@5.0.85",
       "name": "@ai-sdk/provider-utils",
-      "version": "5.0.83",
-      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.83",
+      "version": "5.0.85",
+      "purl": "pkg:npm/%40ai-sdk/provider-utils@5.0.85",
       "scope": "required",
       "properties": [
         {
@@ -4622,10 +4490,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40ai-sdk/react@4.0.183",
+      "bom-ref": "pkg:npm/%40ai-sdk/react@4.0.189",
       "name": "@ai-sdk/react",
-      "version": "4.0.183",
-      "purl": "pkg:npm/%40ai-sdk/react@4.0.183",
+      "version": "4.0.189",
+      "purl": "pkg:npm/%40ai-sdk/react@4.0.189",
       "scope": "required",
       "properties": [
         {
@@ -4702,10 +4570,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40babel/parser@7.29.9",
+      "bom-ref": "pkg:npm/%40babel/parser@8.1.3",
       "name": "@babel/parser",
-      "version": "7.29.9",
-      "purl": "pkg:npm/%40babel/parser@7.29.9",
+      "version": "8.1.3",
+      "purl": "pkg:npm/%40babel/parser@8.1.3",
       "scope": "required",
       "properties": [
         {
@@ -4804,10 +4672,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/data@13.3.1",
+      "bom-ref": "pkg:npm/%40grafana/data@13.3.2",
       "name": "@grafana/data",
-      "version": "13.3.1",
-      "purl": "pkg:npm/%40grafana/data@13.3.1",
+      "version": "13.3.2",
+      "purl": "pkg:npm/%40grafana/data@13.3.2",
       "scope": "required",
       "properties": [
         {
@@ -4848,10 +4716,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/i18n@13.3.1",
+      "bom-ref": "pkg:npm/%40grafana/i18n@13.3.2",
       "name": "@grafana/i18n",
-      "version": "13.3.1",
-      "purl": "pkg:npm/%40grafana/i18n@13.3.1",
+      "version": "13.3.2",
+      "purl": "pkg:npm/%40grafana/i18n@13.3.2",
       "scope": "required",
       "properties": [
         {
@@ -4870,10 +4738,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/plugin-e2e@3.15.0",
+      "bom-ref": "pkg:npm/%40grafana/plugin-e2e@4.0.0",
       "name": "@grafana/plugin-e2e",
-      "version": "3.15.0",
-      "purl": "pkg:npm/%40grafana/plugin-e2e@3.15.0",
+      "version": "4.0.0",
+      "purl": "pkg:npm/%40grafana/plugin-e2e@4.0.0",
       "scope": "required",
       "properties": [
         {
@@ -4892,10 +4760,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/runtime@13.3.1",
+      "bom-ref": "pkg:npm/%40grafana/runtime@13.3.2",
       "name": "@grafana/runtime",
-      "version": "13.3.1",
-      "purl": "pkg:npm/%40grafana/runtime@13.3.1",
+      "version": "13.3.2",
+      "purl": "pkg:npm/%40grafana/runtime@13.3.2",
       "scope": "required",
       "properties": [
         {
@@ -4914,10 +4782,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/schema@13.3.1",
+      "bom-ref": "pkg:npm/%40grafana/schema@13.3.2",
       "name": "@grafana/schema",
-      "version": "13.3.1",
-      "purl": "pkg:npm/%40grafana/schema@13.3.1",
+      "version": "13.3.2",
+      "purl": "pkg:npm/%40grafana/schema@13.3.2",
       "scope": "required",
       "properties": [
         {
@@ -4936,10 +4804,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/sign-plugin@3.3.3",
+      "bom-ref": "pkg:npm/%40grafana/sign-plugin@4.0.0",
       "name": "@grafana/sign-plugin",
-      "version": "3.3.3",
-      "purl": "pkg:npm/%40grafana/sign-plugin@3.3.3",
+      "version": "4.0.0",
+      "purl": "pkg:npm/%40grafana/sign-plugin@4.0.0",
       "scope": "required",
       "properties": [
         {
@@ -4980,10 +4848,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/ui@13.3.1",
+      "bom-ref": "pkg:npm/%40grafana/ui@13.3.2",
       "name": "@grafana/ui",
-      "version": "13.3.1",
-      "purl": "pkg:npm/%40grafana/ui@13.3.1",
+      "version": "13.3.2",
+      "purl": "pkg:npm/%40grafana/ui@13.3.2",
       "scope": "required",
       "properties": [
         {
@@ -5459,6 +5327,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/%40smithy/eventstream-codec@4.5.2",
+      "name": "@smithy/eventstream-codec",
+      "version": "4.5.2",
+      "purl": "pkg:npm/%40smithy/eventstream-codec@4.5.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "test/conformance/tools/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/%40stylistic/eslint-plugin@5.10.0",
       "name": "@stylistic/eslint-plugin",
       "version": "5.10.0",
@@ -5547,10 +5437,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40testing-library/jest-dom@6.6.0",
+      "bom-ref": "pkg:npm/%40testing-library/jest-dom@8.0.0",
       "name": "@testing-library/jest-dom",
-      "version": "6.6.0",
-      "purl": "pkg:npm/%40testing-library/jest-dom@6.6.0",
+      "version": "8.0.0",
+      "purl": "pkg:npm/%40testing-library/jest-dom@8.0.0",
       "scope": "required",
       "properties": [
         {
@@ -5686,10 +5576,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40types/node@24.0.0",
+      "bom-ref": "pkg:npm/%40types/node@26.0.0",
       "name": "@types/node",
-      "version": "24.0.0",
-      "purl": "pkg:npm/%40types/node@24.0.0",
+      "version": "26.0.0",
+      "purl": "pkg:npm/%40types/node@26.0.0",
       "scope": "required",
       "properties": [
         {
@@ -5702,16 +5592,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "ai-gateway/package.json"
+          "value": "ai-gateway/package.json,test/conformance/tools/package.json"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40types/node@25.5.0",
+      "bom-ref": "pkg:npm/%40types/node@26.6.11",
       "name": "@types/node",
-      "version": "25.5.0",
-      "purl": "pkg:npm/%40types/node@25.5.0",
+      "version": "26.6.11",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "scope": "required",
       "properties": [
         {
@@ -5724,29 +5614,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "test/conformance/tools/package.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40types/node@25.9.9",
-      "name": "@types/node",
-      "version": "25.9.9",
-      "purl": "pkg:npm/%40types/node@25.9.9",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "ai-gateway/test/openai-chat-completions-adapter/package.json,ai-gateway/test/providerwire-v4/package.json"
+          "value": "ai-gateway/test/openai-chat-completions-adapter/package.json,ai-gateway/test/providerwire-v4/package.json,test/integration/package.json"
         }
       ]
     },
@@ -6007,10 +5875,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/ai@7.0.179",
+      "bom-ref": "pkg:npm/ai@7.0.184",
       "name": "ai",
-      "version": "7.0.179",
-      "purl": "pkg:npm/ai@7.0.179",
+      "version": "7.0.184",
+      "purl": "pkg:npm/ai@7.0.184",
       "scope": "required",
       "properties": [
         {
@@ -7321,10 +7189,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/eslint-plugin-jsdoc@52.0.0",
+      "bom-ref": "pkg:npm/eslint-plugin-jsdoc@65.0.0",
       "name": "eslint-plugin-jsdoc",
-      "version": "52.0.0",
-      "purl": "pkg:npm/eslint-plugin-jsdoc@52.0.0",
+      "version": "65.0.0",
+      "purl": "pkg:npm/eslint-plugin-jsdoc@65.0.0",
       "scope": "required",
       "properties": [
         {
@@ -8194,10 +8062,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/jsdom@30.0.0",
+      "bom-ref": "pkg:npm/jsdom@31.0.0",
       "name": "jsdom",
-      "version": "30.0.0",
-      "purl": "pkg:npm/jsdom@30.0.0",
+      "version": "31.0.0",
+      "purl": "pkg:npm/jsdom@31.0.0",
       "scope": "required",
       "properties": [
         {
@@ -8912,10 +8780,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/openai@6.49.0",
+      "bom-ref": "pkg:npm/openai@7.65.0",
       "name": "openai",
-      "version": "6.49.0",
-      "purl": "pkg:npm/openai@6.49.0",
+      "version": "7.65.0",
+      "purl": "pkg:npm/openai@7.65.0",
       "scope": "required",
       "properties": [
         {
@@ -9574,10 +9442,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/sass-loader@16.0.0",
+      "bom-ref": "pkg:npm/sass-loader@17.0.0",
       "name": "sass-loader",
-      "version": "16.0.0",
-      "purl": "pkg:npm/sass-loader@16.0.0",
+      "version": "17.0.0",
+      "purl": "pkg:npm/sass-loader@17.0.0",
       "scope": "required",
       "properties": [
         {
@@ -10636,10 +10504,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/webpack-cli@6.0.0",
+      "bom-ref": "pkg:npm/webpack-cli@7.0.0",
       "name": "webpack-cli",
-      "version": "6.0.0",
-      "purl": "pkg:npm/webpack-cli@6.0.0",
+      "version": "7.0.0",
+      "purl": "pkg:npm/webpack-cli@7.0.0",
       "scope": "required",
       "properties": [
         {
@@ -11081,15 +10949,17 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/grafana/ai-sdk@876ec81fc7ed77e5536c03b4f988afeb75cd847f",
+      "ref": "pkg:github/grafana/ai-sdk@0189b07a09c2ddd70f9ed1d243617f09d9dc07c1",
       "dependsOn": [
+        "pkg:golang/github.com/anthropics/anthropic-sdk-go/v2@2.15.0",
         "pkg:golang/github.com/anthropics/anthropic-sdk-go@1.80.0",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.10",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.20.10",
-        "pkg:golang/github.com/aws/aws-sdk-go-v2@1.47.4",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.28",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.22",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.4",
+        "pkg:golang/github.com/aws/aws-sdk-go-v2@1.48.1",
         "pkg:golang/github.com/go-jose/go-jose/v4@4.1.9",
-        "pkg:golang/github.com/grafana/agento11y/go-providers/anthropic@0.20.0",
-        "pkg:golang/github.com/grafana/agento11y/go@0.20.0",
+        "pkg:golang/github.com/grafana/agento11y/go-providers/anthropic@0.20.1",
+        "pkg:golang/github.com/grafana/agento11y/go@0.20.1",
         "pkg:golang/github.com/grafana/ai-sdk/middleware/agentobservability@0.1.0-alpha.2",
         "pkg:golang/github.com/grafana/ai-sdk/middleware/logger@0.1.0-alpha.2",
         "pkg:golang/github.com/grafana/ai-sdk/middleware/prometheus@0.1.0-alpha.2",
@@ -11104,12 +10974,12 @@
         "pkg:golang/github.com/grafana/authlib@0.0.0-20261120113603-423cd15e9545",
         "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.63.4",
         "pkg:golang/github.com/grafana/grafana-app-sdk@0.63.4",
-        "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.300.0",
+        "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.0",
         "pkg:golang/github.com/hashicorp/go-hclog@1.6.3",
         "pkg:golang/github.com/hashicorp/go-plugin@1.8.0",
         "pkg:golang/github.com/invopop/jsonschema@0.14.0",
         "pkg:golang/github.com/magefile/mage@1.17.2",
-        "pkg:golang/github.com/openai/openai-go/v3@3.76.0",
+        "pkg:golang/github.com/openai/openai-go/v3@3.108.0",
         "pkg:golang/github.com/prometheus/client_golang@1.25.0",
         "pkg:golang/github.com/prometheus/client_model@0.6.3",
         "pkg:golang/github.com/santhosh-tekuri/jsonschema/v6@6.0.3",
@@ -11120,59 +10990,60 @@
         "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
         "pkg:golang/go.opentelemetry.io/otel@1.47.0",
         "pkg:golang/go.yaml.in/yaml/v4@4.0.0",
-        "pkg:golang/golang.org/x/oauth2@0.37.0",
-        "pkg:golang/golang.org/x/sync@0.24.0",
-        "pkg:golang/golang.org/x/text@0.43.0",
+        "pkg:golang/golang.org/x/oauth2@0.38.0",
+        "pkg:golang/golang.org/x/sync@0.25.0",
+        "pkg:golang/golang.org/x/text@0.44.0",
         "pkg:golang/google.golang.org/grpc@1.85.0",
         "pkg:golang/gopkg.in/yaml.v3@3.0.1",
-        "pkg:golang/k8s.io/apimachinery@0.37.2",
-        "pkg:golang/k8s.io/client-go@0.37.2",
+        "pkg:golang/k8s.io/apimachinery@0.37.3",
+        "pkg:golang/k8s.io/client-go@0.37.3",
         "pkg:golang/k8s.io/kube-openapi@0.0.0-20260821135717-be32def86098",
-        "pkg:npm/%40ai-sdk/amazon-bedrock@5.0.146",
-        "pkg:npm/%40ai-sdk/anthropic@4.0.107",
-        "pkg:npm/%40ai-sdk/gateway@4.0.152",
-        "pkg:npm/%40ai-sdk/openai-compatible@3.0.94",
-        "pkg:npm/%40ai-sdk/openai@4.0.122",
-        "pkg:npm/%40ai-sdk/provider-utils@5.0.83",
+        "pkg:npm/%40ai-sdk/amazon-bedrock@5.0.150",
+        "pkg:npm/%40ai-sdk/anthropic@4.0.111",
+        "pkg:npm/%40ai-sdk/gateway@4.0.157",
+        "pkg:npm/%40ai-sdk/google-vertex@5.0.149",
+        "pkg:npm/%40ai-sdk/openai-compatible@3.0.96",
+        "pkg:npm/%40ai-sdk/openai@4.0.125",
+        "pkg:npm/%40ai-sdk/provider-utils@5.0.85",
         "pkg:npm/%40ai-sdk/provider@4.0.39",
-        "pkg:npm/%40ai-sdk/react@4.0.183",
-        "pkg:npm/%40babel/parser@7.29.9",
+        "pkg:npm/%40ai-sdk/react@4.0.189",
+        "pkg:npm/%40babel/parser@8.1.3",
         "pkg:npm/%40emotion/css@11.13.5",
-        "pkg:npm/%40grafana/data@13.3.1",
+        "pkg:npm/%40grafana/data@13.3.2",
         "pkg:npm/%40grafana/eslint-config@10.0.0",
-        "pkg:npm/%40grafana/i18n@13.3.1",
-        "pkg:npm/%40grafana/plugin-e2e@3.15.0",
-        "pkg:npm/%40grafana/runtime@13.3.1",
-        "pkg:npm/%40grafana/schema@13.3.1",
-        "pkg:npm/%40grafana/sign-plugin@3.3.3",
+        "pkg:npm/%40grafana/i18n@13.3.2",
+        "pkg:npm/%40grafana/plugin-e2e@4.0.0",
+        "pkg:npm/%40grafana/runtime@13.3.2",
+        "pkg:npm/%40grafana/schema@13.3.2",
+        "pkg:npm/%40grafana/sign-plugin@4.0.0",
         "pkg:npm/%40grafana/tsconfig@2.2.0",
-        "pkg:npm/%40grafana/ui@13.3.1",
+        "pkg:npm/%40grafana/ui@13.3.2",
         "pkg:npm/%40playwright/test@1.62.1",
+        "pkg:npm/%40smithy/eventstream-codec@4.5.2",
         "pkg:npm/%40stylistic/eslint-plugin@5.10.0",
         "pkg:npm/%40swc/core@1.15.0",
         "pkg:npm/%40swc/helpers@0.5.0",
         "pkg:npm/%40swc/jest@0.2.0",
-        "pkg:npm/%40testing-library/jest-dom@6.6.0",
+        "pkg:npm/%40testing-library/jest-dom@8.0.0",
         "pkg:npm/%40testing-library/react@16.3.0",
         "pkg:npm/%40testing-library/react@16.3.2",
         "pkg:npm/%40types/jest@30.0.0",
         "pkg:npm/%40types/json-schema@7.0.15",
-        "pkg:npm/%40types/node@24.0.0",
-        "pkg:npm/%40types/node@25.5.0",
-        "pkg:npm/%40types/node@25.9.9",
+        "pkg:npm/%40types/node@26.0.0",
+        "pkg:npm/%40types/node@26.6.11",
         "pkg:npm/%40types/react-dom@19.0.0",
         "pkg:npm/%40types/react@19.0.0",
         "pkg:npm/%40typescript-eslint/eslint-plugin@8.38.0",
         "pkg:npm/%40typescript-eslint/parser@8.38.0",
         "pkg:npm/%40vitejs/plugin-react@6.0.3",
-        "pkg:npm/ai@7.0.179",
+        "pkg:npm/ai@7.0.184",
         "pkg:npm/ajv-formats@3.0.1",
         "pkg:npm/ajv@8.20.0",
         "pkg:npm/copy-webpack-plugin@14.0.0",
         "pkg:npm/css-loader@7.1.0",
         "pkg:npm/diagnostics-webpack-plugin@1.0.1",
         "pkg:npm/eslint-config-prettier@10.1.0",
-        "pkg:npm/eslint-plugin-jsdoc@52.0.0",
+        "pkg:npm/eslint-plugin-jsdoc@65.0.0",
         "pkg:npm/eslint-plugin-react-hooks@7.1.0",
         "pkg:npm/eslint-plugin-react@7.37.0",
         "pkg:npm/eslint@9.32.0",
@@ -11184,8 +11055,8 @@
         "pkg:npm/jest-canvas-mock@2.5.2",
         "pkg:npm/jest-environment-jsdom@30.5.0",
         "pkg:npm/jest@30.5.0",
-        "pkg:npm/jsdom@30.0.0",
-        "pkg:npm/openai@6.49.0",
+        "pkg:npm/jsdom@31.0.0",
+        "pkg:npm/openai@7.65.0",
         "pkg:npm/prettier@3.6.0",
         "pkg:npm/react-dom@19.0.0",
         "pkg:npm/react-dom@19.2.1",
@@ -11195,7 +11066,7 @@
         "pkg:npm/release-please@17.11.2",
         "pkg:npm/replace-in-file-webpack-plugin@1.0.0",
         "pkg:npm/rxjs@7.8.2",
-        "pkg:npm/sass-loader@16.0.0",
+        "pkg:npm/sass-loader@17.0.0",
         "pkg:npm/sass@1.89.0",
         "pkg:npm/semver@7.7.0",
         "pkg:npm/style-loader@4.0.0",
@@ -11209,7 +11080,7 @@
         "pkg:npm/typescript@7.0.0",
         "pkg:npm/typescript@7.0.2",
         "pkg:npm/vitest@5.0.0",
-        "pkg:npm/webpack-cli@6.0.0",
+        "pkg:npm/webpack-cli@7.0.0",
         "pkg:npm/webpack-livereload-plugin@3.0.2",
         "pkg:npm/webpack-subresource-integrity@5.1.0",
         "pkg:npm/webpack-virtual-modules@0.6.2",
@@ -11219,11 +11090,11 @@
       ]
     },
     {
-      "ref": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@0.3.0",
+      "ref": "pkg:golang/cloud.google.com/go/auth/oauth2adapt@0.3.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/cloud.google.com/go/auth@0.24.1",
+      "ref": "pkg:golang/cloud.google.com/go/auth@0.24.5",
       "dependsOn": []
     },
     {
@@ -11231,7 +11102,19 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/azcore@1.24.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/Azure/azure-sdk-for-go/sdk/internal@1.13.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/github.com/BurntSushi/toml@1.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/anthropics/anthropic-sdk-go/v2@2.15.0",
       "dependsOn": []
     },
     {
@@ -11239,63 +11122,67 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/apache/arrow-go/v18@18.8.0",
+      "ref": "pkg:golang/github.com/apache/arrow-go/v18@18.9.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.10",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@1.7.28",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.20.10",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.22",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.4",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.7",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@1.20.10",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.7",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@1.5.13",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.7",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@2.8.13",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.22",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@1.5.13",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.7",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@1.13.26",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.10.5",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@1.14.13",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.38.5",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@1.14.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.43.5",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@1.39.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.51.5",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@1.44.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.47.4",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.53.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/aws/smithy-go@1.28.6",
+      "ref": "pkg:golang/github.com/aws/aws-sdk-go-v2@1.48.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/aws/smithy-go@1.28.10",
       "dependsOn": []
     },
     {
@@ -11359,15 +11246,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/fxamacker/cbor/v2@2.9.6",
+      "ref": "pkg:golang/github.com/fxamacker/cbor/v2@2.10.0",
       "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/getkin/kin-openapi@0.153.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.6",
       "dependsOn": []
     },
     {
@@ -11383,7 +11266,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.2",
+      "ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.3",
       "dependsOn": []
     },
     {
@@ -11475,19 +11358,19 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.24",
+      "ref": "pkg:golang/github.com/googleapis/enterprise-certificate-proxy@0.3.25",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/googleapis/gax-go/v2@2.26.2",
+      "ref": "pkg:golang/github.com/googleapis/gax-go/v2@2.27.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grafana/agento11y/go-providers/anthropic@0.20.0",
+      "ref": "pkg:golang/github.com/grafana/agento11y/go-providers/anthropic@0.20.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grafana/agento11y/go@0.20.0",
+      "ref": "pkg:golang/github.com/grafana/agento11y/go@0.20.1",
       "dependsOn": []
     },
     {
@@ -11559,7 +11442,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.300.0",
+      "ref": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.0",
       "dependsOn": []
     },
     {
@@ -11615,11 +11498,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/klauspost/compress@1.20.3",
+      "ref": "pkg:golang/github.com/klauspost/compress@1.20.5",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/klauspost/cpuid/v2@2.4.1",
+      "ref": "pkg:golang/github.com/klauspost/cpuid/v2@2.4.2",
       "dependsOn": []
     },
     {
@@ -11683,7 +11566,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/openai/openai-go/v3@3.76.0",
+      "ref": "pkg:golang/github.com/openai/openai-go/v3@3.108.0",
       "dependsOn": []
     },
     {
@@ -11695,7 +11578,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/pb33f/go-yaml@0.1.1",
+      "ref": "pkg:golang/github.com/pb33f/go-yaml@0.2.0",
       "dependsOn": []
     },
     {
@@ -11703,7 +11586,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/pierrec/lz4/v4@4.1.33",
+      "ref": "pkg:golang/github.com/pierrec/lz4/v4@4.1.34",
       "dependsOn": []
     },
     {
@@ -11719,15 +11602,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/prometheus/common@0.72.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/prometheus/common@0.73.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/prometheus/procfs@0.22.0",
+      "ref": "pkg:golang/github.com/prometheus/common@0.74.0",
       "dependsOn": []
     },
     {
@@ -11747,11 +11622,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/spf13/pflag@1.0.10",
+      "ref": "pkg:golang/github.com/spf13/pflag@1.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/standard-webhooks/standard-webhooks/libraries@0.0.1",
+      "ref": "pkg:golang/github.com/standard-webhooks/standard-webhooks/libraries@1.3.0",
       "dependsOn": []
     },
     {
@@ -11759,7 +11634,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/tidwall/gjson@1.20.0",
+      "ref": "pkg:golang/github.com/tidwall/gjson@1.20.7",
       "dependsOn": []
     },
     {
@@ -11767,11 +11642,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/tidwall/pretty@1.2.2",
+      "ref": "pkg:golang/github.com/tidwall/pretty@1.3.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/tidwall/sjson@1.2.5",
+      "ref": "pkg:golang/github.com/tidwall/sjson@1.2.11",
       "dependsOn": []
     },
     {
@@ -11799,7 +11674,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.1",
+      "ref": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.2",
       "dependsOn": []
     },
     {
@@ -11863,11 +11738,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.yaml.in/yaml/v2@2.4.4",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/go.yaml.in/yaml/v3@3.0.5",
+      "ref": "pkg:golang/go.yaml.in/yaml/v2@2.4.5",
       "dependsOn": []
     },
     {
@@ -11887,11 +11758,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/net@0.62.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/golang.org/x/oauth2@0.37.0",
+      "ref": "pkg:golang/golang.org/x/net@0.63.0",
       "dependsOn": []
     },
     {
@@ -11899,15 +11766,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/sync@0.24.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/golang.org/x/sync@0.25.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/golang.org/x/sys@0.49.0",
       "dependsOn": []
     },
     {
@@ -11916,10 +11775,6 @@
     },
     {
       "ref": "pkg:golang/golang.org/x/term@0.48.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/golang.org/x/text@0.43.0",
       "dependsOn": []
     },
     {
@@ -11939,27 +11794,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/api@0.301.0",
+      "ref": "pkg:golang/google.golang.org/api@0.317.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261012220534-4341edf3f941",
+      "ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261123191846-1e707ab9fbc2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261110000943-09e21b237f2c",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261012220534-4341edf3f941",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261104224025-d1e00e9f33ab",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/google.golang.org/grpc@1.84.0",
+      "ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261123191846-1e707ab9fbc2",
       "dependsOn": []
     },
     {
@@ -11983,19 +11826,19 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/api@0.37.2",
+      "ref": "pkg:golang/k8s.io/api@0.37.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.2",
+      "ref": "pkg:golang/k8s.io/apiextensions-apiserver@0.37.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/apimachinery@0.37.2",
+      "ref": "pkg:golang/k8s.io/apimachinery@0.37.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/client-go@0.37.2",
+      "ref": "pkg:golang/k8s.io/client-go@0.37.3",
       "dependsOn": []
     },
     {
@@ -12027,27 +11870,31 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40ai-sdk/amazon-bedrock@5.0.146",
+      "ref": "pkg:npm/%40ai-sdk/amazon-bedrock@5.0.150",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40ai-sdk/anthropic@4.0.107",
+      "ref": "pkg:npm/%40ai-sdk/anthropic@4.0.111",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40ai-sdk/gateway@4.0.152",
+      "ref": "pkg:npm/%40ai-sdk/gateway@4.0.157",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40ai-sdk/openai-compatible@3.0.94",
+      "ref": "pkg:npm/%40ai-sdk/google-vertex@5.0.149",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40ai-sdk/openai@4.0.122",
+      "ref": "pkg:npm/%40ai-sdk/openai-compatible@3.0.96",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40ai-sdk/provider-utils@5.0.83",
+      "ref": "pkg:npm/%40ai-sdk/openai@4.0.125",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40ai-sdk/provider-utils@5.0.85",
       "dependsOn": []
     },
     {
@@ -12055,7 +11902,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40ai-sdk/react@4.0.183",
+      "ref": "pkg:npm/%40ai-sdk/react@4.0.189",
       "dependsOn": []
     },
     {
@@ -12067,7 +11914,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40babel/parser@7.29.9",
+      "ref": "pkg:npm/%40babel/parser@8.1.3",
       "dependsOn": []
     },
     {
@@ -12083,7 +11930,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/data@13.3.1",
+      "ref": "pkg:npm/%40grafana/data@13.3.2",
       "dependsOn": []
     },
     {
@@ -12091,23 +11938,23 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/i18n@13.3.1",
+      "ref": "pkg:npm/%40grafana/i18n@13.3.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/plugin-e2e@3.15.0",
+      "ref": "pkg:npm/%40grafana/plugin-e2e@4.0.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/runtime@13.3.1",
+      "ref": "pkg:npm/%40grafana/runtime@13.3.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/schema@13.3.1",
+      "ref": "pkg:npm/%40grafana/schema@13.3.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/sign-plugin@3.3.3",
+      "ref": "pkg:npm/%40grafana/sign-plugin@4.0.0",
       "dependsOn": []
     },
     {
@@ -12115,7 +11962,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/ui@13.3.1",
+      "ref": "pkg:npm/%40grafana/ui@13.3.2",
       "dependsOn": []
     },
     {
@@ -12183,6 +12030,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/%40smithy/eventstream-codec@4.5.2",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/%40stylistic/eslint-plugin@5.10.0",
       "dependsOn": []
     },
@@ -12199,7 +12050,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40testing-library/jest-dom@6.6.0",
+      "ref": "pkg:npm/%40testing-library/jest-dom@8.0.0",
       "dependsOn": []
     },
     {
@@ -12223,15 +12074,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40types/node@24.0.0",
+      "ref": "pkg:npm/%40types/node@26.0.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40types/node@25.5.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40types/node@25.9.9",
+      "ref": "pkg:npm/%40types/node@26.6.11",
       "dependsOn": []
     },
     {
@@ -12275,7 +12122,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/ai@7.0.179",
+      "ref": "pkg:npm/ai@7.0.184",
       "dependsOn": []
     },
     {
@@ -12463,7 +12310,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/eslint-plugin-jsdoc@52.0.0",
+      "ref": "pkg:npm/eslint-plugin-jsdoc@65.0.0",
       "dependsOn": []
     },
     {
@@ -12595,7 +12442,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/jsdom@30.0.0",
+      "ref": "pkg:npm/jsdom@31.0.0",
       "dependsOn": []
     },
     {
@@ -12695,7 +12542,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/openai@6.49.0",
+      "ref": "pkg:npm/openai@7.65.0",
       "dependsOn": []
     },
     {
@@ -12795,7 +12642,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/sass-loader@16.0.0",
+      "ref": "pkg:npm/sass-loader@17.0.0",
       "dependsOn": []
     },
     {
@@ -12955,7 +12802,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/webpack-cli@6.0.0",
+      "ref": "pkg:npm/webpack-cli@7.0.0",
       "dependsOn": []
     },
     {
@@ -13091,6 +12938,72 @@
       ]
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/glob@14.0.0",
+          "versions": [
+            {
+              "version": "14.0.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "ai-gateway/package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@10.2.6",
+          "versions": [
+            {
+              "version": "10.2.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "release/tooling/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "source": {
         "name": "OSV",
@@ -13120,6 +13033,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "release/tooling/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qxr8-q827-836c"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/glob@14.0.0",
+          "versions": [
+            {
+              "version": "14.0.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "ai-gateway/package.json"
         }
       ]
     }

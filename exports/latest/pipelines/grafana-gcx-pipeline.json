@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "gcx",
-  "sha": "52c3f57eca10a47ca6874889c546ecd68cd9021d",
-  "analyzed_at": "2026-11-29T16:13:09Z",
+  "sha": "e1ce3bca134687ea14b1a6d5c8c267872a8aef51",
+  "analyzed_at": "2026-12-06T16:10:33Z",
   "workflows": [
     {
       "id": "ci.yaml",
@@ -193,7 +193,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/claude-code-review.yml",
           "start_line": 13,
-          "end_line": 387,
+          "end_line": 390,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -203,8 +203,8 @@
           "message": "Job 'claude-review' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/claude-code-review.yml",
-          "start_line": 157,
-          "end_line": 157,
+          "start_line": 160,
+          "end_line": 160,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -322,6 +322,46 @@
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         }
       ]
+    },
+    {
+      "id": "pr-body-check.yml",
+      "path": ".github/workflows/pr-body-check.yml",
+      "name": "PR body",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "pr-body",
+          "name": "PR body follows template",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "pr-body": 0.0
+        },
+        "pagerank": {
+          "pr-body": 1.0
+        },
+        "downstream_impact": {
+          "pr-body": []
+        },
+        "critical_nodes": [
+          "pr-body"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
     },
     {
       "id": "publish-gcx-wasm.yaml",
@@ -519,29 +559,60 @@
           "runner": "ubuntu-latest",
           "steps_count": 8,
           "needs": []
+        },
+        {
+          "id": "packslip",
+          "name": "Publish Packslip manifest",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": [
+            "release"
+          ]
+        },
+        {
+          "id": "publish-packslip",
+          "name": "Publish Packslip bundle",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": [
+            "packslip"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 3,
+        "edge_count": 2,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 2
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "packslip": 0.5,
+          "publish-packslip": 0.0,
           "release": 0.0
         },
         "pagerank": {
-          "release": 1.0
+          "packslip": 0.341172,
+          "publish-packslip": 0.474412,
+          "release": 0.184417
         },
         "downstream_impact": {
-          "release": []
+          "packslip": [
+            "publish-packslip"
+          ],
+          "publish-packslip": [],
+          "release": [
+            "packslip",
+            "publish-packslip"
+          ]
         },
         "critical_nodes": [
+          "packslip",
+          "publish-packslip",
           "release"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 2
       },
       "anti_patterns": [
         {
@@ -556,6 +627,39 @@
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'packslip' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yaml",
+          "start_line": 76,
+          "end_line": 124,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'publish-packslip' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yaml",
+          "start_line": 126,
+          "end_line": 146,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-005",
+          "type": "SEQUENTIAL_ONLY",
+          "severity": "LOW",
+          "message": "Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yaml",
+          "start_line": 16,
+          "end_line": 146,
+          "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -564,6 +668,28 @@
           "file_source": ".github/workflows/release.yaml",
           "start_line": 17,
           "end_line": 74,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'packslip' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yaml",
+          "start_line": 76,
+          "end_line": 124,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'publish-packslip' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yaml",
+          "start_line": 126,
+          "end_line": 146,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

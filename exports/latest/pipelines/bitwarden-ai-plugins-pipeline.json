@@ -1,8 +1,8 @@
 {
   "org": "bitwarden",
   "repository": "ai-plugins",
-  "sha": "80e35c6c6be2bbc11b7e59aa9bc76d3dd285819c",
-  "analyzed_at": "2026-11-29T16:13:10Z",
+  "sha": "b294d8e8e081505ba19b2e7a0d0bf5f7cc98eb4f",
+  "analyzed_at": "2026-12-06T16:10:34Z",
   "workflows": [
     {
       "id": "atlassian-mcp-server-build.yml",
@@ -264,6 +264,71 @@
           "file_source": ".github/workflows/lint.yml",
           "start_line": 14,
           "end_line": 71,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "plugin-mod-test.yml",
+      "path": ".github/workflows/plugin-mod-test.yml",
+      "name": "Plugin Mod Testing",
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "testing",
+          "name": "Run mod tests",
+          "runner": "ubuntu-24.04",
+          "steps_count": 5,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "testing": 0.0
+        },
+        "pagerank": {
+          "testing": 1.0
+        },
+        "downstream_impact": {
+          "testing": []
+        },
+        "critical_nodes": [
+          "testing"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/plugin-mod-test.yml",
+          "start_line": 51,
+          "end_line": 51,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'testing' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/plugin-mod-test.yml",
+          "start_line": 23,
+          "end_line": 77,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

@@ -1,12 +1,12 @@
 {
   "repository": "getsentry/sentry-go",
-  "sha": "a09c1a6a8be29c7fd66ac60a8de966114339e2bf",
+  "sha": "3d9041a1acaf43ce5a4cabd958811e21ee52d4bb",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 235,
-    "loc": 49286,
-    "sloc": 40611,
-    "component_count": 235,
+    "files_analyzed": 234,
+    "loc": 49176,
+    "sloc": 40527,
+    "component_count": 234,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 92,
+    "test_file_count": 91,
     "framework": "Go Gin / Echo / Fiber",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -56,7 +56,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@256d634097be96e792d6764f9edaefc4320557b1",
+              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "queries": "security-extended"
@@ -64,11 +64,11 @@
             },
             {
               "name": "Autobuild",
-              "uses": "github/codeql-action/autobuild@256d634097be96e792d6764f9edaefc4320557b1"
+              "uses": "github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934"
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@256d634097be96e792d6764f9edaefc4320557b1",
+              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -144,7 +144,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "stable",
                 "check-latest": true,
@@ -232,7 +232,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "1.27",
                 "cache-dependency-path": "**/go.sum"
@@ -368,7 +368,7 @@
             {
               "name": "Get auth token",
               "id": "token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "app-id": "${{ vars.SENTRY_RELEASE_BOT_CLIENT_ID }}",
                 "private-key": "${{ secrets.SENTRY_RELEASE_BOT_PRIVATE_KEY }}"
@@ -478,7 +478,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version": "${{ matrix.go }}",
                 "cache-dependency-path": "**/go.sum"
@@ -1700,12 +1700,6 @@
       "name": "event_processor",
       "type": "module",
       "file": "otel/internal/common/event_processor.go",
-      "line": 1
-    },
-    {
-      "name": "event_processor_test",
-      "type": "module",
-      "file": "otel/internal/common/event_processor_test.go",
       "line": 1
     },
     {

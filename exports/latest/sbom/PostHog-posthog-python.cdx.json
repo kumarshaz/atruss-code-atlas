@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:2306685f-7589-4057-aaa7-9efb58148694",
+  "serialNumber": "urn:uuid:c37cf228-dcbd-449a-af48-1ef0952a0411",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/PostHog/posthog-python@8cfff02dc38b190075a8485887a4665542d93a0b",
+      "bom-ref": "pkg:github/PostHog/posthog-python@4d29c434d0432ddc25b8964e920d6dfa6e498960",
       "name": "PostHog/posthog-python",
-      "version": "8cfff02dc38b190075a8485887a4665542d93a0b"
+      "version": "4d29c434d0432ddc25b8964e920d6dfa6e498960"
     }
   },
   "components": [
@@ -464,10 +464,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/anthropic@2.9.0",
+      "bom-ref": "pkg:pypi/anthropic@2.13.0",
       "name": "anthropic",
-      "version": "2.9.0",
-      "purl": "pkg:pypi/anthropic@2.9.0",
+      "version": "2.13.0",
+      "purl": "pkg:pypi/anthropic@2.13.0",
       "scope": "required",
       "properties": [
         {
@@ -5694,10 +5694,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/jsonschema@4.0",
+      "bom-ref": "pkg:pypi/jsonschema@4.18.0",
       "name": "jsonschema",
-      "version": "4.0",
-      "purl": "pkg:pypi/jsonschema@4.0",
+      "version": "4.18.0",
+      "purl": "pkg:pypi/jsonschema@4.18.0",
       "scope": "required",
       "properties": [
         {
@@ -6112,10 +6112,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/langchain-protocol@0.0.21",
+      "bom-ref": "pkg:pypi/langchain-protocol@0.0.22",
       "name": "langchain-protocol",
-      "version": "0.0.21",
-      "purl": "pkg:pypi/langchain-protocol@0.0.21",
+      "version": "0.0.22",
+      "purl": "pkg:pypi/langchain-protocol@0.0.22",
       "scope": "optional",
       "properties": [
         {
@@ -6282,7 +6282,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "examples/example-ai-langchain/uv.lock,examples/example-ai-langgraph/uv.lock,uv.lock"
+          "value": "examples/example-ai-langchain/uv.lock,examples/example-ai-langgraph/uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/langgraph-prebuilt@1.1.3",
+      "name": "langgraph-prebuilt",
+      "version": "1.1.3",
+      "purl": "pkg:pypi/langgraph-prebuilt@1.1.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "uv.lock"
         }
       ]
     },
@@ -6398,10 +6420,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/langgraph@1.2.22",
+      "bom-ref": "pkg:pypi/langgraph@1.2.24",
       "name": "langgraph",
-      "version": "1.2.22",
-      "purl": "pkg:pypi/langgraph@1.2.22",
+      "version": "1.2.24",
+      "purl": "pkg:pypi/langgraph@1.2.24",
       "scope": "required",
       "properties": [
         {
@@ -7979,10 +8001,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/openai@3.52.0",
+      "bom-ref": "pkg:pypi/openai@3.58.0",
       "name": "openai",
-      "version": "3.52.0",
-      "purl": "pkg:pypi/openai@3.52.0",
+      "version": "3.58.0",
+      "purl": "pkg:pypi/openai@3.58.0",
       "scope": "optional",
       "properties": [
         {
@@ -8089,10 +8111,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/openfeature-provider-posthog@0.2.15",
+      "bom-ref": "pkg:pypi/openfeature-provider-posthog@0.2.38",
       "name": "openfeature-provider-posthog",
-      "version": "0.2.15",
-      "purl": "pkg:pypi/openfeature-provider-posthog@0.2.15",
+      "version": "0.2.38",
+      "purl": "pkg:pypi/openfeature-provider-posthog@0.2.38",
       "scope": "optional",
       "properties": [
         {
@@ -14873,12 +14895,12 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/PostHog/posthog-python@8cfff02dc38b190075a8485887a4665542d93a0b",
+      "ref": "pkg:github/PostHog/posthog-python@4d29c434d0432ddc25b8964e920d6dfa6e498960",
       "dependsOn": [
         "pkg:pypi/anthropic@0.72",
         "pkg:pypi/anthropic@0.80.0",
         "pkg:pypi/anthropic@0.87.0",
-        "pkg:pypi/anthropic@2.9.0",
+        "pkg:pypi/anthropic@2.13.0",
         "pkg:pypi/autogen-agentchat@0.4.0",
         "pkg:pypi/autogen-agentchat@0.7.5",
         "pkg:pypi/autogen-ext@0.4.0",
@@ -14930,7 +14952,7 @@
         "pkg:pypi/instructor@1.0.0",
         "pkg:pypi/instructor@1.14.5",
         "pkg:pypi/jinja2@3.1.6",
-        "pkg:pypi/jsonschema@4.0",
+        "pkg:pypi/jsonschema@4.18.0",
         "pkg:pypi/jsonschema@4.26.0",
         "pkg:pypi/langchain-anthropic@1.0",
         "pkg:pypi/langchain-anthropic@1.7.10",
@@ -14947,7 +14969,7 @@
         "pkg:pypi/langgraph-checkpoint@4.3.0",
         "pkg:pypi/langgraph@1.0",
         "pkg:pypi/langgraph@1.2.14",
-        "pkg:pypi/langgraph@1.2.22",
+        "pkg:pypi/langgraph@1.2.24",
         "pkg:pypi/linkify-it-py@2.2.0",
         "pkg:pypi/litellm@1.100.4",
         "pkg:pypi/llama-index-llms-openai@0.3.0",
@@ -15167,7 +15189,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/anthropic@2.9.0",
+      "ref": "pkg:pypi/anthropic@2.13.0",
       "dependsOn": []
     },
     {
@@ -16119,7 +16141,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/jsonschema@4.0",
+      "ref": "pkg:pypi/jsonschema@4.18.0",
       "dependsOn": []
     },
     {
@@ -16195,7 +16217,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/langchain-protocol@0.0.21",
+      "ref": "pkg:pypi/langchain-protocol@0.0.22",
       "dependsOn": []
     },
     {
@@ -16227,6 +16249,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/langgraph-prebuilt@1.1.3",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/langgraph-sdk@0.4.12",
       "dependsOn": []
     },
@@ -16247,7 +16273,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/langgraph@1.2.22",
+      "ref": "pkg:pypi/langgraph@1.2.24",
       "dependsOn": []
     },
     {
@@ -16535,7 +16561,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/openai@3.52.0",
+      "ref": "pkg:pypi/openai@3.58.0",
       "dependsOn": []
     },
     {
@@ -16555,7 +16581,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/openfeature-provider-posthog@0.2.15",
+      "ref": "pkg:pypi/openfeature-provider-posthog@0.2.38",
       "dependsOn": []
     },
     {
@@ -17826,6 +17852,72 @@
       ]
     },
     {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-22wc-j8c9-7gxg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-22wc-j8c9-7gxg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-24rc-8hj2-v98c",
       "source": {
         "name": "OSV",
@@ -17943,7 +18035,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -18245,6 +18337,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-386w-3w6q-9c53",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-386w-3w6q-9c53"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-386w-3w6q-9c53",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-386w-3w6q-9c53"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -18606,6 +18764,72 @@
       ]
     },
     {
+      "id": "GHSA-57mc-wxv7-332q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-57mc-wxv7-332q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-57mc-wxv7-332q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-57mc-wxv7-332q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-57qw-cc2g-pv5p",
       "source": {
         "name": "OSV",
@@ -18831,6 +19055,72 @@
       ]
     },
     {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5qxg-3g64-7g62"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5qxg-3g64-7g62"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-5rjg-fvgr-3xxf",
       "source": {
         "name": "OSV",
@@ -18849,7 +19139,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -19188,6 +19478,72 @@
       ]
     },
     {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6hxh-7x44-pwfg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6hxh-7x44-pwfg"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-6q48-6c7w-9gw2",
       "source": {
         "name": "OSV",
@@ -19310,6 +19666,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "integration_tests/django5/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6w8w-m5rc-xhvp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6w8w-m5rc-xhvp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -19442,6 +19864,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "examples/example-ai-autogen/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7mx6-8qvh-pvc4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7mx6-8qvh-pvc4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -19644,6 +20132,72 @@
       ]
     },
     {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8f2v-28m2-26xx"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8f2v-28m2-26xx"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-8g5g-8vmr-9782",
       "source": {
         "name": "OSV",
@@ -19673,6 +20227,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "examples/example-ai-autogen/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8gxc-gmm5-cjc4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-8gxc-gmm5-cjc4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -20166,6 +20786,72 @@
       ]
     },
     {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c7vg-7rqj-fjhq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c7vg-7rqj-fjhq"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-cp9v-662q-vvx9",
       "source": {
         "name": "OSV",
@@ -20298,6 +20984,72 @@
       ]
     },
     {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-cx2x-xp53-fq3w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-cx2x-xp53-fq3w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-cx63-2mw6-8hw5",
       "source": {
         "name": "OSV",
@@ -20316,7 +21068,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -20358,6 +21110,72 @@
       ]
     },
     {
+      "id": "GHSA-f37p-fqrx-f498",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f37p-fqrx-f498"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f37p-fqrx-f498"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-f4j7-r4q5-qw2c",
       "source": {
         "name": "OSV",
@@ -20391,6 +21209,72 @@
       ]
     },
     {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f65c-c2qh-wf3m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-f65c-c2qh-wf3m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-fc9g-5qg7-mf45",
       "source": {
         "name": "OSV",
@@ -20420,6 +21304,138 @@
         {
           "name": "atruss:manifest_file",
           "value": "examples/example-ai-autogen/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fff3-xpx8-wvvv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fff3-xpx8-wvvv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fmp2-7mgr-gp5h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fmp2-7mgr-gp5h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -20787,6 +21803,72 @@
       ]
     },
     {
+      "id": "GHSA-gqj6-5294-r46r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gqj6-5294-r46r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gqj6-5294-r46r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gqj6-5294-r46r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-gr75-jv2w-4656",
       "source": {
         "name": "OSV",
@@ -20871,7 +21953,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -20904,7 +21986,73 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-h4mc-mqxc-5vrm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-h4mc-mqxc-5vrm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -20940,6 +22088,72 @@
       ]
     },
     {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hjx8-83j4-9x3q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hjx8-83j4-9x3q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-j4m9-6w36-pw47",
       "source": {
         "name": "OSV",
@@ -20969,6 +22183,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "examples/example-ai-autogen/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-j77v-qg7h-37qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-j77v-qg7h-37qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -21068,6 +22348,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jcqr-c9r9-vgjh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jcqr-c9r9-vgjh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -21227,6 +22573,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "examples/example-ai-llamaindex/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jw9g-h6rh-jp8v"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jw9g-h6rh-jp8v"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -21720,6 +23132,72 @@
       ]
     },
     {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q5j8-xrw5-8mhf"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q5j8-xrw5-8mhf"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-qccp-gfcp-xxvc",
       "source": {
         "name": "OSV",
@@ -21753,6 +23231,72 @@
       ]
     },
     {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qg3h-xpfc-449f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qg3h-xpfc-449f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-qh6h-p6c9-ff54",
       "source": {
         "name": "OSV",
@@ -21782,6 +23326,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qhq2-c99f-cqjv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qhq2-c99f-cqjv"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -21864,7 +23474,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -22236,6 +23846,72 @@
       ]
     },
     {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v72p-9mx4-gh3c"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-v72p-9mx4-gh3c"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-v9pv-5gc8-w2m6",
       "source": {
         "name": "OSV",
@@ -22292,6 +23968,72 @@
         {
           "name": "atruss:manifest_file",
           "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-vggp-mrgc-7g8j"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-vggp-mrgc-7g8j"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -22686,6 +24428,72 @@
       ]
     },
     {
+      "id": "GHSA-x3f4-g3q6-f985",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-x3f4-g3q6-f985"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.25.2",
+          "versions": [
+            {
+              "version": "3.25.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "examples/example-ai-crewai/uv.lock"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-x3f4-g3q6-f985"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/filelock@3.32.4",
+          "versions": [
+            {
+              "version": "3.32.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-x746-7m8f-x49c",
       "source": {
         "name": "OSV",
@@ -22869,7 +24677,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -22902,7 +24710,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -23055,7 +24863,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -23277,7 +25085,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -23562,7 +25370,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -24078,7 +25886,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -25155,7 +26963,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",
@@ -25188,7 +26996,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",

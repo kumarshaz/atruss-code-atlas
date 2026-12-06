@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:5b13c8ec-0fbe-4add-a57d-402cb6846fea",
+  "serialNumber": "urn:uuid:23936948-fd11-40a3-bab6-78d54938830d",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/mattermost/mattermost-plugin-github@a4650a17b9961ab38756d12e69e8c8524ba43230",
+      "bom-ref": "pkg:github/mattermost/mattermost-plugin-github@ff87f30d99850a6bed631fcf01c5ce74da72e52f",
       "name": "mattermost/mattermost-plugin-github",
-      "version": "a4650a17b9961ab38756d12e69e8c8524ba43230"
+      "version": "ff87f30d99850a6bed631fcf01c5ce74da72e52f"
     }
   },
   "components": [
@@ -15799,28 +15799,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/cross-spawn@7.0.3",
-      "name": "cross-spawn",
-      "version": "7.0.3",
-      "purl": "pkg:npm/cross-spawn@7.0.3",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "e2e/playwright/package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/cross-spawn@7.0.6",
       "name": "cross-spawn",
       "version": "7.0.6",
@@ -15844,7 +15822,36 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "e2e/integration/package-lock.json,webapp/package-lock.json"
+          "value": "e2e/integration/package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/cross-spawn@7.1.2",
+      "name": "cross-spawn",
+      "version": "7.1.2",
+      "purl": "pkg:npm/cross-spawn@7.1.2",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "e2e/playwright/package-lock.json,webapp/package-lock.json"
         }
       ]
     },
@@ -35574,10 +35581,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/terser@5.46.0",
+      "bom-ref": "pkg:npm/terser@5.51.4",
       "name": "terser",
-      "version": "5.46.0",
-      "purl": "pkg:npm/terser@5.46.0",
+      "version": "5.51.4",
+      "purl": "pkg:npm/terser@5.51.4",
       "scope": "optional",
       "licenses": [
         {
@@ -38662,7 +38669,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/mattermost/mattermost-plugin-github@a4650a17b9961ab38756d12e69e8c8524ba43230",
+      "ref": "pkg:github/mattermost/mattermost-plugin-github@ff87f30d99850a6bed631fcf01c5ce74da72e52f",
       "dependsOn": [
         "pkg:golang/github.com/Masterminds/sprig/v3@3.2.2",
         "pkg:golang/github.com/golang/mock@1.6.0",
@@ -41053,11 +41060,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/cross-spawn@7.0.3",
+      "ref": "pkg:npm/cross-spawn@7.0.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/cross-spawn@7.0.6",
+      "ref": "pkg:npm/cross-spawn@7.1.2",
       "dependsOn": []
     },
     {
@@ -43937,7 +43944,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/terser@5.46.0",
+      "ref": "pkg:npm/terser@5.51.4",
       "dependsOn": []
     },
     {
@@ -44519,6 +44526,72 @@
       ]
     },
     {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@8.21.1",
+          "versions": [
+            {
+              "version": "8.21.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "webapp/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@8.22.0",
+          "versions": [
+            {
+              "version": "8.22.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "e2e/integration/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-38r7-794h-5758",
       "source": {
         "name": "OSV",
@@ -44581,39 +44654,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "webapp/package-lock.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-3xgq-45jj-v275",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-3xgq-45jj-v275"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/cross-spawn@7.0.3",
-          "versions": [
-            {
-              "version": "7.0.3",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "e2e/playwright/package-lock.json"
         }
       ]
     },
@@ -45014,6 +45054,105 @@
       ]
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/glob@10.5.0",
+          "versions": [
+            {
+              "version": "10.5.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "webapp/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/glob@7.2.3",
+          "versions": [
+            {
+              "version": "7.2.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "e2e/integration/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@9.0.9",
+          "versions": [
+            {
+              "version": "9.0.9",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "webapp/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-fv7c-fp4j-7gwp",
       "source": {
         "name": "OSV",
@@ -45076,6 +45215,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "webapp/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/cross-spawn@7.0.6",
+          "versions": [
+            {
+              "version": "7.0.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "e2e/integration/package-lock.json"
         }
       ]
     },
@@ -45146,6 +45318,39 @@
       ]
     },
     {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/cross-spawn@7.0.6",
+          "versions": [
+            {
+              "version": "7.0.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "e2e/integration/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-q9hv-hpm4-hj6x",
       "source": {
         "name": "OSV",
@@ -45195,6 +45400,39 @@
           "versions": [
             {
               "version": "5.3.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "e2e/integration/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/cross-spawn@7.0.6",
+          "versions": [
+            {
+              "version": "7.0.6",
               "status": "affected"
             }
           ]

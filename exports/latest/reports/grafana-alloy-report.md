@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/alloy
 # Repository Architecture Analysis: grafana/alloy
 
 ## Metadata
-- **SHA**: `34196c190ff4dfeaa47ffd6e205a6d292fcdd7c2`
+- **SHA**: `ab04796b172820526916b0acd72e9eccd5c6afd3`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for grafana/alloy
 - **component_count**: 349
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 0.55
+- **duplication_pct**: 0.54
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2340
+- **files_analyzed**: 2346
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Go Service
 - **import_edges**: 100 entry(ies)
-- **loc**: 434674
+- **loc**: 437775
 - **max_cognitive_complexity**: 39
 - **max_cyclomatic_complexity**: 21
-- **sloc**: 349674
-- **test_file_count**: 1187
+- **sloc**: 352231
+- **test_file_count**: 1191
 
 # Architecture: grafana/alloy
 
 ## Context
 - **Repository**: `grafana/alloy`
-- **SHA**: `34196c190ff4dfeaa47ffd6e205a6d292fcdd7c2`
+- **SHA**: `ab04796b172820526916b0acd72e9eccd5c6afd3`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -184,17 +184,17 @@ Showing top 60 representative components out of 349 across 10 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (52.62/100)
-- **Technical Debt Score**: 47.38
-- **Estimated Remediation Effort**: 163.96h
+- **Overall Grade**: `F` (52.61/100)
+- **Technical Debt Score**: 47.39
+- **Estimated Remediation Effort**: 180.46h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `B` | 88.50 | 0.20 | avg_cc=3.42, max_cc=21, duplication=0.55%, dead_code=0 |
-| Dependency Health | `A` | 99.82 | 0.15 | dependencies=2784, outdated=0, vulnerable=10, has_lockfile=True |
+| Code Quality | `B` | 88.51 | 0.20 | avg_cc=3.42, max_cc=21, duplication=0.54%, dead_code=0 |
+| Dependency Health | `A` | 99.73 | 0.15 | dependencies=2786, outdated=0, vulnerable=15, has_lockfile=True |
 | Maintainability | `D` | 63.00 | 0.15 | avg_cognitive=3.67, max_cognitive=39, fitness_violations=2, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=61, operational_antipatterns=117, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=8, pipeline_security_findings=5 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=62, operational_antipatterns=120, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=32, secrets=8, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -204,19 +204,34 @@ Showing top 60 representative components out of 349 across 10 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2784 | **Vulnerabilities**: 17 | **Secrets**: 8
+- **Dependencies Parsed**: 2786 | **Vulnerabilities**: 32 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2rq8-3rm6-2w8f`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-497x-rrr9-68jp`** `github.com/grafana/loki/v3` `3.0.0-20260915071729-5cf8c23a258d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-497x-rrr9-68jp`** `github.com/grafana/loki/v3` `3.0.0-20260915071729-5cf8c23a258d` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7m2v-44vx-v55w`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8wpx-2pj4-ggvx`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-chx6-hx7r-mcp5`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h8fp-f39c-q6mh`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mjj8-rxh9-q8f5`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-qhgm-jj2j-75wj`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-qwww-vcr4-c8h2`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-qxg6-89mg-rqv8`** `@vitest/mocker` `4.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vf52-ppm4-c35w`** `go.opentelemetry.io/collector/config/configgrpc` `1.70.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vf52-ppm4-c35w`** `go.opentelemetry.io/collector/config/configgrpc` `1.70.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vf52-ppm4-c35w`** `go.opentelemetry.io/collector/config/confighttp` `0.164.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vf52-ppm4-c35w`** `go.opentelemetry.io/collector/config/confighttp` `0.164.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-wrjc-x8rr-h8h6`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-x8j4-g9rr-8j87`** `react-router` `7.16.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-xp26-3454-mjgp`** `@vitest/mocker` `4.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2022-0635`** `github.com/aws/aws-sdk-go` `1.55.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2022-0635`** `github.com/aws/aws-sdk-go` `1.55.8` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -230,9 +245,9 @@ Showing top 60 representative components out of 349 across 10 module group(s):
 - **[CRITICAL] `ATRUSS-SEC-004`** at `internal/component/common/net/config_test.go:198` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `internal/component/common/net/config_test.go:225` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `internal/component/loki/source/internal/kafkatarget/testdata/example.com-key.pem:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `internal/component/loki/source/syslog/internal/syslogtarget/syslogtarget_test.go:74` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `internal/component/loki/source/syslog/internal/syslogtarget/syslogtarget_test.go:162` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `internal/component/loki/source/syslog/internal/syslogtarget/syslogtarget_test.go:248` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `internal/component/loki/source/syslog/internal/syslogtarget/syslogtarget_test.go:75` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `internal/component/loki/source/syslog/internal/syslogtarget/syslogtarget_test.go:163` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `internal/component/loki/source/syslog/internal/syslogtarget/syslogtarget_test.go:249` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `internal/component/otelcol/auth/basic/basic_test.go:30` (`actualPasswordSHA512 = "$6$9***REDACTED***"`)
 
 ### Inventory Sample
@@ -266,7 +281,7 @@ Showing top 60 representative components out of 349 across 10 module group(s):
 - `github.com/bmatcuk/doublestar/v4` `4.10.7` (golang, `go.mod`)
 - `github.com/boynux/squid-exporter` `1.13.0` (golang, `go.mod`)
 - `github.com/buger/jsonparser` `1.6.1` (golang, `go.mod`)
-- ... (+2754 more dependencies)
+- ... (+2756 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -278,7 +293,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8d298067_0671_40e2_a8e7_2e9356eb2e9d["8d298067-0671-40e2-a8e7-2e9356eb2e9d"]:::atlasCategory
+        mod_3e0b8fbe_3985_4cff_a803_b541d42f0a9a["3e0b8fbe-3985-4cff-a803-b541d42f0a9a"]:::atlasCategory
         mod_build_tools_build_image["build-tools/build-image"]:::atlasCategory
         mod_build_tools_release_please_runner["build-tools/release-please-runner"]:::atlasCategory
         mod_collector["collector"]:::atlasCategory
@@ -402,11 +417,11 @@ flowchart LR
     job_helm_test_yml_regenerate_tests -->|DEPLOYS_TO| env_kubernetes
     job_release_publish_alloy_artifacts_yml_sign_alloy_windows -->|DEPLOYS_TO| env_azure_trusted_signing
     job_release_publish_alloy_artifacts_yml_sign_alloy_windows_installer -->|DEPLOYS_TO| env_azure_trusted_signing
-    mod_8d298067_0671_40e2_a8e7_2e9356eb2e9d -->|BUILT_BY| job_docker_images_yml_linux
-    mod_8d298067_0671_40e2_a8e7_2e9356eb2e9d -->|BUILT_BY| job_docker_images_yml_windows
-    mod_8d298067_0671_40e2_a8e7_2e9356eb2e9d -->|PACKAGED_BY| art_Dockerfile
-    mod_8d298067_0671_40e2_a8e7_2e9356eb2e9d -->|PACKAGED_BY| art_Dockerfile_chisel
-    mod_8d298067_0671_40e2_a8e7_2e9356eb2e9d -->|PACKAGED_BY| art_Dockerfile_windows
+    mod_3e0b8fbe_3985_4cff_a803_b541d42f0a9a -->|BUILT_BY| job_docker_images_yml_linux
+    mod_3e0b8fbe_3985_4cff_a803_b541d42f0a9a -->|BUILT_BY| job_docker_images_yml_windows
+    mod_3e0b8fbe_3985_4cff_a803_b541d42f0a9a -->|PACKAGED_BY| art_Dockerfile
+    mod_3e0b8fbe_3985_4cff_a803_b541d42f0a9a -->|PACKAGED_BY| art_Dockerfile_chisel
+    mod_3e0b8fbe_3985_4cff_a803_b541d42f0a9a -->|PACKAGED_BY| art_Dockerfile_windows
     mod_build_tools_build_image -->|BUILT_BY| job_check_linux_build_image_yml_check_linux_build_image
     mod_build_tools_build_image -->|BUILT_BY| job_create_build_image_yml_linux_build_image
     mod_build_tools_build_image -->|PACKAGED_BY| art_Dockerfile
@@ -557,11 +572,11 @@ flowchart LR
 - `helm-test.yml#regenerate-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `release-publish-alloy-artifacts.yml#sign_alloy_windows` (ci_job) --[DEPLOYS_TO]--> `azure-trusted-signing` (environment)
 - `release-publish-alloy-artifacts.yml#sign_alloy_windows_installer` (ci_job) --[DEPLOYS_TO]--> `azure-trusted-signing` (environment)
-- `8d298067-0671-40e2-a8e7-2e9356eb2e9d` (code_module) --[BUILT_BY]--> `docker-images.yml#linux` (ci_job)
-- `8d298067-0671-40e2-a8e7-2e9356eb2e9d` (code_module) --[BUILT_BY]--> `docker-images.yml#windows` (ci_job)
-- `8d298067-0671-40e2-a8e7-2e9356eb2e9d` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `8d298067-0671-40e2-a8e7-2e9356eb2e9d` (code_module) --[PACKAGED_BY]--> `Dockerfile.chisel` (container)
-- `8d298067-0671-40e2-a8e7-2e9356eb2e9d` (code_module) --[PACKAGED_BY]--> `Dockerfile.windows` (container)
+- `3e0b8fbe-3985-4cff-a803-b541d42f0a9a` (code_module) --[BUILT_BY]--> `docker-images.yml#linux` (ci_job)
+- `3e0b8fbe-3985-4cff-a803-b541d42f0a9a` (code_module) --[BUILT_BY]--> `docker-images.yml#windows` (ci_job)
+- `3e0b8fbe-3985-4cff-a803-b541d42f0a9a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `3e0b8fbe-3985-4cff-a803-b541d42f0a9a` (code_module) --[PACKAGED_BY]--> `Dockerfile.chisel` (container)
+- `3e0b8fbe-3985-4cff-a803-b541d42f0a9a` (code_module) --[PACKAGED_BY]--> `Dockerfile.windows` (container)
 - `build-tools/build-image` (code_module) --[BUILT_BY]--> `check-linux-build-image.yml#check-linux-build-image` (ci_job)
 - `build-tools/build-image` (code_module) --[BUILT_BY]--> `create_build_image.yml#linux_build_image` (ci_job)
 - `build-tools/build-image` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
@@ -599,8 +614,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/alloy (61 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (27 workflows · 51 jobs)"]
+  pipeline_root(["grafana/alloy (62 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (28 workflows · 52 jobs)"]
     direction TB
     subgraph sg_wf_5_Build["Build (5 jobs)"]
       direction TB
@@ -624,42 +639,42 @@ graph TD;
       wf_14_Check_Linux_container --> job_14_check_linux_distroless_container
     end
     pipeline_root --> wf_14_Check_Linux_container
-    subgraph sg_wf_52_Runtime_tests["Runtime tests (7 jobs)"]
+    subgraph sg_wf_53_Runtime_tests["Runtime tests (7 jobs)"]
       direction TB
-      wf_52_Runtime_tests(["Trigger: Runtime tests"]):::atlasWorkflow
-      job_52_detect_chart_changes["detect_chart_changes"]:::atlasJob
-      job_52_build_standard["build_standard"]:::atlasJob
-      job_52_build_distroless["build_distroless"]:::atlasJob
-      wf_52_Runtime_tests --> job_52_detect_chart_changes
-      job_52_detect_chart_changes --> job_52_build_standard
-      wf_52_Runtime_tests --> job_52_build_distroless
+      wf_53_Runtime_tests(["Trigger: Runtime tests"]):::atlasWorkflow
+      job_53_detect_chart_changes["detect_chart_changes"]:::atlasJob
+      job_53_build_standard["build_standard"]:::atlasJob
+      job_53_build_distroless["build_distroless"]:::atlasJob
+      wf_53_Runtime_tests --> job_53_detect_chart_changes
+      job_53_detect_chart_changes --> job_53_build_standard
+      wf_53_Runtime_tests --> job_53_build_distroless
     end
-    pipeline_root --> wf_52_Runtime_tests
+    pipeline_root --> wf_53_Runtime_tests
   end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (22 workflows · 44 jobs)"]
+  subgraph sg_grp_1_Release___Deploy["Release & Deploy (22 workflows · 46 jobs)"]
     direction TB
-    subgraph sg_wf_34_Publish_alloy_devel_containers["Publish alloy-devel containers (6 jobs)"]
+    subgraph sg_wf_35_Publish_alloy_devel_containers["Publish alloy-devel containers (6 jobs)"]
       direction TB
-      wf_34_Publish_alloy_devel_containers(["Trigger: Publish alloy-devel containers"]):::atlasWorkflow
-      job_34_publish_linux_container["publish_linux_container"]:::atlasJob
-      job_34_publish_linux_boringcrypto_container["publish_linux_boringcrypto_container"]:::atlasJob
-      job_34_publish_linux_distroless_container["publish_linux_distroless_container"]:::atlasJob
-      wf_34_Publish_alloy_devel_containers --> job_34_publish_linux_container
-      wf_34_Publish_alloy_devel_containers --> job_34_publish_linux_boringcrypto_container
-      wf_34_Publish_alloy_devel_containers --> job_34_publish_linux_distroless_container
+      wf_35_Publish_alloy_devel_containers(["Trigger: Publish alloy-devel containers"]):::atlasWorkflow
+      job_35_publish_linux_container["publish_linux_container"]:::atlasJob
+      job_35_publish_linux_boringcrypto_container["publish_linux_boringcrypto_container"]:::atlasJob
+      job_35_publish_linux_distroless_container["publish_linux_distroless_container"]:::atlasJob
+      wf_35_Publish_alloy_devel_containers --> job_35_publish_linux_container
+      wf_35_Publish_alloy_devel_containers --> job_35_publish_linux_boringcrypto_container
+      wf_35_Publish_alloy_devel_containers --> job_35_publish_linux_distroless_container
     end
-    pipeline_root --> wf_34_Publish_alloy_devel_containers
-    subgraph sg_wf_48_Publish_Alloy_release_artifacts["Publish Alloy release artifacts (12 jobs)"]
+    pipeline_root --> wf_35_Publish_alloy_devel_containers
+    subgraph sg_wf_49_Publish_Alloy_release_artifacts["Publish Alloy release artifacts (14 jobs)"]
       direction TB
-      wf_48_Publish_Alloy_release_artifacts(["Trigger: Publish Alloy release artifacts"]):::atlasWorkflow
-      job_48_validate["validate"]:::atlasJob
-      job_48_publish_linux_container["publish_linux_container"]:::atlasJob
-      job_48_publish_linux_boringcrypto_container["publish_linux_boringcrypto_container"]:::atlasJob
-      wf_48_Publish_Alloy_release_artifacts --> job_48_validate
-      job_48_validate --> job_48_publish_linux_container
-      job_48_validate --> job_48_publish_linux_boringcrypto_container
+      wf_49_Publish_Alloy_release_artifacts(["Trigger: Publish Alloy release artifacts"]):::atlasWorkflow
+      job_49_validate["validate"]:::atlasJob
+      job_49_publish_linux_container["publish_linux_container"]:::atlasJob
+      job_49_publish_linux_boringcrypto_container["publish_linux_boringcrypto_container"]:::atlasJob
+      wf_49_Publish_Alloy_release_artifacts --> job_49_validate
+      job_49_validate --> job_49_publish_linux_container
+      job_49_validate --> job_49_publish_linux_boringcrypto_container
     end
-    pipeline_root --> wf_48_Publish_Alloy_release_artifacts
+    pipeline_root --> wf_49_Publish_Alloy_release_artifacts
   end
   subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (8 workflows · 8 jobs)"]
     direction TB
@@ -670,21 +685,21 @@ graph TD;
       wf_7_Bump_alloy_scenarios_documentation --> job_7_bump
     end
     pipeline_root --> wf_7_Bump_alloy_scenarios_documentation
-    wf_32_Check_whether_issues_or_PRs_need_attention["Check whether issues or PRs need attention (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_32_Check_whether_issues_or_PRs_need_attention
+    wf_33_Check_whether_issues_or_PRs_need_attention["Check whether issues or PRs need attention (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_33_Check_whether_issues_or_PRs_need_attention
   end
   subgraph sg_grp_3_Automation___Other["Automation & Other (3 workflows · 3 jobs)"]
     direction TB
     wf_2_Apply_labels_on_a_new_issue["Apply labels on a new issue (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_2_Apply_labels_on_a_new_issue
-    wf_25_Install_Helm_chart["Install Helm chart (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_25_Install_Helm_chart
+    wf_26_Install_Helm_chart["Install Helm chart (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_26_Install_Helm_chart
   end
   subgraph sg_grp_4_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
     wf_3_Lock_closed_issues_and_PRs["Lock closed issues and PRs (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_3_Lock_closed_issues_and_PRs
   end
-  wf_more["+51 more workflows"]:::atlasMore
+  wf_more["+52 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

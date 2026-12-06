@@ -148,17 +148,17 @@ Showing top 60 representative components out of 80 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (46.48/100)
-- **Technical Debt Score**: 53.52
-- **Estimated Remediation Effort**: 346.05h
+- **Overall Grade**: `F` (46.47/100)
+- **Technical Debt Score**: 53.53
+- **Estimated Remediation Effort**: 371.05h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 63.00 | 0.20 | avg_cc=1.81, max_cc=14, duplication=30.84%, dead_code=6 |
-| Dependency Health | `A` | 97.84 | 0.15 | dependencies=740, outdated=0, vulnerable=32, has_lockfile=True |
+| Dependency Health | `A` | 97.77 | 0.15 | dependencies=740, outdated=0, vulnerable=33, has_lockfile=True |
 | Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=1.34, max_cognitive=56, fitness_violations=2, oversized_files=1 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=46, operational_antipatterns=125, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=89, secrets=8, pipeline_security_findings=78 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=114, secrets=8, pipeline_security_findings=78 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -179,7 +179,7 @@ Showing top 60 representative components out of 80 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 740 | **Vulnerabilities**: 89 | **Secrets**: 8
+- **Dependencies Parsed**: 740 | **Vulnerabilities**: 114 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -190,38 +190,38 @@ Showing top 60 representative components out of 80 across 2 module group(s):
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `5.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `5.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4gg8-gxpx-9rph`** `uv` `0.6` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-4pf9-5fpx-xmr6`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5wjr-9356-4wc8`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7c32-79xj-j3jp`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7hhh-6rmp-j9qf`** `com.fasterxml.jackson.core:jackson-core` `2.9.10` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-7rrj-xr53-82p7`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7rrj-xr53-82p7`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8qf3-x8v5-2pj8`** `uv` `0.6` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-8x88-c5mf-7j5w`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9239-v992-p74f`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9hmx-4f52-v64x`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c38w-74pg-36hr`** `rsa` `0.10.0-rc.18` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `5.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ffhw-4r4q-5cwv`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fg7r-2g4j-5cgr`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fg7r-2g4j-5cgr`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gvrf-jx37-rjv5`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-gvwx-54wh-qm9j`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h2v8-394m-p7vv`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-h46c-h94j-95f3`** `com.fasterxml.jackson.core:jackson-core` `2.9.10` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-hq85-5cpj-mr62`** `uv` `0.6` (fixed: `none`, REACHABLE_FROM_CI)
-- **[MEDIUM] `GHSA-jxxr-4gwj-5jf2`** `brace-expansion` `5.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `5.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `5.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-pjjw-68hj-v9mw`** `uv` `0.6` (fixed: `none`, REACHABLE_FROM_CI)
-- **[MEDIUM] `GHSA-pqhf-p39g-3x64`** `uv` `0.6` (fixed: `none`, REACHABLE_FROM_CI)
-- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `5.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-q2hr-2g5m-vwhr`** `brace-expansion` `5.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `5.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `5.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-r292-9mhp-454m`** `tar` `7.5.16` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `crates/fake-server/README.md:20` (`export BWS_ACCESS_TOKEN="0.ec***REDACTED***"`)
@@ -276,12 +276,12 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_3dbe6f66_cd91_491e_8943_26c537ab6f36["3dbe6f66-cd91-491e-8943-26c537ab6f36"]:::atlasCategory
         mod_crates_bitwarden["crates/bitwarden"]:::atlasCategory
         mod_crates_bitwarden_napi["crates/bitwarden-napi"]:::atlasCategory
         mod_crates_bitwarden_py["crates/bitwarden-py"]:::atlasCategory
         mod_crates_bitwarden_wasm["crates/bitwarden-wasm"]:::atlasCategory
         mod_crates_bws["crates/bws"]:::atlasCategory
+        mod_dc03d7f8_970c_48aa_a23e_29839fc60fe6["dc03d7f8-970c-48aa-a23e-29839fc60fe6"]:::atlasCategory
         mod_languages_csharp["languages/csharp"]:::atlasCategory
         mod_languages_csharp_Bitwarden_Sdk["languages/csharp/Bitwarden.Sdk"]:::atlasCategory
         mod_languages_go["languages/go"]:::atlasCategory
@@ -341,8 +341,6 @@ flowchart LR
     job_publish_wasm_yml_npm -->|DEPLOYS_TO| env_Bitwarden_SDK_WASM___Production
     job_rustdoc_yml_deploy -->|DEPLOYS_TO| env_github_pages
     job_rustdoc_yml_rustdoc -->|DEPLOYS_TO| env_github_pages
-    mod_3dbe6f66_cd91_491e_8943_26c537ab6f36 -->|BUILT_BY| job_build_cli_docker_yml_build_docker
-    mod_3dbe6f66_cd91_491e_8943_26c537ab6f36 -->|DEPLOYED_BY| job_publish_bws_yml_publish_docker
     mod_crates_bitwarden -->|BUILT_BY| job_release_python_yml_setup
     mod_crates_bitwarden -->|BUILT_BY| job_rust_test_yml_coverage
     mod_crates_bitwarden -->|BUILT_BY| job_rust_test_yml_wasm
@@ -362,6 +360,8 @@ flowchart LR
     mod_crates_bws -->|DEPLOYED_BY| job_publish_bws_yml_publish_install_script
     mod_crates_bws -->|PACKAGED_BY| art_crates_bws_Dockerfile
     mod_crates_bws -->|PACKAGED_BY| art_crates_bws_Dockerfile_dockerignore
+    mod_dc03d7f8_970c_48aa_a23e_29839fc60fe6 -->|BUILT_BY| job_build_cli_docker_yml_build_docker
+    mod_dc03d7f8_970c_48aa_a23e_29839fc60fe6 -->|DEPLOYED_BY| job_publish_bws_yml_publish_docker
     mod_languages_csharp -->|BUILT_BY| job_build_dotnet_yml_version
     mod_languages_csharp -->|BUILT_BY| job_release_dotnet_yml_setup
     mod_languages_csharp -->|BUILT_BY| job_version_bump_yml_bump_version
@@ -408,8 +408,6 @@ flowchart LR
 - `publish-wasm.yml#npm` (ci_job) --[DEPLOYS_TO]--> `Bitwarden SDK WASM - Production` (environment)
 - `rustdoc.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
 - `rustdoc.yml#rustdoc` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `3dbe6f66-cd91-491e-8943-26c537ab6f36` (code_module) --[BUILT_BY]--> `build-cli-docker.yml#build-docker` (ci_job)
-- `3dbe6f66-cd91-491e-8943-26c537ab6f36` (code_module) --[DEPLOYED_BY]--> `publish-bws.yml#publish-docker` (ci_job)
 - `crates/bitwarden` (code_module) --[BUILT_BY]--> `release-python.yml#setup` (ci_job)
 - `crates/bitwarden` (code_module) --[BUILT_BY]--> `rust-test.yml#coverage` (ci_job)
 - `crates/bitwarden` (code_module) --[BUILT_BY]--> `rust-test.yml#wasm` (ci_job)
@@ -429,6 +427,8 @@ flowchart LR
 - `crates/bws` (code_module) --[DEPLOYED_BY]--> `publish-bws.yml#publish-install-script` (ci_job)
 - `crates/bws` (code_module) --[PACKAGED_BY]--> `crates/bws/Dockerfile` (container)
 - `crates/bws` (code_module) --[PACKAGED_BY]--> `crates/bws/Dockerfile.dockerignore` (container)
+- `dc03d7f8-970c-48aa-a23e-29839fc60fe6` (code_module) --[BUILT_BY]--> `build-cli-docker.yml#build-docker` (ci_job)
+- `dc03d7f8-970c-48aa-a23e-29839fc60fe6` (code_module) --[DEPLOYED_BY]--> `publish-bws.yml#publish-docker` (ci_job)
 - `languages/csharp` (code_module) --[BUILT_BY]--> `build-dotnet.yml#version` (ci_job)
 - `languages/csharp` (code_module) --[BUILT_BY]--> `release-dotnet.yml#setup` (ci_job)
 - `languages/csharp` (code_module) --[BUILT_BY]--> `version-bump.yml#bump_version` (ci_job)

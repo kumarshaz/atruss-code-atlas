@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for keycloak/keycloak-oauth-sig
 # Repository Architecture Analysis: keycloak/keycloak-oauth-sig
 
 ## Metadata
-- **SHA**: `64b97d552fa6c0f85aa5a9ead64f7dd5bfd8dbdc`
+- **SHA**: `cdd657011a463e92630d87b7b466f7fca5567c73`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,16 +23,16 @@ description: Arc42 and Pipeline report for keycloak/keycloak-oauth-sig
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 898
+- **loc**: 950
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 640
+- **sloc**: 671
 
 # Architecture: keycloak/keycloak-oauth-sig
 
 ## Context
 - **Repository**: `keycloak/keycloak-oauth-sig`
-- **SHA**: `64b97d552fa6c0f85aa5a9ead64f7dd5bfd8dbdc`
+- **SHA**: `cdd657011a463e92630d87b7b466f7fca5567c73`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -68,7 +68,7 @@ graph TD;
 
 - **Overall Grade**: `C` (72.35/100)
 - **Technical Debt Score**: 27.65
-- **Estimated Remediation Effort**: 371.41h
+- **Estimated Remediation Effort**: 373.41h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -76,12 +76,12 @@ graph TD;
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=1, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `A` | 94.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=180, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=181, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1 | **Vulnerabilities**: 0 | **Secrets**: 180
+- **Dependencies Parsed**: 1 | **Vulnerabilities**: 0 | **Secrets**: 181
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `conformance-tests-env/common/https/ca-key.pem:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)

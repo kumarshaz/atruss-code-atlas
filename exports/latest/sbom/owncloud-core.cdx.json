@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:69a9e0e0-ebb0-485a-8597-9f74d638dc64",
+  "serialNumber": "urn:uuid:2a49ecc3-e2dd-45a7-894b-f09690f49e34",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/owncloud/core@e9be7f457430ac136ab82c90b0bf46f1c6dbda39",
+      "bom-ref": "pkg:github/owncloud/core@b6eee2c70b1e79a88fd01b0d3e507a7a2bf33ea7",
       "name": "owncloud/core",
-      "version": "e9be7f457430ac136ab82c90b0bf46f1c6dbda39"
+      "version": "b6eee2c70b1e79a88fd01b0d3e507a7a2bf33ea7"
     }
   },
   "components": [
@@ -1213,7 +1213,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/owncloud/core@e9be7f457430ac136ab82c90b0bf46f1c6dbda39",
+      "ref": "pkg:github/owncloud/core@b6eee2c70b1e79a88fd01b0d3e507a7a2bf33ea7",
       "dependsOn": [
         "pkg:composer/bantu/ini-get-wrapper@1.0.1",
         "pkg:composer/behat/behat@3.31",
@@ -2144,6 +2144,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "vendor-bin/behat/composer.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xqw3-x93m-887x",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-xqw3-x93m-887x"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:composer/symfony/routing@7.4",
+          "versions": [
+            {
+              "version": "7.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "composer.json"
         }
       ]
     },

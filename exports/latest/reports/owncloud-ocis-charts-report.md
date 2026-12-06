@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for owncloud/ocis-charts
 # Repository Architecture Analysis: owncloud/ocis-charts
 
 ## Metadata
-- **SHA**: `36a4490a94c033c610fcda0de7a62d25206bff02`
+- **SHA**: `d9fd9ac62ef4532a4b8ac8012389a1b41c1b1cf9`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for owncloud/ocis-charts
 
 ## Context
 - **Repository**: `owncloud/ocis-charts`
-- **SHA**: `36a4490a94c033c610fcda0de7a62d25206bff02`
+- **SHA**: `d9fd9ac62ef4532a4b8ac8012389a1b41c1b1cf9`
 - **Ecosystem**: Go
 - **Framework**: Unknown
 

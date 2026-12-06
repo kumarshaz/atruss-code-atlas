@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for appwrite/mcp
 # Repository Architecture Analysis: appwrite/mcp
 
 ## Metadata
-- **SHA**: `462baa9c85caf4ef6e4fe8420ab7440d77f39483`
+- **SHA**: `36768c941f66b379af5d4b3a2421e896c3df18ab`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.03
-- **avg_cyclomatic_complexity**: 2.52
+- **avg_cognitive_complexity**: 2.16
+- **avg_cyclomatic_complexity**: 2.63
 - **component_count**: 17
 - **dead_code_count**: 5
 - **dead_code_symbols**: 5 entry(ies)
-- **duplication_pct**: 71.54
+- **duplication_pct**: 72.05
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 92
+- **files_analyzed**: 95
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 30478
-- **max_cognitive_complexity**: 122
-- **max_cyclomatic_complexity**: 89
-- **sloc**: 25652
+- **loc**: 33408
+- **max_cognitive_complexity**: 136
+- **max_cyclomatic_complexity**: 100
+- **sloc**: 28238
 - **test_file_count**: 53
 
 # Architecture: appwrite/mcp
 
 ## Context
 - **Repository**: `appwrite/mcp`
-- **SHA**: `462baa9c85caf4ef6e4fe8420ab7440d77f39483`
+- **SHA**: `36768c941f66b379af5d4b3a2421e896c3df18ab`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -108,22 +108,22 @@ graph TD;
 
 - **Overall Grade**: `F` (38.06/100)
 - **Technical Debt Score**: 61.94
-- **Estimated Remediation Effort**: 151.04h
+- **Estimated Remediation Effort**: 152.64h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 40.00 | 0.20 | avg_cc=2.52, max_cc=89, duplication=71.54%, dead_code=5 |
+| Code Quality | `F` | 40.00 | 0.20 | avg_cc=2.63, max_cc=100, duplication=72.05%, dead_code=5 |
 | Dependency Health | `A` | 93.42 | 0.15 | dependencies=114, outdated=0, vulnerable=15, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.03, max_cognitive=122, fitness_violations=3, oversized_files=12 |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.16, max_cognitive=136, fitness_violations=3, oversized_files=13 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=5, operational_antipatterns=21, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=70, secrets=3, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (71.54) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (122.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (89.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (72.05) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (136.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (100.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
@@ -172,15 +172,15 @@ graph TD;
 - **[MEDIUM] `PYSEC-2026-161`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `tests/e2e/support.py:1875` (`"password": "$arg***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `tests/e2e/support.py:2085` (`"password": "$arg***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `tests/unit/fixtures/jwe-v1.json:38` (`"secret": "whse***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `tests/unit/fixtures/jwe-v1.json:47` (`"token": "eyJh***REDACTED***"`)
 
 ### Inventory Sample
 - `anyio` `4.0.0` (PyPI, `pyproject.toml`)
 - `anyio` `4.14.2` (PyPI, `uv.lock`)
-- `appwrite-console` `0.19.0` (PyPI, `pyproject.toml`)
-- `appwrite-console` `0.19.0` (PyPI, `uv.lock`)
+- `appwrite-console` `0.20.0` (PyPI, `pyproject.toml`)
+- `appwrite-console` `0.20.0` (PyPI, `uv.lock`)
 - `argon2-cffi` `23.1.0` (PyPI, `pyproject.toml`)
 - `argon2-cffi` `25.1.0` (PyPI, `uv.lock`)
 - `bcrypt` `4.1.2` (PyPI, `pyproject.toml`)
@@ -219,7 +219,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a["075220f0-eb0d-4ec7-bce7-57ed618fb42a"]:::atlasCategory
+        mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81["7dd48440-1324-44c8-bfa7-ec1ace9ddf81"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -238,19 +238,19 @@ flowchart LR
         job_staging_yml_deploy["staging.yml#deploy"]:::atlasJob
         job_update_docs_index_yml_update["update-docs-index.yml#update"]:::atlasJob
     end
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_ci_yml_docker
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_ci_yml_e2e
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_ci_yml_integration
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_ci_yml_lint
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_ci_yml_unit
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_production_yml_build
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_staging_yml_build
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|BUILT_BY| job_update_docs_index_yml_update
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|DEPLOYED_BY| job_production_yml_deploy
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|DEPLOYED_BY| job_publish_yml_publish_mcp_registry
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|DEPLOYED_BY| job_staging_yml_deploy
-    mod_075220f0_eb0d_4ec7_bce7_57ed618fb42a -->|PACKAGED_BY| art_Dockerfile
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_ci_yml_docker
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_ci_yml_e2e
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_ci_yml_integration
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_ci_yml_lint
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_ci_yml_unit
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_production_yml_build
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_staging_yml_build
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_update_docs_index_yml_update
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|DEPLOYED_BY| job_production_yml_deploy
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|DEPLOYED_BY| job_publish_yml_publish_mcp_registry
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|DEPLOYED_BY| job_staging_yml_deploy
+    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_production_yml_build
     art_Dockerfile -->|BUILT_BY| job_staging_yml_build
     art_Dockerfile -->|DEPLOYED_BY| job_production_yml_deploy
@@ -259,19 +259,19 @@ flowchart LR
     art_Dockerfile -->|DEPLOYED_BY| job_staging_yml_deploy
 ```
 
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `ci.yml#docker` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `ci.yml#e2e` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `ci.yml#integration` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `ci.yml#lint` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `ci.yml#unit` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `staging.yml#build` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[BUILT_BY]--> `update-docs-index.yml#update` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-mcp-registry` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
-- `075220f0-eb0d-4ec7-bce7-57ed618fb42a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `ci.yml#docker` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `ci.yml#e2e` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `ci.yml#integration` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `ci.yml#lint` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `ci.yml#unit` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `staging.yml#build` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `update-docs-index.yml#update` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-mcp-registry` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
+- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `production.yml#build` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `staging.yml#build` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)

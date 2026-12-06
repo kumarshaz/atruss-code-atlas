@@ -1,8 +1,8 @@
 {
   "org": "apache",
   "repository": "auron",
-  "sha": "62b377cd115ef0c9011f7a3885e656cebe6c176c",
-  "analyzed_at": "2026-11-29T16:13:08Z",
+  "sha": "5cc54d538d19246f1dc99da046db0661cc18020c",
+  "analyzed_at": "2026-12-06T16:10:33Z",
   "workflows": [
     {
       "id": "build-amd64-releases.yml",
@@ -52,8 +52,8 @@
           "message": "Job 'build-snapshot' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-amd64-releases.yml",
-          "start_line": 121,
-          "end_line": 125,
+          "start_line": 122,
+          "end_line": 126,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -63,8 +63,8 @@
           "message": "Job 'build-snapshot' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-amd64-releases.yml",
-          "start_line": 128,
-          "end_line": 131,
+          "start_line": 129,
+          "end_line": 132,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -75,7 +75,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-amd64-releases.yml",
           "start_line": 20,
-          "end_line": 33,
+          "end_line": 34,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -85,8 +85,8 @@
           "message": "Job 'build-snapshot' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-amd64-releases.yml",
-          "start_line": 36,
-          "end_line": 162,
+          "start_line": 37,
+          "end_line": 163,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -96,8 +96,8 @@
           "message": "Job 'build-snapshot' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-amd64-releases.yml",
-          "start_line": 113,
-          "end_line": 113,
+          "start_line": 114,
+          "end_line": 114,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]

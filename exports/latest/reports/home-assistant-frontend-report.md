@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for home-assistant/frontend
 # Repository Architecture Analysis: home-assistant/frontend
 
 ## Metadata
-- **SHA**: `55b43df5b5ab4f8913f4d0111855f129afc7ffe3`
+- **SHA**: `e0faca3b0075fdee4a5ef51bed6c09ec2c4b52d7`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.06
-- **avg_cyclomatic_complexity**: 3.45
-- **component_count**: 96
-- **dead_code_count**: 1555
+- **avg_cognitive_complexity**: 3.07
+- **avg_cyclomatic_complexity**: 3.47
+- **component_count**: 98
+- **dead_code_count**: 1546
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 80.23
+- **duplication_pct**: 80.09
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3703
+- **files_analyzed**: 3776
 - **fitness_passed**: False
 - **fitness_violation_count**: 171
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 741516
+- **loc**: 761723
 - **max_cognitive_complexity**: 348
 - **max_cyclomatic_complexity**: 160
-- **sloc**: 651992
-- **test_file_count**: 536
+- **sloc**: 668619
+- **test_file_count**: 564
 
 # Architecture: home-assistant/frontend
 
 ## Context
 - **Repository**: `home-assistant/frontend`
-- **SHA**: `55b43df5b5ab4f8913f4d0111855f129afc7ffe3`
+- **SHA**: `e0faca3b0075fdee4a5ef51bed6c09ec2c4b52d7`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -49,17 +49,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["home-assistant/frontend (96 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (82)"]
+    repo_root(["home-assistant/frontend (98 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (84)"]
       direction TB
-      dir_0_src["src (82)"]:::atlasCategory
+      dir_0_src["src (84)"]:::atlasCategory
       sub_0_0_fake_data["fake_data (22)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_fake_data
       sub_0_1_panels["panels (19)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_panels
       sub_0_2_common["common (16)"]:::atlasWorkflow
       dir_0_src --> sub_0_2_common
-      sub_0_more["+5 more submodules (25)"]:::atlasMore
+      sub_0_more["+5 more submodules (27)"]:::atlasMore
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
@@ -75,7 +75,7 @@ graph TD;
     sub_0_more -.->|"43 deps"| sub_0_0_fake_data
     sub_0_2_common -.->|"42 deps"| sub_0_0_fake_data
     sub_0_more -.->|"21 deps"| sub_0_2_common
-    sub_0_1_panels -.->|"12 deps"| sub_0_2_common
+    sub_0_1_panels -.->|"20 deps"| sub_0_2_common
     dir_1_gallery -.->|"9 deps"| sub_0_0_fake_data
     dir_2_test -.->|"6 deps"| sub_0_2_common
     sub_0_2_common -.->|"6 deps"| sub_0_1_panels
@@ -89,22 +89,22 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 96 across 5 module group(s):
+Showing top 60 representative components out of 98 across 5 module group(s):
 
-- **Module `src`** (82 components — API_ROUTE: 30, UI_COMPONENT: 27, DATA_ACCESS_LAYER: 25)
+- **Module `src`** (84 components — API_ROUTE: 31, UI_COMPONENT: 28, DATA_ACCESS_LAYER: 25)
 - **Module `gallery`** (9 components — DATA_ACCESS_LAYER: 9)
 - **Module `test`** (3 components — API_ROUTE: 3)
 - **Module `(root)`** (1 components — MODULE: 1)
 - **Module `packages`** (1 components — MODULE: 1)
 
+- **DEFAULT_ASPECT_RATIO** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity (+20 more))
+- **DEVICE_CLASSES** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity (+20 more))
 - **MAP_CARD_MARKER_LABEL_MODES** (`src/components/map/ha-map.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity (+20 more))
+- **SENSOR_ATTRIBUTE_SOURCES** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity (+20 more))
+- **SUM_DEVICE_CLASSES** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity (+20 more))
 - **TargetExclusionsController** (`src/components/target-picker/target-exclusions-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController, DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity (+20 more))
-- **DEFAULT_ASPECT_RATIO** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
-- **DEVICE_CLASSES** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
 - **DOMAIN_OPTIONS_ATTRIBUTES** (`src/common/entity/get_states.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
 - **FIXED_DOMAIN_STATES** (`src/common/entity/get_states.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
-- **SENSOR_ATTRIBUTE_SOURCES** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
-- **SUM_DEVICE_CLASSES** (`src/panels/lovelace/cards/hui-area-card.ts`): UI_COMPONENT (deps: DialogExposeEntity, HaCardConditionNumericStateNoEntity, HaCardConditionStateNoEntity, MockAlarmControlPanelEntity, MockAutomationEntity, MockBaseEntity (+18 more))
 - **AutomationFieldErrorsController** (`src/panels/config/automation/automation-field-errors.ts`): API_ROUTE (deps: AutomationPathController, ContextController, ContextSubscriptionController)
 - **ConditionalListenerMixin** (`src/mixins/conditional-listener-mixin.ts`): UI_COMPONENT (deps: ConditionEvaluatorController, ContextController, ContextSubscriptionController)
 - **DEFAULT_CHART_WIDTH** (`src/components/chart/ha-chart-base.ts`): UI_COMPONENT (deps: ContextController, ContextSubscriptionController, LegendFitController)
@@ -112,11 +112,14 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - **ServiceInfoController** (`src/data/service-info-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController, ENTITY_COMPONENT_ICONS)
 - **AutomationPathController** (`src/panels/config/automation/automation-path.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
 - **AutomationTriggerController** (`src/panels/config/automation/trigger/automation-trigger-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
+- **ConditionEvaluatorController** (`src/common/controllers/condition-evaluator-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
 - **ConnectionSubscriptionController** (`src/data/connection-subscription-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
 - **DialogExposeEntity** (`src/panels/config/voice-assistants/dialog-expose-entity.ts`): DATA_ACCESS_LAYER (deps: ContextController, ContextSubscriptionController)
 - **ESPHomeSetupController** (`src/panels/config/devices/device-detail/integration-elements/esphome/esphome-setup-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
 - **EnergyCollectionController** (`src/data/energy-collection-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
+- **LAYOUT_ANIMATION_TIMEOUT** (`src/components/chart/network-layout-controller.ts`): UI_COMPONENT (deps: DEFAULT_CHART_WIDTH, MIN_TIME_BETWEEN_UPDATES)
 - **NavigationPathInfoController** (`src/data/navigation-path-controller.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
+- **NetworkLayoutController** (`src/components/chart/network-layout-controller.ts`): API_ROUTE (deps: DEFAULT_CHART_WIDTH, MIN_TIME_BETWEEN_UPDATES)
 - **TestConsumeController** (`test/common/decorators/consume.test.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
 - **TestController** (`test/common/decorators/consume.test.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
 - **TestTypedController** (`test/common/decorators/consume.test.ts`): API_ROUTE (deps: ContextController, ContextSubscriptionController)
@@ -153,23 +156,20 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - **MockWaterHeaterEntity** (`src/fake_data/entities/water-heater-entity.ts`): DATA_ACCESS_LAYER (deps: MockBaseEntity)
 - **@home-assistant/components** (`packages/components/package.json`): MODULE
 - **CalendarEventsController** (`src/data/calendar-events-controller.ts`): API_ROUTE
-- **ConditionEvaluatorController** (`src/common/controllers/condition-evaluator-controller.ts`): API_ROUTE
 - **ContextController** (`src/common/decorators/consume.ts`): API_ROUTE
-- **ContextSubscriptionController** (`src/common/decorators/consume.ts`): API_ROUTE
-- **CoverRequestController** (`src/state-control/cover/cover-request-controller.ts`): API_ROUTE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (28.89/100)
-- **Technical Debt Score**: 71.11
-- **Estimated Remediation Effort**: 982.57h
+- **Overall Grade**: `F` (28.87/100)
+- **Technical Debt Score**: 71.13
+- **Estimated Remediation Effort**: 981.30h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.20 | 0.20 | avg_cc=3.45, max_cc=160, duplication=80.23%, dead_code=1555 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=183, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.06, max_cognitive=348, fitness_violations=171, oversized_files=23 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=49, parallel_branches=True |
+| Code Quality | `F` | 28.12 | 0.20 | avg_cc=3.47, max_cc=160, duplication=80.09%, dead_code=1546 |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=186, outdated=0, vulnerable=0, has_lockfile=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.07, max_cognitive=348, fitness_violations=171, oversized_files=24 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=48, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=42 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -222,18 +222,18 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 183 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 186 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
 - `@ampproject/remapping` `2.3.0` (npm, `package.json`)
-- `@babel/core` `8.1.3` (npm, `package.json`)
-- `@babel/helper-compilation-targets` `8.0.7` (npm, `package.json`)
+- `@babel/core` `8.1.5` (npm, `package.json`)
+- `@babel/helper-compilation-targets` `8.1.5` (npm, `package.json`)
 - `@babel/helper-define-polyfill-provider` `1.0.0` (npm, `package.json`)
-- `@babel/plugin-transform-class-properties` `8.0.1` (npm, `package.json`)
-- `@babel/plugin-transform-private-methods` `8.0.1` (npm, `package.json`)
-- `@babel/plugin-transform-runtime` `8.1.2` (npm, `package.json`)
-- `@babel/preset-env` `8.0.7` (npm, `package.json`)
-- `@babel/runtime` `8.1.3` (npm, `package.json`)
+- `@babel/plugin-transform-class-properties` `8.1.5` (npm, `package.json`)
+- `@babel/plugin-transform-private-methods` `8.1.5` (npm, `package.json`)
+- `@babel/plugin-transform-runtime` `8.1.5` (npm, `package.json`)
+- `@babel/preset-env` `8.1.5` (npm, `package.json`)
+- `@babel/runtime` `8.1.5` (npm, `package.json`)
 - `@braintree/sanitize-url` `7.1.2` (npm, `package.json`)
 - `@bundle-stats/plugin-webpack-filter` `4.23.1` (npm, `package.json`)
 - `@codemirror/autocomplete` `6.20.4` (npm, `package.json`)
@@ -245,17 +245,17 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - `@codemirror/lint` `6.9.8` (npm, `package.json`)
 - `@codemirror/search` `6.7.3` (npm, `package.json`)
 - `@codemirror/state` `6.7.6` (npm, `package.json`)
-- `@codemirror/view` `6.44.1` (npm, `package.json`)
+- `@codemirror/view` `6.44.2` (npm, `package.json`)
 - `@custom-elements-manifest/analyzer` `0.11.0` (npm, `packages/components/package.json`)
 - `@date-fns/tz` `1.5.0` (npm, `package.json`)
 - `@egjs/hammerjs` `2.0.17` (npm, `package.json`)
 - `@eslint/js` `10.0.1` (npm, `package.json`)
-- `@formatjs/intl-datetimeformat` `8.0.3` (npm, `package.json`)
-- `@formatjs/intl-displaynames` `8.0.3` (npm, `package.json`)
-- `@formatjs/intl-durationformat` `0.13.0` (npm, `package.json`)
-- `@formatjs/intl-getcanonicallocales` `3.4.0` (npm, `package.json`)
-- `@formatjs/intl-listformat` `9.1.0` (npm, `package.json`)
-- ... (+153 more dependencies)
+- `@floating-ui/dom` `1.8.0` (npm, `packages/components/package.json`)
+- `@formatjs/intl-datetimeformat` `8.2.2` (npm, `package.json`)
+- `@formatjs/intl-displaynames` `8.0.5` (npm, `package.json`)
+- `@formatjs/intl-durationformat` `0.13.2` (npm, `package.json`)
+- `@formatjs/intl-getcanonicallocales` `3.4.2` (npm, `package.json`)
+- ... (+156 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -357,15 +357,17 @@ graph TD;
     end
     pipeline_root --> wf_10_E2E_Tests
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (5 workflows · 6 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (5 workflows · 7 jobs)"]
     direction TB
-    subgraph sg_wf_9_Design_preview["Design preview (1 jobs)"]
+    subgraph sg_wf_0_Lint_workflow_files["Lint workflow files (2 jobs)"]
       direction TB
-      wf_9_Design_preview(["Trigger: Design preview"]):::atlasWorkflow
-      job_9_preview["preview"]:::atlasJob
-      wf_9_Design_preview --> job_9_preview
+      wf_0_Lint_workflow_files(["Trigger: Lint workflow files"]):::atlasWorkflow
+      job_0_actionlint["actionlint"]:::atlasJob
+      job_0_zizmor["zizmor"]:::atlasJob
+      wf_0_Lint_workflow_files --> job_0_actionlint
+      wf_0_Lint_workflow_files --> job_0_zizmor
     end
-    pipeline_root --> wf_9_Design_preview
+    pipeline_root --> wf_0_Lint_workflow_files
     subgraph sg_wf_15_RelativeCI["RelativeCI (2 jobs)"]
       direction TB
       wf_15_RelativeCI(["Trigger: RelativeCI"]):::atlasWorkflow
@@ -392,10 +394,8 @@ graph TD;
       wf_17_Release(["Trigger: Release"]):::atlasWorkflow
       job_17_release["release"]:::atlasJob
       job_17_wheels_init["wheels-init"]:::atlasJob
-      job_17_release_landing_page["release-landing-page"]:::atlasJob
       wf_17_Release --> job_17_release
       job_17_release --> job_17_wheels_init
-      wf_17_Release --> job_17_release_landing_page
     end
     pipeline_root --> wf_17_Release
   end

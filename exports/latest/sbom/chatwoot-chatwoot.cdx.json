@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:cd0a7e18-a284-4e6a-93c8-a62a15b0672f",
+  "serialNumber": "urn:uuid:49c41224-fdaf-43ca-a30f-6cd2f0b71912",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/chatwoot/chatwoot@06e6bf2bd041ae6e2fa5236b1c87d8ce349c92a0",
+      "bom-ref": "pkg:github/chatwoot/chatwoot@c9204f1e8481c1b4268f26751048e1e8c897b675",
       "name": "chatwoot/chatwoot",
-      "version": "06e6bf2bd041ae6e2fa5236b1c87d8ce349c92a0"
+      "version": "c9204f1e8481c1b4268f26751048e1e8c897b675"
     }
   },
   "components": [
@@ -3804,6 +3804,28 @@
       "name": "@chatwoot/jumpbar",
       "version": "0.1.3",
       "purl": "pkg:npm/%40chatwoot/jumpbar@0.1.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package.json,pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40chatwoot/natural-date@0.1.0",
+      "name": "@chatwoot/natural-date",
+      "version": "0.1.0",
+      "purl": "pkg:npm/%40chatwoot/natural-date@0.1.0",
       "scope": "required",
       "properties": [
         {
@@ -30223,7 +30245,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/chatwoot/chatwoot@06e6bf2bd041ae6e2fa5236b1c87d8ce349c92a0",
+      "ref": "pkg:github/chatwoot/chatwoot@c9204f1e8481c1b4268f26751048e1e8c897b675",
       "dependsOn": [
         "pkg:gem/active_record_query_trace",
         "pkg:gem/activerecord-import",
@@ -30379,6 +30401,7 @@
         "pkg:npm/%40breezystack/lamejs@1.2.7",
         "pkg:npm/%40chatwoot/captain-avatar@0.2.0",
         "pkg:npm/%40chatwoot/jumpbar@0.1.3",
+        "pkg:npm/%40chatwoot/natural-date@0.1.0",
         "pkg:npm/%40chatwoot/ninja-keys@1.2.3",
         "pkg:npm/%40chatwoot/pico-search@0.6.2",
         "pkg:npm/%40chatwoot/prosemirror-schema@1.4.6",
@@ -31241,6 +31264,10 @@
     },
     {
       "ref": "pkg:npm/%40chatwoot/jumpbar@0.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40chatwoot/natural-date@0.1.0",
       "dependsOn": []
     },
     {
@@ -36517,6 +36544,72 @@
       ]
     },
     {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@8.18.0",
+          "versions": [
+            {
+              "version": "8.18.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/ws@8.18.3",
+          "versions": [
+            {
+              "version": "8.18.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-395f-4hp3-45gv",
       "source": {
         "name": "OSV",
@@ -37768,6 +37861,39 @@
       ]
     },
     {
+      "id": "GHSA-6jpm-p5cq-9q44",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6jpm-p5cq-9q44"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/terser@5.33.0",
+          "versions": [
+            {
+              "version": "5.33.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-6v5v-wf23-fmfq",
       "source": {
         "name": "OSV",
@@ -37797,6 +37923,105 @@
         {
           "name": "atruss:manifest_file",
           "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7356-3q55-jvxm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7356-3q55-jvxm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40intlify/core-base@9.14.5",
+          "versions": [
+            {
+              "version": "9.14.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7356-3q55-jvxm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7356-3q55-jvxm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40intlify/shared@9.14.5",
+          "versions": [
+            {
+              "version": "9.14.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7356-3q55-jvxm",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-7356-3q55-jvxm"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vue-i18n@9.14.5",
+          "versions": [
+            {
+              "version": "9.14.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
         }
       ]
     },
@@ -37896,6 +38121,105 @@
         {
           "name": "atruss:manifest_file",
           "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-786j-gfwp-vhm5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-786j-gfwp-vhm5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40intlify/core-base@9.14.5",
+          "versions": [
+            {
+              "version": "9.14.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-786j-gfwp-vhm5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-786j-gfwp-vhm5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40intlify/shared@9.14.5",
+          "versions": [
+            {
+              "version": "9.14.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-786j-gfwp-vhm5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-786j-gfwp-vhm5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vue-i18n@9.14.5",
+          "versions": [
+            {
+              "version": "9.14.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
         }
       ]
     },
@@ -38656,6 +38980,105 @@
       ]
     },
     {
+      "id": "GHSA-9qc3-h48f-7h96",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9qc3-h48f-7h96"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40intlify/core-base@9.14.5",
+          "versions": [
+            {
+              "version": "9.14.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9qc3-h48f-7h96",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9qc3-h48f-7h96"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/%40intlify/shared@9.14.5",
+          "versions": [
+            {
+              "version": "9.14.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9qc3-h48f-7h96",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9qc3-h48f-7h96"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vue-i18n@9.14.5",
+          "versions": [
+            {
+              "version": "9.14.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-c2c7-rcm5-vvqj",
       "source": {
         "name": "OSV",
@@ -38755,6 +39178,72 @@
       ]
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/glob@10.4.5",
+          "versions": [
+            {
+              "version": "10.4.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/glob@7.2.3",
+          "versions": [
+            {
+              "version": "7.2.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-c7q8-3ch8-vqpv",
       "source": {
         "name": "OSV",
@@ -38837,6 +39326,72 @@
           "versions": [
             {
               "version": "4.23.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@10.2.5",
+          "versions": [
+            {
+              "version": "10.2.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/playwright/pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/minimatch@9.0.9",
+          "versions": [
+            {
+              "version": "9.0.9",
               "status": "affected"
             }
           ]
@@ -39412,6 +39967,39 @@
       ]
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/cross-spawn@7.0.6",
+          "versions": [
+            {
+              "version": "7.0.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-h67p-54hq-rp68",
       "source": {
         "name": "OSV",
@@ -39540,6 +40128,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "tests/playwright/pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hrxw-jjj6-2g2j",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hrxw-jjj6-2g2j"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/dompurify@3.4.16",
+          "versions": [
+            {
+              "version": "3.4.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
         }
       ]
     },
@@ -39736,6 +40357,39 @@
       ]
     },
     {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/cross-spawn@7.0.6",
+          "versions": [
+            {
+              "version": "7.0.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-mh29-5h37-fv8m",
       "source": {
         "name": "OSV",
@@ -39897,6 +40551,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "tests/playwright/pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mp7h-j8pr-w35w",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-mp7h-j8pr-w35w"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/vue-i18n@9.14.5",
+          "versions": [
+            {
+              "version": "9.14.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
         }
       ]
     },
@@ -40473,6 +41160,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "Gemfile"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qm7q-q8h9-jg8q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-qm7q-q8h9-jg8q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/dompurify@3.4.16",
+          "versions": [
+            {
+              "version": "3.4.16",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package.json"
         }
       ]
     },
@@ -41510,6 +42230,39 @@
           "versions": [
             {
               "version": "0.8.13",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/cross-spawn@7.0.6",
+          "versions": [
+            {
+              "version": "7.0.6",
               "status": "affected"
             }
           ]

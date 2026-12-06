@@ -1,11 +1,11 @@
 {
   "repository": "RocketChat/Docker.Official.Image",
-  "sha": "ad21fe99681d38683aa4362559a3715d10fb5e78",
+  "sha": "bc5c1f8e69295c78e7079164102035e50d0a34f8",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 5,
-    "loc": 319,
-    "sloc": 277,
+    "loc": 328,
+    "sloc": 285,
     "component_count": 5,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -310,13 +310,13 @@
       "path": ".github/workflows/official-pr.yml",
       "name": "Create official images PR",
       "triggers": [
-        "pull_request_target",
+        "push",
         "workflow_dispatch"
       ],
       "jobs": {
         "pr": {
           "runs-on": "ubuntu-latest",
-          "if": "github.repository_owner == 'rocketchat' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true)",
+          "if": "github.repository_owner == 'rocketchat'",
           "permissions": {
             "contents": "read",
             "pull-requests": "write"
@@ -327,7 +327,6 @@
               "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
               "with": {
                 "path": "Docker.Official.Image",
-                "ref": "${{ github.event.pull_request.base.ref || github.ref }}",
                 "fetch-depth": 0
               }
             },
@@ -338,6 +337,15 @@
                 "path": "official-images",
                 "repository": "docker-library/official-images"
               }
+            },
+            {
+              "name": "Find the merged source PR",
+              "id": "source-pr",
+              "if": "github.event_name == 'push'",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}"
+              },
+              "run": "gh api \"repos/${{ github.repository }}/commits/${{ github.sha }}/pulls\" \\\n  --jq '[.[] | select(.merged_at != null)][0] // empty | \"number=\\(.number)\\nurl=\\(.html_url)\"' \\\n  >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "name": "Snapshot the published library file",
@@ -351,7 +359,7 @@
               "name": "Classify changes",
               "id": "diff",
               "env": {
-                "SOURCE_PR": "${{ github.event.pull_request.html_url }}"
+                "SOURCE_PR": "${{ steps.source-pr.outputs.url }}"
               },
               "run": "node Docker.Official.Image/library-diff.mjs \\\n  /tmp/rocket.chat.old \\\n  official-images/library/rocket.chat \\\n  Docker.Official.Image\n"
             },
@@ -383,9 +391,9 @@
             {
               "name": "Create PR comment",
               "uses": "peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9",
-              "if": "${{ github.event_name == 'pull_request_target' && steps.create-pr.outputs.pull-request-url != '' }}",
+              "if": "${{ steps.source-pr.outputs.number != '' && steps.create-pr.outputs.pull-request-url != '' }}",
               "with": {
-                "issue-number": "${{ github.event.pull_request.number }}",
+                "issue-number": "${{ steps.source-pr.outputs.number }}",
                 "body": "Created PR on the official-images repo (${{ steps.create-pr.outputs.pull-request-url }}). See https://github.com/docker-library/faq#an-images-source-changed-in-git-now-what if you are wondering when it will be available on the Docker Hub.\n"
               }
             },
@@ -402,7 +410,7 @@
           "id": "pr",
           "name": "pr",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 11,
           "needs": [],
           "environment": null
         }
@@ -425,7 +433,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/official-pr.yml",
           "start_line": 18,
-          "end_line": 92,
+          "end_line": 101,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -535,13 +543,6 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "40824cf8-f4b3-4ecb-8eb2-8cd22fa87ae3",
-      "source_type": "code_module",
-      "target": "build-test.yml#build",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
       "source": "8.5",
       "source_type": "code_module",
       "target": "8.5/Dockerfile",
@@ -582,6 +583,20 @@
       "target": "9.0/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "9.1",
+      "source_type": "code_module",
+      "target": "9.1/Dockerfile",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "c6fa47f3-a2cc-49db-8053-06b3af731142",
+      "source_type": "code_module",
+      "target": "build-test.yml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
     },
     {
       "source": "templates/node14",

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-events
 # Repository Architecture Analysis: argoproj/argo-events
 
 ## Metadata
-- **SHA**: `727b3155400a9b6d6659d385a3be64ee837ad7a4`
+- **SHA**: `cc3f2ab65ffa9631e453bbd5fdc1d66f2822dd5c`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for argoproj/argo-events
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 136192
+- **loc**: 136350
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 121770
+- **sloc**: 121902
 - **test_file_count**: 233
 
 # Architecture: argoproj/argo-events
 
 ## Context
 - **Repository**: `argoproj/argo-events`
-- **SHA**: `727b3155400a9b6d6659d385a3be64ee837ad7a4`
+- **SHA**: `cc3f2ab65ffa9631e453bbd5fdc1d66f2822dd5c`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -167,7 +167,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 84.19 | 0.15 | dependencies=369, outdated=0, vulnerable=6, has_lockfile=False |
+| Dependency Health | `B` | 84.19 | 0.15 | dependencies=370, outdated=0, vulnerable=6, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 43.00 | 0.15 | workflows=8, operational_antipatterns=12, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=14 |
@@ -175,7 +175,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 369 | **Vulnerabilities**: 10 | **Secrets**: 0
+- **Dependencies Parsed**: 370 | **Vulnerabilities**: 10 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-mh63-6h87-95cp`** `github.com/golang-jwt/jwt` `3.2.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -218,9 +218,9 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - `github.com/cloudevents/sdk-go/v2` `2.16.2` (golang, `go.mod`)
 - `github.com/colinmarc/hdfs` `1.1.4-0.20180802165501-48eb8d6c34a9` (golang, `go.mod`)
 - `github.com/doublerebel/bellows` `0.0.0-20160303004610-f177d92a03d3` (golang, `go.mod`)
-- `github.com/eclipse/paho.mqtt.golang` `1.5.1` (golang, `go.mod`)
+- `github.com/eclipse/paho.mqtt.golang` `1.5.2` (golang, `go.mod`)
 - `github.com/emitter-io/go/v2` `2.1.0` (golang, `go.mod`)
-- ... (+339 more dependencies)
+- ... (+340 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -232,7 +232,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_d796780a_317a_430c_b7f6_b31f1a3e12c8["d796780a-317a-430c-b7f6-b31f1a3e12c8"]:::atlasCategory
+        mod_2a6be19a_9b9b_4821_b6c6_127a76431f28["2a6be19a-9b9b-4821-b6c6-127a76431f28"]:::atlasCategory
         mod_manifests_base["manifests/base"]:::atlasCategory
         mod_third_party_nats_streaming_docker_amd64["third_party/nats-streaming-docker/amd64"]:::atlasCategory
         mod_third_party_prometheus_nats_exporter_docker_amd64["third_party/prometheus-nats-exporter-docker/amd64"]:::atlasCategory
@@ -242,7 +242,7 @@ flowchart LR
         art_third_party_nats_streaming_docker_amd64_Dockerfile["third_party/nats-streaming-docker/amd64/Dockerfile"]:::atlasWorkflow
         art_third_party_prometheus_nats_exporter_docker_amd64_Dockerfile["third_party/prometheus-nats-exporter-docker/amd64/Dockerfile"]:::atlasWorkflow
     end
-    mod_d796780a_317a_430c_b7f6_b31f1a3e12c8 -->|PACKAGED_BY| art_Dockerfile
+    mod_2a6be19a_9b9b_4821_b6c6_127a76431f28 -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_base -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_base -->|PACKAGED_BY| art_third_party_nats_streaming_docker_amd64_Dockerfile
     mod_third_party_nats_streaming_docker_amd64 -->|PACKAGED_BY| art_third_party_nats_streaming_docker_amd64_Dockerfile
@@ -250,7 +250,7 @@ flowchart LR
     mod_third_party_prometheus_nats_exporter_docker_amd64 -->|PACKAGED_BY| art_third_party_prometheus_nats_exporter_docker_amd64_Dockerfile
 ```
 
-- `d796780a-317a-430c-b7f6-b31f1a3e12c8` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `2a6be19a-9b9b-4821-b6c6-127a76431f28` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/base` (code_module) --[PACKAGED_BY]--> `third_party/nats-streaming-docker/amd64/Dockerfile` (container)
 - `third_party/nats-streaming-docker/amd64` (code_module) --[PACKAGED_BY]--> `third_party/nats-streaming-docker/amd64/Dockerfile` (container)

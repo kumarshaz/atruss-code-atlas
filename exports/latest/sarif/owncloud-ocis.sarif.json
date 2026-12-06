@@ -48,6 +48,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-008",
+              "name": "UNPINNED_ACTION",
+              "shortDescription": {
+                "text": "Third-party GitHub Action is not pinned to a 40-character commit SHA."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+              }
+            },
+            {
               "id": "ATRUSS-PIPE-009",
               "name": "TEMPLATE_INJECTION",
               "shortDescription": {
@@ -102,6 +121,38 @@
               },
               "help": {
                 "text": "Remove hardcoded credential and use secret management."
+              }
+            },
+            {
+              "id": "GHSA-2rq8-3rm6-2w8f",
+              "name": "VULNERABILITY_GHSA-2rq8-3rm6-2w8f",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-2rq8-3rm6-2w8f affecting react-router."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-3924-r96c-gp9w",
+              "name": "VULNERABILITY_GHSA-3924-r96c-gp9w",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-3924-r96c-gp9w affecting minimatch."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
               }
             },
             {
@@ -169,10 +220,10 @@
               }
             },
             {
-              "id": "GHSA-6688-9rhm-gjv2",
-              "name": "VULNERABILITY_GHSA-6688-9rhm-gjv2",
+              "id": "GHSA-6jpm-p5cq-9q44",
+              "name": "VULNERABILITY_GHSA-6jpm-p5cq-9q44",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-6688-9rhm-gjv2 affecting dompurify."
+                "text": "Known vulnerability GHSA-6jpm-p5cq-9q44 affecting terser."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -217,26 +268,10 @@
               }
             },
             {
-              "id": "GHSA-c6gr-qvv4-5v3f",
-              "name": "VULNERABILITY_GHSA-c6gr-qvv4-5v3f",
+              "id": "GHSA-c6wh-w8c3-cv3g",
+              "name": "VULNERABILITY_GHSA-c6wh-w8c3-cv3g",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-c6gr-qvv4-5v3f affecting dompurify."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-cg2g-xh64-v4q7",
-              "name": "VULNERABILITY_GHSA-cg2g-xh64-v4q7",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-cg2g-xh64-v4q7 affecting dompurify."
+                "text": "Known vulnerability GHSA-c6wh-w8c3-cv3g affecting glob."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -377,26 +412,10 @@
               }
             },
             {
-              "id": "GHSA-mrv2-3pqr-j5jr",
-              "name": "VULNERABILITY_GHSA-mrv2-3pqr-j5jr",
+              "id": "GHSA-qhgm-jj2j-75wj",
+              "name": "VULNERABILITY_GHSA-qhgm-jj2j-75wj",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-mrv2-3pqr-j5jr affecting dompurify."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-p98j-92pf-mc4p",
-              "name": "VULNERABILITY_GHSA-p98j-92pf-mc4p",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-p98j-92pf-mc4p affecting dompurify."
+                "text": "Known vulnerability GHSA-qhgm-jj2j-75wj affecting react-router."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -571,7 +590,7 @@
                 },
                 "region": {
                   "startLine": 33,
-                  "endLine": 61
+                  "endLine": 63
                 }
               }
             }
@@ -584,10 +603,64 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-009",
+          "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'local-api-tests' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+            "text": "Job 'build-and-test' step 4 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 89,
+                  "endLine": 89
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build-and-test' step 6 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 100,
+                  "endLine": 100
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'local-api-tests' step 5 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -604,10 +677,118 @@
             }
           ],
           "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'local-api-tests' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 330,
+                  "endLine": 330
+                }
+              }
+            }
+          ],
+          "properties": {
             "severity": "CRITICAL",
             "category": "pipeline",
             "repository": "owncloud/ocis",
             "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'cli-tests' step 3 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 404,
+                  "endLine": 404
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'ldap-pool-tests' step 3 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 467,
+                  "endLine": 467
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'core-api-tests' step 5 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 562,
+                  "endLine": 562
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -624,8 +805,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 523,
-                  "endLine": 523
+                  "startLine": 584,
+                  "endLine": 584
                 }
               }
             }
@@ -635,6 +816,222 @@
             "category": "pipeline",
             "repository": "owncloud/ocis",
             "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'e2e-tests' step 3 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 687,
+                  "endLine": 687
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'e2e-tests' step 5 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 694,
+                  "endLine": 694
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'litmus' step 2 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 872,
+                  "endLine": 872
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'cs3api' step 2 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 912,
+                  "endLine": 912
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'wopi-builtin' step 2 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 952,
+                  "endLine": 952
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'wopi-cs3' step 2 uses unpinned action '$/.github/actions/apt-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 992,
+                  "endLine": 992
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'external-ldap-tests' step 4 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1040,
+                  "endLine": 1040
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'external-ldap-distributed-tests' step 4 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1090,
+                  "endLine": 1090
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -651,8 +1048,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 951,
-                  "endLine": 1027
+                  "startLine": 1124,
+                  "endLine": 1216
                 }
               }
             }
@@ -662,6 +1059,33 @@
             "category": "pipeline",
             "repository": "owncloud/ocis",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'nats-jwt-tests' step 4 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1159,
+                  "endLine": 1159
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -678,8 +1102,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1031,
-                  "endLine": 1061
+                  "startLine": 1219,
+                  "endLine": 1265
                 }
               }
             }
@@ -689,6 +1113,33 @@
             "category": "pipeline",
             "repository": "owncloud/ocis",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'nats-jwt-startup-check' step 4 uses unpinned action '$/.github/actions/corepack-install'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/acceptance-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1237,
+                  "endLine": 1237
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "owncloud/ocis",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -705,8 +1156,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1063,
-                  "endLine": 1105
+                  "startLine": 1266,
+                  "endLine": 1308
                 }
               }
             }
@@ -1110,8 +1561,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 834,
-                  "endLine": 834
+                  "startLine": 852,
+                  "endLine": 852
                 }
               }
             }
@@ -1137,8 +1588,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 878,
-                  "endLine": 878
+                  "startLine": 934,
+                  "endLine": 934
                 }
               }
             }
@@ -1164,8 +1615,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1000,
-                  "endLine": 1000
+                  "startLine": 1056,
+                  "endLine": 1056
                 }
               }
             }
@@ -1191,8 +1642,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1033,
-                  "endLine": 1033
+                  "startLine": 1089,
+                  "endLine": 1089
                 }
               }
             }
@@ -1218,8 +1669,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1094,
-                  "endLine": 1094
+                  "startLine": 1150,
+                  "endLine": 1150
                 }
               }
             }
@@ -1245,8 +1696,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1308,
-                  "endLine": 1308
+                  "startLine": 1364,
+                  "endLine": 1364
                 }
               }
             }
@@ -1945,6 +2396,58 @@
           }
         },
         {
+          "ruleId": "GHSA-2rq8-3rm6-2w8f",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2rq8-3rm6-2w8f] react-router 8.4.0: Vulnerable package react-router"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/libregraph/lico/identifier/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/ocis"
+          }
+        },
+        {
+          "ruleId": "GHSA-qhgm-jj2j-75wj",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-qhgm-jj2j-75wj] react-router 8.4.0: Vulnerable package react-router"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/libregraph/lico/identifier/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/ocis"
+          }
+        },
+        {
           "ruleId": "GHSA-9965-vmph-33xx",
           "level": "warning",
           "message": {
@@ -1997,10 +2500,62 @@
           }
         },
         {
+          "ruleId": "GHSA-6jpm-p5cq-9q44",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6jpm-p5cq-9q44] terser 5.30.4: Vulnerable package terser"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/libregraph/lico/identifier/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "endLine": 53
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/ocis"
+          }
+        },
+        {
           "ruleId": "GHSA-3g3m-2fjr-6pw4",
           "level": "warning",
           "message": {
             "text": "[GHSA-3g3m-2fjr-6pw4] glob 13.0.0: Vulnerable package glob"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/packages/design-system/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 125,
+                  "endLine": 125
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "owncloud/ocis"
+          }
+        },
+        {
+          "ruleId": "GHSA-c6wh-w8c3-cv3g",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c6wh-w8c3-cv3g] glob 13.0.0: Vulnerable package glob"
           },
           "locations": [
             {
@@ -2101,125 +2656,21 @@
           }
         },
         {
-          "ruleId": "GHSA-6688-9rhm-gjv2",
+          "ruleId": "GHSA-3924-r96c-gp9w",
           "level": "warning",
           "message": {
-            "text": "[GHSA-6688-9rhm-gjv2] dompurify 3.4.13: Vulnerable package dompurify"
+            "text": "[GHSA-3924-r96c-gp9w] minimatch 11.0.9: Vulnerable package minimatch"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "web/packages/web-runtime/package.json",
+                  "uri": "web/pnpm-lock.yaml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 27,
-                  "endLine": 27
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "owncloud/ocis"
-          }
-        },
-        {
-          "ruleId": "GHSA-c6gr-qvv4-5v3f",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c6gr-qvv4-5v3f] dompurify 3.4.13: Vulnerable package dompurify"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "web/packages/web-runtime/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 27
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "owncloud/ocis"
-          }
-        },
-        {
-          "ruleId": "GHSA-cg2g-xh64-v4q7",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-cg2g-xh64-v4q7] dompurify 3.4.13: Vulnerable package dompurify"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "web/packages/web-runtime/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 27
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "owncloud/ocis"
-          }
-        },
-        {
-          "ruleId": "GHSA-mrv2-3pqr-j5jr",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-mrv2-3pqr-j5jr] dompurify 3.4.13: Vulnerable package dompurify"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "web/packages/web-runtime/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 27
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "owncloud/ocis"
-          }
-        },
-        {
-          "ruleId": "GHSA-p98j-92pf-mc4p",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-p98j-92pf-mc4p] dompurify 3.4.13: Vulnerable package dompurify"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "web/packages/web-runtime/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 27
+                  "startLine": 5983,
+                  "endLine": 5983
                 }
               }
             }
@@ -2244,8 +2695,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7825,
-                  "endLine": 7825
+                  "startLine": 7833,
+                  "endLine": 7833
                 }
               }
             }

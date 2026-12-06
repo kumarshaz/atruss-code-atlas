@@ -1,12 +1,12 @@
 {
   "repository": "argoproj/argo-helm",
-  "sha": "4cc80e4b7ca264085e942f12e1aa7af9916d8498",
+  "sha": "7b76ced600c2094d62e90018facd59e870b55aa4",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 308,
-    "loc": 92126,
-    "sloc": 86356,
-    "component_count": 303,
+    "files_analyzed": 309,
+    "loc": 92152,
+    "sloc": 86377,
+    "component_count": 304,
     "avg_cyclomatic_complexity": 3.78,
     "max_cyclomatic_complexity": 11,
     "ast_engine": "tree-sitter",
@@ -838,7 +838,7 @@
       "path": ".github/workflows/pr-title.yml",
       "name": "Lint PR",
       "triggers": [
-        "pull_request_target"
+        "pull_request"
       ],
       "jobs": {
         "main": {
@@ -896,8 +896,8 @@
           "message": "Job 'main' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-title.yml",
-          "start_line": 14,
-          "end_line": 42,
+          "start_line": 16,
+          "end_line": 44,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1766,6 +1766,12 @@
       "name": "listenerset-values",
       "type": "module",
       "file": "charts/argo-cd/ci/listenerset-values.yaml",
+      "line": 1
+    },
+    {
+      "name": "metrics-namespace-selector-values",
+      "type": "module",
+      "file": "charts/argo-cd/ci/metrics-namespace-selector-values.yaml",
       "line": 1
     },
     {
@@ -3801,8 +3807,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "charts/argo-cd/values.yaml",
-      "start_line": 656,
-      "end_line": 658,
+      "start_line": 661,
+      "end_line": 663,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 3.4421,
       "message": "Private key material header detected."
@@ -3812,8 +3818,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "charts/argo-cd/values.yaml",
-      "start_line": 666,
-      "end_line": 668,
+      "start_line": 671,
+      "end_line": 673,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 3.476,
       "message": "Private key material header detected."

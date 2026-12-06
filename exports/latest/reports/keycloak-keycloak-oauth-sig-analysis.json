@@ -1,11 +1,11 @@
 {
   "repository": "keycloak/keycloak-oauth-sig",
-  "sha": "64b97d552fa6c0f85aa5a9ead64f7dd5bfd8dbdc",
+  "sha": "cdd657011a463e92630d87b7b466f7fca5567c73",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 8,
-    "loc": 898,
-    "sloc": 640,
+    "loc": 950,
+    "sloc": 671,
     "component_count": 8,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -307,7 +307,7 @@
     "overall_score": 72.35,
     "overall_grade": "C",
     "technical_debt_score": 27.65,
-    "remediation_hours": 371.41,
+    "remediation_hours": 373.41,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -321,7 +321,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=180, pipeline_security_findings=3"
+        "details": "vulnerabilities=0, secrets=181, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2349,6 +2349,17 @@
       "redacted_snippet": "\"secret\": \"t9XC***REDACTED***\",",
       "entropy": 4.6639,
       "message": "High-entropy credential candidate (H=4.66 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-004",
+      "type": "PRIVATE_KEY",
+      "severity": "CRITICAL",
+      "file_source": "oid4vci-deployment/certs/status-list/dev.key",
+      "start_line": 1,
+      "end_line": 5,
+      "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
+      "entropy": 3.2003,
+      "message": "Private key material header detected."
     }
   ],
   "fitness_violations": [],

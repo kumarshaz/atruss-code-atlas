@@ -56,17 +56,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.44/100)
-- **Technical Debt Score**: 34.56
-- **Estimated Remediation Effort**: 101.76h
+- **Overall Grade**: `D` (65.43/100)
+- **Technical Debt Score**: 34.57
+- **Estimated Remediation Effort**: 106.77h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=2.00, max_cc=6, duplication=80.62%, dead_code=0 |
-| Dependency Health | `A` | 98.29 | 0.15 | dependencies=702, outdated=0, vulnerable=24, has_lockfile=True |
+| Dependency Health | `A` | 98.22 | 0.15 | dependencies=702, outdated=0, vulnerable=25, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.39, max_cognitive=13, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `C` | 74.00 | 0.15 | workflows=3, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=71, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=76, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -75,7 +75,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 702 | **Vulnerabilities**: 71 | **Secrets**: 0
+- **Dependencies Parsed**: 702 | **Vulnerabilities**: 76 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2gqq-gqf2-x968`** `undici` `7.24.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -103,6 +103,8 @@ graph TD;
 - **[MEDIUM] `GHSA-8xcm-r25x-g524`** `undici` `7.24.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9fm3-97px-rjf6`** `undici` `7.24.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c475-qrg2-pj4r`** `basic-ftp` `5.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `11.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f72v-6w45-q472`** `undici` `7.24.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `5.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -110,14 +112,12 @@ graph TD;
 - **[MEDIUM] `GHSA-f886-m6hf-6m8v`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g8m3-5g58-fq7m`** `undici` `7.24.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hm92-r4w5-c3mj`** `undici` `7.24.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hqr4-qq8f-hg3x`** `stream-json` `1.9.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jr45-8vmc-qm54`** `undici` `7.24.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jxxr-4gwj-5jf2`** `brace-expansion` `5.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-m8rv-5g2x-5cg5`** `undici` `7.24.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `5.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mh99-v99m-4gvg`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@n8n/node-cli` `*` (npm, `package.json`)
@@ -162,21 +162,21 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_f0b38cae_1cd7_457b_a61e_e34e0b7cf36d["f0b38cae-1cd7-457b-a61e-e34e0b7cf36d"]:::atlasCategory
+        mod_36c937cc_d97b_4495_bd89_19849fa8aa3c["36c937cc-d97b-4495-bd89-19849fa8aa3c"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_cla_check_yml_cla_check["ci-cla-check.yml#cla-check"]:::atlasJob
         job_ci_yml_build["ci.yml#build"]:::atlasJob
         job_publish_yml_publish["publish.yml#publish"]:::atlasJob
     end
-    mod_f0b38cae_1cd7_457b_a61e_e34e0b7cf36d -->|BUILT_BY| job_ci_cla_check_yml_cla_check
-    mod_f0b38cae_1cd7_457b_a61e_e34e0b7cf36d -->|BUILT_BY| job_ci_yml_build
-    mod_f0b38cae_1cd7_457b_a61e_e34e0b7cf36d -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_36c937cc_d97b_4495_bd89_19849fa8aa3c -->|BUILT_BY| job_ci_cla_check_yml_cla_check
+    mod_36c937cc_d97b_4495_bd89_19849fa8aa3c -->|BUILT_BY| job_ci_yml_build
+    mod_36c937cc_d97b_4495_bd89_19849fa8aa3c -->|DEPLOYED_BY| job_publish_yml_publish
 ```
 
-- `f0b38cae-1cd7-457b-a61e-e34e0b7cf36d` (code_module) --[BUILT_BY]--> `ci-cla-check.yml#cla-check` (ci_job)
-- `f0b38cae-1cd7-457b-a61e-e34e0b7cf36d` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
-- `f0b38cae-1cd7-457b-a61e-e34e0b7cf36d` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `36c937cc-d97b-4495-bd89-19849fa8aa3c` (code_module) --[BUILT_BY]--> `ci-cla-check.yml#cla-check` (ci_job)
+- `36c937cc-d97b-4495-bd89-19849fa8aa3c` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
+- `36c937cc-d97b-4495-bd89-19849fa8aa3c` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

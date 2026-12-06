@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-android
 # Repository Architecture Analysis: PostHog/posthog-android
 
 ## Metadata
-- **SHA**: `2096bec469e8d9bb8bbb47d667954a20cc206fdd`
+- **SHA**: `1e5456b1e3bbd255fa3695a563b4582a743247bd`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 14.06
-- **avg_cyclomatic_complexity**: 23.51
+- **avg_cognitive_complexity**: 14.28
+- **avg_cyclomatic_complexity**: 23.95
 - **component_count**: 3
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 82.18
+- **duplication_pct**: 82.38
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 508
+- **files_analyzed**: 515
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 135448
-- **max_cognitive_complexity**: 969
+- **loc**: 140483
+- **max_cognitive_complexity**: 1004
 - **max_cyclomatic_complexity**: 1096
-- **sloc**: 106235
-- **test_file_count**: 259
+- **sloc**: 110315
+- **test_file_count**: 264
 
 # Architecture: PostHog/posthog-android
 
 ## Context
 - **Repository**: `PostHog/posthog-android`
-- **SHA**: `2096bec469e8d9bb8bbb47d667954a20cc206fdd`
+- **SHA**: `1e5456b1e3bbd255fa3695a563b4582a743247bd`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -63,21 +63,21 @@ graph TD;
 
 - **Overall Grade**: `F` (36.05/100)
 - **Technical Debt Score**: 63.95
-- **Estimated Remediation Effort**: 130.42h
+- **Estimated Remediation Effort**: 133.96h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 16.00 | 0.20 | avg_cc=23.51, max_cc=1096, duplication=82.18%, dead_code=2 |
+| Code Quality | `F` | 16.00 | 0.20 | avg_cc=23.95, max_cc=1096, duplication=82.38%, dead_code=2 |
 | Dependency Health | `A` | 93.98 | 0.15 | dependencies=133, outdated=0, vulnerable=16, has_lockfile=True |
-| Maintainability | `F` | 12.00 | 0.15 | avg_cognitive=14.06, max_cognitive=969, fitness_violations=3, oversized_files=16 |
+| Maintainability | `F` | 12.00 | 0.15 | avg_cognitive=14.28, max_cognitive=1004, fitness_violations=3, oversized_files=17 |
 | Pipeline Health | `F` | 43.00 | 0.15 | workflows=10, operational_antipatterns=13, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=23, secrets=18, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=23, secrets=19, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.18) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (969.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.38) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (1004.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (1096.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
@@ -90,7 +90,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 133 | **Vulnerabilities**: 23 | **Secrets**: 18
+- **Dependencies Parsed**: 133 | **Vulnerabilities**: 23 | **Secrets**: 19
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -130,6 +130,7 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config-features-enabled.json:2` (`"token": "phc_***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config-no-flags.json:2` (`"token": "phc_***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config-with-event-triggers.json:2` (`"token": "phc_***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config-with-masking.json:2` (`"token": "phc_***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config-with-sample-rate.json:2` (`"token": "phc_***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config-with-surveys.json:2` (`"token": "phc_***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config.json:2` (`"token": "phc_***REDACTED***",`)

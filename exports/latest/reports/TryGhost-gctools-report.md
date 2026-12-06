@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/gctools
 # Repository Architecture Analysis: TryGhost/gctools
 
 ## Metadata
-- **SHA**: `d873cf14a2238d43a66d14850e7c1767d209d164`
+- **SHA**: `4aca9bd2450dbfa283cd473099470cccd52a316b`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/gctools
 
 ## Context
 - **Repository**: `TryGhost/gctools`
-- **SHA**: `d873cf14a2238d43a66d14850e7c1767d209d164`
+- **SHA**: `4aca9bd2450dbfa283cd473099470cccd52a316b`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -84,20 +84,20 @@ graph TD;
 - `@inquirer/confirm` `6.4.1` (npm, `package.json`)
 - `@tryghost/admin-api` `1.14.16` (npm, `package.json`)
 - `@tryghost/errors` `3.4.8` (npm, `package.json`)
-- `@tryghost/listr-smart-renderer` `0.16.6` (npm, `package.json`)
-- `@tryghost/mg-assetscraper-db` `0.14.6` (npm, `package.json`)
-- `@tryghost/mg-fs-utils` `0.27.6` (npm, `package.json`)
-- `@tryghost/mg-ghost-authors` `0.11.6` (npm, `package.json`)
+- `@tryghost/listr-smart-renderer` `0.16.7` (npm, `package.json`)
+- `@tryghost/mg-assetscraper-db` `0.14.7` (npm, `package.json`)
+- `@tryghost/mg-fs-utils` `0.27.7` (npm, `package.json`)
+- `@tryghost/mg-ghost-authors` `0.11.7` (npm, `package.json`)
 - `@tryghost/pretty-cli` `3.4.4` (npm, `package.json`)
 - `@tryghost/string` `0.3.10` (npm, `package.json`)
 - `@tryghost/zip` `4.1.0` (npm, `package.json`)
-- `axios` `1.21.1` (npm, `package.json`)
+- `axios` `1.22.0` (npm, `package.json`)
 - `bluebird` `3.7.2` (npm, `package.json`)
 - `chalk` `6.0.1` (npm, `package.json`)
 - `cli-progress` `3.12.0` (npm, `package.json`)
 - `file-type` `22.3.0` (npm, `package.json`)
 - `fs-extra` `11.4.1` (npm, `package.json`)
-- `glob` `14.0.6` (npm, `package.json`)
+- `glob` `15.0.0` (npm, `package.json`)
 - `heic-convert` `2.1.0` (npm, `package.json`)
 - `inquirer` `14.3.1` (npm, `package.json`)
 - `inquirer-datepicker-prompt` `0.4.3` (npm, `package.json`)
@@ -105,11 +105,11 @@ graph TD;
 - `jsonwebtoken` `9.0.3` (npm, `package.json`)
 - `lodash` `4.18.1` (npm, `package.json`)
 - `lorem-ipsum` `3.0.0` (npm, `package.json`)
-- `oxfmt` `0.80.0` (npm, `package.json`)
-- `oxlint` `1.95.0` (npm, `package.json`)
+- `oxfmt` `0.81.0` (npm, `package.json`)
+- `oxlint` `1.96.0` (npm, `package.json`)
 - `superbytes` `2.1.0` (npm, `package.json`)
 - `title-case` `4.3.2` (npm, `package.json`)
-- `tty-table` `7.2.2` (npm, `package.json`)
+- `tty-table` `7.2.3` (npm, `package.json`)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -121,18 +121,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_dcb5e711_a95c_40cb_8063_2e00cd452785["dcb5e711-a95c-40cb-8063-2e00cd452785"]:::atlasCategory
+        mod_36cef7e7_3857_4b4a_b9f5_a22965a3a886["36cef7e7-3857-4b4a-b9f5-a22965a3a886"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_build["test.yml#build"]:::atlasJob
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
     end
-    mod_dcb5e711_a95c_40cb_8063_2e00cd452785 -->|BUILT_BY| job_test_yml_build
-    mod_dcb5e711_a95c_40cb_8063_2e00cd452785 -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_36cef7e7_3857_4b4a_b9f5_a22965a3a886 -->|BUILT_BY| job_test_yml_build
+    mod_36cef7e7_3857_4b4a_b9f5_a22965a3a886 -->|BUILT_BY| job_test_yml_required_checks_pass
 ```
 
-- `dcb5e711-a95c-40cb-8063-2e00cd452785` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
-- `dcb5e711-a95c-40cb-8063-2e00cd452785` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `36cef7e7-3857-4b4a-b9f5-a22965a3a886` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
+- `36cef7e7-3857-4b4a-b9f5-a22965a3a886` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
 
 
 ## CI/CD Pipeline Topology

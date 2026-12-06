@@ -6,17 +6,17 @@ description: Arc42 and Pipeline report for nextcloud/twofactor_totp
 # Repository Architecture Analysis: nextcloud/twofactor_totp
 
 ## Metadata
-- **SHA**: `381256c289ed8764ec3bbefc1e6994779ed1e4d1`
+- **SHA**: `fe07dfa853c2ecbabbcd80f9b618aab14ec197ea`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 8.88
-- **avg_cyclomatic_complexity**: 6.12
+- **avg_cognitive_complexity**: 8.92
+- **avg_cyclomatic_complexity**: 6.13
 - **component_count**: 1
 - **dead_code_count**: 142
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 85.87
+- **duplication_pct**: 85.7
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 112
 - **fitness_passed**: False
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/twofactor_totp
 
 ## Context
 - **Repository**: `nextcloud/twofactor_totp`
-- **SHA**: `381256c289ed8764ec3bbefc1e6994779ed1e4d1`
+- **SHA**: `fe07dfa853c2ecbabbcd80f9b618aab14ec197ea`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -57,37 +57,45 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (41.95/100)
-- **Technical Debt Score**: 58.05
-- **Estimated Remediation Effort**: 103.69h
+- **Overall Grade**: `F` (35.73/100)
+- **Technical Debt Score**: 64.27
+- **Estimated Remediation Effort**: 113.21h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 17.52 | 0.20 | avg_cc=6.12, max_cc=421, duplication=85.87%, dead_code=142 |
-| Dependency Health | `A` | 99.63 | 0.15 | dependencies=1337, outdated=0, vulnerable=10, has_lockfile=True |
-| Maintainability | `F` | 45.36 | 0.15 | avg_cognitive=8.88, max_cognitive=812, fitness_violations=3, oversized_files=0 |
+| Code Quality | `F` | 17.48 | 0.20 | avg_cc=6.13, max_cc=421, duplication=85.70%, dead_code=142 |
+| Dependency Health | `A` | 99.63 | 0.15 | dependencies=1339, outdated=0, vulnerable=10, has_lockfile=True |
+| Maintainability | `F` | 45.24 | 0.15 | avg_cognitive=8.92, max_cognitive=812, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=18, operational_antipatterns=38, parallel_branches=True |
-| Security | `F` | 31.00 | 0.20 | vulnerabilities=7, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.87) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.7) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (812.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (421.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1337 | **Vulnerabilities**: 7 | **Secrets**: 0
+- **Dependencies Parsed**: 1339 | **Vulnerabilities**: 15 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `4.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7cfw-w2rf-f3jc`** `fast-xml-parser` `4.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `christian-riesen/base32` `1.6.1` (composer, `composer.json`)
@@ -120,7 +128,7 @@ graph TD;
 - `@playwright/test` `1.65.1` (npm, `package.json`)
 - `@vitejs/plugin-vue` `6.0.11` (npm, `package-lock.json`)
 - `@vitejs/plugin-vue` `6.0.11` (npm, `package.json`)
-- ... (+1307 more dependencies)
+- ... (+1309 more dependencies)
 
 
 ## CI/CD Pipeline Topology

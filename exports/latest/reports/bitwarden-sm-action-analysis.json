@@ -668,10 +668,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 73.85,
+    "overall_score": 73.83,
     "overall_grade": "C",
-    "technical_debt_score": 26.15,
-    "remediation_hours": 47.54,
+    "technical_debt_score": 26.17,
+    "remediation_hours": 49.54,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -685,7 +685,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=26, secrets=0, pipeline_security_findings=9"
+        "details": "vulnerabilities=28, secrets=0, pipeline_security_findings=9"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -703,10 +703,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.99,
+        "score": 97.86,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=374, outdated=0, vulnerable=15, has_lockfile=True"
+        "details": "dependencies=374, outdated=0, vulnerable=16, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1673,7 +1673,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0620"
+      ]
     },
     {
       "name": "curve25519-dalek-derive",
@@ -3673,6 +3675,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c38w-74pg-36hr",
         "RUSTSEC-2023-0071"
       ]
     },
@@ -5676,6 +5679,19 @@
       "line": 72
     },
     {
+      "id": "RUSTSEC-2026-0620",
+      "package": "curve25519-dalek",
+      "purl": "pkg:cargo/curve25519-dalek@5.0.0",
+      "installed_version": "5.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 73
+    },
+    {
       "id": "RUSTSEC-2026-0459",
       "package": "libsqlite3-sys",
       "purl": "pkg:cargo/libsqlite3-sys@0.37.0",
@@ -5765,6 +5781,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "Cargo.lock",
       "line": 209
+    },
+    {
+      "id": "GHSA-c38w-74pg-36hr",
+      "package": "rsa",
+      "purl": "pkg:cargo/rsa@0.10.0-rc.18",
+      "installed_version": "0.10.0-rc.18",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 226
     },
     {
       "id": "RUSTSEC-2023-0071",
@@ -5966,21 +5995,21 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "caca7388-0531-4e79-a6db-0f67348b253d",
+      "source": "d5e69d37-dfe0-42e6-921f-edc92b237cfe",
       "source_type": "code_module",
       "target": "build-test.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "caca7388-0531-4e79-a6db-0f67348b253d",
+      "source": "d5e69d37-dfe0-42e6-921f-edc92b237cfe",
       "source_type": "code_module",
       "target": "lint.yml#lint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "caca7388-0531-4e79-a6db-0f67348b253d",
+      "source": "d5e69d37-dfe0-42e6-921f-edc92b237cfe",
       "source_type": "code_module",
       "target": "version-bump.yml#bump_version",
       "target_type": "ci_job",

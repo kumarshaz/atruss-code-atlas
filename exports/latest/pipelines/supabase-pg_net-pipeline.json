@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "pg_net",
-  "sha": "3c1a963dce18b2962e336a6d4a72a08918561a4b",
-  "analyzed_at": "2026-11-29T16:13:09Z",
+  "sha": "c43d24d0b4208bd28ebee4d77b1064b4d6303a6a",
+  "analyzed_at": "2026-12-06T16:10:33Z",
   "workflows": [
     {
       "id": "main.yml",
@@ -28,13 +28,6 @@
           "needs": []
         },
         {
-          "id": "coverage",
-          "name": "coverage",
-          "runner": "ubuntu-latest",
-          "steps_count": 5,
-          "needs": []
-        },
-        {
           "id": "validate-sql-snapshot",
           "name": "validate-sql-snapshot",
           "runner": "macos-26",
@@ -50,7 +43,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 5,
+        "node_count": 4,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -66,28 +59,24 @@
       "blast_radius": {
         "betweenness_centrality": {
           "common-extension-workflows": 0.0,
-          "coverage": 0.0,
           "loadtest": 0.0,
           "style": 0.0,
           "validate-sql-snapshot": 0.0
         },
         "pagerank": {
-          "common-extension-workflows": 0.2,
-          "coverage": 0.2,
-          "loadtest": 0.2,
-          "style": 0.2,
-          "validate-sql-snapshot": 0.2
+          "common-extension-workflows": 0.25,
+          "loadtest": 0.25,
+          "style": 0.25,
+          "validate-sql-snapshot": 0.25
         },
         "downstream_impact": {
           "common-extension-workflows": [],
-          "coverage": [],
           "loadtest": [],
           "style": [],
           "validate-sql-snapshot": []
         },
         "critical_nodes": [
           "common-extension-workflows",
-          "coverage",
           "loadtest",
           "style",
           "validate-sql-snapshot"
@@ -103,18 +92,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/main.yml",
           "start_line": 18,
-          "end_line": 45,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/main.yml",
-          "start_line": 46,
-          "end_line": 72,
+          "end_line": 46,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -124,8 +102,8 @@
           "message": "Job 'validate-sql-snapshot' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/main.yml",
-          "start_line": 74,
-          "end_line": 94,
+          "start_line": 47,
+          "end_line": 67,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -135,8 +113,8 @@
           "message": "Job 'style' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/main.yml",
-          "start_line": 96,
-          "end_line": 116,
+          "start_line": 69,
+          "end_line": 89,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

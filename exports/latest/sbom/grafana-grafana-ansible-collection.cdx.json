@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:0c925270-0618-4167-9042-5337621bb145",
+  "serialNumber": "urn:uuid:707c4d7f-5234-4eec-a680-da59212d3458",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/grafana/grafana-ansible-collection@a7e5dceeec8faacf3f1e0263aaeb9c823e3c0555",
+      "bom-ref": "pkg:github/grafana/grafana-ansible-collection@e312340e870ad9384e6bc2d89022afcafd9a2fdd",
       "name": "grafana/grafana-ansible-collection",
-      "version": "a7e5dceeec8faacf3f1e0263aaeb9c823e3c0555"
+      "version": "e312340e870ad9384e6bc2d89022afcafd9a2fdd"
     }
   },
   "components": [
@@ -156,6 +156,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:pypi/ansible-core@2.22.0",
+      "name": "ansible-core",
+      "version": "2.22.0",
+      "purl": "pkg:pypi/ansible-core@2.22.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "roles/opentelemetry_collector/molecule/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:pypi/ansible-lint@6.13.1",
       "name": "ansible-lint",
       "version": "6.13.1",
@@ -178,6 +200,94 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:pypi/ansible@15.0.0",
+      "name": "ansible",
+      "version": "15.0.0",
+      "purl": "pkg:pypi/ansible@15.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "roles/opentelemetry_collector/molecule/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/docker@7.2.0",
+      "name": "docker",
+      "version": "7.2.0",
+      "purl": "pkg:pypi/docker@7.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "roles/opentelemetry_collector/molecule/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/molecule-plugins@26.11.0",
+      "name": "molecule-plugins",
+      "version": "26.11.0",
+      "purl": "pkg:pypi/molecule-plugins@26.11.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "roles/opentelemetry_collector/molecule/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/molecule@26.11.0",
+      "name": "molecule",
+      "version": "26.11.0",
+      "purl": "pkg:pypi/molecule@26.11.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "roles/opentelemetry_collector/molecule/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:pypi/pylint@2.16.2",
       "name": "pylint",
       "version": "2.16.2",
@@ -195,6 +305,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest-testinfra@10.2.2",
+      "name": "pytest-testinfra",
+      "version": "10.2.2",
+      "purl": "pkg:pypi/pytest-testinfra@10.2.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "roles/opentelemetry_collector/molecule/requirements.txt"
         }
       ]
     },
@@ -244,7 +376,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/grafana/grafana-ansible-collection@a7e5dceeec8faacf3f1e0263aaeb9c823e3c0555",
+      "ref": "pkg:github/grafana/grafana-ansible-collection@e312340e870ad9384e6bc2d89022afcafd9a2fdd",
       "dependsOn": [
         "pkg:npm/editorconfig-checker@5.0.1",
         "pkg:npm/markdownlint-cli2@0.6.0",
@@ -252,8 +384,14 @@
         "pkg:npm/textlint-rule-no-todo@2.0.1",
         "pkg:npm/textlint-rule-terminology@3.0.4",
         "pkg:npm/textlint@12.5.1",
+        "pkg:pypi/ansible-core@2.22.0",
         "pkg:pypi/ansible-lint@6.13.1",
+        "pkg:pypi/ansible@15.0.0",
+        "pkg:pypi/docker@7.2.0",
+        "pkg:pypi/molecule-plugins@26.11.0",
+        "pkg:pypi/molecule@26.11.0",
         "pkg:pypi/pylint@2.16.2",
+        "pkg:pypi/pytest-testinfra@10.2.2",
         "pkg:pypi/requests",
         "pkg:pypi/yamllint@1.35.1"
       ]
@@ -283,11 +421,35 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/ansible-core@2.22.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/ansible-lint@6.13.1",
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/ansible@15.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/docker@7.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/molecule-plugins@26.11.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/molecule@26.11.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/pylint@2.16.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest-testinfra@10.2.2",
       "dependsOn": []
     },
     {

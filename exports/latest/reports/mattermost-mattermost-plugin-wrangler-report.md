@@ -61,17 +61,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (69.26/100)
-- **Technical Debt Score**: 30.74
-- **Estimated Remediation Effort**: 375.08h
+- **Overall Grade**: `D` (69.22/100)
+- **Technical Debt Score**: 30.78
+- **Estimated Remediation Effort**: 387.09h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.74, max_cc=9, duplication=72.00%, dead_code=0 |
-| Dependency Health | `A` | 97.72 | 0.15 | dependencies=1076, outdated=0, vulnerable=49, has_lockfile=True |
+| Dependency Health | `A` | 97.49 | 0.15 | dependencies=1076, outdated=0, vulnerable=54, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.88, max_cognitive=11, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=3, operational_antipatterns=1, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=345, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=357, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -80,7 +80,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1076 | **Vulnerabilities**: 345 | **Secrets**: 0
+- **Dependencies Parsed**: 1076 | **Vulnerabilities**: 357 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -97,6 +97,8 @@ graph TD;
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3487-3j7c-7gwj`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34g8-9fpp-46ch`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3c9r-7f29-qp32`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g35-v53r-gpxc`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -121,8 +123,6 @@ graph TD;
 - **[MEDIUM] `GHSA-57cc-2pf4-mhmx`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.19.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5cgq-3rg8-m6cv`** `golang.org/x/crypto` `0.43.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5cv4-jp36-h3mw`** `golang.org/x/net` `0.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5gmf-x7hg-97wf`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20251014075701-833e0125320d` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/mattermost/mattermost/server/public` `0.2.1` (golang, `go.mod`)

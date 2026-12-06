@@ -1,37 +1,37 @@
 {
   "repository": "mattermost/mattermost-plugin-agents",
-  "sha": "650fab320e658d30771d19f256bda8b0a0b41e5a",
+  "sha": "4f3f60bfa25844b3e3a8fda7a5dc79eda85904a7",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 1334,
-    "loc": 369807,
-    "sloc": 298462,
-    "component_count": 446,
+    "files_analyzed": 1358,
+    "loc": 379203,
+    "sloc": 306436,
+    "component_count": 449,
     "avg_cyclomatic_complexity": 2.98,
-    "max_cyclomatic_complexity": 238,
+    "max_cyclomatic_complexity": 251,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.44,
-    "max_cognitive_complexity": 319,
-    "duplication_pct": 27.49,
+    "max_cognitive_complexity": 345,
+    "duplication_pct": 27.63,
     "dead_code_count": 2,
     "dead_code_symbols": [
       {
         "name": "Window",
         "file": "webapp/src/index.tsx",
-        "line": 426
+        "line": 442
       },
       {
         "name": "Window",
         "file": "webapp/src/types/mattermost-webapp/index.d.ts",
-        "line": 15
+        "line": 47
       }
     ],
     "file_complexities": [
       {
         "file": "webapp/src/components/llmbot_post/llmbot_post.tsx",
-        "loc": 1147,
-        "cyclomatic": 241,
-        "cognitive": 321
+        "loc": 1175,
+        "cyclomatic": 254,
+        "cognitive": 347
       },
       {
         "file": "webapp/src/components/agents/tabs/mcps_tab.tsx",
@@ -52,6 +52,12 @@
         "cognitive": 158
       },
       {
+        "file": "webapp/src/components/system_console/mcp_server_tool_row.tsx",
+        "loc": 510,
+        "cyclomatic": 102,
+        "cognitive": 123
+      },
+      {
         "file": "webapp/src/components/agents/agent_version_history_modal.tsx",
         "loc": 874,
         "cyclomatic": 91,
@@ -59,27 +65,21 @@
       },
       {
         "file": "webapp/src/client.tsx",
-        "loc": 1682,
-        "cyclomatic": 113,
-        "cognitive": 113
+        "loc": 1683,
+        "cyclomatic": 114,
+        "cognitive": 114
       },
       {
         "file": "webapp/src/components/llmbot_post/turn_content_utils.ts",
-        "loc": 469,
+        "loc": 473,
         "cyclomatic": 95,
-        "cognitive": 110
+        "cognitive": 109
       },
       {
         "file": "webapp/src/components/system_console/service.tsx",
-        "loc": 679,
-        "cyclomatic": 105,
-        "cognitive": 105
-      },
-      {
-        "file": "webapp/src/components/system_console/mcp_server_tool_row.tsx",
-        "loc": 457,
-        "cyclomatic": 84,
-        "cognitive": 103
+        "loc": 668,
+        "cyclomatic": 101,
+        "cognitive": 101
       },
       {
         "file": "webapp/src/components/agents/settings/agents_settings_page.tsx",
@@ -89,13 +89,13 @@
       },
       {
         "file": "webapp/src/components/system_console/mcp_tools_viewer.tsx",
-        "loc": 390,
-        "cyclomatic": 55,
-        "cognitive": 88
+        "loc": 407,
+        "cyclomatic": 57,
+        "cognitive": 91
       },
       {
         "file": "webapp/src/dictation/webrtc_transcriber.ts",
-        "loc": 537,
+        "loc": 545,
         "cyclomatic": 76,
         "cognitive": 83
       },
@@ -118,22 +118,28 @@
         "cognitive": 80
       },
       {
+        "file": "webapp/src/components/tutorial/tutorial_tour_tip.tsx",
+        "loc": 471,
+        "cyclomatic": 57,
+        "cognitive": 79
+      },
+      {
         "file": "webapp/src/components/system_console/bot.tsx",
         "loc": 571,
         "cyclomatic": 73,
         "cognitive": 76
       },
       {
+        "file": "webapp/src/components/agents/agent_threads_list.tsx",
+        "loc": 736,
+        "cyclomatic": 71,
+        "cognitive": 73
+      },
+      {
         "file": "webapp/src/components/tool_approval_set.tsx",
         "loc": 398,
         "cyclomatic": 52,
         "cognitive": 73
-      },
-      {
-        "file": "webapp/src/components/tutorial/tutorial_tour_tip.tsx",
-        "loc": 389,
-        "cyclomatic": 47,
-        "cognitive": 68
       },
       {
         "file": "webapp/src/components/question_card.tsx",
@@ -158,12 +164,6 @@
         "loc": 429,
         "cyclomatic": 50,
         "cognitive": 65
-      },
-      {
-        "file": "webapp/src/components/agents/agent_threads_list.tsx",
-        "loc": 674,
-        "cyclomatic": 62,
-        "cognitive": 64
       },
       {
         "file": "webapp/scripts/editor_contract/generate_snapshot.mjs",
@@ -410,6 +410,26 @@
         "confidence": 1.0
       },
       {
+        "source_file": "e2e/helpers/agent-dm-view.ts",
+        "target_symbol": "Page",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "e2e/helpers/agent-dm-view.ts",
+        "target_symbol": "agentView",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "e2e/helpers/agent-dm-view.ts",
+        "target_symbol": "expect",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "e2e/helpers/agent-dm-view.ts",
+        "target_symbol": "state",
+        "confidence": 0.8
+      },
+      {
         "source_file": "e2e/helpers/agent-page.ts",
         "target_symbol": "Locator",
         "confidence": 0.5
@@ -566,6 +586,11 @@
       },
       {
         "source_file": "e2e/helpers/aimock-citation-harness.ts",
+        "target_symbol": "fixtures",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "e2e/helpers/aimock-citation-harness.ts",
         "target_symbol": "login",
         "confidence": 0.8
       },
@@ -616,6 +641,11 @@
       },
       {
         "source_file": "e2e/helpers/aimock-container.ts",
+        "target_symbol": "fixtures",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "e2e/helpers/aimock-container.ts",
         "target_symbol": "fs",
         "confidence": 0.5
       },
@@ -648,39 +678,9 @@
         "source_file": "e2e/helpers/aimock-container.ts",
         "target_symbol": "stop",
         "confidence": 0.8
-      },
-      {
-        "source_file": "e2e/helpers/aimock-container.ts",
-        "target_symbol": "withDeadline",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "e2e/helpers/aimock-fixtures.ts",
-        "target_symbol": "Page",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "e2e/helpers/aimock-fixtures.ts",
-        "target_symbol": "request",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "e2e/helpers/aimock-fixtures.ts",
-        "target_symbol": "url",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "e2e/helpers/aimock-harness.ts",
-        "target_symbol": "AIMockContainer",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "e2e/helpers/aimock-harness.ts",
-        "target_symbol": "AIMockFixtureFile",
-        "confidence": 1.0
       }
     ],
-    "test_file_count": 665,
+    "test_file_count": 677,
     "framework": "Go Gin / Echo / Fiber",
     "fitness_passed": false,
     "fitness_violation_count": 5
@@ -3037,6 +3037,12 @@
       "line": 1
     },
     {
+      "name": "api_dictation_context_test",
+      "type": "module",
+      "file": "api/api_dictation_context_test.go",
+      "line": 1
+    },
+    {
       "name": "api_dictation_test",
       "type": "module",
       "file": "api/api_dictation_test.go",
@@ -3469,6 +3475,18 @@
       "line": 1
     },
     {
+      "name": "model_limits",
+      "type": "module",
+      "file": "bifrost/model_limits.go",
+      "line": 1
+    },
+    {
+      "name": "model_limits_test",
+      "type": "module",
+      "file": "bifrost/model_limits_test.go",
+      "line": 1
+    },
+    {
       "name": "models",
       "type": "module",
       "file": "bifrost/models.go",
@@ -3676,6 +3694,12 @@
       "name": "mentions_test",
       "type": "module",
       "file": "bots/mentions_test.go",
+      "line": 1
+    },
+    {
+      "name": "model_override_limits_test",
+      "type": "module",
+      "file": "bots/model_override_limits_test.go",
       "line": 1
     },
     {
@@ -4057,6 +4081,18 @@
       "line": 1
     },
     {
+      "name": "reconcile",
+      "type": "module",
+      "file": "conversation/reconcile.go",
+      "line": 1
+    },
+    {
+      "name": "reconcile_test",
+      "type": "module",
+      "file": "conversation/reconcile_test.go",
+      "line": 1
+    },
+    {
       "name": "service",
       "type": "module",
       "file": "conversation/service.go",
@@ -4138,42 +4174,6 @@
       "name": "ask_user_question_flow_test",
       "type": "module",
       "file": "conversations/ask_user_question_flow_test.go",
-      "line": 1
-    },
-    {
-      "name": "auto_reply",
-      "type": "module",
-      "file": "conversations/auto_reply.go",
-      "line": 1
-    },
-    {
-      "name": "auto_reply_ambient_test",
-      "type": "module",
-      "file": "conversations/auto_reply_ambient_test.go",
-      "line": 1
-    },
-    {
-      "name": "auto_reply_test",
-      "type": "module",
-      "file": "conversations/auto_reply_test.go",
-      "line": 1
-    },
-    {
-      "name": "bot_channel_tool_filter",
-      "type": "module",
-      "file": "conversations/bot_channel_tool_filter.go",
-      "line": 1
-    },
-    {
-      "name": "bot_channel_tool_filter_test",
-      "type": "module",
-      "file": "conversations/bot_channel_tool_filter_test.go",
-      "line": 1
-    },
-    {
-      "name": "channel_mention_test",
-      "type": "module",
-      "file": "conversations/channel_mention_test.go",
       "line": 1
     },
     {
@@ -4987,6 +4987,15 @@
       ]
     },
     {
+      "name": "QUIET_OPACITY",
+      "type": "UI_COMPONENT",
+      "file": "webapp/src/components/agents/agent_threads_list.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "ChatActionsDialogs"
+      ]
+    },
+    {
       "name": "MAX_RECENT_AGENTS",
       "type": "UI_COMPONENT",
       "file": "webapp/src/components/agents/find_agents_search.ts",
@@ -5006,6 +5015,23 @@
       "file": "webapp/src/components/agents/find_agents_search.ts",
       "ecosystem": "react_ts_js",
       "dependencies": []
+    },
+    {
+      "name": "AgentThreadsSection",
+      "type": "UI_COMPONENT",
+      "file": "webapp/src/components/agents/product_sidebar.tsx",
+      "ecosystem": "react_ts_js",
+      "dependencies": [
+        "AGENTS_ROUTE",
+        "AGENTS_SUBMENU_MAX_HEIGHT",
+        "ALL_AGENTS_PATH",
+        "ChatActionsDialogs",
+        "NEW_AGENT_PATH",
+        "PROMPTS_PATH",
+        "QUIET_OPACITY",
+        "SETTINGS_PATH",
+        "THREADS_PAGE_SIZE"
+      ]
     },
     {
       "name": "AGENTS_SUBMENU_MAX_HEIGHT",
@@ -5276,6 +5302,7 @@
         "FoldingText",
         "HNSW_DEFAULTS",
         "MAX_REVEAL_LAG_MS",
+        "MAX_TRACKED_POSTS",
         "MAX_WORD_HOLD_CHARS",
         "MIN_REVEAL_CHARS_PER_SECOND",
         "RECENCY_DEFAULTS",
@@ -5283,6 +5310,7 @@
         "REINDEX_INDEX_STRATEGY",
         "REVEAL_TICK_MS",
         "RoundView",
+        "STALE_GENERATING_MS",
         "THINKING_DELAY_MS",
         "THINKING_FADE_MS",
         "THINKING_MIN_VISIBLE_MS",
@@ -5311,6 +5339,7 @@
         "FoldingText",
         "HNSW_DEFAULTS",
         "MAX_REVEAL_LAG_MS",
+        "MAX_TRACKED_POSTS",
         "MAX_WORD_HOLD_CHARS",
         "MIN_REVEAL_CHARS_PER_SECOND",
         "RECENCY_DEFAULTS",
@@ -5318,6 +5347,7 @@
         "REINDEX_INDEX_STRATEGY",
         "REVEAL_TICK_MS",
         "RoundView",
+        "STALE_GENERATING_MS",
         "THINKING_DELAY_MS",
         "THINKING_FADE_MS",
         "THINKING_MIN_VISIBLE_MS",
@@ -6245,6 +6275,13 @@
       ]
     },
     {
+      "name": "PREFERENCE_CATEGORY_AGENT_SIDEBAR_EXPANDED",
+      "type": "UI_COMPONENT",
+      "file": "webapp/src/hooks/use_agent_sidebar_expanded.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "THREADS_REFRESH_DEBOUNCE_MS",
       "type": "UI_COMPONENT",
       "file": "webapp/src/hooks/use_agent_threads.ts",
@@ -6288,31 +6325,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 38.35,
+    "overall_score": 38.33,
     "overall_grade": "F",
-    "technical_debt_score": 61.65,
-    "remediation_hours": 119.91,
+    "technical_debt_score": 61.67,
+    "remediation_hours": 146.44,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 46.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.98, max_cc=238, duplication=27.49%, dead_code=2"
+        "details": "avg_cc=2.98, max_cc=251, duplication=27.63%, dead_code=2"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=14, secrets=11, pipeline_security_findings=13"
+        "details": "vulnerabilities=39, secrets=11, pipeline_security_findings=13"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 13.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.44, max_cognitive=319, fitness_violations=5, oversized_files=14"
+        "details": "avg_cognitive=2.44, max_cognitive=345, fitness_violations=5, oversized_files=15"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -6323,10 +6360,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.31,
+        "score": 99.2,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1678, outdated=0, vulnerable=23, has_lockfile=True"
+        "details": "dependencies=1678, outdated=0, vulnerable=27, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -7909,7 +7946,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "debug",
@@ -8417,7 +8458,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g"
       ]
     },
     {
@@ -8471,6 +8513,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -8837,6 +8880,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -16168,7 +16212,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g",
+        "GHSA-qxr8-q827-836c"
       ]
     },
     {
@@ -16719,9 +16765,9 @@
     },
     {
       "name": "@mattermost/compass-ui",
-      "version": "0.1.0-alpha.33",
+      "version": "0.1.0-alpha.36",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.33",
+      "purl": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.36",
       "manifest_file": "webapp/package-lock.json",
       "line": 3649,
       "is_direct": true,
@@ -19627,7 +19673,11 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "css-color-keywords",
@@ -21395,7 +21445,10 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g",
+        "GHSA-qxr8-q827-836c"
+      ]
     },
     {
       "name": "glob-parent",
@@ -21421,7 +21474,11 @@
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
+        "GHSA-cf2h-pxjq-68xw",
+        "GHSA-hqmv-qgp3-jx75"
+      ]
     },
     {
       "name": "globals",
@@ -23034,7 +23091,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g",
+        "GHSA-qxr8-q827-836c"
       ]
     },
     {
@@ -23530,7 +23589,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g",
+        "GHSA-qxr8-q827-836c"
       ]
     },
     {
@@ -24494,6 +24555,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -26484,7 +26546,9 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-6jpm-p5cq-9q44"
+      ]
     },
     {
       "name": "commander",
@@ -26550,7 +26614,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-3g3m-2fjr-6pw4"
+        "GHSA-3g3m-2fjr-6pw4",
+        "GHSA-c6wh-w8c3-cv3g"
       ]
     },
     {
@@ -26565,6 +26630,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -27320,7 +27386,9 @@
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr"
+      ]
     },
     {
       "name": "xml-name-validator",
@@ -28039,9 +28107,9 @@
     },
     {
       "name": "@mattermost/compass-ui",
-      "version": "0.1.0-alpha.33",
+      "version": "0.1.0-alpha.36",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.33",
+      "purl": "pkg:npm/%40mattermost/compass-ui@0.1.0-alpha.36",
       "manifest_file": "webapp/package.json",
       "line": 67,
       "is_direct": true,
@@ -28183,6 +28251,45 @@
   ],
   "vulnerabilities": [
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 1316
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 1316
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 1316
+    },
+    {
       "id": "GHSA-3g3m-2fjr-6pw4",
       "package": "glob",
       "purl": "pkg:npm/glob@10.5.0",
@@ -28196,6 +28303,32 @@
       "line": 1835
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@10.5.0",
+      "installed_version": "10.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 1835
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 1887
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.9",
@@ -28207,6 +28340,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "e2e/package-lock.json",
       "line": 1887
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "installed_version": "10.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 2183
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -28300,7 +28446,163 @@
       "line": 3068
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 3068
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 3068
+    },
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 6694
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 6694
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 6694
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@14.0.3",
+      "installed_version": "14.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8659
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "package": "glob",
+      "purl": "pkg:npm/glob@14.0.3",
+      "installed_version": "14.0.3",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8659
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@11.0.4",
+      "installed_version": "11.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8690
+    },
+    {
+      "id": "GHSA-cf2h-pxjq-68xw",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@11.0.4",
+      "installed_version": "11.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8690
+    },
+    {
+      "id": "GHSA-hqmv-qgp3-jx75",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@11.0.4",
+      "installed_version": "11.0.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8690
+    },
+    {
       "id": "GHSA-3g3m-2fjr-6pw4",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 10478
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 10478
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
       "package": "glob",
       "purl": "pkg:npm/glob@13.0.6",
       "installed_version": "13.0.6",
@@ -28326,6 +28628,45 @@
       "line": 11066
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 11066
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "package": "glob",
+      "purl": "pkg:npm/glob@13.0.6",
+      "installed_version": "13.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 11066
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "installed_version": "10.2.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 12033
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@10.2.6",
@@ -28337,6 +28678,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "webapp/package-lock.json",
       "line": 12033
+    },
+    {
+      "id": "GHSA-6jpm-p5cq-9q44",
+      "package": "terser",
+      "purl": "pkg:npm/terser@5.51.2",
+      "installed_version": "5.51.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 14140
     },
     {
       "id": "GHSA-3g3m-2fjr-6pw4",
@@ -28352,6 +28706,32 @@
       "line": 14198
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@10.5.0",
+      "installed_version": "10.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 14198
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 14220
+    },
+    {
       "id": "GHSA-g3hv-75wg-m249",
       "package": "minimatch",
       "purl": "pkg:npm/minimatch@9.0.9",
@@ -28363,6 +28743,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "webapp/package-lock.json",
       "line": 14220
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.22.1",
+      "installed_version": "8.22.1",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 15160
     }
   ],
   "secrets": [
@@ -28519,7 +28912,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (27.49) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (27.63) exceeds policy threshold (15.0).",
       "source_component": "webapp/src/components/llmbot_post/llmbot_post.tsx",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -28532,7 +28925,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (319.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (345.0) exceeds policy threshold (25.0).",
       "source_component": "webapp/src/components/llmbot_post/llmbot_post.tsx",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -28545,7 +28938,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (238.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (251.0) exceeds policy threshold (20.0).",
       "source_component": "webapp/src/components/llmbot_post/llmbot_post.tsx",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",

@@ -288,11 +288,11 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a75b878c_97d7_48bf_bf30_6c075273fb99["a75b878c-97d7-48bf-bf30-6c075273fb99"]:::atlasCategory
         mod_config_helm_crds["config/helm/crds"]:::atlasCategory
         mod_config_manager["config/manager"]:::atlasCategory
         mod_config_samples_harborcluster_minimal["config/samples/harborcluster-minimal"]:::atlasCategory
         mod_config_samples_harborcluster_standard["config/samples/harborcluster-standard"]:::atlasCategory
+        mod_e0722a21_836c_4858_ad4c_6c8c4f19d27f["e0722a21-836c-4858-ad4c-6c8c4f19d27f"]:::atlasCategory
         mod_manifests_cluster["manifests/cluster"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -324,14 +324,14 @@ flowchart LR
     job_tests_yml_go_tests -->|DEPLOYS_TO| env_kubernetes
     job_tests_yml_kubernetes_resources -->|DEPLOYS_TO| env_azure
     job_tests_yml_operator_kubernetes_resources -->|DEPLOYS_TO| env_azure
-    mod_a75b878c_97d7_48bf_bf30_6c075273fb99 -->|BUILT_BY| job_build_dev_yml_docker
-    mod_a75b878c_97d7_48bf_bf30_6c075273fb99 -->|BUILT_BY| job_release_yml_docker
-    mod_a75b878c_97d7_48bf_bf30_6c075273fb99 -->|PACKAGED_BY| art_Dockerfile
-    mod_a75b878c_97d7_48bf_bf30_6c075273fb99 -->|PACKAGED_BY| art_docker_compose_yml
     mod_config_helm_crds -->|DEPLOYED_BY| job_chart_tests_yml_chart_tests
     mod_config_manager -->|PACKAGED_BY| art_Dockerfile
     mod_config_samples_harborcluster_minimal -->|DEPLOYED_BY| job_chart_tests_yml_chart_tests
     mod_config_samples_harborcluster_standard -->|DEPLOYED_BY| job_chart_tests_yml_chart_tests
+    mod_e0722a21_836c_4858_ad4c_6c8c4f19d27f -->|BUILT_BY| job_build_dev_yml_docker
+    mod_e0722a21_836c_4858_ad4c_6c8c4f19d27f -->|BUILT_BY| job_release_yml_docker
+    mod_e0722a21_836c_4858_ad4c_6c8c4f19d27f -->|PACKAGED_BY| art_Dockerfile
+    mod_e0722a21_836c_4858_ad4c_6c8c4f19d27f -->|PACKAGED_BY| art_docker_compose_yml
     mod_manifests_cluster -->|DEPLOYED_BY| job_contour_tests_yml_harbor_contour
     mod_manifests_cluster -->|DEPLOYED_BY| job_harbor_e2e_tests_yml_harbor_tests
     art_Dockerfile -->|BUILT_BY| job_build_dev_yml_docker
@@ -348,14 +348,14 @@ flowchart LR
 - `tests.yml#go-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `tests.yml#kubernetes-resources` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `tests.yml#operator-kubernetes-resources` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
-- `a75b878c-97d7-48bf-bf30-6c075273fb99` (code_module) --[BUILT_BY]--> `build-dev.yml#docker` (ci_job)
-- `a75b878c-97d7-48bf-bf30-6c075273fb99` (code_module) --[BUILT_BY]--> `release.yml#docker` (ci_job)
-- `a75b878c-97d7-48bf-bf30-6c075273fb99` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `a75b878c-97d7-48bf-bf30-6c075273fb99` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `config/helm/crds` (code_module) --[DEPLOYED_BY]--> `chart-tests.yml#chart-tests` (ci_job)
 - `config/manager` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `config/samples/harborcluster-minimal` (code_module) --[DEPLOYED_BY]--> `chart-tests.yml#chart-tests` (ci_job)
 - `config/samples/harborcluster-standard` (code_module) --[DEPLOYED_BY]--> `chart-tests.yml#chart-tests` (ci_job)
+- `e0722a21-836c-4858-ad4c-6c8c4f19d27f` (code_module) --[BUILT_BY]--> `build-dev.yml#docker` (ci_job)
+- `e0722a21-836c-4858-ad4c-6c8c4f19d27f` (code_module) --[BUILT_BY]--> `release.yml#docker` (ci_job)
+- `e0722a21-836c-4858-ad4c-6c8c4f19d27f` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `e0722a21-836c-4858-ad4c-6c8c4f19d27f` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `manifests/cluster` (code_module) --[DEPLOYED_BY]--> `contour-tests.yml#harbor-contour` (ci_job)
 - `manifests/cluster` (code_module) --[DEPLOYED_BY]--> `harbor-e2e-tests.yml#harbor-tests` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `build-dev.yml#docker` (ci_job)

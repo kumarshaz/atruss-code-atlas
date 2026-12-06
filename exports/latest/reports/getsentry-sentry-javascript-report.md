@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-javascript
 # Repository Architecture Analysis: getsentry/sentry-javascript
 
 ## Metadata
-- **SHA**: `6dab20ba06e19250fce0767508604a1cb7658409`
+- **SHA**: `19438b83295ffeeb07e2e660e3d4e18dc6a02b38`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 1.02
 - **avg_cyclomatic_complexity**: 1.87
-- **component_count**: 1380
+- **component_count**: 1389
 - **dead_code_count**: 64
 - **dead_code_symbols**: 50 entry(ies)
 - **duplication_pct**: 92.76
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 9591
+- **files_analyzed**: 9795
 - **fitness_passed**: False
 - **fitness_violation_count**: 12
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 788036
+- **loc**: 802985
 - **max_cognitive_complexity**: 55
 - **max_cyclomatic_complexity**: 31
-- **sloc**: 597301
-- **test_file_count**: 2321
+- **sloc**: 609239
+- **test_file_count**: 2393
 
 # Architecture: getsentry/sentry-javascript
 
 ## Context
 - **Repository**: `getsentry/sentry-javascript`
-- **SHA**: `6dab20ba06e19250fce0767508604a1cb7658409`
+- **SHA**: `19438b83295ffeeb07e2e660e3d4e18dc6a02b38`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,30 +49,30 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/sentry-javascript (1380 components)"]):::atlasRoot
-    subgraph sg_dir_0_dev_packages["dev-packages (1202)"]
+    repo_root(["getsentry/sentry-javascript (1389 components)"]):::atlasRoot
+    subgraph sg_dir_0_dev_packages["dev-packages (1208)"]
       direction TB
-      dir_0_dev_packages["dev-packages (1202)"]:::atlasCategory
-      sub_0_0_e2e_tests["e2e-tests (844)"]:::atlasWorkflow
+      dir_0_dev_packages["dev-packages (1208)"]:::atlasCategory
+      sub_0_0_e2e_tests["e2e-tests (849)"]:::atlasWorkflow
       dir_0_dev_packages --> sub_0_0_e2e_tests
       sub_0_1_node_integration_tests["node-integration-tests (306)"]:::atlasWorkflow
       dir_0_dev_packages --> sub_0_1_node_integration_tests
       sub_0_2_bundler_plugin_integration_tests["bundler-plugin-integration-tests (28)"]:::atlasWorkflow
       dir_0_dev_packages --> sub_0_2_bundler_plugin_integration_tests
-      sub_0_more["+12 more submodules (24)"]:::atlasMore
+      sub_0_more["+13 more submodules (25)"]:::atlasMore
       dir_0_dev_packages --> sub_0_more
     end
     repo_root --> dir_0_dev_packages
-    subgraph sg_dir_1_packages["packages (177)"]
+    subgraph sg_dir_1_packages["packages (180)"]
       direction TB
-      dir_1_packages["packages (177)"]:::atlasCategory
+      dir_1_packages["packages (180)"]:::atlasCategory
       sub_1_0_bundler_plugins["bundler-plugins (40)"]:::atlasWorkflow
       dir_1_packages --> sub_1_0_bundler_plugins
       sub_1_1_hono["hono (22)"]:::atlasWorkflow
       dir_1_packages --> sub_1_1_hono
       sub_1_2_server_utils["server-utils (12)"]:::atlasWorkflow
       dir_1_packages --> sub_1_2_server_utils
-      sub_1_more["+46 more submodules (103)"]:::atlasMore
+      sub_1_more["+47 more submodules (106)"]:::atlasMore
       dir_1_packages --> sub_1_more
     end
     repo_root --> dir_1_packages
@@ -83,22 +83,21 @@ graph TD;
     sub_0_0_e2e_tests -.->|"46 deps"| sub_1_more
     sub_1_more -.->|"44 deps"| sub_0_0_e2e_tests
     sub_1_more -.->|"40 deps"| sub_0_1_node_integration_tests
-    sub_1_2_server_utils -.->|"23 deps"| sub_0_0_e2e_tests
+    sub_1_2_server_utils -.->|"24 deps"| sub_0_0_e2e_tests
     sub_1_0_bundler_plugins -.->|"18 deps"| sub_0_1_node_integration_tests
-    sub_1_2_server_utils -.->|"11 deps"| sub_1_more
+    sub_1_2_server_utils -.->|"18 deps"| sub_1_more
+    sub_1_more -.->|"10 deps"| sub_1_0_bundler_plugins
+    sub_1_2_server_utils -.->|"9 deps"| sub_0_1_node_integration_tests
     sub_0_0_e2e_tests -.->|"8 deps"| sub_0_2_bundler_plugin_integration_tests
     sub_1_0_bundler_plugins -.->|"8 deps"| sub_0_more
-    sub_1_more -.->|"8 deps"| sub_1_0_bundler_plugins
-    sub_1_more -.->|"8 deps"| sub_1_2_server_utils
-    linkStyle 22 stroke:#ba1a1a,stroke-width:2px,stroke-dasharray: 5 5
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 1380 across 3 module group(s):
+Showing top 60 representative components out of 1389 across 3 module group(s):
 
-- **Module `dev-packages`** (1202 components — API_ROUTE: 551, UI_COMPONENT: 413, MODULE: 210)
-- **Module `packages`** (177 components — UI_COMPONENT: 65, MODULE: 55, SERVICE: 32)
+- **Module `dev-packages`** (1208 components — API_ROUTE: 552, UI_COMPONENT: 414, MODULE: 214)
+- **Module `packages`** (180 components — UI_COMPONENT: 66, MODULE: 57, SERVICE: 32)
 - **Module `(root)`** (1 components — MODULE: 1)
 
 - **GET_api_sessions_:id** (`packages/nuxt/test/server/tracingChannels.test.ts`): API_ROUTE (deps: GET_api_anchor, GET_api_error, GET_assets_*path, GET_bounce, GET_check, GET_done (+19 more))
@@ -122,6 +121,7 @@ Showing top 60 representative components out of 1380 across 3 module group(s):
 - **NodeClient** (`packages/core/src/client.ts`): SERVICE (deps: APP_NAME, DEFAULT_IGNORED_ELEMENTS, DEFAULT_SERVER_EXTERNAL_PACKAGES, DbIoredis, Dialog, GET_test-normalized-request (+6 more))
 - **ServerRuntimeClient** (`packages/core/src/server-runtime-client.ts`): SERVICE (deps: BedrockClient, BrowserClient, BunClient, CDPClient, Client, ClientErrorPage (+6 more))
 - **TestClient** (`packages/core/test/mocks/client.ts`): SERVICE (deps: BedrockClient, BrowserClient, BunClient, CDPClient, Client, ClientErrorPage (+6 more))
+- **TestClient** (`packages/server-utils/test/tracing-channel.test.ts`): SERVICE (deps: BedrockClient, BrowserClient, BunClient, CDPClient, Client, ClientErrorPage (+6 more))
 - **Dialog** (`packages/feedback/src/modal/components/Dialog.tsx`): UI_COMPONENT (deps: APP_NAME, DEFAULT_IGNORED_ELEMENTS, DEFAULT_SERVER_EXTERNAL_PACKAGES, DialogHeader, Form, KNOWN_INCOMPATIBLE_PLUGINS (+5 more))
 - **FeedbackPage** (`dev-packages/e2e-tests/test-applications/nextjs-16/app/feedback/page.tsx`): UI_COMPONENT (deps: AttachToFeedbackButton, CrashReportButton, CreateFeedbackFormButton, FeedbackButton, MyFeedbackForm, ThemeSwitcher (+3 more))
 - **GET_error_:cause** (`dev-packages/e2e-tests/test-applications/hono-4-legacy/src/routes.ts`): API_ROUTE (deps: API_api_endpoint-behind-faulty-middleware, API_api_endpoint-behind-middleware, ErrorMiddlewarePage, GET_replace-error, MultiMiddlewarePage, Route (+2 more))
@@ -160,21 +160,20 @@ Showing top 60 representative components out of 1380 across 3 module group(s):
 - **POST_test-main-inline_post** (`dev-packages/e2e-tests/test-applications/hono-5/src/routes.ts`): API_ROUTE (deps: API_api_endpoint-behind-faulty-middleware, API_api_endpoint-behind-middleware, ErrorMiddlewarePage, GET_replace-error, MultiMiddlewarePage, Route (+2 more))
 - **ScreenshotEditorFactory** (`packages/feedback/src/screenshot/components/ScreenshotEditor.tsx`): UI_COMPONENT (deps: APP_NAME, DEFAULT_IGNORED_ELEMENTS, DEFAULT_SERVER_EXTERNAL_PACKAGES, IconCloseFactory, KNOWN_INCOMPATIBLE_PLUGINS, RELEASE (+2 more))
 - **Route** (`dev-packages/e2e-tests/test-applications/tanstackstart-react-static/app/routes/api.test-middleware.ts`): UI_COMPONENT (deps: API_api_endpoint-behind-faulty-middleware, API_api_endpoint-behind-middleware, ErrorMiddlewarePage, GET_replace-error, MultiMiddlewarePage, SENTRY_INTERNAL (+1 more))
-- **Route** (`dev-packages/e2e-tests/test-applications/tanstackstart-react-static/app/routes/test-middleware.tsx`): UI_COMPONENT (deps: API_api_endpoint-behind-faulty-middleware, API_api_endpoint-behind-middleware, ErrorMiddlewarePage, GET_replace-error, MultiMiddlewarePage, SENTRY_INTERNAL (+1 more))
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `F` (27.60/100)
 - **Technical Debt Score**: 72.40
-- **Estimated Remediation Effort**: 2162.15h
+- **Estimated Remediation Effort**: 2237.65h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 31.00 | 0.20 | avg_cc=1.87, max_cc=31, duplication=92.76%, dead_code=64 |
-| Dependency Health | `C` | 72.67 | 0.15 | dependencies=2932, outdated=0, vulnerable=723, has_lockfile=False |
+| Dependency Health | `C` | 72.64 | 0.15 | dependencies=2950, outdated=0, vulnerable=729, has_lockfile=False |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.02, max_cognitive=55, fitness_violations=12, oversized_files=2 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=28, operational_antipatterns=37, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1949, secrets=0, pipeline_security_findings=67 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2018, secrets=0, pipeline_security_findings=71 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -199,7 +198,7 @@ Showing top 60 representative components out of 1380 across 3 module group(s):
 - **@sentry-internal/bundler-plugin-integration-tests** (`dev-packages/bundler-plugin-integration-tests`, react_ts_js, pnpm) -> internal deps: `@sentry/bundler-plugins`
 - **@sentry-internal/bundler-tests** (`dev-packages/bundler-tests`, react_ts_js, pnpm) -> internal deps: `@sentry/astro, @sentry/browser, @sentry/bun, @sentry/cloudflare, @sentry/deno, @sentry/nextjs, @sentry/nitro, @sentry/node, @sentry/nuxt, @sentry/react-router, @sentry/remix, @sentry/solid, @sentry/solidstart, @sentry/sveltekit, @sentry/tanstackstart-react, @sentry/vercel-edge`
 - **@sentry-internal/clear-cache-gh-action** (`dev-packages/clear-cache-gh-action`, react_ts_js, pnpm)
-- **@sentry-internal/cloudflare-integration-tests** (`dev-packages/cloudflare-integration-tests`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/test-utils, @sentry/cloudflare, @sentry/core, @sentry/hono`
+- **@sentry-internal/cloudflare-integration-tests** (`dev-packages/cloudflare-integration-tests`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/test-utils, @sentry/cloudflare, @sentry/core, @sentry/hono, @sentry/mcp`
 - **@sentry-internal/deno-integration-tests** (`dev-packages/deno-integration-tests`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/node-integration-tests, @sentry/core, @sentry/deno`
 - **@sentry-internal/e2e-tests** (`dev-packages/e2e-tests`, react_ts_js, pnpm)
 - **@sentry-internal/external-contributor-gh-action** (`dev-packages/external-contributor-gh-action`, react_ts_js, pnpm)
@@ -207,6 +206,7 @@ Showing top 60 representative components out of 1380 across 3 module group(s):
 - **@sentry-internal/optional-e2e-gh-action** (`dev-packages/optional-e2e-gh-action`, react_ts_js, pnpm)
 - **@sentry-internal/rollup-utils** (`dev-packages/rollup-utils`, react_ts_js, pnpm)
 - **@sentry-internal/size-limit-gh-action** (`dev-packages/size-limit-gh-action`, react_ts_js, pnpm)
+- **@sentry-internal/size-limit-rolldown** (`dev-packages/size-limit-rolldown`, react_ts_js, pnpm)
 - **@sentry-internal/test-utils** (`dev-packages/test-utils`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/core`
 - **@sentry/angular** (`packages/angular`, react_ts_js, pnpm) -> internal deps: `@sentry/browser, @sentry/core`
 - **@sentry/astro** (`packages/astro`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/browser, @sentry/bun, @sentry/bundler-plugins, @sentry/cloudflare, @sentry/core, @sentry/deno, @sentry/node, @sentry/server-runtime-injection, @sentry/server-utils`
@@ -215,7 +215,7 @@ Showing top 60 representative components out of 1380 across 3 module group(s):
 - **@sentry/browser-utils** (`packages/browser-utils`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/core`
 - **@sentry/bun** (`packages/bun`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/bundler-plugins, @sentry/core, @sentry/node, @sentry/server-runtime-injection, @sentry/server-utils`
 - **@sentry/bundler-plugins** (`packages/bundler-plugins`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry-internal/test-utils, @sentry/core`
-- **@sentry/cloudflare** (`packages/cloudflare`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/core, @sentry/opentelemetry, @sentry/server-utils`
+- **@sentry/cloudflare** (`packages/cloudflare`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/bundler-plugins, @sentry/core, @sentry/opentelemetry, @sentry/server-utils`
 - **@sentry/core** (`packages/core`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils`
 - **@sentry/deno** (`packages/deno`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/core, @sentry/server-runtime-injection, @sentry/server-utils`
 - **@sentry/effect** (`packages/effect`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/browser, @sentry/core, @sentry/node`
@@ -226,17 +226,16 @@ Showing top 60 representative components out of 1380 across 3 module group(s):
 - **@sentry/eslint-plugin-sdk** (`packages/eslint-plugin-sdk`, react_ts_js, pnpm)
 - **@sentry/feedback** (`packages/feedback`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/core`
 - **@sentry/gatsby** (`packages/gatsby`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/bundler-plugins, @sentry/core, @sentry/react`
-- **@sentry/google-cloud-serverless** (`packages/google-cloud-serverless`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/core, @sentry/node, @sentry/server-runtime-injection, @sentry/server-utils`
+- **@sentry/google-cloud-serverless** (`packages/google-cloud-serverless`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/core, @sentry/node, @sentry/server-runtime-injection`
 - **@sentry/hono** (`packages/hono`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/bun, @sentry/cloudflare, @sentry/core, @sentry/deno, @sentry/node, @sentry/server-utils`
 - **@sentry-internal/integration-shims** (`packages/integration-shims`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/core`
+- **@sentry/mcp** (`packages/mcp`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/core`
 - **@sentry/nestjs** (`packages/nestjs`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/core, @sentry/node, @sentry/server-utils`
 - **@sentry/nextjs** (`packages/nextjs`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/browser-utils, @sentry/bun, @sentry/bundler-plugins, @sentry/cloudflare, @sentry/core, @sentry/deno, @sentry/node, @sentry/opentelemetry, @sentry/react, @sentry/server-runtime-injection, @sentry/server-utils, @sentry/vercel-edge`
-- **@sentry/nitro** (`packages/nitro`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/bundler-plugins, @sentry/core, @sentry/node, @sentry/server-runtime-injection, @sentry/server-utils`
-- **@sentry/node** (`packages/node`, react_ts_js, pnpm) -> internal deps: `@sentry-internal/rollup-utils, @sentry/bundler-plugins, @sentry/core, @sentry/opentelemetry, @sentry/server-runtime-injection, @sentry/server-utils`
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2932 | **Vulnerabilities**: 1949 | **Secrets**: 0
+- **Dependencies Parsed**: 2950 | **Vulnerabilities**: 2018 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.26.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -248,6 +247,9 @@ Showing top 60 representative components out of 1380 across 3 module group(s):
 - **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `15.5.24` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-247c-9743-5963`** `fastify` `5.7.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-25v4-hrwm-qj9f`** `mongoose` `9.10.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-25v4-hrwm-qj9f`** `mongoose` `9.10.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-25v4-hrwm-qj9f`** `mongoose` `6.13.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-267c-6grr-h53f`** `next` `16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26hh-7cqf-hhc6`** `next` `16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-26pp-8wgv-hjvm`** `hono` `4.7.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -276,9 +278,6 @@ Showing top 60 representative components out of 1380 across 3 module group(s):
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `5.0.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `6.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `4.16.19` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2rmr-xw8m-22q9`** `@sentry/nextjs` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2rmr-xw8m-22q9`** `@sentry/nextjs` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2rmr-xw8m-22q9`** `@sentry/nextjs` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@actions/artifact` `6.2.1` (npm, `dev-packages/size-limit-gh-action/package.json`)
@@ -311,7 +310,7 @@ Showing top 60 representative components out of 1380 across 3 module group(s):
 - `@angular/common` `17.1.0` (npm, `dev-packages/e2e-tests/test-applications/angular-17/package.json`)
 - `@angular/common` `18.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-18/package.json`)
 - `@angular/common` `19.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-19/package.json`)
-- ... (+2902 more dependencies)
+- ... (+2920 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -475,7 +474,9 @@ flowchart LR
         job_build_yml_job_deno_integration_tests["build.yml#job_deno_integration_tests"]:::atlasJob
         job_build_yml_job_deno_unit_tests["build.yml#job_deno_unit_tests"]:::atlasJob
         job_build_yml_job_node_integration_tests["build.yml#job_node_integration_tests"]:::atlasJob
+        job_build_yml_job_optional_bundler_plugin_integration_tests["build.yml#job_optional_bundler_plugin_integration_tests"]:::atlasJob
         job_build_yml_job_optional_cloudflare_integration_tests["build.yml#job_optional_cloudflare_integration_tests"]:::atlasJob
+        job_build_yml_job_optional_node_integration_tests["build.yml#job_optional_node_integration_tests"]:::atlasJob
         job_build_yml_job_sql_server_integration_tests["build.yml#job_sql_server_integration_tests"]:::atlasJob
         job_canary_yml_job_bun_integration_tests["canary.yml#job_bun_integration_tests"]:::atlasJob
         job_canary_yml_job_e2e_prepare["canary.yml#job_e2e_prepare"]:::atlasJob
@@ -497,6 +498,7 @@ flowchart LR
     mod_dev_packages_bun_integration_tests -->|BUILT_BY| job_build_yml_job_bun_integration_tests
     mod_dev_packages_bun_integration_tests -->|BUILT_BY| job_canary_yml_job_bun_integration_tests
     mod_dev_packages_bundler_plugin_integration_tests -->|BUILT_BY| job_build_yml_job_bundler_plugin_integration_tests
+    mod_dev_packages_bundler_plugin_integration_tests -->|BUILT_BY| job_build_yml_job_optional_bundler_plugin_integration_tests
     mod_dev_packages_cloudflare_integration_tests -->|BUILT_BY| job_build_yml_job_cloudflare_integration_tests
     mod_dev_packages_cloudflare_integration_tests -->|BUILT_BY| job_build_yml_job_optional_cloudflare_integration_tests
     mod_dev_packages_deno_integration_tests -->|BUILT_BY| job_build_yml_job_deno_integration_tests
@@ -666,6 +668,7 @@ flowchart LR
     mod_dev_packages_e2e_tests_test_applications_tanstackstart_react -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_tanstackstart_react_docker_compose_yml
     mod_dev_packages_e2e_tests_test_applications_tanstackstart_react_static -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_tanstackstart_react_static_docker_compose_yml
     mod_dev_packages_node_integration_tests -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    mod_dev_packages_node_integration_tests -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     mod_dev_packages_node_integration_tests -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     mod_dev_packages_node_integration_tests_suites_tracing_amqplib -->|PACKAGED_BY| art_dev_packages_node_integration_tests_suites_tracing_amqplib_docker_compose_yml
     mod_dev_packages_node_integration_tests_suites_tracing_bullmq -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_nestjs_bullmq_docker_compose_yml
@@ -2211,46 +2214,67 @@ flowchart LR
     art_dev_packages_e2e_tests_test_applications_tanstackstart_react_docker_compose_yml -->|BUILT_BY| job_canary_yml_job_e2e_prepare
     art_dev_packages_e2e_tests_test_applications_tanstackstart_react_docker_compose_yml -->|BUILT_BY| job_ci_planning_yml_plan_ci
     art_dev_packages_node_integration_tests_suites_tracing_amqplib_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_amqplib_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_amqplib_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_bullmq_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_bullmq_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_bullmq_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_clickhouse_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_clickhouse_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_clickhouse_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_ioredis_dc_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_ioredis_dc_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_ioredis_dc_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_kafkajs_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_kafkajs_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_kafkajs_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_knex_mysql2_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_knex_mysql2_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_knex_mysql2_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_knex_pg_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_knex_pg_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_knex_pg_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_mysql2_tracing_channel_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_mysql2_tracing_channel_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_mysql2_tracing_channel_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_mysql2_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_mysql2_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_mysql2_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_neon_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_neon_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_neon_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_postgres_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_postgres_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_postgres_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_postgresjs_tracing_channel_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_postgresjs_tracing_channel_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_postgresjs_tracing_channel_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_postgresjs_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_postgresjs_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_postgresjs_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v5_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v5_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v5_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v6_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v6_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v6_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v7_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v7_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v7_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v8_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v8_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_prisma_orm_v8_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_redis_cache_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_redis_cache_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_redis_cache_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_redis_dc_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_redis_dc_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_redis_dc_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_redis_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_redis_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_redis_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_tedious_docker_compose_yml -->|BUILT_BY| job_build_yml_job_node_integration_tests
+    art_dev_packages_node_integration_tests_suites_tracing_tedious_docker_compose_yml -->|BUILT_BY| job_build_yml_job_optional_node_integration_tests
     art_dev_packages_node_integration_tests_suites_tracing_tedious_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
 ```
 
@@ -2264,6 +2288,7 @@ flowchart LR
 - `dev-packages/bun-integration-tests` (code_module) --[BUILT_BY]--> `build.yml#job_bun_integration_tests` (ci_job)
 - `dev-packages/bun-integration-tests` (code_module) --[BUILT_BY]--> `canary.yml#job_bun_integration_tests` (ci_job)
 - `dev-packages/bundler-plugin-integration-tests` (code_module) --[BUILT_BY]--> `build.yml#job_bundler_plugin_integration_tests` (ci_job)
+- `dev-packages/bundler-plugin-integration-tests` (code_module) --[BUILT_BY]--> `build.yml#job_optional_bundler_plugin_integration_tests` (ci_job)
 - `dev-packages/cloudflare-integration-tests` (code_module) --[BUILT_BY]--> `build.yml#job_cloudflare_integration_tests` (ci_job)
 - `dev-packages/cloudflare-integration-tests` (code_module) --[BUILT_BY]--> `build.yml#job_optional_cloudflare_integration_tests` (ci_job)
 - `dev-packages/deno-integration-tests` (code_module) --[BUILT_BY]--> `build.yml#job_deno_integration_tests` (ci_job)
@@ -2293,7 +2318,6 @@ flowchart LR
 - `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/tanstackstart-react-static/docker-compose.yml` (container)
 - `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/tanstackstart-react/docker-compose.yml` (container)
 - `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/clickhouse/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/knex/mysql2/docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
@@ -2333,9 +2357,9 @@ graph TD;
     end
     pipeline_root --> wf_18_Automation__Label_external_PRs
   end
-  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (8 workflows · 41 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (8 workflows · 44 jobs)"]
     direction TB
-    subgraph sg_wf_4_CI__Build___Test["CI: Build & Test (30 jobs)"]
+    subgraph sg_wf_4_CI__Build___Test["CI: Build & Test (33 jobs)"]
       direction TB
       wf_4_CI__Build___Test(["Trigger: CI: Build & Test"]):::atlasWorkflow
       job_4_job_plan_ci["job_plan_ci"]:::atlasJob

@@ -1,11 +1,11 @@
 {
   "repository": "getsentry/symbolicator",
-  "sha": "0a25efb3182ca946befeaaff8a35edd0f21a3633",
+  "sha": "5fe02aa13122f9b07721872a536834e93005df78",
   "ecosystem": "Rust",
   "metrics": {
     "files_analyzed": 154,
-    "loc": 42766,
-    "sloc": 31072,
+    "loc": 43123,
+    "sloc": 31316,
     "component_count": 154,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -1756,7 +1756,7 @@
             },
             {
               "name": "Prepare release",
-              "uses": "getsentry/craft@b2a6fa4904f37b46f34b82330e0f3bf02a40f681",
+              "uses": "getsentry/craft@8a44f9201773f8c162ba046c9ac1b068de2a5386",
               "env": {
                 "GITHUB_TOKEN": "${{ steps.token.outputs.token }}"
               },
@@ -3211,10 +3211,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 59.67,
+    "overall_score": 59.68,
     "overall_grade": "F",
-    "technical_debt_score": 40.33,
-    "remediation_hours": 383.58,
+    "technical_debt_score": 40.32,
+    "remediation_hours": 382.58,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3228,7 +3228,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=303, secrets=3, pipeline_security_findings=31"
+        "details": "vulnerabilities=302, secrets=3, pipeline_security_findings=31"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3246,10 +3246,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 94.49,
+        "score": 94.55,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=917, outdated=0, vulnerable=101, has_lockfile=True"
+        "details": "dependencies=917, outdated=0, vulnerable=100, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -9107,9 +9107,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "RUSTSEC-2026-0249"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "socket2",
@@ -15740,19 +15738,6 @@
       "line": 390
     },
     {
-      "id": "RUSTSEC-2026-0249",
-      "package": "smartstring",
-      "purl": "pkg:cargo/smartstring@1.0.1",
-      "installed_version": "1.0.1",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "Cargo.lock",
-      "line": 448
-    },
-    {
       "id": "RUSTSEC-2026-0386",
       "package": "tokio",
       "purl": "pkg:cargo/tokio@1.53.1",
@@ -19548,14 +19533,14 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "bf991f54-355d-4de3-a2c2-e58b993dd874",
+      "source": "crates/symbolicator",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "crates/symbolicator",
+      "source": "ef42d1f5-b30b-4cb4-82b4-25096bf01c37",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

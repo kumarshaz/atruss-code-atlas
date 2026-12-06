@@ -1,6 +1,6 @@
 {
   "repository": "plausible/website",
-  "sha": "7467b19d589067f318d7ef8a823c92c466474f2f",
+  "sha": "112c7058fade6c28d87c931eac76a0a6b7906034",
   "ecosystem": "Ruby",
   "metrics": {
     "files_analyzed": 1,
@@ -199,10 +199,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 68.56,
+    "overall_score": 68.49,
     "overall_grade": "D",
-    "technical_debt_score": 31.44,
-    "remediation_hours": 69.36,
+    "technical_debt_score": 31.51,
+    "remediation_hours": 71.38,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -216,7 +216,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=60, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=62, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -234,10 +234,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 95.73,
+        "score": 95.26,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=211, outdated=0, vulnerable=18, has_lockfile=True"
+        "details": "dependencies=211, outdated=0, vulnerable=20, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1301,7 +1301,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ]
     },
     {
       "name": "glob-parent",
@@ -2356,7 +2358,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-c6wh-w8c3-cv3g"
+      ]
     },
     {
       "name": "postcss",
@@ -3346,6 +3350,19 @@
       "line": 284
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@7.1.6",
+      "installed_version": "7.1.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 727
+    },
+    {
       "id": "GHSA-2883-xcg3-v3hh",
       "package": "js-yaml",
       "purl": "pkg:npm/js-yaml@3.14.1",
@@ -3762,6 +3779,19 @@
       "line": 1442
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "purl": "pkg:npm/glob@7.2.0",
+      "installed_version": "7.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1483
+    },
+    {
       "id": "GHSA-6g55-p6wh-862q",
       "package": "postcss",
       "purl": "pkg:npm/postcss@8.4.12",
@@ -3864,28 +3894,28 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "f97ebb53-c15f-431e-a173-b6b90ec495f7",
+      "source": "ec6d52aa-5f2b-4601-ad27-97594a553c40",
       "source_type": "code_module",
       "target": "jekyll.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "f97ebb53-c15f-431e-a173-b6b90ec495f7",
+      "source": "ec6d52aa-5f2b-4601-ad27-97594a553c40",
       "source_type": "code_module",
       "target": "jekyll.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "f97ebb53-c15f-431e-a173-b6b90ec495f7",
+      "source": "ec6d52aa-5f2b-4601-ad27-97594a553c40",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "f97ebb53-c15f-431e-a173-b6b90ec495f7",
+      "source": "ec6d52aa-5f2b-4601-ad27-97594a553c40",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

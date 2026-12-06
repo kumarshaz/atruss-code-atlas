@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-laravel
 # Repository Architecture Analysis: getsentry/sentry-laravel
 
 ## Metadata
-- **SHA**: `a12f638826a4d09131b63d15ac6bc8e08b29b724`
+- **SHA**: `81f479083a1e46d9884f1ed35e011f13164de9b6`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for getsentry/sentry-laravel
 - **fitness_violation_count**: 0
 - **framework**: Laravel
 - **import_edges**: 0 entry(ies)
-- **loc**: 19306
+- **loc**: 19323
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 13438
+- **sloc**: 13439
 - **test_file_count**: 66
 
 # Architecture: getsentry/sentry-laravel
 
 ## Context
 - **Repository**: `getsentry/sentry-laravel`
-- **SHA**: `a12f638826a4d09131b63d15ac6bc8e08b29b724`
+- **SHA**: `81f479083a1e46d9884f1ed35e011f13164de9b6`
 - **Ecosystem**: PHP
 - **Framework**: Laravel
 
@@ -157,52 +157,62 @@ Showing top 60 representative components out of 141 across 5 module group(s):
 
 - **Overall Grade**: `D` (68.66/100)
 - **Technical Debt Score**: 31.34
-- **Estimated Remediation Effort**: 42.34h
+- **Estimated Remediation Effort**: 64.33h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `B` | 84.38 | 0.15 | dependencies=16, outdated=0, vulnerable=5, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `C` | 70.00 | 0.15 | workflows=3, operational_antipatterns=6, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=30, secrets=0, pipeline_security_findings=0 |
+| Pipeline Health | `C` | 70.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=52, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 16 | **Vulnerabilities**: 30 | **Secrets**: 0
+- **Dependencies Parsed**: 16 | **Vulnerabilities**: 52 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-25mq-v84q-4j7r`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4mg9-vhxq-vm7j`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-559m-v249-7qw2`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-5vg9-5847-vvmq`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-5xc4-gpwg-p8wq`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-63hm-g96r-2m2q`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-66hf-2p6w-jqfw`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-6pxv-c29g-cc5h`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-6rv8-qj5v-p8ch`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-78fx-h6xr-vch4`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-8h64-cpq2-9h2g`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-94pj-82f3-465w`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9966-43cq-4mpr`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-c25c-x5r7-2v5m`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-cgwv-q695-mj8g`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-ch34-gjmh-c4hp`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-cq3g-fj94-c8p3`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-crmm-hgp2-wgrp`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-cvfq-f547-rv2g`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-cwmx-hcrq-mhc3`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cwxw-98qj-8qjx`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f283-ghqc-fg79`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f2wf-25xc-69c9`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f3cx-396f-7jqp`** `livewire/livewire` `2.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-f3ph-5p6j-34xr`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-f7vp-7xgx-4w4r`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f9x3-7vq9-cph6`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-g446-98w2-8p5w`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-gv7v-rgg6-548h`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-gvpq-g4gw-8p4x`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-h2hg-mfj4-rg7q`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-h84h-g58v-xg2h`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-h95v-h523-3mw8`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hmj2-jgmw-v4m4`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-hv67-wfqj-w9xv`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-hxc4-wvjf-r59p`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-jh5r-qr3c-85q8`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-pfg4-p438-p874`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-q559-8m2m-g699`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qm5c-m76r-2hfr`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
-- **[MEDIUM] `GHSA-v5mv-p594-2x33`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `8.5` (fixed: `none`, REACHABLE_FROM_CI)
-- **[MEDIUM] `GHSA-w248-ffj2-4v5q`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-w68r-5p45-5rqp`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
-- **[MEDIUM] `GHSA-wjfc-pgfp-pv9c`** `nyholm/psr7` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-wm3w-8rrp-j577`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-wpwq-4j6v-78m3`** `guzzlehttp/guzzle` `7.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-x7p5-p2c9-phvg`** `laravel/framework` `6.0` (fixed: `none`, REACHABLE_FROM_CI)
 
 ### Inventory Sample
 - `illuminate/support` `6.0` (composer, `composer.json`)
@@ -232,27 +242,30 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6d2aef75_bcd4_46c4_abf8_eb83ad1d92af["6d2aef75-bcd4-46c4-abf8-eb83ad1d92af"]:::atlasCategory
+        mod_2ef6f936_adf9_4717_a0f9_c93c6541ae4d["2ef6f936-adf9-4717-a0f9-c93c6541ae4d"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yaml_phpunit["ci.yaml#phpunit"]:::atlasJob
         job_ci_yaml_phpunit_legacy["ci.yaml#phpunit-legacy"]:::atlasJob
         job_cs_yaml_php_cs_fixer["cs.yaml#php-cs-fixer"]:::atlasJob
         job_cs_yaml_phpstan["cs.yaml#phpstan"]:::atlasJob
+        job_pr_classifiers_yml_classify["pr-classifiers.yml#classify"]:::atlasJob
         job_publish_release_yaml_release["publish-release.yaml#release"]:::atlasJob
     end
-    mod_6d2aef75_bcd4_46c4_abf8_eb83ad1d92af -->|BUILT_BY| job_ci_yaml_phpunit
-    mod_6d2aef75_bcd4_46c4_abf8_eb83ad1d92af -->|BUILT_BY| job_ci_yaml_phpunit_legacy
-    mod_6d2aef75_bcd4_46c4_abf8_eb83ad1d92af -->|BUILT_BY| job_cs_yaml_php_cs_fixer
-    mod_6d2aef75_bcd4_46c4_abf8_eb83ad1d92af -->|BUILT_BY| job_cs_yaml_phpstan
-    mod_6d2aef75_bcd4_46c4_abf8_eb83ad1d92af -->|DEPLOYED_BY| job_publish_release_yaml_release
+    mod_2ef6f936_adf9_4717_a0f9_c93c6541ae4d -->|BUILT_BY| job_ci_yaml_phpunit
+    mod_2ef6f936_adf9_4717_a0f9_c93c6541ae4d -->|BUILT_BY| job_ci_yaml_phpunit_legacy
+    mod_2ef6f936_adf9_4717_a0f9_c93c6541ae4d -->|BUILT_BY| job_cs_yaml_php_cs_fixer
+    mod_2ef6f936_adf9_4717_a0f9_c93c6541ae4d -->|BUILT_BY| job_cs_yaml_phpstan
+    mod_2ef6f936_adf9_4717_a0f9_c93c6541ae4d -->|BUILT_BY| job_pr_classifiers_yml_classify
+    mod_2ef6f936_adf9_4717_a0f9_c93c6541ae4d -->|DEPLOYED_BY| job_publish_release_yaml_release
 ```
 
-- `6d2aef75-bcd4-46c4-abf8-eb83ad1d92af` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit` (ci_job)
-- `6d2aef75-bcd4-46c4-abf8-eb83ad1d92af` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit-legacy` (ci_job)
-- `6d2aef75-bcd4-46c4-abf8-eb83ad1d92af` (code_module) --[BUILT_BY]--> `cs.yaml#php-cs-fixer` (ci_job)
-- `6d2aef75-bcd4-46c4-abf8-eb83ad1d92af` (code_module) --[BUILT_BY]--> `cs.yaml#phpstan` (ci_job)
-- `6d2aef75-bcd4-46c4-abf8-eb83ad1d92af` (code_module) --[DEPLOYED_BY]--> `publish-release.yaml#release` (ci_job)
+- `2ef6f936-adf9-4717-a0f9-c93c6541ae4d` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit` (ci_job)
+- `2ef6f936-adf9-4717-a0f9-c93c6541ae4d` (code_module) --[BUILT_BY]--> `ci.yaml#phpunit-legacy` (ci_job)
+- `2ef6f936-adf9-4717-a0f9-c93c6541ae4d` (code_module) --[BUILT_BY]--> `cs.yaml#php-cs-fixer` (ci_job)
+- `2ef6f936-adf9-4717-a0f9-c93c6541ae4d` (code_module) --[BUILT_BY]--> `cs.yaml#phpstan` (ci_job)
+- `2ef6f936-adf9-4717-a0f9-c93c6541ae4d` (code_module) --[BUILT_BY]--> `pr-classifiers.yml#classify` (ci_job)
+- `2ef6f936-adf9-4717-a0f9-c93c6541ae4d` (code_module) --[DEPLOYED_BY]--> `publish-release.yaml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology
@@ -267,22 +280,43 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["getsentry/sentry-laravel"]):::atlasRoot
-  subgraph CI_0["CI"]
+  pipeline_root(["getsentry/sentry-laravel (4 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (3 workflows · 5 jobs)"]
     direction TB
-    0_phpunit["phpunit"]:::atlasJob
-    0_phpunit_legacy["phpunit-legacy"]:::atlasJob
+    subgraph sg_wf_0_CI["CI (2 jobs)"]
+      direction TB
+      wf_0_CI(["Trigger: CI"]):::atlasWorkflow
+      job_0_phpunit["phpunit"]:::atlasJob
+      job_0_phpunit_legacy["phpunit-legacy"]:::atlasJob
+      wf_0_CI --> job_0_phpunit
+      wf_0_CI --> job_0_phpunit_legacy
+    end
+    pipeline_root --> wf_0_CI
+    subgraph sg_wf_1_Code_style_and_static_analysis["Code style and static analysis (2 jobs)"]
+      direction TB
+      wf_1_Code_style_and_static_analysis(["Trigger: Code style and static analysis"]):::atlasWorkflow
+      job_1_php_cs_fixer["php-cs-fixer"]:::atlasJob
+      job_1_phpstan["phpstan"]:::atlasJob
+      wf_1_Code_style_and_static_analysis --> job_1_php_cs_fixer
+      wf_1_Code_style_and_static_analysis --> job_1_phpstan
+    end
+    pipeline_root --> wf_1_Code_style_and_static_analysis
+    subgraph sg_wf_2_PR_classifiers["PR classifiers (1 jobs)"]
+      direction TB
+      wf_2_PR_classifiers(["Trigger: PR classifiers"]):::atlasWorkflow
+      job_2_classify["classify"]:::atlasJob
+      wf_2_PR_classifiers --> job_2_classify
+    end
+    pipeline_root --> wf_2_PR_classifiers
   end
-  pipeline_root --> 0_phpunit
-  subgraph Code_style_and_static_analysis_1["Code style and static analysis"]
+  subgraph sg_grp_1_Release___Deploy["Release & Deploy (1 workflows · 1 jobs)"]
     direction TB
-    1_php_cs_fixer["php-cs-fixer"]:::atlasJob
-    1_phpstan["phpstan"]:::atlasJob
+    subgraph sg_wf_3_Prepare_Release["Prepare Release (1 jobs)"]
+      direction TB
+      wf_3_Prepare_Release(["Trigger: Prepare Release"]):::atlasWorkflow
+      job_3_release["release"]:::atlasJob
+      wf_3_Prepare_Release --> job_3_release
+    end
+    pipeline_root --> wf_3_Prepare_Release
   end
-  pipeline_root --> 1_php_cs_fixer
-  subgraph Prepare_Release_2["Prepare Release"]
-    direction TB
-    2_release["release"]:::atlasJob
-  end
-  pipeline_root --> 2_release
 ```

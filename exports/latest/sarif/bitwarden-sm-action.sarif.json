@@ -64,6 +64,22 @@
               }
             },
             {
+              "id": "GHSA-c38w-74pg-36hr",
+              "name": "VULNERABILITY_GHSA-c38w-74pg-36hr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-c38w-74pg-36hr affecting rsa."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-c8m5-c952-6cm4",
               "name": "VULNERABILITY_GHSA-c8m5-c952-6cm4",
               "shortDescription": {
@@ -420,6 +436,22 @@
               "name": "VULNERABILITY_RUSTSEC-2026-0592",
               "shortDescription": {
                 "text": "Known vulnerability RUSTSEC-2026-0592 affecting url."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0620",
+              "name": "VULNERABILITY_RUSTSEC-2026-0620",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0620 affecting curve25519-dalek."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -864,6 +896,32 @@
           }
         },
         {
+          "ruleId": "RUSTSEC-2026-0620",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0620] curve25519-dalek 5.0.0: Vulnerable package curve25519-dalek"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 73,
+                  "endLine": 73
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "bitwarden/sm-action"
+          }
+        },
+        {
           "ruleId": "RUSTSEC-2026-0459",
           "level": "warning",
           "message": {
@@ -1035,6 +1093,32 @@
                 "region": {
                   "startLine": 209,
                   "endLine": 209
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "bitwarden/sm-action"
+          }
+        },
+        {
+          "ruleId": "GHSA-c38w-74pg-36hr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-c38w-74pg-36hr] rsa 0.10.0-rc.18: Vulnerable package rsa"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 226,
+                  "endLine": 226
                 }
               }
             }

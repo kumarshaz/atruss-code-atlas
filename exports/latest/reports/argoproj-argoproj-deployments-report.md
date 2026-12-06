@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argoproj-deployments
 # Repository Architecture Analysis: argoproj/argoproj-deployments
 
 ## Metadata
-- **SHA**: `2316fe2a8847902d39d239bc4df6d9c9be16820e`
+- **SHA**: `bdb8ee69c84f5a5fa633cdf9b84e38021e669d6e`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for argoproj/argoproj-deployments
 
 ## Context
 - **Repository**: `argoproj/argoproj-deployments`
-- **SHA**: `2316fe2a8847902d39d239bc4df6d9c9be16820e`
+- **SHA**: `bdb8ee69c84f5a5fa633cdf9b84e38021e669d6e`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 

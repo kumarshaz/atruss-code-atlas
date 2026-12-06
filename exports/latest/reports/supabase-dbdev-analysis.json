@@ -2331,7 +2331,7 @@
     "overall_score": 45.58,
     "overall_grade": "F",
     "technical_debt_score": 54.42,
-    "remediation_hours": 167.94,
+    "remediation_hours": 173.94,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2345,7 +2345,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=106, secrets=2, pipeline_security_findings=1"
+        "details": "vulnerabilities=112, secrets=2, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2363,10 +2363,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.04,
+        "score": 98.0,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1326, outdated=0, vulnerable=52, has_lockfile=True"
+        "details": "dependencies=1326, outdated=0, vulnerable=53, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4937,6 +4937,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c38w-74pg-36hr",
         "RUSTSEC-2023-0071"
       ]
     },
@@ -13480,7 +13481,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-ghv9-86vm-4v8m",
+        "GHSA-m6qr-m48x-3xhh",
+        "GHSA-w3gc-668g-rf8f"
+      ]
     },
     {
       "name": "css-tree",
@@ -16949,6 +16954,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-c859-jr93-m5j4",
         "GHSA-g3hv-75wg-m249"
       ]
     },
@@ -19668,6 +19674,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-37g9-w4hg-h9qr",
         "GHSA-58qx-3vcg-4xpx",
         "GHSA-96hv-2xvq-fx4p"
       ]
@@ -19976,6 +19983,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "cli/Cargo.lock",
       "line": 179
+    },
+    {
+      "id": "GHSA-c38w-74pg-36hr",
+      "package": "rsa",
+      "purl": "pkg:cargo/rsa@0.9.10",
+      "installed_version": "0.9.10",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "cli/Cargo.lock",
+      "line": 195
     },
     {
       "id": "RUSTSEC-2023-0071",
@@ -20732,6 +20752,45 @@
       "line": 2194
     },
     {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2298
+    },
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2298
+    },
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "installed_version": "7.0.6",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 2298
+    },
+    {
       "id": "GHSA-g7r4-m6w7-qqqr",
       "package": "esbuild",
       "purl": "pkg:npm/esbuild@0.27.7",
@@ -20821,6 +20880,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "website/pnpm-lock.yaml",
       "line": 3064
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "purl": "pkg:npm/minimatch@9.0.9",
+      "installed_version": "9.0.9",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 3355
     },
     {
       "id": "GHSA-g3hv-75wg-m249",
@@ -21094,6 +21166,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "website/pnpm-lock.yaml",
       "line": 4163
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "package": "ws",
+      "purl": "pkg:npm/ws@8.19.0",
+      "installed_version": "8.19.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "website/pnpm-lock.yaml",
+      "line": 4294
     },
     {
       "id": "GHSA-58qx-3vcg-4xpx",

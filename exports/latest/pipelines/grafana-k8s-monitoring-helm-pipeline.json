@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "k8s-monitoring-helm",
-  "sha": "57cd9cb2e0f68f6bdc274bc06adbcf3f338e9f30",
-  "analyzed_at": "2026-11-29T16:13:09Z",
+  "sha": "eabd3d4482bda6530654dba675f9206aca92331a",
+  "analyzed_at": "2026-12-06T16:10:33Z",
   "workflows": [
     {
       "id": "integration-test.yml",
@@ -388,7 +388,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
           "start_line": 65,
-          "end_line": 256,
+          "end_line": 257,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -398,8 +398,8 @@
           "message": "Potential hardcoded credential in job 'run-tests' step env 'VAULT_REPO_SECRET_NAME'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 216,
-          "end_line": 216,
+          "start_line": 217,
+          "end_line": 217,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -409,8 +409,8 @@
           "message": "Potential hardcoded credential in job 'run-tests' step env 'VAULT_REPO_SECRET_NAME'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 231,
-          "end_line": 231,
+          "start_line": 232,
+          "end_line": 232,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -432,7 +432,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
           "start_line": 65,
-          "end_line": 256,
+          "end_line": 257,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -453,8 +453,8 @@
           "message": "Job 'run-tests' step 12 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
-          "start_line": 172,
-          "end_line": 172,
+          "start_line": 174,
+          "end_line": 174,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         },
         {

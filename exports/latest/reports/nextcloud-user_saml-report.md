@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/user_saml
 # Repository Architecture Analysis: nextcloud/user_saml
 
 ## Metadata
-- **SHA**: `32c92ac79a60f51671376c5e32eb5b11cbeb6c29`
+- **SHA**: `de50026b4e895fc8d36704a1ab86c99024173ee5`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 93
+- **component_count**: 96
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 93
+- **files_analyzed**: 96
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 12301
+- **loc**: 12570
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 8592
-- **test_file_count**: 38
+- **sloc**: 8787
+- **test_file_count**: 39
 
 # Architecture: nextcloud/user_saml
 
 ## Context
 - **Repository**: `nextcloud/user_saml`
-- **SHA**: `32c92ac79a60f51671376c5e32eb5b11cbeb6c29`
+- **SHA**: `de50026b4e895fc8d36704a1ab86c99024173ee5`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,24 +49,24 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/user_saml (93 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (54)"]
+    repo_root(["nextcloud/user_saml (96 components)"]):::atlasRoot
+    subgraph sg_dir_0_lib["lib (56)"]
       direction TB
-      dir_0_lib["lib (54)"]:::atlasCategory
+      dir_0_lib["lib (56)"]:::atlasCategory
       sub_0_0_Command["Command (9)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0_Command
       sub_0_1_Migration["Migration (8)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_Migration
       sub_0_2__module_root_["(module root) (7)"]:::atlasWorkflow
       dir_0_lib --> sub_0_2__module_root_
-      sub_0_more["+14 more submodules (30)"]:::atlasMore
+      sub_0_more["+15 more submodules (32)"]:::atlasMore
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (30)"]
+    subgraph sg_dir_1_tests["tests (31)"]
       direction TB
-      dir_1_tests["tests (30)"]:::atlasCategory
-      sub_1_0_unit["unit (18)"]:::atlasWorkflow
+      dir_1_tests["tests (31)"]:::atlasCategory
+      sub_1_0_unit["unit (19)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_unit
       sub_1_1_stubs["stubs (11)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_stubs
@@ -84,10 +84,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 93 across 5 module group(s):
+Showing top 60 representative components out of 96 across 5 module group(s):
 
-- **Module `lib`** (54 components — module: 54)
-- **Module `tests`** (30 components — module: 30)
+- **Module `lib`** (56 components — module: 56)
+- **Module `tests`** (31 components — module: 31)
 - **Module `templates`** (6 components — module: 6)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `appinfo`** (1 components — module: 1)
@@ -99,6 +99,7 @@ Showing top 60 representative components out of 93 across 5 module group(s):
 - **AlternativeLoginProvider** (`lib/AlternativeLogin/AlternativeLoginProvider.php`): module
 - **Application** (`lib/AppInfo/Application.php`): module
 - **ApplicationTest** (`tests/unit/AppInfo/ApplicationTest.php`): module
+- **AuditLogger** (`lib/AuditLog/AuditLogger.php`): module
 - **CleanSessionData** (`lib/Jobs/CleanSessionData.php`): module
 - **CleanupRemovedConfig** (`lib/Migration/CleanupRemovedConfig.php`): module
 - **ConfigCreate** (`lib/Command/ConfigCreate.php`): module
@@ -132,6 +133,7 @@ Showing top 60 representative components out of 93 across 5 module group(s):
 - **OnlyLoggedInMiddleware** (`lib/Middleware/OnlyLoggedInMiddleware.php`): module
 - **OnlyLoggedInMiddlewareTest** (`tests/unit/Middleware/OnlyLoggedInMiddlewareTest.php`): module
 - **OnlyUnauthenticatedUsers** (`lib/Attributes/OnlyUnauthenticatedUsers.php`): module
+- **Operation** (`lib/AuditLog/Operation.php`): module
 - **ProviderListingService** (`lib/Service/ProviderListingService.php`): module
 - **ProviderListingServiceTest** (`tests/unit/Service/ProviderListingServiceTest.php`): module
 - **RememberLocalGroupsForPotentialMigrations** (`lib/Migration/RememberLocalGroupsForPotentialMigrations.php`): module
@@ -150,40 +152,41 @@ Showing top 60 representative components out of 93 across 5 module group(s):
 - **SystemReportSection** (`lib/Support/SystemReportSection.php`): module
 - **SystemReportSectionTest** (`tests/unit/Support/SystemReportSectionTest.php`): module
 - **TXmlHelper** (`lib/Helper/TXmlHelper.php`): module
-- **TimezoneController** (`lib/Controller/TimezoneController.php`): module
-- **TransferGroupMembers** (`lib/Migration/TransferGroupMembers.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.41/100)
-- **Technical Debt Score**: 39.59
-- **Estimated Remediation Effort**: 78.40h
+- **Overall Grade**: `D` (60.42/100)
+- **Technical Debt Score**: 39.58
+- **Estimated Remediation Effort**: 81.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.39 | 0.15 | dependencies=906, outdated=0, vulnerable=11, has_lockfile=True |
+| Dependency Health | `A` | 99.50 | 0.15 | dependencies=908, outdated=0, vulnerable=9, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=43, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=11, secrets=9, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=14, secrets=9, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 906 | **Vulnerabilities**: 11 | **Secrets**: 9
+- **Dependencies Parsed**: 908 | **Vulnerabilities**: 14 | **Secrets**: 9
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2x45-7fc3-mxwq`** `firebase/php-jwt` `7.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `5.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-477h-4r7f-fvrx`** `pbkdf2` `3.1.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5j8p-438x-rgg5`** `onelogin/php-saml` `4.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mrwp-f3q8-3g9p`** `follow-redirects` `1.16.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-qm7q-q8h9-jg8q`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/integration/features/Shibboleth.feature:13` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -227,7 +230,7 @@ Showing top 60 representative components out of 93 across 5 module group(s):
 - `@vue/tsconfig` `0.8.1` (npm, `package.json`)
 - `ts-node` `10.9.2` (npm, `package-lock.json`)
 - `ts-node` `10.9.2` (npm, `package.json`)
-- ... (+876 more dependencies)
+- ... (+878 more dependencies)
 
 
 ## CI/CD Pipeline Topology

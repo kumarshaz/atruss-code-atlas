@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/helm-charts
 # Repository Architecture Analysis: bitwarden/helm-charts
 
 ## Metadata
-- **SHA**: `9140e03fdde101f42c080ff70ee05731e5247e98`
+- **SHA**: `767a7ffae522243f609551d55330f6a2ce7d1185`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for bitwarden/helm-charts
 
 ## Context
 - **Repository**: `bitwarden/helm-charts`
-- **SHA**: `9140e03fdde101f42c080ff70ee05731e5247e98`
+- **SHA**: `767a7ffae522243f609551d55330f6a2ce7d1185`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -157,7 +157,7 @@ Showing top 60 representative components out of 65 across 2 module group(s):
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=27, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=12, operational_antipatterns=27, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=17 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -245,8 +245,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["bitwarden/helm-charts (13 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (8 workflows · 14 jobs)"]
+  pipeline_root(["bitwarden/helm-charts (12 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (7 workflows · 12 jobs)"]
     direction TB
     subgraph sg_wf_2__test["_test (2 jobs)"]
       direction TB
@@ -278,6 +278,13 @@ graph TD;
       wf_5_Enforce_PR_labels --> job_5_enforce_version_label
     end
     pipeline_root --> wf_5_Enforce_PR_labels
+    subgraph sg_wf_6_Respond["Respond (1 jobs)"]
+      direction TB
+      wf_6_Respond(["Trigger: Respond"]):::atlasWorkflow
+      job_6_respond["respond"]:::atlasJob
+      wf_6_Respond --> job_6_respond
+    end
+    pipeline_root --> wf_6_Respond
     subgraph sg_wf_7_Code_Review["Code Review (1 jobs)"]
       direction TB
       wf_7_Code_Review(["Trigger: Code Review"]):::atlasWorkflow
@@ -285,15 +292,6 @@ graph TD;
       wf_7_Code_Review --> job_7_review
     end
     pipeline_root --> wf_7_Code_Review
-    subgraph sg_wf_10_Test_Helm_Charts__Fork_PR_["Test Helm Charts (Fork PR) (2 jobs)"]
-      direction TB
-      wf_10_Test_Helm_Charts__Fork_PR_(["Trigger: Test Helm Charts (Fork PR)"]):::atlasWorkflow
-      job_10_check_run["check-run"]:::atlasJob
-      job_10_run_sm_operator_workflow["run-sm-operator-workflow"]:::atlasJob
-      wf_10_Test_Helm_Charts__Fork_PR_ --> job_10_check_run
-      job_10_check_run --> job_10_run_sm_operator_workflow
-    end
-    pipeline_root --> wf_10_Test_Helm_Charts__Fork_PR_
   end
   subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (4 workflows · 11 jobs)"]
     direction TB
@@ -319,16 +317,21 @@ graph TD;
       wf_9_SM_Operator --> job_9_test_sm_operator_kind
     end
     pipeline_root --> wf_9_SM_Operator
-    wf_11_Update_Versions___Self_Host["Update Versions - Self Host (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_11_Update_Versions___Self_Host
-    wf_12_Update_Versions___SM_Operator["Update Versions - SM Operator (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_12_Update_Versions___SM_Operator
+    subgraph sg_wf_10_Update_Versions___Self_Host["Update Versions - Self Host (1 jobs)"]
+      direction TB
+      wf_10_Update_Versions___Self_Host(["Trigger: Update Versions - Self Host"]):::atlasWorkflow
+      job_10_update_versions["update-versions"]:::atlasJob
+      wf_10_Update_Versions___Self_Host --> job_10_update_versions
+    end
+    pipeline_root --> wf_10_Update_Versions___Self_Host
+    wf_11_Update_Versions___SM_Operator["Update Versions - SM Operator (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_11_Update_Versions___SM_Operator
   end
   subgraph sg_grp_2_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
     wf_3__version_bump["_version-bump (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_3__version_bump
   end
-  wf_more["+3 more workflows"]:::atlasMore
+  wf_more["+2 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

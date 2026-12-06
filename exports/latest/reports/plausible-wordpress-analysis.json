@@ -1,12 +1,12 @@
 {
   "repository": "plausible/wordpress",
-  "sha": "f8e1d553c86a5a85b6206b88898ba352d884d954",
+  "sha": "1cffe40b780e9e0304b8c96d902bf01fa94b0476",
   "ecosystem": "PHP",
   "metrics": {
-    "files_analyzed": 228,
-    "loc": 60362,
-    "sloc": 28973,
-    "component_count": 228,
+    "files_analyzed": 231,
+    "loc": 61419,
+    "sloc": 29580,
+    "component_count": 231,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 24,
+    "test_file_count": 27,
     "framework": "PHP Composer",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -36,7 +36,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v2"
+              "uses": "actions/checkout@v4"
             },
             {
               "name": "Install composer dependencies",
@@ -61,16 +61,11 @@
             },
             {
               "name": "Upload release asset",
-              "uses": "actions/upload-release-asset@v1",
               "env": {
-                "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+                "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+                "TAG": "${{ github.event.release.tag_name }}"
               },
-              "with": {
-                "upload_url": "${{ github.event.release.upload_url }}",
-                "asset_path": "${{github.workspace}}/plausible-analytics.zip",
-                "asset_name": "plausible-analytics.zip",
-                "asset_content_type": "application/zip"
-              }
+              "run": "gh release upload \"$TAG\" \"$GITHUB_WORKSPACE/plausible-analytics.zip\" --repo \"$GITHUB_REPOSITORY\""
             }
           ]
         }
@@ -94,7 +89,6 @@
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[HIGH] UNPINNED_ACTION: Job 'build' step 2 uses unpinned action 'php-actions/composer@v2'. Pin to a 40-character commit SHA.",
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -105,8 +99,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/prerelease.yml",
-          "start_line": 25,
-          "end_line": 28,
+          "start_line": 29,
+          "end_line": 32,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -116,20 +110,9 @@
           "message": "Job 'build' step 2 uses unpinned action 'php-actions/composer@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/prerelease.yml",
-          "start_line": 16,
-          "end_line": 16,
+          "start_line": 20,
+          "end_line": 20,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/prerelease.yml",
-          "start_line": 3,
-          "end_line": 5,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -138,7 +121,7 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/prerelease.yml",
-          "start_line": 8,
+          "start_line": 12,
           "end_line": 44,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
@@ -405,7 +388,7 @@
           "steps": [
             {
               "name": "Checkout code",
-              "uses": "actions/checkout@v2"
+              "uses": "actions/checkout@v4"
             },
             {
               "name": "Install composer dependencies",
@@ -439,16 +422,11 @@
             },
             {
               "name": "Upload release asset",
-              "uses": "actions/upload-release-asset@v1",
               "env": {
-                "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+                "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+                "TAG": "${{ github.event.release.tag_name }}"
               },
-              "with": {
-                "upload_url": "${{ github.event.release.upload_url }}",
-                "asset_path": "${{github.workspace}}/plausible-analytics.zip",
-                "asset_name": "plausible-analytics.zip",
-                "asset_content_type": "application/zip"
-              }
+              "run": "gh release upload \"$TAG\" \"$GITHUB_WORKSPACE/plausible-analytics.zip\" --repo \"$GITHUB_REPOSITORY\""
             }
           ]
         }
@@ -474,7 +452,6 @@
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[HIGH] UNPINNED_ACTION: Job 'tag' step 2 uses unpinned action 'php-actions/composer@v2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'tag' step 5 uses unpinned action '10up/action-wordpress-plugin-deploy@stable'. Pin to a 40-character commit SHA.",
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'tag' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -485,7 +462,7 @@
           "message": "CRITICAL: Job 'tag' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 8,
+          "start_line": 12,
           "end_line": 47,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
@@ -496,8 +473,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 25,
-          "end_line": 28,
+          "start_line": 29,
+          "end_line": 32,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -507,8 +484,8 @@
           "message": "Job 'tag' step 2 uses unpinned action 'php-actions/composer@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 16,
-          "end_line": 16,
+          "start_line": 20,
+          "end_line": 20,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -518,20 +495,9 @@
           "message": "Job 'tag' step 5 uses unpinned action '10up/action-wordpress-plugin-deploy@stable'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 31,
-          "end_line": 31,
+          "start_line": 35,
+          "end_line": 35,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 3,
-          "end_line": 5,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -540,7 +506,7 @@
           "message": "Job 'tag' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 8,
+          "start_line": 12,
           "end_line": 47,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
@@ -1867,6 +1833,12 @@
       "line": 1
     },
     {
+      "name": "ProxySpeedModuleTest",
+      "type": "module",
+      "file": "tests/integration/ProxySpeedModuleTest.php",
+      "line": 1
+    },
+    {
       "name": "ProxyTest",
       "type": "module",
       "file": "tests/integration/ProxyTest.php",
@@ -1888,6 +1860,18 @@
       "name": "VerificationTest",
       "type": "module",
       "file": "tests/integration/VerificationTest.php",
+      "line": 1
+    },
+    {
+      "name": "ActionsTest",
+      "type": "module",
+      "file": "tests/integration/Admin/ActionsTest.php",
+      "line": 1
+    },
+    {
+      "name": "MessagesTest",
+      "type": "module",
+      "file": "tests/integration/Admin/MessagesTest.php",
       "line": 1
     },
     {
@@ -1937,7 +1921,7 @@
     "overall_score": 65.09,
     "overall_grade": "D",
     "technical_debt_score": 34.91,
-    "remediation_hours": 61.23,
+    "remediation_hours": 58.23,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1951,7 +1935,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=31, secrets=0, pipeline_security_findings=10"
+        "details": "vulnerabilities=31, secrets=0, pipeline_security_findings=8"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3135,7 +3119,7 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "2ec0b549-9c46-401c-ae8e-acda7f1fb9ae",
+      "source": "e552134d-3efe-4407-a362-c5e3bd1859cd",
       "source_type": "code_module",
       "target": "push.yml#integration",
       "target_type": "ci_job",

@@ -1,18 +1,18 @@
 {
   "repository": "apache/auron",
-  "sha": "62b377cd115ef0c9011f7a3885e656cebe6c176c",
+  "sha": "5cc54d538d19246f1dc99da046db0661cc18020c",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 350,
-    "loc": 105435,
-    "sloc": 82600,
-    "component_count": 239,
+    "files_analyzed": 358,
+    "loc": 110884,
+    "sloc": 87111,
+    "component_count": 247,
     "avg_cyclomatic_complexity": 1.47,
     "max_cyclomatic_complexity": 34,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.59,
     "max_cognitive_complexity": 40,
-    "duplication_pct": 17.94,
+    "duplication_pct": 17.07,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -54,7 +54,7 @@
       },
       {
         "file": "spark-extension/src/main/java/org/apache/auron/spark/configuration/SparkAuronConfiguration.java",
-        "loc": 708,
+        "loc": 719,
         "cyclomatic": 22,
         "cognitive": 24
       },
@@ -138,7 +138,7 @@
       },
       {
         "file": "auron-core/src/main/java/org/apache/auron/jni/AuronAdaptor.java",
-        "loc": 133,
+        "loc": 138,
         "cyclomatic": 5,
         "cognitive": 9
       },
@@ -321,6 +321,11 @@
       {
         "source_file": "auron-core/src/main/java/org/apache/auron/jni/AuronAdaptor.java",
         "target_symbol": "getDisabledOnHeapSpillManager",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "auron-core/src/main/java/org/apache/auron/jni/AuronAdaptor.java",
+        "target_symbol": "getEngineName",
         "confidence": 0.8
       },
       {
@@ -605,6 +610,11 @@
       },
       {
         "source_file": "auron-core/src/main/java/org/apache/auron/jni/JniBridge.java",
+        "target_symbol": "getGroupedAuronUDFWrapperContext",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "auron-core/src/main/java/org/apache/auron/jni/JniBridge.java",
         "target_symbol": "getInstance",
         "confidence": 0.8
       },
@@ -657,19 +667,9 @@
         "source_file": "auron-core/src/main/java/org/apache/auron/metric/MetricNode.java",
         "target_symbol": "List",
         "confidence": 0.5
-      },
-      {
-        "source_file": "auron-core/src/main/java/org/apache/auron/metric/MetricNode.java",
-        "target_symbol": "Serializable",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "auron-core/src/main/java/org/apache/auron/metric/MetricNode.java",
-        "target_symbol": "get",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 592,
+    "test_file_count": 597,
     "framework": "Java Maven/Gradle",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -911,8 +911,8 @@
           "message": "Job 'build-snapshot' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-amd64-releases.yml",
-          "start_line": 121,
-          "end_line": 125,
+          "start_line": 122,
+          "end_line": 126,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -922,8 +922,8 @@
           "message": "Job 'build-snapshot' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-amd64-releases.yml",
-          "start_line": 128,
-          "end_line": 131,
+          "start_line": 129,
+          "end_line": 132,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -934,7 +934,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-amd64-releases.yml",
           "start_line": 20,
-          "end_line": 33,
+          "end_line": 34,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         },
         {
@@ -944,8 +944,8 @@
           "message": "Job 'build-snapshot' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-amd64-releases.yml",
-          "start_line": 36,
-          "end_line": 162,
+          "start_line": 37,
+          "end_line": 163,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -955,8 +955,8 @@
           "message": "Job 'build-snapshot' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-amd64-releases.yml",
-          "start_line": 113,
-          "end_line": 113,
+          "start_line": 114,
+          "end_line": 114,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -1097,7 +1097,7 @@
             {
               "uses": "actions/setup-java@v5",
               "with": {
-                "distribution": "adopt-hotspot",
+                "distribution": "temurin",
                 "java-version": "${{ matrix.javaver }}",
                 "cache": "maven"
               }
@@ -1914,7 +1914,7 @@
               "name": "Setup Java and Maven cache",
               "uses": "actions/setup-java@v5",
               "with": {
-                "distribution": "adopt-hotspot",
+                "distribution": "temurin",
                 "java-version": "${{ matrix.javaver }}",
                 "cache": "maven"
               }
@@ -2061,7 +2061,7 @@
               "name": "Setup Java and Maven cache",
               "uses": "actions/setup-java@v5",
               "with": {
-                "distribution": "adopt-hotspot",
+                "distribution": "temurin",
                 "java-version": "${{ matrix.javaver }}",
                 "cache": "maven"
               }
@@ -2384,7 +2384,7 @@
               "name": "Setup Java and Maven cache",
               "uses": "actions/setup-java@v5",
               "with": {
-                "distribution": "adopt-hotspot",
+                "distribution": "temurin",
                 "java-version": "${{ matrix.javaver }}",
                 "cache": "maven"
               }
@@ -2788,7 +2788,7 @@
               "id": "jdk8",
               "uses": "actions/setup-java@v5",
               "with": {
-                "distribution": "adopt-hotspot",
+                "distribution": "temurin",
                 "java-version": 8,
                 "cache": "maven",
                 "check-latest": false
@@ -4667,6 +4667,12 @@
       "line": 1
     },
     {
+      "name": "agg_binary_hash_map",
+      "type": "module",
+      "file": "native-engine/datafusion-ext-plans/src/agg/agg_binary_hash_map.rs",
+      "line": 1
+    },
+    {
       "name": "agg_ctx",
       "type": "module",
       "file": "native-engine/datafusion-ext-plans/src/agg/agg_ctx.rs",
@@ -4676,6 +4682,18 @@
       "name": "agg_hash_map",
       "type": "module",
       "file": "native-engine/datafusion-ext-plans/src/agg/agg_hash_map.rs",
+      "line": 1
+    },
+    {
+      "name": "agg_prim_hash_map",
+      "type": "module",
+      "file": "native-engine/datafusion-ext-plans/src/agg/agg_prim_hash_map.rs",
+      "line": 1
+    },
+    {
+      "name": "agg_row_based_hash_map",
+      "type": "module",
+      "file": "native-engine/datafusion-ext-plans/src/agg/agg_row_based_hash_map.rs",
       "line": 1
     },
     {
@@ -4694,6 +4712,12 @@
       "name": "bloom_filter",
       "type": "module",
       "file": "native-engine/datafusion-ext-plans/src/agg/bloom_filter.rs",
+      "line": 1
+    },
+    {
+      "name": "byte_key_table",
+      "type": "module",
+      "file": "native-engine/datafusion-ext-plans/src/agg/byte_key_table.rs",
       "line": 1
     },
     {
@@ -4802,6 +4826,12 @@
       "name": "optimized_batch",
       "type": "module",
       "file": "native-engine/datafusion-ext-plans/src/common/optimized_batch.rs",
+      "line": 1
+    },
+    {
+      "name": "prim_hash",
+      "type": "module",
+      "file": "native-engine/datafusion-ext-plans/src/common/prim_hash.rs",
       "line": 1
     },
     {
@@ -4931,9 +4961,21 @@
       "line": 1
     },
     {
+      "name": "join_general_hash_map",
+      "type": "module",
+      "file": "native-engine/datafusion-ext-plans/src/joins/join_general_hash_map.rs",
+      "line": 1
+    },
+    {
       "name": "join_hash_map",
       "type": "module",
       "file": "native-engine/datafusion-ext-plans/src/joins/join_hash_map.rs",
+      "line": 1
+    },
+    {
+      "name": "join_prim_hash_map",
+      "type": "module",
+      "file": "native-engine/datafusion-ext-plans/src/joins/join_prim_hash_map.rs",
       "line": 1
     },
     {
@@ -5171,6 +5213,12 @@
       "line": 1
     },
     {
+      "name": "grouped_fallback",
+      "type": "module",
+      "file": "native-engine/datafusion-ext-plans/tests/grouped_fallback.rs",
+      "line": 1
+    },
+    {
       "name": "parquet_decimal_range_pruning",
       "type": "module",
       "file": "native-engine/datafusion-ext-plans/tests/parquet_decimal_range_pruning.rs",
@@ -5187,14 +5235,14 @@
     "overall_score": 48.78,
     "overall_grade": "F",
     "technical_debt_score": 51.22,
-    "remediation_hours": 305.89,
+    "remediation_hours": 305.72,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 50.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.47, max_cc=34, duplication=17.94%, dead_code=0"
+        "details": "avg_cc=1.47, max_cc=34, duplication=17.07%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -19715,7 +19763,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (17.94) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (17.07) exceeds policy threshold (15.0).",
       "source_component": "auron-flink-extension/auron-flink-runtime/src/main/java/org/apache/auron/flink/connector/kafka/AuronKafkaSourceFunction.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

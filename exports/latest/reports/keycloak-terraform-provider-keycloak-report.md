@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for keycloak/terraform-provider-keycloak
 # Repository Architecture Analysis: keycloak/terraform-provider-keycloak
 
 ## Metadata
-- **SHA**: `f7a0a1b6cdbdcf024b13b43a1344c395b6dcaf53`
+- **SHA**: `bd0e47a6f3bf649b6b0e753cd2091c8d855dde53`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for keycloak/terraform-provider-keycloak
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.08
 - **file_complexities**: 7 entry(ies)
-- **files_analyzed**: 445
+- **files_analyzed**: 446
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 102347
+- **loc**: 102418
 - **max_cognitive_complexity**: 9
 - **max_cyclomatic_complexity**: 11
-- **sloc**: 86496
-- **test_file_count**: 179
+- **sloc**: 86560
+- **test_file_count**: 180
 
 # Architecture: keycloak/terraform-provider-keycloak
 
 ## Context
 - **Repository**: `keycloak/terraform-provider-keycloak`
-- **SHA**: `f7a0a1b6cdbdcf024b13b43a1344c395b6dcaf53`
+- **SHA**: `bd0e47a6f3bf649b6b0e753cd2091c8d855dde53`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -215,7 +215,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_552ee3f3_849c_41ad_90ce_d7cf1e747327["552ee3f3-849c-41ad-90ce-d7cf1e747327"]:::atlasCategory
+        mod_389202eb_982d_4e69_b6f1_5ccb3149a175["389202eb-982d-4e69-b6f1-5ccb3149a175"]:::atlasCategory
         mod_custom_user_federation_example["custom-user-federation-example"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -231,8 +231,8 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_acceptance["test.yml#acceptance"]:::atlasJob
     end
-    mod_552ee3f3_849c_41ad_90ce_d7cf1e747327 -->|PACKAGED_BY| art_docker_compose_mtls_yml
-    mod_552ee3f3_849c_41ad_90ce_d7cf1e747327 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_389202eb_982d_4e69_b6f1_5ccb3149a175 -->|PACKAGED_BY| art_docker_compose_mtls_yml
+    mod_389202eb_982d_4e69_b6f1_5ccb3149a175 -->|PACKAGED_BY| art_docker_compose_yml
     mod_custom_user_federation_example -->|BUILT_BY| job_test_yml_acceptance
     mod_custom_user_federation_example -->|PACKAGED_BY| art_docker_compose_yml
     art_example_client_authorization_policys_tf -->|BUILT_BY| job_test_yml_acceptance
@@ -243,8 +243,8 @@ flowchart LR
     art_example_workflows_tf -->|BUILT_BY| job_test_yml_acceptance
 ```
 
-- `552ee3f3-849c-41ad-90ce-d7cf1e747327` (code_module) --[PACKAGED_BY]--> `docker-compose-mtls.yml` (container)
-- `552ee3f3-849c-41ad-90ce-d7cf1e747327` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `389202eb-982d-4e69-b6f1-5ccb3149a175` (code_module) --[PACKAGED_BY]--> `docker-compose-mtls.yml` (container)
+- `389202eb-982d-4e69-b6f1-5ccb3149a175` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `custom-user-federation-example` (code_module) --[BUILT_BY]--> `test.yml#acceptance` (ci_job)
 - `custom-user-federation-example` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `example/client_authorization_policys.tf` (iac) --[BUILT_BY]--> `test.yml#acceptance` (ci_job)

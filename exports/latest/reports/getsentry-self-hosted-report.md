@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/self-hosted
 # Repository Architecture Analysis: getsentry/self-hosted
 
 ## Metadata
-- **SHA**: `835245951d6023dd4a7dd47466c455967a1c732b`
+- **SHA**: `f2ffd2091d51be531a2cd8208c724a9d97150f6a`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for getsentry/self-hosted
 - **component_count**: 3
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 52.0
+- **duplication_pct**: 51.68
 - **file_complexities**: 11 entry(ies)
 - **files_analyzed**: 13
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: Unknown
 - **import_edges**: 70 entry(ies)
-- **loc**: 1830
+- **loc**: 1814
 - **max_cognitive_complexity**: 12
 - **max_cyclomatic_complexity**: 10
-- **sloc**: 1184
+- **sloc**: 1168
 - **test_file_count**: 4
 
 # Architecture: getsentry/self-hosted
 
 ## Context
 - **Repository**: `getsentry/self-hosted`
-- **SHA**: `835245951d6023dd4a7dd47466c455967a1c732b`
+- **SHA**: `f2ffd2091d51be531a2cd8208c724a9d97150f6a`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -63,11 +63,11 @@ graph TD;
 
 - **Overall Grade**: `F` (56.05/100)
 - **Technical Debt Score**: 43.95
-- **Estimated Remediation Effort**: 63.64h
+- **Estimated Remediation Effort**: 63.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 73.00 | 0.20 | avg_cc=1.38, max_cc=10, duplication=52.00%, dead_code=1 |
+| Code Quality | `C` | 73.00 | 0.20 | avg_cc=1.38, max_cc=10, duplication=51.68%, dead_code=1 |
 | Dependency Health | `A` | 96.36 | 0.15 | dependencies=55, outdated=0, vulnerable=4, has_lockfile=True |
 | Maintainability | `B` | 84.00 | 0.15 | avg_cognitive=0.97, max_cognitive=12, fitness_violations=1, oversized_files=2 |
 | Pipeline Health | `F` | 26.00 | 0.15 | workflows=7, operational_antipatterns=11, parallel_branches=True |
@@ -76,7 +76,7 @@ graph TD;
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (52.0) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (51.68) exceeds policy threshold (15.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
@@ -149,7 +149,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__integration_test_custom_ca_roots["_integration-test/custom-ca-roots"]:::atlasCategory
-        mod_a5b0c378_ca7a_46b4_9bee_d4c7bc15e2d6["a5b0c378-ca7a-46b4-9bee-d4c7bc15e2d6"]:::atlasCategory
+        mod_ba9b02b4_9060_471a_8c5f_ecedd8a1cd76["ba9b02b4-9060-471a-8c5f-ecedd8a1cd76"]:::atlasCategory
         mod_clickhouse["clickhouse"]:::atlasCategory
         mod_cron["cron"]:::atlasCategory
         mod_sentry["sentry"]:::atlasCategory
@@ -173,7 +173,7 @@ flowchart LR
     end
     job_fast_revert_yml_revert -->|DEPLOYS_TO| env_fast_revert
     mod__integration_test_custom_ca_roots -->|PACKAGED_BY| art__integration_test_custom_ca_roots_docker_compose_test_yml
-    mod_a5b0c378_ca7a_46b4_9bee_d4c7bc15e2d6 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_ba9b02b4_9060_471a_8c5f_ecedd8a1cd76 -->|PACKAGED_BY| art_docker_compose_yml
     mod_clickhouse -->|PACKAGED_BY| art_clickhouse_Dockerfile
     mod_clickhouse -->|PACKAGED_BY| art_docker_compose_yml
     mod_cron -->|PACKAGED_BY| art_cron_Dockerfile
@@ -187,7 +187,7 @@ flowchart LR
 
 - `fast-revert.yml#revert` (ci_job) --[DEPLOYS_TO]--> `fast-revert` (environment)
 - `_integration-test/custom-ca-roots` (code_module) --[PACKAGED_BY]--> `_integration-test/custom-ca-roots/docker-compose.test.yml` (container)
-- `a5b0c378-ca7a-46b4-9bee-d4c7bc15e2d6` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `ba9b02b4-9060-471a-8c5f-ecedd8a1cd76` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `clickhouse` (code_module) --[PACKAGED_BY]--> `clickhouse/Dockerfile` (container)
 - `clickhouse` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `cron` (code_module) --[PACKAGED_BY]--> `cron/Dockerfile` (container)
