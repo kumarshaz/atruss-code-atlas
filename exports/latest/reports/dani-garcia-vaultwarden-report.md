@@ -143,17 +143,17 @@ Showing top 60 representative components out of 69 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.34/100)
-- **Technical Debt Score**: 34.66
-- **Estimated Remediation Effort**: 68.06h
+- **Overall Grade**: `D` (65.33/100)
+- **Technical Debt Score**: 34.67
+- **Estimated Remediation Effort**: 72.07h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 93.27 | 0.20 | avg_cc=2.00, max_cc=10, duplication=4.49%, dead_code=0 |
-| Dependency Health | `A` | 99.25 | 0.15 | dependencies=928, outdated=0, vulnerable=14, has_lockfile=True |
+| Dependency Health | `A` | 99.14 | 0.15 | dependencies=928, outdated=0, vulnerable=16, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.22, max_cognitive=11, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 42.00 | 0.15 | workflows=9, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=22, secrets=2, pipeline_security_findings=13 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=26, secrets=2, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -163,7 +163,7 @@ Showing top 60 representative components out of 69 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 928 | **Vulnerabilities**: 22 | **Secrets**: 2
+- **Dependencies Parsed**: 928 | **Vulnerabilities**: 26 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -188,6 +188,10 @@ Showing top 60 representative components out of 69 across 4 module group(s):
 - **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.45` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0555`** `chrono-tz` `0.10.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0555`** `chrono-tz` `0.10.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0649`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0649`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0650`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0650`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.template:472` (`# ADMIN_TOKEN='$arg***REDACTED***'`)
@@ -236,7 +240,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_b07c40b4_76e3_4256_be9d_dc3a77914740["b07c40b4-76e3-4256-be9d-dc3a77914740"]:::atlasCategory
+        mod_a6de6d0d_2daf_4d57_8562_fdaeaf2d4b0d["a6de6d0d-2daf-4d57-8562-fdaeaf2d4b0d"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
         mod_macros["macros"]:::atlasCategory
         mod_playwright["playwright"]:::atlasCategory
@@ -265,9 +269,9 @@ flowchart LR
     end
     job_release_yml_docker_build -->|DEPLOYS_TO| env_release
     job_release_yml_merge_manifests -->|DEPLOYS_TO| env_release
-    mod_b07c40b4_76e3_4256_be9d_dc3a77914740 -->|BUILT_BY| job_hadolint_yml_hadolint
-    mod_b07c40b4_76e3_4256_be9d_dc3a77914740 -->|PACKAGED_BY| art_Dockerfile
-    mod_b07c40b4_76e3_4256_be9d_dc3a77914740 -->|PACKAGED_BY| art_playwright_docker_compose_yml
+    mod_a6de6d0d_2daf_4d57_8562_fdaeaf2d4b0d -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_a6de6d0d_2daf_4d57_8562_fdaeaf2d4b0d -->|PACKAGED_BY| art_Dockerfile
+    mod_a6de6d0d_2daf_4d57_8562_fdaeaf2d4b0d -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_docker -->|BUILT_BY| job_check_templates_yml_docker_templates
     mod_docker -->|BUILT_BY| job_hadolint_yml_hadolint
     mod_docker -->|DEPLOYED_BY| job_release_yml_merge_manifests
@@ -308,9 +312,9 @@ flowchart LR
 
 - `release.yml#docker-build` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
 - `release.yml#merge-manifests` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
-- `b07c40b4-76e3-4256-be9d-dc3a77914740` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `b07c40b4-76e3-4256-be9d-dc3a77914740` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `b07c40b4-76e3-4256-be9d-dc3a77914740` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
+- `a6de6d0d-2daf-4d57-8562-fdaeaf2d4b0d` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `a6de6d0d-2daf-4d57-8562-fdaeaf2d4b0d` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `a6de6d0d-2daf-4d57-8562-fdaeaf2d4b0d` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
 - `docker` (code_module) --[DEPLOYED_BY]--> `release.yml#merge-manifests` (ci_job)

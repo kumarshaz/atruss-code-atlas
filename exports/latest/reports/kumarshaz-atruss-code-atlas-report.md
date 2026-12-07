@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 # Repository Architecture Analysis: kumarshaz/atruss-code-atlas
 
 ## Metadata
-- **SHA**: `69668fd2d84836d432080dde105a3f02057193df`
+- **SHA**: `2905f1d2a2ee7d776999f0268741468f7a32f08b`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 
 ## Context
 - **Repository**: `kumarshaz/atruss-code-atlas`
-- **SHA**: `69668fd2d84836d432080dde105a3f02057193df`
+- **SHA**: `2905f1d2a2ee7d776999f0268741468f7a32f08b`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -186,7 +186,7 @@ graph TD;
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1719` (`"APP_STORE_CONNECT_AUTH_KEY_PATH": "~/pr***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1856` (`"APP_STORE_CONNECT_AUTH_KEY_PATH": "~/pr***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-snuba-analysis.json:3646` (`"id_token_audience": "6105***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-snuba-analysis.json:3670` (`"id_token_audience": "6105***REDACTED***",`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/getsentry-spotlight-analysis.json:754` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/getsentry-spotlight-analysis.json:1122` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-symbolicator-analysis.json:1958` (`"id_token_audience": "6105***REDACTED***",`)
@@ -194,7 +194,7 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-report.md:295` (`..."token":"glc_***REDACTED***","api_key":"kR7f***REDACTED***"}`)},`)`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-report.md:296` (`...ecret", raw: json.RawMessage(`{"token":"glc_***REDACTED***","api_key":"kR7f***REDACTED***"}`)},`)`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-alloy-analysis.json:699` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-alloy-analysis.json:5770` (`"repo_secrets": "SLAC***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-alloy-analysis.json:5850` (`"repo_secrets": "SLAC***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:232` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:315` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:413` (`"repo_secrets": "ANTH***REDACTED***"`)
@@ -203,14 +203,14 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-gcx-analysis.json:567` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:534` (`"repo_secrets": "ANSI***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1054` (`"repo_secrets": "ANSI***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1386` (`"repo_secrets": "ANSI***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1487` (`"repo_secrets": "ANSI***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1588` (`"repo_secrets": "ANSI***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-foundation-sdk-analysis.json:1191` (`"repo_secrets": "MAVE***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-helm-charts-analysis.json:548` (`"repo_secrets": "PUBL***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-helm-charts-analysis.json:1027` (`"repo_secrets": "GPG_***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-loki-analysis.json:330` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-loki-analysis.json:429` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-mimir-analysis.json:860` (`"repo_secrets": "LOKI***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-mimir-analysis.json:838` (`"repo_secrets": "LOKI***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1107` (`"repo_secrets": "CROW***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1206` (`"repo_secrets": "CROW***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1299` (`"repo_secrets": "CROW***REDACTED***"`)

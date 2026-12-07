@@ -2466,10 +2466,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 65.34,
+    "overall_score": 65.33,
     "overall_grade": "D",
-    "technical_debt_score": 34.66,
-    "remediation_hours": 68.06,
+    "technical_debt_score": 34.67,
+    "remediation_hours": 72.07,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2483,7 +2483,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=22, secrets=2, pipeline_security_findings=13"
+        "details": "vulnerabilities=26, secrets=2, pipeline_security_findings=13"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2501,10 +2501,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.25,
+        "score": 99.14,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=928, outdated=0, vulnerable=14, has_lockfile=True"
+        "details": "dependencies=928, outdated=0, vulnerable=16, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -8414,7 +8414,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650"
+      ]
     },
     {
       "name": "serde_path_to_error",
@@ -11022,7 +11025,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650"
+      ]
     },
     {
       "name": "serde_repr",
@@ -14695,6 +14701,32 @@
       "line": 419
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.154",
+      "installed_version": "1.0.154",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 453
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.154",
+      "installed_version": "1.0.154",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 453
+    },
+    {
       "id": "GHSA-g5x8-v2ch-gj2g",
       "package": "vaultwarden",
       "purl": "pkg:cargo/vaultwarden@1.0.0",
@@ -14784,6 +14816,32 @@
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "Cargo.lock",
       "line": 556
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.154",
+      "installed_version": "1.0.154",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.toml",
+      "line": 108
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.154",
+      "installed_version": "1.0.154",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.toml",
+      "line": 108
     },
     {
       "id": "RUSTSEC-2026-0543",
@@ -14944,21 +15002,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "b07c40b4-76e3-4256-be9d-dc3a77914740",
+      "source": "a6de6d0d-2daf-4d57-8562-fdaeaf2d4b0d",
       "source_type": "code_module",
       "target": "hadolint.yml#hadolint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "b07c40b4-76e3-4256-be9d-dc3a77914740",
+      "source": "a6de6d0d-2daf-4d57-8562-fdaeaf2d4b0d",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "b07c40b4-76e3-4256-be9d-dc3a77914740",
+      "source": "a6de6d0d-2daf-4d57-8562-fdaeaf2d4b0d",
       "source_type": "code_module",
       "target": "playwright/docker-compose.yml",
       "target_type": "container",
