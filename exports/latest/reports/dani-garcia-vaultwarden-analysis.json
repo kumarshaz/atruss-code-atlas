@@ -2469,7 +2469,7 @@
     "overall_score": 65.33,
     "overall_grade": "D",
     "technical_debt_score": 34.67,
-    "remediation_hours": 72.07,
+    "remediation_hours": 74.07,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2483,7 +2483,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=26, secrets=2, pipeline_security_findings=13"
+        "details": "vulnerabilities=28, secrets=2, pipeline_security_findings=13"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -8416,7 +8416,8 @@
       "latest_version": null,
       "vulnerability_ids": [
         "RUSTSEC-2026-0649",
-        "RUSTSEC-2026-0650"
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
       ]
     },
     {
@@ -11027,7 +11028,8 @@
       "latest_version": null,
       "vulnerability_ids": [
         "RUSTSEC-2026-0649",
-        "RUSTSEC-2026-0650"
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
       ]
     },
     {
@@ -14727,6 +14729,19 @@
       "line": 453
     },
     {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.154",
+      "installed_version": "1.0.154",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 453
+    },
+    {
       "id": "GHSA-g5x8-v2ch-gj2g",
       "package": "vaultwarden",
       "purl": "pkg:cargo/vaultwarden@1.0.0",
@@ -14832,6 +14847,19 @@
     },
     {
       "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.154",
+      "installed_version": "1.0.154",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.toml",
+      "line": 108
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
       "package": "serde_json",
       "purl": "pkg:cargo/serde_json@1.0.154",
       "installed_version": "1.0.154",
@@ -15002,21 +15030,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "a6de6d0d-2daf-4d57-8562-fdaeaf2d4b0d",
+      "source": "92bce072-a256-41dc-acd8-2e2903899e5f",
       "source_type": "code_module",
       "target": "hadolint.yml#hadolint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "a6de6d0d-2daf-4d57-8562-fdaeaf2d4b0d",
+      "source": "92bce072-a256-41dc-acd8-2e2903899e5f",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "a6de6d0d-2daf-4d57-8562-fdaeaf2d4b0d",
+      "source": "92bce072-a256-41dc-acd8-2e2903899e5f",
       "source_type": "code_module",
       "target": "playwright/docker-compose.yml",
       "target_type": "container",

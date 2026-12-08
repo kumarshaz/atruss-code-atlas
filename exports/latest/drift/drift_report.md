@@ -1,9 +1,9 @@
 # Architectural & Pipeline Drift Report
 
-- **Gate Status**: `REGRESSION DETECTED`
+- **Gate Status**: `NO REGRESSIONS`
 - **Baseline**: `exports/latest (previous)`
 - **Target**: `exports/latest`
-- **Regressions Count**: 4
+- **Regressions Count**: 0
 
 ## Summary Counts
 
@@ -14,15 +14,12 @@
 | Pipeline Jobs | 0 | 0 |
 | Pipeline Anti-Patterns | 0 | 0 |
 | Fitness Violations | 0 | 0 |
-| Vulnerabilities | 2 | 0 |
-| Secrets | 4 | 4 |
+| Vulnerabilities | 1 | 0 |
+| Secrets | 0 | 0 |
 
 ## Regressions
 
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/getsentry-snuba-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-alloy-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-grafana-ansible-collection-analysis.json.
-- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-mimir-analysis.json.
+- None detected.
 
 ## Scorecard Transitions
 
@@ -118,8 +115,7 @@
 - **chatwoot/charts**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot-react-native-widget**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.11`)
+- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/directus**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/mcp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/rstore**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)

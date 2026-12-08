@@ -1,5 +1,5 @@
 {
-  "has_regression": true,
+  "has_regression": false,
   "summary": {
     "baseline_dir": "exports/latest (previous)",
     "target_dir": "exports/latest",
@@ -14,38 +14,13 @@
     "resolved_antipatterns_count": 0,
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
-    "new_vulnerabilities_count": 2,
+    "new_vulnerabilities_count": 1,
     "resolved_vulnerabilities_count": 0,
-    "new_secrets_count": 4,
-    "resolved_secrets_count": 4,
-    "regressions_count": 4
+    "new_secrets_count": 0,
+    "resolved_secrets_count": 0,
+    "regressions_count": 0
   },
-  "regressions": [
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/getsentry-snuba-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-alloy-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-grafana-ansible-collection-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-mimir-analysis.json."
-    }
-  ],
+  "regressions": [],
   "inventory": {
     "added": [],
     "removed": [],
@@ -65,15 +40,7 @@
     "new_vulnerabilities": [
       {
         "repository": "dani-garcia/vaultwarden",
-        "id": "RUSTSEC-2026-0649",
-        "package": "serde_json",
-        "purl": "pkg:cargo/serde_json@1.0.154",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "dani-garcia/vaultwarden",
-        "id": "RUSTSEC-2026-0650",
+        "id": "RUSTSEC-2026-0659",
         "package": "serde_json",
         "purl": "pkg:cargo/serde_json@1.0.154",
         "severity": "MEDIUM",
@@ -81,93 +48,19 @@
       }
     ],
     "resolved_vulnerabilities": [],
-    "new_secrets": [
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/getsentry-snuba-analysis.json",
-        "start_line": 3670,
-        "message": "High-entropy credential candidate (H=4.67 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-alloy-analysis.json",
-        "start_line": 5850,
-        "message": "High-entropy credential candidate (H=4.54 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-grafana-ansible-collection-analysis.json",
-        "start_line": 1386,
-        "message": "High-entropy credential candidate (H=4.93 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-mimir-analysis.json",
-        "start_line": 838,
-        "message": "High-entropy credential candidate (H=4.91 > 4.5) detected."
-      }
-    ],
-    "resolved_secrets": [
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/getsentry-snuba-analysis.json",
-        "start_line": 3646,
-        "message": "High-entropy credential candidate (H=4.67 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-alloy-analysis.json",
-        "start_line": 5770,
-        "message": "High-entropy credential candidate (H=4.54 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-grafana-ansible-collection-analysis.json",
-        "start_line": 1588,
-        "message": "High-entropy credential candidate (H=4.69 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-mimir-analysis.json",
-        "start_line": 860,
-        "message": "High-entropy credential candidate (H=4.91 > 4.5) detected."
-      }
-    ],
+    "new_secrets": [],
+    "resolved_secrets": [],
     "metric_deltas": {
       "getsentry/sentry-php": {
         "loc": {
-          "from": 58643.0,
-          "to": 58744.0,
-          "delta": 101.0
+          "from": 58744.0,
+          "to": 59245.0,
+          "delta": 501.0
         },
         "sloc": {
-          "from": 39454.0,
-          "to": 39520.0,
-          "delta": 66.0
+          "from": 39520.0,
+          "to": 39919.0,
+          "delta": 399.0
         }
       }
     }
@@ -1557,24 +1450,16 @@
       "overall": {
         "from": "D",
         "to": "D",
-        "from_score": 65.34,
+        "from_score": 65.33,
         "to_score": 65.33,
-        "delta": -0.01
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 34.66,
+        "from": 34.67,
         "to": 34.67,
-        "delta": 0.01
+        "delta": 0.0
       },
-      "dimensions": {
-        "dependency_health": {
-          "from": "A",
-          "to": "A",
-          "from_score": 99.25,
-          "to_score": 99.14,
-          "delta": -0.11
-        }
-      }
+      "dimensions": {}
     },
     "directus/directus": {
       "overall": {
