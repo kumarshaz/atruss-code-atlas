@@ -1,26 +1,33 @@
 {
-  "has_regression": false,
+  "has_regression": true,
   "summary": {
     "baseline_dir": "exports/latest (previous)",
     "target_dir": "exports/latest",
     "added_repos_count": 0,
     "removed_repos_count": 0,
     "changed_repos_count": 0,
-    "added_components_count": 0,
-    "removed_components_count": 0,
+    "added_components_count": 3,
+    "removed_components_count": 1,
     "added_jobs_count": 0,
     "removed_jobs_count": 0,
     "new_antipatterns_count": 0,
     "resolved_antipatterns_count": 0,
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
-    "new_vulnerabilities_count": 1,
+    "new_vulnerabilities_count": 4,
     "resolved_vulnerabilities_count": 0,
-    "new_secrets_count": 0,
-    "resolved_secrets_count": 0,
-    "regressions_count": 0
+    "new_secrets_count": 1,
+    "resolved_secrets_count": 1,
+    "regressions_count": 1
   },
-  "regressions": [],
+  "regressions": [
+    {
+      "repository": "dani-garcia/vaultwarden",
+      "category": "secret",
+      "severity": "HIGH",
+      "message": "New HIGH secret ATRUSS-SEC-005 in .env.template."
+    }
+  ],
   "inventory": {
     "added": [],
     "removed": [],
@@ -33,34 +40,168 @@
     "resolved_antipatterns": []
   },
   "architecture": {
-    "added_components": [],
-    "removed_components": [],
+    "added_components": [
+      {
+        "repository": "PostHog/posthog-elixir",
+        "name": "llm_analytics_structs",
+        "type": "module",
+        "file": "test/support/llm_analytics_structs.ex"
+      },
+      {
+        "repository": "dani-garcia/vaultwarden",
+        "name": "user_decryption",
+        "type": "module",
+        "file": "src/api/user_decryption.rs"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "SentryContextFlagTrait",
+        "type": "module",
+        "file": "src/Monolog/SentryContextFlagTrait.php"
+      }
+    ],
+    "removed_components": [
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "RuntimeContextWorkerModeIntegrationTestCase",
+        "type": "module",
+        "file": "tests/Integration/RuntimeContextWorkerModeIntegrationTestCase.php"
+      }
+    ],
     "new_fitness_violations": [],
     "resolved_fitness_violations": [],
     "new_vulnerabilities": [
       {
-        "repository": "dani-garcia/vaultwarden",
-        "id": "RUSTSEC-2026-0659",
-        "package": "serde_json",
-        "purl": "pkg:cargo/serde_json@1.0.154",
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-77w5-j825-v4qm",
+        "package": "mongodb",
+        "purl": "pkg:npm/mongodb@6.12.0",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-qmhq-mh7j-xr7c",
+        "package": "mongodb",
+        "purl": "pkg:npm/mongodb@4.17.0",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-qmhq-mh7j-xr7c",
+        "package": "mongodb",
+        "purl": "pkg:npm/mongodb@4.17.2",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-qmhq-mh7j-xr7c",
+        "package": "mongodb",
+        "purl": "pkg:npm/mongodb@6.12.0",
         "severity": "MEDIUM",
         "summary": ""
       }
     ],
     "resolved_vulnerabilities": [],
-    "new_secrets": [],
-    "resolved_secrets": [],
+    "new_secrets": [
+      {
+        "repository": "dani-garcia/vaultwarden",
+        "rule_id": "ATRUSS-SEC-005",
+        "type": "HIGH_ENTROPY_SECRET",
+        "severity": "HIGH",
+        "file_source": ".env.template",
+        "start_line": 477,
+        "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
+      }
+    ],
+    "resolved_secrets": [
+      {
+        "repository": "dani-garcia/vaultwarden",
+        "rule_id": "ATRUSS-SEC-005",
+        "type": "HIGH_ENTROPY_SECRET",
+        "severity": "HIGH",
+        "file_source": ".env.template",
+        "start_line": 472,
+        "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
+      }
+    ],
     "metric_deltas": {
-      "getsentry/sentry-php": {
+      "PostHog/posthog-elixir": {
+        "files_analyzed": {
+          "from": 98.0,
+          "to": 99.0,
+          "delta": 1.0
+        },
         "loc": {
-          "from": 58744.0,
-          "to": 59245.0,
-          "delta": 501.0
+          "from": 36062.0,
+          "to": 36471.0,
+          "delta": 409.0
         },
         "sloc": {
-          "from": 39520.0,
-          "to": 39919.0,
-          "delta": 399.0
+          "from": 29393.0,
+          "to": 29737.0,
+          "delta": 344.0
+        },
+        "component_count": {
+          "from": 98.0,
+          "to": 99.0,
+          "delta": 1.0
+        }
+      },
+      "dani-garcia/vaultwarden": {
+        "files_analyzed": {
+          "from": 94.0,
+          "to": 96.0,
+          "delta": 2.0
+        },
+        "loc": {
+          "from": 45524.0,
+          "to": 46464.0,
+          "delta": 940.0
+        },
+        "sloc": {
+          "from": 35579.0,
+          "to": 36301.0,
+          "delta": 722.0
+        },
+        "component_count": {
+          "from": 69.0,
+          "to": 70.0,
+          "delta": 1.0
+        },
+        "avg_cyclomatic_complexity": {
+          "from": 2.0,
+          "to": 1.93,
+          "delta": -0.07
+        },
+        "avg_cognitive_complexity": {
+          "from": 1.22,
+          "to": 1.15,
+          "delta": -0.07
+        },
+        "duplication_pct": {
+          "from": 4.49,
+          "to": 4.73,
+          "delta": 0.24
+        }
+      },
+      "getsentry/sentry-php": {
+        "files_analyzed": {
+          "from": 312.0,
+          "to": 313.0,
+          "delta": 1.0
+        },
+        "loc": {
+          "from": 59245.0,
+          "to": 59469.0,
+          "delta": 224.0
+        },
+        "sloc": {
+          "from": 39919.0,
+          "to": 40066.0,
+          "delta": 147.0
         }
       }
     }
@@ -71,15 +212,23 @@
         "from": "F",
         "to": "F",
         "from_score": 57.03,
-        "to_score": 57.03,
-        "delta": 0.0
+        "to_score": 57.01,
+        "delta": -0.02
       },
       "technical_debt": {
         "from": 42.97,
-        "to": 42.97,
-        "delta": 0.0
+        "to": 42.99,
+        "delta": 0.02
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 97.35,
+          "to_score": 97.23,
+          "delta": -0.12
+        }
+      }
     },
     "PostHog/ai-plugin": {
       "overall": {
@@ -176,15 +325,23 @@
         "from": "C",
         "to": "C",
         "from_score": 70.76,
-        "to_score": 70.76,
-        "delta": 0.0
+        "to_score": 70.8,
+        "delta": 0.04
       },
       "technical_debt": {
         "from": 29.24,
-        "to": 29.24,
-        "delta": 0.0
+        "to": 29.2,
+        "delta": -0.04
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 96.43,
+          "to_score": 96.67,
+          "delta": 0.24
+        }
+      }
     },
     "PostHog/posthog-go": {
       "overall": {
@@ -1451,15 +1608,23 @@
         "from": "D",
         "to": "D",
         "from_score": 65.33,
-        "to_score": 65.33,
-        "delta": 0.0
+        "to_score": 65.25,
+        "delta": -0.08
       },
       "technical_debt": {
         "from": 34.67,
-        "to": 34.67,
-        "delta": 0.0
+        "to": 34.75,
+        "delta": 0.08
       },
-      "dimensions": {}
+      "dimensions": {
+        "code_quality": {
+          "from": "A",
+          "to": "A",
+          "from_score": 93.27,
+          "to_score": 92.91,
+          "delta": -0.36
+        }
+      }
     },
     "directus/directus": {
       "overall": {

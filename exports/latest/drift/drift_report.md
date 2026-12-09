@@ -1,36 +1,38 @@
 # Architectural & Pipeline Drift Report
 
-- **Gate Status**: `NO REGRESSIONS`
+- **Gate Status**: `REGRESSION DETECTED`
 - **Baseline**: `exports/latest (previous)`
 - **Target**: `exports/latest`
-- **Regressions Count**: 0
+- **Regressions Count**: 1
 
 ## Summary Counts
 
 | Dimension | Added / New | Removed / Resolved |
 | :--- | :---: | :---: |
 | Repositories | 0 | 0 |
-| Architecture Components | 0 | 0 |
+| Architecture Components | 3 | 1 |
 | Pipeline Jobs | 0 | 0 |
 | Pipeline Anti-Patterns | 0 | 0 |
 | Fitness Violations | 0 | 0 |
-| Vulnerabilities | 1 | 0 |
-| Secrets | 0 | 0 |
+| Vulnerabilities | 4 | 0 |
+| Secrets | 1 | 1 |
 
 ## Regressions
 
-- None detected.
+- **[HIGH]** `dani-garcia/vaultwarden` (secret): New HIGH secret ATRUSS-SEC-005 in .env.template.
 
 ## Scorecard Transitions
 
-- **Azure-Samples/todo-nodejs-mongo-terraform**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **Azure-Samples/todo-nodejs-mongo-terraform**: Overall `F` -> `F` (score delta `-0.02`, debt delta `+0.02`)
+  - `dependency_health`: `A` -> `A` (`-0.12`)
 - **PostHog/ai-plugin**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/charts-clickhouse**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/context-mill**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/duckgres**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/hoglake**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/posthog-android**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **PostHog/posthog-elixir**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
+- **PostHog/posthog-elixir**: Overall `C` -> `C` (score delta `+0.04`, debt delta `-0.04`)
+  - `dependency_health`: `A` -> `A` (`+0.24`)
 - **PostHog/posthog-go**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/posthog-python**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/posthog-rs**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
@@ -115,7 +117,8 @@
 - **chatwoot/charts**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot-react-native-widget**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `-0.08`, debt delta `+0.08`)
+  - `code_quality`: `A` -> `A` (`-0.36`)
 - **directus/directus**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/mcp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/rstore**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-elixir
 # Repository Architecture Analysis: PostHog/posthog-elixir
 
 ## Metadata
-- **SHA**: `b44477f0077ec9b6cb236924cfa4a8d9ef678a31`
+- **SHA**: `7d5d74a3b94492bc2d8ba57611afc7e93f22cc5b`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 98
+- **component_count**: 99
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 98
+- **files_analyzed**: 99
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Elixir Mix
 - **import_edges**: 0 entry(ies)
-- **loc**: 36062
+- **loc**: 36471
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 29393
-- **test_file_count**: 51
+- **sloc**: 29737
+- **test_file_count**: 52
 
 # Architecture: PostHog/posthog-elixir
 
 ## Context
 - **Repository**: `PostHog/posthog-elixir`
-- **SHA**: `b44477f0077ec9b6cb236924cfa4a8d9ef678a31`
+- **SHA**: `7d5d74a3b94492bc2d8ba57611afc7e93f22cc5b`
 - **Ecosystem**: Elixir
 - **Framework**: Elixir Mix
 
@@ -49,13 +49,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/posthog-elixir (98 components)"]):::atlasRoot
-    subgraph sg_dir_0_test["test (46)"]
+    repo_root(["PostHog/posthog-elixir (99 components)"]):::atlasRoot
+    subgraph sg_dir_0_test["test (47)"]
       direction TB
-      dir_0_test["test (46)"]:::atlasCategory
+      dir_0_test["test (47)"]:::atlasCategory
       sub_0_0_posthog["posthog (36)"]:::atlasWorkflow
       dir_0_test --> sub_0_0_posthog
-      sub_0_1_support["support (5)"]:::atlasWorkflow
+      sub_0_1_support["support (6)"]:::atlasWorkflow
       dir_0_test --> sub_0_1_support
       sub_0_2__module_root_["(module root) (3)"]:::atlasWorkflow
       dir_0_test --> sub_0_2__module_root_
@@ -95,9 +95,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 98 across 5 module group(s):
+Showing top 60 representative components out of 99 across 5 module group(s):
 
-- **Module `test`** (46 components — module: 46)
+- **Module `test`** (47 components — module: 47)
 - **Module `lib`** (36 components — module: 36)
 - **Module `sdk_compliance_adapter`** (9 components — module: 9)
 - **Module `config`** (4 components — module: 4)
@@ -151,6 +151,7 @@ Showing top 60 representative components out of 98 across 5 module group(s):
 - **known_absent_property_keys_test** (`test/posthog/feature_flags/known_absent_property_keys_test.exs`): module
 - **lib** (`lib/posthog/lib.ex`): module
 - **llm_analytics** (`lib/posthog/llm_analytics.ex`): module
+- **llm_analytics_structs** (`test/support/llm_analytics_structs.ex`): module
 - **llm_analytics_test** (`test/posthog/llm_analytics_test.exs`): module
 - **local_evaluation_integration_test** (`test/posthog/feature_flags/local_evaluation_integration_test.exs`): module
 - **local_evaluator** (`lib/posthog/feature_flags/local_evaluator.ex`): module
@@ -162,18 +163,17 @@ Showing top 60 representative components out of 98 across 5 module group(s):
 - **mix** (`mix.exs`): module
 - **mix** (`sdk_compliance_adapter/mix.exs`): module
 - **mocks** (`test/support/api/mocks.ex`): module
-- **open_feature** (`lib/posthog/open_feature.ex`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (70.76/100)
-- **Technical Debt Score**: 29.24
-- **Estimated Remediation Effort**: 41.31h
+- **Overall Grade**: `C` (70.80/100)
+- **Technical Debt Score**: 29.20
+- **Estimated Remediation Effort**: 41.30h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 96.43 | 0.15 | dependencies=14, outdated=0, vulnerable=1, has_lockfile=False |
+| Dependency Health | `A` | 96.67 | 0.15 | dependencies=15, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 72.00 | 0.15 | workflows=8, operational_antipatterns=11, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=27, secrets=0, pipeline_security_findings=1 |
@@ -181,7 +181,7 @@ Showing top 60 representative components out of 98 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 14 | **Vulnerabilities**: 27 | **Secrets**: 0
+- **Dependencies Parsed**: 15 | **Vulnerabilities**: 27 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `EEF-CVE-2026-105659`** `bandit` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -218,6 +218,7 @@ Showing top 60 representative components out of 98 across 5 module group(s):
 - `ex_doc` `0.37` (hex, `mix.exs`)
 - `logger_handler_kit` `0.4` (hex, `mix.exs`)
 - `logger_json` `7.0` (hex, `mix.exs`)
+- `mint` `1.10.2` (hex, `mix.exs`)
 - `mox` `1.1` (hex, `mix.exs`)
 - `nimble_options` `1.1` (hex, `mix.exs`)
 - `nimble_ownership` `1.0` (hex, `mix.exs`)

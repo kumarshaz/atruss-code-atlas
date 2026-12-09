@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-php
 # Repository Architecture Analysis: getsentry/sentry-php
 
 ## Metadata
-- **SHA**: `5c6af0ea061992417911c3ffaa7d14f7aae875d5`
+- **SHA**: `cf45b319f98bdd86e9f8ce9fafc4fe006b6b4805`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for getsentry/sentry-php
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.13
 - **file_complexities**: 1 entry(ies)
-- **files_analyzed**: 312
+- **files_analyzed**: 313
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 3 entry(ies)
-- **loc**: 59245
+- **loc**: 59469
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 1
-- **sloc**: 39919
+- **sloc**: 40066
 - **test_file_count**: 184
 
 # Architecture: getsentry/sentry-php
 
 ## Context
 - **Repository**: `getsentry/sentry-php`
-- **SHA**: `5c6af0ea061992417911c3ffaa7d14f7aae875d5`
+- **SHA**: `cf45b319f98bdd86e9f8ce9fafc4fe006b6b4805`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -50,28 +50,28 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["getsentry/sentry-php (251 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (174)"]
+    subgraph sg_dir_0_src["src (175)"]
       direction TB
-      dir_0_src["src (174)"]:::atlasCategory
+      dir_0_src["src (175)"]:::atlasCategory
       sub_0_0__module_root_["(module root) (28)"]:::atlasWorkflow
       dir_0_src --> sub_0_0__module_root_
       sub_0_1_Serializer["Serializer (20)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_Serializer
       sub_0_2_DataCollection["DataCollection (18)"]:::atlasWorkflow
       dir_0_src --> sub_0_2_DataCollection
-      sub_0_more["+19 more submodules (108)"]:::atlasMore
+      sub_0_more["+19 more submodules (109)"]:::atlasMore
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
-    subgraph sg_dir_1_tests["tests (74)"]
+    subgraph sg_dir_1_tests["tests (73)"]
       direction TB
-      dir_1_tests["tests (74)"]:::atlasCategory
+      dir_1_tests["tests (73)"]:::atlasCategory
       sub_1_0__module_root_["(module root) (29)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0__module_root_
       sub_1_1_DataCollection["DataCollection (14)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_DataCollection
-      sub_1_2_Integration["Integration (9)"]:::atlasWorkflow
-      dir_1_tests --> sub_1_2_Integration
+      sub_1_2_Fixtures["Fixtures (8)"]:::atlasWorkflow
+      dir_1_tests --> sub_1_2_Fixtures
       sub_1_more["+6 more submodules (22)"]:::atlasMore
       dir_1_tests --> sub_1_more
     end
@@ -88,8 +88,8 @@ graph TD;
 
 Showing top 60 representative components out of 251 across 5 module group(s):
 
-- **Module `src`** (174 components — module: 174)
-- **Module `tests`** (74 components — module: 74)
+- **Module `src`** (175 components — module: 175)
+- **Module `tests`** (73 components — module: 73)
 - **Module `(root)`** (1 components — module: 1)
 - **Module `decision-model-linter`** (1 components — MODULE: 1)
 - **Module `stubs`** (1 components — module: 1)

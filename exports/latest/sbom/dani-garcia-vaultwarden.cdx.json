@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:b53b8c1e-67f0-4782-809e-8a7462f03157",
+  "serialNumber": "urn:uuid:070f8484-51af-40df-b042-6fc79fc809ce",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/dani-garcia/vaultwarden@388b74eb4f337a72b0c0a6e7d0e373279603ee8e",
+      "bom-ref": "pkg:github/dani-garcia/vaultwarden@1139c2c31596f2345e6689d6b7a6601b0c8c5148",
       "name": "dani-garcia/vaultwarden",
-      "version": "388b74eb4f337a72b0c0a6e7d0e373279603ee8e"
+      "version": "1139c2c31596f2345e6689d6b7a6601b0c8c5148"
     }
   },
   "components": [
@@ -10164,6 +10164,72 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/serde_valid@3.2.0",
+      "name": "serde_valid",
+      "version": "3.2.0",
+      "purl": "pkg:cargo/serde_valid@3.2.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock,Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/serde_valid_derive@3.2.0",
+      "name": "serde_valid_derive",
+      "version": "3.2.0",
+      "purl": "pkg:cargo/serde_valid_derive@3.2.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/serde_valid_literal@3.2.0",
+      "name": "serde_valid_literal",
+      "version": "3.2.0",
+      "purl": "pkg:cargo/serde_valid_literal@3.2.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/serde_with@3.25.0",
       "name": "serde_with",
       "version": "3.25.0",
@@ -19329,7 +19395,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/dani-garcia/vaultwarden@388b74eb4f337a72b0c0a6e7d0e373279603ee8e",
+      "ref": "pkg:github/dani-garcia/vaultwarden@1139c2c31596f2345e6689d6b7a6601b0c8c5148",
       "dependsOn": [
         "pkg:cargo/argon2@0.6.0",
         "pkg:cargo/aws-config@1.13.4",
@@ -19392,6 +19458,7 @@
         "pkg:cargo/serde_cbor_2@0.13.0",
         "pkg:cargo/serde_json@1.0.154",
         "pkg:cargo/serde_repr@0.1.21",
+        "pkg:cargo/serde_valid@3.2.0",
         "pkg:cargo/subtle@2.6.1",
         "pkg:cargo/svg-hush@0.9.7",
         "pkg:cargo/syn@3.0.10",
@@ -21259,6 +21326,18 @@
     },
     {
       "ref": "pkg:cargo/serde_urlencoded@0.7.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/serde_valid@3.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/serde_valid_derive@3.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/serde_valid_literal@3.2.0",
       "dependsOn": []
     },
     {
