@@ -2666,10 +2666,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 45.93,
+    "overall_score": 45.87,
     "overall_grade": "F",
-    "technical_debt_score": 54.07,
-    "remediation_hours": 99.51,
+    "technical_debt_score": 54.13,
+    "remediation_hours": 100.53,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2683,7 +2683,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=15, secrets=0, pipeline_security_findings=2"
+        "details": "vulnerabilities=16, secrets=0, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2701,10 +2701,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 94.88,
+        "score": 94.49,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=127, outdated=0, vulnerable=13, has_lockfile=True"
+        "details": "dependencies=127, outdated=0, vulnerable=14, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3237,7 +3237,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-47j5-f64q-w7xc"
+      ]
     },
     {
       "name": "Microsoft.AspNetCore.Identity.UI",
@@ -4421,6 +4423,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "src/Identity.API/Identity.API.csproj",
       "line": 12
+    },
+    {
+      "id": "GHSA-47j5-f64q-w7xc",
+      "package": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "purl": "pkg:nuget/Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "src/Identity.API/Identity.API.csproj",
+      "line": 13
     },
     {
       "id": "GHSA-jwvw-v7c5-m82h",

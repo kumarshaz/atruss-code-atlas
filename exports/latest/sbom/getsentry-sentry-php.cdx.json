@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:17fd2203-4b3c-4a42-99f2-b34671fddc03",
+  "serialNumber": "urn:uuid:925de247-7eeb-41a1-9e37-a0b873883756",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/getsentry/sentry-php@cf45b319f98bdd86e9f8ce9fafc4fe006b6b4805",
+      "bom-ref": "pkg:github/getsentry/sentry-php@f04f1bc3edf8258160201058801d63f652fe2f2a",
       "name": "getsentry/sentry-php",
-      "version": "cf45b319f98bdd86e9f8ce9fafc4fe006b6b4805"
+      "version": "f04f1bc3edf8258160201058801d63f652fe2f2a"
     }
   },
   "components": [
@@ -113,27 +113,6 @@
       "bom-ref": "pkg:composer/guzzlehttp/psr7",
       "name": "guzzlehttp/psr7",
       "purl": "pkg:composer/guzzlehttp/psr7",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "composer"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "composer.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:composer/jean85/pretty-package-versions",
-      "name": "jean85/pretty-package-versions",
-      "purl": "pkg:composer/jean85/pretty-package-versions",
       "scope": "required",
       "properties": [
         {
@@ -435,27 +414,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:composer/symfony/options-resolver",
-      "name": "symfony/options-resolver",
-      "purl": "pkg:composer/symfony/options-resolver",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "composer"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "composer.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/%40sentry/decision-model-linter@0.3.0",
       "name": "@sentry/decision-model-linter",
       "version": "0.3.0",
@@ -486,12 +444,10 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/getsentry/sentry-php@cf45b319f98bdd86e9f8ce9fafc4fe006b6b4805",
+      "ref": "pkg:github/getsentry/sentry-php@f04f1bc3edf8258160201058801d63f652fe2f2a",
       "dependsOn": [
         "pkg:composer/guzzlehttp/psr7",
-        "pkg:composer/jean85/pretty-package-versions",
         "pkg:composer/psr/log",
-        "pkg:composer/symfony/options-resolver",
         "pkg:npm/%40sentry/decision-model-linter@0.3.0"
       ]
     },
@@ -513,10 +469,6 @@
     },
     {
       "ref": "pkg:composer/guzzlehttp/psr7",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:composer/jean85/pretty-package-versions",
       "dependsOn": []
     },
     {
@@ -569,10 +521,6 @@
     },
     {
       "ref": "pkg:composer/spiral/roadrunner-worker@3.6",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:composer/symfony/options-resolver",
       "dependsOn": []
     },
     {

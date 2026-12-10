@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-php
 # Repository Architecture Analysis: getsentry/sentry-php
 
 ## Metadata
-- **SHA**: `cf45b319f98bdd86e9f8ce9fafc4fe006b6b4805`
+- **SHA**: `f04f1bc3edf8258160201058801d63f652fe2f2a`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -18,24 +18,24 @@ description: Arc42 and Pipeline report for getsentry/sentry-php
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.13
 - **file_complexities**: 1 entry(ies)
-- **files_analyzed**: 313
+- **files_analyzed**: 318
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
-- **framework**: Symfony
+- **framework**: PHP Composer
 - **import_edges**: 3 entry(ies)
-- **loc**: 59469
+- **loc**: 59707
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 1
-- **sloc**: 40066
-- **test_file_count**: 184
+- **sloc**: 40387
+- **test_file_count**: 186
 
 # Architecture: getsentry/sentry-php
 
 ## Context
 - **Repository**: `getsentry/sentry-php`
-- **SHA**: `cf45b319f98bdd86e9f8ce9fafc4fe006b6b4805`
+- **SHA**: `f04f1bc3edf8258160201058801d63f652fe2f2a`
 - **Ecosystem**: PHP
-- **Framework**: Symfony
+- **Framework**: PHP Composer
 
 ## Building Block View
 
@@ -50,29 +50,29 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["getsentry/sentry-php (251 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (175)"]
+    subgraph sg_dir_0_src["src (180)"]
       direction TB
-      dir_0_src["src (175)"]:::atlasCategory
-      sub_0_0__module_root_["(module root) (28)"]:::atlasWorkflow
+      dir_0_src["src (180)"]:::atlasCategory
+      sub_0_0__module_root_["(module root) (29)"]:::atlasWorkflow
       dir_0_src --> sub_0_0__module_root_
       sub_0_1_Serializer["Serializer (20)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_Serializer
-      sub_0_2_DataCollection["DataCollection (18)"]:::atlasWorkflow
+      sub_0_2_DataCollection["DataCollection (16)"]:::atlasWorkflow
       dir_0_src --> sub_0_2_DataCollection
-      sub_0_more["+19 more submodules (109)"]:::atlasMore
+      sub_0_more["+19 more submodules (115)"]:::atlasMore
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
-    subgraph sg_dir_1_tests["tests (73)"]
+    subgraph sg_dir_1_tests["tests (68)"]
       direction TB
-      dir_1_tests["tests (73)"]:::atlasCategory
+      dir_1_tests["tests (68)"]:::atlasCategory
       sub_1_0__module_root_["(module root) (29)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0__module_root_
-      sub_1_1_DataCollection["DataCollection (14)"]:::atlasWorkflow
+      sub_1_1_DataCollection["DataCollection (12)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_DataCollection
       sub_1_2_Fixtures["Fixtures (8)"]:::atlasWorkflow
       dir_1_tests --> sub_1_2_Fixtures
-      sub_1_more["+6 more submodules (22)"]:::atlasMore
+      sub_1_more["+6 more submodules (19)"]:::atlasMore
       dir_1_tests --> sub_1_more
     end
     repo_root --> dir_1_tests
@@ -88,8 +88,8 @@ graph TD;
 
 Showing top 60 representative components out of 251 across 5 module group(s):
 
-- **Module `src`** (175 components — module: 175)
-- **Module `tests`** (73 components — module: 73)
+- **Module `src`** (180 components — module: 180)
+- **Module `tests`** (68 components — module: 68)
 - **Module `(root)`** (1 components — module: 1)
 - **Module `decision-model-linter`** (1 components — MODULE: 1)
 - **Module `stubs`** (1 components — module: 1)
@@ -111,7 +111,8 @@ Showing top 60 representative components out of 251 across 5 module group(s):
 - **AttributeTest** (`tests/Attributes/AttributeTest.php`): module
 - **Breadcrumb** (`src/Breadcrumb.php`): module
 - **BreadcrumbHandler** (`src/Monolog/BreadcrumbHandler.php`): module
-- **BreadcrumbSeralizerTrait** (`src/Serializer/Traits/BreadcrumbSeralizerTrait.php`): module
+- **BreadcrumbRecorder** (`src/State/BreadcrumbRecorder.php`): module
+- **BreadcrumbSerializerTrait** (`src/Serializer/Traits/BreadcrumbSerializerTrait.php`): module
 - **BreadcrumbTest** (`tests/BreadcrumbTest.php`): module
 - **BrokenClass** (`tests/Fixtures/code/BrokenClass.php`): module
 - **ByteAttachment** (`src/Attachment/ByteAttachment.php`): module
@@ -137,13 +138,14 @@ Showing top 60 representative components out of 251 across 5 module group(s):
 - **DataCategory** (`src/Transport/DataCategory.php`): module
 - **DataCollectionOptions** (`src/DataCollection/DataCollectionOptions.php`): module
 - **DataCollectionOptionsTest** (`tests/DataCollection/DataCollectionOptionsTest.php`): module
-- **DataCollectionPolicy** (`src/DataCollection/DataCollectionPolicy.php`): module
-- **DataCollectionPolicyTest** (`tests/DataCollection/DataCollectionPolicyTest.php`): module
 - **DatabaseDataCollector** (`src/DataCollection/DatabaseDataCollector.php`): module
 - **DatabaseDataCollectorTest** (`tests/DataCollection/DatabaseDataCollectorTest.php`): module
 - **DebugFileLogger** (`src/Logger/DebugFileLogger.php`): module
 - **DebugLogger** (`src/Logger/DebugLogger.php`): module
 - **DebugStdOutLogger** (`src/Logger/DebugStdOutLogger.php`): module
+- **DebugType** (`src/Util/DebugType.php`): module
+- **DedupeIntegration** (`src/Integration/DedupeIntegration.php`): module
+- **DedupeIntegrationTest** (`tests/Integration/DedupeIntegrationTest.php`): module
 - **DiscardedEvent** (`src/ClientReport/DiscardedEvent.php`): module
 - **DistributionMetric** (`src/Metrics/Types/DistributionMetric.php`): module
 - **Dsn** (`src/Dsn.php`): module
@@ -152,19 +154,17 @@ Showing top 60 representative components out of 251 across 5 module group(s):
 - **EnvelopeItemInterface** (`src/Serializer/EnvelopItems/EnvelopeItemInterface.php`): module
 - **EnvironmentIntegration** (`src/Integration/EnvironmentIntegration.php`): module
 - **EnvironmentIntegrationTest** (`tests/Integration/EnvironmentIntegrationTest.php`): module
-- **ErrorHandler** (`src/ErrorHandler.php`): module
-- **ErrorListenerIntegration** (`src/Integration/ErrorListenerIntegration.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (66.90/100)
-- **Technical Debt Score**: 33.10
-- **Estimated Remediation Effort**: 48.30h
+- **Overall Grade**: `D` (66.76/100)
+- **Technical Debt Score**: 33.24
+- **Estimated Remediation Effort**: 48.34h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 99.81 | 0.20 | avg_cc=1.00, max_cc=1, duplication=0.13%, dead_code=0 |
-| Dependency Health | `A` | 90.91 | 0.15 | dependencies=22, outdated=0, vulnerable=4, has_lockfile=True |
+| Dependency Health | `A` | 90.00 | 0.15 | dependencies=20, outdated=0, vulnerable=4, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 52.00 | 0.15 | workflows=6, operational_antipatterns=11, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=27, secrets=0, pipeline_security_findings=3 |
@@ -172,7 +172,7 @@ Showing top 60 representative components out of 251 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 22 | **Vulnerabilities**: 27 | **Secrets**: 0
+- **Dependencies Parsed**: 20 | **Vulnerabilities**: 27 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-25mq-v84q-4j7r`** `guzzlehttp/guzzle` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -205,9 +205,7 @@ Showing top 60 representative components out of 251 across 5 module group(s):
 
 ### Inventory Sample
 - `guzzlehttp/psr7` `*` (composer, `composer.json`)
-- `jean85/pretty-package-versions` `*` (composer, `composer.json`)
 - `psr/log` `*` (composer, `composer.json`)
-- `symfony/options-resolver` `*` (composer, `composer.json`)
 - `@sentry/decision-model-linter` `0.3.0` (npm, `decision-model-linter/package-lock.json`)
 - `@sentry/decision-model-linter` `0.3.0` (npm, `decision-model-linter/package.json`)
 - `carthage-software/mago` `1.60.2` (composer, `composer.json`)

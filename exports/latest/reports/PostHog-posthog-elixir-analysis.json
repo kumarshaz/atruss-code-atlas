@@ -1,11 +1,11 @@
 {
   "repository": "PostHog/posthog-elixir",
-  "sha": "7d5d74a3b94492bc2d8ba57611afc7e93f22cc5b",
+  "sha": "e9be010c4f5f39e83df511cb5d447ab4f4e07872",
   "ecosystem": "Elixir",
   "metrics": {
     "files_analyzed": 99,
-    "loc": 36471,
-    "sloc": 29737,
+    "loc": 36517,
+    "sloc": 29768,
     "component_count": 99,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -818,7 +818,8 @@
               "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.GH_APP_POSTHOG_ELIXIR_RELEASER_APP_ID }}",
-                "private-key": "${{ secrets.GH_APP_POSTHOG_ELIXIR_RELEASER_PRIVATE_KEY }}"
+                "private-key": "${{ secrets.GH_APP_POSTHOG_ELIXIR_RELEASER_PRIVATE_KEY }}",
+                "permission-contents": "write"
               }
             },
             {
@@ -827,15 +828,15 @@
               "with": {
                 "ref": "main",
                 "fetch-depth": 0,
-                "token": "${{ steps.releaser.outputs.token }}"
+                "persist-credentials": false
               }
             },
             {
               "name": "Set up Elixir",
               "uses": "erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124",
               "with": {
-                "elixir-version": "1.19.5",
-                "otp-version": "28.3.1"
+                "elixir-version": "1.19.7",
+                "otp-version": "28.5.0.10"
               }
             },
             {
@@ -852,13 +853,13 @@
               "uses": "actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
               "with": {
                 "path": "~/.cargo/bin/sampo",
-                "key": "sampo-${{ runner.os }}-${{ runner.arch }}"
+                "key": "sampo-0.22.0-${{ runner.os }}-${{ runner.arch }}"
               }
             },
             {
               "name": "Install Sampo CLI",
               "if": "steps.cache-sampo.outputs.cache-hit != 'true'",
-              "run": "cargo install sampo"
+              "run": "cargo install sampo --version 0.22.0 --locked"
             },
             {
               "name": "Install Hex dependencies",
@@ -872,7 +873,7 @@
               "name": "Prepare release with Sampo",
               "id": "sampo-release",
               "env": {
-                "GITHUB_TOKEN": "${{ steps.releaser.outputs.token }}"
+                "GITHUB_TOKEN": "${{ github.token }}"
               },
               "run": "sampo release\nnew_version=$(grep '@version \"' mix.exs | grep -o '\"[0-9]\\+\\.[0-9]\\+\\.[0-9]\\+\"' | tr -d '\"')\necho \"new_version=$new_version\" >> \"$GITHUB_OUTPUT\"\n"
             },
@@ -907,7 +908,6 @@
               "name": "Publish with Sampo",
               "if": "steps.commit-release.outputs.commit-hash != ''",
               "env": {
-                "GITHUB_TOKEN": "${{ steps.releaser.outputs.token }}",
                 "HEX_API_KEY": "${{ secrets.HEX_API_KEY }}"
               },
               "run": "sampo publish -- --yes"
@@ -915,7 +915,10 @@
             {
               "name": "Push tags",
               "if": "steps.commit-release.outputs.commit-hash != ''",
-              "run": "git push origin --tags"
+              "env": {
+                "GH_APP_TOKEN": "${{ steps.releaser.outputs.token }}"
+              },
+              "run": "git push \"https://x-access-token:${GH_APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git\" --tags"
             },
             {
               "name": "Create GitHub Release",
@@ -1051,7 +1054,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 76,
-          "end_line": 224,
+          "end_line": 226,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1061,8 +1064,8 @@
           "message": "Job 'notify-released' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 225,
-          "end_line": 241,
+          "start_line": 227,
+          "end_line": 243,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1141,8 +1144,8 @@
             {
               "uses": "erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124",
               "with": {
-                "elixir-version": "1.19.5",
-                "otp-version": "28.3.1"
+                "elixir-version": "1.19.7",
+                "otp-version": "28.5.0.10"
               }
             },
             {
@@ -1155,7 +1158,12 @@
         },
         "compliance": {
           "name": "PostHog SDK compliance tests",
-          "uses": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml@574c029da75e96d55c11a54d942a6df983a58ea2",
+          "permissions": {
+            "contents": "read",
+            "packages": "read",
+            "pull-requests": "write"
+          },
+          "uses": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml@732ce7c12b394225d5770a66ad3947c9ff6bab87",
           "with": {
             "adapter-dockerfile": "sdk_compliance_adapter/Dockerfile",
             "adapter-context": ".",
@@ -1199,8 +1207,8 @@
           "message": "Job 'adapter-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdk-compliance.yml",
-          "start_line": 15,
-          "end_line": 28,
+          "start_line": 13,
+          "end_line": 26,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],

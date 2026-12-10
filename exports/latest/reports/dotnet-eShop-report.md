@@ -158,17 +158,17 @@ Showing top 60 representative components out of 124 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (45.93/100)
-- **Technical Debt Score**: 54.07
-- **Estimated Remediation Effort**: 99.51h
+- **Overall Grade**: `F` (45.87/100)
+- **Technical Debt Score**: 54.13
+- **Estimated Remediation Effort**: 100.53h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 52.00 | 0.20 | avg_cc=1.64, max_cc=17, duplication=83.72%, dead_code=85 |
-| Dependency Health | `A` | 94.88 | 0.15 | dependencies=127, outdated=0, vulnerable=13, has_lockfile=True |
+| Dependency Health | `A` | 94.49 | 0.15 | dependencies=127, outdated=0, vulnerable=14, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.74, max_cognitive=28, fitness_violations=10, oversized_files=1 |
 | Pipeline Health | `C` | 72.00 | 0.15 | workflows=5, operational_antipatterns=8, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=0, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -186,10 +186,11 @@ Showing top 60 representative components out of 124 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 127 | **Vulnerabilities**: 15 | **Secrets**: 0
+- **Dependencies Parsed**: 127 | **Vulnerabilities**: 16 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-4625-4j76-fww9`** `OpenTelemetry.Exporter.OpenTelemetryProtocol` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-47j5-f64q-w7xc`** `Microsoft.AspNetCore.Identity.EntityFrameworkCore` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-f7vh-h5g3-7jrh`** `Aspire.Hosting.AppHost` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f7vh-h5g3-7jrh`** `Aspire.Hosting.AppHost` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f7vh-h5g3-7jrh`** `Aspire.Hosting.AppHost` `` (fixed: `none`, UNREACHABLE_DORMANT)

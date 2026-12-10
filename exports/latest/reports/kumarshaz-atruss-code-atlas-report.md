@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 # Repository Architecture Analysis: kumarshaz/atruss-code-atlas
 
 ## Metadata
-- **SHA**: `0b1d38558cb7eab345c911a87aacf27bbd1a25ea`
+- **SHA**: `114c85ac237eacde69c05084fcb57318e830d79d`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 
 ## Context
 - **Repository**: `kumarshaz/atruss-code-atlas`
-- **SHA**: `0b1d38558cb7eab345c911a87aacf27bbd1a25ea`
+- **SHA**: `114c85ac237eacde69c05084fcb57318e830d79d`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -118,17 +118,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (47.94/100)
-- **Technical Debt Score**: 52.06
-- **Estimated Remediation Effort**: 216.00h
+- **Overall Grade**: `F` (47.92/100)
+- **Technical Debt Score**: 52.08
+- **Estimated Remediation Effort**: 219.00h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 26.48 | 0.20 | avg_cc=6.88, max_cc=124, duplication=77.42%, dead_code=4 |
-| Dependency Health | `A` | 98.07 | 0.15 | dependencies=595, outdated=0, vulnerable=23, has_lockfile=True |
+| Dependency Health | `A` | 97.98 | 0.15 | dependencies=595, outdated=0, vulnerable=24, has_lockfile=True |
 | Maintainability | `F` | 20.20 | 0.15 | avg_cognitive=10.60, max_cognitive=304, fitness_violations=3, oversized_files=14 |
 | Pipeline Health | `A` | 96.00 | 0.15 | workflows=5, operational_antipatterns=2, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=92, secrets=33, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=95, secrets=33, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -139,7 +139,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 595 | **Vulnerabilities**: 92 | **Secrets**: 33
+- **Dependencies Parsed**: 595 | **Vulnerabilities**: 95 | **Secrets**: 33
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-26w7-cxv4-gfx2`** `astro` `6.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -150,6 +150,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `6.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `6.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-376h-93r7-7g6f`** `astro` `6.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-376h-93r7-7g6f`** `astro` `6.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4g3v-8h47-v7g6`** `astro` `6.1.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -157,6 +158,7 @@ graph TD;
 - **[MEDIUM] `GHSA-4q55-j62x-fr9h`** `devalue` `5.6.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4vpr-x523-8j87`** `svgo` `4.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -177,11 +179,9 @@ graph TD;
 - **[MEDIUM] `GHSA-98hj-9722-w3j8`** `astro` `6.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9hjg-9r4m-mvj7`** `requests` `2.31.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9hjg-9r4m-mvj7`** `requests` `2.31.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9rgm-9g3h-6x36`** `devalue` `5.6.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-9wx4-h78v-vm56`** `requests` `2.31.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-9wx4-h78v-vm56`** `requests` `2.31.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-f23m-r3pf-42rh`** `lodash-es` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/bitwarden-directory-connector-analysis.json:1719` (`"APP_STORE_CONNECT_AUTH_KEY_PATH": "~/pr***REDACTED***",`)

@@ -1,11 +1,11 @@
 {
   "repository": "getsentry/sentry-php",
-  "sha": "cf45b319f98bdd86e9f8ce9fafc4fe006b6b4805",
+  "sha": "f04f1bc3edf8258160201058801d63f652fe2f2a",
   "ecosystem": "PHP",
   "metrics": {
-    "files_analyzed": 313,
-    "loc": 59469,
-    "sloc": 40066,
+    "files_analyzed": 318,
+    "loc": 59707,
+    "sloc": 40387,
     "component_count": 251,
     "avg_cyclomatic_complexity": 1.0,
     "max_cyclomatic_complexity": 1,
@@ -40,8 +40,8 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 184,
-    "framework": "Symfony",
+    "test_file_count": 186,
+    "framework": "PHP Composer",
     "fitness_passed": true,
     "fitness_violation_count": 0
   },
@@ -1194,6 +1194,12 @@
       "line": 1
     },
     {
+      "name": "NoOpClient",
+      "type": "module",
+      "file": "src/NoOpClient.php",
+      "line": 1
+    },
+    {
       "name": "Options",
       "type": "module",
       "file": "src/Options.php",
@@ -1326,12 +1332,6 @@
       "line": 1
     },
     {
-      "name": "DataCollectionPolicy",
-      "type": "module",
-      "file": "src/DataCollection/DataCollectionPolicy.php",
-      "line": 1
-    },
-    {
       "name": "DatabaseDataCollector",
       "type": "module",
       "file": "src/DataCollection/DatabaseDataCollector.php",
@@ -1404,12 +1404,6 @@
       "line": 1
     },
     {
-      "name": "LegacyRequestBodyCollector",
-      "type": "module",
-      "file": "src/DataCollection/LegacyRequestBodyCollector.php",
-      "line": 1
-    },
-    {
       "name": "Psr7BodyReader",
       "type": "module",
       "file": "src/DataCollection/Psr7BodyReader.php",
@@ -1479,6 +1473,12 @@
       "name": "AbstractErrorListenerIntegration",
       "type": "module",
       "file": "src/Integration/AbstractErrorListenerIntegration.php",
+      "line": 1
+    },
+    {
+      "name": "DedupeIntegration",
+      "type": "module",
+      "file": "src/Integration/DedupeIntegration.php",
       "line": 1
     },
     {
@@ -1620,12 +1620,6 @@
       "line": 1
     },
     {
-      "name": "TraceMetrics",
-      "type": "module",
-      "file": "src/Metrics/TraceMetrics.php",
-      "line": 1
-    },
-    {
       "name": "CounterMetric",
       "type": "module",
       "file": "src/Metrics/Types/CounterMetric.php",
@@ -1671,12 +1665,6 @@
       "name": "ExceptionToSentryIssueHandler",
       "type": "module",
       "file": "src/Monolog/ExceptionToSentryIssueHandler.php",
-      "line": 1
-    },
-    {
-      "name": "Handler",
-      "type": "module",
-      "file": "src/Monolog/Handler.php",
       "line": 1
     },
     {
@@ -1872,15 +1860,15 @@
       "line": 1
     },
     {
-      "name": "BreadcrumbSeralizerTrait",
+      "name": "BreadcrumbSerializerTrait",
       "type": "module",
-      "file": "src/Serializer/Traits/BreadcrumbSeralizerTrait.php",
+      "file": "src/Serializer/Traits/BreadcrumbSerializerTrait.php",
       "line": 1
     },
     {
-      "name": "StacktraceFrameSeralizerTrait",
+      "name": "StacktraceFrameSerializerTrait",
       "type": "module",
-      "file": "src/Serializer/Traits/StacktraceFrameSeralizerTrait.php",
+      "file": "src/Serializer/Traits/StacktraceFrameSerializerTrait.php",
       "line": 1
     },
     {
@@ -1890,27 +1878,39 @@
       "line": 1
     },
     {
-      "name": "Hub",
+      "name": "BreadcrumbRecorder",
       "type": "module",
-      "file": "src/State/Hub.php",
+      "file": "src/State/BreadcrumbRecorder.php",
       "line": 1
     },
     {
-      "name": "HubAdapter",
+      "name": "EventRecorder",
       "type": "module",
-      "file": "src/State/HubAdapter.php",
+      "file": "src/State/EventRecorder.php",
       "line": 1
     },
     {
-      "name": "HubInterface",
+      "name": "GlobalScope",
       "type": "module",
-      "file": "src/State/HubInterface.php",
+      "file": "src/State/GlobalScope.php",
       "line": 1
     },
     {
-      "name": "Layer",
+      "name": "IsolationScope",
       "type": "module",
-      "file": "src/State/Layer.php",
+      "file": "src/State/IsolationScope.php",
+      "line": 1
+    },
+    {
+      "name": "MergedScope",
+      "type": "module",
+      "file": "src/State/MergedScope.php",
+      "line": 1
+    },
+    {
+      "name": "MutableScope",
+      "type": "module",
+      "file": "src/State/MutableScope.php",
       "line": 1
     },
     {
@@ -1935,6 +1935,12 @@
       "name": "Scope",
       "type": "module",
       "file": "src/State/Scope.php",
+      "line": 1
+    },
+    {
+      "name": "ScopeData",
+      "type": "module",
+      "file": "src/State/ScopeData.php",
       "line": 1
     },
     {
@@ -2016,6 +2022,12 @@
       "line": 1
     },
     {
+      "name": "TransactionSampler",
+      "type": "module",
+      "file": "src/Tracing/TransactionSampler.php",
+      "line": 1
+    },
+    {
       "name": "TransactionSource",
       "type": "module",
       "file": "src/Tracing/TransactionSource.php",
@@ -2076,6 +2088,18 @@
       "line": 1
     },
     {
+      "name": "DebugType",
+      "type": "module",
+      "file": "src/Util/DebugType.php",
+      "line": 1
+    },
+    {
+      "name": "ExceptionStorage",
+      "type": "module",
+      "file": "src/Util/ExceptionStorage.php",
+      "line": 1
+    },
+    {
       "name": "Http",
       "type": "module",
       "file": "src/Util/Http.php",
@@ -2103,6 +2127,12 @@
       "name": "PrefixStripper",
       "type": "module",
       "file": "src/Util/PrefixStripper.php",
+      "line": 1
+    },
+    {
+      "name": "Random",
+      "type": "module",
+      "file": "src/Util/Random.php",
       "line": 1
     },
     {
@@ -2358,12 +2388,6 @@
       "line": 1
     },
     {
-      "name": "DataCollectionPolicyTest",
-      "type": "module",
-      "file": "tests/DataCollection/DataCollectionPolicyTest.php",
-      "line": 1
-    },
-    {
       "name": "DatabaseDataCollectorTest",
       "type": "module",
       "file": "tests/DataCollection/DatabaseDataCollectorTest.php",
@@ -2421,12 +2445,6 @@
       "name": "KeyValueDataFilterTest",
       "type": "module",
       "file": "tests/DataCollection/KeyValueDataFilterTest.php",
-      "line": 1
-    },
-    {
-      "name": "LegacyRequestBodyCollectorTest",
-      "type": "module",
-      "file": "tests/DataCollection/LegacyRequestBodyCollectorTest.php",
       "line": 1
     },
     {
@@ -2526,6 +2544,12 @@
       "line": 1
     },
     {
+      "name": "DedupeIntegrationTest",
+      "type": "module",
+      "file": "tests/Integration/DedupeIntegrationTest.php",
+      "line": 1
+    },
+    {
       "name": "EnvironmentIntegrationTest",
       "type": "module",
       "file": "tests/Integration/EnvironmentIntegrationTest.php",
@@ -2544,33 +2568,9 @@
       "line": 1
     },
     {
-      "name": "IntegrationRegistryTest",
+      "name": "IntegrationEventProcessorTest",
       "type": "module",
-      "file": "tests/Integration/IntegrationRegistryTest.php",
-      "line": 1
-    },
-    {
-      "name": "ModulesIntegrationTest",
-      "type": "module",
-      "file": "tests/Integration/ModulesIntegrationTest.php",
-      "line": 1
-    },
-    {
-      "name": "OTLPIntegrationTest",
-      "type": "module",
-      "file": "tests/Integration/OTLPIntegrationTest.php",
-      "line": 1
-    },
-    {
-      "name": "RequestIntegrationTest",
-      "type": "module",
-      "file": "tests/Integration/RequestIntegrationTest.php",
-      "line": 1
-    },
-    {
-      "name": "RoadRunnerWorkerModeIntegrationTest",
-      "type": "module",
-      "file": "tests/Integration/RoadRunnerWorkerModeIntegrationTest.php",
+      "file": "tests/Integration/IntegrationEventProcessorTest.php",
       "line": 1
     },
     {
@@ -2582,10 +2582,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 66.9,
+    "overall_score": 66.76,
     "overall_grade": "D",
-    "technical_debt_score": 33.1,
-    "remediation_hours": 48.3,
+    "technical_debt_score": 33.24,
+    "remediation_hours": 48.34,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2617,10 +2617,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 90.91,
+        "score": 90.0,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=22, outdated=0, vulnerable=4, has_lockfile=True"
+        "details": "dependencies=20, outdated=0, vulnerable=4, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2653,38 +2653,12 @@
       ]
     },
     {
-      "name": "jean85/pretty-package-versions",
-      "version": "",
-      "ecosystem": "composer",
-      "purl": "pkg:composer/jean85/pretty-package-versions",
-      "manifest_file": "composer.json",
-      "line": 30,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "psr/log",
       "version": "",
       "ecosystem": "composer",
       "purl": "pkg:composer/psr/log",
       "manifest_file": "composer.json",
-      "line": 31,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "symfony/options-resolver",
-      "version": "",
-      "ecosystem": "composer",
-      "purl": "pkg:composer/symfony/options-resolver",
-      "manifest_file": "composer.json",
-      "line": 32,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2697,7 +2671,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/carthage-software/mago@1.60.2",
       "manifest_file": "composer.json",
-      "line": 35,
+      "line": 33,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2710,7 +2684,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/friendsofphp/php-cs-fixer@3.4",
       "manifest_file": "composer.json",
-      "line": 36,
+      "line": 34,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2723,7 +2697,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/guzzlehttp/guzzle",
       "manifest_file": "composer.json",
-      "line": 37,
+      "line": 35,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2752,7 +2726,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/guzzlehttp/promises",
       "manifest_file": "composer.json",
-      "line": 38,
+      "line": 36,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2765,7 +2739,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/monolog/monolog",
       "manifest_file": "composer.json",
-      "line": 39,
+      "line": 37,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2780,7 +2754,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/nyholm/psr7@1.8",
       "manifest_file": "composer.json",
-      "line": 40,
+      "line": 38,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2793,7 +2767,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/open-telemetry/api@1.1",
       "manifest_file": "composer.json",
-      "line": 41,
+      "line": 39,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2806,7 +2780,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/open-telemetry/context@1.1",
       "manifest_file": "composer.json",
-      "line": 42,
+      "line": 40,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2819,7 +2793,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/open-telemetry/exporter-otlp@1.1",
       "manifest_file": "composer.json",
-      "line": 43,
+      "line": 41,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2832,7 +2806,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/open-telemetry/gen-otlp-protobuf@1.2.1",
       "manifest_file": "composer.json",
-      "line": 44,
+      "line": 42,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2845,7 +2819,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/open-telemetry/sem-conv@1.27",
       "manifest_file": "composer.json",
-      "line": 45,
+      "line": 43,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2858,7 +2832,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/open-telemetry/sdk@1.1",
       "manifest_file": "composer.json",
-      "line": 46,
+      "line": 44,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2871,7 +2845,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/phpstan/phpstan@2.2",
       "manifest_file": "composer.json",
-      "line": 47,
+      "line": 45,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2884,7 +2858,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/phpunit/phpunit",
       "manifest_file": "composer.json",
-      "line": 48,
+      "line": 46,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2903,7 +2877,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/spiral/roadrunner-http@3.6",
       "manifest_file": "composer.json",
-      "line": 49,
+      "line": 47,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2916,7 +2890,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/spiral/roadrunner-worker@3.6",
       "manifest_file": "composer.json",
-      "line": 50,
+      "line": 48,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -3040,7 +3014,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-94pj-82f3-465w",
@@ -3053,7 +3027,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-cwmx-hcrq-mhc3",
@@ -3066,7 +3040,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-cwxw-98qj-8qjx",
@@ -3079,7 +3053,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-f283-ghqc-fg79",
@@ -3092,7 +3066,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-f2wf-25xc-69c9",
@@ -3105,7 +3079,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-f7vp-7xgx-4w4r",
@@ -3118,7 +3092,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-g446-98w2-8p5w",
@@ -3131,7 +3105,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-h95v-h523-3mw8",
@@ -3144,7 +3118,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-m6ch-gg5f-wxx3",
@@ -3157,7 +3131,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-q559-8m2m-g699",
@@ -3170,7 +3144,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-v5mv-p594-2x33",
@@ -3183,7 +3157,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-w248-ffj2-4v5q",
@@ -3196,7 +3170,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-wm3w-8rrp-j577",
@@ -3209,7 +3183,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-wpwq-4j6v-78m3",
@@ -3222,7 +3196,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 37
+      "line": 35
     },
     {
       "id": "GHSA-f57v-q966-7fh6",
@@ -3235,7 +3209,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "composer.json",
-      "line": 39
+      "line": 37
     },
     {
       "id": "GHSA-9vw2-f4vp-x7gf",
@@ -3248,7 +3222,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "composer.json",
-      "line": 48
+      "line": 46
     },
     {
       "id": "GHSA-mh6w-vxff-9wqp",
@@ -3261,7 +3235,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "composer.json",
-      "line": 48
+      "line": 46
     },
     {
       "id": "GHSA-qrr6-mg7r-m243",
@@ -3274,7 +3248,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "composer.json",
-      "line": 48
+      "line": 46
     },
     {
       "id": "GHSA-r7c9-c69m-rph8",
@@ -3287,7 +3261,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "composer.json",
-      "line": 48
+      "line": 46
     },
     {
       "id": "GHSA-vvj3-c3rp-c85p",
@@ -3300,7 +3274,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "composer.json",
-      "line": 48
+      "line": 46
     }
   ],
   "secrets": [],

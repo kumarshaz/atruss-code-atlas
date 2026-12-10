@@ -1,38 +1,36 @@
 # Architectural & Pipeline Drift Report
 
-- **Gate Status**: `REGRESSION DETECTED`
+- **Gate Status**: `NO REGRESSIONS`
 - **Baseline**: `exports/latest (previous)`
 - **Target**: `exports/latest`
-- **Regressions Count**: 1
+- **Regressions Count**: 0
 
 ## Summary Counts
 
 | Dimension | Added / New | Removed / Resolved |
 | :--- | :---: | :---: |
 | Repositories | 0 | 0 |
-| Architecture Components | 3 | 1 |
+| Architecture Components | 17 | 17 |
 | Pipeline Jobs | 0 | 0 |
 | Pipeline Anti-Patterns | 0 | 0 |
 | Fitness Violations | 0 | 0 |
-| Vulnerabilities | 4 | 0 |
-| Secrets | 1 | 1 |
+| Vulnerabilities | 16 | 0 |
+| Secrets | 0 | 0 |
 
 ## Regressions
 
-- **[HIGH]** `dani-garcia/vaultwarden` (secret): New HIGH secret ATRUSS-SEC-005 in .env.template.
+- None detected.
 
 ## Scorecard Transitions
 
-- **Azure-Samples/todo-nodejs-mongo-terraform**: Overall `F` -> `F` (score delta `-0.02`, debt delta `+0.02`)
-  - `dependency_health`: `A` -> `A` (`-0.12`)
+- **Azure-Samples/todo-nodejs-mongo-terraform**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/ai-plugin**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/charts-clickhouse**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/context-mill**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/duckgres**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/hoglake**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/posthog-android**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **PostHog/posthog-elixir**: Overall `C` -> `C` (score delta `+0.04`, debt delta `-0.04`)
-  - `dependency_health`: `A` -> `A` (`+0.24`)
+- **PostHog/posthog-elixir**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/posthog-go**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/posthog-python**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/posthog-rs**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
@@ -117,8 +115,9 @@
 - **chatwoot/charts**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot-react-native-widget**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `-0.08`, debt delta `+0.08`)
-  - `code_quality`: `A` -> `A` (`-0.36`)
+- **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `-0.01`, debt delta `+0.01`)
+  - `code_quality`: `A` -> `A` (`+0.03`)
+  - `dependency_health`: `A` -> `A` (`-0.11`)
 - **directus/directus**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/mcp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/rstore**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
@@ -129,8 +128,10 @@
 - **discourse/logster**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **discourse/rails_failover**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **discourse/wp-discourse**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **dotnet-architecture/eShopOnWeb**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **dotnet/eShop**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **dotnet-architecture/eShopOnWeb**: Overall `F` -> `F` (score delta `-0.39`, debt delta `+0.39`)
+  - `dependency_health`: `C` -> `C` (`-2.60`)
+- **dotnet/eShop**: Overall `F` -> `F` (score delta `-0.06`, debt delta `+0.06`)
+  - `dependency_health`: `A` -> `A` (`-0.39`)
 - **drone-runners/drone-runner-docker**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **drone-runners/drone-runner-kube**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/self-hosted**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
@@ -139,7 +140,8 @@
 - **getsentry/sentry-java**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/sentry-javascript**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/sentry-laravel**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **getsentry/sentry-php**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **getsentry/sentry-php**: Overall `D` -> `D` (score delta `-0.14`, debt delta `+0.14`)
+  - `dependency_health`: `A` -> `A` (`-0.91`)
 - **getsentry/sentry-python**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/sentry-react-native**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/sentry-symfony**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
@@ -149,7 +151,8 @@
 - **getsentry/symbolic**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/symbolicator**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/warden**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **github-samples/pets-workshop**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **github-samples/pets-workshop**: Overall `D` -> `D` (score delta `-0.02`, debt delta `+0.02`)
+  - `dependency_health`: `A` -> `A` (`-0.12`)
 - **go-gitea/gitea**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/acceleration-service**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/community**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
@@ -209,7 +212,8 @@
 - **keycloak/keycloak-oauth-sig**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/keycloak-quickstarts**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/terraform-provider-keycloak**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **kumarshaz/atruss-code-atlas**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **kumarshaz/atruss-code-atlas**: Overall `F` -> `F` (score delta `-0.02`, debt delta `+0.02`)
+  - `dependency_health`: `A` -> `A` (`-0.09`)
 - **langfuse/langfuse-cli**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-java**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-js**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)

@@ -1,18 +1,18 @@
 {
   "repository": "dani-garcia/vaultwarden",
-  "sha": "1139c2c31596f2345e6689d6b7a6601b0c8c5148",
+  "sha": "b8b6bdcb0e66e91b1f858ec64b49c4e48f44d9f6",
   "ecosystem": "Rust",
   "metrics": {
     "files_analyzed": 96,
-    "loc": 46464,
-    "sloc": 36301,
+    "loc": 46711,
+    "sloc": 36477,
     "component_count": 70,
     "avg_cyclomatic_complexity": 1.93,
     "max_cyclomatic_complexity": 10,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.15,
     "max_cognitive_complexity": 11,
-    "duplication_pct": 4.73,
+    "duplication_pct": 4.71,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -775,7 +775,7 @@
               "name": "clippy features: sqlite,mysql,postgresql,enable_mimalloc,s3,unsafe_test_mode",
               "id": "clippy",
               "if": "${{ !cancelled() && matrix.channel == 'rust-toolchain' }}",
-              "run": "cargo clippy --profile ci --features sqlite,mysql,postgresql,enable_mimalloc,s3,unsafe_test_mode\n"
+              "run": "cargo clippy --profile ci --workspace --all-targets --features sqlite,mysql,postgresql,enable_mimalloc,s3,unsafe_test_mode\n"
             },
             {
               "name": "check formatting",
@@ -2472,24 +2472,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 65.25,
+    "overall_score": 65.24,
     "overall_grade": "D",
-    "technical_debt_score": 34.75,
-    "remediation_hours": 74.13,
+    "technical_debt_score": 34.76,
+    "remediation_hours": 84.13,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 92.91,
+        "score": 92.94,
         "grade": "A",
         "weight": 0.2,
-        "details": "avg_cc=1.93, max_cc=10, duplication=4.73%, dead_code=0"
+        "details": "avg_cc=1.93, max_cc=10, duplication=4.71%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=28, secrets=2, pipeline_security_findings=13"
+        "details": "vulnerabilities=38, secrets=2, pipeline_security_findings=13"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2507,10 +2507,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.14,
+        "score": 99.03,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=932, outdated=0, vulnerable=16, has_lockfile=True"
+        "details": "dependencies=932, outdated=0, vulnerable=18, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5945,7 +5945,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0665",
+        "RUSTSEC-2026-0666",
+        "RUSTSEC-2026-0667",
+        "RUSTSEC-2026-0668",
+        "RUSTSEC-2026-0669"
+      ]
     },
     {
       "name": "libc",
@@ -11404,7 +11410,13 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0665",
+        "RUSTSEC-2026-0666",
+        "RUSTSEC-2026-0667",
+        "RUSTSEC-2026-0668",
+        "RUSTSEC-2026-0669"
+      ]
     },
     {
       "name": "percent-encoding",
@@ -14722,6 +14734,71 @@
       "line": 79
     },
     {
+      "id": "RUSTSEC-2026-0665",
+      "package": "lettre",
+      "purl": "pkg:cargo/lettre@0.11.24",
+      "installed_version": "0.11.24",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 263
+    },
+    {
+      "id": "RUSTSEC-2026-0666",
+      "package": "lettre",
+      "purl": "pkg:cargo/lettre@0.11.24",
+      "installed_version": "0.11.24",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 263
+    },
+    {
+      "id": "RUSTSEC-2026-0667",
+      "package": "lettre",
+      "purl": "pkg:cargo/lettre@0.11.24",
+      "installed_version": "0.11.24",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 263
+    },
+    {
+      "id": "RUSTSEC-2026-0668",
+      "package": "lettre",
+      "purl": "pkg:cargo/lettre@0.11.24",
+      "installed_version": "0.11.24",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 263
+    },
+    {
+      "id": "RUSTSEC-2026-0669",
+      "package": "lettre",
+      "purl": "pkg:cargo/lettre@0.11.24",
+      "installed_version": "0.11.24",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 263
+    },
+    {
       "id": "RUSTSEC-2026-0441",
       "package": "pin-utils",
       "purl": "pkg:cargo/pin-utils@0.1.1",
@@ -14956,6 +15033,71 @@
       "line": 139
     },
     {
+      "id": "RUSTSEC-2026-0665",
+      "package": "lettre",
+      "purl": "pkg:cargo/lettre@0.11.24",
+      "installed_version": "0.11.24",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.toml",
+      "line": 168
+    },
+    {
+      "id": "RUSTSEC-2026-0666",
+      "package": "lettre",
+      "purl": "pkg:cargo/lettre@0.11.24",
+      "installed_version": "0.11.24",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.toml",
+      "line": 168
+    },
+    {
+      "id": "RUSTSEC-2026-0667",
+      "package": "lettre",
+      "purl": "pkg:cargo/lettre@0.11.24",
+      "installed_version": "0.11.24",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.toml",
+      "line": 168
+    },
+    {
+      "id": "RUSTSEC-2026-0668",
+      "package": "lettre",
+      "purl": "pkg:cargo/lettre@0.11.24",
+      "installed_version": "0.11.24",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.toml",
+      "line": 168
+    },
+    {
+      "id": "RUSTSEC-2026-0669",
+      "package": "lettre",
+      "purl": "pkg:cargo/lettre@0.11.24",
+      "installed_version": "0.11.24",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.toml",
+      "line": 168
+    },
+    {
       "id": "GHSA-g23h-7vf9-xc25",
       "package": "mimalloc",
       "purl": "pkg:cargo/mimalloc",
@@ -15088,21 +15230,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "d81dea21-b2e7-498a-8119-155098681b35",
+      "source": "7475e856-df41-4b79-9c95-06b2e572d645",
       "source_type": "code_module",
       "target": "hadolint.yml#hadolint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "d81dea21-b2e7-498a-8119-155098681b35",
+      "source": "7475e856-df41-4b79-9c95-06b2e572d645",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "d81dea21-b2e7-498a-8119-155098681b35",
+      "source": "7475e856-df41-4b79-9c95-06b2e572d645",
       "source_type": "code_module",
       "target": "playwright/docker-compose.yml",
       "target_type": "container",

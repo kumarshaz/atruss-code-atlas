@@ -1,37 +1,40 @@
 {
-  "has_regression": true,
+  "has_regression": false,
   "summary": {
     "baseline_dir": "exports/latest (previous)",
     "target_dir": "exports/latest",
     "added_repos_count": 0,
     "removed_repos_count": 0,
-    "changed_repos_count": 0,
-    "added_components_count": 3,
-    "removed_components_count": 1,
+    "changed_repos_count": 1,
+    "added_components_count": 17,
+    "removed_components_count": 17,
     "added_jobs_count": 0,
     "removed_jobs_count": 0,
     "new_antipatterns_count": 0,
     "resolved_antipatterns_count": 0,
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
-    "new_vulnerabilities_count": 4,
+    "new_vulnerabilities_count": 16,
     "resolved_vulnerabilities_count": 0,
-    "new_secrets_count": 1,
-    "resolved_secrets_count": 1,
-    "regressions_count": 1
+    "new_secrets_count": 0,
+    "resolved_secrets_count": 0,
+    "regressions_count": 0
   },
-  "regressions": [
-    {
-      "repository": "dani-garcia/vaultwarden",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in .env.template."
-    }
-  ],
+  "regressions": [],
   "inventory": {
     "added": [],
     "removed": [],
-    "changed": []
+    "changed": [
+      {
+        "repository": "getsentry/sentry-php",
+        "changes": {
+          "FrameworkType": {
+            "from": "Symfony",
+            "to": "PHP Composer"
+          }
+        }
+      }
+    ]
   },
   "pipelines": {
     "added_jobs": [],
@@ -42,30 +45,210 @@
   "architecture": {
     "added_components": [
       {
-        "repository": "PostHog/posthog-elixir",
-        "name": "llm_analytics_structs",
+        "repository": "getsentry/sentry-php",
+        "name": "BreadcrumbRecorder",
         "type": "module",
-        "file": "test/support/llm_analytics_structs.ex"
-      },
-      {
-        "repository": "dani-garcia/vaultwarden",
-        "name": "user_decryption",
-        "type": "module",
-        "file": "src/api/user_decryption.rs"
+        "file": "src/State/BreadcrumbRecorder.php"
       },
       {
         "repository": "getsentry/sentry-php",
-        "name": "SentryContextFlagTrait",
+        "name": "BreadcrumbSerializerTrait",
         "type": "module",
-        "file": "src/Monolog/SentryContextFlagTrait.php"
+        "file": "src/Serializer/Traits/BreadcrumbSerializerTrait.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "DebugType",
+        "type": "module",
+        "file": "src/Util/DebugType.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "DedupeIntegration",
+        "type": "module",
+        "file": "src/Integration/DedupeIntegration.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "DedupeIntegrationTest",
+        "type": "module",
+        "file": "tests/Integration/DedupeIntegrationTest.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "EventRecorder",
+        "type": "module",
+        "file": "src/State/EventRecorder.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "ExceptionStorage",
+        "type": "module",
+        "file": "src/Util/ExceptionStorage.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "GlobalScope",
+        "type": "module",
+        "file": "src/State/GlobalScope.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "IntegrationEventProcessorTest",
+        "type": "module",
+        "file": "tests/Integration/IntegrationEventProcessorTest.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "IsolationScope",
+        "type": "module",
+        "file": "src/State/IsolationScope.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "MergedScope",
+        "type": "module",
+        "file": "src/State/MergedScope.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "MutableScope",
+        "type": "module",
+        "file": "src/State/MutableScope.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "NoOpClient",
+        "type": "module",
+        "file": "src/NoOpClient.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "Random",
+        "type": "module",
+        "file": "src/Util/Random.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "ScopeData",
+        "type": "module",
+        "file": "src/State/ScopeData.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "StacktraceFrameSerializerTrait",
+        "type": "module",
+        "file": "src/Serializer/Traits/StacktraceFrameSerializerTrait.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "TransactionSampler",
+        "type": "module",
+        "file": "src/Tracing/TransactionSampler.php"
       }
     ],
     "removed_components": [
       {
         "repository": "getsentry/sentry-php",
-        "name": "RuntimeContextWorkerModeIntegrationTestCase",
+        "name": "BreadcrumbSeralizerTrait",
         "type": "module",
-        "file": "tests/Integration/RuntimeContextWorkerModeIntegrationTestCase.php"
+        "file": "src/Serializer/Traits/BreadcrumbSeralizerTrait.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "DataCollectionPolicy",
+        "type": "module",
+        "file": "src/DataCollection/DataCollectionPolicy.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "DataCollectionPolicyTest",
+        "type": "module",
+        "file": "tests/DataCollection/DataCollectionPolicyTest.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "Handler",
+        "type": "module",
+        "file": "src/Monolog/Handler.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "Hub",
+        "type": "module",
+        "file": "src/State/Hub.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "HubAdapter",
+        "type": "module",
+        "file": "src/State/HubAdapter.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "HubInterface",
+        "type": "module",
+        "file": "src/State/HubInterface.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "IntegrationRegistryTest",
+        "type": "module",
+        "file": "tests/Integration/IntegrationRegistryTest.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "Layer",
+        "type": "module",
+        "file": "src/State/Layer.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "LegacyRequestBodyCollector",
+        "type": "module",
+        "file": "src/DataCollection/LegacyRequestBodyCollector.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "LegacyRequestBodyCollectorTest",
+        "type": "module",
+        "file": "tests/DataCollection/LegacyRequestBodyCollectorTest.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "ModulesIntegrationTest",
+        "type": "module",
+        "file": "tests/Integration/ModulesIntegrationTest.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "OTLPIntegrationTest",
+        "type": "module",
+        "file": "tests/Integration/OTLPIntegrationTest.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "RequestIntegrationTest",
+        "type": "module",
+        "file": "tests/Integration/RequestIntegrationTest.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "RoadRunnerWorkerModeIntegrationTest",
+        "type": "module",
+        "file": "tests/Integration/RoadRunnerWorkerModeIntegrationTest.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "StacktraceFrameSeralizerTrait",
+        "type": "module",
+        "file": "src/Serializer/Traits/StacktraceFrameSeralizerTrait.php"
+      },
+      {
+        "repository": "getsentry/sentry-php",
+        "name": "TraceMetrics",
+        "type": "module",
+        "file": "src/Metrics/TraceMetrics.php"
       }
     ],
     "new_fitness_violations": [],
@@ -73,135 +256,181 @@
     "new_vulnerabilities": [
       {
         "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-77w5-j825-v4qm",
-        "package": "mongodb",
-        "purl": "pkg:npm/mongodb@6.12.0",
+        "id": "GHSA-5554-xpxf-j3jr",
+        "package": "mongoose",
+        "purl": "pkg:npm/mongoose@8.9.5",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-qmhq-mh7j-xr7c",
-        "package": "mongodb",
-        "purl": "pkg:npm/mongodb@4.17.0",
+        "repository": "dani-garcia/vaultwarden",
+        "id": "RUSTSEC-2026-0665",
+        "package": "lettre",
+        "purl": "pkg:cargo/lettre@0.11.24",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-qmhq-mh7j-xr7c",
-        "package": "mongodb",
-        "purl": "pkg:npm/mongodb@4.17.2",
+        "repository": "dani-garcia/vaultwarden",
+        "id": "RUSTSEC-2026-0666",
+        "package": "lettre",
+        "purl": "pkg:cargo/lettre@0.11.24",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-qmhq-mh7j-xr7c",
-        "package": "mongodb",
-        "purl": "pkg:npm/mongodb@6.12.0",
+        "repository": "dani-garcia/vaultwarden",
+        "id": "RUSTSEC-2026-0667",
+        "package": "lettre",
+        "purl": "pkg:cargo/lettre@0.11.24",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "dani-garcia/vaultwarden",
+        "id": "RUSTSEC-2026-0668",
+        "package": "lettre",
+        "purl": "pkg:cargo/lettre@0.11.24",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "dani-garcia/vaultwarden",
+        "id": "RUSTSEC-2026-0669",
+        "package": "lettre",
+        "purl": "pkg:cargo/lettre@0.11.24",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "dotnet-architecture/eShopOnWeb",
+        "id": "GHSA-47j5-f64q-w7xc",
+        "package": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+        "purl": "pkg:nuget/Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "dotnet-architecture/eShopOnWeb",
+        "id": "GHSA-47j5-f64q-w7xc",
+        "package": "Microsoft.Extensions.Identity.Core",
+        "purl": "pkg:nuget/Microsoft.Extensions.Identity.Core",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "dotnet-architecture/eShopOnWeb",
+        "id": "GHSA-jhxf-6qff-p2jg",
+        "package": "System.Text.Json",
+        "purl": "pkg:nuget/System.Text.Json",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "dotnet/eShop",
+        "id": "GHSA-47j5-f64q-w7xc",
+        "package": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+        "purl": "pkg:nuget/Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "github-samples/pets-workshop",
+        "id": "GHSA-2xp8-p559-r942",
+        "package": "css-what",
+        "purl": "pkg:npm/css-what@6.2.2",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "github-samples/pets-workshop",
+        "id": "GHSA-4x64-245j-54h4",
+        "package": "css-what",
+        "purl": "pkg:npm/css-what@6.2.2",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "github-samples/pets-workshop",
+        "id": "GHSA-9j36-46c5-8qff",
+        "package": "css-what",
+        "purl": "pkg:npm/css-what@6.2.2",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "kumarshaz/atruss-code-atlas",
+        "id": "GHSA-2xp8-p559-r942",
+        "package": "css-what",
+        "purl": "pkg:npm/css-what@6.2.2",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "kumarshaz/atruss-code-atlas",
+        "id": "GHSA-4x64-245j-54h4",
+        "package": "css-what",
+        "purl": "pkg:npm/css-what@6.2.2",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "kumarshaz/atruss-code-atlas",
+        "id": "GHSA-9j36-46c5-8qff",
+        "package": "css-what",
+        "purl": "pkg:npm/css-what@6.2.2",
         "severity": "MEDIUM",
         "summary": ""
       }
     ],
     "resolved_vulnerabilities": [],
-    "new_secrets": [
-      {
-        "repository": "dani-garcia/vaultwarden",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": ".env.template",
-        "start_line": 477,
-        "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
-      }
-    ],
-    "resolved_secrets": [
-      {
-        "repository": "dani-garcia/vaultwarden",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": ".env.template",
-        "start_line": 472,
-        "message": "High-entropy credential candidate (H=5.63 > 4.5) detected."
-      }
-    ],
+    "new_secrets": [],
+    "resolved_secrets": [],
     "metric_deltas": {
       "PostHog/posthog-elixir": {
-        "files_analyzed": {
-          "from": 98.0,
-          "to": 99.0,
-          "delta": 1.0
-        },
         "loc": {
-          "from": 36062.0,
-          "to": 36471.0,
-          "delta": 409.0
+          "from": 36471.0,
+          "to": 36517.0,
+          "delta": 46.0
         },
         "sloc": {
-          "from": 29393.0,
-          "to": 29737.0,
-          "delta": 344.0
-        },
-        "component_count": {
-          "from": 98.0,
-          "to": 99.0,
-          "delta": 1.0
+          "from": 29737.0,
+          "to": 29768.0,
+          "delta": 31.0
         }
       },
       "dani-garcia/vaultwarden": {
-        "files_analyzed": {
-          "from": 94.0,
-          "to": 96.0,
-          "delta": 2.0
-        },
         "loc": {
-          "from": 45524.0,
-          "to": 46464.0,
-          "delta": 940.0
+          "from": 46464.0,
+          "to": 46711.0,
+          "delta": 247.0
         },
         "sloc": {
-          "from": 35579.0,
-          "to": 36301.0,
-          "delta": 722.0
-        },
-        "component_count": {
-          "from": 69.0,
-          "to": 70.0,
-          "delta": 1.0
-        },
-        "avg_cyclomatic_complexity": {
-          "from": 2.0,
-          "to": 1.93,
-          "delta": -0.07
-        },
-        "avg_cognitive_complexity": {
-          "from": 1.22,
-          "to": 1.15,
-          "delta": -0.07
+          "from": 36301.0,
+          "to": 36477.0,
+          "delta": 176.0
         },
         "duplication_pct": {
-          "from": 4.49,
-          "to": 4.73,
-          "delta": 0.24
+          "from": 4.73,
+          "to": 4.71,
+          "delta": -0.02
         }
       },
       "getsentry/sentry-php": {
         "files_analyzed": {
-          "from": 312.0,
-          "to": 313.0,
-          "delta": 1.0
+          "from": 313.0,
+          "to": 318.0,
+          "delta": 5.0
         },
         "loc": {
-          "from": 59245.0,
-          "to": 59469.0,
-          "delta": 224.0
+          "from": 59469.0,
+          "to": 59707.0,
+          "delta": 238.0
         },
         "sloc": {
-          "from": 39919.0,
-          "to": 40066.0,
-          "delta": 147.0
+          "from": 40066.0,
+          "to": 40387.0,
+          "delta": 321.0
         }
       }
     }
@@ -211,24 +440,16 @@
       "overall": {
         "from": "F",
         "to": "F",
-        "from_score": 57.03,
+        "from_score": 57.01,
         "to_score": 57.01,
-        "delta": -0.02
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 42.97,
+        "from": 42.99,
         "to": 42.99,
-        "delta": 0.02
+        "delta": 0.0
       },
-      "dimensions": {
-        "dependency_health": {
-          "from": "A",
-          "to": "A",
-          "from_score": 97.35,
-          "to_score": 97.23,
-          "delta": -0.12
-        }
-      }
+      "dimensions": {}
     },
     "PostHog/ai-plugin": {
       "overall": {
@@ -324,24 +545,16 @@
       "overall": {
         "from": "C",
         "to": "C",
-        "from_score": 70.76,
+        "from_score": 70.8,
         "to_score": 70.8,
-        "delta": 0.04
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 29.24,
+        "from": 29.2,
         "to": 29.2,
-        "delta": -0.04
+        "delta": 0.0
       },
-      "dimensions": {
-        "dependency_health": {
-          "from": "A",
-          "to": "A",
-          "from_score": 96.43,
-          "to_score": 96.67,
-          "delta": 0.24
-        }
-      }
+      "dimensions": {}
     },
     "PostHog/posthog-go": {
       "overall": {
@@ -1607,22 +1820,29 @@
       "overall": {
         "from": "D",
         "to": "D",
-        "from_score": 65.33,
-        "to_score": 65.25,
-        "delta": -0.08
+        "from_score": 65.25,
+        "to_score": 65.24,
+        "delta": -0.01
       },
       "technical_debt": {
-        "from": 34.67,
-        "to": 34.75,
-        "delta": 0.08
+        "from": 34.75,
+        "to": 34.76,
+        "delta": 0.01
       },
       "dimensions": {
         "code_quality": {
           "from": "A",
           "to": "A",
-          "from_score": 93.27,
-          "to_score": 92.91,
-          "delta": -0.36
+          "from_score": 92.91,
+          "to_score": 92.94,
+          "delta": 0.03
+        },
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 99.14,
+          "to_score": 99.03,
+          "delta": -0.11
         }
       }
     },
@@ -1781,30 +2001,46 @@
         "from": "F",
         "to": "F",
         "from_score": 59.02,
-        "to_score": 59.02,
-        "delta": 0.0
+        "to_score": 58.63,
+        "delta": -0.39
       },
       "technical_debt": {
         "from": 40.98,
-        "to": 40.98,
-        "delta": 0.0
+        "to": 41.37,
+        "delta": 0.39
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "C",
+          "to": "C",
+          "from_score": 79.16,
+          "to_score": 76.56,
+          "delta": -2.6
+        }
+      }
     },
     "dotnet/eShop": {
       "overall": {
         "from": "F",
         "to": "F",
         "from_score": 45.93,
-        "to_score": 45.93,
-        "delta": 0.0
+        "to_score": 45.87,
+        "delta": -0.06
       },
       "technical_debt": {
         "from": 54.07,
-        "to": 54.07,
-        "delta": 0.0
+        "to": 54.13,
+        "delta": 0.06
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 94.88,
+          "to_score": 94.49,
+          "delta": -0.39
+        }
+      }
     },
     "drone-runners/drone-runner-docker": {
       "overall": {
@@ -1931,15 +2167,23 @@
         "from": "D",
         "to": "D",
         "from_score": 66.9,
-        "to_score": 66.9,
-        "delta": 0.0
+        "to_score": 66.76,
+        "delta": -0.14
       },
       "technical_debt": {
         "from": 33.1,
-        "to": 33.1,
-        "delta": 0.0
+        "to": 33.24,
+        "delta": 0.14
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 90.91,
+          "to_score": 90.0,
+          "delta": -0.91
+        }
+      }
     },
     "getsentry/sentry-python": {
       "overall": {
@@ -2081,15 +2325,23 @@
         "from": "D",
         "to": "D",
         "from_score": 60.27,
-        "to_score": 60.27,
-        "delta": 0.0
+        "to_score": 60.25,
+        "delta": -0.02
       },
       "technical_debt": {
         "from": 39.73,
-        "to": 39.73,
-        "delta": 0.0
+        "to": 39.75,
+        "delta": 0.02
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 97.79,
+          "to_score": 97.67,
+          "delta": -0.12
+        }
+      }
     },
     "go-gitea/gitea": {
       "overall": {
@@ -2981,15 +3233,23 @@
         "from": "F",
         "to": "F",
         "from_score": 47.94,
-        "to_score": 47.94,
-        "delta": 0.0
+        "to_score": 47.92,
+        "delta": -0.02
       },
       "technical_debt": {
         "from": 52.06,
-        "to": 52.06,
-        "delta": 0.0
+        "to": 52.08,
+        "delta": 0.02
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 98.07,
+          "to_score": 97.98,
+          "delta": -0.09
+        }
+      }
     },
     "langfuse/langfuse-cli": {
       "overall": {

@@ -75,17 +75,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.27/100)
-- **Technical Debt Score**: 39.73
-- **Estimated Remediation Effort**: 113.21h
+- **Overall Grade**: `D` (60.25/100)
+- **Technical Debt Score**: 39.75
+- **Estimated Remediation Effort**: 116.21h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=1.89, max_cc=9, duplication=68.88%, dead_code=0 |
-| Dependency Health | `A` | 97.79 | 0.15 | dependencies=407, outdated=0, vulnerable=18, has_lockfile=True |
+| Dependency Health | `A` | 97.67 | 0.15 | dependencies=407, outdated=0, vulnerable=19, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.94, max_cognitive=11, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=88, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=91, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -94,7 +94,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 407 | **Vulnerabilities**: 88 | **Secrets**: 0
+- **Dependencies Parsed**: 407 | **Vulnerabilities**: 91 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-26w7-cxv4-gfx2`** `astro` `6.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -105,6 +105,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `6.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2pvr-wf23-7pc7`** `astro` `6.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-376h-93r7-7g6f`** `astro` `6.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-376h-93r7-7g6f`** `astro` `6.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-38fc-9xqv-7f7q`** `sqlalchemy` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -113,6 +114,7 @@ graph TD;
 - **[MEDIUM] `GHSA-4grg-w6v8-c28g`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4q55-j62x-fr9h`** `devalue` `5.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4vpr-x523-8j87`** `svgo` `4.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-562c-5r94-xh97`** `flask` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -131,12 +133,10 @@ graph TD;
 - **[MEDIUM] `GHSA-8hv8-536x-4wqp`** `astro` `6.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-98hj-9722-w3j8`** `astro` `6.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-98hj-9722-w3j8`** `astro` `6.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `7.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9rgm-9g3h-6x36`** `devalue` `5.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c57f-mm3j-27q9`** `@astrojs/node` `10.0.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-c57f-mm3j-27q9`** `@astrojs/node` `10.0.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-f48w-9m4c-m7f5`** `astro` `6.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-f48w-9m4c-m7f5`** `astro` `6.1.6` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `flask` `*` (PyPI, `app/server/requirements.txt`)

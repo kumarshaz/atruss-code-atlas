@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 # Repository Architecture Analysis: dani-garcia/vaultwarden
 
 ## Metadata
-- **SHA**: `1139c2c31596f2345e6689d6b7a6601b0c8c5148`
+- **SHA**: `b8b6bdcb0e66e91b1f858ec64b49c4e48f44d9f6`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 - **component_count**: 70
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 4.73
+- **duplication_pct**: 4.71
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 96
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 100 entry(ies)
-- **loc**: 46464
+- **loc**: 46711
 - **max_cognitive_complexity**: 11
 - **max_cyclomatic_complexity**: 10
-- **sloc**: 36301
+- **sloc**: 36477
 - **test_file_count**: 27
 
 # Architecture: dani-garcia/vaultwarden
 
 ## Context
 - **Repository**: `dani-garcia/vaultwarden`
-- **SHA**: `1139c2c31596f2345e6689d6b7a6601b0c8c5148`
+- **SHA**: `b8b6bdcb0e66e91b1f858ec64b49c4e48f44d9f6`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -143,17 +143,17 @@ Showing top 60 representative components out of 70 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (65.25/100)
-- **Technical Debt Score**: 34.75
-- **Estimated Remediation Effort**: 74.13h
+- **Overall Grade**: `D` (65.24/100)
+- **Technical Debt Score**: 34.76
+- **Estimated Remediation Effort**: 84.13h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 92.91 | 0.20 | avg_cc=1.93, max_cc=10, duplication=4.73%, dead_code=0 |
-| Dependency Health | `A` | 99.14 | 0.15 | dependencies=932, outdated=0, vulnerable=16, has_lockfile=True |
+| Code Quality | `A` | 92.94 | 0.20 | avg_cc=1.93, max_cc=10, duplication=4.71%, dead_code=0 |
+| Dependency Health | `A` | 99.03 | 0.15 | dependencies=932, outdated=0, vulnerable=18, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.15, max_cognitive=11, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 42.00 | 0.15 | workflows=9, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=28, secrets=2, pipeline_security_findings=13 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=38, secrets=2, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -163,7 +163,7 @@ Showing top 60 representative components out of 70 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 932 | **Vulnerabilities**: 28 | **Secrets**: 2
+- **Dependencies Parsed**: 932 | **Vulnerabilities**: 38 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -194,6 +194,16 @@ Showing top 60 representative components out of 70 across 4 module group(s):
 - **[MEDIUM] `RUSTSEC-2026-0650`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0659`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0659`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0665`** `lettre` `0.11.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0665`** `lettre` `0.11.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0666`** `lettre` `0.11.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0666`** `lettre` `0.11.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0667`** `lettre` `0.11.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0667`** `lettre` `0.11.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0668`** `lettre` `0.11.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0668`** `lettre` `0.11.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0669`** `lettre` `0.11.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0669`** `lettre` `0.11.24` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.template:477` (`# ADMIN_TOKEN='$arg***REDACTED***'`)
@@ -242,7 +252,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_d81dea21_b2e7_498a_8119_155098681b35["d81dea21-b2e7-498a-8119-155098681b35"]:::atlasCategory
+        mod_7475e856_df41_4b79_9c95_06b2e572d645["7475e856-df41-4b79-9c95-06b2e572d645"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
         mod_macros["macros"]:::atlasCategory
         mod_playwright["playwright"]:::atlasCategory
@@ -271,9 +281,9 @@ flowchart LR
     end
     job_release_yml_docker_build -->|DEPLOYS_TO| env_release
     job_release_yml_merge_manifests -->|DEPLOYS_TO| env_release
-    mod_d81dea21_b2e7_498a_8119_155098681b35 -->|BUILT_BY| job_hadolint_yml_hadolint
-    mod_d81dea21_b2e7_498a_8119_155098681b35 -->|PACKAGED_BY| art_Dockerfile
-    mod_d81dea21_b2e7_498a_8119_155098681b35 -->|PACKAGED_BY| art_playwright_docker_compose_yml
+    mod_7475e856_df41_4b79_9c95_06b2e572d645 -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_7475e856_df41_4b79_9c95_06b2e572d645 -->|PACKAGED_BY| art_Dockerfile
+    mod_7475e856_df41_4b79_9c95_06b2e572d645 -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_docker -->|BUILT_BY| job_check_templates_yml_docker_templates
     mod_docker -->|BUILT_BY| job_hadolint_yml_hadolint
     mod_docker -->|DEPLOYED_BY| job_release_yml_merge_manifests
@@ -314,9 +324,9 @@ flowchart LR
 
 - `release.yml#docker-build` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
 - `release.yml#merge-manifests` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
-- `d81dea21-b2e7-498a-8119-155098681b35` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `d81dea21-b2e7-498a-8119-155098681b35` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `d81dea21-b2e7-498a-8119-155098681b35` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
+- `7475e856-df41-4b79-9c95-06b2e572d645` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `7475e856-df41-4b79-9c95-06b2e572d645` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `7475e856-df41-4b79-9c95-06b2e572d645` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
 - `docker` (code_module) --[DEPLOYED_BY]--> `release.yml#merge-manifests` (ci_job)
