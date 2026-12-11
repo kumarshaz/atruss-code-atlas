@@ -120,7 +120,7 @@ graph TD;
 
 - **Overall Grade**: `F` (58.63/100)
 - **Technical Debt Score**: 41.37
-- **Estimated Remediation Effort**: 61.10h
+- **Estimated Remediation Effort**: 63.10h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -128,7 +128,7 @@ graph TD;
 | Dependency Health | `C` | 76.56 | 0.15 | dependencies=77, outdated=0, vulnerable=13, has_lockfile=False |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=0.45, max_cognitive=9, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `B` | 82.00 | 0.15 | workflows=2, operational_antipatterns=4, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=21, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -137,7 +137,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 77 | **Vulnerabilities**: 19 | **Secrets**: 0
+- **Dependencies Parsed**: 77 | **Vulnerabilities**: 21 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-47j5-f64q-w7xc`** `Microsoft.AspNetCore.Identity.EntityFrameworkCore` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -150,10 +150,12 @@ graph TD;
 - **[MEDIUM] `GHSA-5mfx-4wcx-rv27`** `Azure.Identity` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8g4q-xg66-9fp4`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-cpw3-h88j-9f6x`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-fq9x-gv3c-8fxr`** `Microsoft.Extensions.Identity.Core` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g27p-qf6j-c96c`** `Microsoft.AspNetCore.Components.WebAssembly.Server` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hh2w-p6rv-4g7w`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-jhxf-6qff-p2jg`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-m5vv-6r4h-3vj9`** `Azure.Identity` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-mr7c-36pq-2g89`** `System.Text.Json` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-q7cg-43mg-qp69`** `Microsoft.AspNetCore.Authentication.JwtBearer` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-q7cg-43mg-qp69`** `Microsoft.AspNetCore.Authentication.JwtBearer` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-qjpx-jqm5-h2c4`** `Microsoft.AspNetCore.Components.WebAssembly.Server` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -203,7 +205,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ddf7b090_0556_485e_bbf9_db7aaf5853c1["ddf7b090-0556-485e-bbf9-db7aaf5853c1"]:::atlasCategory
+        mod_cc141afd_e181_4113_808b_48c22d93e8c6["cc141afd-e181-4113-808b-48c22d93e8c6"]:::atlasCategory
         mod_src_PublicApi["src/PublicApi"]:::atlasCategory
         mod_src_Web["src/Web"]:::atlasCategory
     end
@@ -216,8 +218,8 @@ flowchart LR
         art_src_PublicApi_Dockerfile["src/PublicApi/Dockerfile"]:::atlasWorkflow
         art_src_Web_Dockerfile["src/Web/Dockerfile"]:::atlasWorkflow
     end
-    mod_ddf7b090_0556_485e_bbf9_db7aaf5853c1 -->|PACKAGED_BY| art_docker_compose_override_yml
-    mod_ddf7b090_0556_485e_bbf9_db7aaf5853c1 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_cc141afd_e181_4113_808b_48c22d93e8c6 -->|PACKAGED_BY| art_docker_compose_override_yml
+    mod_cc141afd_e181_4113_808b_48c22d93e8c6 -->|PACKAGED_BY| art_docker_compose_yml
     mod_src_PublicApi -->|PACKAGED_BY| art_docker_compose_yml
     mod_src_PublicApi -->|PACKAGED_BY| art_src_PublicApi_Dockerfile
     mod_src_Web -->|PACKAGED_BY| art_docker_compose_yml
@@ -230,8 +232,8 @@ flowchart LR
     art_src_Web_Dockerfile -->|PACKAGED_BY| art_infra_main_bicep
 ```
 
-- `ddf7b090-0556-485e-bbf9-db7aaf5853c1` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
-- `ddf7b090-0556-485e-bbf9-db7aaf5853c1` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `cc141afd-e181-4113-808b-48c22d93e8c6` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
+- `cc141afd-e181-4113-808b-48c22d93e8c6` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `src/PublicApi` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `src/PublicApi` (code_module) --[PACKAGED_BY]--> `src/PublicApi/Dockerfile` (container)
 - `src/Web` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)

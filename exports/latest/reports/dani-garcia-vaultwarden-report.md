@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 # Repository Architecture Analysis: dani-garcia/vaultwarden
 
 ## Metadata
-- **SHA**: `b8b6bdcb0e66e91b1f858ec64b49c4e48f44d9f6`
+- **SHA**: `37b3da1b2c76fc2ff3dbe6b56cc776b51e408f77`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 
 ## Context
 - **Repository**: `dani-garcia/vaultwarden`
-- **SHA**: `b8b6bdcb0e66e91b1f858ec64b49c4e48f44d9f6`
+- **SHA**: `37b3da1b2c76fc2ff3dbe6b56cc776b51e408f77`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -152,7 +152,7 @@ Showing top 60 representative components out of 70 across 4 module group(s):
 | Code Quality | `A` | 92.94 | 0.20 | avg_cc=1.93, max_cc=10, duplication=4.71%, dead_code=0 |
 | Dependency Health | `A` | 99.03 | 0.15 | dependencies=932, outdated=0, vulnerable=18, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.15, max_cognitive=11, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 42.00 | 0.15 | workflows=9, operational_antipatterns=5, parallel_branches=False |
+| Pipeline Health | `F` | 42.00 | 0.15 | workflows=10, operational_antipatterns=5, parallel_branches=False |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=38, secrets=2, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -252,7 +252,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_7475e856_df41_4b79_9c95_06b2e572d645["7475e856-df41-4b79-9c95-06b2e572d645"]:::atlasCategory
+        mod_83183b2b_4531_422a_81c1_67b37a427199["83183b2b-4531-422a-81c1-67b37a427199"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
         mod_macros["macros"]:::atlasCategory
         mod_playwright["playwright"]:::atlasCategory
@@ -273,6 +273,7 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_check_templates_yml_docker_templates["check-templates.yml#docker-templates"]:::atlasJob
         job_hadolint_yml_hadolint["hadolint.yml#hadolint"]:::atlasJob
+        job_release_dryrun_yml_docker_build["release-dryrun.yml#docker-build"]:::atlasJob
         job_release_yml_docker_build["release.yml#docker-build"]:::atlasJob
         job_release_yml_merge_manifests["release.yml#merge-manifests"]:::atlasJob
     end
@@ -281,11 +282,12 @@ flowchart LR
     end
     job_release_yml_docker_build -->|DEPLOYS_TO| env_release
     job_release_yml_merge_manifests -->|DEPLOYS_TO| env_release
-    mod_7475e856_df41_4b79_9c95_06b2e572d645 -->|BUILT_BY| job_hadolint_yml_hadolint
-    mod_7475e856_df41_4b79_9c95_06b2e572d645 -->|PACKAGED_BY| art_Dockerfile
-    mod_7475e856_df41_4b79_9c95_06b2e572d645 -->|PACKAGED_BY| art_playwright_docker_compose_yml
+    mod_83183b2b_4531_422a_81c1_67b37a427199 -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_83183b2b_4531_422a_81c1_67b37a427199 -->|PACKAGED_BY| art_Dockerfile
+    mod_83183b2b_4531_422a_81c1_67b37a427199 -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_docker -->|BUILT_BY| job_check_templates_yml_docker_templates
     mod_docker -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_docker -->|BUILT_BY| job_release_dryrun_yml_docker_build
     mod_docker -->|DEPLOYED_BY| job_release_yml_merge_manifests
     mod_docker -->|PACKAGED_BY| art_Dockerfile
     mod_docker -->|PACKAGED_BY| art_docker_Dockerfile_alpine
@@ -324,11 +326,12 @@ flowchart LR
 
 - `release.yml#docker-build` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
 - `release.yml#merge-manifests` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
-- `7475e856-df41-4b79-9c95-06b2e572d645` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `7475e856-df41-4b79-9c95-06b2e572d645` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `7475e856-df41-4b79-9c95-06b2e572d645` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
+- `83183b2b-4531-422a-81c1-67b37a427199` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `83183b2b-4531-422a-81c1-67b37a427199` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `83183b2b-4531-422a-81c1-67b37a427199` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `docker` (code_module) --[BUILT_BY]--> `release-dryrun.yml#docker-build` (ci_job)
 - `docker` (code_module) --[DEPLOYED_BY]--> `release.yml#merge-manifests` (ci_job)
 - `docker` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile.alpine` (container)
@@ -361,7 +364,6 @@ flowchart LR
 - `docker/Dockerfile.alpine` (container) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
 - `docker/Dockerfile.debian` (container) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker/Dockerfile.debian` (container) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `docker/Dockerfile.j2` (container) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 
 
 ## CI/CD Pipeline Topology
@@ -376,7 +378,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["dani-garcia/vaultwarden (9 workflows)"]):::atlasRoot
+  pipeline_root(["dani-garcia/vaultwarden (10 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (4 workflows · 4 jobs)"]
     direction TB
     subgraph sg_wf_0_Build["Build (1 jobs)"]
@@ -400,58 +402,65 @@ graph TD;
       wf_2_Hadolint --> job_2_hadolint
     end
     pipeline_root --> wf_2_Hadolint
-    subgraph sg_wf_7_Code_Spell_Checking["Code Spell Checking (1 jobs)"]
+    subgraph sg_wf_8_Code_Spell_Checking["Code Spell Checking (1 jobs)"]
       direction TB
-      wf_7_Code_Spell_Checking(["Trigger: Code Spell Checking"]):::atlasWorkflow
-      job_7_typos["typos"]:::atlasJob
-      wf_7_Code_Spell_Checking --> job_7_typos
+      wf_8_Code_Spell_Checking(["Trigger: Code Spell Checking"]):::atlasWorkflow
+      job_8_typos["typos"]:::atlasJob
+      wf_8_Code_Spell_Checking --> job_8_typos
     end
-    pipeline_root --> wf_7_Code_Spell_Checking
+    pipeline_root --> wf_8_Code_Spell_Checking
   end
   subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (3 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_4_Cleanup["Cleanup (1 jobs)"]
+    subgraph sg_wf_5_Cleanup["Cleanup (1 jobs)"]
       direction TB
-      wf_4_Cleanup(["Trigger: Cleanup"]):::atlasWorkflow
-      job_4_releasecache_cleanup["releasecache-cleanup"]:::atlasJob
-      wf_4_Cleanup --> job_4_releasecache_cleanup
+      wf_5_Cleanup(["Trigger: Cleanup"]):::atlasWorkflow
+      job_5_releasecache_cleanup["releasecache-cleanup"]:::atlasJob
+      wf_5_Cleanup --> job_5_releasecache_cleanup
     end
-    pipeline_root --> wf_4_Cleanup
-    subgraph sg_wf_5_SDK_live_tests["SDK live tests (1 jobs)"]
+    pipeline_root --> wf_5_Cleanup
+    subgraph sg_wf_6_SDK_live_tests["SDK live tests (1 jobs)"]
       direction TB
-      wf_5_SDK_live_tests(["Trigger: SDK live tests"]):::atlasWorkflow
-      job_5_sdk_live_tests["sdk-live-tests"]:::atlasJob
-      wf_5_SDK_live_tests --> job_5_sdk_live_tests
+      wf_6_SDK_live_tests(["Trigger: SDK live tests"]):::atlasWorkflow
+      job_6_sdk_live_tests["sdk-live-tests"]:::atlasJob
+      wf_6_SDK_live_tests --> job_6_sdk_live_tests
     end
-    pipeline_root --> wf_5_SDK_live_tests
-    subgraph sg_wf_6_Trivy["Trivy (1 jobs)"]
+    pipeline_root --> wf_6_SDK_live_tests
+    subgraph sg_wf_7_Trivy["Trivy (1 jobs)"]
       direction TB
-      wf_6_Trivy(["Trigger: Trivy"]):::atlasWorkflow
-      job_6_trivy_scan["trivy-scan"]:::atlasJob
-      wf_6_Trivy --> job_6_trivy_scan
+      wf_7_Trivy(["Trigger: Trivy"]):::atlasWorkflow
+      job_7_trivy_scan["trivy-scan"]:::atlasJob
+      wf_7_Trivy --> job_7_trivy_scan
     end
-    pipeline_root --> wf_6_Trivy
+    pipeline_root --> wf_7_Trivy
   end
-  subgraph sg_grp_2_Release___Deploy["Release & Deploy (1 workflows · 2 jobs)"]
+  subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_3_Release["Release (2 jobs)"]
+    subgraph sg_wf_3_Release_dry_run["Release dry run (1 jobs)"]
       direction TB
-      wf_3_Release(["Trigger: Release"]):::atlasWorkflow
+      wf_3_Release_dry_run(["Trigger: Release dry run"]):::atlasWorkflow
       job_3_docker_build["docker-build"]:::atlasJob
-      job_3_merge_manifests["merge-manifests"]:::atlasJob
-      wf_3_Release --> job_3_docker_build
-      job_3_docker_build --> job_3_merge_manifests
+      wf_3_Release_dry_run --> job_3_docker_build
     end
-    pipeline_root --> wf_3_Release
+    pipeline_root --> wf_3_Release_dry_run
+    subgraph sg_wf_4_Release["Release (2 jobs)"]
+      direction TB
+      wf_4_Release(["Trigger: Release"]):::atlasWorkflow
+      job_4_docker_build["docker-build"]:::atlasJob
+      job_4_merge_manifests["merge-manifests"]:::atlasJob
+      wf_4_Release --> job_4_docker_build
+      job_4_docker_build --> job_4_merge_manifests
+    end
+    pipeline_root --> wf_4_Release
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_8_Security_Analysis_with_zizmor["Security Analysis with zizmor (1 jobs)"]
+    subgraph sg_wf_9_Security_Analysis_with_zizmor["Security Analysis with zizmor (1 jobs)"]
       direction TB
-      wf_8_Security_Analysis_with_zizmor(["Trigger: Security Analysis with zizmor"]):::atlasWorkflow
-      job_8_zizmor["zizmor"]:::atlasJob
-      wf_8_Security_Analysis_with_zizmor --> job_8_zizmor
+      wf_9_Security_Analysis_with_zizmor(["Trigger: Security Analysis with zizmor"]):::atlasWorkflow
+      job_9_zizmor["zizmor"]:::atlasJob
+      wf_9_Security_Analysis_with_zizmor --> job_9_zizmor
     end
-    pipeline_root --> wf_8_Security_Analysis_with_zizmor
+    pipeline_root --> wf_9_Security_Analysis_with_zizmor
   end
 ```

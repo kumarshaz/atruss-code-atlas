@@ -1,5 +1,5 @@
 {
-  "count": 2519,
+  "count": 2520,
   "items": [
     {
       "repoId": "community-plugins",
@@ -40395,11 +40395,27 @@
       "repoId": "vaultwarden",
       "repoName": "vaultwarden",
       "workflowId": 4,
+      "workflowName": "Release dry run",
+      "environmentNames": [],
+      "deploymentTargetId": 4,
+      "deploymentTargetType": "workflow",
+      "deploymentTargetName": "ci",
+      "linkageMethod": "workflow-job",
+      "iisConfig": null,
+      "k8sContext": null,
+      "resourceNames": [
+        "container-registry"
+      ]
+    },
+    {
+      "repoId": "vaultwarden",
+      "repoName": "vaultwarden",
+      "workflowId": 5,
       "workflowName": "Release",
       "environmentNames": [
         "release"
       ],
-      "deploymentTargetId": 4,
+      "deploymentTargetId": 5,
       "deploymentTargetType": "environment",
       "deploymentTargetName": "release",
       "linkageMethod": "workflow-environment",
@@ -40412,24 +40428,8 @@
     {
       "repoId": "vaultwarden",
       "repoName": "vaultwarden",
-      "workflowId": 5,
-      "workflowName": "Cleanup",
-      "environmentNames": [],
-      "deploymentTargetId": 5,
-      "deploymentTargetType": "workflow",
-      "deploymentTargetName": "ci",
-      "linkageMethod": "workflow-job",
-      "iisConfig": null,
-      "k8sContext": null,
-      "resourceNames": [
-        "ci-runner"
-      ]
-    },
-    {
-      "repoId": "vaultwarden",
-      "repoName": "vaultwarden",
       "workflowId": 6,
-      "workflowName": "SDK live tests",
+      "workflowName": "Cleanup",
       "environmentNames": [],
       "deploymentTargetId": 6,
       "deploymentTargetType": "workflow",
@@ -40445,7 +40445,7 @@
       "repoId": "vaultwarden",
       "repoName": "vaultwarden",
       "workflowId": 7,
-      "workflowName": "Trivy",
+      "workflowName": "SDK live tests",
       "environmentNames": [],
       "deploymentTargetId": 7,
       "deploymentTargetType": "workflow",
@@ -40461,7 +40461,7 @@
       "repoId": "vaultwarden",
       "repoName": "vaultwarden",
       "workflowId": 8,
-      "workflowName": "Code Spell Checking",
+      "workflowName": "Trivy",
       "environmentNames": [],
       "deploymentTargetId": 8,
       "deploymentTargetType": "workflow",
@@ -40477,9 +40477,25 @@
       "repoId": "vaultwarden",
       "repoName": "vaultwarden",
       "workflowId": 9,
-      "workflowName": "Security Analysis with zizmor",
+      "workflowName": "Code Spell Checking",
       "environmentNames": [],
       "deploymentTargetId": 9,
+      "deploymentTargetType": "workflow",
+      "deploymentTargetName": "ci",
+      "linkageMethod": "workflow-job",
+      "iisConfig": null,
+      "k8sContext": null,
+      "resourceNames": [
+        "ci-runner"
+      ]
+    },
+    {
+      "repoId": "vaultwarden",
+      "repoName": "vaultwarden",
+      "workflowId": 10,
+      "workflowName": "Security Analysis with zizmor",
+      "environmentNames": [],
+      "deploymentTargetId": 10,
       "deploymentTargetType": "workflow",
       "deploymentTargetName": "ci",
       "linkageMethod": "workflow-job",

@@ -1,6 +1,6 @@
 {
   "repository": "dani-garcia/vaultwarden",
-  "sha": "b8b6bdcb0e66e91b1f858ec64b49c4e48f44d9f6",
+  "sha": "37b3da1b2c76fc2ff3dbe6b56cc776b51e408f77",
   "ecosystem": "Rust",
   "metrics": {
     "files_analyzed": 96,
@@ -991,6 +991,122 @@
         },
         "critical_nodes": [
           "hadolint"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
+      "id": "release-dryrun.yml",
+      "path": ".github/workflows/release-dryrun.yml",
+      "name": "Release dry run",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": {
+        "docker-build": {
+          "name": "Build Vaultwarden containers",
+          "if": "${{ github.repository == 'dani-garcia/vaultwarden' &&\n  contains(github.event.pull_request.labels.*.name, 'release-dryrun') &&\n  (github.event.action != 'labeled' || github.event.label.name == 'release-dryrun') }}",
+          "permissions": {
+            "contents": "read"
+          },
+          "runs-on": "${{ contains(matrix.arch, 'arm') && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "timeout-minutes": 120,
+          "strategy": {
+            "fail-fast": false,
+            "matrix": {
+              "arch": [
+                "amd64",
+                "arm64",
+                "arm/v7",
+                "arm/v6"
+              ],
+              "base_image": [
+                "debian",
+                "alpine"
+              ]
+            }
+          },
+          "steps": [
+            {
+              "name": "Initialize QEMU binfmt support",
+              "uses": "docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1",
+              "with": {
+                "platforms": "arm64,arm"
+              }
+            },
+            {
+              "name": "Setup Docker Buildx",
+              "uses": "docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+              "with": {
+                "cache-binary": false,
+                "buildkitd-config-inline": "[worker.oci]\n  max-parallelism = 2\n",
+                "driver-opts": "network=host\n"
+              }
+            },
+            {
+              "name": "Checkout",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "persist-credentials": false,
+                "fetch-depth": 0
+              }
+            },
+            {
+              "name": "Bake ${{ matrix.base_image }} containers",
+              "uses": "docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e",
+              "env": {
+                "SOURCE_VERSION": "dryrun"
+              },
+              "with": {
+                "pull": true,
+                "source": ".",
+                "files": "docker/docker-bake.hcl",
+                "targets": "${{ matrix.base_image }}-multi",
+                "set": "*.platform=linux/${{ matrix.arch }}\n*.tags=vaultwarden-dryrun:${{ matrix.base_image }}\n*.output=type=docker\n"
+              }
+            },
+            {
+              "name": "Start the ${{ matrix.base_image }} container",
+              "env": {
+                "IMAGE": "vaultwarden-dryrun:${{ matrix.base_image }}",
+                "PLATFORM": "linux/${{ matrix.arch }}"
+              },
+              "run": "docker run --detach --name vaultwarden --platform \"${PLATFORM}\" --env I_REALLY_WANT_VOLATILE_STORAGE=true \\\n  --publish 127.0.0.1:8080:80 \"${IMAGE}\"\ntrap 'docker logs vaultwarden' EXIT\nfor _ in $(seq 1 30); do\n  if [[ \"$(docker inspect --format '{{.State.Running}}' vaultwarden)\" != \"true\" ]]; then\n    echo \"::error::The container stopped\"\n    exit 1\n  fi\n  curl --fail --silent --max-time 5 --output /dev/null http://127.0.0.1:8080/api/config && break\n  sleep 2\ndone\ncurl --fail --silent --show-error --max-time 5 http://127.0.0.1:8080/api/config \\\n  | jq --exit-status '.server.name == \"Vaultwarden\"'\n"
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "docker-build",
+          "name": "Build Vaultwarden containers",
+          "runner": "${{ contains(matrix.arch, 'arm') && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+          "steps_count": 5,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [],
+      "anti_patterns": [],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "docker-build": 0.0
+        },
+        "pagerank": {
+          "docker-build": 1.0
+        },
+        "downstream_impact": {
+          "docker-build": []
+        },
+        "critical_nodes": [
+          "docker-build"
         ],
         "max_blast_radius": 0
       }
@@ -2517,7 +2633,7 @@
         "score": 42.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=9, operational_antipatterns=5, parallel_branches=False"
+        "details": "workflows=10, operational_antipatterns=5, parallel_branches=False"
       }
     }
   },
@@ -15230,21 +15346,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "7475e856-df41-4b79-9c95-06b2e572d645",
+      "source": "83183b2b-4531-422a-81c1-67b37a427199",
       "source_type": "code_module",
       "target": "hadolint.yml#hadolint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "7475e856-df41-4b79-9c95-06b2e572d645",
+      "source": "83183b2b-4531-422a-81c1-67b37a427199",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "7475e856-df41-4b79-9c95-06b2e572d645",
+      "source": "83183b2b-4531-422a-81c1-67b37a427199",
       "source_type": "code_module",
       "target": "playwright/docker-compose.yml",
       "target_type": "container",
@@ -15261,6 +15377,13 @@
       "source": "docker",
       "source_type": "code_module",
       "target": "hadolint.yml#hadolint",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "docker",
+      "source_type": "code_module",
+      "target": "release-dryrun.yml#docker-build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },

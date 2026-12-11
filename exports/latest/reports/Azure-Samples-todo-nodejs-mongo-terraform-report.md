@@ -122,7 +122,7 @@ graph TD;
 
 - **Overall Grade**: `F` (57.01/100)
 - **Technical Debt Score**: 42.99
-- **Estimated Remediation Effort**: 337.82h
+- **Estimated Remediation Effort**: 338.82h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -130,7 +130,7 @@ graph TD;
 | Dependency Health | `A` | 97.23 | 0.15 | dependencies=1356, outdated=0, vulnerable=75, has_lockfile=True |
 | Maintainability | `D` | 68.50 | 0.15 | avg_cognitive=3.68, max_cognitive=29, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `C` | 77.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=296, secrets=0, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=297, secrets=0, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -141,7 +141,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1356 | **Vulnerabilities**: 296 | **Secrets**: 0
+- **Dependencies Parsed**: 1356 | **Vulnerabilities**: 297 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)

@@ -693,7 +693,7 @@
     "overall_score": 72.47,
     "overall_grade": "C",
     "technical_debt_score": 27.53,
-    "remediation_hours": 130.88,
+    "remediation_hours": 134.88,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -707,7 +707,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=116, secrets=2, pipeline_security_findings=2"
+        "details": "vulnerabilities=120, secrets=2, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1026,7 +1026,8 @@
         "GO-2026-7010",
         "GO-2026-7013",
         "GO-2026-7014",
-        "GO-2026-7025"
+        "GO-2026-7025",
+        "GO-2026-7053"
       ]
     },
     {
@@ -1841,6 +1842,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-259r-337f-4rfw",
+        "GHSA-fpmh-frq8-7rj8",
         "GO-2026-5841",
         "GO-2026-6865"
       ]
@@ -2265,7 +2267,9 @@
         "GO-2026-6612",
         "GO-2026-6617",
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -3093,6 +3097,19 @@
       "line": 24
     },
     {
+      "id": "GO-2026-7053",
+      "package": "github.com/nats-io/nats-server/v2",
+      "purl": "pkg:golang/github.com/nats-io/nats-server/v2@2.11.4",
+      "installed_version": "2.11.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 24
+    },
+    {
       "id": "GHSA-gxhx-2686-5h9g",
       "package": "github.com/slack-go/slack",
       "purl": "pkg:golang/github.com/slack-go/slack@0.16.0",
@@ -3146,6 +3163,19 @@
     },
     {
       "id": "GHSA-259r-337f-4rfw",
+      "package": "github.com/klauspost/compress",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.18.0",
+      "installed_version": "1.18.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 89
+    },
+    {
+      "id": "GHSA-fpmh-frq8-7rj8",
       "package": "github.com/klauspost/compress",
       "purl": "pkg:golang/github.com/klauspost/compress@1.18.0",
       "installed_version": "1.18.0",
@@ -3899,6 +3929,32 @@
       "line": 117
     },
     {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.38.0",
+      "installed_version": "0.38.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 117
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.38.0",
+      "installed_version": "0.38.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 117
+    },
+    {
       "id": "GO-2026-5024",
       "package": "golang.org/x/sys",
       "purl": "pkg:golang/golang.org/x/sys@0.33.0",
@@ -4095,21 +4151,21 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "365ce6d0-8623-4dd7-a80b-9347024ca90e",
+      "source": "5de87bdc-2037-47e6-96c3-4db877850479",
       "source_type": "code_module",
       "target": "ci.yaml#lint-go",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "365ce6d0-8623-4dd7-a80b-9347024ca90e",
+      "source": "5de87bdc-2037-47e6-96c3-4db877850479",
       "source_type": "code_module",
       "target": "ci.yaml#test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "365ce6d0-8623-4dd7-a80b-9347024ca90e",
+      "source": "5de87bdc-2037-47e6-96c3-4db877850479",
       "source_type": "code_module",
       "target": "coverage.out",
       "target_type": "container",

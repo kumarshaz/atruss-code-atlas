@@ -182,6 +182,22 @@
               }
             },
             {
+              "id": "GHSA-fq9x-gv3c-8fxr",
+              "name": "VULNERABILITY_GHSA-fq9x-gv3c-8fxr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-fq9x-gv3c-8fxr affecting Microsoft.Extensions.Identity.Core."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-g27p-qf6j-c96c",
               "name": "VULNERABILITY_GHSA-g27p-qf6j-c96c",
               "shortDescription": {
@@ -234,6 +250,22 @@
               "name": "VULNERABILITY_GHSA-m5vv-6r4h-3vj9",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-m5vv-6r4h-3vj9 affecting Azure.Identity."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-mr7c-36pq-2g89",
+              "name": "VULNERABILITY_GHSA-mr7c-36pq-2g89",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-mr7c-36pq-2g89 affecting System.Text.Json."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -607,10 +639,62 @@
           }
         },
         {
+          "ruleId": "GHSA-mr7c-36pq-2g89",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-mr7c-36pq-2g89] System.Text.Json : Vulnerable package System.Text.Json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/ApplicationCore/ApplicationCore.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "dotnet-architecture/eShopOnWeb"
+          }
+        },
+        {
           "ruleId": "GHSA-47j5-f64q-w7xc",
           "level": "warning",
           "message": {
             "text": "[GHSA-47j5-f64q-w7xc] Microsoft.Extensions.Identity.Core : Vulnerable package Microsoft.Extensions.Identity.Core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/BlazorAdmin/BlazorAdmin.csproj",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "dotnet-architecture/eShopOnWeb"
+          }
+        },
+        {
+          "ruleId": "GHSA-fq9x-gv3c-8fxr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-fq9x-gv3c-8fxr] Microsoft.Extensions.Identity.Core : Vulnerable package Microsoft.Extensions.Identity.Core"
           },
           "locations": [
             {

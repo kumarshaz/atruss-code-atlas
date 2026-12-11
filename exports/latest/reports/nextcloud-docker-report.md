@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/docker
 # Repository Architecture Analysis: nextcloud/docker
 
 ## Metadata
-- **SHA**: `18bc14cc9d4d8516fd8cd19034f9493ace636f13`
+- **SHA**: `d4b0e03ac41ab20b301cbe0377d34333def83434`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for nextcloud/docker
 
 ## Context
 - **Repository**: `nextcloud/docker`
-- **SHA**: `18bc14cc9d4d8516fd8cd19034f9493ace636f13`
+- **SHA**: `d4b0e03ac41ab20b301cbe0377d34333def83434`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Docker Compose
 

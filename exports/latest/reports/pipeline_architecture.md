@@ -2501,6 +2501,7 @@ flowchart TD
         wf_vaultwarden_Build["Build (vaultwarden)"]:::atlasWorkflow
         wf_vaultwarden_Check_templates["Check templates (vaultwarden)"]:::atlasWorkflow
         wf_vaultwarden_Hadolint["Hadolint (vaultwarden)"]:::atlasWorkflow
+        wf_vaultwarden_Release_dry_run["Release dry run (vaultwarden)"]:::atlasWorkflow
         wf_vaultwarden_Release["Release (vaultwarden)"]:::atlasWorkflow
         wf_vaultwarden_Cleanup["Cleanup (vaultwarden)"]:::atlasWorkflow
         wf_vaultwarden_SDK_live_tests["SDK live tests (vaultwarden)"]:::atlasWorkflow
@@ -5135,6 +5136,7 @@ flowchart TD
     wf_vaultwarden_Build -->|deploy| tgt_ci
     wf_vaultwarden_Check_templates -->|deploy| tgt_ci
     wf_vaultwarden_Hadolint -->|deploy| tgt_ci
+    wf_vaultwarden_Release_dry_run -->|deploy| tgt_ci
     wf_vaultwarden_Release -->|deploy| tgt_release
     tgt_release -->|host| res_container_registry
     wf_vaultwarden_Cleanup -->|deploy| tgt_ci

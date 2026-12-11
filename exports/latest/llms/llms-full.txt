@@ -8,12 +8,12 @@ Total Indexed Repositories: 320
 - SHA: `8a0fc6ba6d225476afacd29ad74262e2abd7588a`
 
 ### 6-Dimension Scorecard
-- Overall: F (57.01/100), Technical Debt: 42.99, Remediation Hours: 337.82h
+- Overall: F (57.01/100), Technical Debt: 42.99, Remediation Hours: 338.82h
 - Code Quality: F (50.5) — avg_cc=3.50, max_cc=22, duplication=60.36%, dead_code=6
 - Dependency Health: A (97.23) — dependencies=1356, outdated=0, vulnerable=75, has_lockfile=True
 - Maintainability: D (68.5) — avg_cognitive=3.68, max_cognitive=29, fitness_violations=3, oversized_files=0
 - Pipeline Health: C (77.0) — workflows=1, operational_antipatterns=2, parallel_branches=False
-- Security: F (0.0) — vulnerabilities=296, secrets=0, pipeline_security_findings=7
+- Security: F (0.0) — vulnerabilities=297, secrets=0, pipeline_security_findings=7
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=False, test_files_detected=True
 
 ### Architecture Components
@@ -103,7 +103,7 @@ Total Indexed Repositories: 320
   - Finding [HIGH] STATIC_CLOUD_CREDENTIALS: Job 'build' step 7 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.
 
 ### Dependencies & Security
-- Dependencies: 1356, Vulnerabilities: 296, Secrets: 0
+- Dependencies: 1356, Vulnerabilities: 297, Secrets: 0
   - [MEDIUM] GHSA-23c5-xmqv-rm74 in minimatch 3.1.2 (fixed: none)
   - [MEDIUM] GHSA-23c5-xmqv-rm74 in minimatch 3.1.2 (fixed: none)
   - [MEDIUM] GHSA-23c5-xmqv-rm74 in minimatch 3.1.2 (fixed: none)
@@ -242,6 +242,7 @@ Total Indexed Repositories: 320
   - [MEDIUM] GHSA-c2c7-rcm5-vvqj in picomatch 2.3.1 (fixed: none)
   - [MEDIUM] GHSA-c2c7-rcm5-vvqj in picomatch 4.0.2 (fixed: none)
   - [MEDIUM] GHSA-c2c7-rcm5-vvqj in picomatch 4.0.2 (fixed: none)
+  - [MEDIUM] GHSA-c5cf-gf4q-92vj in mongodb 6.12.0 (fixed: none)
   - [MEDIUM] GHSA-c6wh-w8c3-cv3g in glob 7.2.3 (fixed: none)
   - [MEDIUM] GHSA-c6wh-w8c3-cv3g in glob 7.1.6 (fixed: none)
   - [MEDIUM] GHSA-c6wh-w8c3-cv3g in glob 7.2.3 (fixed: none)
@@ -20395,12 +20396,12 @@ Total Indexed Repositories: 320
 - SHA: `adb8572f32ba5a8f411afb87bfeb6c5fb4d1258b`
 
 ### 6-Dimension Scorecard
-- Overall: C (72.47/100), Technical Debt: 27.53, Remediation Hours: 130.88h
+- Overall: C (72.47/100), Technical Debt: 27.53, Remediation Hours: 134.88h
 - Code Quality: A (100.0) — avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0
 - Dependency Health: B (80.77) — dependencies=130, outdated=0, vulnerable=11, has_lockfile=False
 - Maintainability: A (100.0) — avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0
 - Pipeline Health: A (99.0) — workflows=1, operational_antipatterns=2, parallel_branches=True
-- Security: F (0.0) — vulnerabilities=116, secrets=2, pipeline_security_findings=2
+- Security: F (0.0) — vulnerabilities=120, secrets=2, pipeline_security_findings=2
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=True, test_files_detected=True
 
 ### Architecture Components
@@ -20487,9 +20488,9 @@ Total Indexed Repositories: 320
 - ... (2 more components)
 
 ### Code-to-Cloud Traceability
-- 365ce6d0-8623-4dd7-a80b-9347024ca90e (code_module) --[BUILT_BY]--> ci.yaml#lint-go (ci_job)
-- 365ce6d0-8623-4dd7-a80b-9347024ca90e (code_module) --[BUILT_BY]--> ci.yaml#test (ci_job)
-- 365ce6d0-8623-4dd7-a80b-9347024ca90e (code_module) --[PACKAGED_BY]--> coverage.out (container)
+- 5de87bdc-2037-47e6-96c3-4db877850479 (code_module) --[BUILT_BY]--> ci.yaml#lint-go (ci_job)
+- 5de87bdc-2037-47e6-96c3-4db877850479 (code_module) --[BUILT_BY]--> ci.yaml#test (ci_job)
+- 5de87bdc-2037-47e6-96c3-4db877850479 (code_module) --[PACKAGED_BY]--> coverage.out (container)
 
 ### CI/CD Workflows
 - Workflow `CI` (triggers: push, pull_request, anti-patterns: 4)
@@ -20501,7 +20502,7 @@ Total Indexed Repositories: 320
   - Finding [LOW] NO_TIMEOUT: Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.
 
 ### Dependencies & Security
-- Dependencies: 130, Vulnerabilities: 116, Secrets: 2
+- Dependencies: 130, Vulnerabilities: 120, Secrets: 2
   - [MEDIUM] GHSA-259r-337f-4rfw in github.com/klauspost/compress 1.18.0 (fixed: none)
   - [MEDIUM] GHSA-2v4p-qf9q-27wj in google.golang.org/grpc 1.71.0 (fixed: none)
   - [MEDIUM] GHSA-3f24-pcvm-5jqc in github.com/nats-io/nats-server/v2 2.11.4 (fixed: none)
@@ -20522,6 +20523,7 @@ Total Indexed Repositories: 320
   - [MEDIUM] GHSA-f5wc-c3c7-36mc in golang.org/x/crypto 0.38.0 (fixed: none)
   - [MEDIUM] GHSA-f6x5-jh6r-wrfv in golang.org/x/crypto 0.38.0 (fixed: none)
   - [MEDIUM] GHSA-fcjp-h8cc-6879 in github.com/nats-io/nats-server/v2 2.11.4 (fixed: none)
+  - [MEDIUM] GHSA-fpmh-frq8-7rj8 in github.com/klauspost/compress 1.18.0 (fixed: none)
   - [MEDIUM] GHSA-gxhx-2686-5h9g in github.com/slack-go/slack 0.16.0 (fixed: none)
   - [MEDIUM] GHSA-hrxh-6v49-42gf in google.golang.org/grpc 1.71.0 (fixed: none)
   - [MEDIUM] GHSA-j5w8-q4qc-rx2x in golang.org/x/crypto 0.38.0 (fixed: none)
@@ -20618,6 +20620,9 @@ Total Indexed Repositories: 320
   - [MEDIUM] GO-2026-7013 in github.com/nats-io/nats-server/v2 2.11.4 (fixed: none)
   - [MEDIUM] GO-2026-7014 in github.com/nats-io/nats-server/v2 2.11.4 (fixed: none)
   - [MEDIUM] GO-2026-7025 in github.com/nats-io/nats-server/v2 2.11.4 (fixed: none)
+  - [MEDIUM] GO-2026-7051 in golang.org/x/net 0.38.0 (fixed: none)
+  - [MEDIUM] GO-2026-7052 in golang.org/x/net 0.38.0 (fixed: none)
+  - [MEDIUM] GO-2026-7053 in github.com/nats-io/nats-server/v2 2.11.4 (fixed: none)
   - Secret [CRITICAL] ATRUSS-SEC-004 at `docs/services/github.md:48`
   - Secret [CRITICAL] ATRUSS-SEC-004 at `pkg/services/github_test.go:203`
 
@@ -26977,14 +26982,14 @@ Total Indexed Repositories: 320
 ## Repository: dani-garcia/vaultwarden
 - Ecosystem: Rust
 - Framework: Axum / Actix / Rocket
-- SHA: `b8b6bdcb0e66e91b1f858ec64b49c4e48f44d9f6`
+- SHA: `37b3da1b2c76fc2ff3dbe6b56cc776b51e408f77`
 
 ### 6-Dimension Scorecard
 - Overall: D (65.24/100), Technical Debt: 34.76, Remediation Hours: 84.13h
 - Code Quality: A (92.94) — avg_cc=1.93, max_cc=10, duplication=4.71%, dead_code=0
 - Dependency Health: A (99.03) — dependencies=932, outdated=0, vulnerable=18, has_lockfile=True
 - Maintainability: A (100.0) — avg_cognitive=1.15, max_cognitive=11, fitness_violations=0, oversized_files=0
-- Pipeline Health: F (42.0) — workflows=9, operational_antipatterns=5, parallel_branches=False
+- Pipeline Health: F (42.0) — workflows=10, operational_antipatterns=5, parallel_branches=False
 - Security: F (0.0) — vulnerabilities=38, secrets=2, pipeline_security_findings=13
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=True, test_files_detected=True
 
@@ -27063,11 +27068,12 @@ Total Indexed Repositories: 320
 ### Code-to-Cloud Traceability
 - release.yml#docker-build (ci_job) --[DEPLOYS_TO]--> release (environment)
 - release.yml#merge-manifests (ci_job) --[DEPLOYS_TO]--> release (environment)
-- 7475e856-df41-4b79-9c95-06b2e572d645 (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
-- 7475e856-df41-4b79-9c95-06b2e572d645 (code_module) --[PACKAGED_BY]--> Dockerfile (container)
-- 7475e856-df41-4b79-9c95-06b2e572d645 (code_module) --[PACKAGED_BY]--> playwright/docker-compose.yml (container)
+- 83183b2b-4531-422a-81c1-67b37a427199 (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
+- 83183b2b-4531-422a-81c1-67b37a427199 (code_module) --[PACKAGED_BY]--> Dockerfile (container)
+- 83183b2b-4531-422a-81c1-67b37a427199 (code_module) --[PACKAGED_BY]--> playwright/docker-compose.yml (container)
 - docker (code_module) --[BUILT_BY]--> check-templates.yml#docker-templates (ci_job)
 - docker (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
+- docker (code_module) --[BUILT_BY]--> release-dryrun.yml#docker-build (ci_job)
 - docker (code_module) --[DEPLOYED_BY]--> release.yml#merge-manifests (ci_job)
 - docker (code_module) --[PACKAGED_BY]--> Dockerfile (container)
 - docker (code_module) --[PACKAGED_BY]--> docker/Dockerfile.alpine (container)
@@ -27110,6 +27116,8 @@ Total Indexed Repositories: 320
   - Job `docker-templates` on `ubuntu-24.04`
 - Workflow `Hadolint` (triggers: push, pull_request, anti-patterns: 0)
   - Job `hadolint` on `ubuntu-24.04`
+- Workflow `Release dry run` (triggers: pull_request, anti-patterns: 0)
+  - Job `docker-build` on `${{ contains(matrix.arch, 'arm') && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}`
 - Workflow `Release` (triggers: push, anti-patterns: 16)
   - Job `docker-build` on `${{ contains(matrix.arch, 'arm') && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}`
   - Job `merge-manifests` on `ubuntu-24.04` (needs: docker-build)
@@ -30746,12 +30754,12 @@ Total Indexed Repositories: 320
 - SHA: `4da8212117e87d808d4bbc7da6286fd2147ce606`
 
 ### 6-Dimension Scorecard
-- Overall: F (58.63/100), Technical Debt: 41.37, Remediation Hours: 61.1h
+- Overall: F (58.63/100), Technical Debt: 41.37, Remediation Hours: 63.1h
 - Code Quality: F (55.0) — avg_cc=1.43, max_cc=10, duplication=85.03%, dead_code=17
 - Dependency Health: C (76.56) — dependencies=77, outdated=0, vulnerable=13, has_lockfile=False
 - Maintainability: B (89.0) — avg_cognitive=0.45, max_cognitive=9, fitness_violations=1, oversized_files=1
 - Pipeline Health: B (82.0) — workflows=2, operational_antipatterns=4, parallel_branches=False
-- Security: F (0.0) — vulnerabilities=19, secrets=0, pipeline_security_findings=3
+- Security: F (0.0) — vulnerabilities=21, secrets=0, pipeline_security_findings=3
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=True, test_files_detected=True
 
 ### Architecture Components
@@ -30798,8 +30806,8 @@ Total Indexed Repositories: 320
 - [MEDIUM] ATRUSS-ARCH-005: Repository duplication_pct (85.03) exceeds policy threshold (15.0).
 
 ### Code-to-Cloud Traceability
-- ddf7b090-0556-485e-bbf9-db7aaf5853c1 (code_module) --[PACKAGED_BY]--> docker-compose.override.yml (container)
-- ddf7b090-0556-485e-bbf9-db7aaf5853c1 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
+- cc141afd-e181-4113-808b-48c22d93e8c6 (code_module) --[PACKAGED_BY]--> docker-compose.override.yml (container)
+- cc141afd-e181-4113-808b-48c22d93e8c6 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - src/PublicApi (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - src/PublicApi (code_module) --[PACKAGED_BY]--> src/PublicApi/Dockerfile (container)
 - src/Web (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
@@ -30825,7 +30833,7 @@ Total Indexed Repositories: 320
   - Finding [LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.
 
 ### Dependencies & Security
-- Dependencies: 77, Vulnerabilities: 19, Secrets: 0
+- Dependencies: 77, Vulnerabilities: 21, Secrets: 0
   - [MEDIUM] GHSA-47j5-f64q-w7xc in Microsoft.Extensions.Identity.Core  (fixed: none)
   - [MEDIUM] GHSA-47j5-f64q-w7xc in Microsoft.AspNetCore.Identity.EntityFrameworkCore  (fixed: none)
   - [MEDIUM] GHSA-47j5-f64q-w7xc in Microsoft.AspNetCore.Identity.EntityFrameworkCore  (fixed: none)
@@ -30836,10 +30844,12 @@ Total Indexed Repositories: 320
   - [MEDIUM] GHSA-5mfx-4wcx-rv27 in Azure.Identity  (fixed: none)
   - [MEDIUM] GHSA-8g4q-xg66-9fp4 in System.Text.Json  (fixed: none)
   - [MEDIUM] GHSA-cpw3-h88j-9f6x in System.Text.Json  (fixed: none)
+  - [MEDIUM] GHSA-fq9x-gv3c-8fxr in Microsoft.Extensions.Identity.Core  (fixed: none)
   - [MEDIUM] GHSA-g27p-qf6j-c96c in Microsoft.AspNetCore.Components.WebAssembly.Server  (fixed: none)
   - [MEDIUM] GHSA-hh2w-p6rv-4g7w in System.Text.Json  (fixed: none)
   - [MEDIUM] GHSA-jhxf-6qff-p2jg in System.Text.Json  (fixed: none)
   - [MEDIUM] GHSA-m5vv-6r4h-3vj9 in Azure.Identity  (fixed: none)
+  - [MEDIUM] GHSA-mr7c-36pq-2g89 in System.Text.Json  (fixed: none)
   - [MEDIUM] GHSA-q7cg-43mg-qp69 in Microsoft.AspNetCore.Authentication.JwtBearer  (fixed: none)
   - [MEDIUM] GHSA-q7cg-43mg-qp69 in Microsoft.AspNetCore.Authentication.JwtBearer  (fixed: none)
   - [MEDIUM] GHSA-qjpx-jqm5-h2c4 in Microsoft.AspNetCore.Components.WebAssembly.Server  (fixed: none)
@@ -36473,7 +36483,7 @@ Total Indexed Repositories: 320
 ## Repository: getsentry/sentry-php
 - Ecosystem: PHP
 - Framework: PHP Composer
-- SHA: `f04f1bc3edf8258160201058801d63f652fe2f2a`
+- SHA: `2931ff4fad51885996d68776b7db7bc7b611b331`
 
 ### 6-Dimension Scorecard
 - Overall: D (66.76/100), Technical Debt: 33.24, Remediation Hours: 48.34h
@@ -51222,7 +51232,7 @@ Total Indexed Repositories: 320
 - [MEDIUM] ATRUSS-ARCH-005: Repository duplication_pct (64.11) exceeds policy threshold (15.0).
 
 ### Code-to-Cloud Traceability
-- 442067e8-3dbd-4a34-bd87-78bbf1c8d73c (code_module) --[PACKAGED_BY]--> Dockerfile (container)
+- bf00877c-152a-4a8c-8929-b4dd4fd8ed95 (code_module) --[PACKAGED_BY]--> Dockerfile (container)
 
 ### Dependencies & Security
 - Dependencies: 11, Vulnerabilities: 16, Secrets: 0
@@ -56763,7 +56773,7 @@ Total Indexed Repositories: 320
 ## Repository: kumarshaz/atruss-code-atlas
 - Ecosystem: Python
 - Framework: Unknown
-- SHA: `114c85ac237eacde69c05084fcb57318e830d79d`
+- SHA: `f979eba1e77a8ecbfc44e52d219f1d3b9b3d605b`
 
 ### 6-Dimension Scorecard
 - Overall: F (47.92/100), Technical Debt: 52.08, Remediation Hours: 219.0h
@@ -74078,7 +74088,7 @@ Total Indexed Repositories: 320
 ## Repository: nextcloud/docker
 - Ecosystem: Container / Helm / IaC
 - Framework: Docker Compose
-- SHA: `18bc14cc9d4d8516fd8cd19034f9493ace636f13`
+- SHA: `d4b0e03ac41ab20b301cbe0377d34333def83434`
 
 ### 6-Dimension Scorecard
 - Overall: B (86.95/100), Technical Debt: 13.05, Remediation Hours: 8.76h
@@ -86082,7 +86092,7 @@ Total Indexed Repositories: 320
 ### Code-to-Cloud Traceability
 - deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job) --[DEPLOYS_TO]--> kubernetes (environment)
 - .devcontainer (code_module) --[PACKAGED_BY]--> .devcontainer/Dockerfile (container)
-- 58df8617-5452-42ba-9f3c-15b8bea138d2 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
+- b43f7f44-54f9-4af1-aa23-5d2a35ecd471 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - k8s/db.yml (iac) --[DEPLOYED_BY]--> deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job)
 - k8s/petclinic.yml (iac) --[DEPLOYED_BY]--> deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job)
 

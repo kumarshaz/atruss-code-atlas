@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-php
 # Repository Architecture Analysis: getsentry/sentry-php
 
 ## Metadata
-- **SHA**: `f04f1bc3edf8258160201058801d63f652fe2f2a`
+- **SHA**: `2931ff4fad51885996d68776b7db7bc7b611b331`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-php
 
 ## Context
 - **Repository**: `getsentry/sentry-php`
-- **SHA**: `f04f1bc3edf8258160201058801d63f652fe2f2a`
+- **SHA**: `2931ff4fad51885996d68776b7db7bc7b611b331`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 

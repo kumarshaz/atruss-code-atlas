@@ -5,16 +5,16 @@
     "target_dir": "exports/latest",
     "added_repos_count": 0,
     "removed_repos_count": 0,
-    "changed_repos_count": 1,
-    "added_components_count": 17,
-    "removed_components_count": 17,
-    "added_jobs_count": 0,
+    "changed_repos_count": 0,
+    "added_components_count": 0,
+    "removed_components_count": 0,
+    "added_jobs_count": 1,
     "removed_jobs_count": 0,
     "new_antipatterns_count": 0,
     "resolved_antipatterns_count": 0,
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
-    "new_vulnerabilities_count": 16,
+    "new_vulnerabilities_count": 7,
     "resolved_vulnerabilities_count": 0,
     "new_secrets_count": 0,
     "resolved_secrets_count": 0,
@@ -24,295 +24,69 @@
   "inventory": {
     "added": [],
     "removed": [],
-    "changed": [
-      {
-        "repository": "getsentry/sentry-php",
-        "changes": {
-          "FrameworkType": {
-            "from": "Symfony",
-            "to": "PHP Composer"
-          }
-        }
-      }
-    ]
+    "changed": []
   },
   "pipelines": {
-    "added_jobs": [],
+    "added_jobs": [
+      {
+        "repository": "dani-garcia/vaultwarden",
+        "workflow": "release-dryrun.yml",
+        "job": "docker-build"
+      }
+    ],
     "removed_jobs": [],
     "new_antipatterns": [],
     "resolved_antipatterns": []
   },
   "architecture": {
-    "added_components": [
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "BreadcrumbRecorder",
-        "type": "module",
-        "file": "src/State/BreadcrumbRecorder.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "BreadcrumbSerializerTrait",
-        "type": "module",
-        "file": "src/Serializer/Traits/BreadcrumbSerializerTrait.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "DebugType",
-        "type": "module",
-        "file": "src/Util/DebugType.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "DedupeIntegration",
-        "type": "module",
-        "file": "src/Integration/DedupeIntegration.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "DedupeIntegrationTest",
-        "type": "module",
-        "file": "tests/Integration/DedupeIntegrationTest.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "EventRecorder",
-        "type": "module",
-        "file": "src/State/EventRecorder.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "ExceptionStorage",
-        "type": "module",
-        "file": "src/Util/ExceptionStorage.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "GlobalScope",
-        "type": "module",
-        "file": "src/State/GlobalScope.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "IntegrationEventProcessorTest",
-        "type": "module",
-        "file": "tests/Integration/IntegrationEventProcessorTest.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "IsolationScope",
-        "type": "module",
-        "file": "src/State/IsolationScope.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "MergedScope",
-        "type": "module",
-        "file": "src/State/MergedScope.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "MutableScope",
-        "type": "module",
-        "file": "src/State/MutableScope.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "NoOpClient",
-        "type": "module",
-        "file": "src/NoOpClient.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "Random",
-        "type": "module",
-        "file": "src/Util/Random.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "ScopeData",
-        "type": "module",
-        "file": "src/State/ScopeData.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "StacktraceFrameSerializerTrait",
-        "type": "module",
-        "file": "src/Serializer/Traits/StacktraceFrameSerializerTrait.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "TransactionSampler",
-        "type": "module",
-        "file": "src/Tracing/TransactionSampler.php"
-      }
-    ],
-    "removed_components": [
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "BreadcrumbSeralizerTrait",
-        "type": "module",
-        "file": "src/Serializer/Traits/BreadcrumbSeralizerTrait.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "DataCollectionPolicy",
-        "type": "module",
-        "file": "src/DataCollection/DataCollectionPolicy.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "DataCollectionPolicyTest",
-        "type": "module",
-        "file": "tests/DataCollection/DataCollectionPolicyTest.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "Handler",
-        "type": "module",
-        "file": "src/Monolog/Handler.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "Hub",
-        "type": "module",
-        "file": "src/State/Hub.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "HubAdapter",
-        "type": "module",
-        "file": "src/State/HubAdapter.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "HubInterface",
-        "type": "module",
-        "file": "src/State/HubInterface.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "IntegrationRegistryTest",
-        "type": "module",
-        "file": "tests/Integration/IntegrationRegistryTest.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "Layer",
-        "type": "module",
-        "file": "src/State/Layer.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "LegacyRequestBodyCollector",
-        "type": "module",
-        "file": "src/DataCollection/LegacyRequestBodyCollector.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "LegacyRequestBodyCollectorTest",
-        "type": "module",
-        "file": "tests/DataCollection/LegacyRequestBodyCollectorTest.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "ModulesIntegrationTest",
-        "type": "module",
-        "file": "tests/Integration/ModulesIntegrationTest.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "OTLPIntegrationTest",
-        "type": "module",
-        "file": "tests/Integration/OTLPIntegrationTest.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "RequestIntegrationTest",
-        "type": "module",
-        "file": "tests/Integration/RequestIntegrationTest.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "RoadRunnerWorkerModeIntegrationTest",
-        "type": "module",
-        "file": "tests/Integration/RoadRunnerWorkerModeIntegrationTest.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "StacktraceFrameSeralizerTrait",
-        "type": "module",
-        "file": "src/Serializer/Traits/StacktraceFrameSeralizerTrait.php"
-      },
-      {
-        "repository": "getsentry/sentry-php",
-        "name": "TraceMetrics",
-        "type": "module",
-        "file": "src/Metrics/TraceMetrics.php"
-      }
-    ],
+    "added_components": [],
+    "removed_components": [],
     "new_fitness_violations": [],
     "resolved_fitness_violations": [],
     "new_vulnerabilities": [
       {
         "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-5554-xpxf-j3jr",
-        "package": "mongoose",
-        "purl": "pkg:npm/mongoose@8.9.5",
+        "id": "GHSA-c5cf-gf4q-92vj",
+        "package": "mongodb",
+        "purl": "pkg:npm/mongodb@6.12.0",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
-        "repository": "dani-garcia/vaultwarden",
-        "id": "RUSTSEC-2026-0665",
-        "package": "lettre",
-        "purl": "pkg:cargo/lettre@0.11.24",
+        "repository": "argoproj/notifications-engine",
+        "id": "GHSA-fpmh-frq8-7rj8",
+        "package": "github.com/klauspost/compress",
+        "purl": "pkg:golang/github.com/klauspost/compress@1.18.0",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
-        "repository": "dani-garcia/vaultwarden",
-        "id": "RUSTSEC-2026-0666",
-        "package": "lettre",
-        "purl": "pkg:cargo/lettre@0.11.24",
+        "repository": "argoproj/notifications-engine",
+        "id": "GO-2026-7051",
+        "package": "golang.org/x/net",
+        "purl": "pkg:golang/golang.org/x/net@0.38.0",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
-        "repository": "dani-garcia/vaultwarden",
-        "id": "RUSTSEC-2026-0667",
-        "package": "lettre",
-        "purl": "pkg:cargo/lettre@0.11.24",
+        "repository": "argoproj/notifications-engine",
+        "id": "GO-2026-7052",
+        "package": "golang.org/x/net",
+        "purl": "pkg:golang/golang.org/x/net@0.38.0",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
-        "repository": "dani-garcia/vaultwarden",
-        "id": "RUSTSEC-2026-0668",
-        "package": "lettre",
-        "purl": "pkg:cargo/lettre@0.11.24",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "dani-garcia/vaultwarden",
-        "id": "RUSTSEC-2026-0669",
-        "package": "lettre",
-        "purl": "pkg:cargo/lettre@0.11.24",
+        "repository": "argoproj/notifications-engine",
+        "id": "GO-2026-7053",
+        "package": "github.com/nats-io/nats-server/v2",
+        "purl": "pkg:golang/github.com/nats-io/nats-server/v2@2.11.4",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
         "repository": "dotnet-architecture/eShopOnWeb",
-        "id": "GHSA-47j5-f64q-w7xc",
-        "package": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
-        "purl": "pkg:nuget/Microsoft.AspNetCore.Identity.EntityFrameworkCore",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "dotnet-architecture/eShopOnWeb",
-        "id": "GHSA-47j5-f64q-w7xc",
+        "id": "GHSA-fq9x-gv3c-8fxr",
         "package": "Microsoft.Extensions.Identity.Core",
         "purl": "pkg:nuget/Microsoft.Extensions.Identity.Core",
         "severity": "MEDIUM",
@@ -320,65 +94,9 @@
       },
       {
         "repository": "dotnet-architecture/eShopOnWeb",
-        "id": "GHSA-jhxf-6qff-p2jg",
+        "id": "GHSA-mr7c-36pq-2g89",
         "package": "System.Text.Json",
         "purl": "pkg:nuget/System.Text.Json",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "dotnet/eShop",
-        "id": "GHSA-47j5-f64q-w7xc",
-        "package": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
-        "purl": "pkg:nuget/Microsoft.AspNetCore.Identity.EntityFrameworkCore",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "github-samples/pets-workshop",
-        "id": "GHSA-2xp8-p559-r942",
-        "package": "css-what",
-        "purl": "pkg:npm/css-what@6.2.2",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "github-samples/pets-workshop",
-        "id": "GHSA-4x64-245j-54h4",
-        "package": "css-what",
-        "purl": "pkg:npm/css-what@6.2.2",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "github-samples/pets-workshop",
-        "id": "GHSA-9j36-46c5-8qff",
-        "package": "css-what",
-        "purl": "pkg:npm/css-what@6.2.2",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "id": "GHSA-2xp8-p559-r942",
-        "package": "css-what",
-        "purl": "pkg:npm/css-what@6.2.2",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "id": "GHSA-4x64-245j-54h4",
-        "package": "css-what",
-        "purl": "pkg:npm/css-what@6.2.2",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "id": "GHSA-9j36-46c5-8qff",
-        "package": "css-what",
-        "purl": "pkg:npm/css-what@6.2.2",
         "severity": "MEDIUM",
         "summary": ""
       }
@@ -386,54 +104,7 @@
     "resolved_vulnerabilities": [],
     "new_secrets": [],
     "resolved_secrets": [],
-    "metric_deltas": {
-      "PostHog/posthog-elixir": {
-        "loc": {
-          "from": 36471.0,
-          "to": 36517.0,
-          "delta": 46.0
-        },
-        "sloc": {
-          "from": 29737.0,
-          "to": 29768.0,
-          "delta": 31.0
-        }
-      },
-      "dani-garcia/vaultwarden": {
-        "loc": {
-          "from": 46464.0,
-          "to": 46711.0,
-          "delta": 247.0
-        },
-        "sloc": {
-          "from": 36301.0,
-          "to": 36477.0,
-          "delta": 176.0
-        },
-        "duplication_pct": {
-          "from": 4.73,
-          "to": 4.71,
-          "delta": -0.02
-        }
-      },
-      "getsentry/sentry-php": {
-        "files_analyzed": {
-          "from": 313.0,
-          "to": 318.0,
-          "delta": 5.0
-        },
-        "loc": {
-          "from": 59469.0,
-          "to": 59707.0,
-          "delta": 238.0
-        },
-        "sloc": {
-          "from": 40066.0,
-          "to": 40387.0,
-          "delta": 321.0
-        }
-      }
-    }
+    "metric_deltas": {}
   },
   "scorecard_transitions": {
     "Azure-Samples/todo-nodejs-mongo-terraform": {
@@ -1820,31 +1491,16 @@
       "overall": {
         "from": "D",
         "to": "D",
-        "from_score": 65.25,
+        "from_score": 65.24,
         "to_score": 65.24,
-        "delta": -0.01
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 34.75,
+        "from": 34.76,
         "to": 34.76,
-        "delta": 0.01
+        "delta": 0.0
       },
-      "dimensions": {
-        "code_quality": {
-          "from": "A",
-          "to": "A",
-          "from_score": 92.91,
-          "to_score": 92.94,
-          "delta": 0.03
-        },
-        "dependency_health": {
-          "from": "A",
-          "to": "A",
-          "from_score": 99.14,
-          "to_score": 99.03,
-          "delta": -0.11
-        }
-      }
+      "dimensions": {}
     },
     "directus/directus": {
       "overall": {
@@ -2000,47 +1656,31 @@
       "overall": {
         "from": "F",
         "to": "F",
-        "from_score": 59.02,
+        "from_score": 58.63,
         "to_score": 58.63,
-        "delta": -0.39
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 40.98,
+        "from": 41.37,
         "to": 41.37,
-        "delta": 0.39
+        "delta": 0.0
       },
-      "dimensions": {
-        "dependency_health": {
-          "from": "C",
-          "to": "C",
-          "from_score": 79.16,
-          "to_score": 76.56,
-          "delta": -2.6
-        }
-      }
+      "dimensions": {}
     },
     "dotnet/eShop": {
       "overall": {
         "from": "F",
         "to": "F",
-        "from_score": 45.93,
+        "from_score": 45.87,
         "to_score": 45.87,
-        "delta": -0.06
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 54.07,
+        "from": 54.13,
         "to": 54.13,
-        "delta": 0.06
+        "delta": 0.0
       },
-      "dimensions": {
-        "dependency_health": {
-          "from": "A",
-          "to": "A",
-          "from_score": 94.88,
-          "to_score": 94.49,
-          "delta": -0.39
-        }
-      }
+      "dimensions": {}
     },
     "drone-runners/drone-runner-docker": {
       "overall": {
@@ -2166,24 +1806,16 @@
       "overall": {
         "from": "D",
         "to": "D",
-        "from_score": 66.9,
+        "from_score": 66.76,
         "to_score": 66.76,
-        "delta": -0.14
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 33.1,
+        "from": 33.24,
         "to": 33.24,
-        "delta": 0.14
+        "delta": 0.0
       },
-      "dimensions": {
-        "dependency_health": {
-          "from": "A",
-          "to": "A",
-          "from_score": 90.91,
-          "to_score": 90.0,
-          "delta": -0.91
-        }
-      }
+      "dimensions": {}
     },
     "getsentry/sentry-python": {
       "overall": {
@@ -2324,24 +1956,16 @@
       "overall": {
         "from": "D",
         "to": "D",
-        "from_score": 60.27,
+        "from_score": 60.25,
         "to_score": 60.25,
-        "delta": -0.02
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 39.73,
+        "from": 39.75,
         "to": 39.75,
-        "delta": 0.02
+        "delta": 0.0
       },
-      "dimensions": {
-        "dependency_health": {
-          "from": "A",
-          "to": "A",
-          "from_score": 97.79,
-          "to_score": 97.67,
-          "delta": -0.12
-        }
-      }
+      "dimensions": {}
     },
     "go-gitea/gitea": {
       "overall": {
@@ -3232,24 +2856,16 @@
       "overall": {
         "from": "F",
         "to": "F",
-        "from_score": 47.94,
+        "from_score": 47.92,
         "to_score": 47.92,
-        "delta": -0.02
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 52.06,
+        "from": 52.08,
         "to": 52.08,
-        "delta": 0.02
+        "delta": 0.0
       },
-      "dimensions": {
-        "dependency_health": {
-          "from": "A",
-          "to": "A",
-          "from_score": 98.07,
-          "to_score": 97.98,
-          "delta": -0.09
-        }
-      }
+      "dimensions": {}
     },
     "langfuse/langfuse-cli": {
       "overall": {
