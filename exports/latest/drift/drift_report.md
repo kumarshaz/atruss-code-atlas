@@ -11,10 +11,10 @@
 | :--- | :---: | :---: |
 | Repositories | 0 | 0 |
 | Architecture Components | 0 | 0 |
-| Pipeline Jobs | 1 | 0 |
+| Pipeline Jobs | 0 | 0 |
 | Pipeline Anti-Patterns | 0 | 0 |
 | Fitness Violations | 0 | 0 |
-| Vulnerabilities | 7 | 0 |
+| Vulnerabilities | 5 | 0 |
 | Secrets | 0 | 0 |
 
 ## Regressions
@@ -30,7 +30,8 @@
 - **PostHog/duckgres**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/hoglake**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/posthog-android**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **PostHog/posthog-elixir**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
+- **PostHog/posthog-elixir**: Overall `C` -> `C` (score delta `-0.50`, debt delta `+0.50`)
+  - `dependency_health`: `A` -> `A` (`-3.34`)
 - **PostHog/posthog-go**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/posthog-python**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/posthog-rs**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)

@@ -8,13 +8,13 @@
     "changed_repos_count": 0,
     "added_components_count": 0,
     "removed_components_count": 0,
-    "added_jobs_count": 1,
+    "added_jobs_count": 0,
     "removed_jobs_count": 0,
     "new_antipatterns_count": 0,
     "resolved_antipatterns_count": 0,
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
-    "new_vulnerabilities_count": 7,
+    "new_vulnerabilities_count": 5,
     "resolved_vulnerabilities_count": 0,
     "new_secrets_count": 0,
     "resolved_secrets_count": 0,
@@ -27,13 +27,7 @@
     "changed": []
   },
   "pipelines": {
-    "added_jobs": [
-      {
-        "repository": "dani-garcia/vaultwarden",
-        "workflow": "release-dryrun.yml",
-        "job": "docker-build"
-      }
-    ],
+    "added_jobs": [],
     "removed_jobs": [],
     "new_antipatterns": [],
     "resolved_antipatterns": []
@@ -45,58 +39,42 @@
     "resolved_fitness_violations": [],
     "new_vulnerabilities": [
       {
-        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
-        "id": "GHSA-c5cf-gf4q-92vj",
-        "package": "mongodb",
-        "purl": "pkg:npm/mongodb@6.12.0",
+        "repository": "PostHog/posthog-elixir",
+        "id": "EEF-CVE-2026-134902",
+        "package": "mint",
+        "purl": "pkg:hex/mint@1.10.2",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
-        "repository": "argoproj/notifications-engine",
-        "id": "GHSA-fpmh-frq8-7rj8",
-        "package": "github.com/klauspost/compress",
-        "purl": "pkg:golang/github.com/klauspost/compress@1.18.0",
+        "repository": "PostHog/posthog-elixir",
+        "id": "EEF-CVE-2026-140329",
+        "package": "mint",
+        "purl": "pkg:hex/mint@1.10.2",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
-        "repository": "argoproj/notifications-engine",
-        "id": "GO-2026-7051",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@0.38.0",
+        "repository": "PostHog/posthog-elixir",
+        "id": "EEF-CVE-2026-143856",
+        "package": "mint",
+        "purl": "pkg:hex/mint@1.10.2",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
-        "repository": "argoproj/notifications-engine",
-        "id": "GO-2026-7052",
-        "package": "golang.org/x/net",
-        "purl": "pkg:golang/golang.org/x/net@0.38.0",
+        "repository": "PostHog/posthog-elixir",
+        "id": "EEF-CVE-2026-144881",
+        "package": "mint",
+        "purl": "pkg:hex/mint@1.10.2",
         "severity": "MEDIUM",
         "summary": ""
       },
       {
-        "repository": "argoproj/notifications-engine",
-        "id": "GO-2026-7053",
-        "package": "github.com/nats-io/nats-server/v2",
-        "purl": "pkg:golang/github.com/nats-io/nats-server/v2@2.11.4",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "dotnet-architecture/eShopOnWeb",
-        "id": "GHSA-fq9x-gv3c-8fxr",
-        "package": "Microsoft.Extensions.Identity.Core",
-        "purl": "pkg:nuget/Microsoft.Extensions.Identity.Core",
-        "severity": "MEDIUM",
-        "summary": ""
-      },
-      {
-        "repository": "dotnet-architecture/eShopOnWeb",
-        "id": "GHSA-mr7c-36pq-2g89",
-        "package": "System.Text.Json",
-        "purl": "pkg:nuget/System.Text.Json",
+        "repository": "PostHog/posthog-elixir",
+        "id": "EEF-CVE-2026-144982",
+        "package": "mint",
+        "purl": "pkg:hex/mint@1.10.2",
         "severity": "MEDIUM",
         "summary": ""
       }
@@ -217,15 +195,23 @@
         "from": "C",
         "to": "C",
         "from_score": 70.8,
-        "to_score": 70.8,
-        "delta": 0.0
+        "to_score": 70.3,
+        "delta": -0.5
       },
       "technical_debt": {
         "from": 29.2,
-        "to": 29.2,
-        "delta": 0.0
+        "to": 29.7,
+        "delta": 0.5
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 96.67,
+          "to_score": 93.33,
+          "delta": -3.34
+        }
+      }
     },
     "PostHog/posthog-go": {
       "overall": {

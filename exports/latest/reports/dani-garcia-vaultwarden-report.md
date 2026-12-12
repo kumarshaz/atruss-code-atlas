@@ -252,7 +252,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_83183b2b_4531_422a_81c1_67b37a427199["83183b2b-4531-422a-81c1-67b37a427199"]:::atlasCategory
+        mod_3a7db42a_7708_442c_9091_a15eab2da060["3a7db42a-7708-442c-9091-a15eab2da060"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
         mod_macros["macros"]:::atlasCategory
         mod_playwright["playwright"]:::atlasCategory
@@ -282,9 +282,9 @@ flowchart LR
     end
     job_release_yml_docker_build -->|DEPLOYS_TO| env_release
     job_release_yml_merge_manifests -->|DEPLOYS_TO| env_release
-    mod_83183b2b_4531_422a_81c1_67b37a427199 -->|BUILT_BY| job_hadolint_yml_hadolint
-    mod_83183b2b_4531_422a_81c1_67b37a427199 -->|PACKAGED_BY| art_Dockerfile
-    mod_83183b2b_4531_422a_81c1_67b37a427199 -->|PACKAGED_BY| art_playwright_docker_compose_yml
+    mod_3a7db42a_7708_442c_9091_a15eab2da060 -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_3a7db42a_7708_442c_9091_a15eab2da060 -->|PACKAGED_BY| art_Dockerfile
+    mod_3a7db42a_7708_442c_9091_a15eab2da060 -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_docker -->|BUILT_BY| job_check_templates_yml_docker_templates
     mod_docker -->|BUILT_BY| job_hadolint_yml_hadolint
     mod_docker -->|BUILT_BY| job_release_dryrun_yml_docker_build
@@ -326,9 +326,9 @@ flowchart LR
 
 - `release.yml#docker-build` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
 - `release.yml#merge-manifests` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
-- `83183b2b-4531-422a-81c1-67b37a427199` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `83183b2b-4531-422a-81c1-67b37a427199` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `83183b2b-4531-422a-81c1-67b37a427199` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
+- `3a7db42a-7708-442c-9091-a15eab2da060` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `3a7db42a-7708-442c-9091-a15eab2da060` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `3a7db42a-7708-442c-9091-a15eab2da060` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `release-dryrun.yml#docker-build` (ci_job)
