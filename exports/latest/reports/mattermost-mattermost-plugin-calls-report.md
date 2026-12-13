@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-calls
 # Repository Architecture Analysis: mattermost/mattermost-plugin-calls
 
 ## Metadata
-- **SHA**: `67beb5d11f21084e8b1315b47a1e64672db80498`
+- **SHA**: `8394d07b3591985acf51372b985191c812ff4191`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 2.96
-- **avg_cyclomatic_complexity**: 3.21
+- **avg_cyclomatic_complexity**: 3.2
 - **component_count**: 312
 - **dead_code_count**: 75
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 87.17
+- **duplication_pct**: 87.16
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 325
+- **files_analyzed**: 326
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 51182
+- **loc**: 51172
 - **max_cognitive_complexity**: 172
 - **max_cyclomatic_complexity**: 110
-- **sloc**: 41400
-- **test_file_count**: 222
+- **sloc**: 41391
+- **test_file_count**: 224
 
 # Architecture: mattermost/mattermost-plugin-calls
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-calls`
-- **SHA**: `67beb5d11f21084e8b1315b47a1e64672db80498`
+- **SHA**: `8394d07b3591985acf51372b985191c812ff4191`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -142,28 +142,28 @@ Showing top 60 representative components out of 312 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (45.15/100)
-- **Technical Debt Score**: 54.85
-- **Estimated Remediation Effort**: 499.90h
+- **Overall Grade**: `F` (45.12/100)
+- **Technical Debt Score**: 54.88
+- **Estimated Remediation Effort**: 497.90h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.16 | 0.20 | avg_cc=3.21, max_cc=110, duplication=87.17%, dead_code=75 |
-| Dependency Health | `A` | 97.13 | 0.15 | dependencies=4042, outdated=0, vulnerable=232, has_lockfile=True |
+| Code Quality | `F` | 29.20 | 0.20 | avg_cc=3.20, max_cc=110, duplication=87.16%, dead_code=75 |
+| Dependency Health | `A` | 96.88 | 0.15 | dependencies=4171, outdated=0, vulnerable=260, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.96, max_cognitive=172, fitness_violations=3, oversized_files=13 |
 | Pipeline Health | `F` | 58.00 | 0.15 | workflows=5, operational_antipatterns=9, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=412, secrets=0, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=413, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.17) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.16) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (172.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (110.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 4042 | **Vulnerabilities**: 412 | **Secrets**: 0
+- **Dependencies Parsed**: 4171 | **Vulnerabilities**: 413 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.10` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -175,20 +175,20 @@ Showing top 60 representative components out of 312 across 5 module group(s):
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.2.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `2.8.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34rh-wp3j-6cxc`** `github.com/pion/stun/v3` `3.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34rh-wp3j-6cxc`** `github.com/pion/stun/v3` `3.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -199,13 +199,13 @@ Showing top 60 representative components out of 312 across 5 module group(s):
 - **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-378v-28hj-76wf`** `bn.js` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-39q2-94rc-95cp`** `dompurify` `2.4.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g43-6gmg-66jw`** `axios` `0.21.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3h5v-q93c-6h6q`** `ws` `8.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3h5v-q93c-6h6q`** `ws` `7.5.9` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/Masterminds/semver` `1.5.0` (golang, `go.mod`)
@@ -238,7 +238,7 @@ Showing top 60 representative components out of 312 across 5 module group(s):
 - `gopkg.in/hraban/opus.v2` `2.0.0-20230925203106-0188a62cb302` (golang, `lt/go.mod`)
 - `gopkg.in/yaml.v3` `3.0.1` (golang, `go.mod`)
 - `@babel/core` `7.29.13` (npm, `e2e/package-lock.json`)
-- ... (+4012 more dependencies)
+- ... (+4141 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -251,9 +251,9 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__cursor[".cursor"]:::atlasCategory
+        mod_b1195612_8968_4f37_b25a_cf2946c8682e["b1195612-8968-4f37-b25a-cf2946c8682e"]:::atlasCategory
         mod_e2e["e2e"]:::atlasCategory
         mod_e2e_docker["e2e/docker"]:::atlasCategory
-        mod_edfed682_1dbf_473d_af31_cdce508897be["edfed682-1dbf-473d-af31-cdce508897be"]:::atlasCategory
         mod_lt["lt"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -271,13 +271,13 @@ flowchart LR
     end
     job_generate_e2e_report_yml_generate_report -->|DEPLOYS_TO| env_aws
     mod__cursor -->|PACKAGED_BY| art__cursor_Dockerfile
+    mod_b1195612_8968_4f37_b25a_cf2946c8682e -->|BUILT_BY| job_e2e_yml_e2e_playwright_test
     mod_e2e -->|BUILT_BY| job_e2e_yml_e2e_playwright_test
     mod_e2e -->|DEPLOYED_BY| job_e2e_yml_build_rtcd_image
     mod_e2e -->|DEPLOYED_BY| job_generate_e2e_report_yml_generate_report
     mod_e2e -->|PACKAGED_BY| art__cursor_Dockerfile
     mod_e2e_docker -->|PACKAGED_BY| art__cursor_Dockerfile
     mod_e2e_docker -->|PACKAGED_BY| art_e2e_docker_docker_compose_yaml
-    mod_edfed682_1dbf_473d_af31_cdce508897be -->|BUILT_BY| job_e2e_yml_e2e_playwright_test
     mod_lt -->|BUILT_BY| job_ci_yml_lt
     mod_lt -->|DEPLOYED_BY| job_generate_e2e_report_yml_generate_report
     mod_lt -->|PACKAGED_BY| art__cursor_Dockerfile
@@ -287,13 +287,13 @@ flowchart LR
 
 - `generate-e2e-report.yml#generate-report` (ci_job) --[DEPLOYS_TO]--> `aws` (environment)
 - `.cursor` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
+- `b1195612-8968-4f37-b25a-cf2946c8682e` (code_module) --[BUILT_BY]--> `e2e.yml#e2e-playwright-test` (ci_job)
 - `e2e` (code_module) --[BUILT_BY]--> `e2e.yml#e2e-playwright-test` (ci_job)
 - `e2e` (code_module) --[DEPLOYED_BY]--> `e2e.yml#build-rtcd-image` (ci_job)
 - `e2e` (code_module) --[DEPLOYED_BY]--> `generate-e2e-report.yml#generate-report` (ci_job)
 - `e2e` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
 - `e2e/docker` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
 - `e2e/docker` (code_module) --[PACKAGED_BY]--> `e2e/docker/docker-compose.yaml` (container)
-- `edfed682-1dbf-473d-af31-cdce508897be` (code_module) --[BUILT_BY]--> `e2e.yml#e2e-playwright-test` (ci_job)
 - `lt` (code_module) --[BUILT_BY]--> `ci.yml#lt` (ci_job)
 - `lt` (code_module) --[DEPLOYED_BY]--> `generate-e2e-report.yml#generate-report` (ci_job)
 - `lt` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)

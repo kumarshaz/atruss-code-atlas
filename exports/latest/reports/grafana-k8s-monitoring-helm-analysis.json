@@ -1,11 +1,11 @@
 {
   "repository": "grafana/k8s-monitoring-helm",
-  "sha": "eabd3d4482bda6530654dba675f9206aca92331a",
+  "sha": "40bf2ef1e661205a3433cc26252095eb34d6acc7",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 891,
-    "loc": 335648,
-    "sloc": 287740,
+    "loc": 335661,
+    "sloc": 287753,
     "component_count": 250,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -357,7 +357,7 @@
               }
             },
             {
-              "uses": "raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7"
+              "uses": "raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816"
             }
           ]
         },
@@ -640,6 +640,310 @@
       }
     },
     {
+      "id": "platform-test-cleanup.yml",
+      "path": ".github/workflows/platform-test-cleanup.yml",
+      "name": "Platform Test Cleanup",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": {
+        "gke": {
+          "name": "Clean up GKE clusters",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
+          "steps": [
+            {
+              "name": "Fetch GCP Credentials from Vault",
+              "id": "get-gcp-service-account-token",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a37de51f3d713a30a9e4b21bcdfbd38170020593",
+              "env": {
+                "VAULT_REPO_SECRET_NAME": "gcp"
+              },
+              "with": {
+                "export_env": false,
+                "repo_secrets": "GCP_SERVICE_ACCOUNT_TOKEN=${{ env.VAULT_REPO_SECRET_NAME }}:service-account-token"
+              }
+            },
+            {
+              "name": "Configure GCP Credentials",
+              "uses": "google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093",
+              "with": {
+                "credentials_json": "${{ fromJSON(steps.get-gcp-service-account-token.outputs.secrets).GCP_SERVICE_ACCOUNT_TOKEN }}"
+              }
+            },
+            {
+              "name": "Set up GCP Cloud SDK",
+              "uses": "google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db",
+              "with": {
+                "version": "570.0.0"
+              }
+            },
+            {
+              "name": "Delete old test clusters",
+              "run": "cutoff=$(date -u -d \"${MAX_AGE_HOURS} hours ago\" +%s)\ngcloud container clusters list --format=json \\\n  | jq -r --arg pattern \"${CLUSTER_NAME_PATTERN}\" '.[] | select(.name | test($pattern)) | [.name, .location, .createTime] | @tsv' \\\n  | while IFS=$'\\t' read -r name location created; do\n      createdEpoch=$(date -u -d \"${created}\" +%s)\n      if [ \"${createdEpoch}\" -gt \"${cutoff}\" ]; then\n        echo \"Keeping ${name} (${location}), created ${created}\"\n        continue\n      fi\n      echo \"Deleting ${name} (${location}), created ${created}\"\n      if [ \"${DRY_RUN}\" != \"true\" ]; then\n        gcloud container clusters delete \"${name}\" --location \"${location}\" --quiet\n      fi\n    done\n"
+            }
+          ]
+        },
+        "eks": {
+          "name": "Clean up EKS clusters",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
+          "env": {
+            "AWS_REGION": "ap-northeast-2"
+          },
+          "steps": [
+            {
+              "name": "Setup eksctl CLI",
+              "run": "PLATFORM=\"$(uname -s)_$ARCH\"\ncurl -sLO \"https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_$PLATFORM.tar.gz\"\ntar -xzf \"eksctl_$PLATFORM.tar.gz\" -C /tmp && rm \"eksctl_$PLATFORM.tar.gz\"\nsudo mv /tmp/eksctl /usr/local/bin\n",
+              "env": {
+                "ARCH": "amd64"
+              }
+            },
+            {
+              "name": "Fetch AWS Credentials from Vault",
+              "id": "get-aws-credentials",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a37de51f3d713a30a9e4b21bcdfbd38170020593",
+              "env": {
+                "VAULT_REPO_SECRET_NAME": "aws"
+              },
+              "with": {
+                "export_env": false,
+                "repo_secrets": "AWS_ACCESS_KEY_ID=${{ env.VAULT_REPO_SECRET_NAME }}:access-key-id\nAWS_SECRET_ACCESS_KEY=${{ env.VAULT_REPO_SECRET_NAME }}:secret-access-key\n"
+              }
+            },
+            {
+              "name": "Configure AWS Credentials",
+              "uses": "aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e",
+              "with": {
+                "aws-access-key-id": "${{ fromJSON(steps.get-aws-credentials.outputs.secrets).AWS_ACCESS_KEY_ID }}",
+                "aws-secret-access-key": "${{ fromJSON(steps.get-aws-credentials.outputs.secrets).AWS_SECRET_ACCESS_KEY }}",
+                "aws-region": "${{ env.AWS_REGION }}"
+              }
+            },
+            {
+              "name": "Delete old test clusters",
+              "run": "cutoff=$(date -u -d \"${MAX_AGE_HOURS} hours ago\" +%s)\nfor name in $(aws eks list-clusters --query 'clusters[]' --output text | tr '\\t' '\\n' | grep -E \"${CLUSTER_NAME_PATTERN}\" || true); do\n  created=$(aws eks describe-cluster --name \"${name}\" --query 'cluster.createdAt' --output text)\n  createdEpoch=$(date -u -d \"${created}\" +%s)\n  if [ \"${createdEpoch}\" -gt \"${cutoff}\" ]; then\n    echo \"Keeping ${name}, created ${created}\"\n    continue\n  fi\n  echo \"Deleting ${name}, created ${created}\"\n  if [ \"${DRY_RUN}\" != \"true\" ]; then\n    # --disable-nodegroup-eviction prevents hanging on an unevictable pod.\n    # See https://github.com/eksctl-io/eksctl/issues/6287#issuecomment-1429179939\n    eksctl delete cluster --name \"${name}\" --region \"${AWS_REGION}\" --disable-nodegroup-eviction\n  fi\ndone\n"
+            }
+          ]
+        },
+        "aks": {
+          "name": "Clean up AKS clusters",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "contents": "read",
+            "id-token": "write"
+          },
+          "steps": [
+            {
+              "name": "Fetch Azure Credentials from Vault",
+              "id": "get-azure-credentials",
+              "uses": "grafana/shared-workflows/actions/get-vault-secrets@a37de51f3d713a30a9e4b21bcdfbd38170020593",
+              "env": {
+                "VAULT_REPO_SECRET_NAME": "azure"
+              },
+              "with": {
+                "export_env": false,
+                "repo_secrets": "AZURE_CLIENT_ID=${{ env.VAULT_REPO_SECRET_NAME }}:client-id\nAZURE_CLIENT_SECRET=${{ env.VAULT_REPO_SECRET_NAME }}:client-secret\nAZURE_SUBSCRIPTION_ID=${{ env.VAULT_REPO_SECRET_NAME }}:subscription-id\nAZURE_TENANT_ID=${{ env.VAULT_REPO_SECRET_NAME }}:tenant-id\nAZURE_RESOURCE_GROUP=${{ env.VAULT_REPO_SECRET_NAME }}:resource-group\n"
+              }
+            },
+            {
+              "name": "Configure Azure Credentials",
+              "uses": "azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906",
+              "with": {
+                "creds": "{\"clientId\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets).AZURE_CLIENT_ID }}\", \"clientSecret\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets).AZURE_CLIENT_SECRET }}\", \"tenantId\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets).AZURE_TENANT_ID }}\", \"subscriptionId\":\"${{ fromJSON(steps.get-azure-credentials.outputs.secrets).AZURE_SUBSCRIPTION_ID }}\"}"
+              }
+            },
+            {
+              "name": "Set Azure default resource group",
+              "run": "az configure --defaults group=\"${AZURE_RESOURCE_GROUP}\"",
+              "env": {
+                "AZURE_RESOURCE_GROUP": "${{ fromJSON(steps.get-azure-credentials.outputs.secrets || '{}').AZURE_RESOURCE_GROUP }}"
+              }
+            },
+            {
+              "name": "Delete old test clusters",
+              "run": "cutoff=$(date -u -d \"${MAX_AGE_HOURS} hours ago\" +%s)\n# \"az aks list\" does not report a creation time, but the generic resource listing does.\naz resource list --resource-type Microsoft.ContainerService/managedClusters --query '[].{name:name, created:createdTime}' --output json \\\n  | jq -r --arg pattern \"${CLUSTER_NAME_PATTERN}\" '.[] | select(.name | test($pattern)) | [.name, .created // \"\"] | @tsv' \\\n  | while IFS=$'\\t' read -r name created; do\n      if [ -z \"${created}\" ]; then\n        echo \"::warning::Skipping ${name}: no creation time is available\"\n        continue\n      fi\n      createdEpoch=$(date -u -d \"${created}\" +%s)\n      if [ \"${createdEpoch}\" -gt \"${cutoff}\" ]; then\n        echo \"Keeping ${name}, created ${created}\"\n        continue\n      fi\n      echo \"Deleting ${name}, created ${created}\"\n      if [ \"${DRY_RUN}\" != \"true\" ]; then\n        az aks delete --yes --name \"${name}\"\n      fi\n    done\n"
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "gke",
+          "name": "Clean up GKE clusters",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": [],
+          "environment": null
+        },
+        {
+          "id": "eks",
+          "name": "Clean up EKS clusters",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": [],
+          "environment": null
+        },
+        {
+          "id": "aks",
+          "name": "Clean up AKS clusters",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 3,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'eks' performs deployment without upstream test gates ('needs:' block is empty).",
+        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'aks' performs deployment without upstream test gates ('needs:' block is empty).",
+        "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+        "[LOW] NO_TIMEOUT: Job 'gke' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'eks' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'aks' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'gke' step 2 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+        "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'eks' step 3 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+        "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'aks' step 2 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'eks' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 81,
+          "end_line": 134,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'aks' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 135,
+          "end_line": 190,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-003",
+          "type": "NO_ARTIFACT_HANDOFF",
+          "severity": "MEDIUM",
+          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 81,
+          "end_line": 134,
+          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'gke' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 38,
+          "end_line": 80,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'eks' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 81,
+          "end_line": 134,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'aks' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 135,
+          "end_line": 190,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-014",
+          "type": "STATIC_CLOUD_CREDENTIALS",
+          "severity": "HIGH",
+          "message": "Job 'gke' step 2 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 55,
+          "end_line": 55,
+          "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-014",
+          "type": "STATIC_CLOUD_CREDENTIALS",
+          "severity": "HIGH",
+          "message": "Job 'eks' step 3 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 111,
+          "end_line": 111,
+          "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-014",
+          "type": "STATIC_CLOUD_CREDENTIALS",
+          "severity": "HIGH",
+          "message": "Job 'aks' step 2 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 157,
+          "end_line": 157,
+          "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "aks": 0.0,
+          "eks": 0.0,
+          "gke": 0.0
+        },
+        "pagerank": {
+          "aks": 0.333333,
+          "eks": 0.333333,
+          "gke": 0.333333
+        },
+        "downstream_impact": {
+          "aks": [],
+          "eks": [],
+          "gke": []
+        },
+        "critical_nodes": [
+          "aks",
+          "eks",
+          "gke"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
       "id": "platform-test.yml",
       "path": ".github/workflows/platform-test.yml",
       "name": "Platform Test",
@@ -861,17 +1165,49 @@
               "if": "${{ startsWith(matrix.test, 'grafana-cloud/ihub') }}",
               "uses": "grafana/setup-gcx@bdf13767f415608f4c1f1940251ce4c5d34dd36b",
               "with": {
-                "version": "v1.3.1"
+                "version": "v1.10.0"
               }
             },
             {
+              "name": "Create cluster",
+              "id": "create-cluster",
+              "env": {
+                "KUBECONFIG": "${{ github.workspace }}/source/charts/k8s-monitoring/tests/platform/${{ matrix.test }}/kubeconfig.yaml",
+                "TEST_DIRECTORY": "source/charts/k8s-monitoring/tests/platform/${{ matrix.test }}"
+              },
+              "run": "helm-chart-toolbox/tools/helm-test/create-cluster \"${TEST_DIRECTORY}\""
+            },
+            {
               "name": "Run test",
+              "id": "run-test",
               "env": {
                 "KUBECONFIG": "${{ github.workspace }}/source/charts/k8s-monitoring/tests/platform/${{ matrix.test }}/kubeconfig.yaml",
                 "TEST_DIRECTORY": "source/charts/k8s-monitoring/tests/platform/${{ matrix.test }}",
-                "DELETE_CLUSTER": true
+                "CREATE_CLUSTER": false,
+                "DELETE_CLUSTER": false
               },
               "run": "make -C \"${TEST_DIRECTORY}\" clean all\nhelm-chart-toolbox/tools/helm-test/helm-test \"${TEST_DIRECTORY}\"\n"
+            },
+            {
+              "name": "Keep cluster for debugging",
+              "id": "keep-cluster",
+              "if": "${{ failure() && steps.run-test.outcome == 'failure' && contains(fromJSON('[\"aks\",\"eks\",\"gke\",\"gke-autopilot\"]'), steps.check-cluster-config.outputs.cluster-type) }}",
+              "working-directory": "source/charts/k8s-monitoring/tests/platform",
+              "env": {
+                "TEST": "${{ matrix.test }}",
+                "CLUSTER_TYPE": "${{ steps.check-cluster-config.outputs.cluster-type }}",
+                "REF": "${{ github.event.pull_request.head.sha || github.sha }}"
+              },
+              "run": "plan=\"${TEST}/test-plan.yaml\"\nclusterName=$(yq eval '.cluster.name // .name + \"-test-cluster\"' \"${plan}\")\nRANDOM_NUMBER=\"\"\nif [ -f \"${TEST}/.random\" ]; then\n  RANDOM_NUMBER=$(cat \"${TEST}/.random\")\n  clusterName=\"${clusterName}-${RANDOM_NUMBER}\"\nfi\necho \"kept=true\" >> \"${GITHUB_OUTPUT}\"\n{\n  echo \"### :warning: Test cluster kept for debugging\"\n  echo \"\"\n  echo \"The \\`${TEST}\\` test failed, so its ${CLUSTER_TYPE} cluster was **not** deleted.\"\n  echo \"It will be deleted by the Platform Test Cleanup workflow on its next weekday run once it is about a day old.\"\n  echo \"\"\n  echo \"- Cluster: \\`${clusterName}\\`\"\n  echo \"\"\n  echo \"To connect, sign in to the cloud provider, then run these from a clone of this repository.\"\n  echo \"\\`create-cluster\\` sees that the cluster already exists and only fetches its credentials:\"\n  echo \"\"\n  echo '```sh'\n  echo \"git checkout ${REF}\"\n  echo \"cd charts/k8s-monitoring/tests/platform/${TEST}\"\n  echo \"echo ${RANDOM_NUMBER} > .random\"\n  echo \"<path to helm-chart-toolbox>/tools/helm-test/create-cluster .\"\n  echo \"export KUBECONFIG=\\$(pwd)/kubeconfig.yaml\"\n  echo '```'\n  echo \"\"\n  echo \"To delete it sooner, run \\`<path to helm-chart-toolbox>/tools/helm-test/delete-cluster .\\` from that same directory.\"\n  echo \"You can also run the Platform Test Cleanup workflow manually with \\`max-age-hours\\` set to 0, which deletes every kept cluster.\"\n} | tee -a \"${GITHUB_STEP_SUMMARY}\"\n"
+            },
+            {
+              "name": "Delete cluster",
+              "if": "${{ always() && steps.create-cluster.outcome != 'skipped' && steps.keep-cluster.outputs.kept != 'true' }}",
+              "env": {
+                "KUBECONFIG": "${{ github.workspace }}/source/charts/k8s-monitoring/tests/platform/${{ matrix.test }}/kubeconfig.yaml",
+                "TEST_DIRECTORY": "source/charts/k8s-monitoring/tests/platform/${{ matrix.test }}"
+              },
+              "run": "helm-chart-toolbox/tools/helm-test/delete-cluster \"${TEST_DIRECTORY}\""
             },
             {
               "name": "Teardown Fleet Management pipelines",
@@ -897,7 +1233,7 @@
           "id": "run-tests",
           "name": "Platform Test",
           "runner": "ubuntu-latest",
-          "steps_count": 21,
+          "steps_count": 24,
           "needs": [
             "list-tests"
           ],
@@ -929,7 +1265,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
           "start_line": 65,
-          "end_line": 257,
+          "end_line": 318,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -973,7 +1309,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
           "start_line": 65,
-          "end_line": 257,
+          "end_line": 318,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1198,7 +1534,7 @@
         },
         "release-chart": {
           "needs": "verify-signatures",
-          "uses": "grafana/helm-charts/.github/workflows/update-helm-repo.yaml@ad2fee9aacc7dff1933959939c1d548c736ec88f",
+          "uses": "grafana/helm-charts/.github/workflows/update-helm-repo.yaml@29fb9c2a883bea6526684fdc1a3bb7e385fba790",
           "permissions": {
             "contents": "write",
             "id-token": "write",
@@ -3516,10 +3852,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 60.2,
-    "overall_grade": "D",
-    "technical_debt_score": 39.8,
-    "remediation_hours": 45.95,
+    "overall_score": 59.0,
+    "overall_grade": "F",
+    "technical_debt_score": 41.0,
+    "remediation_hours": 57.25,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3530,10 +3866,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 6.0,
+        "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=1, pipeline_security_findings=5"
+        "details": "vulnerabilities=0, secrets=1, pipeline_security_findings=8"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3561,7 +3897,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=8, operational_antipatterns=34, parallel_branches=True"
+        "details": "workflows=9, operational_antipatterns=40, parallel_branches=True"
       }
     }
   },
@@ -3584,6 +3920,13 @@
   "code_to_cloud_edges": [
     {
       "source": "integration-test.yml#run-tests",
+      "source_type": "ci_job",
+      "target": "azure",
+      "target_type": "environment",
+      "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": "platform-test-cleanup.yml#aks",
       "source_type": "ci_job",
       "target": "azure",
       "target_type": "environment",
@@ -3679,6 +4022,13 @@
       "target": "platform-test.yml#list-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
+    },
+    {
+      "source": "charts/k8s-monitoring",
+      "source_type": "code_module",
+      "target": "platform-test.yml#run-tests",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
     },
     {
       "source": "charts/k8s-monitoring",

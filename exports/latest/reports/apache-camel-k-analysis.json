@@ -1,11 +1,11 @@
 {
   "repository": "apache/camel-k",
-  "sha": "af4997621bc2dabb7d9000225071dbe72eb729da",
+  "sha": "b1510fca3b8498db00094df996ed2778f97424b2",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 926,
-    "loc": 220130,
-    "sloc": 183872,
+    "loc": 220475,
+    "sloc": 184178,
     "component_count": 300,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -1483,7 +1483,7 @@
                 "branch-ref": "${{ matrix.ref-branch }}",
                 "secretGithubToken": "${{ secrets.GITHUB_TOKEN }}",
                 "goVersionFile": "go.mod",
-                "javaVersion": "17",
+                "javaVersion": "21",
                 "javaDistribution": "temurin"
               }
             }
@@ -1675,7 +1675,7 @@
     {
       "id": "nightly-multi.yml",
       "path": ".github/workflows/nightly-multi.yml",
-      "name": "Nightly check against ARM64 architecture and JDK21",
+      "name": "Nightly check against ARM64 architecture and JDK25",
       "triggers": [
         "schedule",
         "workflow_dispatch"
@@ -1717,7 +1717,7 @@
             }
           ]
         },
-        "common-jdk-21": {
+        "common-jdk-25": {
           "strategy": {
             "matrix": {
               "ref-branch": [
@@ -1744,7 +1744,7 @@
             {
               "name": "Install operator",
               "shell": "bash",
-              "run": "VERSION=\"$(make get-version | sed s/-SNAPSHOT//)-nightly-21-jdk\"\nCUSTOM_IMAGE=testcamelk/camel-k CUSTOM_VERSION=$VERSION make bundle\nkubectl create ns camel\nkubectl create configmap camel-k-operator-configmap-configuration \\\n  --from-literal=MAVEN_REPOSITORIES_ALLOWED=\"https://maven.repository.redhat.com/ga@id=redhat\" \\\n  -n camel\nkubectl apply -k install/overlays/all-namespaces/ --server-side --force-conflicts\nkubectl wait --for=condition=available deployment/camel-k-operator -n camel --timeout=60s\n# Install Apache Kamelets catalog\nmvn -q dependency:copy -Dartifact=org.apache.camel.kamelets:camel-kamelets:4.18.1:jar -Dmdep.useBaseVersion=true -DoutputDirectory=/tmp\nunzip /tmp/camel-kamelets-4.18.1.jar -d /tmp && kubectl apply -f /tmp/kamelets -n camel\n"
+              "run": "VERSION=\"$(make get-version | sed s/-SNAPSHOT//)-nightly-25-jdk\"\nCUSTOM_IMAGE=testcamelk/camel-k CUSTOM_VERSION=$VERSION make bundle\nkubectl create ns camel\nkubectl create configmap camel-k-operator-configmap-configuration \\\n  --from-literal=MAVEN_REPOSITORIES_ALLOWED=\"https://maven.repository.redhat.com/ga@id=redhat\" \\\n  -n camel\nkubectl apply -k install/overlays/all-namespaces/ --server-side --force-conflicts\nkubectl wait --for=condition=available deployment/camel-k-operator -n camel --timeout=60s\n# Install Apache Kamelets catalog\nmvn -q dependency:copy -Dartifact=org.apache.camel.kamelets:camel-kamelets:4.18.1:jar -Dmdep.useBaseVersion=true -DoutputDirectory=/tmp\nunzip /tmp/camel-kamelets-4.18.1.jar -d /tmp && kubectl apply -f /tmp/kamelets -n camel\n"
             },
             {
               "name": "Run test",
@@ -1764,8 +1764,8 @@
           "environment": null
         },
         {
-          "id": "common-jdk-21",
-          "name": "common-jdk-21",
+          "id": "common-jdk-25",
+          "name": "common-jdk-25",
           "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": [],
@@ -1782,7 +1782,7 @@
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'common-arm64' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'common-jdk-21' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'common-jdk-25' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -1822,7 +1822,7 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'common-jdk-21' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'common-jdk-25' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-multi.yml",
           "start_line": 90,
@@ -1834,19 +1834,19 @@
       "blast_radius": {
         "betweenness_centrality": {
           "common-arm64": 0.0,
-          "common-jdk-21": 0.0
+          "common-jdk-25": 0.0
         },
         "pagerank": {
           "common-arm64": 0.5,
-          "common-jdk-21": 0.5
+          "common-jdk-25": 0.5
         },
         "downstream_impact": {
           "common-arm64": [],
-          "common-jdk-21": []
+          "common-jdk-25": []
         },
         "critical_nodes": [
           "common-arm64",
-          "common-jdk-21"
+          "common-jdk-25"
         ],
         "max_blast_radius": 0
       }
@@ -1886,7 +1886,7 @@
               "uses": "./.github/actions/release-nightly",
               "with": {
                 "goVersionFile": "go.mod",
-                "javaVersion": "17",
+                "javaVersion": "21",
                 "secretE2ECluster": "${{ secrets.E2E_CLUSTER_CONFIG }}",
                 "secretE2EKube": "${{ secrets.E2E_KUBE_CONFIG }}",
                 "secretDockerHubUser": "${{ secrets.TEST_DOCKER_HUB_USERNAME }}",
@@ -1993,7 +1993,7 @@
               "name": "Set up JDK",
               "uses": "actions/setup-java@v5",
               "with": {
-                "java-version": "17",
+                "java-version": "21",
                 "distribution": "temurin"
               }
             },
@@ -4376,10 +4376,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 58.19,
+    "overall_score": 58.25,
     "overall_grade": "F",
-    "technical_debt_score": 41.81,
-    "remediation_hours": 64.95,
+    "technical_debt_score": 41.75,
+    "remediation_hours": 63.94,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -4393,7 +4393,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=1, secrets=1, pipeline_security_findings=21"
+        "details": "vulnerabilities=0, secrets=1, pipeline_security_findings=21"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4411,10 +4411,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 84.6,
+        "score": 85.0,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=126, outdated=0, vulnerable=1, has_lockfile=False"
+        "details": "dependencies=126, outdated=0, vulnerable=0, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4493,9 +4493,9 @@
     },
     {
       "name": "github.com/go-git/go-git/v5",
-      "version": "5.19.3",
+      "version": "5.19.4",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/go-git/go-git/v5@5.19.3",
+      "purl": "pkg:golang/github.com/go-git/go-git/v5@5.19.4",
       "manifest_file": "go.mod",
       "line": 11,
       "is_direct": true,
@@ -4571,9 +4571,9 @@
     },
     {
       "name": "github.com/magiconair/properties",
-      "version": "1.18.13",
+      "version": "1.19.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/magiconair/properties@1.18.13",
+      "purl": "pkg:golang/github.com/magiconair/properties@1.19.0",
       "manifest_file": "go.mod",
       "line": 17,
       "is_direct": true,
@@ -5663,9 +5663,9 @@
     },
     {
       "name": "github.com/pjbgf/sha1cd",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/pjbgf/sha1cd@0.7.0",
+      "purl": "pkg:golang/github.com/pjbgf/sha1cd@0.8.0",
       "manifest_file": "go.mod",
       "line": 105,
       "is_direct": false,
@@ -5845,18 +5845,16 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.58.0",
+      "version": "0.60.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "manifest_file": "go.mod",
       "line": 119,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-5932"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/mod",
@@ -5873,9 +5871,9 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.62.0",
+      "version": "0.64.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "manifest_file": "go.mod",
       "line": 121,
       "is_direct": false,
@@ -6067,21 +6065,7 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [
-    {
-      "id": "GO-2026-5932",
-      "package": "golang.org/x/crypto",
-      "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
-      "installed_version": "0.58.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 119
-    }
-  ],
+  "vulnerabilities": [],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-004",
@@ -6182,7 +6166,7 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "nightly-multi.yml#common-jdk-21",
+      "source": "nightly-multi.yml#common-jdk-25",
       "source_type": "ci_job",
       "target": "kubernetes",
       "target_type": "environment",
@@ -6352,7 +6336,7 @@
     {
       "source": "install/overlays/all-namespaces",
       "source_type": "code_module",
-      "target": "nightly-multi.yml#common-jdk-21",
+      "target": "nightly-multi.yml#common-jdk-25",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },

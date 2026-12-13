@@ -1,19 +1,19 @@
 {
   "repository": "getsentry/sentry-dotnet",
-  "sha": "b30a1993ee33cdb70eca6f6fd60eac03bd6325c5",
+  "sha": "5b695d8d4fc007cc993d977af024cf77b0c3caa2",
   "ecosystem": ".NET",
   "metrics": {
-    "files_analyzed": 1420,
-    "loc": 166304,
-    "sloc": 121465,
+    "files_analyzed": 1425,
+    "loc": 167315,
+    "sloc": 122244,
     "component_count": 157,
     "avg_cyclomatic_complexity": 1.63,
-    "max_cyclomatic_complexity": 53,
+    "max_cyclomatic_complexity": 54,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.66,
     "max_cognitive_complexity": 41,
     "duplication_pct": 88.79,
-    "dead_code_count": 516,
+    "dead_code_count": 519,
     "dead_code_symbols": [
       {
         "name": "Constants",
@@ -128,62 +128,62 @@
       {
         "name": "FilterExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 143
+        "line": 147
       },
       {
         "name": "MergeInterface",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 155
+        "line": 159
       },
       {
         "name": "RemoveEnum",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 208
+        "line": 212
       },
       {
         "name": "RemoveDelegate",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 215
+        "line": 219
       },
       {
         "name": "VerifyModel",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 349
+        "line": 353
       },
       {
         "name": "RenameBaseType",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 370
+        "line": 374
       },
       {
         "name": "RenameInterface",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 381
+        "line": 385
       },
       {
         "name": "RenameProtocol",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 392
+        "line": 396
       },
       {
         "name": "RenameProperty",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 445
+        "line": 449
       },
       {
         "name": "SyntaxNodeExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 487
+        "line": 521
       },
       {
         "name": "AttributeListExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 562
+        "line": 596
       },
       {
         "name": "WildcardExtensions",
         "file": "scripts/patch-cocoa-bindings.cs",
-        "line": 575
+        "line": 609
       },
       {
         "name": "AndroidAssemblyReader",
@@ -274,12 +274,6 @@
         "cognitive": 123
       },
       {
-        "file": "src/Sentry/Internal/DebugStackTrace.cs",
-        "loc": 644,
-        "cyclomatic": 87,
-        "cognitive": 116
-      },
-      {
         "file": "src/Sentry/Internal/Hub.cs",
         "loc": 969,
         "cyclomatic": 121,
@@ -328,6 +322,12 @@
         "cognitive": 76
       },
       {
+        "file": "src/Sentry/Internal/DebugStackTrace.cs",
+        "loc": 365,
+        "cyclomatic": 45,
+        "cognitive": 72
+      },
+      {
         "file": "src/Sentry.Hangfire/SentryServerFilter.cs",
         "loc": 389,
         "cyclomatic": 67,
@@ -371,9 +371,15 @@
       },
       {
         "file": "src/Sentry/Internal/MainSentryEventProcessor.cs",
-        "loc": 226,
+        "loc": 224,
         "cyclomatic": 32,
         "cognitive": 45
+      },
+      {
+        "file": "scripts/patch-cocoa-bindings.cs",
+        "loc": 643,
+        "cyclomatic": 43,
+        "cognitive": 43
       },
       {
         "file": "src/Sentry.Android.AssemblyReader/V2/AndroidAssemblyDirectoryReader.cs",
@@ -394,15 +400,15 @@
         "cognitive": 43
       },
       {
-        "file": "scripts/patch-cocoa-bindings.cs",
-        "loc": 609,
-        "cyclomatic": 41,
-        "cognitive": 41
-      },
-      {
         "file": "src/Sentry/Platforms/Cocoa/Extensions/CocoaExtensions.cs",
         "loc": 386,
         "cyclomatic": 36,
+        "cognitive": 41
+      },
+      {
+        "file": "src/Sentry/Platforms/Cocoa/SentrySdk.cs",
+        "loc": 355,
+        "cyclomatic": 34,
         "cognitive": 41
       },
       {
@@ -410,12 +416,6 @@
         "loc": 192,
         "cyclomatic": 28,
         "cognitive": 41
-      },
-      {
-        "file": "src/Sentry/DynamicSamplingContext.cs",
-        "loc": 299,
-        "cyclomatic": 37,
-        "cognitive": 40
       }
     ],
     "import_edges": [
@@ -920,7 +920,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 854,
+    "test_file_count": 857,
     "framework": "ASP.NET Core",
     "fitness_passed": false,
     "fitness_violation_count": 5
@@ -2139,7 +2139,7 @@
       "jobs": {
         "changelog-preview": {
           "if": false,
-          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@8a44f9201773f8c162ba046c9ac1b068de2a5386",
+          "uses": "getsentry/craft/.github/workflows/changelog-preview.yml@e5409592f80c355d192d13124cf2f4359d8fe27f",
           "secrets": "inherit"
         }
       },
@@ -3604,7 +3604,7 @@
           },
           "steps": [
             {
-              "uses": "getsentry/github-workflows/pr-classifiers@edc87d6f133ac6204e22dee5123167a5eff3ed79",
+              "uses": "getsentry/github-workflows/pr-classifiers@c7f6634b36e7fa96355f5871a43d31ed94fc2ac7",
               "with": {
                 "app-client-id": "${{ vars.CLASSIFIERS_APP_CLIENT_ID }}",
                 "app-private-key": "${{ secrets.CLASSIFIERS_APP_KEY }}",
@@ -5860,14 +5860,14 @@
     "overall_score": 30.87,
     "overall_grade": "F",
     "technical_debt_score": 69.13,
-    "remediation_hours": 258.54,
+    "remediation_hours": 257.79,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.63, max_cc=53, duplication=88.79%, dead_code=516"
+        "details": "avg_cc=1.63, max_cc=54, duplication=88.79%, dead_code=519"
       },
       "security": {
         "name": "Security",
@@ -5881,7 +5881,7 @@
         "score": 13.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=0.66, max_cognitive=41, fitness_violations=5, oversized_files=14"
+        "details": "avg_cognitive=0.66, max_cognitive=41, fitness_violations=5, oversized_files=13"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -7811,9 +7811,9 @@
     },
     {
       "name": "Microsoft.CodeAnalysis.CSharp",
-      "version": "4.8.0",
+      "version": "5.12.0",
       "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.CodeAnalysis.CSharp@4.8.0",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.CSharp@5.12.0",
       "manifest_file": "test/Sentry.Analyzers.Tests/Sentry.Analyzers.Tests.csproj",
       "line": 12,
       "is_direct": true,
@@ -7824,9 +7824,9 @@
     },
     {
       "name": "Microsoft.CodeAnalysis.CSharp.Workspaces",
-      "version": "4.8.0",
+      "version": "5.12.0",
       "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.CodeAnalysis.CSharp.Workspaces@4.8.0",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.CSharp.Workspaces@5.12.0",
       "manifest_file": "test/Sentry.Analyzers.Tests/Sentry.Analyzers.Tests.csproj",
       "line": 13,
       "is_direct": true,
@@ -8227,9 +8227,9 @@
     },
     {
       "name": "Microsoft.CodeAnalysis.CSharp",
-      "version": "4.8.0",
+      "version": "5.12.0",
       "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.CodeAnalysis.CSharp@4.8.0",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.CSharp@5.12.0",
       "manifest_file": "test/Sentry.Compiler.Extensions.Tests/Sentry.Compiler.Extensions.Tests.csproj",
       "line": 10,
       "is_direct": true,
@@ -8253,9 +8253,9 @@
     },
     {
       "name": "Microsoft.CodeAnalysis.CSharp.Workspaces",
-      "version": "4.8.0",
+      "version": "5.12.0",
       "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Microsoft.CodeAnalysis.CSharp.Workspaces@4.8.0",
+      "purl": "pkg:nuget/Microsoft.CodeAnalysis.CSharp.Workspaces@5.12.0",
       "manifest_file": "test/Sentry.Compiler.Extensions.Tests/Sentry.Compiler.Extensions.Tests.csproj",
       "line": 12,
       "is_direct": true,
@@ -9369,7 +9369,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (53.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).",
       "source_component": "src/Sentry/Internal/Extensions/JsonExtensions.cs",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",

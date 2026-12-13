@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "k8s-monitoring-helm",
-  "sha": "eabd3d4482bda6530654dba675f9206aca92331a",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "40bf2ef1e661205a3433cc26252095eb34d6acc7",
+  "analyzed_at": "2026-12-13T22:37:43Z",
   "workflows": [
     {
       "id": "integration-test.yml",
@@ -326,6 +326,169 @@
       ]
     },
     {
+      "id": "platform-test-cleanup.yml",
+      "path": ".github/workflows/platform-test-cleanup.yml",
+      "name": "Platform Test Cleanup",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "gke",
+          "name": "Clean up GKE clusters",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": []
+        },
+        {
+          "id": "eks",
+          "name": "Clean up EKS clusters",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": []
+        },
+        {
+          "id": "aks",
+          "name": "Clean up AKS clusters",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 3,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "aks": 0.0,
+          "eks": 0.0,
+          "gke": 0.0
+        },
+        "pagerank": {
+          "aks": 0.333333,
+          "eks": 0.333333,
+          "gke": 0.333333
+        },
+        "downstream_impact": {
+          "aks": [],
+          "eks": [],
+          "gke": []
+        },
+        "critical_nodes": [
+          "aks",
+          "eks",
+          "gke"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'eks' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 81,
+          "end_line": 134,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'aks' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 135,
+          "end_line": 190,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-003",
+          "type": "NO_ARTIFACT_HANDOFF",
+          "severity": "MEDIUM",
+          "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 81,
+          "end_line": 134,
+          "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'gke' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 38,
+          "end_line": 80,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'eks' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 81,
+          "end_line": 134,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'aks' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 135,
+          "end_line": 190,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-014",
+          "type": "STATIC_CLOUD_CREDENTIALS",
+          "severity": "HIGH",
+          "message": "Job 'gke' step 2 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 55,
+          "end_line": 55,
+          "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-014",
+          "type": "STATIC_CLOUD_CREDENTIALS",
+          "severity": "HIGH",
+          "message": "Job 'eks' step 3 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 111,
+          "end_line": 111,
+          "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-014",
+          "type": "STATIC_CLOUD_CREDENTIALS",
+          "severity": "HIGH",
+          "message": "Job 'aks' step 2 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/platform-test-cleanup.yml",
+          "start_line": 157,
+          "end_line": 157,
+          "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
+        }
+      ]
+    },
+    {
       "id": "platform-test.yml",
       "path": ".github/workflows/platform-test.yml",
       "name": "Platform Test",
@@ -345,7 +508,7 @@
           "id": "run-tests",
           "name": "Platform Test",
           "runner": "ubuntu-latest",
-          "steps_count": 21,
+          "steps_count": 24,
           "needs": [
             "list-tests"
           ]
@@ -388,7 +551,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
           "start_line": 65,
-          "end_line": 257,
+          "end_line": 318,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -432,7 +595,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/platform-test.yml",
           "start_line": 65,
-          "end_line": 257,
+          "end_line": 318,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {

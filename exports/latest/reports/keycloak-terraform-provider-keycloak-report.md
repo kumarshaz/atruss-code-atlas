@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for keycloak/terraform-provider-keycloak
 # Repository Architecture Analysis: keycloak/terraform-provider-keycloak
 
 ## Metadata
-- **SHA**: `bd0e47a6f3bf649b6b0e753cd2091c8d855dde53`
+- **SHA**: `494e6e6c0f9473bb2918bad0e72ea3e0bb280b5c`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for keycloak/terraform-provider-keycloak
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 102418
+- **loc**: 102483
 - **max_cognitive_complexity**: 9
 - **max_cyclomatic_complexity**: 11
-- **sloc**: 86560
+- **sloc**: 86617
 - **test_file_count**: 180
 
 # Architecture: keycloak/terraform-provider-keycloak
 
 ## Context
 - **Repository**: `keycloak/terraform-provider-keycloak`
-- **SHA**: `bd0e47a6f3bf649b6b0e753cd2091c8d855dde53`
+- **SHA**: `494e6e6c0f9473bb2918bad0e72ea3e0bb280b5c`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -142,22 +142,26 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (68.49/100)
-- **Technical Debt Score**: 31.51
-- **Estimated Remediation Effort**: 47.39h
+- **Overall Grade**: `D` (68.36/100)
+- **Technical Debt Score**: 31.64
+- **Estimated Remediation Effort**: 49.43h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 96.44 | 0.20 | avg_cc=3.86, max_cc=11, duplication=0.08%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=57, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 84.12 | 0.15 | dependencies=57, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=1.57, max_cognitive=9, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 73.00 | 0.15 | workflows=5, operational_antipatterns=8, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=11, pipeline_security_findings=8 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2, secrets=11, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 57 | **Vulnerabilities**: 0 | **Secrets**: 11
+- **Dependencies Parsed**: 57 | **Vulnerabilities**: 2 | **Secrets**: 11
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `.github/workflows/test.yml:222` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -215,7 +219,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_389202eb_982d_4e69_b6f1_5ccb3149a175["389202eb-982d-4e69-b6f1-5ccb3149a175"]:::atlasCategory
+        mod_6d872f76_1df9_4132_8773_18596fb77d9a["6d872f76-1df9-4132-8773-18596fb77d9a"]:::atlasCategory
         mod_custom_user_federation_example["custom-user-federation-example"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -231,8 +235,8 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_test_yml_acceptance["test.yml#acceptance"]:::atlasJob
     end
-    mod_389202eb_982d_4e69_b6f1_5ccb3149a175 -->|PACKAGED_BY| art_docker_compose_mtls_yml
-    mod_389202eb_982d_4e69_b6f1_5ccb3149a175 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_6d872f76_1df9_4132_8773_18596fb77d9a -->|PACKAGED_BY| art_docker_compose_mtls_yml
+    mod_6d872f76_1df9_4132_8773_18596fb77d9a -->|PACKAGED_BY| art_docker_compose_yml
     mod_custom_user_federation_example -->|BUILT_BY| job_test_yml_acceptance
     mod_custom_user_federation_example -->|PACKAGED_BY| art_docker_compose_yml
     art_example_client_authorization_policys_tf -->|BUILT_BY| job_test_yml_acceptance
@@ -243,8 +247,8 @@ flowchart LR
     art_example_workflows_tf -->|BUILT_BY| job_test_yml_acceptance
 ```
 
-- `389202eb-982d-4e69-b6f1-5ccb3149a175` (code_module) --[PACKAGED_BY]--> `docker-compose-mtls.yml` (container)
-- `389202eb-982d-4e69-b6f1-5ccb3149a175` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `6d872f76-1df9-4132-8773-18596fb77d9a` (code_module) --[PACKAGED_BY]--> `docker-compose-mtls.yml` (container)
+- `6d872f76-1df9-4132-8773-18596fb77d9a` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `custom-user-federation-example` (code_module) --[BUILT_BY]--> `test.yml#acceptance` (ci_job)
 - `custom-user-federation-example` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `example/client_authorization_policys.tf` (iac) --[BUILT_BY]--> `test.yml#acceptance` (ci_job)

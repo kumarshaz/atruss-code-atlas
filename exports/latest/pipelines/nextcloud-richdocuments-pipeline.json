@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "richdocuments",
-  "sha": "2e316624c1b2ea6a6749c65ada690a1135a0384a",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "10784103c760780a505b52ad35937653102365d7",
+  "analyzed_at": "2026-12-13T22:37:43Z",
   "workflows": [
     {
       "id": "appstore-build-publish.yml",
@@ -1138,7 +1138,7 @@
           "id": "phpunit-oci",
           "name": "OCI ${{ matrix.oci-versions }} PHP ${{ matrix.php-versions }} Nextcloud ${{ matrix.server-versions }}",
           "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
-          "steps_count": 15,
+          "steps_count": 17,
           "needs": [
             "changes-and-matrix"
           ]
@@ -1197,8 +1197,8 @@
           "message": "Job 'phpunit-oci' step 1 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/phpunit-oci.yml",
-          "start_line": 98,
-          "end_line": 101,
+          "start_line": 93,
+          "end_line": 96,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1220,7 +1220,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/phpunit-oci.yml",
           "start_line": 61,
-          "end_line": 197,
+          "end_line": 209,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1230,8 +1230,8 @@
           "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/phpunit-oci.yml",
-          "start_line": 198,
-          "end_line": 210,
+          "start_line": 210,
+          "end_line": 222,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1466,6 +1466,115 @@
           "file_source": ".github/workflows/phpunit-sqlite.yml",
           "start_line": 178,
           "end_line": 190,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "playwright.yml",
+      "path": ".github/workflows/playwright.yml",
+      "name": "Playwright Tests",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "playwright-setup",
+          "name": "Playwright setup",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
+          "steps_count": 8,
+          "needs": []
+        },
+        {
+          "id": "playwright-tests",
+          "name": "Playwright tests ${{ matrix.shardIndex }} / ${{ matrix.shardTotal }}",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
+          "steps_count": 12,
+          "needs": [
+            "playwright-setup"
+          ]
+        },
+        {
+          "id": "merge-reports",
+          "name": "merge-reports",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
+          "steps_count": 9,
+          "needs": [
+            "playwright-tests"
+          ]
+        },
+        {
+          "id": "summary",
+          "name": "playwright-test-summary",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '\"ubuntu-latest-low\"') }}",
+          "steps_count": 1,
+          "needs": [
+            "playwright-tests"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 4,
+        "edge_count": 3,
+        "is_valid_dag": true,
+        "max_depth": 2
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "merge-reports": 0.0,
+          "playwright-setup": 0.0,
+          "playwright-tests": 0.333333,
+          "summary": 0.0
+        },
+        "pagerank": {
+          "merge-reports": 0.278124,
+          "playwright-setup": 0.155703,
+          "playwright-tests": 0.28805,
+          "summary": 0.278124
+        },
+        "downstream_impact": {
+          "merge-reports": [],
+          "playwright-setup": [
+            "merge-reports",
+            "playwright-tests",
+            "summary"
+          ],
+          "playwright-tests": [
+            "merge-reports",
+            "summary"
+          ],
+          "summary": []
+        },
+        "critical_nodes": [
+          "playwright-tests",
+          "merge-reports",
+          "summary",
+          "playwright-setup"
+        ],
+        "max_blast_radius": 3
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'merge-reports' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/playwright.yml",
+          "start_line": 161,
+          "end_line": 215,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/playwright.yml",
+          "start_line": 216,
+          "end_line": 228,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

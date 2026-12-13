@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "posthog-go",
-  "sha": "e2b22ed2570020462fb13d36a296cae3db4a1425",
-  "analyzed_at": "2026-12-06T16:10:36Z",
+  "sha": "79c1194cbe24ae3460203ec74c0c5d6dfb55ef96",
+  "analyzed_at": "2026-12-13T22:37:47Z",
   "workflows": [
     {
       "id": "call-flags-project-board.yml",
@@ -293,7 +293,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/generate-references.yml",
           "start_line": 11,
-          "end_line": 59,
+          "end_line": 60,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -357,7 +357,7 @@
           "id": "posthog-upgrade",
           "name": "Upgrade PostHog Package",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 12,
           "needs": []
         }
       ],
@@ -392,7 +392,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/posthog-upgrade.yml",
           "start_line": 21,
-          "end_line": 209,
+          "end_line": 228,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -580,8 +580,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 132,
-          "end_line": 132,
+          "start_line": 133,
+          "end_line": 133,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -603,7 +603,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 76,
-          "end_line": 292,
+          "end_line": 293,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -613,8 +613,8 @@
           "message": "Job 'notify-rejected' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 293,
-          "end_line": 334,
+          "start_line": 294,
+          "end_line": 335,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -624,8 +624,8 @@
           "message": "Job 'notify-released' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 336,
-          "end_line": 352,
+          "start_line": 337,
+          "end_line": 353,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -763,14 +763,14 @@
           "id": "mcp-go-sdk",
           "name": "MCP Go SDK adapter (Go ${{ matrix.go-version }}, go-sdk ${{ matrix.go-sdk }})",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": []
         },
         {
           "id": "mcp-go",
           "name": "MCP mcp-go adapter (Go ${{ matrix.go-version }})",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": []
         },
         {
@@ -883,7 +883,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
           "start_line": 65,
-          "end_line": 96,
+          "end_line": 107,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -893,8 +893,8 @@
           "message": "Job 'mcp-go' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
-          "start_line": 98,
-          "end_line": 125,
+          "start_line": 109,
+          "end_line": 146,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -904,8 +904,8 @@
           "message": "Job 'public-api' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
-          "start_line": 127,
-          "end_line": 140,
+          "start_line": 148,
+          "end_line": 161,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -915,8 +915,8 @@
           "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
-          "start_line": 142,
-          "end_line": 171,
+          "start_line": 163,
+          "end_line": 192,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -926,8 +926,8 @@
           "message": "Job 'race' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
-          "start_line": 172,
-          "end_line": 201,
+          "start_line": 193,
+          "end_line": 222,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -937,8 +937,8 @@
           "message": "Job 'vet' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/unit-tests.yml",
-          "start_line": 202,
-          "end_line": 220,
+          "start_line": 223,
+          "end_line": 241,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

@@ -1,9 +1,72 @@
 {
   "org": "bitwarden",
   "repository": "sdk-internal",
-  "sha": "f946b437c9c99f1f598d5a22d0596a704538ffc4",
-  "analyzed_at": "2026-12-06T16:10:35Z",
+  "sha": "3bc960095e35f0adfcfe4d24079a9cebe1b10481",
+  "analyzed_at": "2026-12-13T22:37:46Z",
   "workflows": [
+    {
+      "id": "_fetch-crates.yml",
+      "path": ".github/workflows/_fetch-crates.yml",
+      "name": "Fetch crates through Aikido",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "fetch",
+          "name": "Fetch crates",
+          "runner": "ubuntu-24.04",
+          "steps_count": 6,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "fetch": 0.0
+        },
+        "pagerank": {
+          "fetch": 1.0
+        },
+        "downstream_impact": {
+          "fetch": []
+        },
+        "critical_nodes": [
+          "fetch"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'fetch' step 3 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/_fetch-crates.yml",
+          "start_line": 48,
+          "end_line": 48,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'fetch' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/_fetch-crates.yml",
+          "start_line": 33,
+          "end_line": 106,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
     {
       "id": "breaking-change-check-target.yml",
       "path": ".github/workflows/breaking-change-check-target.yml",
@@ -155,11 +218,20 @@
       ],
       "jobs": [
         {
+          "id": "fetch-crates",
+          "name": "Fetch crates",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
           "id": "build",
           "name": "Build bwac - ${{ matrix.target }}",
           "runner": "${{ matrix.os }}",
-          "steps_count": 24,
-          "needs": []
+          "steps_count": 26,
+          "needs": [
+            "fetch-crates"
+          ]
         },
         {
           "id": "ci-pass",
@@ -182,22 +254,31 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 3,
+        "node_count": 4,
+        "edge_count": 4,
         "is_valid_dag": true,
-        "max_depth": 2
+        "max_depth": 3
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/build-access-connector.yml",
+          "source_job": "fetch-crates",
+          "target_workflow": ".github/workflows/_fetch-crates.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.0,
+          "build": 0.333333,
           "ci-pass": 0.0,
-          "docker": 0.0
+          "docker": 0.0,
+          "fetch-crates": 0.0
         },
         "pagerank": {
-          "build": 0.19758,
-          "ci-pass": 0.520869,
-          "docker": 0.281551
+          "build": 0.232974,
+          "ci-pass": 0.416149,
+          "docker": 0.224945,
+          "fetch-crates": 0.125931
         },
         "downstream_impact": {
           "build": [
@@ -207,14 +288,20 @@
           "ci-pass": [],
           "docker": [
             "ci-pass"
+          ],
+          "fetch-crates": [
+            "build",
+            "ci-pass",
+            "docker"
           ]
         },
         "critical_nodes": [
+          "build",
           "ci-pass",
           "docker",
-          "build"
+          "fetch-crates"
         ],
-        "max_blast_radius": 2
+        "max_blast_radius": 3
       },
       "anti_patterns": [
         {
@@ -224,74 +311,74 @@
           "message": "HIGH: Job 'docker' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-access-connector.yml",
-          "start_line": 322,
-          "end_line": 461,
+          "start_line": 347,
+          "end_line": 486,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 4 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 6 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-access-connector.yml",
-          "start_line": 95,
-          "end_line": 95,
+          "start_line": 120,
+          "end_line": 120,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 15 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 17 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-access-connector.yml",
-          "start_line": 199,
-          "end_line": 199,
+          "start_line": 224,
+          "end_line": 224,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 16 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 18 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-access-connector.yml",
-          "start_line": 208,
-          "end_line": 208,
+          "start_line": 233,
+          "end_line": 233,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 17 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-access-connector.yml",
-          "start_line": 216,
-          "end_line": 216,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 18 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/build-access-connector.yml",
-          "start_line": 220,
-          "end_line": 220,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 20 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 19 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-access-connector.yml",
           "start_line": 241,
           "end_line": 241,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 20 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-access-connector.yml",
+          "start_line": 245,
+          "end_line": 245,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 22 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-access-connector.yml",
+          "start_line": 266,
+          "end_line": 266,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -301,8 +388,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-access-connector.yml",
-          "start_line": 38,
-          "end_line": 304,
+          "start_line": 49,
+          "end_line": 329,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -312,8 +399,8 @@
           "message": "Job 'ci-pass' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-access-connector.yml",
-          "start_line": 306,
-          "end_line": 320,
+          "start_line": 331,
+          "end_line": 345,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -323,8 +410,8 @@
           "message": "Job 'docker' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-access-connector.yml",
-          "start_line": 322,
-          "end_line": 461,
+          "start_line": 347,
+          "end_line": 486,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -344,14 +431,14 @@
           "id": "build",
           "name": "Build",
           "runner": "ubuntu-24.04",
-          "steps_count": 10,
+          "steps_count": 12,
           "needs": []
         },
         {
           "id": "combine",
           "name": "Combine",
           "runner": "ubuntu-24.04",
-          "steps_count": 11,
+          "steps_count": 12,
           "needs": [
             "build"
           ]
@@ -360,7 +447,7 @@
           "id": "e2e-tests",
           "name": "E2E tests",
           "runner": "ubuntu-24.04",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": []
         },
         {
@@ -442,8 +529,30 @@
           "message": "Job 'build' step 6 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-android.yml",
-          "start_line": 88,
-          "end_line": 88,
+          "start_line": 90,
+          "end_line": 90,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 7 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-android.yml",
+          "start_line": 95,
+          "end_line": 95,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'combine' step 6 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-android.yml",
+          "start_line": 175,
+          "end_line": 175,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -453,8 +562,19 @@
           "message": "Job 'e2e-tests' step 4 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-android.yml",
-          "start_line": 218,
-          "end_line": 218,
+          "start_line": 249,
+          "end_line": 249,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'e2e-tests' step 7 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-android.yml",
+          "start_line": 266,
+          "end_line": 266,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -464,8 +584,8 @@
           "message": "Job 'update' step 1 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-android.yml",
-          "start_line": 270,
-          "end_line": 270,
+          "start_line": 311,
+          "end_line": 311,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -475,8 +595,8 @@
           "message": "Job 'update' step 2 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-android.yml",
-          "start_line": 278,
-          "end_line": 278,
+          "start_line": 319,
+          "end_line": 319,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -486,8 +606,8 @@
           "message": "Job 'update' step 3 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-android.yml",
-          "start_line": 284,
-          "end_line": 284,
+          "start_line": 325,
+          "end_line": 325,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -498,7 +618,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-android.yml",
           "start_line": 28,
-          "end_line": 109,
+          "end_line": 126,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -508,8 +628,8 @@
           "message": "Job 'combine' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-android.yml",
-          "start_line": 111,
-          "end_line": 189,
+          "start_line": 128,
+          "end_line": 218,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -519,8 +639,8 @@
           "message": "Job 'e2e-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-android.yml",
-          "start_line": 193,
-          "end_line": 235,
+          "start_line": 222,
+          "end_line": 276,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -530,8 +650,8 @@
           "message": "Job 'update' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-android.yml",
-          "start_line": 260,
-          "end_line": 303,
+          "start_line": 301,
+          "end_line": 344,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -547,49 +667,72 @@
       ],
       "jobs": [
         {
+          "id": "fetch-crates",
+          "name": "Fetch crates",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
           "id": "build",
           "name": "Building ${{matrix.package}} for - ${{ matrix.os }}",
           "runner": "${{ matrix.os || 'ubuntu-24.04' }}",
-          "steps_count": 4,
-          "needs": []
+          "steps_count": 6,
+          "needs": [
+            "fetch-crates"
+          ]
         },
         {
           "id": "release-dry-run",
           "name": "Release dry-run",
           "runner": "ubuntu-24.04",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": [
             "build"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
+        "node_count": 3,
+        "edge_count": 2,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/build-rust-crates.yml",
+          "source_job": "fetch-crates",
+          "target_workflow": ".github/workflows/_fetch-crates.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.0,
+          "build": 0.5,
+          "fetch-crates": 0.0,
           "release-dry-run": 0.0
         },
         "pagerank": {
-          "build": 0.350877,
-          "release-dry-run": 0.649123
+          "build": 0.341172,
+          "fetch-crates": 0.184417,
+          "release-dry-run": 0.474412
         },
         "downstream_impact": {
           "build": [
             "release-dry-run"
           ],
+          "fetch-crates": [
+            "build",
+            "release-dry-run"
+          ],
           "release-dry-run": []
         },
         "critical_nodes": [
+          "build",
           "release-dry-run",
-          "build"
+          "fetch-crates"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 2
       },
       "anti_patterns": [
         {
@@ -599,8 +742,8 @@
           "message": "HIGH: Job 'release-dry-run' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-rust-crates.yml",
-          "start_line": 57,
-          "end_line": 83,
+          "start_line": 83,
+          "end_line": 121,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -610,9 +753,31 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-rust-crates.yml",
-          "start_line": 57,
-          "end_line": 83,
+          "start_line": 83,
+          "end_line": 121,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-005",
+          "type": "SEQUENTIAL_ONLY",
+          "severity": "LOW",
+          "message": "Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-rust-crates.yml",
+          "start_line": 16,
+          "end_line": 121,
+          "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'release-dry-run' step 4 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-rust-crates.yml",
+          "start_line": 108,
+          "end_line": 108,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -621,8 +786,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-rust-crates.yml",
-          "start_line": 17,
-          "end_line": 55,
+          "start_line": 28,
+          "end_line": 81,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -632,8 +797,8 @@
           "message": "Job 'release-dry-run' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-rust-crates.yml",
-          "start_line": 57,
-          "end_line": 83,
+          "start_line": 83,
+          "end_line": 121,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -656,12 +821,20 @@
           "needs": []
         },
         {
+          "id": "fetch-crates",
+          "name": "Fetch crates",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
           "id": "build",
           "name": "Build",
           "runner": "macos-26",
-          "steps_count": 10,
+          "steps_count": 12,
           "needs": [
-            "version"
+            "version",
+            "fetch-crates"
           ]
         },
         {
@@ -685,24 +858,33 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
-        "edge_count": 4,
+        "node_count": 5,
+        "edge_count": 5,
         "is_valid_dag": true,
         "max_depth": 2
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/build-swift.yml",
+          "source_job": "fetch-crates",
+          "target_workflow": ".github/workflows/_fetch-crates.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.166667,
+          "build": 0.25,
           "e2e-tests": 0.0,
+          "fetch-crates": 0.0,
           "trigger-swift-release": 0.0,
           "version": 0.0
         },
         "pagerank": {
-          "build": 0.2351,
-          "e2e-tests": 0.335017,
-          "trigger-swift-release": 0.2649,
-          "version": 0.164983
+          "build": 0.2635,
+          "e2e-tests": 0.277038,
+          "fetch-crates": 0.115825,
+          "trigger-swift-release": 0.227813,
+          "version": 0.115825
         },
         "downstream_impact": {
           "build": [
@@ -710,6 +892,11 @@
             "trigger-swift-release"
           ],
           "e2e-tests": [],
+          "fetch-crates": [
+            "build",
+            "e2e-tests",
+            "trigger-swift-release"
+          ],
           "trigger-swift-release": [],
           "version": [
             "build",
@@ -721,6 +908,7 @@
           "build",
           "e2e-tests",
           "trigger-swift-release",
+          "fetch-crates",
           "version"
         ],
         "max_blast_radius": 3
@@ -733,19 +921,19 @@
           "message": "HIGH: Job 'trigger-swift-release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-swift.yml",
-          "start_line": 143,
-          "end_line": 167,
+          "start_line": 167,
+          "end_line": 191,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 5 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 7 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-swift.yml",
-          "start_line": 70,
-          "end_line": 70,
+          "start_line": 94,
+          "end_line": 94,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -766,8 +954,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-swift.yml",
-          "start_line": 32,
-          "end_line": 111,
+          "start_line": 43,
+          "end_line": 135,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -777,8 +965,8 @@
           "message": "Job 'e2e-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-swift.yml",
-          "start_line": 113,
-          "end_line": 141,
+          "start_line": 137,
+          "end_line": 165,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -788,8 +976,8 @@
           "message": "Job 'trigger-swift-release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-swift.yml",
-          "start_line": 143,
-          "end_line": 167,
+          "start_line": 167,
+          "end_line": 191,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -808,14 +996,14 @@
           "id": "build",
           "name": "Building @bitwarden/sdk-wasm-internal - ${{matrix.license_type.readable}}",
           "runner": "ubuntu-24.04",
-          "steps_count": 16,
+          "steps_count": 17,
           "needs": []
         },
         {
           "id": "e2e-tests",
           "name": "E2E tests",
           "runner": "ubuntu-24.04",
-          "steps_count": 8,
+          "steps_count": 11,
           "needs": [
             "build"
           ]
@@ -892,19 +1080,52 @@
           "message": "HIGH: Job 'trigger-wasm-publish' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-wasm-internal.yml",
-          "start_line": 210,
-          "end_line": 225,
+          "start_line": 242,
+          "end_line": 257,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-wasm-internal.yml",
+          "start_line": 103,
+          "end_line": 103,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 12 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 7 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-wasm-internal.yml",
-          "start_line": 117,
-          "end_line": 117,
+          "start_line": 86,
+          "end_line": 86,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 13 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-wasm-internal.yml",
+          "start_line": 126,
+          "end_line": 126,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'e2e-tests' step 4 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build-wasm-internal.yml",
+          "start_line": 195,
+          "end_line": 195,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -914,8 +1135,8 @@
           "message": "Job 'trigger-wasm-publish' step 1 uses unpinned action 'bitwarden/gh-actions/trigger-actions@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-wasm-internal.yml",
-          "start_line": 219,
-          "end_line": 219,
+          "start_line": 251,
+          "end_line": 251,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -925,8 +1146,8 @@
           "message": "Job 'build' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-wasm-internal.yml",
-          "start_line": 61,
-          "end_line": 64,
+          "start_line": 62,
+          "end_line": 65,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -936,8 +1157,8 @@
           "message": "Job 'build' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-wasm-internal.yml",
-          "start_line": 67,
-          "end_line": 70,
+          "start_line": 68,
+          "end_line": 71,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -947,8 +1168,8 @@
           "message": "Job 'build' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-wasm-internal.yml",
-          "start_line": 72,
-          "end_line": 76,
+          "start_line": 73,
+          "end_line": 77,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -959,7 +1180,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-wasm-internal.yml",
           "start_line": 25,
-          "end_line": 154,
+          "end_line": 163,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -969,8 +1190,8 @@
           "message": "Job 'e2e-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-wasm-internal.yml",
-          "start_line": 156,
-          "end_line": 208,
+          "start_line": 165,
+          "end_line": 240,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -980,8 +1201,8 @@
           "message": "Job 'trigger-wasm-publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-wasm-internal.yml",
-          "start_line": 210,
-          "end_line": 225,
+          "start_line": 242,
+          "end_line": 257,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -995,34 +1216,56 @@
       ],
       "jobs": [
         {
+          "id": "fetch-crates",
+          "name": "Fetch crates",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
           "id": "build",
           "name": "Building for ${{ matrix.os }}",
           "runner": "${{ matrix.os || 'ubuntu-24.04' }}",
-          "steps_count": 6,
-          "needs": []
+          "steps_count": 8,
+          "needs": [
+            "fetch-crates"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/check-powerset.yml",
+          "source_job": "fetch-crates",
+          "target_workflow": ".github/workflows/_fetch-crates.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.0
+          "build": 0.0,
+          "fetch-crates": 0.0
         },
         "pagerank": {
-          "build": 1.0
+          "build": 0.649123,
+          "fetch-crates": 0.350877
         },
         "downstream_impact": {
-          "build": []
+          "build": [],
+          "fetch-crates": [
+            "build"
+          ]
         },
         "critical_nodes": [
-          "build"
+          "build",
+          "fetch-crates"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       },
       "anti_patterns": [
         {
@@ -1032,8 +1275,8 @@
           "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/check-powerset.yml",
-          "start_line": 13,
-          "end_line": 49,
+          "start_line": 26,
+          "end_line": 77,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1244,7 +1487,7 @@
           "id": "direct-maximum-versions",
           "name": "Check dependencies maximum versions for - ${{ matrix.settings.os }} - ${{ matrix.settings.target }}",
           "runner": "${{ matrix.settings.os || 'ubuntu-24.04' }}",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": []
         }
       ],
@@ -1270,7 +1513,19 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": []
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'direct-maximum-versions' step 4 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/direct-maximum-versions.yml",
+          "start_line": 60,
+          "end_line": 60,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        }
+      ]
     },
     {
       "id": "direct-minimal-versions.yml",
@@ -1283,34 +1538,56 @@
       ],
       "jobs": [
         {
+          "id": "fetch-crates",
+          "name": "Fetch crates",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
           "id": "direct-minimal-versions",
           "name": "Check dependencies minimal versions for - ${{ matrix.settings.os }} - ${{ matrix.settings.target }}",
           "runner": "${{ matrix.settings.os || 'ubuntu-24.04' }}",
-          "steps_count": 5,
-          "needs": []
+          "steps_count": 7,
+          "needs": [
+            "fetch-crates"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/direct-minimal-versions.yml",
+          "source_job": "fetch-crates",
+          "target_workflow": ".github/workflows/_fetch-crates.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
-          "direct-minimal-versions": 0.0
+          "direct-minimal-versions": 0.0,
+          "fetch-crates": 0.0
         },
         "pagerank": {
-          "direct-minimal-versions": 1.0
+          "direct-minimal-versions": 0.649123,
+          "fetch-crates": 0.350877
         },
         "downstream_impact": {
-          "direct-minimal-versions": []
+          "direct-minimal-versions": [],
+          "fetch-crates": [
+            "direct-minimal-versions"
+          ]
         },
         "critical_nodes": [
-          "direct-minimal-versions"
+          "direct-minimal-versions",
+          "fetch-crates"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       },
       "anti_patterns": [
         {
@@ -1320,8 +1597,8 @@
           "message": "Job 'direct-minimal-versions' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/direct-minimal-versions.yml",
-          "start_line": 20,
-          "end_line": 69,
+          "start_line": 31,
+          "end_line": 94,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1402,14 +1679,14 @@
           "id": "style",
           "name": "${{ matrix.check }}",
           "runner": "ubuntu-24.04",
-          "steps_count": 15,
+          "steps_count": 16,
           "needs": []
         },
         {
           "id": "rust-advisories",
           "name": "Rust advisories",
           "runner": "ubuntu-24.04",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": []
         }
       ],
@@ -1453,8 +1730,30 @@
           "message": "Job 'style' step 7 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 115,
-          "end_line": 115,
+          "start_line": 117,
+          "end_line": 117,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'style' step 9 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint.yml",
+          "start_line": 138,
+          "end_line": 138,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'rust-advisories' step 6 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/lint.yml",
+          "start_line": 230,
+          "end_line": 230,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1476,7 +1775,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
           "start_line": 25,
-          "end_line": 178,
+          "end_line": 187,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1486,8 +1785,8 @@
           "message": "Job 'rust-advisories' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint.yml",
-          "start_line": 182,
-          "end_line": 225,
+          "start_line": 191,
+          "end_line": 243,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1505,7 +1804,7 @@
           "id": "memory-test",
           "name": "Testing",
           "runner": "ubuntu-24.04",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": []
         }
       ],
@@ -1533,6 +1832,17 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'memory-test' step 5 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/memory-testing.yml",
+          "start_line": 51,
+          "end_line": 51,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -1540,7 +1850,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/memory-testing.yml",
           "start_line": 21,
-          "end_line": 47,
+          "end_line": 58,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1559,7 +1869,7 @@
           "id": "msrv",
           "name": "Check MSRV for - ${{ matrix.settings.os }} - ${{ matrix.settings.target }}",
           "runner": "${{ matrix.settings.os || 'ubuntu-24.04' }}",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": []
         }
       ],
@@ -1587,6 +1897,17 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'msrv' step 5 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/minimum-rust-version.yml",
+          "start_line": 59,
+          "end_line": 59,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -1594,7 +1915,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/minimum-rust-version.yml",
           "start_line": 20,
-          "end_line": 57,
+          "end_line": 68,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1887,50 +2208,72 @@
           ]
         },
         {
+          "id": "fetch-crates",
+          "name": "Fetch crates",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        },
+        {
           "id": "test",
           "name": "${{ matrix.os }} / default",
           "runner": "${{ matrix.os || 'ubuntu-24.04' }}",
-          "steps_count": 8,
-          "needs": []
+          "steps_count": 10,
+          "needs": [
+            "fetch-crates"
+          ]
         },
         {
           "id": "test-wasm",
           "name": "WASM",
           "runner": "ubuntu-24.04",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": []
         },
         {
           "id": "coverage",
           "name": "Coverage",
           "runner": "ubuntu-24.04",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": []
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
-        "edge_count": 1,
+        "node_count": 5,
+        "edge_count": 2,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/rust-test.yml",
+          "source_job": "fetch-crates",
+          "target_workflow": ".github/workflows/_fetch-crates.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
           "ci-pass": 0.0,
           "coverage": 0.0,
-          "test": 0.0,
+          "fetch-crates": 0.0,
+          "test": 0.083333,
           "test-wasm": 0.0
         },
         "pagerank": {
-          "ci-pass": 0.381443,
-          "coverage": 0.206186,
-          "test": 0.206186,
-          "test-wasm": 0.206186
+          "ci-pass": 0.346581,
+          "coverage": 0.134726,
+          "fetch-crates": 0.134726,
+          "test": 0.249243,
+          "test-wasm": 0.134726
         },
         "downstream_impact": {
           "ci-pass": [],
           "coverage": [],
+          "fetch-crates": [
+            "ci-pass",
+            "test"
+          ],
           "test": [
             "ci-pass"
           ],
@@ -1939,21 +2282,33 @@
         "critical_nodes": [
           "ci-pass",
           "test",
+          "fetch-crates",
           "coverage",
           "test-wasm"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 2
       },
       "anti_patterns": [
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'test' step 5 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'test' step 7 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rust-test.yml",
-          "start_line": 83,
-          "end_line": 83,
+          "start_line": 108,
+          "end_line": 108,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'test-wasm' step 5 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/rust-test.yml",
+          "start_line": 159,
+          "end_line": 159,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1963,8 +2318,19 @@
           "message": "Job 'coverage' step 4 uses unpinned action 'bitwarden/gh-actions/cargo-build-cache@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rust-test.yml",
-          "start_line": 162,
-          "end_line": 162,
+          "start_line": 204,
+          "end_line": 204,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'coverage' step 5 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/rust-test.yml",
+          "start_line": 212,
+          "end_line": 212,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1985,8 +2351,8 @@
           "message": "Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rust-test.yml",
-          "start_line": 33,
-          "end_line": 99,
+          "start_line": 44,
+          "end_line": 124,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1996,8 +2362,8 @@
           "message": "Job 'test-wasm' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rust-test.yml",
-          "start_line": 101,
-          "end_line": 135,
+          "start_line": 126,
+          "end_line": 172,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2007,8 +2373,8 @@
           "message": "Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rust-test.yml",
-          "start_line": 136,
-          "end_line": 192,
+          "start_line": 173,
+          "end_line": 241,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2025,7 +2391,7 @@
           "id": "rustdoc",
           "name": "Rustdoc",
           "runner": "ubuntu-24.04",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": []
         },
         {
@@ -2074,9 +2440,20 @@
           "message": "HIGH: Job 'deploy' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rustdoc.yml",
-          "start_line": 47,
-          "end_line": 60,
+          "start_line": 55,
+          "end_line": 68,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'rustdoc' step 4 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/rustdoc.yml",
+          "start_line": 38,
+          "end_line": 38,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -2086,7 +2463,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rustdoc.yml",
           "start_line": 12,
-          "end_line": 45,
+          "end_line": 53,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2096,8 +2473,8 @@
           "message": "Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rustdoc.yml",
-          "start_line": 47,
-          "end_line": 60,
+          "start_line": 55,
+          "end_line": 68,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2115,7 +2492,7 @@
           "id": "download",
           "name": "Update Bindings",
           "runner": "ubuntu-24.04",
-          "steps_count": 31,
+          "steps_count": 32,
           "needs": []
         }
       ],
@@ -2142,6 +2519,17 @@
         "max_blast_radius": 0
       },
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-api-bindings.yml",
+          "start_line": 157,
+          "end_line": 157,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
@@ -2182,8 +2570,19 @@
           "message": "Job 'download' step 8 uses unpinned action 'bitwarden/gh-actions/download-artifacts@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-api-bindings.yml",
-          "start_line": 93,
-          "end_line": 93,
+          "start_line": 96,
+          "end_line": 96,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'download' step 15 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-api-bindings.yml",
+          "start_line": 150,
+          "end_line": 150,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2194,7 +2593,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-api-bindings.yml",
           "start_line": 28,
-          "end_line": 380,
+          "end_line": 392,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2213,7 +2612,7 @@
           "id": "verify",
           "name": "Verify protocol models",
           "runner": "ubuntu-24.04",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": []
         }
       ],
@@ -2241,6 +2640,17 @@
       },
       "anti_patterns": [
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'verify' step 4 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/verifpal.yml",
+          "start_line": 42,
+          "end_line": 42,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -2248,7 +2658,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/verifpal.yml",
           "start_line": 19,
-          "end_line": 67,
+          "end_line": 79,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2265,7 +2675,7 @@
           "id": "bump_version",
           "name": "Bump ${{ inputs.project }} Version to v${{ inputs.version_number }}",
           "runner": "ubuntu-24.04",
-          "steps_count": 21,
+          "steps_count": 22,
           "needs": []
         },
         {
@@ -2314,8 +2724,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/version-bump.yml",
-          "start_line": 156,
-          "end_line": 159,
+          "start_line": 168,
+          "end_line": 171,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -2325,8 +2735,8 @@
           "message": "Job 'bump_version' step 3 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/version-bump.yml",
-          "start_line": 41,
-          "end_line": 41,
+          "start_line": 43,
+          "end_line": 43,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2336,8 +2746,8 @@
           "message": "Job 'bump_version' step 4 uses unpinned action 'bitwarden/gh-actions/get-keyvault-secrets@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/version-bump.yml",
-          "start_line": 49,
-          "end_line": 49,
+          "start_line": 51,
+          "end_line": 51,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2347,8 +2757,19 @@
           "message": "Job 'bump_version' step 5 uses unpinned action 'bitwarden/gh-actions/azure-logout@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/version-bump.yml",
-          "start_line": 55,
-          "end_line": 55,
+          "start_line": 57,
+          "end_line": 57,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'bump_version' step 8 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/version-bump.yml",
+          "start_line": 81,
+          "end_line": 81,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -2359,7 +2780,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/version-bump.yml",
           "start_line": 25,
-          "end_line": 196,
+          "end_line": 208,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2369,8 +2790,8 @@
           "message": "Job 'cut_rc' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/version-bump.yml",
-          "start_line": 198,
-          "end_line": 224,
+          "start_line": 210,
+          "end_line": 236,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

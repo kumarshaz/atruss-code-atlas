@@ -1,8 +1,8 @@
 {
   "org": "RocketChat",
   "repository": "Rocket.Chat.Electron",
-  "sha": "230a125b72b2eda4a356f72369406639b1ccf920",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "f1eafd5094fd9bea6078602a0c120c0a17802930",
+  "analyzed_at": "2026-12-13T22:37:43Z",
   "workflows": [
     {
       "id": "build-release.yml",
@@ -148,7 +148,7 @@
           "id": "build",
           "name": "build",
           "runner": "${{ matrix.os }}",
-          "steps_count": 25,
+          "steps_count": 26,
           "needs": []
         }
       ],
@@ -179,22 +179,22 @@
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'build' step 16 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'build' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-request-build.yml",
-          "start_line": 299,
-          "end_line": 303,
+          "start_line": 90,
+          "end_line": 96,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'build' step 21 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'build' step 17 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-request-build.yml",
-          "start_line": 571,
-          "end_line": 576,
+          "start_line": 315,
+          "end_line": 319,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -204,8 +204,8 @@
           "message": "Job 'build' step 22 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-request-build.yml",
-          "start_line": 587,
-          "end_line": 592,
+          "start_line": 591,
+          "end_line": 618,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -215,19 +215,30 @@
           "message": "Job 'build' step 23 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-request-build.yml",
-          "start_line": 602,
-          "end_line": 609,
+          "start_line": 629,
+          "end_line": 654,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'build' step 24 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pull-request-build.yml",
+          "start_line": 664,
+          "end_line": 691,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-014",
           "type": "STATIC_CLOUD_CREDENTIALS",
           "severity": "HIGH",
-          "message": "Job 'build' step 14 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+          "message": "Job 'build' step 15 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-request-build.yml",
-          "start_line": 284,
-          "end_line": 284,
+          "start_line": 300,
+          "end_line": 300,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         }
       ]

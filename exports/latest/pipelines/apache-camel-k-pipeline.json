@@ -1,8 +1,8 @@
 {
   "org": "apache",
   "repository": "camel-k",
-  "sha": "af4997621bc2dabb7d9000225071dbe72eb729da",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "b1510fca3b8498db00094df996ed2778f97424b2",
+  "analyzed_at": "2026-12-13T22:37:43Z",
   "workflows": [
     {
       "id": "arkmq.yml",
@@ -1040,7 +1040,7 @@
     {
       "id": "nightly-multi.yml",
       "path": ".github/workflows/nightly-multi.yml",
-      "name": "Nightly check against ARM64 architecture and JDK21",
+      "name": "Nightly check against ARM64 architecture and JDK25",
       "triggers": [
         "schedule",
         "workflow_dispatch"
@@ -1054,8 +1054,8 @@
           "needs": []
         },
         {
-          "id": "common-jdk-21",
-          "name": "common-jdk-21",
+          "id": "common-jdk-25",
+          "name": "common-jdk-25",
           "runner": "ubuntu-latest",
           "steps_count": 4,
           "needs": []
@@ -1071,19 +1071,19 @@
       "blast_radius": {
         "betweenness_centrality": {
           "common-arm64": 0.0,
-          "common-jdk-21": 0.0
+          "common-jdk-25": 0.0
         },
         "pagerank": {
           "common-arm64": 0.5,
-          "common-jdk-21": 0.5
+          "common-jdk-25": 0.5
         },
         "downstream_impact": {
           "common-arm64": [],
-          "common-jdk-21": []
+          "common-jdk-25": []
         },
         "critical_nodes": [
           "common-arm64",
-          "common-jdk-21"
+          "common-jdk-25"
         ],
         "max_blast_radius": 0
       },
@@ -1125,7 +1125,7 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'common-jdk-21' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'common-jdk-25' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/nightly-multi.yml",
           "start_line": 90,

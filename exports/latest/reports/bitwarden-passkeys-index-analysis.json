@@ -1,6 +1,6 @@
 {
   "repository": "bitwarden/passkeys-index",
-  "sha": "02d7522283e0d5f633e09e7723750313f68c1fed",
+  "sha": "efb7d89f1d2fab534a92e19c35690f0ea8b13599",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 8,
@@ -303,10 +303,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 67.43,
+    "overall_score": 63.22,
     "overall_grade": "D",
-    "technical_debt_score": 32.57,
-    "remediation_hours": 28.86,
+    "technical_debt_score": 36.78,
+    "remediation_hours": 32.91,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -317,10 +317,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 30.0,
+        "score": 9.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=10, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=13, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -338,10 +338,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.54,
+        "score": 99.46,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=653, outdated=0, vulnerable=6, has_lockfile=True"
+        "details": "dependencies=653, outdated=0, vulnerable=7, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3450,7 +3450,11 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "csso",
@@ -8911,6 +8915,45 @@
       "line": 2733
     },
     {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@7.0.0",
+      "installed_version": "7.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3442
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@7.0.0",
+      "installed_version": "7.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3442
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@7.0.0",
+      "installed_version": "7.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 3442
+    },
+    {
       "id": "GHSA-hrxw-jjj6-2g2j",
       "package": "dompurify",
       "purl": "pkg:npm/dompurify@3.4.18",
@@ -9014,14 +9057,14 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "bd94f70f-5b53-406b-8ebe-baef8daec143",
+      "source": "7b76a79c-fcfc-4a0c-b1f7-1dbbbbed75ed",
       "source_type": "code_module",
       "target": "deploy.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "bd94f70f-5b53-406b-8ebe-baef8daec143",
+      "source": "7b76a79c-fcfc-4a0c-b1f7-1dbbbbed75ed",
       "source_type": "code_module",
       "target": "deploy.yml#deploy",
       "target_type": "ci_job",

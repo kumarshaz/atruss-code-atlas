@@ -113,18 +113,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0da77766_881b_47ad_97f4_42b44f940dfe["0da77766-881b-47ad-97f4-42b44f940dfe"]:::atlasCategory
+        mod_0bfa8971_d94d_4675_af24_8ec1cb4bd615["0bfa8971-d94d-4675-af24-8ec1cb4bd615"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_node_js_yml_build["node.js.yml#build"]:::atlasJob
         job_zizmor_yml_zizmor["zizmor.yml#zizmor"]:::atlasJob
     end
-    mod_0da77766_881b_47ad_97f4_42b44f940dfe -->|BUILT_BY| job_node_js_yml_build
-    mod_0da77766_881b_47ad_97f4_42b44f940dfe -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_0bfa8971_d94d_4675_af24_8ec1cb4bd615 -->|BUILT_BY| job_node_js_yml_build
+    mod_0bfa8971_d94d_4675_af24_8ec1cb4bd615 -->|BUILT_BY| job_zizmor_yml_zizmor
 ```
 
-- `0da77766-881b-47ad-97f4-42b44f940dfe` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
-- `0da77766-881b-47ad-97f4-42b44f940dfe` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `0bfa8971-d94d-4675-af24-8ec1cb4bd615` (code_module) --[BUILT_BY]--> `node.js.yml#build` (ci_job)
+- `0bfa8971-d94d-4675-af24-8ec1cb4bd615` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
 
 
 ## CI/CD Pipeline Topology

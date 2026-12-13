@@ -1,29 +1,29 @@
 {
   "repository": "apache/activemq",
-  "sha": "bb147a7a22cdb53d5cb3446adc60161d47120a01",
+  "sha": "c3a65a199bc914606b2c88f370ac19cdd2f21484",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 4626,
-    "loc": 770047,
-    "sloc": 476027,
+    "files_analyzed": 4647,
+    "loc": 775921,
+    "sloc": 480460,
     "component_count": 79,
     "avg_cyclomatic_complexity": 1.69,
     "max_cyclomatic_complexity": 68,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.29,
     "max_cognitive_complexity": 144,
-    "duplication_pct": 92.95,
+    "duplication_pct": 92.9,
     "dead_code_count": 24,
     "dead_code_symbols": [
       {
         "name": "postConstruct",
         "file": "activemq-broker/src/main/java/org/apache/activemq/broker/BrokerService.java",
-        "line": 576
+        "line": 595
       },
       {
         "name": "preDestroy",
         "file": "activemq-broker/src/main/java/org/apache/activemq/broker/BrokerService.java",
-        "line": 804
+        "line": 823
       },
       {
         "name": "MessageInterceptorFilter",
@@ -157,9 +157,9 @@
       },
       {
         "file": "activemq-broker/src/main/java/org/apache/activemq/broker/BrokerService.java",
-        "loc": 3430,
-        "cyclomatic": 319,
-        "cognitive": 514
+        "loc": 3599,
+        "cyclomatic": 327,
+        "cognitive": 526
       },
       {
         "file": "activemq-client/src/main/java/org/apache/activemq/transport/failover/FailoverTransport.java",
@@ -169,9 +169,9 @@
       },
       {
         "file": "activemq-broker/src/main/java/org/apache/activemq/broker/TransportConnection.java",
-        "loc": 1855,
-        "cyclomatic": 226,
-        "cognitive": 359
+        "loc": 1951,
+        "cyclomatic": 245,
+        "cognitive": 385
       },
       {
         "file": "activemq-broker/src/main/java/org/apache/activemq/advisory/AdvisoryBroker.java",
@@ -240,6 +240,36 @@
         "cognitive": 173
       },
       {
+        "file": "activemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java",
+        "loc": 682,
+        "cyclomatic": 77,
+        "cognitive": 170
+      },
+      {
+        "file": "activemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java",
+        "loc": 681,
+        "cyclomatic": 77,
+        "cognitive": 170
+      },
+      {
+        "file": "activemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java",
+        "loc": 677,
+        "cyclomatic": 76,
+        "cognitive": 169
+      },
+      {
+        "file": "activemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java",
+        "loc": 674,
+        "cyclomatic": 76,
+        "cognitive": 169
+      },
+      {
+        "file": "activemq-client/src/main/java/org/apache/activemq/openwire/v9/BaseDataStreamMarshaller.java",
+        "loc": 674,
+        "cyclomatic": 76,
+        "cognitive": 169
+      },
+      {
         "file": "activemq-client/src/main/java/org/apache/activemq/transport/fanout/FanoutTransport.java",
         "loc": 663,
         "cyclomatic": 81,
@@ -252,39 +282,9 @@
         "cognitive": 164
       },
       {
-        "file": "activemq-client/src/main/java/org/apache/activemq/openwire/v1/BaseDataStreamMarshaller.java",
-        "loc": 660,
-        "cyclomatic": 75,
-        "cognitive": 164
-      },
-      {
-        "file": "activemq-client/src/main/java/org/apache/activemq/openwire/v10/BaseDataStreamMarshaller.java",
-        "loc": 659,
-        "cyclomatic": 75,
-        "cognitive": 164
-      },
-      {
         "file": "activemq-amqp/src/main/java/org/apache/activemq/transport/amqp/message/JMSMappingOutboundTransformer.java",
         "loc": 543,
         "cyclomatic": 104,
-        "cognitive": 163
-      },
-      {
-        "file": "activemq-client/src/main/java/org/apache/activemq/openwire/v12/BaseDataStreamMarshaller.java",
-        "loc": 655,
-        "cyclomatic": 74,
-        "cognitive": 163
-      },
-      {
-        "file": "activemq-client/src/main/java/org/apache/activemq/openwire/v11/BaseDataStreamMarshaller.java",
-        "loc": 652,
-        "cyclomatic": 74,
-        "cognitive": 163
-      },
-      {
-        "file": "activemq-client/src/main/java/org/apache/activemq/openwire/v9/BaseDataStreamMarshaller.java",
-        "loc": 652,
-        "cyclomatic": 74,
         "cognitive": 163
       }
     ],
@@ -790,7 +790,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 2703,
+    "test_file_count": 2724,
     "framework": "Java Maven/Gradle",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -2206,14 +2206,14 @@
     "overall_score": 43.96,
     "overall_grade": "F",
     "technical_debt_score": 56.04,
-    "remediation_hours": 2148.1,
+    "remediation_hours": 2148.09,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.69, max_cc=68, duplication=92.95%, dead_code=24"
+        "details": "avg_cc=1.69, max_cc=68, duplication=92.90%, dead_code=24"
       },
       "security": {
         "name": "Security",
@@ -2238,10 +2238,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 69.07,
+        "score": 69.09,
         "grade": "D",
         "weight": 0.15,
-        "details": "dependencies=634, outdated=0, vulnerable=202, has_lockfile=False"
+        "details": "dependencies=635, outdated=0, vulnerable=202, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2990,12 +2990,25 @@
       ]
     },
     {
+      "name": "org.mockito:mockito-core",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.mockito/mockito-core",
+      "manifest_file": "activemq-broker/pom.xml",
+      "line": 78,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "org.apache.logging.log4j:log4j-core",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-core",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78,
+      "line": 83,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3021,7 +3034,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-slf4j2-impl",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 83,
+      "line": 88,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3034,7 +3047,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88,
+      "line": 93,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -5343,9 +5356,9 @@
     },
     {
       "name": "org.apache.felix:org.apache.felix.framework",
-      "version": "7.0.5",
+      "version": "8.0.0",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.apache.felix/org.apache.felix.framework@7.0.5",
+      "purl": "pkg:maven/org.apache.felix/org.apache.felix.framework@8.0.0",
       "manifest_file": "activemq-karaf/pom.xml",
       "line": 69,
       "is_direct": true,
@@ -14526,7 +14539,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-445c-vh5m-36rj",
@@ -14539,7 +14552,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-6hg6-v5c8-fphq",
@@ -14552,7 +14565,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-7rjr-3q55-vv33",
@@ -14565,7 +14578,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-8489-44mv-ggj8",
@@ -14578,7 +14591,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-fxph-q3j8-mv87",
@@ -14591,7 +14604,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-h383-gmxw-35v2",
@@ -14604,7 +14617,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-jfh8-c2jp-5v3q",
@@ -14617,7 +14630,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-p6xc-xr62-6r2g",
@@ -14630,7 +14643,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-vc5p-v9hr-52mj",
@@ -14643,7 +14656,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-vp98-w2p3-mv35",
@@ -14656,7 +14669,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-vwqq-5vrc-xw9h",
@@ -14669,7 +14682,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 78
+      "line": 83
     },
     {
       "id": "GHSA-27xj-rqx5-2255",
@@ -14682,7 +14695,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-288c-cq4h-88gq",
@@ -14695,7 +14708,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-3pjw-73gf-8qr5",
@@ -14708,7 +14721,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-3wrr-7qpf-2prh",
@@ -14721,7 +14734,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-3x8x-79m2-3w2w",
@@ -14734,7 +14747,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-4gq5-ch57-c2mg",
@@ -14747,7 +14760,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-4w82-r329-3q67",
@@ -14760,7 +14773,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-57j2-w4cx-62h2",
@@ -14773,7 +14786,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-58pp-9c76-5625",
@@ -14786,7 +14799,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-5949-rw7g-wx7w",
@@ -14799,7 +14812,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-5gvw-p9qm-jgwh",
@@ -14812,7 +14825,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-5hh8-q8hv-fr38",
@@ -14825,7 +14838,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-5jmj-h7xm-6q6v",
@@ -14838,7 +14851,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-5p34-5m6p-p58g",
@@ -14851,7 +14864,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-5r5r-6hpj-8gg9",
@@ -14864,7 +14877,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-5ww9-j83m-q7qx",
@@ -14877,7 +14890,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-645p-88qh-w398",
@@ -14890,7 +14903,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-6fpp-rgj9-8rwc",
@@ -14903,7 +14916,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-6wqp-v4v6-c87c",
@@ -14916,7 +14929,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-758m-v56v-grj4",
@@ -14929,7 +14942,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-85cw-hj65-qqv9",
@@ -14942,7 +14955,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-89qr-369f-5m5x",
@@ -14955,7 +14968,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-8c4j-34r4-xr8g",
@@ -14968,7 +14981,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-8w26-6f25-cm9x",
@@ -14981,7 +14994,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-95cm-88f5-f2c7",
@@ -14994,7 +15007,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-9fxm-vc8v-hj55",
@@ -15007,7 +15020,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-9gph-22xh-8x98",
@@ -15020,7 +15033,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-9m6f-7xcq-8vf8",
@@ -15033,7 +15046,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-9mxf-g3x6-wv74",
@@ -15046,7 +15059,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-9vvp-fxw6-jcxr",
@@ -15059,7 +15072,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-c265-37vj-cwcc",
@@ -15072,7 +15085,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-c2q3-4qrh-fm48",
@@ -15085,7 +15098,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-c8hm-7hpq-7jhg",
@@ -15098,7 +15111,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-cf6r-3wgc-h863",
@@ -15111,7 +15124,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-cggj-fvv3-cqwv",
@@ -15124,7 +15137,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-cjjf-94ff-43w7",
@@ -15137,7 +15150,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-cmfg-87vq-g5g4",
@@ -15150,7 +15163,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-cvm9-fjm9-3572",
@@ -15163,7 +15176,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-cxp5-3px4-pw24",
@@ -15176,7 +15189,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-f3j5-rmmp-3fc5",
@@ -15189,7 +15202,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-f9hv-mg5h-xcw9",
@@ -15202,7 +15215,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-f9xh-2qgp-cq57",
@@ -15215,7 +15228,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-fmmc-742q-jg75",
@@ -15228,7 +15241,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-fqwf-pjwf-7vqv",
@@ -15241,7 +15254,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-gjmw-vf9h-g25v",
@@ -15254,7 +15267,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-gwp4-hfv6-p7hw",
@@ -15267,7 +15280,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-gww7-p5w4-wrfv",
@@ -15280,7 +15293,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-gx83-3vf8-gh7j",
@@ -15293,7 +15306,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-h3cw-g4mq-c5x2",
@@ -15306,7 +15319,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-h4rc-386g-6m85",
@@ -15319,7 +15332,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-h592-38cm-4ggp",
@@ -15332,7 +15345,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-h822-r4r5-v8jg",
@@ -15345,7 +15358,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-hgj6-7826-r7m5",
@@ -15358,7 +15371,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-j3rv-43j4-c7qm",
@@ -15371,7 +15384,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-j823-4qch-3rgm",
@@ -15384,7 +15397,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-jjjh-jjxp-wpff",
@@ -15397,7 +15410,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-m6x4-97wx-4q27",
@@ -15410,7 +15423,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-mc6h-4qgp-37qh",
@@ -15423,7 +15436,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-mhm7-754m-9p8w",
@@ -15436,7 +15449,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-mph4-vhrx-mv67",
@@ -15449,7 +15462,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-mx7p-6679-8g3q",
@@ -15462,7 +15475,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-mx9v-gmh4-mgqw",
@@ -15475,7 +15488,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-p43x-xfjf-5jhr",
@@ -15488,7 +15501,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-q4xh-88c3-wmh7",
@@ -15501,7 +15514,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-q93h-jc49-78gg",
@@ -15514,7 +15527,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-qjw2-hr98-qgfh",
@@ -15527,7 +15540,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-qmqc-x3r4-6v39",
@@ -15540,7 +15553,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-qr7j-h6gg-jmgc",
@@ -15553,7 +15566,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-qxxx-2pp7-5hmx",
@@ -15566,7 +15579,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-r3gr-cxrf-hg25",
@@ -15579,7 +15592,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-r695-7vr9-jgc2",
@@ -15592,7 +15605,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-rcqc-6cw3-h962",
@@ -15605,7 +15618,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-rf6r-2c4q-2vwg",
@@ -15618,7 +15631,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-rfx6-vp9g-rh7v",
@@ -15631,7 +15644,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-rgv9-q543-rqg4",
@@ -15644,7 +15657,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-rmj7-2vxq-3g9f",
@@ -15657,7 +15670,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-rpr3-cw39-3pxh",
@@ -15670,7 +15683,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-v3xw-c963-f5hc",
@@ -15683,7 +15696,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-v585-23hc-c647",
@@ -15696,7 +15709,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-vfqx-33qm-g869",
@@ -15709,7 +15722,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-vvgp-rfg2-7rr6",
@@ -15722,7 +15735,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-w3f4-3q6j-rh82",
@@ -15735,7 +15748,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-wh8g-3j2c-rqj5",
@@ -15748,7 +15761,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-wjgm-6hv5-3cvf",
@@ -15761,7 +15774,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-wv8q-qhhj-9h54",
@@ -15774,7 +15787,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-x2w5-5m2g-7h5m",
@@ -15787,7 +15800,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "activemq-broker/pom.xml",
-      "line": 88
+      "line": 93
     },
     {
       "id": "GHSA-3v63-f83x-37x4",
@@ -39560,7 +39573,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (92.95) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (92.9) exceeds policy threshold (15.0).",
       "source_component": "activemq-broker/src/main/java/org/apache/activemq/broker/region/Queue.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

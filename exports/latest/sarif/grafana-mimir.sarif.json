@@ -124,6 +124,38 @@
               }
             },
             {
+              "id": "GHSA-2xp8-p559-r942",
+              "name": "VULNERABILITY_GHSA-2xp8-p559-r942",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-2xp8-p559-r942 affecting css-what."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-4x64-245j-54h4",
+              "name": "VULNERABILITY_GHSA-4x64-245j-54h4",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-4x64-245j-54h4 affecting css-what."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-8rm2-7qqf-34qm",
               "name": "VULNERABILITY_GHSA-8rm2-7qqf-34qm",
               "shortDescription": {
@@ -140,10 +172,58 @@
               }
             },
             {
+              "id": "GHSA-9j36-46c5-8qff",
+              "name": "VULNERABILITY_GHSA-9j36-46c5-8qff",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-9j36-46c5-8qff affecting css-what."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GO-2026-5264",
               "name": "VULNERABILITY_GO-2026-5264",
               "shortDescription": {
                 "text": "Known vulnerability GO-2026-5264 affecting github.com/prometheus/prometheus."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-7051",
+              "name": "VULNERABILITY_GO-2026-7051",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-7051 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-7052",
+              "name": "VULNERABILITY_GO-2026-7052",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-7052 affecting golang.org/x/net."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -1713,6 +1793,136 @@
                 "region": {
                   "startLine": 64,
                   "endLine": 64
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7051",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7051] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mimir-build-image/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 365,
+                  "endLine": 365
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7052",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7052] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mimir-build-image/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 365,
+                  "endLine": 365
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-2xp8-p559-r942",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2xp8-p559-r942] css-what 6.2.2: Vulnerable package css-what"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 78,
+                  "endLine": 78
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-4x64-245j-54h4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4x64-245j-54h4] css-what 6.2.2: Vulnerable package css-what"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 78,
+                  "endLine": 78
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/mimir"
+          }
+        },
+        {
+          "ruleId": "GHSA-9j36-46c5-8qff",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-9j36-46c5-8qff] css-what 6.2.2: Vulnerable package css-what"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "vendor/github.com/prometheus/alertmanager/template/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 78,
+                  "endLine": 78
                 }
               }
             }

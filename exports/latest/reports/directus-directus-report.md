@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for directus/directus
 # Repository Architecture Analysis: directus/directus
 
 ## Metadata
-- **SHA**: `2395bac505d13257280d40bc449787e83d3f29cc`
+- **SHA**: `d104ddba0400fdc4302f28071a8870dbb25a1ce6`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for directus/directus
 - **component_count**: 437
 - **dead_code_count**: 65
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 87.77
+- **duplication_pct**: 87.79
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3504
+- **files_analyzed**: 3520
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 427792
+- **loc**: 429114
 - **max_cognitive_complexity**: 348
 - **max_cyclomatic_complexity**: 81
-- **sloc**: 338194
-- **test_file_count**: 1392
+- **sloc**: 339232
+- **test_file_count**: 1403
 
 # Architecture: directus/directus
 
 ## Context
 - **Repository**: `directus/directus`
-- **SHA**: `2395bac505d13257280d40bc449787e83d3f29cc`
+- **SHA**: `d104ddba0400fdc4302f28071a8870dbb25a1ce6`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -159,20 +159,20 @@ Showing top 60 representative components out of 437 across 7 module group(s):
 
 - **Overall Grade**: `F` (34.39/100)
 - **Technical Debt Score**: 65.61
-- **Estimated Remediation Effort**: 1302.71h
+- **Estimated Remediation Effort**: 1304.71h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 25.08 | 0.20 | avg_cc=4.23, max_cc=81, duplication=87.77%, dead_code=65 |
+| Code Quality | `F` | 25.08 | 0.20 | avg_cc=4.23, max_cc=81, duplication=87.79%, dead_code=65 |
 | Dependency Health | `C` | 73.11 | 0.15 | dependencies=753, outdated=0, vulnerable=179, has_lockfile=False |
 | Maintainability | `F` | 36.70 | 0.15 | avg_cognitive=5.10, max_cognitive=348, fitness_violations=3, oversized_files=17 |
-| Pipeline Health | `F` | 16.00 | 0.15 | workflows=18, operational_antipatterns=24, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1156, secrets=0, pipeline_security_findings=36 |
+| Pipeline Health | `F` | 16.00 | 0.15 | workflows=17, operational_antipatterns=24, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1158, secrets=0, pipeline_security_findings=36 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.77) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.79) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (348.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (81.0) exceeds policy threshold (20.0).
 
@@ -219,7 +219,7 @@ Showing top 60 representative components out of 437 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 753 | **Vulnerabilities**: 1156 | **Secrets**: 0
+- **Dependencies Parsed**: 753 | **Vulnerabilities**: 1158 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -309,7 +309,7 @@ flowchart LR
         mod_api["api"]:::atlasCategory
         mod_app["app"]:::atlasCategory
         mod_directus["directus"]:::atlasCategory
-        mod_f7ad0ae7_ffb5_4c72_a3a1_5c5beaa01c16["f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16"]:::atlasCategory
+        mod_e8775b37_0139_4977_8bb7_a2e936fee674["e8775b37-0139-4977-8bb7-a2e936fee674"]:::atlasCategory
         mod_packages_extensions_sdk_templates_common_typescript_config["packages/extensions-sdk/templates/common/typescript/config"]:::atlasCategory
         mod_packages_extensions_src_node["packages/extensions/src/node"]:::atlasCategory
         mod_packages_memory_test["packages/memory/test"]:::atlasCategory
@@ -337,12 +337,12 @@ flowchart LR
     mod_directus -->|PACKAGED_BY| art_Dockerfile
     mod_directus -->|PACKAGED_BY| art_Dockerfile_dhi
     mod_directus -->|PACKAGED_BY| art_docker_compose_yml
-    mod_f7ad0ae7_ffb5_4c72_a3a1_5c5beaa01c16 -->|BUILT_BY| job_release_yml_build_images
-    mod_f7ad0ae7_ffb5_4c72_a3a1_5c5beaa01c16 -->|BUILT_BY| job_release_yml_generate_sbom
-    mod_f7ad0ae7_ffb5_4c72_a3a1_5c5beaa01c16 -->|PACKAGED_BY| art_____matrix_variant_file___
-    mod_f7ad0ae7_ffb5_4c72_a3a1_5c5beaa01c16 -->|PACKAGED_BY| art_Dockerfile
-    mod_f7ad0ae7_ffb5_4c72_a3a1_5c5beaa01c16 -->|PACKAGED_BY| art_Dockerfile_dhi
-    mod_f7ad0ae7_ffb5_4c72_a3a1_5c5beaa01c16 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_e8775b37_0139_4977_8bb7_a2e936fee674 -->|BUILT_BY| job_release_yml_build_images
+    mod_e8775b37_0139_4977_8bb7_a2e936fee674 -->|BUILT_BY| job_release_yml_generate_sbom
+    mod_e8775b37_0139_4977_8bb7_a2e936fee674 -->|PACKAGED_BY| art_____matrix_variant_file___
+    mod_e8775b37_0139_4977_8bb7_a2e936fee674 -->|PACKAGED_BY| art_Dockerfile
+    mod_e8775b37_0139_4977_8bb7_a2e936fee674 -->|PACKAGED_BY| art_Dockerfile_dhi
+    mod_e8775b37_0139_4977_8bb7_a2e936fee674 -->|PACKAGED_BY| art_docker_compose_yml
     mod_packages_extensions_sdk_templates_common_typescript_config -->|PACKAGED_BY| art_Dockerfile
     mod_packages_extensions_sdk_templates_common_typescript_config -->|PACKAGED_BY| art_Dockerfile_dhi
     mod_packages_extensions_src_node -->|PACKAGED_BY| art_Dockerfile
@@ -369,12 +369,12 @@ flowchart LR
 - `directus` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `directus` (code_module) --[PACKAGED_BY]--> `Dockerfile.dhi` (container)
 - `directus` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
-- `f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16` (code_module) --[BUILT_BY]--> `release.yml#build-images` (ci_job)
-- `f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16` (code_module) --[BUILT_BY]--> `release.yml#generate-sbom` (ci_job)
-- `f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16` (code_module) --[PACKAGED_BY]--> `${{ matrix.variant.file }}` (container)
-- `f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16` (code_module) --[PACKAGED_BY]--> `Dockerfile.dhi` (container)
-- `f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `e8775b37-0139-4977-8bb7-a2e936fee674` (code_module) --[BUILT_BY]--> `release.yml#build-images` (ci_job)
+- `e8775b37-0139-4977-8bb7-a2e936fee674` (code_module) --[BUILT_BY]--> `release.yml#generate-sbom` (ci_job)
+- `e8775b37-0139-4977-8bb7-a2e936fee674` (code_module) --[PACKAGED_BY]--> `${{ matrix.variant.file }}` (container)
+- `e8775b37-0139-4977-8bb7-a2e936fee674` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `e8775b37-0139-4977-8bb7-a2e936fee674` (code_module) --[PACKAGED_BY]--> `Dockerfile.dhi` (container)
+- `e8775b37-0139-4977-8bb7-a2e936fee674` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `packages/extensions-sdk/templates/common/typescript/config` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/extensions-sdk/templates/common/typescript/config` (code_module) --[PACKAGED_BY]--> `Dockerfile.dhi` (container)
 - `packages/extensions/src/node` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
@@ -405,7 +405,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["directus/directus (18 workflows)"]):::atlasRoot
+  pipeline_root(["directus/directus (17 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (7 workflows · 10 jobs)"]
     direction TB
     subgraph sg_wf_2_Check["Check (4 jobs)"]
@@ -427,7 +427,7 @@ graph TD;
     end
     pipeline_root --> wf_4_CLA_Assistant
   end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (4 workflows · 10 jobs)"]
+  subgraph sg_grp_1_Release___Deploy["Release & Deploy (3 workflows · 9 jobs)"]
     direction TB
     subgraph sg_wf_0_Assign_Next_Release_Milestone["Assign Next Release Milestone (1 jobs)"]
       direction TB
@@ -436,17 +436,17 @@ graph TD;
       wf_0_Assign_Next_Release_Milestone --> job_0_assign
     end
     pipeline_root --> wf_0_Assign_Next_Release_Milestone
-    subgraph sg_wf_15_Release["Release (7 jobs)"]
+    subgraph sg_wf_14_Release["Release (7 jobs)"]
       direction TB
-      wf_15_Release(["Trigger: Release"]):::atlasWorkflow
-      job_15_check_npm_packages["check-npm-packages"]:::atlasJob
-      job_15_check_version["check-version"]:::atlasJob
-      job_15_publish_npm["publish-npm"]:::atlasJob
-      wf_15_Release --> job_15_check_npm_packages
-      job_15_check_npm_packages --> job_15_check_version
-      job_15_check_version --> job_15_publish_npm
+      wf_14_Release(["Trigger: Release"]):::atlasWorkflow
+      job_14_check_npm_packages["check-npm-packages"]:::atlasJob
+      job_14_check_version["check-version"]:::atlasJob
+      job_14_publish_npm["publish-npm"]:::atlasJob
+      wf_14_Release --> job_14_check_npm_packages
+      job_14_check_npm_packages --> job_14_check_version
+      job_14_check_version --> job_14_publish_npm
     end
-    pipeline_root --> wf_15_Release
+    pipeline_root --> wf_14_Release
   end
   subgraph sg_grp_2_Security___Governance["Security & Governance (3 workflows · 3 jobs)"]
     direction TB
@@ -457,13 +457,13 @@ graph TD;
       wf_9_CodeQL_Analysis --> job_9_analyze
     end
     pipeline_root --> wf_9_CodeQL_Analysis
-    subgraph sg_wf_16_Close_Stale_Issues["Close Stale Issues (1 jobs)"]
+    subgraph sg_wf_15_Close_Stale_Issues["Close Stale Issues (1 jobs)"]
       direction TB
-      wf_16_Close_Stale_Issues(["Trigger: Close Stale Issues"]):::atlasWorkflow
-      job_16_stale["stale"]:::atlasJob
-      wf_16_Close_Stale_Issues --> job_16_stale
+      wf_15_Close_Stale_Issues(["Trigger: Close Stale Issues"]):::atlasWorkflow
+      job_15_stale["stale"]:::atlasJob
+      wf_15_Close_Stale_Issues --> job_15_stale
     end
-    pipeline_root --> wf_16_Close_Stale_Issues
+    pipeline_root --> wf_15_Close_Stale_Issues
   end
   subgraph sg_grp_3_Automation___Other["Automation & Other (2 workflows · 2 jobs)"]
     direction TB
@@ -499,6 +499,6 @@ graph TD;
     end
     pipeline_root --> wf_8_Close_PRs_without_a_Signed_CLA
   end
-  wf_more["+8 more workflows"]:::atlasMore
+  wf_more["+7 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

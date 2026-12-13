@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-rs
 # Repository Architecture Analysis: PostHog/posthog-rs
 
 ## Metadata
-- **SHA**: `b6e9b9219eb4ad231dc1ea6eb496bbbb753d94e1`
+- **SHA**: `182e2a2418658b0abe4dff57e6266d56c0561285`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 245
+- **component_count**: 250
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 245
+- **files_analyzed**: 250
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 0 entry(ies)
-- **loc**: 109898
+- **loc**: 113407
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 88254
-- **test_file_count**: 71
+- **sloc**: 91109
+- **test_file_count**: 73
 
 # Architecture: PostHog/posthog-rs
 
 ## Context
 - **Repository**: `PostHog/posthog-rs`
-- **SHA**: `b6e9b9219eb4ad231dc1ea6eb496bbbb753d94e1`
+- **SHA**: `182e2a2418658b0abe4dff57e6266d56c0561285`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -49,24 +49,24 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/posthog-rs (245 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (164)"]
+    repo_root(["PostHog/posthog-rs (250 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (167)"]
       direction TB
-      dir_0_src["src (164)"]:::atlasCategory
-      sub_0_0_mcp["mcp (68)"]:::atlasWorkflow
+      dir_0_src["src (167)"]:::atlasCategory
+      sub_0_0_mcp["mcp (70)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_mcp
       sub_0_1_client["client (64)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_client
-      sub_0_2__module_root_["(module root) (16)"]:::atlasWorkflow
+      sub_0_2__module_root_["(module root) (17)"]:::atlasWorkflow
       dir_0_src --> sub_0_2__module_root_
       sub_0_more["+2 more submodules (16)"]:::atlasMore
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
-    subgraph sg_dir_1_tests["tests (64)"]
+    subgraph sg_dir_1_tests["tests (66)"]
       direction TB
-      dir_1_tests["tests (64)"]:::atlasCategory
-      sub_1_0__module_root_["(module root) (57)"]:::atlasWorkflow
+      dir_1_tests["tests (66)"]:::atlasCategory
+      sub_1_0__module_root_["(module root) (59)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0__module_root_
       sub_1_1_mcp_support["mcp_support (4)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_mcp_support
@@ -86,10 +86,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 245 across 5 module group(s):
+Showing top 60 representative components out of 250 across 5 module group(s):
 
-- **Module `src`** (164 components — module: 164)
-- **Module `tests`** (64 components — module: 64)
+- **Module `src`** (167 components — module: 167)
+- **Module `tests`** (66 components — module: 66)
 - **Module `examples`** (11 components — module: 11)
 - **Module `crates`** (5 components — module: 5)
 - **Module `compliance`** (1 components — module: 1)
@@ -157,17 +157,17 @@ Showing top 60 representative components out of 245 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.20/100)
-- **Technical Debt Score**: 39.80
-- **Estimated Remediation Effort**: 90.95h
+- **Overall Grade**: `D` (60.13/100)
+- **Technical Debt Score**: 39.87
+- **Estimated Remediation Effort**: 97.97h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 98.00 | 0.15 | dependencies=576, outdated=0, vulnerable=23, has_lockfile=True |
+| Dependency Health | `A` | 97.52 | 0.15 | dependencies=564, outdated=0, vulnerable=28, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=24, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=50, secrets=6, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=51, secrets=9, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -180,7 +180,7 @@ Showing top 60 representative components out of 245 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 576 | **Vulnerabilities**: 50 | **Secrets**: 6
+- **Dependencies Parsed**: 564 | **Vulnerabilities**: 51 | **Secrets**: 9
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -225,12 +225,15 @@ Showing top 60 representative components out of 245 across 5 module group(s):
 - **[MEDIUM] `RUSTSEC-2026-0386`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
+- **[CRITICAL] `ATRUSS-SEC-002`** at `src/mcp/capture/input_required.rs:335` (`"Use ghp_***REDACTED*** ?",`)
+- **[CRITICAL] `ATRUSS-SEC-003`** at `src/mcp/capture/input_required.rs:655` (`let key = "sk-p***REDACTED***";`)
+- **[CRITICAL] `ATRUSS-SEC-003`** at `src/mcp/capture/input_required.rs:685` (`let glued = format!("{}/sk-p***REDACTED***", "v".repeat(240));`)
 - **[CRITICAL] `ATRUSS-SEC-002`** at `src/mcp/capture/outgoing.rs:222` (`"last_error": "github said 401 for ghp_***REDACTED***",`)
-- **[CRITICAL] `ATRUSS-SEC-002`** at `src/mcp/privacy/secrets.rs:210` (`let text = "key ghp_***REDACTED*** and Zx9-Qw7_Lm3.Rt8+Yp2!Kd5 here";`)
-- **[CRITICAL] `ATRUSS-SEC-002`** at `src/mcp/privacy/secrets.rs:221` (`"github said 401 for ghp_***REDACTED***",`)
-- **[CRITICAL] `ATRUSS-SEC-001`** at `src/mcp/privacy/secrets.rs:225` (`("key AKIA***REDACTED***", "key [redacted]"),`)
-- **[CRITICAL] `ATRUSS-SEC-003`** at `src/mcp/privacy/secrets.rs:238` (`("key=sk-a***REDACTED***", "[redacted]"),`)
-- **[CRITICAL] `ATRUSS-SEC-002`** at `src/mcp/privacy/secrets.rs:257` (`r#"{"message":""ghp_***REDACTED***"}"#,`)
+- **[CRITICAL] `ATRUSS-SEC-002`** at `src/mcp/privacy/secrets.rs:218` (`let text = "key ghp_***REDACTED*** and Zx9-Qw7_Lm3.Rt8+Yp2!Kd5 here";`)
+- **[CRITICAL] `ATRUSS-SEC-002`** at `src/mcp/privacy/secrets.rs:229` (`"github said 401 for ghp_***REDACTED***",`)
+- **[CRITICAL] `ATRUSS-SEC-001`** at `src/mcp/privacy/secrets.rs:233` (`("key AKIA***REDACTED***", "key [redacted]"),`)
+- **[CRITICAL] `ATRUSS-SEC-003`** at `src/mcp/privacy/secrets.rs:246` (`("key=sk-a***REDACTED***", "[redacted]"),`)
+- **[CRITICAL] `ATRUSS-SEC-002`** at `src/mcp/privacy/secrets.rs:265` (`r#"{"message":""ghp_***REDACTED***"}"#,`)
 
 ### Inventory Sample
 - `axum` `0.8` (cargo, `compliance/adapter/Cargo.toml`)
@@ -242,7 +245,7 @@ Showing top 60 representative components out of 245 across 5 module group(s):
 - `chrono` `0.4.19` (cargo, `Cargo.toml`)
 - `chrono` `0.4.35` (cargo, `crates/posthog-rs-ffi/Cargo.toml`)
 - `derive_builder` `0.20.2` (cargo, `Cargo.toml`)
-- `dirs` `5` (cargo, `Cargo.toml`)
+- `dirs` `7` (cargo, `Cargo.toml`)
 - `findshlibs` `0.10` (cargo, `Cargo.toml`)
 - `flate2` `1.0` (cargo, `Cargo.toml`)
 - `fs2` `0.4.3` (cargo, `Cargo.toml`)
@@ -253,8 +256,8 @@ Showing top 60 representative components out of 245 across 5 module group(s):
 - `opentelemetry` `0.33` (cargo, `Cargo.toml`)
 - `os_info` `3.14` (cargo, `Cargo.toml`)
 - `posthog` `*` (cargo, `compliance/adapter/Cargo.toml`)
-- `posthog` `1.17.0` (cargo, `crates/posthog-rs-ffi/Cargo.toml`)
-- `posthog` `1.17.0` (cargo, `crates/posthog-rs/Cargo.toml`)
+- `posthog` `1.20.2` (cargo, `crates/posthog-rs-ffi/Cargo.toml`)
+- `posthog` `1.20.2` (cargo, `crates/posthog-rs/Cargo.toml`)
 - `regex` `1.10` (cargo, `Cargo.toml`)
 - `reqwest` `0.13.2` (cargo, `Cargo.toml`)
 - `rmcp` `3.7` (cargo, `Cargo.toml`)
@@ -263,7 +266,7 @@ Showing top 60 representative components out of 245 across 5 module group(s):
 - `serde` `1.0.125` (cargo, `crates/posthog-rs-ffi/Cargo.toml`)
 - `serde_json` `1` (cargo, `compliance/adapter/Cargo.toml`)
 - `serde_json` `1.0.64` (cargo, `Cargo.toml`)
-- ... (+546 more dependencies)
+- ... (+534 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:61ebb538-81dc-469d-8835-154635300ac8",
+  "serialNumber": "urn:uuid:30f01fd4-c1d0-44c9-b3d8-7b9ede2f94f8",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/nextcloud/twofactor_totp@fe07dfa853c2ecbabbcd80f9b618aab14ec197ea",
+      "bom-ref": "pkg:github/nextcloud/twofactor_totp@974f388459076297663d8b703bbe14b20deb8a2e",
       "name": "nextcloud/twofactor_totp",
-      "version": "fe07dfa853c2ecbabbcd80f9b618aab14ec197ea"
+      "version": "974f388459076297663d8b703bbe14b20deb8a2e"
     }
   },
   "components": [
@@ -4828,6 +4828,35 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/%40mdi/js@7.4.47",
+      "name": "@mdi/js",
+      "version": "7.4.47",
+      "purl": "pkg:npm/%40mdi/js@7.4.47",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/%40napi-rs/wasm-runtime@0.2.10",
       "name": "@napi-rs/wasm-runtime",
       "version": "0.2.10",
@@ -5060,6 +5089,35 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/%40nextcloud/dialogs@8.0.0",
+      "name": "@nextcloud/dialogs",
+      "version": "8.0.0",
+      "purl": "pkg:npm/%40nextcloud/dialogs@8.0.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "AGPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json,package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/%40nextcloud/eslint-config@8.4.2",
       "name": "@nextcloud/eslint-config",
       "version": "8.4.2",
@@ -5209,7 +5267,7 @@
       "name": "@nextcloud/l10n",
       "version": "3.4.1",
       "purl": "pkg:npm/%40nextcloud/l10n@3.4.1",
-      "scope": "optional",
+      "scope": "required",
       "licenses": [
         {
           "license": {
@@ -5224,11 +5282,11 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "false"
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
-          "value": "package-lock.json"
+          "value": "package-lock.json,package.json"
         }
       ]
     },
@@ -5470,7 +5528,7 @@
       "name": "@nextcloud/vue",
       "version": "9.14.1",
       "purl": "pkg:npm/%40nextcloud/vue@9.14.1",
-      "scope": "optional",
+      "scope": "required",
       "licenses": [
         {
           "license": {
@@ -5485,11 +5543,11 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "false"
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
-          "value": "package-lock.json"
+          "value": "package-lock.json,package.json"
         }
       ]
     },
@@ -33565,7 +33623,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/nextcloud/twofactor_totp@fe07dfa853c2ecbabbcd80f9b618aab14ec197ea",
+      "ref": "pkg:github/nextcloud/twofactor_totp@974f388459076297663d8b703bbe14b20deb8a2e",
       "dependsOn": [
         "pkg:composer/christian-riesen/base32@1.6.1",
         "pkg:composer/rullzer/easytotp@0.1.4",
@@ -33574,12 +33632,15 @@
         "pkg:npm/%40nextcloud/axios@2.6.0",
         "pkg:npm/%40nextcloud/babel-config@1.3.0",
         "pkg:npm/%40nextcloud/browserslist-config@3.1.2",
+        "pkg:npm/%40nextcloud/dialogs@8.0.0",
         "pkg:npm/%40nextcloud/eslint-config@8.4.2",
         "pkg:npm/%40nextcloud/initial-state@3.0.0",
+        "pkg:npm/%40nextcloud/l10n@3.4.1",
         "pkg:npm/%40nextcloud/logger@3.0.3",
         "pkg:npm/%40nextcloud/password-confirmation@6.2.1",
         "pkg:npm/%40nextcloud/router@3.2.0",
         "pkg:npm/%40nextcloud/stylelint-config@3.2.2",
+        "pkg:npm/%40nextcloud/vue@9.14.1",
         "pkg:npm/%40nextcloud/webpack-vue-config@7.1.0",
         "pkg:npm/%40playwright/test@1.65.1",
         "pkg:npm/%40vitejs/plugin-vue@6.0.11",
@@ -34274,6 +34335,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/%40mdi/js@7.4.47",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/%40napi-rs/wasm-runtime@0.2.10",
       "dependsOn": []
     },
@@ -34303,6 +34368,10 @@
     },
     {
       "ref": "pkg:npm/%40nextcloud/capabilities@1.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40nextcloud/dialogs@8.0.0",
       "dependsOn": []
     },
     {

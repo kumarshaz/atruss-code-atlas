@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:6cc9c82b-167b-4b0a-a035-0530312c428c",
+  "serialNumber": "urn:uuid:521a925d-bb28-41da-9bc1-c389b76b970b",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/zulip/zulip@f59fabadc7e916d5095e98b83f13a37a7aaf2adc",
+      "bom-ref": "pkg:github/zulip/zulip@15c6f9ae3e2fc900b9dafaa03ff5e1010b4952f7",
       "name": "zulip/zulip",
-      "version": "f59fabadc7e916d5095e98b83f13a37a7aaf2adc"
+      "version": "15c6f9ae3e2fc900b9dafaa03ff5e1010b4952f7"
     }
   },
   "components": [
@@ -8171,6 +8171,71 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:pypi/meteorjson",
+      "name": "meteorjson",
+      "purl": "pkg:pypi/meteorjson",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/meteorjson-orjson@0.1.0",
+      "name": "meteorjson-orjson",
+      "version": "0.1.0",
+      "purl": "pkg:pypi/meteorjson-orjson@0.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/meteorjson@3.13.0",
+      "name": "meteorjson",
+      "version": "3.13.0",
+      "purl": "pkg:pypi/meteorjson@3.13.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:pypi/more-itertools@11.1.0",
       "name": "more-itertools",
       "version": "11.1.0",
@@ -8770,49 +8835,6 @@
         {
           "name": "atruss:is_direct",
           "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "uv.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/orjson",
-      "name": "orjson",
-      "purl": "pkg:pypi/orjson",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pyproject.toml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/orjson@3.13.0",
-      "name": "orjson",
-      "version": "3.13.0",
-      "purl": "pkg:pypi/orjson@3.13.0",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
@@ -14315,7 +14337,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/zulip/zulip@f59fabadc7e916d5095e98b83f13a37a7aaf2adc",
+      "ref": "pkg:github/zulip/zulip@15c6f9ae3e2fc900b9dafaa03ff5e1010b4952f7",
       "dependsOn": [
         "pkg:npm/%40apidevtools/swagger-parser@13.1.0",
         "pkg:npm/%40astrojs/check@0.9.3",
@@ -14611,6 +14633,8 @@
         "pkg:pypi/markdown@3.11.0",
         "pkg:pypi/markdownify",
         "pkg:pypi/markdownify@1.2.3",
+        "pkg:pypi/meteorjson",
+        "pkg:pypi/meteorjson@3.13.0",
         "pkg:pypi/more-itertools@11.1.0",
         "pkg:pypi/more-itertools@11.2.0",
         "pkg:pypi/moto@5.2.3",
@@ -14632,8 +14656,6 @@
         "pkg:pypi/openai",
         "pkg:pypi/openai@3.35.1",
         "pkg:pypi/openapi-core@0.23.1",
-        "pkg:pypi/orjson",
-        "pkg:pypi/orjson@3.13.0",
         "pkg:pypi/pika",
         "pkg:pypi/pika@1.4.4",
         "pkg:pypi/platformdirs@4.12.4",
@@ -16293,6 +16315,18 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pypi/meteorjson",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/meteorjson-orjson@0.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/meteorjson@3.13.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pypi/more-itertools@11.1.0",
       "dependsOn": []
     },
@@ -16402,14 +16436,6 @@
     },
     {
       "ref": "pkg:pypi/opentelemetry-api@1.45.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pypi/orjson",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pypi/orjson@3.13.0",
       "dependsOn": []
     },
     {
@@ -17835,6 +17861,33 @@
       ]
     },
     {
+      "id": "GHSA-2f9m-qhxg-w5v5",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2f9m-qhxg-w5v5"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-2f9x-5v75-3qv4",
       "source": {
         "name": "OSV",
@@ -18146,6 +18199,66 @@
         {
           "name": "atruss:manifest_file",
           "value": "package.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2q44-jvmf-fqjp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2q44-jvmf-fqjp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2q44-jvmf-fqjp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2q44-jvmf-fqjp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@5.2.18",
+          "versions": [
+            {
+              "version": "5.2.18",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -21441,6 +21554,66 @@
       ]
     },
     {
+      "id": "GHSA-6v66-qxmf-99r3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6v66-qxmf-99r3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6v66-qxmf-99r3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6v66-qxmf-99r3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@5.2.18",
+          "versions": [
+            {
+              "version": "5.2.18",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-6vqw-3v5j-54x4",
       "source": {
         "name": "OSV",
@@ -22496,6 +22669,66 @@
         {
           "name": "atruss:manifest_file",
           "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-863v-qwvv-xg3r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-863v-qwvv-xg3r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-863v-qwvv-xg3r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-863v-qwvv-xg3r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@5.2.18",
+          "versions": [
+            {
+              "version": "5.2.18",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -24192,6 +24425,66 @@
       ]
     },
     {
+      "id": "GHSA-c7wh-8726-4mmj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c7wh-8726-4mmj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c7wh-8726-4mmj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c7wh-8726-4mmj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@5.2.18",
+          "versions": [
+            {
+              "version": "5.2.18",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-c8c8-9472-w52h",
       "source": {
         "name": "OSV",
@@ -24269,6 +24562,66 @@
         {
           "name": "atruss:manifest_file",
           "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cc89-hg86-h2hx",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-cc89-hg86-h2hx"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-cc89-hg86-h2hx",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-cc89-hg86-h2hx"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@5.2.18",
+          "versions": [
+            {
+              "version": "5.2.18",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -25401,6 +25754,66 @@
       ]
     },
     {
+      "id": "GHSA-fh3p-824r-m74q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fh3p-824r-m74q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fh3p-824r-m74q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fh3p-824r-m74q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@5.2.18",
+          "versions": [
+            {
+              "version": "5.2.18",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-fh55-r93g-j68g",
       "source": {
         "name": "OSV",
@@ -26298,6 +26711,66 @@
       ]
     },
     {
+      "id": "GHSA-gmp6-3w93-2w6x",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gmp6-3w93-2w6x"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gmp6-3w93-2w6x",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-gmp6-3w93-2w6x"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@5.2.18",
+          "versions": [
+            {
+              "version": "5.2.18",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-gqj6-5294-r46r",
       "source": {
         "name": "OSV",
@@ -27183,6 +27656,66 @@
       ]
     },
     {
+      "id": "GHSA-hp5x-9rj6-742r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hp5x-9rj6-742r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hp5x-9rj6-742r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hp5x-9rj6-742r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@5.2.18",
+          "versions": [
+            {
+              "version": "5.2.18",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
+        }
+      ]
+    },
+    {
       "id": "GHSA-hpj7-wq8m-9hgp",
       "source": {
         "name": "OSV",
@@ -27293,33 +27826,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "package.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-hx9q-6w63-j58v",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-hx9q-6w63-j58v"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:pypi/orjson"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pyproject.toml"
         }
       ]
     },
@@ -29931,33 +30437,6 @@
       ]
     },
     {
-      "id": "GHSA-pwr2-4v36-6qpr",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-pwr2-4v36-6qpr"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:pypi/orjson"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pyproject.toml"
-        }
-      ]
-    },
-    {
       "id": "GHSA-pxh4-856f-4h89",
       "source": {
         "name": "OSV",
@@ -30116,6 +30595,66 @@
         {
           "name": "atruss:manifest_file",
           "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q4vj-h54x-h77f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q4vj-h54x-h77f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q4vj-h54x-h77f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q4vj-h54x-h77f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@5.2.18",
+          "versions": [
+            {
+              "version": "5.2.18",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "uv.lock"
         }
       ]
     },
@@ -38154,33 +38693,6 @@
       ]
     },
     {
-      "id": "PYSEC-2024-40",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/PYSEC-2024-40"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:pypi/orjson"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pyproject.toml"
-        }
-      ]
-    },
-    {
       "id": "PYSEC-2024-47",
       "source": {
         "name": "OSV",
@@ -38896,33 +39408,6 @@
       "affects": [
         {
           "ref": "pkg:pypi/uwsgi"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_RUNTIME"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pyproject.toml"
-        }
-      ]
-    },
-    {
-      "id": "PYSEC-2026-107",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/PYSEC-2026-107"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:pypi/orjson"
         }
       ],
       "properties": [

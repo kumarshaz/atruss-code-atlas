@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/wrappers
 # Repository Architecture Analysis: supabase/wrappers
 
 ## Metadata
-- **SHA**: `62603c16c6fc7d07799c381df2cd25b1a16d9310`
+- **SHA**: `e42239a8ddfd6b195e40fe9497f2b440a477aeef`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 11.25
 - **avg_cyclomatic_complexity**: 6.5
-- **component_count**: 144
+- **component_count**: 146
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.03
 - **file_complexities**: 2 entry(ies)
-- **files_analyzed**: 143
+- **files_analyzed**: 145
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Rust Cargo
 - **import_edges**: 14 entry(ies)
-- **loc**: 60500
+- **loc**: 63032
 - **max_cognitive_complexity**: 22
 - **max_cyclomatic_complexity**: 13
-- **sloc**: 49001
+- **sloc**: 50835
 - **test_file_count**: 21
 
 # Architecture: supabase/wrappers
 
 ## Context
 - **Repository**: `supabase/wrappers`
-- **SHA**: `62603c16c6fc7d07799c381df2cd25b1a16d9310`
+- **SHA**: `e42239a8ddfd6b195e40fe9497f2b440a477aeef`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/wrappers (144 components)"]):::atlasRoot
-    subgraph sg_dir_0_wrappers["wrappers (95)"]
+    repo_root(["supabase/wrappers (146 components)"]):::atlasRoot
+    subgraph sg_dir_0_wrappers["wrappers (96)"]
       direction TB
-      dir_0_wrappers["wrappers (95)"]:::atlasCategory
-      sub_0_0_src["src (87)"]:::atlasWorkflow
+      dir_0_wrappers["wrappers (96)"]:::atlasCategory
+      sub_0_0_src["src (88)"]:::atlasWorkflow
       dir_0_wrappers --> sub_0_0_src
       sub_0_1_dockerfiles["dockerfiles (4)"]:::atlasWorkflow
       dir_0_wrappers --> sub_0_1_dockerfiles
@@ -76,7 +76,7 @@ graph TD;
       dir_1_wasm_wrappers --> sub_1_more
     end
     repo_root --> dir_1_wasm_wrappers
-    dir_2_supabase_wrappers["supabase-wrappers (14)"]:::atlasCategory
+    dir_2_supabase_wrappers["supabase-wrappers (15)"]:::atlasCategory
     repo_root --> dir_2_supabase_wrappers
     dir_3_supabase_wrappers_macros["supabase-wrappers-macros (1)"]:::atlasCategory
     repo_root --> dir_3_supabase_wrappers_macros
@@ -84,11 +84,11 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 144 across 4 module group(s):
+Showing top 60 representative components out of 146 across 4 module group(s):
 
-- **Module `wrappers`** (95 components — module: 92, API_ROUTE: 3)
+- **Module `wrappers`** (96 components — module: 93, API_ROUTE: 3)
 - **Module `wasm-wrappers`** (34 components — module: 34)
-- **Module `supabase-wrappers`** (14 components — module: 14)
+- **Module `supabase-wrappers`** (15 components — module: 15)
 - **Module `supabase-wrappers-macros`** (1 components — module: 1)
 
 - **airtable_fdw** (`wrappers/src/fdw/airtable_fdw/airtable_fdw.rs`): module
@@ -154,17 +154,17 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (53.73/100)
-- **Technical Debt Score**: 46.27
-- **Estimated Remediation Effort**: 322.57h
+- **Overall Grade**: `F` (53.64/100)
+- **Technical Debt Score**: 46.36
+- **Estimated Remediation Effort**: 283.60h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `B` | 85.95 | 0.20 | avg_cc=6.50, max_cc=13, duplication=0.03%, dead_code=0 |
-| Dependency Health | `A` | 95.38 | 0.15 | dependencies=1126, outdated=0, vulnerable=104, has_lockfile=True |
+| Dependency Health | `A` | 94.78 | 0.15 | dependencies=1130, outdated=0, vulnerable=118, has_lockfile=True |
 | Maintainability | `C` | 78.25 | 0.15 | avg_cognitive=11.25, max_cognitive=22, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=272, secrets=6, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=233, secrets=6, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -191,14 +191,12 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1126 | **Vulnerabilities**: 272 | **Secrets**: 6
+- **Dependencies Parsed**: 1130 | **Vulnerabilities**: 233 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2326-pfpj-vx3h`** `lexical-core` `0.7.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2f9f-gq7v-9h6m`** `thrift` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `0.23.37` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `0.23.37` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-33c7-2mpw-hg34`** `uvicorn` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-33c7-2mpw-hg34`** `uvicorn` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3p6w-gv5g-xjw9`** `mongodb` `3.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -210,21 +208,16 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 - **[MEDIUM] `GHSA-6w6g-hm98-mhgm`** `hickory-resolver` `0.26.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7gcf-g7xr-8hxj`** `serde_with` `3.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-82j2-j2ch-gfr8`** `rustls-webpki` `0.101.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-82j2-j2ch-gfr8`** `rustls-webpki` `0.103.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-897f-g5gm-fmxm`** `wasmtime` `36.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-897f-g5gm-fmxm`** `wasmtime` `36.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-8c75-8mhr-p7r9`** `openssl` `0.10.74` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8ffr-xgwf-xj56`** `aws-smithy-json` `0.61.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8h2j-cgx8-6xv7`** `fastapi` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8h2j-cgx8-6xv7`** `fastapi` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8hxf-qr8p-62x4`** `zip` `6.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-965h-392x-2mh5`** `rustls-webpki` `0.101.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-965h-392x-2mh5`** `rustls-webpki` `0.103.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9hj8-73fh-9963`** `zip` `6.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c38w-74pg-36hr`** `rsa` `0.9.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.21.12` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.23.37` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c8m5-c952-6cm4`** `rustls` `0.23.37` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cq8v-f236-94qc`** `rand` `0.7.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cq8v-f236-94qc`** `rand` `0.8.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cq8v-f236-94qc`** `rand` `0.9.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -234,14 +227,21 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 - **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-dynamodb` `1.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-s3` `1.109.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-s3` `1.86.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g59m-gf8j-gjf5`** `aws-sdk-sts` `1.89.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g98v-hv3f-hcfr`** `atty` `0.2.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h2v8-394m-p7vv`** `rustls` `0.21.12` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m5pq-gvj9-9vr8`** `regex` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m665-v7pm-7grj`** `zip` `6.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mghf-wjfp-p5xm`** `wasmtime` `36.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-mghf-wjfp-p5xm`** `wasmtime` `36.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/catalog/bigquery.md:50` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/catalog/snowflake.md:56` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `wrappers/dockerfiles/firebase/baseline-data/auth_export/accounts.json:1` (`...e":"Luck","photoUrl":"","passwordHash":"fake***REDACTED***","salt":"fakeSaltL62cBYW58puy9DarO9TO",...`)
 - **[HIGH] `ATRUSS-SEC-005`** at `wrappers/dockerfiles/firebase/baseline-data/auth_export/accounts.json:1` (`...e":"Yoda","photoUrl":"","passwordHash":"fake***REDACTED***","salt":"fakeSaltNZhRYxXIjWaiXB75SD8z",...`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `wrappers/src/fdw/bigquery_fdw/bigquery_fdw.rs:665` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `wrappers/src/fdw/wasm_fdw/tests.rs:30` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `wrappers/src/fdw/bigquery_fdw/bigquery_fdw.rs:699` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `wrappers/src/fdw/wasm_fdw/tests.rs:32` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
 - `fastapi` `*` (PyPI, `wrappers/dockerfiles/logflare/requirements.txt`)
@@ -274,7 +274,7 @@ Showing top 60 representative components out of 144 across 4 module group(s):
 - `chrono` `0.4.38` (cargo, `wasm-wrappers/fdw/notion_fdw/Cargo.toml`)
 - `chrono` `0.4.38` (cargo, `wasm-wrappers/fdw/paddle_fdw/Cargo.toml`)
 - `chrono` `0.4.38` (cargo, `wasm-wrappers/fdw/shopify_fdw/Cargo.toml`)
-- ... (+1096 more dependencies)
+- ... (+1100 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

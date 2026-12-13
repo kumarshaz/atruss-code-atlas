@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/sm-action
 # Repository Architecture Analysis: bitwarden/sm-action
 
 ## Metadata
-- **SHA**: `5026bec09eec497aeda6b1c23dbe3e37055791cb`
+- **SHA**: `b7f7d3dbd23dcdb983969dc724f07c392c337ce2`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for bitwarden/sm-action
 
 ## Context
 - **Repository**: `bitwarden/sm-action`
-- **SHA**: `5026bec09eec497aeda6b1c23dbe3e37055791cb`
+- **SHA**: `b7f7d3dbd23dcdb983969dc724f07c392c337ce2`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -60,22 +60,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (73.83/100)
-- **Technical Debt Score**: 26.17
-- **Estimated Remediation Effort**: 49.54h
+- **Overall Grade**: `C` (73.85/100)
+- **Technical Debt Score**: 26.15
+- **Estimated Remediation Effort**: 50.54h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 97.86 | 0.15 | dependencies=374, outdated=0, vulnerable=16, has_lockfile=True |
+| Dependency Health | `A` | 97.99 | 0.15 | dependencies=374, outdated=0, vulnerable=15, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=3, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=28, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=29, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 374 | **Vulnerabilities**: 28 | **Secrets**: 0
+- **Dependencies Parsed**: 374 | **Vulnerabilities**: 29 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2mjx-qc3c-rqvc`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -84,8 +84,6 @@ graph TD;
 - **[MEDIUM] `GHSA-h2v8-394m-p7vv`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w44r-93j7-qv28`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2023-0071`** `rsa` `0.10.0-rc.18` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `RUSTSEC-2026-0190`** `anyhow` `1.0.102` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `RUSTSEC-2026-0190`** `anyhow` `1.0.102` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0285`** `rustls` `0.23.43` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0338`** `quinn-proto` `0.11.17` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0340`** `quinn-proto` `0.11.17` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -106,9 +104,12 @@ graph TD;
 - **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.45` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0592`** `url` `2.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0620`** `curve25519-dalek` `5.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0649`** `serde_json` `1.0.151` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0650`** `serde_json` `1.0.151` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0659`** `serde_json` `1.0.151` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
-- `anyhow` `1.0.102` (cargo, `Cargo.toml`)
+- `anyhow` `1.0.105` (cargo, `Cargo.toml`)
 - `bitwarden` `2.1.0` (cargo, `Cargo.toml`)
 - `tokio` `1.50.0` (cargo, `Cargo.toml`)
 - `uuid` `1.24.1` (cargo, `Cargo.toml`)
@@ -117,7 +118,7 @@ graph TD;
 - `aho-corasick` `1.1.5` (cargo, `Cargo.lock`)
 - `android_system_properties` `0.1.6` (cargo, `Cargo.lock`)
 - `anstyle` `1.0.14` (cargo, `Cargo.lock`)
-- `anyhow` `1.0.102` (cargo, `Cargo.lock`)
+- `anyhow` `1.0.105` (cargo, `Cargo.lock`)
 - `argon2` `0.6.0-rc.8` (cargo, `Cargo.lock`)
 - `async-trait` `0.1.92` (cargo, `Cargo.lock`)
 - `atomic-waker` `1.1.2` (cargo, `Cargo.lock`)
@@ -150,21 +151,21 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_d5e69d37_dfe0_42e6_921f_edc92b237cfe["d5e69d37-dfe0-42e6-921f-edc92b237cfe"]:::atlasCategory
+        mod_6f6154a9_04e3_44f8_b1cf_bad983e7e3f2["6f6154a9-04e3-44f8-b1cf-bad983e7e3f2"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_test_yml_build["build-test.yml#build"]:::atlasJob
         job_lint_yml_lint["lint.yml#lint"]:::atlasJob
         job_version_bump_yml_bump_version["version-bump.yml#bump_version"]:::atlasJob
     end
-    mod_d5e69d37_dfe0_42e6_921f_edc92b237cfe -->|BUILT_BY| job_build_test_yml_build
-    mod_d5e69d37_dfe0_42e6_921f_edc92b237cfe -->|BUILT_BY| job_lint_yml_lint
-    mod_d5e69d37_dfe0_42e6_921f_edc92b237cfe -->|BUILT_BY| job_version_bump_yml_bump_version
+    mod_6f6154a9_04e3_44f8_b1cf_bad983e7e3f2 -->|BUILT_BY| job_build_test_yml_build
+    mod_6f6154a9_04e3_44f8_b1cf_bad983e7e3f2 -->|BUILT_BY| job_lint_yml_lint
+    mod_6f6154a9_04e3_44f8_b1cf_bad983e7e3f2 -->|BUILT_BY| job_version_bump_yml_bump_version
 ```
 
-- `d5e69d37-dfe0-42e6-921f-edc92b237cfe` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
-- `d5e69d37-dfe0-42e6-921f-edc92b237cfe` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `d5e69d37-dfe0-42e6-921f-edc92b237cfe` (code_module) --[BUILT_BY]--> `version-bump.yml#bump_version` (ci_job)
+- `6f6154a9-04e3-44f8-b1cf-bad983e7e3f2` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
+- `6f6154a9-04e3-44f8-b1cf-bad983e7e3f2` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `6f6154a9-04e3-44f8-b1cf-bad983e7e3f2` (code_module) --[BUILT_BY]--> `version-bump.yml#bump_version` (ci_job)
 
 
 ## CI/CD Pipeline Topology

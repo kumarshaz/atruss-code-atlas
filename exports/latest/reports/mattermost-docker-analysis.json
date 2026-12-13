@@ -1,6 +1,6 @@
 {
   "repository": "mattermost/docker",
-  "sha": "12bbeda5009e1d8381be294a88d1cb69dc624290",
+  "sha": "7ead5a1af03ee3641302386b85faf2c8580b4296",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 5,
@@ -36,7 +36,7 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v3"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Setup environment file",
@@ -62,7 +62,7 @@
           "needs": "validate-compose-files",
           "steps": [
             {
-              "uses": "actions/checkout@v3"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Create required directories",
@@ -211,14 +211,11 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v3"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Run ShellCheck",
-              "uses": "ludeeus/action-shellcheck@master",
-              "with": {
-                "scandir": "./scripts"
-              }
+              "run": "shellcheck --version\nfind ./scripts -type f -name '*.sh' -print0 | xargs -0 shellcheck\n"
             }
           ]
         }
@@ -240,22 +237,10 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'shellcheck' step 2 uses unpinned action 'ludeeus/action-shellcheck@master'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'shellcheck' step 2 uses unpinned action 'ludeeus/action-shellcheck@master'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/shellcheck.yml",
-          "start_line": 16,
-          "end_line": 16,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -330,10 +315,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 84.55,
+    "overall_score": 86.95,
     "overall_grade": "B",
-    "technical_debt_score": 15.45,
-    "remediation_hours": 10.86,
+    "technical_debt_score": 13.05,
+    "remediation_hours": 8.76,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -344,10 +329,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 64.0,
-        "grade": "D",
+        "score": 76.0,
+        "grade": "C",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=3"
+        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -385,28 +370,28 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "f3d6344d-232c-4668-8307-b05fa4130f5d",
+      "source": "525fce75-0b5b-4475-817f-42f92f28a9b9",
       "source_type": "code_module",
       "target": "shellcheck.yml#shellcheck",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "f3d6344d-232c-4668-8307-b05fa4130f5d",
+      "source": "525fce75-0b5b-4475-817f-42f92f28a9b9",
       "source_type": "code_module",
       "target": "docker-compose.nginx.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "f3d6344d-232c-4668-8307-b05fa4130f5d",
+      "source": "525fce75-0b5b-4475-817f-42f92f28a9b9",
       "source_type": "code_module",
       "target": "docker-compose.without-nginx.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "f3d6344d-232c-4668-8307-b05fa4130f5d",
+      "source": "525fce75-0b5b-4475-817f-42f92f28a9b9",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

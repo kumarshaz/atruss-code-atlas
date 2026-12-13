@@ -1,18 +1,18 @@
 {
   "repository": "nextcloud/unsplash",
-  "sha": "63e6a60f0305e66c2e1f7d0d0ffc025bc55ce8ca",
+  "sha": "86dfb48d99e1b9961fa6d90d238f770442b62f83",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 67,
-    "loc": 1903,
-    "sloc": 1754,
+    "loc": 1938,
+    "sloc": 1789,
     "component_count": 1,
     "avg_cyclomatic_complexity": 1.33,
     "max_cyclomatic_complexity": 8,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.67,
     "max_cognitive_complexity": 21,
-    "duplication_pct": 84.85,
+    "duplication_pct": 85.14,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -54,6 +54,12 @@
       },
       {
         "file": "l10n/ar.js",
+        "loc": 37,
+        "cyclomatic": 1,
+        "cognitive": 0
+      },
+      {
+        "file": "l10n/ca.js",
         "loc": 37,
         "cyclomatic": 1,
         "cognitive": 0
@@ -143,6 +149,12 @@
         "cognitive": 0
       },
       {
+        "file": "l10n/nl.js",
+        "loc": 37,
+        "cyclomatic": 1,
+        "cognitive": 0
+      },
+      {
         "file": "l10n/pl.js",
         "loc": 37,
         "cyclomatic": 1,
@@ -150,18 +162,6 @@
       },
       {
         "file": "l10n/pt_BR.js",
-        "loc": 37,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "l10n/ro.js",
-        "loc": 37,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "l10n/ru.js",
         "loc": 37,
         "cyclomatic": 1,
         "cognitive": 0
@@ -784,21 +784,21 @@
     "overall_score": 59.58,
     "overall_grade": "F",
     "technical_debt_score": 40.42,
-    "remediation_hours": 97.08,
+    "remediation_hours": 99.13,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 75.0,
         "grade": "C",
         "weight": 0.2,
-        "details": "avg_cc=1.33, max_cc=8, duplication=84.85%, dead_code=0"
+        "details": "avg_cc=1.33, max_cc=8, duplication=85.14%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=59, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=61, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2046,12 +2046,14 @@
         "GHSA-66ff-xgx4-vchm",
         "GHSA-685m-2w69-288q",
         "GHSA-75px-5xx7-5xc7",
+        "GHSA-85hq-9rm8-3w8q",
         "GHSA-f38q-mgvj-vph7",
         "GHSA-fx83-v9x8-x52w",
         "GHSA-j3f2-48v5-ccww",
         "GHSA-jggg-4jg4-v7c6",
         "GHSA-jvwf-75h9-cwgg",
         "GHSA-q6x5-8v7m-xcrf",
+        "GHSA-vr58-973w-rrxh",
         "GHSA-wcpc-wj8m-hjx6"
       ]
     },
@@ -3087,6 +3089,19 @@
       "line": 1072
     },
     {
+      "id": "GHSA-85hq-9rm8-3w8q",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.5.5",
+      "installed_version": "7.5.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1072
+    },
+    {
       "id": "GHSA-f38q-mgvj-vph7",
       "package": "protobufjs",
       "purl": "pkg:npm/protobufjs@7.5.5",
@@ -3165,6 +3180,19 @@
       "line": 1072
     },
     {
+      "id": "GHSA-vr58-973w-rrxh",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.5.5",
+      "installed_version": "7.5.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 1072
+    },
+    {
       "id": "GHSA-wcpc-wj8m-hjx6",
       "package": "protobufjs",
       "purl": "pkg:npm/protobufjs@7.5.5",
@@ -3197,7 +3225,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (84.85) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (85.14) exceeds policy threshold (15.0).",
       "source_component": "js/settings.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -3209,28 +3237,28 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "4a096b3a-0c68-4c6c-ae14-120f8b2eeca7",
+      "source": "0d8bd567-9746-4c11-831f-90cc7c83aa07",
       "source_type": "code_module",
       "target": "playwright.yml#get-branches",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "4a096b3a-0c68-4c6c-ae14-120f8b2eeca7",
+      "source": "0d8bd567-9746-4c11-831f-90cc7c83aa07",
       "source_type": "code_module",
       "target": "playwright.yml#test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "4a096b3a-0c68-4c6c-ae14-120f8b2eeca7",
+      "source": "0d8bd567-9746-4c11-831f-90cc7c83aa07",
       "source_type": "code_module",
       "target": "appstore-build-publish.yml#build_and_publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "4a096b3a-0c68-4c6c-ae14-120f8b2eeca7",
+      "source": "0d8bd567-9746-4c11-831f-90cc7c83aa07",
       "source_type": "code_module",
       "target": "release-relay.yml#notify",
       "target_type": "ci_job",

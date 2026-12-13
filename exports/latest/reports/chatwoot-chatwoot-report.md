@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for chatwoot/chatwoot
 # Repository Architecture Analysis: chatwoot/chatwoot
 
 ## Metadata
-- **SHA**: `c9204f1e8481c1b4268f26751048e1e8c897b675`
+- **SHA**: `f2f360b04947dfc5005644cadec5d7f674633f52`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for chatwoot/chatwoot
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.18
 - **file_complexities**: 14 entry(ies)
-- **files_analyzed**: 3275
+- **files_analyzed**: 3343
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Ruby on Rails
 - **import_edges**: 81 entry(ies)
-- **loc**: 301900
+- **loc**: 307528
 - **max_cognitive_complexity**: 10
 - **max_cyclomatic_complexity**: 11
-- **sloc**: 237292
-- **test_file_count**: 618
+- **sloc**: 241820
+- **test_file_count**: 630
 
 # Architecture: chatwoot/chatwoot
 
 ## Context
 - **Repository**: `chatwoot/chatwoot`
-- **SHA**: `c9204f1e8481c1b4268f26751048e1e8c897b675`
+- **SHA**: `f2f360b04947dfc5005644cadec5d7f674633f52`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby on Rails
 
@@ -147,7 +147,7 @@ Showing top 60 representative components out of 253 across 3 module group(s):
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 99.73 | 0.20 | avg_cc=1.23, max_cc=11, duplication=0.18%, dead_code=0 |
-| Dependency Health | `A` | 96.99 | 0.15 | dependencies=1560, outdated=0, vulnerable=94, has_lockfile=True |
+| Dependency Health | `A` | 96.97 | 0.15 | dependencies=1552, outdated=0, vulnerable=94, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.23, max_cognitive=10, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=29, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=235, secrets=0, pipeline_security_findings=39 |
@@ -155,7 +155,7 @@ Showing top 60 representative components out of 253 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1560 | **Vulnerabilities**: 235 | **Secrets**: 0
+- **Dependencies Parsed**: 1552 | **Vulnerabilities**: 235 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `3.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -205,7 +205,7 @@ Showing top 60 representative components out of 253 across 3 module group(s):
 - `acts-as-taggable-on` `*` (gem, `Gemfile`)
 - `administrate` `1.0.0` (gem, `Gemfile`)
 - `administrate-field-active_storage` `1.0.6` (gem, `Gemfile`)
-- `ai-agents` `0.14.0` (gem, `Gemfile`)
+- `ai-agents` `0.15.0` (gem, `Gemfile`)
 - `annotaterb` `*` (gem, `Gemfile`)
 - `apnotic` `1.8` (gem, `Gemfile`)
 - `attr_extras` `*` (gem, `Gemfile`)
@@ -230,7 +230,7 @@ Showing top 60 representative components out of 253 across 3 module group(s):
 - `debug` `1.8` (gem, `Gemfile`)
 - `devise` `4.9.4` (gem, `Gemfile`)
 - `devise-secure_password` `2.2.1` (gem, `Gemfile`)
-- ... (+1530 more dependencies)
+- ... (+1522 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -243,7 +243,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_77747cf6_be74_4880_ace1_ab37c8b93b42["77747cf6-be74-4880-ace1-ab37c8b93b42"]:::atlasCategory
+        mod_9f12a95e_a326_4859_a9c5_769b1cc86028["9f12a95e-a326-4859-a9c5-769b1cc86028"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -269,12 +269,12 @@ flowchart LR
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile_base
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_docker_compose_base_yml
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_docker_compose_yml
-    mod_77747cf6_be74_4880_ace1_ab37c8b93b42 -->|BUILT_BY| job_publish_ee_docker_yml_build
-    mod_77747cf6_be74_4880_ace1_ab37c8b93b42 -->|BUILT_BY| job_publish_foss_docker_yml_build
-    mod_77747cf6_be74_4880_ace1_ab37c8b93b42 -->|BUILT_BY| job_test_docker_build_yml_test_build
-    mod_77747cf6_be74_4880_ace1_ab37c8b93b42 -->|PACKAGED_BY| art_docker_compose_production_yaml
-    mod_77747cf6_be74_4880_ace1_ab37c8b93b42 -->|PACKAGED_BY| art_docker_compose_test_yaml
-    mod_77747cf6_be74_4880_ace1_ab37c8b93b42 -->|PACKAGED_BY| art_docker_compose_yaml
+    mod_9f12a95e_a326_4859_a9c5_769b1cc86028 -->|BUILT_BY| job_publish_ee_docker_yml_build
+    mod_9f12a95e_a326_4859_a9c5_769b1cc86028 -->|BUILT_BY| job_publish_foss_docker_yml_build
+    mod_9f12a95e_a326_4859_a9c5_769b1cc86028 -->|BUILT_BY| job_test_docker_build_yml_test_build
+    mod_9f12a95e_a326_4859_a9c5_769b1cc86028 -->|PACKAGED_BY| art_docker_compose_production_yaml
+    mod_9f12a95e_a326_4859_a9c5_769b1cc86028 -->|PACKAGED_BY| art_docker_compose_test_yaml
+    mod_9f12a95e_a326_4859_a9c5_769b1cc86028 -->|PACKAGED_BY| art_docker_compose_yaml
     mod_docker -->|BUILT_BY| job_publish_ee_docker_yml_build
     mod_docker -->|BUILT_BY| job_publish_ee_docker_yml_merge
     mod_docker -->|BUILT_BY| job_publish_foss_docker_yml_build
@@ -301,12 +301,12 @@ flowchart LR
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile.base` (container)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/docker-compose.base.yml` (container)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/docker-compose.yml` (container)
-- `77747cf6-be74-4880-ace1-ab37c8b93b42` (code_module) --[BUILT_BY]--> `publish_ee_docker.yml#build` (ci_job)
-- `77747cf6-be74-4880-ace1-ab37c8b93b42` (code_module) --[BUILT_BY]--> `publish_foss_docker.yml#build` (ci_job)
-- `77747cf6-be74-4880-ace1-ab37c8b93b42` (code_module) --[BUILT_BY]--> `test_docker_build.yml#test-build` (ci_job)
-- `77747cf6-be74-4880-ace1-ab37c8b93b42` (code_module) --[PACKAGED_BY]--> `docker-compose.production.yaml` (container)
-- `77747cf6-be74-4880-ace1-ab37c8b93b42` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yaml` (container)
-- `77747cf6-be74-4880-ace1-ab37c8b93b42` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
+- `9f12a95e-a326-4859-a9c5-769b1cc86028` (code_module) --[BUILT_BY]--> `publish_ee_docker.yml#build` (ci_job)
+- `9f12a95e-a326-4859-a9c5-769b1cc86028` (code_module) --[BUILT_BY]--> `publish_foss_docker.yml#build` (ci_job)
+- `9f12a95e-a326-4859-a9c5-769b1cc86028` (code_module) --[BUILT_BY]--> `test_docker_build.yml#test-build` (ci_job)
+- `9f12a95e-a326-4859-a9c5-769b1cc86028` (code_module) --[PACKAGED_BY]--> `docker-compose.production.yaml` (container)
+- `9f12a95e-a326-4859-a9c5-769b1cc86028` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yaml` (container)
+- `9f12a95e-a326-4859-a9c5-769b1cc86028` (code_module) --[PACKAGED_BY]--> `docker-compose.yaml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `publish_ee_docker.yml#build` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `publish_ee_docker.yml#merge` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `publish_foss_docker.yml#build` (ci_job)

@@ -2112,7 +2112,7 @@
     "overall_score": 70.59,
     "overall_grade": "C",
     "technical_debt_score": 29.41,
-    "remediation_hours": 347.44,
+    "remediation_hours": 348.44,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2126,7 +2126,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=331, secrets=2, pipeline_security_findings=1"
+        "details": "vulnerabilities=332, secrets=2, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -12167,9 +12167,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6278"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "github.com/grafana/alloy/syntax",
@@ -13935,7 +13933,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/oauth2",
@@ -18179,19 +18180,6 @@
       "line": 3347
     },
     {
-      "id": "GO-2026-6278",
-      "package": "github.com/gorilla/websocket",
-      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
-      "installed_version": "1.5.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 22
-    },
-    {
       "id": "GO-2025-3642",
       "package": "github.com/mattermost/mattermost-plugin-playbooks",
       "purl": "pkg:golang/github.com/mattermost/mattermost-plugin-playbooks@1.41.1-0.20261005142514-61d434666dca",
@@ -19479,6 +19467,32 @@
       "line": 139
     },
     {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 153
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 153
+    },
+    {
       "id": "GHSA-8cj5-5rvv-wf4v",
       "package": "tar-fs",
       "purl": "pkg:npm/tar-fs@3.0.8",
@@ -19779,13 +19793,6 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "50435caa-f71e-421d-a10a-82efa96463e2",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
       "source": "browser",
       "source_type": "code_module",
       "target": "deployment/terraform/assets/cluster.tf",
@@ -19804,6 +19811,13 @@
       "source_type": "code_module",
       "target": "deployment/terraform/assets/variables.tf",
       "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "cfb5c9b0-d842-4c58-957e-d04a8c032508",
+      "source_type": "code_module",
+      "target": "Dockerfile",
+      "target_type": "container",
       "relationship": "PACKAGED_BY"
     }
   ],

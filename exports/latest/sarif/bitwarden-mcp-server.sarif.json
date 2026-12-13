@@ -1492,7 +1492,7 @@
                 },
                 "region": {
                   "startLine": 76,
-                  "endLine": 132
+                  "endLine": 128
                 }
               }
             }
@@ -1519,7 +1519,7 @@
                 },
                 "region": {
                   "startLine": 76,
-                  "endLine": 132
+                  "endLine": 128
                 }
               }
             }
@@ -1529,6 +1529,33 @@
             "category": "pipeline",
             "repository": "bitwarden/mcp-server",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish' step 5 uses unpinned action 'bitwarden/gh-actions/trigger-actions@main'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 123,
+                  "endLine": 123
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "bitwarden/mcp-server",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -4769,7 +4796,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (90.89) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (90.82) exceeds policy threshold (15.0)."
           },
           "locations": [
             {

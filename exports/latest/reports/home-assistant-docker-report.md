@@ -63,18 +63,18 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_cd0aa89e_cc10_4723_bc0d_bd7e04b2d3de["cd0aa89e-cc10-4723-bc0d-bd7e04b2d3de"]:::atlasCategory
+        mod_3c3ea291_0a69_4d34_8fb9_479c8d3d8d46["3c3ea291-0a69-4d34-8fb9-479c8d3d8d46"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__devcontainer_Dockerfile[".devcontainer/Dockerfile"]:::atlasWorkflow
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
     end
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_cd0aa89e_cc10_4723_bc0d_bd7e04b2d3de -->|PACKAGED_BY| art_Dockerfile
+    mod_3c3ea291_0a69_4d34_8fb9_479c8d3d8d46 -->|PACKAGED_BY| art_Dockerfile
 ```
 
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `cd0aa89e-cc10-4723-bc0d-bd7e04b2d3de` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `3c3ea291-0a69-4d34-8fb9-479c8d3d8d46` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

@@ -272,7 +272,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_282d5aea_343d_481c_89c1_3bc2929f310e["282d5aea-343d-481c-89c1-3bc2929f310e"]:::atlasCategory
+        mod_f045809c_a4ff_4579_a34a_7f9413a1615a["f045809c-a4ff-4579-a34a-7f9413a1615a"]:::atlasCategory
         mod_self_host["self-host"]:::atlasCategory
         mod_self_host_examples_traefik_simple_example["self-host/examples/traefik/simple-example"]:::atlasCategory
         mod_src_AdminConsole["src/AdminConsole"]:::atlasCategory
@@ -290,9 +290,9 @@ flowchart LR
         job_docker_yml_deploy["docker.yml#deploy"]:::atlasJob
         job_docker_yml_pack["docker.yml#pack"]:::atlasJob
     end
-    mod_282d5aea_343d_481c_89c1_3bc2929f310e -->|BUILT_BY| job_docker_yml_pack
-    mod_282d5aea_343d_481c_89c1_3bc2929f310e -->|DEPLOYED_BY| job_docker_yml_deploy
-    mod_282d5aea_343d_481c_89c1_3bc2929f310e -->|PACKAGED_BY| art_____matrix_dockerfile___
+    mod_f045809c_a4ff_4579_a34a_7f9413a1615a -->|BUILT_BY| job_docker_yml_pack
+    mod_f045809c_a4ff_4579_a34a_7f9413a1615a -->|DEPLOYED_BY| job_docker_yml_deploy
+    mod_f045809c_a4ff_4579_a34a_7f9413a1615a -->|PACKAGED_BY| art_____matrix_dockerfile___
     mod_self_host -->|PACKAGED_BY| art_self_host_Dockerfile
     mod_self_host -->|PACKAGED_BY| art_self_host_docker_compose_yml
     mod_self_host -->|PACKAGED_BY| art_self_host_examples_traefik_simple_example_docker_compose_yml
@@ -303,9 +303,9 @@ flowchart LR
     mod_src_Service -->|PACKAGED_BY| art_self_host_Dockerfile
 ```
 
-- `282d5aea-343d-481c-89c1-3bc2929f310e` (code_module) --[BUILT_BY]--> `docker.yml#pack` (ci_job)
-- `282d5aea-343d-481c-89c1-3bc2929f310e` (code_module) --[DEPLOYED_BY]--> `docker.yml#deploy` (ci_job)
-- `282d5aea-343d-481c-89c1-3bc2929f310e` (code_module) --[PACKAGED_BY]--> `${{ matrix.dockerfile }}` (container)
+- `f045809c-a4ff-4579-a34a-7f9413a1615a` (code_module) --[BUILT_BY]--> `docker.yml#pack` (ci_job)
+- `f045809c-a4ff-4579-a34a-7f9413a1615a` (code_module) --[DEPLOYED_BY]--> `docker.yml#deploy` (ci_job)
+- `f045809c-a4ff-4579-a34a-7f9413a1615a` (code_module) --[PACKAGED_BY]--> `${{ matrix.dockerfile }}` (container)
 - `self-host` (code_module) --[PACKAGED_BY]--> `self-host/Dockerfile` (container)
 - `self-host` (code_module) --[PACKAGED_BY]--> `self-host/docker-compose.yml` (container)
 - `self-host` (code_module) --[PACKAGED_BY]--> `self-host/examples/traefik/simple-example/docker-compose.yml` (container)

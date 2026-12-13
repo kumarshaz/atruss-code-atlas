@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "supabase-py",
-  "sha": "a93611027d5b4280af10bf87fde32ed03b271447",
-  "analyzed_at": "2026-12-06T16:10:32Z",
+  "sha": "f84f0be1f1b7e8b432e3cbac048efd1298781cba",
+  "analyzed_at": "2026-12-13T22:37:42Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -53,7 +53,7 @@
           "id": "test",
           "name": "py${{ matrix.python-version }} | ${{ matrix.package }}${{ matrix.resolution == 'lowest-direct' && ' | lowest' || '' }}",
           "runner": "ubuntu-latest",
-          "steps_count": 12,
+          "steps_count": 9,
           "needs": [
             "changes"
           ]
@@ -62,7 +62,7 @@
           "id": "examples",
           "name": "Examples",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 9,
           "needs": [
             "changes"
           ]
@@ -208,8 +208,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 326,
-          "end_line": 350,
+          "start_line": 307,
+          "end_line": 331,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -274,8 +274,8 @@
           "message": "Job 'finish_tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 288,
-          "end_line": 302,
+          "start_line": 269,
+          "end_line": 283,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -285,8 +285,8 @@
           "message": "Job 'ci-passed' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 304,
-          "end_line": 325,
+          "start_line": 285,
+          "end_line": 306,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -296,8 +296,8 @@
           "message": "Job 'release-please' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 326,
-          "end_line": 350,
+          "start_line": 307,
+          "end_line": 331,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -307,8 +307,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 351,
-          "end_line": 373,
+          "start_line": 332,
+          "end_line": 354,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -360,7 +360,7 @@
       "path": ".github/workflows/conventional-commits.yml",
       "name": "PR Title is Conventional",
       "triggers": [
-        "pull_request"
+        "pull_request_target"
       ],
       "jobs": [
         {
@@ -401,8 +401,8 @@
           "message": "Job 'main' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/conventional-commits.yml",
-          "start_line": 16,
-          "end_line": 28,
+          "start_line": 15,
+          "end_line": 27,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

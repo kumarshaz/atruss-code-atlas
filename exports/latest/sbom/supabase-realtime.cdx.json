@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:096dadc0-9ddf-4279-ab7a-df05de2ebd79",
+  "serialNumber": "urn:uuid:49363b9c-99f4-4b08-9335-0fa722cdf71b",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/realtime@d9a1eccd22b720fd008bb969f46fa353942ca55a",
+      "bom-ref": "pkg:github/supabase/realtime@d954475addf0c33d423e4624bdfb0e26c9f0ca9f",
       "name": "supabase/realtime",
-      "version": "d9a1eccd22b720fd008bb969f46fa353942ca55a"
+      "version": "d954475addf0c33d423e4624bdfb0e26c9f0ca9f"
     }
   },
   "components": [
@@ -596,6 +596,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:hex/mox@1.2",
+      "name": "mox",
+      "version": "1.2",
+      "purl": "pkg:hex/mox@1.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "hex"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "rollcall/mix.exs"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:hex/nimble_parsec@1.4",
       "name": "nimble_parsec",
       "version": "1.4",
@@ -837,10 +859,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/peep@4.3.1",
+      "bom-ref": "pkg:hex/peep@6.0",
       "name": "peep",
-      "version": "4.3.1",
-      "purl": "pkg:hex/peep@4.3.1",
+      "version": "6.0",
+      "purl": "pkg:hex/peep@6.0",
       "scope": "required",
       "properties": [
         {
@@ -2949,7 +2971,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/realtime@d9a1eccd22b720fd008bb969f46fa353942ca55a",
+      "ref": "pkg:github/supabase/realtime@d954475addf0c33d423e4624bdfb0e26c9f0ca9f",
       "dependsOn": [
         "pkg:hex/benchee@1.5.1",
         "pkg:hex/cachex@4.0",
@@ -2977,6 +2999,7 @@
         "pkg:hex/mint@1.4",
         "pkg:hex/mint_web_socket@1.0",
         "pkg:hex/mix_test_watch@1.0",
+        "pkg:hex/mox@1.2",
         "pkg:hex/nimble_parsec@1.4",
         "pkg:hex/nimble_zta@0.1",
         "pkg:hex/no_warn",
@@ -2988,7 +3011,7 @@
         "pkg:hex/opentelemetry_ecto@1.2",
         "pkg:hex/opentelemetry_exporter@1.10",
         "pkg:hex/opentelemetry_phoenix@2.0",
-        "pkg:hex/peep@4.3.1",
+        "pkg:hex/peep@6.0",
         "pkg:hex/phoenix@1.8",
         "pkg:hex/phoenix_ecto@4.7.0",
         "pkg:hex/phoenix_html@3.2",
@@ -3136,6 +3159,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:hex/mox@1.2",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:hex/nimble_parsec@1.4",
       "dependsOn": []
     },
@@ -3180,7 +3207,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:hex/peep@4.3.1",
+      "ref": "pkg:hex/peep@6.0",
       "dependsOn": []
     },
     {
@@ -3543,6 +3570,39 @@
       ]
     },
     {
+      "id": "EEF-CVE-2026-121807",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-121807"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix@1.8",
+          "versions": [
+            {
+              "version": "1.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
       "id": "EEF-CVE-2026-126334",
       "source": {
         "name": "OSV",
@@ -3658,6 +3718,204 @@
           "versions": [
             {
               "version": "2.10",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-134902",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-134902"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-140329",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-140329"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-143856",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-143856"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-144442",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-144442"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/phoenix_live_view@1.0",
+          "versions": [
+            {
+              "version": "1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-144881",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-144881"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-144982",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-144982"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/mint@1.4",
+          "versions": [
+            {
+              "version": "1.4",
               "status": "affected"
             }
           ]

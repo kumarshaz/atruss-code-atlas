@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/user_saml
 # Repository Architecture Analysis: nextcloud/user_saml
 
 ## Metadata
-- **SHA**: `de50026b4e895fc8d36704a1ab86c99024173ee5`
+- **SHA**: `2e4d08ed3898ad5b01ee09664af24bbcfc1635b3`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/user_saml
 
 ## Context
 - **Repository**: `nextcloud/user_saml`
-- **SHA**: `de50026b4e895fc8d36704a1ab86c99024173ee5`
+- **SHA**: `2e4d08ed3898ad5b01ee09664af24bbcfc1635b3`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -155,22 +155,22 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.42/100)
-- **Technical Debt Score**: 39.58
-- **Estimated Remediation Effort**: 81.39h
+- **Overall Grade**: `D` (60.43/100)
+- **Technical Debt Score**: 39.57
+- **Estimated Remediation Effort**: 79.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.50 | 0.15 | dependencies=908, outdated=0, vulnerable=9, has_lockfile=True |
+| Dependency Health | `A` | 99.56 | 0.15 | dependencies=908, outdated=0, vulnerable=8, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=43, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=14, secrets=9, pipeline_security_findings=7 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=12, secrets=9, pipeline_security_findings=7 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 908 | **Vulnerabilities**: 14 | **Secrets**: 9
+- **Dependencies Parsed**: 908 | **Vulnerabilities**: 12 | **Secrets**: 9
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2x45-7fc3-mxwq`** `firebase/php-jwt` `7.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -185,8 +185,6 @@ Showing top 60 representative components out of 96 across 5 module group(s):
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-qm7q-q8h9-jg8q`** `dompurify` `3.4.17` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/integration/features/Shibboleth.feature:13` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)

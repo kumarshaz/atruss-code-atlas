@@ -1,19 +1,19 @@
 {
   "repository": "apache/fluss",
-  "sha": "0258782e93be861f95b1c06031f8459fa7b6118d",
+  "sha": "dd248463db64278c618b658442c997deac992858",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 3897,
-    "loc": 893510,
-    "sloc": 650828,
-    "component_count": 440,
-    "avg_cyclomatic_complexity": 1.79,
-    "max_cyclomatic_complexity": 51,
+    "files_analyzed": 3952,
+    "loc": 913949,
+    "sloc": 668428,
+    "component_count": 442,
+    "avg_cyclomatic_complexity": 1.8,
+    "max_cyclomatic_complexity": 63,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.52,
+    "avg_cognitive_complexity": 1.53,
     "max_cognitive_complexity": 120,
-    "duplication_pct": 74.82,
-    "dead_code_count": 48,
+    "duplication_pct": 74.9,
+    "dead_code_count": 50,
     "dead_code_symbols": [
       {
         "name": "ConverterCommons",
@@ -33,7 +33,7 @@
       {
         "name": "AbstractLookuper",
         "file": "fluss-client/src/main/java/org/apache/fluss/client/lookup/AbstractLookuper.java",
-        "line": 46
+        "line": 47
       },
       {
         "name": "LookupQueue",
@@ -43,12 +43,12 @@
       {
         "name": "PrefixKeyLookuper",
         "file": "fluss-client/src/main/java/org/apache/fluss/client/lookup/PrefixKeyLookuper.java",
-        "line": 50
+        "line": 51
       },
       {
         "name": "PrimaryKeyLookuper",
         "file": "fluss-client/src/main/java/org/apache/fluss/client/lookup/PrimaryKeyLookuper.java",
-        "line": 48
+        "line": 49
       },
       {
         "name": "TypedLookuperImpl",
@@ -56,9 +56,14 @@
         "line": 36
       },
       {
+        "name": "VariantCasts",
+        "file": "fluss-client/src/main/java/org/apache/fluss/client/table/scanner/VariantCasts.java",
+        "line": 49
+      },
+      {
         "name": "SnapshotFilesReader",
         "file": "fluss-client/src/main/java/org/apache/fluss/client/table/scanner/batch/SnapshotFilesReader.java",
-        "line": 56
+        "line": 60
       },
       {
         "name": "AbstractLogFetchCollector",
@@ -156,6 +161,11 @@
         "line": 31
       },
       {
+        "name": "VariantShreddingManager",
+        "file": "fluss-client/src/main/java/org/apache/fluss/client/write/VariantShreddingManager.java",
+        "line": 48
+      },
+      {
         "name": "WriteThrottleController",
         "file": "fluss-client/src/main/java/org/apache/fluss/client/write/WriteThrottleController.java",
         "line": 56
@@ -188,7 +198,7 @@
       {
         "name": "MemorySegmentLogInputStream",
         "file": "fluss-common/src/main/java/org/apache/fluss/record/MemorySegmentLogInputStream.java",
-        "line": 30
+        "line": 31
       },
       {
         "name": "writeObject",
@@ -218,7 +228,7 @@
       {
         "name": "JsonToVariant",
         "file": "fluss-common/src/main/java/org/apache/fluss/types/variant/JsonToVariant.java",
-        "line": 37
+        "line": 38
       },
       {
         "name": "nonNull",
@@ -265,15 +275,15 @@
       },
       {
         "file": "fluss-client/src/main/java/org/apache/fluss/client/utils/ClientRpcMessageUtils.java",
-        "loc": 1345,
-        "cyclomatic": 143,
-        "cognitive": 215
+        "loc": 1350,
+        "cyclomatic": 146,
+        "cognitive": 218
       },
       {
         "file": "fluss-client/src/main/java/org/apache/fluss/client/write/RecordAccumulator.java",
-        "loc": 1736,
-        "cyclomatic": 146,
-        "cognitive": 207
+        "loc": 1753,
+        "cyclomatic": 147,
+        "cognitive": 209
       },
       {
         "file": "fluss-client/src/test/java/org/apache/fluss/client/table/FlussTableITCase.java",
@@ -283,7 +293,7 @@
       },
       {
         "file": "fluss-common/src/test/java/org/apache/fluss/record/FileLogProjectionTest.java",
-        "loc": 1289,
+        "loc": 1308,
         "cyclomatic": 64,
         "cognitive": 187
       },
@@ -318,28 +328,40 @@
         "cognitive": 137
       },
       {
+        "file": "fluss-client/src/main/java/org/apache/fluss/client/admin/FlussAdmin.java",
+        "loc": 1513,
+        "cyclomatic": 82,
+        "cognitive": 135
+      },
+      {
         "file": "fluss-common/src/test/java/org/apache/fluss/memory/MemorySegmentTestBase.java",
         "loc": 1391,
         "cyclomatic": 120,
         "cognitive": 133
       },
       {
-        "file": "fluss-client/src/main/java/org/apache/fluss/client/admin/FlussAdmin.java",
-        "loc": 1465,
-        "cyclomatic": 79,
-        "cognitive": 132
-      },
-      {
         "file": "fluss-client/src/main/java/org/apache/fluss/client/table/scanner/log/LogFetcher.java",
-        "loc": 797,
-        "cyclomatic": 61,
-        "cognitive": 125
+        "loc": 809,
+        "cyclomatic": 62,
+        "cognitive": 130
       },
       {
         "file": "fluss-client/src/test/java/org/apache/fluss/client/write/BucketRoutingTest.java",
         "loc": 1268,
         "cyclomatic": 80,
         "cognitive": 124
+      },
+      {
+        "file": "fluss-client/src/main/java/org/apache/fluss/client/table/scanner/log/CompletedFetch.java",
+        "loc": 610,
+        "cyclomatic": 87,
+        "cognitive": 120
+      },
+      {
+        "file": "fluss-common/src/main/java/org/apache/fluss/types/variant/VariantUtil.java",
+        "loc": 1159,
+        "cyclomatic": 120,
+        "cognitive": 119
       },
       {
         "file": "fluss-client/src/main/java/org/apache/fluss/client/metadata/UnionReadBoundaryPlanner.java",
@@ -349,14 +371,14 @@
       },
       {
         "file": "fluss-client/src/main/java/org/apache/fluss/client/lookup/LookupSender.java",
-        "loc": 864,
+        "loc": 869,
         "cyclomatic": 74,
         "cognitive": 119
       },
       {
         "file": "fluss-common/src/main/java/org/apache/fluss/utils/ArrowUtils.java",
-        "loc": 887,
-        "cyclomatic": 108,
+        "loc": 863,
+        "cyclomatic": 106,
         "cognitive": 117
       },
       {
@@ -366,9 +388,9 @@
         "cognitive": 113
       },
       {
-        "file": "fluss-common/src/main/java/org/apache/fluss/types/variant/VariantUtil.java",
-        "loc": 1149,
-        "cyclomatic": 117,
+        "file": "fluss-client/src/main/java/org/apache/fluss/client/table/scanner/VariantCasts.java",
+        "loc": 364,
+        "cyclomatic": 121,
         "cognitive": 111
       },
       {
@@ -394,18 +416,6 @@
         "loc": 374,
         "cyclomatic": 54,
         "cognitive": 90
-      },
-      {
-        "file": "fluss-client/src/test/java/org/apache/fluss/client/table/FlussTypedClientITCase.java",
-        "loc": 1425,
-        "cyclomatic": 96,
-        "cognitive": 85
-      },
-      {
-        "file": "fluss-common/src/main/java/org/apache/fluss/utils/ArrayUtils.java",
-        "loc": 517,
-        "cyclomatic": 70,
-        "cognitive": 82
       }
     ],
     "import_edges": [
@@ -836,6 +846,11 @@
       },
       {
         "source_file": "fluss-client/src/main/java/org/apache/fluss/client/admin/Admin.java",
+        "target_symbol": "ClientUtils",
+        "confidence": 1.0
+      },
+      {
+        "source_file": "fluss-client/src/main/java/org/apache/fluss/client/admin/Admin.java",
         "target_symbol": "ClusterDescription",
         "confidence": 0.8
       },
@@ -903,14 +918,9 @@
         "source_file": "fluss-client/src/main/java/org/apache/fluss/client/admin/Admin.java",
         "target_symbol": "DatabaseSummary",
         "confidence": 1.0
-      },
-      {
-        "source_file": "fluss-client/src/main/java/org/apache/fluss/client/admin/Admin.java",
-        "target_symbol": "DeleteConsumerGroupOffsetsResult",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 1456,
+    "test_file_count": 1494,
     "framework": "Java Maven/Gradle",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -932,6 +942,14 @@
             "java-version": "11",
             "modules": "[\"spark3\",\"spark3-lake\",\"spark3-scala213\"]"
           }
+        },
+        "build-on-jdk17": {
+          "name": "Java 17",
+          "uses": "./.github/workflows/ci-template.yaml",
+          "with": {
+            "java-version": "17",
+            "modules": "[\"spark4\",\"spark4-lake\"]"
+          }
         }
       },
       "job_nodes": [
@@ -942,10 +960,18 @@
           "steps_count": 0,
           "needs": [],
           "environment": null
+        },
+        {
+          "id": "build-on-jdk17",
+          "name": "Java 17",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [],
+          "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -958,20 +984,30 @@
           "source_job": "build-on-jdk11",
           "target_workflow": ".github/workflows/ci-template.yaml",
           "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci-spark.yaml",
+          "source_job": "build-on-jdk17",
+          "target_workflow": ".github/workflows/ci-template.yaml",
+          "edge_type": "workflow_call"
         }
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build-on-jdk11": 0.0
+          "build-on-jdk11": 0.0,
+          "build-on-jdk17": 0.0
         },
         "pagerank": {
-          "build-on-jdk11": 1.0
+          "build-on-jdk11": 0.5,
+          "build-on-jdk17": 0.5
         },
         "downstream_impact": {
-          "build-on-jdk11": []
+          "build-on-jdk11": [],
+          "build-on-jdk17": []
         },
         "critical_nodes": [
-          "build-on-jdk11"
+          "build-on-jdk11",
+          "build-on-jdk17"
         ],
         "max_blast_radius": 0
       }
@@ -1022,12 +1058,12 @@
             },
             {
               "name": "Build",
-              "run": "mvn -T 1C -B clean install -DskipTests $MAVEN_TOOLCHAIN_ARGS ${{ matrix.module == 'spark3-scala213' && '-Pscala-2.13' || '' }} ${{ inputs.maven-parameters }}\n"
+              "run": "mvn -T 1C -B clean install -DskipTests $MAVEN_TOOLCHAIN_ARGS ${{ startsWith(matrix.module, 'spark3') && '-Pspark3.4,spark3.5' || startsWith(matrix.module, 'spark4') && '-Pspark4' || '' }} ${{ matrix.module == 'spark3-scala213' && '-Pscala-2.13' || '' }} ${{ inputs.maven-parameters }}\n"
             },
             {
               "name": "Test",
               "timeout-minutes": 60,
-              "run": "TEST_MODULES=$(./.github/workflows/stage.sh ${{ matrix.module }})\necho \"github ref: ${{ github.ref }}\"\necho \"Start testing modules: $TEST_MODULES\"\nmvn -B verify $TEST_MODULES $MAVEN_TOOLCHAIN_ARGS -Ptest-coverage -P${{ startsWith(matrix.module, 'spark3') && 'test-spark3' || format('test-{0}', matrix.module) }} -Dlog.dir=${{ runner.temp }}/fluss-logs -Dlog4j.configurationFile=${{ github.workspace }}/tools/ci/log4j.properties ${{ inputs.maven-parameters }}\n",
+              "run": "TEST_MODULES=$(./.github/workflows/stage.sh ${{ matrix.module }})\necho \"github ref: ${{ github.ref }}\"\necho \"Start testing modules: $TEST_MODULES\"\nmvn -B verify $TEST_MODULES $MAVEN_TOOLCHAIN_ARGS -Ptest-coverage -P${{ startsWith(matrix.module, 'spark3') && 'test-spark3' || startsWith(matrix.module, 'spark4') && 'test-spark4' || format('test-{0}', matrix.module) }} -Dlog.dir=${{ runner.temp }}/fluss-logs -Dlog4j.configurationFile=${{ github.workspace }}/tools/ci/log4j.properties ${{ inputs.maven-parameters }}\n",
               "env": {
                 "MAVEN_OPTS": "-Xmx4096m",
                 "ARTIFACTS_OSS_ENDPOINT": "${{ secrets.ARTIFACTS_OSS_ENDPOINT }}",
@@ -1037,6 +1073,16 @@
                 "ARTIFACTS_OSS_SECRET_KEY": "${{ secrets.ARTIFACTS_OSS_SECRET_KEY }}",
                 "ARTIFACTS_OSS_STS_ENDPOINT": "${{ secrets.ARTIFACTS_OSS_STS_ENDPOINT }}",
                 "ARTIFACTS_OSS_ROLE_ARN": "${{ secrets.ARTIFACTS_OSS_ROLE_ARN }}"
+              }
+            },
+            {
+              "name": "Upload Spark 4 test results",
+              "uses": "actions/upload-artifact@v6",
+              "if": "${{ always() && startsWith(matrix.module, 'spark4') }}",
+              "with": {
+                "if-no-files-found": "ignore",
+                "name": "test-results-${{ matrix.module }}-${{ github.run_number}}#${{ github.run_attempt }}",
+                "path": "${{ github.workspace }}/fluss-spark/fluss-spark-4.2/target/surefire-reports/*.xml"
               }
             },
             {
@@ -1065,7 +1111,7 @@
           "id": "build",
           "name": "${{ matrix.module }}",
           "runner": "self-hosted",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": [],
           "environment": null
         }
@@ -1137,7 +1183,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-template.yaml",
           "start_line": 44,
-          "end_line": 112,
+          "end_line": 119,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1291,7 +1337,7 @@
             },
             {
               "name": "Build",
-              "run": "mvn -T 1C -B clean install -DskipTests -Pjava8\n"
+              "run": "mvn -T 1C -B clean install -DskipTests -Pjava8,spark3.4,spark3.5\n"
             }
           ]
         },
@@ -2928,6 +2974,7 @@
             },
             {
               "name": "Set JDK 17 toolchain",
+              "id": "jdk17",
               "uses": "actions/setup-java@v5",
               "with": {
                 "java-version": 17,
@@ -2944,7 +2991,14 @@
             },
             {
               "name": "Build",
-              "run": "set -o pipefail\n\n./mvnw clean deploy ${{ env.MVN_COMMON_OPTIONS }} -DskipTests \\\n  -DaltDeploymentRepository=validation_repository::default::file:${{ env.MVN_VALIDATION_DIR }} \\\n  | tee ${{ env.MVN_BUILD_OUTPUT_FILE }}\n"
+              "run": "set -o pipefail\n\n./mvnw clean deploy ${{ env.MVN_COMMON_OPTIONS }} -Pspark3.4,spark3.5 -DskipTests \\\n  -DaltDeploymentRepository=validation_repository::default::file:${{ env.MVN_VALIDATION_DIR }} \\\n  | tee ${{ env.MVN_BUILD_OUTPUT_FILE }}\n"
+            },
+            {
+              "name": "Build Spark 4 with JDK 17",
+              "env": {
+                "JAVA_HOME": "${{ steps.jdk17.outputs.path }}"
+              },
+              "run": "set -o pipefail\nexport PATH=\"$JAVA_HOME/bin:$PATH\"\n./mvnw clean deploy ${{ env.MVN_COMMON_OPTIONS }} -Pspark4 -pl fluss-spark/fluss-spark-4.2 -DskipTests \\\n  -DaltDeploymentRepository=validation_repository::default::file:${MVN_VALIDATION_DIR}/spark4 \\\n  | tee -a \"$MVN_BUILD_OUTPUT_FILE\"\n"
             },
             {
               "name": "Check License",
@@ -2961,7 +3015,7 @@
           "id": "build",
           "name": "build",
           "runner": "${{ startsWith(github.ref, 'refs/heads/release-') && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": [],
           "environment": null
         }
@@ -2984,7 +3038,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/license-check.yml",
           "start_line": 40,
-          "end_line": 78,
+          "end_line": 89,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4730,6 +4784,13 @@
       "dependencies": []
     },
     {
+      "name": "fluss-spark-4.2_${scala.binary.version}",
+      "type": "MODULE",
+      "file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "ecosystem": "java_springboot",
+      "dependencies": []
+    },
+    {
       "name": "fluss-spark-common_${scala.binary.version}",
       "type": "MODULE",
       "file": "fluss-spark/fluss-spark-common/pom.xml",
@@ -5546,6 +5607,12 @@
       "name": "consumer_group",
       "type": "module",
       "file": "fluss-rust/crates/fluss/src/client/table/scanner/consumer_group.rs",
+      "line": 1
+    },
+    {
+      "name": "offset_fetcher",
+      "type": "module",
+      "file": "fluss-rust/crates/fluss/src/client/table/scanner/offset_fetcher.rs",
       "line": 1
     },
     {
@@ -6533,12 +6600,6 @@
       "line": 1
     },
     {
-      "name": "mod",
-      "type": "module",
-      "file": "fluss-rust/crates/fluss/src/util/mod.rs",
-      "line": 1
-    },
-    {
       "name": ".formatter",
       "type": "module",
       "file": "fluss-rust/bindings/elixir/.formatter.exs",
@@ -6888,6 +6949,12 @@
       "line": 1
     },
     {
+      "name": "listeners_additional_test",
+      "type": "module",
+      "file": "helm/tests/listeners_additional_test.yaml",
+      "line": 1
+    },
+    {
       "name": "listeners_env_test",
       "type": "module",
       "file": "helm/tests/listeners_env_test.yaml",
@@ -7149,31 +7216,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 36.16,
+    "overall_score": 36.13,
     "overall_grade": "F",
-    "technical_debt_score": 63.84,
-    "remediation_hours": 771.42,
+    "technical_debt_score": 63.87,
+    "remediation_hours": 805.45,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.79, max_cc=51, duplication=74.82%, dead_code=48"
+        "details": "avg_cc=1.80, max_cc=63, duplication=74.90%, dead_code=50"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=632, secrets=1, pipeline_security_findings=23"
+        "details": "vulnerabilities=667, secrets=1, pipeline_security_findings=23"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.52, max_cognitive=120, fitness_violations=3, oversized_files=22"
+        "details": "avg_cognitive=1.53, max_cognitive=120, fitness_violations=3, oversized_files=21"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -7184,10 +7251,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 94.09,
+        "score": 93.88,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1716, outdated=0, vulnerable=203, has_lockfile=True"
+        "details": "dependencies=1739, outdated=0, vulnerable=213, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -13809,7 +13876,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "serde_path_to_error",
@@ -24439,7 +24510,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "serde_repr",
@@ -27828,7 +27903,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "fluss",
@@ -27857,12 +27936,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "log",
+      "version": "0.4",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/log@0.4",
+      "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
+      "line": 50,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "thiserror",
       "version": "1.0",
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror@1.0",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 50,
+      "line": 51,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -27875,7 +27967,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51,
+      "line": 52,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -27902,7 +27994,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/fluss-test-cluster",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 54,
+      "line": 55,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -27915,7 +28007,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tempfile@3.23.0",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 55,
+      "line": 56,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -28012,7 +28104,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "arrow",
@@ -28175,7 +28271,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "thiserror",
@@ -28924,6 +29024,316 @@
       "vulnerability_ids": []
     },
     {
+      "name": "org.apache.logging.log4j:log4j-slf4j2-impl",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-slf4j2-impl",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 53,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.spark:spark-sql_2.13",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.spark/spark-sql_2.13",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 59,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.spark:spark-catalyst_2.13",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.spark/spark-catalyst_2.13",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 65,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.fluss:fluss-server",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.fluss/fluss-server",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 72,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.fluss:fluss-server",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.fluss/fluss-server",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 79,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.fluss:fluss-common",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.fluss/fluss-common",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 87,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4c39-fwgj-4vq7"
+      ]
+    },
+    {
+      "name": "org.apache.fluss:fluss-rpc",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.fluss/fluss-rpc",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 95,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.bouncycastle:bcpkix-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 107,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4cx2-fc23-5wg6",
+        "GHSA-wg6q-6289-32hp",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
+      "name": "org.bouncycastle:bcutil-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 114,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.bouncycastle:bcprov-jdk18on",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-4h8f-2wvx-gg5w",
+        "GHSA-574f-3g2m-x479",
+        "GHSA-67mf-3cr5-8w23",
+        "GHSA-8xfc-gm6g-vgpv",
+        "GHSA-9pwp-9qqc-pr26",
+        "GHSA-c3fc-8qff-9hwx",
+        "GHSA-hr8g-6v94-x4m9",
+        "GHSA-m44j-cfrm-g8qc",
+        "GHSA-p93r-85wp-75v3",
+        "GHSA-qp49-qgx5-5m26",
+        "GHSA-v435-xc8x-wvr9",
+        "GHSA-wjxj-5m7g-mg7q"
+      ]
+    },
+    {
+      "name": "org.eclipse.collections:eclipse-collections",
+      "version": "11.1.0",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.eclipse.collections/eclipse-collections@11.1.0",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 129,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.fluss:fluss-test-utils",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.fluss/fluss-test-utils",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 136,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.fluss:fluss-lake-paimon",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.fluss/fluss-lake-paimon",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 141,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.paimon:paimon-bundle",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.paimon/paimon-bundle",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 148,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.paimon:paimon-arrow",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.paimon/paimon-arrow",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 155,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.arrow:arrow-memory-unsafe",
+      "version": "19.0.0",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.arrow/arrow-memory-unsafe@19.0.0",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 163,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.arrow:arrow-c-data",
+      "version": "19.0.0",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.arrow/arrow-c-data@19.0.0",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 170,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.fluss:fluss-lake-iceberg",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.fluss/fluss-lake-iceberg",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 177,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.curator:curator-test",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.curator/curator-test",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 185,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.spark:spark-core_2.13",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.spark/spark-core_2.13",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 192,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-329j-jfvr-rhr6",
+        "GHSA-43xg-8wmj-cw8h",
+        "GHSA-9437-39hj-3c93",
+        "GHSA-jwp6-cvj8-fw65"
+      ]
+    },
+    {
+      "name": "org.apache.spark:spark-sql_2.13",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.spark/spark-sql_2.13",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 200,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.spark:spark-catalyst_2.13",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.spark/spark-catalyst_2.13",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 208,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "org.apache.spark:spark-sql_${scala.binary.version}",
       "version": "",
       "ecosystem": "Maven",
@@ -29314,7 +29724,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-client",
       "manifest_file": "fluss-spark/pom.xml",
-      "line": 47,
+      "line": 73,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29327,7 +29737,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.fluss/fluss-common",
       "manifest_file": "fluss-spark/pom.xml",
-      "line": 53,
+      "line": 79,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29342,7 +29752,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.scala-lang/scala-library",
       "manifest_file": "fluss-spark/pom.xml",
-      "line": 59,
+      "line": 85,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29357,7 +29767,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.scala-lang/scala-reflect",
       "manifest_file": "fluss-spark/pom.xml",
-      "line": 65,
+      "line": 92,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29370,7 +29780,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.scala-lang/scala-compiler",
       "manifest_file": "fluss-spark/pom.xml",
-      "line": 71,
+      "line": 99,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29385,7 +29795,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.scalatest/scalatest_${scala.binary.version}",
       "manifest_file": "fluss-spark/pom.xml",
-      "line": 77,
+      "line": 106,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29833,7 +30243,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-api@1.7.36",
       "manifest_file": "pom.xml",
-      "line": 179,
+      "line": 182,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29846,7 +30256,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.google.code.findbugs/jsr305@1.3.9",
       "manifest_file": "pom.xml",
-      "line": 185,
+      "line": 188,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29859,7 +30269,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.junit.jupiter/junit-jupiter",
       "manifest_file": "pom.xml",
-      "line": 191,
+      "line": 194,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29872,7 +30282,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.mockito/mockito-core@3.4.6",
       "manifest_file": "pom.xml",
-      "line": 197,
+      "line": 200,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29885,7 +30295,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.assertj/assertj-core@3.27.7",
       "manifest_file": "pom.xml",
-      "line": 205,
+      "line": 208,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29898,7 +30308,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-slf4j-impl@2.25.4",
       "manifest_file": "pom.xml",
-      "line": 214,
+      "line": 217,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29911,7 +30321,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-api@2.25.4",
       "manifest_file": "pom.xml",
-      "line": 221,
+      "line": 224,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29926,7 +30336,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.4",
       "manifest_file": "pom.xml",
-      "line": 228,
+      "line": 231,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -29939,7 +30349,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.apache.logging.log4j/log4j-1.2-api@2.25.4",
       "manifest_file": "pom.xml",
-      "line": 235,
+      "line": 238,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -33058,6 +33468,45 @@
       "line": 210
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.151",
+      "installed_version": "1.0.151",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-gateway/Cargo.lock",
+      "line": 219
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.151",
+      "installed_version": "1.0.151",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-gateway/Cargo.lock",
+      "line": 219
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.151",
+      "installed_version": "1.0.151",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-gateway/Cargo.lock",
+      "line": 219
+    },
+    {
       "id": "RUSTSEC-2026-0386",
       "package": "tokio",
       "purl": "pkg:cargo/tokio@1.53.1",
@@ -35593,6 +36042,45 @@
       "line": 448
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.149",
+      "installed_version": "1.0.149",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/Cargo.lock",
+      "line": 467
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.149",
+      "installed_version": "1.0.149",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/Cargo.lock",
+      "line": 467
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.149",
+      "installed_version": "1.0.149",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/Cargo.lock",
+      "line": 467
+    },
+    {
       "id": "GHSA-7gcf-g7xr-8hxj",
       "package": "serde_with",
       "purl": "pkg:cargo/serde_with@3.18.0",
@@ -37309,6 +37797,45 @@
       "line": 45
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
+      "line": 47
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
+      "line": 47
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
+      "line": 47
+    },
+    {
       "id": "GHSA-2grh-hm3w-w7hv",
       "package": "tokio",
       "purl": "pkg:cargo/tokio",
@@ -37319,7 +37846,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "GHSA-4q83-7cq4-p6wg",
@@ -37332,7 +37859,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "GHSA-5wjr-9356-4wc8",
@@ -37345,7 +37872,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "GHSA-7rrj-xr53-82p7",
@@ -37358,7 +37885,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "GHSA-fg7r-2g4j-5cgr",
@@ -37371,7 +37898,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "GHSA-rr8g-9fpq-6wmg",
@@ -37384,7 +37911,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "RUSTSEC-2021-0072",
@@ -37397,7 +37924,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "RUSTSEC-2021-0124",
@@ -37410,7 +37937,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "RUSTSEC-2023-0001",
@@ -37423,7 +37950,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "RUSTSEC-2023-0005",
@@ -37436,7 +37963,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "RUSTSEC-2025-0023",
@@ -37449,7 +37976,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "RUSTSEC-2026-0384",
@@ -37462,7 +37989,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "RUSTSEC-2026-0386",
@@ -37475,7 +38002,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-lake/Cargo.toml",
-      "line": 51
+      "line": 52
     },
     {
       "id": "GHSA-2grh-hm3w-w7hv",
@@ -37645,6 +38172,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-rust/crates/fluss-test-cluster/Cargo.toml",
       "line": 33
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/crates/fluss-test-cluster/Cargo.toml",
+      "line": 36
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/crates/fluss-test-cluster/Cargo.toml",
+      "line": 36
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/crates/fluss-test-cluster/Cargo.toml",
+      "line": 36
     },
     {
       "id": "GHSA-h588-76vg-prgj",
@@ -37723,6 +38289,45 @@
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "fluss-rust/crates/fluss/Cargo.toml",
       "line": 47
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/crates/fluss/Cargo.toml",
+      "line": 58
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/crates/fluss/Cargo.toml",
+      "line": 58
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-rust/crates/fluss/Cargo.toml",
+      "line": 58
     },
     {
       "id": "GHSA-2grh-hm3w-w7hv",
@@ -38059,6 +38664,266 @@
       "cvss_score": null,
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 87
+    },
+    {
+      "id": "GHSA-4cx2-fc23-5wg6",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 107
+    },
+    {
+      "id": "GHSA-wg6q-6289-32hp",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 107
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcpkix-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 107
+    },
+    {
+      "id": "GHSA-4h8f-2wvx-gg5w",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-574f-3g2m-x479",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-67mf-3cr5-8w23",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-8xfc-gm6g-vgpv",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-9pwp-9qqc-pr26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-c3fc-8qff-9hwx",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-hr8g-6v94-x4m9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-m44j-cfrm-g8qc",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-p93r-85wp-75v3",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-qp49-qgx5-5m26",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-v435-xc8x-wvr9",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "package": "org.bouncycastle:bcprov-jdk18on",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 121
+    },
+    {
+      "id": "GHSA-329j-jfvr-rhr6",
+      "package": "org.apache.spark:spark-core_2.13",
+      "purl": "pkg:maven/org.apache.spark/spark-core_2.13",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 192
+    },
+    {
+      "id": "GHSA-43xg-8wmj-cw8h",
+      "package": "org.apache.spark:spark-core_2.13",
+      "purl": "pkg:maven/org.apache.spark/spark-core_2.13",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 192
+    },
+    {
+      "id": "GHSA-9437-39hj-3c93",
+      "package": "org.apache.spark:spark-core_2.13",
+      "purl": "pkg:maven/org.apache.spark/spark-core_2.13",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 192
+    },
+    {
+      "id": "GHSA-jwp6-cvj8-fw65",
+      "package": "org.apache.spark:spark-core_2.13",
+      "purl": "pkg:maven/org.apache.spark/spark-core_2.13",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fluss-spark/fluss-spark-4.2/pom.xml",
+      "line": 192
+    },
+    {
+      "id": "GHSA-4c39-fwgj-4vq7",
+      "package": "org.apache.fluss:fluss-common",
+      "purl": "pkg:maven/org.apache.fluss/fluss-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "fluss-spark/fluss-spark-tiering/pom.xml",
       "line": 48
     },
@@ -38281,7 +39146,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "fluss-spark/pom.xml",
-      "line": 53
+      "line": 79
     },
     {
       "id": "GHSA-8qv5-68g4-248j",
@@ -38294,7 +39159,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-spark/pom.xml",
-      "line": 59
+      "line": 85
     },
     {
       "id": "GHSA-qvxv-pmq9-4q7g",
@@ -38307,7 +39172,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "fluss-spark/pom.xml",
-      "line": 71
+      "line": 99
     },
     {
       "id": "GHSA-4c39-fwgj-4vq7",
@@ -38359,7 +39224,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "pom.xml",
-      "line": 221
+      "line": 224
     },
     {
       "id": "GHSA-qv9r-c865-cp47",
@@ -38549,7 +39414,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (74.82) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (74.9) exceeds policy threshold (15.0).",
       "source_component": "fluss-common/src/main/java/org/apache/fluss/row/BinaryString.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -38575,7 +39440,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (51.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (63.0) exceeds policy threshold (20.0).",
       "source_component": "fluss-common/src/main/java/org/apache/fluss/row/BinaryString.java",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -38599,6 +39464,20 @@
       "target": "kubernetes",
       "target_type": "environment",
       "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": "50344f64-52f4-4aa7-845e-2825f1478850",
+      "source_type": "code_module",
+      "target": "client-integration.yml#build-server-image",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "50344f64-52f4-4aa7-845e-2825f1478850",
+      "source_type": "code_module",
+      "target": "gateway-ci.yml#container-smoke-test",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
     },
     {
       "source": "devkit",
@@ -38771,6 +39650,13 @@
     {
       "source": "docker/fluss",
       "source_type": "code_module",
+      "target": "helm/tests/listeners_additional_test.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "docker/fluss",
+      "source_type": "code_module",
       "target": "helm/tests/listeners_env_test.yaml",
       "target_type": "iac",
       "relationship": "PACKAGED_BY"
@@ -38886,20 +39772,6 @@
       "target": "docker/quickstart-flink/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "ec83c76d-1c4b-4232-b3a4-893332800d18",
-      "source_type": "code_module",
-      "target": "client-integration.yml#build-server-image",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "ec83c76d-1c4b-4232-b3a4-893332800d18",
-      "source_type": "code_module",
-      "target": "gateway-ci.yml#container-smoke-test",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
     },
     {
       "source": "fluss-client",
@@ -39324,6 +40196,13 @@
     {
       "source": "fluss-rust/crates/fluss",
       "source_type": "code_module",
+      "target": "helm/tests/listeners_additional_test.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "fluss-rust/crates/fluss",
+      "source_type": "code_module",
       "target": "helm/tests/listeners_env_test.yaml",
       "target_type": "iac",
       "relationship": "PACKAGED_BY"
@@ -39444,6 +40323,20 @@
       "source": "fluss-server",
       "source_type": "code_module",
       "target": "client-integration.yml#detect-changes",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "fluss-spark",
+      "source_type": "code_module",
+      "target": "license-check.yml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "fluss-spark/fluss-spark-4.2",
+      "source_type": "code_module",
+      "target": "license-check.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
@@ -39577,6 +40470,13 @@
       "source": "helm",
       "source_type": "code_module",
       "target": "helm/tests/imagepullsecrets_test.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "helm",
+      "source_type": "code_module",
+      "target": "helm/tests/listeners_additional_test.yaml",
       "target_type": "iac",
       "relationship": "PACKAGED_BY"
     },
@@ -39857,6 +40757,13 @@
       "source": "docker/fluss/Dockerfile",
       "source_type": "container",
       "target": "helm/tests/extra_volumes_test.yaml",
+      "target_type": "iac",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "docker/fluss/Dockerfile",
+      "source_type": "container",
+      "target": "helm/tests/listeners_additional_test.yaml",
       "target_type": "iac",
       "relationship": "PACKAGED_BY"
     },

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/k8s-monitoring-helm
 # Repository Architecture Analysis: grafana/k8s-monitoring-helm
 
 ## Metadata
-- **SHA**: `eabd3d4482bda6530654dba675f9206aca92331a`
+- **SHA**: `40bf2ef1e661205a3433cc26252095eb34d6acc7`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for grafana/k8s-monitoring-helm
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 335648
+- **loc**: 335661
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 287740
+- **sloc**: 287753
 - **test_file_count**: 856
 
 # Architecture: grafana/k8s-monitoring-helm
 
 ## Context
 - **Repository**: `grafana/k8s-monitoring-helm`
-- **SHA**: `eabd3d4482bda6530654dba675f9206aca92331a`
+- **SHA**: `40bf2ef1e661205a3433cc26252095eb34d6acc7`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -158,17 +158,17 @@ Showing top 60 representative components out of 250 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.20/100)
-- **Technical Debt Score**: 39.80
-- **Estimated Remediation Effort**: 45.95h
+- **Overall Grade**: `F` (59.00/100)
+- **Technical Debt Score**: 41.00
+- **Estimated Remediation Effort**: 57.25h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=34, parallel_branches=True |
-| Security | `F` | 6.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=5 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=40, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
@@ -202,6 +202,7 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_integration_test_yml_list_tests["integration-test.yml#list-tests"]:::atlasJob
         job_integration_test_yml_run_tests["integration-test.yml#run-tests"]:::atlasJob
+        job_platform_test_cleanup_yml_aks["platform-test-cleanup.yml#aks"]:::atlasJob
         job_platform_test_yml_list_tests["platform-test.yml#list-tests"]:::atlasJob
         job_platform_test_yml_run_tests["platform-test.yml#run-tests"]:::atlasJob
         job_regenerate_files_yml_regenerate["regenerate-files.yml#regenerate"]:::atlasJob
@@ -219,6 +220,7 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_integration_test_yml_run_tests -->|DEPLOYS_TO| env_azure
+    job_platform_test_cleanup_yml_aks -->|DEPLOYS_TO| env_azure
     job_platform_test_yml_run_tests -->|DEPLOYS_TO| env_azure
     job_regenerate_files_yml_regenerate -->|DEPLOYS_TO| env_azure
     job_release_yml_verify_signatures -->|DEPLOYS_TO| env_azure
@@ -232,6 +234,7 @@ flowchart LR
     job_unit_test_yml_unittest -->|DEPLOYS_TO| env_azure
     mod_charts_k8s_monitoring -->|BUILT_BY| job_integration_test_yml_list_tests
     mod_charts_k8s_monitoring -->|BUILT_BY| job_platform_test_yml_list_tests
+    mod_charts_k8s_monitoring -->|DEPLOYED_BY| job_platform_test_yml_run_tests
     mod_charts_k8s_monitoring -->|DEPLOYED_BY| job_regenerate_files_yml_regenerate
     mod_charts_k8s_monitoring -->|DEPLOYED_BY| job_release_yml_release
     mod_charts_k8s_monitoring -->|DEPLOYED_BY| job_release_yml_verify_signatures
@@ -256,6 +259,7 @@ flowchart LR
 ```
 
 - `integration-test.yml#run-tests` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
+- `platform-test-cleanup.yml#aks` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `platform-test.yml#run-tests` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `regenerate-files.yml#regenerate` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `release.yml#verify-signatures` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
@@ -269,6 +273,7 @@ flowchart LR
 - `unit-test.yml#unittest` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `charts/k8s-monitoring` (code_module) --[BUILT_BY]--> `integration-test.yml#list-tests` (ci_job)
 - `charts/k8s-monitoring` (code_module) --[BUILT_BY]--> `platform-test.yml#list-tests` (ci_job)
+- `charts/k8s-monitoring` (code_module) --[DEPLOYED_BY]--> `platform-test.yml#run-tests` (ci_job)
 - `charts/k8s-monitoring` (code_module) --[DEPLOYED_BY]--> `regenerate-files.yml#regenerate` (ci_job)
 - `charts/k8s-monitoring` (code_module) --[DEPLOYED_BY]--> `release.yml#release` (ci_job)
 - `charts/k8s-monitoring` (code_module) --[DEPLOYED_BY]--> `release.yml#verify-signatures` (ci_job)
@@ -304,8 +309,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/k8s-monitoring-helm (8 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (4 workflows · 19 jobs)"]
+  pipeline_root(["grafana/k8s-monitoring-helm (9 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (5 workflows · 22 jobs)"]
     direction TB
     subgraph sg_wf_0_Integration_Test["Integration Test (2 jobs)"]
       direction TB
@@ -327,63 +332,65 @@ graph TD;
       wf_1_Lint --> job_1_alex
     end
     pipeline_root --> wf_1_Lint
-    subgraph sg_wf_2_Platform_Test["Platform Test (2 jobs)"]
+    subgraph sg_wf_2_Platform_Test_Cleanup["Platform Test Cleanup (3 jobs)"]
       direction TB
-      wf_2_Platform_Test(["Trigger: Platform Test"]):::atlasWorkflow
-      job_2_list_tests["list-tests"]:::atlasJob
-      job_2_run_tests["run-tests"]:::atlasJob
-      wf_2_Platform_Test --> job_2_list_tests
-      job_2_list_tests --> job_2_run_tests
+      wf_2_Platform_Test_Cleanup(["Trigger: Platform Test Cleanup"]):::atlasWorkflow
+      job_2_gke["gke"]:::atlasJob
+      job_2_eks["eks"]:::atlasJob
+      job_2_aks["aks"]:::atlasJob
+      wf_2_Platform_Test_Cleanup --> job_2_gke
+      wf_2_Platform_Test_Cleanup --> job_2_eks
+      wf_2_Platform_Test_Cleanup --> job_2_aks
     end
-    pipeline_root --> wf_2_Platform_Test
-    subgraph sg_wf_6_Unit_Test["Unit Test (6 jobs)"]
+    pipeline_root --> wf_2_Platform_Test_Cleanup
+    subgraph sg_wf_3_Platform_Test["Platform Test (2 jobs)"]
       direction TB
-      wf_6_Unit_Test(["Trigger: Unit Test"]):::atlasWorkflow
-      job_6_detect_changed_charts["detect-changed-charts"]:::atlasJob
-      job_6_unittest["unittest"]:::atlasJob
-      job_6_lint_helm["lint-helm"]:::atlasJob
-      wf_6_Unit_Test --> job_6_detect_changed_charts
-      job_6_detect_changed_charts --> job_6_unittest
-      job_6_detect_changed_charts --> job_6_lint_helm
+      wf_3_Platform_Test(["Trigger: Platform Test"]):::atlasWorkflow
+      job_3_list_tests["list-tests"]:::atlasJob
+      job_3_run_tests["run-tests"]:::atlasJob
+      wf_3_Platform_Test --> job_3_list_tests
+      job_3_list_tests --> job_3_run_tests
     end
-    pipeline_root --> wf_6_Unit_Test
+    pipeline_root --> wf_3_Platform_Test
+    subgraph sg_wf_7_Unit_Test["Unit Test (6 jobs)"]
+      direction TB
+      wf_7_Unit_Test(["Trigger: Unit Test"]):::atlasWorkflow
+      job_7_detect_changed_charts["detect-changed-charts"]:::atlasJob
+      job_7_unittest["unittest"]:::atlasJob
+      job_7_lint_helm["lint-helm"]:::atlasJob
+      wf_7_Unit_Test --> job_7_detect_changed_charts
+      job_7_detect_changed_charts --> job_7_unittest
+      job_7_detect_changed_charts --> job_7_lint_helm
+    end
+    pipeline_root --> wf_7_Unit_Test
   end
   subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_3_Regenerate_Files["Regenerate Files (1 jobs)"]
+    subgraph sg_wf_4_Regenerate_Files["Regenerate Files (1 jobs)"]
       direction TB
-      wf_3_Regenerate_Files(["Trigger: Regenerate Files"]):::atlasWorkflow
-      job_3_regenerate["regenerate"]:::atlasJob
-      wf_3_Regenerate_Files --> job_3_regenerate
+      wf_4_Regenerate_Files(["Trigger: Regenerate Files"]):::atlasWorkflow
+      job_4_regenerate["regenerate"]:::atlasJob
+      wf_4_Regenerate_Files --> job_4_regenerate
     end
-    pipeline_root --> wf_3_Regenerate_Files
-    subgraph sg_wf_7_Verify_Commits["Verify Commits (1 jobs)"]
+    pipeline_root --> wf_4_Regenerate_Files
+    subgraph sg_wf_8_Verify_Commits["Verify Commits (1 jobs)"]
       direction TB
-      wf_7_Verify_Commits(["Trigger: Verify Commits"]):::atlasWorkflow
-      job_7_verify_commits["verify-commits"]:::atlasJob
-      wf_7_Verify_Commits --> job_7_verify_commits
+      wf_8_Verify_Commits(["Trigger: Verify Commits"]):::atlasWorkflow
+      job_8_verify_commits["verify-commits"]:::atlasJob
+      wf_8_Verify_Commits --> job_8_verify_commits
     end
-    pipeline_root --> wf_7_Verify_Commits
+    pipeline_root --> wf_8_Verify_Commits
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 4 jobs)"]
     direction TB
-    subgraph sg_wf_4_Release_Helm_chart["Release Helm chart (3 jobs)"]
+    subgraph sg_wf_5_Release_Helm_chart["Release Helm chart (3 jobs)"]
       direction TB
-      wf_4_Release_Helm_chart(["Trigger: Release Helm chart"]):::atlasWorkflow
-      job_4_verify_signatures["verify-signatures"]:::atlasJob
-      job_4_release_chart["release-chart"]:::atlasJob
-      job_4_release["release"]:::atlasJob
-      wf_4_Release_Helm_chart --> job_4_verify_signatures
-      job_4_verify_signatures --> job_4_release_chart
-      job_4_release_chart --> job_4_release
+      wf_5_Release_Helm_chart(["Trigger: Release Helm chart"]):::atlasWorkflow
+      job_5_verify_signatures["verify-signatures"]:::atlasJob
+      wf_5_Release_Helm_chart --> job_5_verify_signatures
     end
-    pipeline_root --> wf_4_Release_Helm_chart
-    subgraph sg_wf_5_Test_Release["Test Release (1 jobs)"]
-      direction TB
-      wf_5_Test_Release(["Trigger: Test Release"]):::atlasWorkflow
-      job_5_test_release["test-release"]:::atlasJob
-      wf_5_Test_Release --> job_5_test_release
-    end
-    pipeline_root --> wf_5_Test_Release
+    pipeline_root --> wf_5_Release_Helm_chart
+    wf_6_Test_Release["Test Release (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_6_Test_Release
   end
 ```

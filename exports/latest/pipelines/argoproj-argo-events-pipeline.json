@@ -1,8 +1,8 @@
 {
   "org": "argoproj",
   "repository": "argo-events",
-  "sha": "cc3f2ab65ffa9631e453bbd5fdc1d66f2822dd5c",
-  "analyzed_at": "2026-12-06T16:10:32Z",
+  "sha": "b34504472bdb33f24877d7f69b58c41f69d56549",
+  "analyzed_at": "2026-12-13T22:37:42Z",
   "workflows": [
     {
       "id": "changelog.yaml",
@@ -44,17 +44,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'generate_changelog' step 5 uses unpinned action 'peter-evans/create-pull-request@v8'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/changelog.yaml",
-          "start_line": 29,
-          "end_line": 29,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -63,6 +52,132 @@
           "file_source": ".github/workflows/changelog.yaml",
           "start_line": 13,
           "end_line": 33,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "cherry-pick-single.yml",
+      "path": ".github/workflows/cherry-pick-single.yml",
+      "name": "Cherry Pick Single",
+      "triggers": [
+        "workflow_call"
+      ],
+      "jobs": [
+        {
+          "id": "cherry-pick",
+          "name": "Cherry Pick to ${{ inputs.version_number }}",
+          "runner": "ubuntu-26.04",
+          "steps_count": 6,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "cherry-pick": 0.0
+        },
+        "pagerank": {
+          "cherry-pick": 1.0
+        },
+        "downstream_impact": {
+          "cherry-pick": []
+        },
+        "critical_nodes": [
+          "cherry-pick"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'cherry-pick' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cherry-pick-single.yml",
+          "start_line": 32,
+          "end_line": 145,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "cherry-pick.yml",
+      "path": ".github/workflows/cherry-pick.yml",
+      "name": "Cherry Pick",
+      "triggers": [
+        "pull_request_target"
+      ],
+      "jobs": [
+        {
+          "id": "find-labels",
+          "name": "Find Cherry Pick Labels",
+          "runner": "ubuntu-26.04",
+          "steps_count": 1,
+          "needs": []
+        },
+        {
+          "id": "cherry-pick",
+          "name": "Cherry Pick",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "find-labels"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 1,
+        "is_valid_dag": true,
+        "max_depth": 1
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/cherry-pick.yml",
+          "source_job": "cherry-pick",
+          "target_workflow": ".github/workflows/cherry-pick-single.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "cherry-pick": 0.0,
+          "find-labels": 0.0
+        },
+        "pagerank": {
+          "cherry-pick": 0.649123,
+          "find-labels": 0.350877
+        },
+        "downstream_impact": {
+          "cherry-pick": [],
+          "find-labels": [
+            "cherry-pick"
+          ]
+        },
+        "critical_nodes": [
+          "cherry-pick",
+          "find-labels"
+        ],
+        "max_blast_radius": 1
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'find-labels' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cherry-pick.yml",
+          "start_line": 13,
+          "end_line": 45,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -181,17 +296,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'review' step 1 uses unpinned action 'dependabot/fetch-metadata@v3.1.0'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/dependabot-reviewer.yml",
-          "start_line": 18,
-          "end_line": 18,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -253,17 +357,6 @@
           "start_line": 12,
           "end_line": 36,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'deploy' step 5 uses unpinned action 'peaceiris/actions-gh-pages@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/gh-pages.yaml",
-          "start_line": 30,
-          "end_line": 30,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -378,61 +471,6 @@
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build-push-linux-multi' step 2 uses unpinned action 'docker/setup-buildx-action@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 56,
-          "end_line": 56,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build-push-linux-multi' step 4 uses unpinned action 'docker/login-action@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 65,
-          "end_line": 65,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'release' step 5 uses unpinned action 'docker/login-action@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 147,
-          "end_line": 147,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'release' step 6 uses unpinned action 'sigstore/cosign-installer@v4.1.4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 154,
-          "end_line": 154,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'release' step 10 uses unpinned action 'softprops/action-gh-release@v3'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release.yml",
-          "start_line": 177,
-          "end_line": 177,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
@@ -534,6 +572,59 @@
       ]
     },
     {
+      "id": "renovate-config.yaml",
+      "path": ".github/workflows/renovate-config.yaml",
+      "name": "Renovate Config",
+      "triggers": [
+        "push",
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "validate",
+          "name": "validate",
+          "runner": "ubuntu-26.04",
+          "steps_count": 4,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "validate": 0.0
+        },
+        "pagerank": {
+          "validate": 1.0
+        },
+        "downstream_impact": {
+          "validate": []
+        },
+        "critical_nodes": [
+          "validate"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/renovate-config.yaml",
+          "start_line": 19,
+          "end_line": 46,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
       "id": "retest.yaml",
       "path": ".github/workflows/retest.yaml",
       "name": "Detect and Trigger Retest",
@@ -544,7 +635,7 @@
         {
           "id": "retest",
           "name": "retest",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 1,
           "needs": []
         }
@@ -624,17 +715,6 @@
         "max_blast_radius": 0
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'golang' step 2 uses unpinned action 'snyk/actions/golang@master'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/snyk.yaml",
-          "start_line": 20,
-          "end_line": 20,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",

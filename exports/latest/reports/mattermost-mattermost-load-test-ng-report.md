@@ -193,7 +193,7 @@ Showing top 60 representative components out of 220 across 16 module group(s):
 
 - **Overall Grade**: `C` (70.59/100)
 - **Technical Debt Score**: 29.41
-- **Estimated Remediation Effort**: 347.44h
+- **Estimated Remediation Effort**: 348.44h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -201,12 +201,12 @@ Showing top 60 representative components out of 220 across 16 module group(s):
 | Dependency Health | `A` | 96.06 | 0.15 | dependencies=991, outdated=0, vulnerable=78, has_lockfile=True |
 | Maintainability | `A` | 95.00 | 0.15 | avg_cognitive=2.54, max_cognitive=18, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=331, secrets=2, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=332, secrets=2, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 991 | **Vulnerabilities**: 331 | **Secrets**: 2
+- **Dependencies Parsed**: 991 | **Vulnerabilities**: 332 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -297,8 +297,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_50435caa_f71e_421d_a10a_82efa96463e2["50435caa-f71e-421d-a10a-82efa96463e2"]:::atlasCategory
         mod_browser["browser"]:::atlasCategory
+        mod_cfb5c9b0_d842_4c58_957e_d04a8c032508["cfb5c9b0-d842-4c58-957e-d04a8c032508"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -306,16 +306,16 @@ flowchart LR
         art_deployment_terraform_assets_outputs_tf["deployment/terraform/assets/outputs.tf"]:::atlasWorkflow
         art_deployment_terraform_assets_variables_tf["deployment/terraform/assets/variables.tf"]:::atlasWorkflow
     end
-    mod_50435caa_f71e_421d_a10a_82efa96463e2 -->|PACKAGED_BY| art_Dockerfile
     mod_browser -->|PACKAGED_BY| art_deployment_terraform_assets_cluster_tf
     mod_browser -->|PACKAGED_BY| art_deployment_terraform_assets_outputs_tf
     mod_browser -->|PACKAGED_BY| art_deployment_terraform_assets_variables_tf
+    mod_cfb5c9b0_d842_4c58_957e_d04a8c032508 -->|PACKAGED_BY| art_Dockerfile
 ```
 
-- `50435caa-f71e-421d-a10a-82efa96463e2` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `browser` (code_module) --[PACKAGED_BY]--> `deployment/terraform/assets/cluster.tf` (iac)
 - `browser` (code_module) --[PACKAGED_BY]--> `deployment/terraform/assets/outputs.tf` (iac)
 - `browser` (code_module) --[PACKAGED_BY]--> `deployment/terraform/assets/variables.tf` (iac)
+- `cfb5c9b0-d842-4c58-957e-d04a8c032508` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

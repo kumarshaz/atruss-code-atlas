@@ -29,25 +29,6 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-008",
-              "name": "UNPINNED_ACTION",
-              "shortDescription": {
-                "text": "Third-party GitHub Action is not pinned to a 40-character commit SHA."
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-              }
-            },
-            {
               "id": "ATRUSS-PIPE-011",
               "name": "EXCESSIVE_PERMISSIONS",
               "shortDescription": {
@@ -249,33 +230,6 @@
             "category": "pipeline",
             "repository": "mattermost/docker",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'shellcheck' step 2 uses unpinned action 'ludeeus/action-shellcheck@master'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/shellcheck.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 16,
-                  "endLine": 16
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "mattermost/docker",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         }
       ]

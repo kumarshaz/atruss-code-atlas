@@ -147,15 +147,15 @@ Showing top 60 representative components out of 613 across 5 module group(s):
 
 - **Overall Grade**: `F` (45.99/100)
 - **Technical Debt Score**: 54.01
-- **Estimated Remediation Effort**: 95.91h
+- **Estimated Remediation Effort**: 98.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 41.12 | 0.20 | avg_cc=3.22, max_cc=110, duplication=89.54%, dead_code=4 |
-| Dependency Health | `A` | 99.80 | 0.15 | dependencies=1253, outdated=0, vulnerable=5, has_lockfile=True |
+| Dependency Health | `A` | 99.76 | 0.15 | dependencies=1253, outdated=0, vulnerable=6, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.75, max_cognitive=105, fitness_violations=3, oversized_files=10 |
 | Pipeline Health | `F` | 45.00 | 0.15 | workflows=5, operational_antipatterns=7, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=4, secrets=8, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=7, secrets=8, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -170,9 +170,12 @@ Showing top 60 representative components out of 613 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1253 | **Vulnerabilities**: 4 | **Secrets**: 8
+- **Dependencies Parsed**: 1253 | **Vulnerabilities**: 7 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `8.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vp56-6g26-6827`** `node-fetch` `3.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `6.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -231,7 +234,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2c2425f2_be68_42f4_bd3f_cb5f4c6daf66["2c2425f2-be68-42f4-bd3f-cb5f4c6daf66"]:::atlasCategory
+        mod_10df5607_0eac_4cc0_bb38_70c456393407["10df5607-0eac-4cc0-bb38-70c456393407"]:::atlasCategory
         mod_packages_api_client["packages/api-client"]:::atlasCategory
         mod_packages_mcp["packages/mcp"]:::atlasCategory
         mod_tests_api["tests/api"]:::atlasCategory
@@ -244,10 +247,10 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_cd_yml_build["cd.yml#build"]:::atlasJob
     end
-    mod_2c2425f2_be68_42f4_bd3f_cb5f4c6daf66 -->|DEPLOYED_BY| job_cd_yml_build
-    mod_2c2425f2_be68_42f4_bd3f_cb5f4c6daf66 -->|PACKAGED_BY| art_Dockerfile
-    mod_2c2425f2_be68_42f4_bd3f_cb5f4c6daf66 -->|PACKAGED_BY| art_docker_compose_test_yml
-    mod_2c2425f2_be68_42f4_bd3f_cb5f4c6daf66 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_10df5607_0eac_4cc0_bb38_70c456393407 -->|DEPLOYED_BY| job_cd_yml_build
+    mod_10df5607_0eac_4cc0_bb38_70c456393407 -->|PACKAGED_BY| art_Dockerfile
+    mod_10df5607_0eac_4cc0_bb38_70c456393407 -->|PACKAGED_BY| art_docker_compose_test_yml
+    mod_10df5607_0eac_4cc0_bb38_70c456393407 -->|PACKAGED_BY| art_docker_compose_yml
     mod_packages_api_client -->|PACKAGED_BY| art_Dockerfile
     mod_packages_mcp -->|PACKAGED_BY| art_Dockerfile
     mod_tests_api -->|PACKAGED_BY| art_Dockerfile
@@ -256,10 +259,10 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_cd_yml_build
 ```
 
-- `2c2425f2-be68-42f4-bd3f-cb5f4c6daf66` (code_module) --[DEPLOYED_BY]--> `cd.yml#build` (ci_job)
-- `2c2425f2-be68-42f4-bd3f-cb5f4c6daf66` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `2c2425f2-be68-42f4-bd3f-cb5f4c6daf66` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yml` (container)
-- `2c2425f2-be68-42f4-bd3f-cb5f4c6daf66` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `10df5607-0eac-4cc0-bb38-70c456393407` (code_module) --[DEPLOYED_BY]--> `cd.yml#build` (ci_job)
+- `10df5607-0eac-4cc0-bb38-70c456393407` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `10df5607-0eac-4cc0-bb38-70c456393407` (code_module) --[PACKAGED_BY]--> `docker-compose.test.yml` (container)
+- `10df5607-0eac-4cc0-bb38-70c456393407` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `packages/api-client` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/mcp` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests/api` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)

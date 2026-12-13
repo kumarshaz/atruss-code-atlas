@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for n8n-io/n8n-hosting
 # Repository Architecture Analysis: n8n-io/n8n-hosting
 
 ## Metadata
-- **SHA**: `07959613a8cc6d8e91ea4cbe7c791ea71b5041eb`
+- **SHA**: `417595accea71ceab17a89fe7e329b1b724ad94c`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -23,7 +23,7 @@ description: Arc42 and Pipeline report for n8n-io/n8n-hosting
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 11995
+- **loc**: 12003
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
 - **sloc**: 10088
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for n8n-io/n8n-hosting
 
 ## Context
 - **Repository**: `n8n-io/n8n-hosting`
-- **SHA**: `07959613a8cc6d8e91ea4cbe7c791ea71b5041eb`
+- **SHA**: `417595accea71ceab17a89fe7e329b1b724ad94c`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 

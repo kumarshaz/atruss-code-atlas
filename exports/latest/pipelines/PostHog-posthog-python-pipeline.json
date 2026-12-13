@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "posthog-python",
-  "sha": "4d29c434d0432ddc25b8964e920d6dfa6e498960",
-  "analyzed_at": "2026-12-06T16:10:31Z",
+  "sha": "30cc055e00ca06e9c942cfd3d75da174c760cf44",
+  "analyzed_at": "2026-12-13T22:37:41Z",
   "workflows": [
     {
       "id": "benchmark-report.yml",
@@ -578,7 +578,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/generate-references.yml",
           "start_line": 11,
-          "end_line": 64,
+          "end_line": 65,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -642,7 +642,7 @@
           "id": "posthog-upgrade",
           "name": "Upgrade PostHog package",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
+          "steps_count": 12,
           "needs": []
         }
       ],
@@ -755,7 +755,7 @@
           "id": "version-bump",
           "name": "Bump versions and commit to main",
           "runner": "ubuntu-latest",
-          "steps_count": 19,
+          "steps_count": 20,
           "needs": [
             "check-changesets",
             "notify-approval-needed"
@@ -886,8 +886,8 @@
           "message": "CRITICAL: Job 'dry-run-testpypi' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 476,
-          "end_line": 530,
+          "start_line": 499,
+          "end_line": 553,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -909,7 +909,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 81,
-          "end_line": 270,
+          "end_line": 291,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -919,8 +919,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 280,
-          "end_line": 467,
+          "start_line": 301,
+          "end_line": 490,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -930,8 +930,8 @@
           "message": "Job 'dry-run-testpypi' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 476,
-          "end_line": 530,
+          "start_line": 499,
+          "end_line": 553,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -941,8 +941,8 @@
           "message": "Job 'notify-released' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 532,
-          "end_line": 548,
+          "start_line": 555,
+          "end_line": 571,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -952,8 +952,8 @@
           "message": "Job 'notify-rejected' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 550,
-          "end_line": 593,
+          "start_line": 573,
+          "end_line": 616,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

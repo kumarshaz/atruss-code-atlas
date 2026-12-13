@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/symbolic
 # Repository Architecture Analysis: getsentry/symbolic
 
 ## Metadata
-- **SHA**: `845218e4772063835db66ee1f5a28e23321eaf94`
+- **SHA**: `1e532548dc7a04f32ac3633511f3068e8c23c371`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.93
 - **avg_cyclomatic_complexity**: 1.52
-- **component_count**: 134
+- **component_count**: 135
 - **dead_code_count**: 4
 - **dead_code_symbols**: 4 entry(ies)
 - **duplication_pct**: 3.24
 - **file_complexities**: 21 entry(ies)
-- **files_analyzed**: 153
+- **files_analyzed**: 154
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Rust Cargo
 - **import_edges**: 100 entry(ies)
-- **loc**: 52222
+- **loc**: 52368
 - **max_cognitive_complexity**: 15
 - **max_cyclomatic_complexity**: 8
-- **sloc**: 35775
+- **sloc**: 35862
 - **test_file_count**: 371
 
 # Architecture: getsentry/symbolic
 
 ## Context
 - **Repository**: `getsentry/symbolic`
-- **SHA**: `845218e4772063835db66ee1f5a28e23321eaf94`
+- **SHA**: `1e532548dc7a04f32ac3633511f3068e8c23c371`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/symbolic (134 components)"]):::atlasRoot
-    subgraph sg_dir_0_symbolic_debuginfo["symbolic-debuginfo (31)"]
+    repo_root(["getsentry/symbolic (135 components)"]):::atlasRoot
+    subgraph sg_dir_0_symbolic_debuginfo["symbolic-debuginfo (32)"]
       direction TB
-      dir_0_symbolic_debuginfo["symbolic-debuginfo (31)"]:::atlasCategory
-      sub_0_0_src["src (26)"]:::atlasWorkflow
+      dir_0_symbolic_debuginfo["symbolic-debuginfo (32)"]:::atlasCategory
+      sub_0_0_src["src (27)"]:::atlasWorkflow
       dir_0_symbolic_debuginfo --> sub_0_0_src
       sub_0_1_tests["tests (3)"]:::atlasWorkflow
       dir_0_symbolic_debuginfo --> sub_0_1_tests
@@ -108,9 +108,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 134 across 14 module group(s):
+Showing top 60 representative components out of 135 across 14 module group(s):
 
-- **Module `symbolic-debuginfo`** (31 components — module: 31)
+- **Module `symbolic-debuginfo`** (32 components — module: 32)
 - **Module `symbolic-symcache`** (20 components — module: 20)
 - **Module `symbolic-ppdb`** (15 components — module: 15)
 - **Module `examples`** (9 components — module: 9)
@@ -142,7 +142,6 @@ Showing top 60 representative components out of 134 across 14 module group(s):
 - **core** (`symbolic-cabi/src/core.rs`): module
 - **debuginfo** (`symbolic-cabi/src/debuginfo.rs`): module
 - **debuginfo** (`symbolic-wasm/tests/debuginfo.rs`): module
-- **elf** (`symbolic-debuginfo/src/elf.rs`): module
 - **error** (`symbolic-symcache/src/error.rs`): module
 - **error** (`symbolic-unreal/src/error.rs`): module
 - **from_object** (`symbolic-il2cpp/src/line_mapping/from_object.rs`): module
@@ -183,20 +182,21 @@ Showing top 60 representative components out of 134 across 14 module group(s):
 - **main** (`examples/dump_cfi/src/main.rs`): module
 - **main** (`examples/dump_sources/src/main.rs`): module
 - **main** (`examples/minidump_stackwalk/src/main.rs`): module
+- **main** (`examples/object_debug/src/main.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (57.66/100)
-- **Technical Debt Score**: 42.34
-- **Estimated Remediation Effort**: 130.73h
+- **Overall Grade**: `F` (57.61/100)
+- **Technical Debt Score**: 42.39
+- **Estimated Remediation Effort**: 142.75h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `B` | 87.14 | 0.20 | avg_cc=1.52, max_cc=8, duplication=3.24%, dead_code=4 |
-| Dependency Health | `A` | 96.22 | 0.15 | dependencies=543, outdated=0, vulnerable=41, has_lockfile=True |
+| Dependency Health | `A` | 95.86 | 0.15 | dependencies=543, outdated=0, vulnerable=45, has_lockfile=True |
 | Maintainability | `A` | 95.00 | 0.15 | avg_cognitive=0.93, max_cognitive=15, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `F` | 7.00 | 0.15 | workflows=6, operational_antipatterns=22, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=91, secrets=0, pipeline_security_findings=9 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=103, secrets=0, pipeline_security_findings=9 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -227,7 +227,7 @@ Showing top 60 representative components out of 134 across 14 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 543 | **Vulnerabilities**: 91 | **Secrets**: 0
+- **Dependencies Parsed**: 543 | **Vulnerabilities**: 103 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)

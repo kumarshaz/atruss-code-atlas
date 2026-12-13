@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/spreed
 # Repository Architecture Analysis: nextcloud/spreed
 
 ## Metadata
-- **SHA**: `d1d6b5cf55d20b404d165afa2196a12e8eed6c75`
+- **SHA**: `6f8503bd75dcc15ef178dbe4b6a0b8554361f89b`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for nextcloud/spreed
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 909
+- **files_analyzed**: 921
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 146324
+- **loc**: 149746
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 104877
-- **test_file_count**: 447
+- **sloc**: 107405
+- **test_file_count**: 455
 
 # Architecture: nextcloud/spreed
 
 ## Context
 - **Repository**: `nextcloud/spreed`
-- **SHA**: `d1d6b5cf55d20b404d165afa2196a12e8eed6c75`
+- **SHA**: `6f8503bd75dcc15ef178dbe4b6a0b8554361f89b`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -142,20 +142,20 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 
 - **Overall Grade**: `D` (60.43/100)
 - **Technical Debt Score**: 39.57
-- **Estimated Remediation Effort**: 120.89h
+- **Estimated Remediation Effort**: 119.89h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.52 | 0.15 | dependencies=1251, outdated=0, vulnerable=12, has_lockfile=True |
+| Dependency Health | `A` | 99.52 | 0.15 | dependencies=1255, outdated=0, vulnerable=12, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=40, operational_antipatterns=86, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=3, pipeline_security_findings=19 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=3, pipeline_security_findings=19 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1251 | **Vulnerabilities**: 16 | **Secrets**: 3
+- **Dependencies Parsed**: 1255 | **Vulnerabilities**: 15 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -163,11 +163,10 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-pp7h-53gx-mx7r`** `bl` `0.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-vvj3-c3rp-c85p`** `phpunit/phpunit` `12.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -178,7 +177,7 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/signaling-messages.md:452` (`"key": "q0Yy***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/utils/generatePassword.ts:10` (`const passwordSet = 'abcd***REDACTED***'`)
-- **[HIGH] `ATRUSS-SEC-005`** at `tests/php/Matrix/Service/CryptoServiceTest.php:54` (`private const BACKUP_PUBLIC_KEY = 'E75P***REDACTED***';`)
+- **[HIGH] `ATRUSS-SEC-005`** at `tests/php/Matrix/Service/CryptoServiceTest.php:55` (`private const BACKUP_PUBLIC_KEY = 'E75P***REDACTED***';`)
 
 ### Inventory Sample
 - `bamarni/composer-bin-plugin` `1.9` (composer, `composer.json`)
@@ -200,18 +199,18 @@ Showing top 60 representative components out of 250 across 3 module group(s):
 - `@nextcloud/browserslist-config` `3.1.2` (npm, `package.json`)
 - `@nextcloud/capabilities` `1.2.1` (npm, `package-lock.json`)
 - `@nextcloud/capabilities` `1.2.1` (npm, `package.json`)
-- `@nextcloud/cdav-library` `2.8.2` (npm, `package-lock.json`)
-- `@nextcloud/cdav-library` `2.8.2` (npm, `package.json`)
+- `@nextcloud/cdav-library` `3.0.0` (npm, `package-lock.json`)
+- `@nextcloud/cdav-library` `3.0.0` (npm, `package.json`)
 - `@nextcloud/dialogs` `8.0.0` (npm, `package-lock.json`)
 - `@nextcloud/dialogs` `8.0.0` (npm, `package.json`)
 - `@nextcloud/eslint-config` `9.0.1` (npm, `package-lock.json`)
 - `@nextcloud/eslint-config` `9.0.1` (npm, `package.json`)
 - `@nextcloud/event-bus` `3.3.3` (npm, `package-lock.json`)
 - `@nextcloud/event-bus` `3.3.3` (npm, `package.json`)
-- `@nextcloud/files` `4.1.1` (npm, `package-lock.json`)
-- `@nextcloud/files` `4.1.1` (npm, `package.json`)
+- `@nextcloud/files` `4.2.0` (npm, `package-lock.json`)
+- `@nextcloud/files` `4.2.0` (npm, `package.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package-lock.json`)
-- ... (+1221 more dependencies)
+- ... (+1225 more dependencies)
 
 
 ## CI/CD Pipeline Topology

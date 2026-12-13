@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "spreed",
-  "sha": "d1d6b5cf55d20b404d165afa2196a12e8eed6c75",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "6f8503bd75dcc15ef178dbe4b6a0b8554361f89b",
+  "analyzed_at": "2026-12-13T22:37:42Z",
   "workflows": [
     {
       "id": "ai-policy.yml",
@@ -2490,7 +2490,7 @@
           "id": "phpunit-oci",
           "name": "OCI ${{ matrix.oci-versions }} PHP ${{ matrix.php-versions }} Nextcloud ${{ matrix.server-versions }}",
           "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
-          "steps_count": 15,
+          "steps_count": 17,
           "needs": [
             "changes-and-matrix"
           ]
@@ -2549,8 +2549,8 @@
           "message": "Job 'phpunit-oci' step 1 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/phpunit-oci.yml",
-          "start_line": 98,
-          "end_line": 101,
+          "start_line": 93,
+          "end_line": 96,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -2572,7 +2572,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/phpunit-oci.yml",
           "start_line": 61,
-          "end_line": 197,
+          "end_line": 209,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2582,8 +2582,8 @@
           "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/phpunit-oci.yml",
-          "start_line": 198,
-          "end_line": 210,
+          "start_line": 210,
+          "end_line": 222,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3331,8 +3331,8 @@
           "message": "Job 'update-pr-title' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-stable-titles.yml",
-          "start_line": 16,
-          "end_line": 71,
+          "start_line": 22,
+          "end_line": 77,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

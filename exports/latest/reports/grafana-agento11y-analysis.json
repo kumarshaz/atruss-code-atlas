@@ -1,18 +1,18 @@
 {
   "repository": "grafana/agento11y",
-  "sha": "bdf34dbcf7eb21a5912fa76ae5b7f977123bde7e",
+  "sha": "32584d787569931eda181a9381da5016290ea1ba",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 779,
-    "loc": 265130,
-    "sloc": 225148,
+    "files_analyzed": 805,
+    "loc": 278918,
+    "sloc": 237025,
     "component_count": 281,
     "avg_cyclomatic_complexity": 3.0,
     "max_cyclomatic_complexity": 46,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.89,
     "max_cognitive_complexity": 53,
-    "duplication_pct": 8.23,
+    "duplication_pct": 7.86,
     "dead_code_count": 14,
     "dead_code_symbols": [
       {
@@ -95,9 +95,9 @@
       },
       {
         "file": "dotnet/src/Grafana.Agento11y.OpenAI/OpenAIGenerationMapper.cs",
-        "loc": 1845,
-        "cyclomatic": 270,
-        "cognitive": 321
+        "loc": 1857,
+        "cyclomatic": 273,
+        "cognitive": 323
       },
       {
         "file": "dotnet/src/Grafana.Agento11y.Anthropic/AnthropicGenerationMapper.cs",
@@ -740,7 +740,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 652,
+    "test_file_count": 672,
     "framework": "Go Service",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -940,6 +940,10 @@
             {
               "name": "Experiment conformance",
               "run": "mise run test:sdk:experiments-conformance"
+            },
+            {
+              "name": "Weaver harness policy tests",
+              "run": "mise run test:go:weavertest"
             },
             {
               "name": "GenAI semantic-convention live check",
@@ -1544,7 +1548,7 @@
           "id": "conformance",
           "name": "Cross-SDK conformance",
           "runner": "ubuntu-latest",
-          "steps_count": 15,
+          "steps_count": 16,
           "needs": [
             "changes"
           ],
@@ -1739,7 +1743,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 96,
-          "end_line": 158,
+          "end_line": 162,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1749,8 +1753,8 @@
           "message": "Job 'go-module' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 160,
-          "end_line": 237,
+          "start_line": 164,
+          "end_line": 241,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1760,8 +1764,8 @@
           "message": "Job 'go-plugin-windows' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 238,
-          "end_line": 256,
+          "start_line": 242,
+          "end_line": 260,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1771,8 +1775,8 @@
           "message": "Job 'go' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 258,
-          "end_line": 278,
+          "start_line": 262,
+          "end_line": 282,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1782,8 +1786,8 @@
           "message": "Job 'typescript' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 279,
-          "end_line": 345,
+          "start_line": 283,
+          "end_line": 349,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1793,8 +1797,8 @@
           "message": "Job 'python-lint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 389,
-          "end_line": 407,
+          "start_line": 393,
+          "end_line": 411,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1804,8 +1808,8 @@
           "message": "Job 'python' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 409,
-          "end_line": 453,
+          "start_line": 413,
+          "end_line": 457,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1815,8 +1819,8 @@
           "message": "Job 'python-core' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 455,
-          "end_line": 484,
+          "start_line": 459,
+          "end_line": 488,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1826,8 +1830,8 @@
           "message": "Job 'dotnet' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 486,
-          "end_line": 529,
+          "start_line": 490,
+          "end_line": 533,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1837,8 +1841,8 @@
           "message": "Job 'java' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 531,
-          "end_line": 548,
+          "start_line": 535,
+          "end_line": 552,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4445,6 +4449,12 @@
     {
       "name": "main",
       "type": "module",
+      "file": "examples/getting-started/go-decisions/main.go",
+      "line": 1
+    },
+    {
+      "name": "main",
+      "type": "module",
       "file": "examples/getting-started/go-hooks/main.go",
       "line": 1
     },
@@ -4518,6 +4528,18 @@
       "name": "context_tags_test",
       "type": "module",
       "file": "go/agento11y/context_tags_test.go",
+      "line": 1
+    },
+    {
+      "name": "decision",
+      "type": "module",
+      "file": "go/agento11y/decision.go",
+      "line": 1
+    },
+    {
+      "name": "decision_test",
+      "type": "module",
+      "file": "go/agento11y/decision_test.go",
       "line": 1
     },
     {
@@ -5037,6 +5059,12 @@
       "line": 1
     },
     {
+      "name": "metrics_test",
+      "type": "module",
+      "file": "go/agento11y/otelhook/metrics_test.go",
+      "line": 1
+    },
+    {
       "name": "env",
       "type": "module",
       "file": "go/agento11y/testkit/env.go",
@@ -5220,6 +5248,12 @@
       "name": "samples",
       "type": "module",
       "file": "go/otelgenai/weavertest/samples.go",
+      "line": 1
+    },
+    {
+      "name": "samples_test",
+      "type": "module",
+      "file": "go/otelgenai/weavertest/samples_test.go",
       "line": 1
     },
     {
@@ -5583,6 +5617,18 @@
       "line": 1
     },
     {
+      "name": "surface",
+      "type": "module",
+      "file": "plugins/agento11y/internal/agents/agy/surface.go",
+      "line": 1
+    },
+    {
+      "name": "surface_test",
+      "type": "module",
+      "file": "plugins/agento11y/internal/agents/agy/surface_test.go",
+      "line": 1
+    },
+    {
       "name": "tool",
       "type": "module",
       "file": "plugins/agento11y/internal/agents/agy/tool.go",
@@ -5598,6 +5644,12 @@
       "name": "step",
       "type": "module",
       "file": "plugins/agento11y/internal/agents/agy/transcript/step.go",
+      "line": 1
+    },
+    {
+      "name": "step_test",
+      "type": "module",
+      "file": "plugins/agento11y/internal/agents/agy/transcript/step_test.go",
       "line": 1
     },
     {
@@ -5826,54 +5878,6 @@
       "name": "hook",
       "type": "module",
       "file": "plugins/agento11y/internal/agents/codex/hook.go",
-      "line": 1
-    },
-    {
-      "name": "hook_test",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/codex/hook_test.go",
-      "line": 1
-    },
-    {
-      "name": "launch",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/codex/launch.go",
-      "line": 1
-    },
-    {
-      "name": "launch_test",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/codex/launch_test.go",
-      "line": 1
-    },
-    {
-      "name": "codexlog",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/codex/codexlog/codexlog.go",
-      "line": 1
-    },
-    {
-      "name": "codexlog_test",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/codex/codexlog/codexlog_test.go",
-      "line": 1
-    },
-    {
-      "name": "config",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/codex/config/config.go",
-      "line": 1
-    },
-    {
-      "name": "config_test",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/codex/config/config_test.go",
-      "line": 1
-    },
-    {
-      "name": "fragment",
-      "type": "module",
-      "file": "plugins/agento11y/internal/agents/codex/fragment/fragment.go",
       "line": 1
     },
     {
@@ -6114,24 +6118,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 40.13,
+    "overall_score": 40.2,
     "overall_grade": "F",
-    "technical_debt_score": 59.87,
-    "remediation_hours": 664.61,
+    "technical_debt_score": 59.8,
+    "remediation_hours": 712.52,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 42.66,
+        "score": 43.21,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.00, max_cc=46, duplication=8.23%, dead_code=14"
+        "details": "avg_cc=3.00, max_cc=46, duplication=7.86%, dead_code=14"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=359, secrets=109, pipeline_security_findings=2"
+        "details": "vulnerabilities=401, secrets=112, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -6149,10 +6153,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.65,
+        "score": 97.4,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=2739, outdated=0, vulnerable=129, has_lockfile=True"
+        "details": "dependencies=2793, outdated=0, vulnerable=145, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -6178,6 +6182,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "System.Text.Json",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/System.Text.Json",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Anthropic/Grafana.Agento11y.Anthropic.csproj",
+      "line": 16,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-8g4q-xg66-9fp4",
+        "GHSA-cpw3-h88j-9f6x",
+        "GHSA-hh2w-p6rv-4g7w",
+        "GHSA-jhxf-6qff-p2jg",
+        "GHSA-mr7c-36pq-2g89"
+      ]
+    },
+    {
       "name": "Google.GenAI",
       "version": "",
       "ecosystem": "NuGet",
@@ -6191,6 +6214,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "System.Text.Json",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/System.Text.Json",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Gemini/Grafana.Agento11y.Gemini.csproj",
+      "line": 16,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-8g4q-xg66-9fp4",
+        "GHSA-cpw3-h88j-9f6x",
+        "GHSA-hh2w-p6rv-4g7w",
+        "GHSA-jhxf-6qff-p2jg",
+        "GHSA-mr7c-36pq-2g89"
+      ]
+    },
+    {
       "name": "OpenAI",
       "version": "",
       "ecosystem": "NuGet",
@@ -6202,6 +6244,25 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": []
+    },
+    {
+      "name": "System.Text.Json",
+      "version": "",
+      "ecosystem": "NuGet",
+      "purl": "pkg:nuget/System.Text.Json",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.OpenAI/Grafana.Agento11y.OpenAI.csproj",
+      "line": 17,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-8g4q-xg66-9fp4",
+        "GHSA-cpw3-h88j-9f6x",
+        "GHSA-hh2w-p6rv-4g7w",
+        "GHSA-jhxf-6qff-p2jg",
+        "GHSA-mr7c-36pq-2g89"
+      ]
     },
     {
       "name": "Google.Protobuf",
@@ -6288,7 +6349,9 @@
       "vulnerability_ids": [
         "GHSA-8g4q-xg66-9fp4",
         "GHSA-cpw3-h88j-9f6x",
-        "GHSA-hh2w-p6rv-4g7w"
+        "GHSA-hh2w-p6rv-4g7w",
+        "GHSA-jhxf-6qff-p2jg",
+        "GHSA-mr7c-36pq-2g89"
       ]
     },
     {
@@ -7322,7 +7385,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/sys",
@@ -16123,6 +16189,581 @@
       "version": "0.2.0",
       "ecosystem": "golang",
       "purl": "pkg:golang/github.com/grafana/agento11y/go@0.2.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 8,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/contrib/exporters/autoexport",
+      "version": "0.72.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/exporters/autoexport@0.72.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 9,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 10,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/sdk",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 11,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/sdk/metric",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 12,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/trace",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 13,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/beorn7/perks",
+      "version": "1.0.1",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/beorn7/perks@1.0.1",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 17,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/cenkalti/backoff/v5",
+      "version": "5.0.3",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/cenkalti/backoff/v5@5.0.3",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 18,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/cespare/xxhash/v2",
+      "version": "2.3.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/cespare/xxhash/v2@2.3.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 19,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/go-logr/logr",
+      "version": "1.4.4",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/go-logr/logr@1.4.4",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 20,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/go-logr/stdr",
+      "version": "1.2.2",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/go-logr/stdr@1.2.2",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 21,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/google/uuid",
+      "version": "1.6.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/google/uuid@1.6.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 22,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/grpc-ecosystem/grpc-gateway/v2",
+      "version": "2.34.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/grpc-ecosystem/grpc-gateway/v2@2.34.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 23,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/munnerz/goautoneg",
+      "version": "0.0.0-20191010083416-a7dc8b61c822",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/munnerz/goautoneg@0.0.0-20191010083416-a7dc8b61c822",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 24,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/pandatix/go-abnf",
+      "version": "0.5.5",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/pandatix/go-abnf@0.5.5",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 25,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/prometheus/client_golang",
+      "version": "1.25.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/prometheus/client_golang@1.25.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 26,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/prometheus/client_model",
+      "version": "0.6.3",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/prometheus/client_model@0.6.3",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 27,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/prometheus/common",
+      "version": "0.74.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/prometheus/common@0.74.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 28,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/prometheus/otlptranslator",
+      "version": "1.0.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/prometheus/otlptranslator@1.0.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 29,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/prometheus/procfs",
+      "version": "0.23.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/prometheus/procfs@0.23.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 30,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/auto/sdk",
+      "version": "1.2.2",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.2",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 31,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/contrib/bridges/prometheus",
+      "version": "0.72.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/bridges/prometheus@0.72.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 32,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "version": "0.23.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@0.23.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 33,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+      "version": "0.23.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@0.23.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 34,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 35,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 36,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 37,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 38,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 39,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/exporters/prometheus",
+      "version": "0.69.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/prometheus@0.69.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 40,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/exporters/stdout/stdoutlog",
+      "version": "0.23.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutlog@0.23.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 41,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/exporters/stdout/stdoutmetric",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdoutmetric@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 42,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/exporters/stdout/stdouttrace",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/stdout/stdouttrace@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 43,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/log",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 44,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/metric",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 45,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/sdk/log",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/log@1.47.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 46,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/proto/otlp",
+      "version": "1.11.1",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/proto/otlp@1.11.1",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 47,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "golang.org/x/net",
+      "version": "0.63.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 48,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
+    },
+    {
+      "name": "golang.org/x/sys",
+      "version": "0.50.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 49,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "golang.org/x/text",
+      "version": "0.44.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 50,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "google.golang.org/genproto/googleapis/api",
+      "version": "0.0.0-20261202194610-22e8acf14972",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261202194610-22e8acf14972",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 51,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "google.golang.org/genproto/googleapis/rpc",
+      "version": "0.0.0-20261202194610-22e8acf14972",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 52,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "google.golang.org/grpc",
+      "version": "1.85.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/google.golang.org/grpc@1.85.0",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 53,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "google.golang.org/protobuf",
+      "version": "1.36.12",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/google.golang.org/protobuf@1.36.12",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 54,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "github.com/grafana/agento11y/go",
+      "version": "0.2.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/github.com/grafana/agento11y/go@0.2.0",
       "manifest_file": "examples/getting-started/go-hooks/go.mod",
       "line": 8,
       "is_direct": true,
@@ -16441,7 +17082,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/sys",
@@ -17078,7 +17722,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/sys",
@@ -21131,7 +21778,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/sys",
@@ -21430,7 +22080,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/sync",
@@ -21716,9 +22369,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6278"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "go.opentelemetry.io/auto/sdk",
@@ -21848,7 +22499,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/sys",
@@ -21930,9 +22584,9 @@
     },
     {
       "name": "github.com/openai/openai-go/v3",
-      "version": "3.29.0",
+      "version": "3.42.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/openai/openai-go/v3@3.29.0",
+      "purl": "pkg:golang/github.com/openai/openai-go/v3@3.42.0",
       "manifest_file": "go-providers/openai/go.mod",
       "line": 9,
       "is_direct": true,
@@ -22147,7 +22801,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/sys",
@@ -22433,7 +23090,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/sys",
@@ -22771,7 +23431,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/text",
@@ -23644,7 +24307,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "github.com/atotto/clipboard",
@@ -35783,7 +36449,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-85hq-9rm8-3w8q",
+        "GHSA-vr58-973w-rrxh"
+      ]
     },
     {
       "name": "proxy-addr",
@@ -37032,8 +37701,10 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-343g-5v7x-x325",
         "GHSA-3wwj-8j6r-q339",
         "GHSA-4pf9-5fpx-xmr6",
+        "GHSA-5qxq-cgm8-6j7r",
         "GHSA-7c32-79xj-j3jp",
         "GHSA-9239-v992-p74f",
         "GHSA-9hmx-4f52-v64x",
@@ -38039,9 +38710,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/claude-agent-sdk/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -38093,9 +38764,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/deepeval/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -39383,9 +40054,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/google-adk/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -39422,9 +40093,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/harbor/pyproject.toml",
       "line": 8,
       "is_direct": true,
@@ -39815,9 +40486,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/langchain/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -39869,9 +40540,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/langgraph/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -39994,9 +40665,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/litellm/pyproject.toml",
       "line": 10,
       "is_direct": true,
@@ -40087,9 +40758,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/litellm/uv.lock",
       "line": 14,
       "is_direct": true,
@@ -40366,9 +41037,9 @@
     },
     {
       "name": "filelock",
-      "version": "4.3.2",
+      "version": "4.4.2",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/filelock@4.3.2",
+      "purl": "pkg:pypi/filelock@4.4.2",
       "manifest_file": "python-frameworks/litellm/uv.lock",
       "line": 628,
       "is_direct": false,
@@ -41328,9 +41999,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/llamaindex/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -41367,9 +42038,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/openai-agents/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -41406,9 +42077,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/pydantic-ai/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -41484,9 +42155,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-frameworks/strands/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -41527,9 +42198,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-providers/anthropic/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -41566,9 +42237,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-providers/gemini/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -41605,9 +42276,9 @@
     },
     {
       "name": "agento11y",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/agento11y@0.23.0",
+      "purl": "pkg:pypi/agento11y@0.24.0",
       "manifest_file": "python-providers/openai/pyproject.toml",
       "line": 9,
       "is_direct": true,
@@ -41779,12 +42450,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "jsonschema",
+      "version": "4.23.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/jsonschema@4.23.0",
+      "manifest_file": "python/pyproject.toml",
+      "line": 23,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "pytest",
       "version": "8.2.0",
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest@8.2.0",
       "manifest_file": "python/pyproject.toml",
-      "line": 23,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -41795,12 +42479,25 @@
       ]
     },
     {
+      "name": "attrs",
+      "version": "26.1.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "manifest_file": "python/uv.lock",
+      "line": 54,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "certifi",
       "version": "2026.11.20",
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/certifi@2026.11.20",
       "manifest_file": "python/uv.lock",
-      "line": 51,
+      "line": 63,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41813,7 +42510,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/charset-normalizer@3.5.3",
       "manifest_file": "python/uv.lock",
-      "line": 60,
+      "line": 72,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41826,7 +42523,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/colorama@0.4.6",
       "manifest_file": "python/uv.lock",
-      "line": 223,
+      "line": 235,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41839,7 +42536,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/exceptiongroup@1.3.2",
       "manifest_file": "python/uv.lock",
-      "line": 232,
+      "line": 244,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41852,7 +42549,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/googleapis-common-protos@1.76.0",
       "manifest_file": "python/uv.lock",
-      "line": 244,
+      "line": 256,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41865,7 +42562,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/grpcio@1.86.0",
       "manifest_file": "python/uv.lock",
-      "line": 256,
+      "line": 268,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -41878,7 +42575,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/grpcio-tools@1.86.0",
       "manifest_file": "python/uv.lock",
-      "line": 327,
+      "line": 339,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -41891,7 +42588,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/idna@3.20",
       "manifest_file": "python/uv.lock",
-      "line": 399,
+      "line": 411,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41904,7 +42601,33 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/iniconfig@2.3.1",
       "manifest_file": "python/uv.lock",
-      "line": 408,
+      "line": 420,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "manifest_file": "python/uv.lock",
+      "line": 429,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "manifest_file": "python/uv.lock",
+      "line": 445,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41917,7 +42640,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-api@1.45.3",
       "manifest_file": "python/uv.lock",
-      "line": 417,
+      "line": 457,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -41930,7 +42653,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-exporter-http-transport@0.66b3",
       "manifest_file": "python/uv.lock",
-      "line": 429,
+      "line": 469,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41943,7 +42666,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-exporter-otlp-common@0.66b3",
       "manifest_file": "python/uv.lock",
-      "line": 446,
+      "line": 486,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41956,7 +42679,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.45.3",
       "manifest_file": "python/uv.lock",
-      "line": 458,
+      "line": 498,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -41969,7 +42692,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.45.3",
       "manifest_file": "python/uv.lock",
-      "line": 470,
+      "line": 510,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -41982,7 +42705,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.45.3",
       "manifest_file": "python/uv.lock",
-      "line": 489,
+      "line": 529,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -41995,7 +42718,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-instrumentation@0.66b3",
       "manifest_file": "python/uv.lock",
-      "line": 509,
+      "line": 549,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42008,7 +42731,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-proto@1.45.3",
       "manifest_file": "python/uv.lock",
-      "line": 524,
+      "line": 564,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -42021,7 +42744,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-sdk@1.45.3",
       "manifest_file": "python/uv.lock",
-      "line": 536,
+      "line": 576,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -42034,7 +42757,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.66b3",
       "manifest_file": "python/uv.lock",
-      "line": 550,
+      "line": 590,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42047,7 +42770,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/opentelemetry-util-genai@1.2b0",
       "manifest_file": "python/uv.lock",
-      "line": 563,
+      "line": 603,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -42060,7 +42783,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/packaging@26.4",
       "manifest_file": "python/uv.lock",
-      "line": 578,
+      "line": 618,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42073,7 +42796,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pluggy@1.7.0",
       "manifest_file": "python/uv.lock",
-      "line": 587,
+      "line": 627,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42086,7 +42809,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/protobuf@7.36.2",
       "manifest_file": "python/uv.lock",
-      "line": 596,
+      "line": 636,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -42099,7 +42822,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pygments@2.21.0",
       "manifest_file": "python/uv.lock",
-      "line": 611,
+      "line": 651,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42112,7 +42835,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pytest@9.2.0",
       "manifest_file": "python/uv.lock",
-      "line": 620,
+      "line": 660,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -42125,8 +42848,21 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/pyyaml@6.0.4",
       "manifest_file": "python/uv.lock",
-      "line": 638,
+      "line": 678,
       "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "manifest_file": "python/uv.lock",
+      "line": 760,
+      "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
@@ -42138,7 +42874,33 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/requests@2.34.2",
       "manifest_file": "python/uv.lock",
-      "line": 720,
+      "line": 775,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "0.30.0",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/rpds-py@0.30.0",
+      "manifest_file": "python/uv.lock",
+      "line": 790,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "ecosystem": "PyPI",
+      "purl": "pkg:pypi/rpds-py@2026.9.1",
+      "manifest_file": "python/uv.lock",
+      "line": 915,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42151,7 +42913,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/tomli@2.5.0",
       "manifest_file": "python/uv.lock",
-      "line": 735,
+      "line": 1055,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42164,7 +42926,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/typing-extensions@4.16.0",
       "manifest_file": "python/uv.lock",
-      "line": 807,
+      "line": 1127,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42177,7 +42939,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/urllib3@2.8.0",
       "manifest_file": "python/uv.lock",
-      "line": 816,
+      "line": 1136,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42190,7 +42952,7 @@
       "ecosystem": "PyPI",
       "purl": "pkg:pypi/wrapt@2.5.2",
       "manifest_file": "python/uv.lock",
-      "line": 825,
+      "line": 1145,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -42199,6 +42961,201 @@
     }
   ],
   "vulnerabilities": [
+    {
+      "id": "GHSA-8g4q-xg66-9fp4",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Anthropic/Grafana.Agento11y.Anthropic.csproj",
+      "line": 16
+    },
+    {
+      "id": "GHSA-cpw3-h88j-9f6x",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Anthropic/Grafana.Agento11y.Anthropic.csproj",
+      "line": 16
+    },
+    {
+      "id": "GHSA-hh2w-p6rv-4g7w",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Anthropic/Grafana.Agento11y.Anthropic.csproj",
+      "line": 16
+    },
+    {
+      "id": "GHSA-jhxf-6qff-p2jg",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Anthropic/Grafana.Agento11y.Anthropic.csproj",
+      "line": 16
+    },
+    {
+      "id": "GHSA-mr7c-36pq-2g89",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Anthropic/Grafana.Agento11y.Anthropic.csproj",
+      "line": 16
+    },
+    {
+      "id": "GHSA-8g4q-xg66-9fp4",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Gemini/Grafana.Agento11y.Gemini.csproj",
+      "line": 16
+    },
+    {
+      "id": "GHSA-cpw3-h88j-9f6x",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Gemini/Grafana.Agento11y.Gemini.csproj",
+      "line": 16
+    },
+    {
+      "id": "GHSA-hh2w-p6rv-4g7w",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Gemini/Grafana.Agento11y.Gemini.csproj",
+      "line": 16
+    },
+    {
+      "id": "GHSA-jhxf-6qff-p2jg",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Gemini/Grafana.Agento11y.Gemini.csproj",
+      "line": 16
+    },
+    {
+      "id": "GHSA-mr7c-36pq-2g89",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.Gemini/Grafana.Agento11y.Gemini.csproj",
+      "line": 16
+    },
+    {
+      "id": "GHSA-8g4q-xg66-9fp4",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.OpenAI/Grafana.Agento11y.OpenAI.csproj",
+      "line": 17
+    },
+    {
+      "id": "GHSA-cpw3-h88j-9f6x",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.OpenAI/Grafana.Agento11y.OpenAI.csproj",
+      "line": 17
+    },
+    {
+      "id": "GHSA-hh2w-p6rv-4g7w",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.OpenAI/Grafana.Agento11y.OpenAI.csproj",
+      "line": 17
+    },
+    {
+      "id": "GHSA-jhxf-6qff-p2jg",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.OpenAI/Grafana.Agento11y.OpenAI.csproj",
+      "line": 17
+    },
+    {
+      "id": "GHSA-mr7c-36pq-2g89",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y.OpenAI/Grafana.Agento11y.OpenAI.csproj",
+      "line": 17
+    },
     {
       "id": "GHSA-jwvw-v7c5-m82h",
       "package": "Google.Protobuf",
@@ -42279,6 +43236,32 @@
     },
     {
       "id": "GHSA-hh2w-p6rv-4g7w",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y/Grafana.Agento11y.csproj",
+      "line": 27
+    },
+    {
+      "id": "GHSA-jhxf-6qff-p2jg",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "dotnet/src/Grafana.Agento11y/Grafana.Agento11y.csproj",
+      "line": 27
+    },
+    {
+      "id": "GHSA-mr7c-36pq-2g89",
       "package": "System.Text.Json",
       "purl": "pkg:nuget/System.Text.Json",
       "installed_version": "",
@@ -42850,6 +43833,32 @@
       "line": 14
     },
     {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/experiments/go/go.mod",
+      "line": 18
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/experiments/go/go.mod",
+      "line": 18
+    },
+    {
       "id": "GHSA-jpvv-r467-5p4w",
       "package": "@hono/node-server",
       "purl": "pkg:npm/%40hono/node-server@2.1.1",
@@ -43017,6 +44026,84 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "examples/experiments/python/pyproject.toml",
       "line": 10
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 48
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/getting-started/go-decisions/go.mod",
+      "line": 48
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/getting-started/go-hooks/go.mod",
+      "line": 35
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/getting-started/go-hooks/go.mod",
+      "line": 35
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/getting-started/go/go.mod",
+      "line": 53
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "examples/getting-started/go/go.mod",
+      "line": 53
     },
     {
       "id": "GHSA-h4mw-j7qp-8mwm",
@@ -43669,17 +44756,160 @@
       "line": 16
     },
     {
-      "id": "GO-2026-6278",
-      "package": "github.com/gorilla/websocket",
-      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
-      "installed_version": "1.5.3",
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go-frameworks/google-adk/go.mod",
+      "line": 23
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go-frameworks/google-adk/go.mod",
+      "line": 23
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go-providers/anthropic/go.mod",
+      "line": 28
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go-providers/anthropic/go.mod",
+      "line": 28
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "go-providers/gemini/go.mod",
-      "line": 25
+      "line": 35
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go-providers/gemini/go.mod",
+      "line": 35
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go-providers/openai/go.mod",
+      "line": 28
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go-providers/openai/go.mod",
+      "line": 28
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go/go.mod",
+      "line": 27
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go/go.mod",
+      "line": 27
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go/otelgenai/conformance/go.mod",
+      "line": 34
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go/otelgenai/conformance/go.mod",
+      "line": 34
     },
     {
       "id": "GHSA-p7fg-763f-g4gf",
@@ -43693,6 +44923,32 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "js/package.json",
       "line": 76
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "plugins/agento11y/go.mod",
+      "line": 36
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "plugins/agento11y/go.mod",
+      "line": 36
     },
     {
       "id": "GHSA-6w46-j5rx-g56g",
@@ -44033,6 +45289,45 @@
       "line": 3390
     },
     {
+      "id": "GHSA-85hq-9rm8-3w8q",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.6.5",
+      "installed_version": "7.6.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3914
+    },
+    {
+      "id": "GHSA-vr58-973w-rrxh",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.6.5",
+      "installed_version": "7.6.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3914
+    },
+    {
+      "id": "GHSA-343g-5v7x-x325",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.21",
+      "installed_version": "7.5.21",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4277
+    },
+    {
       "id": "GHSA-3wwj-8j6r-q339",
       "package": "tar",
       "purl": "pkg:npm/tar@7.5.21",
@@ -44047,6 +45342,19 @@
     },
     {
       "id": "GHSA-4pf9-5fpx-xmr6",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.21",
+      "installed_version": "7.5.21",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4277
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
       "package": "tar",
       "purl": "pkg:npm/tar@7.5.21",
       "installed_version": "7.5.21",
@@ -46851,7 +48159,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "python/pyproject.toml",
-      "line": 23
+      "line": 24
     },
     {
       "id": "PYSEC-2026-1845",
@@ -46864,7 +48172,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "python/pyproject.toml",
-      "line": 23
+      "line": 24
     }
   ],
   "secrets": [
@@ -47137,8 +48445,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/claudecode/hook_test.go",
-      "start_line": 1856,
-      "end_line": 1856,
+      "start_line": 1857,
+      "end_line": 1857,
       "redacted_snippet": "const secret = \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -47148,8 +48456,8 @@
       "type": "GITHUB_TOKEN",
       "severity": "CRITICAL",
       "file_source": "plugins/agento11y/internal/agents/claudecode/hook_test.go",
-      "start_line": 2844,
-      "end_line": 2844,
+      "start_line": 2845,
+      "end_line": 2845,
       "redacted_snippet": "const secret = \"ghp_***REDACTED***\"",
       "entropy": 5.2219,
       "message": "Potential hardcoded GitHub Personal Access Token detected."
@@ -47159,8 +48467,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go",
-      "start_line": 668,
-      "end_line": 668,
+      "start_line": 724,
+      "end_line": 724,
       "redacted_snippet": "{Type: \"tool_use\", ID: \"tu_1\", Name: \"Bash\", Input: json.RawMessage(`{\"cmd\":\"deploy.sh\",\"api_key\":\"kR7f***REDACTED***\"}`)},",
       "entropy": 4.585,
       "message": "High-entropy credential candidate (H=4.58 > 4.5) detected."
@@ -47170,8 +48478,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go",
-      "start_line": 1504,
-      "end_line": 1504,
+      "start_line": 1560,
+      "end_line": 1560,
       "redacted_snippet": "{name: \"secret\", raw: json.RawMessage(`{\"token\":\"glc_***REDACTED***\",\"api_key\":\"kR7fQ2wLmZ9xTb4vNc1JhY6s\"}`)},",
       "entropy": 4.5931,
       "message": "High-entropy credential candidate (H=4.59 > 4.5) detected."
@@ -47181,8 +48489,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go",
-      "start_line": 1504,
-      "end_line": 1504,
+      "start_line": 1560,
+      "end_line": 1560,
       "redacted_snippet": "{name: \"secret\", raw: json.RawMessage(`{\"token\":\"glc_abcdefghijklmnopqrstuvwx\",\"api_key\":\"kR7f***REDACTED***\"}`)},",
       "entropy": 4.585,
       "message": "High-entropy credential candidate (H=4.58 > 4.5) detected."
@@ -47214,8 +48522,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/codex/hook/handlers_test.go",
-      "start_line": 370,
-      "end_line": 370,
+      "start_line": 372,
+      "end_line": 372,
       "redacted_snippet": "const secret = \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -47225,8 +48533,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/codex/hook/handlers_test.go",
-      "start_line": 783,
-      "end_line": 783,
+      "start_line": 794,
+      "end_line": 794,
       "redacted_snippet": "const secret = \"glc_***REDACTED***\" // trufflehog:ignore",
       "entropy": 5.1719,
       "message": "High-entropy credential candidate (H=5.17 > 4.5) detected."
@@ -47269,8 +48577,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/copilot/hook/handlers_test.go",
-      "start_line": 257,
-      "end_line": 257,
+      "start_line": 261,
+      "end_line": 261,
       "redacted_snippet": "const secret = \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -47280,8 +48588,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/copilot/hook/handlers_test.go",
-      "start_line": 960,
-      "end_line": 960,
+      "start_line": 970,
+      "end_line": 970,
       "redacted_snippet": "const token = \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -47291,8 +48599,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/copilot/hook/handlers_test.go",
-      "start_line": 961,
-      "end_line": 961,
+      "start_line": 971,
+      "end_line": 971,
       "redacted_snippet": "const apiKey = \"kR7f***REDACTED***\"",
       "entropy": 4.585,
       "message": "High-entropy credential candidate (H=4.58 > 4.5) detected."
@@ -47313,8 +48621,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/cursor/hook/emit_test.go",
-      "start_line": 295,
-      "end_line": 295,
+      "start_line": 309,
+      "end_line": 309,
       "redacted_snippet": "const token = \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -47324,8 +48632,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/cursor/hook/emit_test.go",
-      "start_line": 296,
-      "end_line": 296,
+      "start_line": 310,
+      "end_line": 310,
       "redacted_snippet": "const apiKey = \"kR7f***REDACTED***\"",
       "entropy": 4.585,
       "message": "High-entropy credential candidate (H=4.58 > 4.5) detected."
@@ -47357,8 +48665,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/agents/vibe/hook/handlers_test.go",
-      "start_line": 380,
-      "end_line": 380,
+      "start_line": 386,
+      "end_line": 386,
       "redacted_snippet": "const secret = \"glc_***REDACTED***\"",
       "entropy": 4.7069,
       "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
@@ -47434,8 +48742,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "plugins/agento11y/internal/entry/golden_integration_test.go",
-      "start_line": 691,
-      "end_line": 691,
+      "start_line": 693,
+      "end_line": 693,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 4.2048,
       "message": "Private key material header detected."
@@ -47445,8 +48753,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/entry/golden_integration_test.go",
-      "start_line": 692,
-      "end_line": 692,
+      "start_line": 694,
+      "end_line": 694,
       "redacted_snippet": "blob := base64.StdEncoding.EncodeToString([]byte(`{\"api_key\":\"kR7f***REDACTED***\"}`))",
       "entropy": 4.585,
       "message": "High-entropy credential candidate (H=4.58 > 4.5) detected."
@@ -47456,11 +48764,33 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "plugins/agento11y/internal/entry/testdata/golden/cursor-basic/scenario.json",
-      "start_line": 26,
-      "end_line": 26,
+      "start_line": 40,
+      "end_line": 40,
       "redacted_snippet": "\"tool_input\": {\"command\": \"ls *.go\", \"api_key\": \"kR7f***REDACTED***\"},",
       "entropy": 4.585,
       "message": "High-entropy credential candidate (H=4.58 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-002",
+      "type": "GITHUB_TOKEN",
+      "severity": "CRITICAL",
+      "file_source": "plugins/agento11y/internal/guardeval/transform_test.go",
+      "start_line": 167,
+      "end_line": 167,
+      "redacted_snippet": "const pat1 = \"ghp_***REDACTED***\" // trufflehog:ignore",
+      "entropy": 0.669,
+      "message": "Potential hardcoded GitHub Personal Access Token detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-002",
+      "type": "GITHUB_TOKEN",
+      "severity": "CRITICAL",
+      "file_source": "plugins/agento11y/internal/guardeval/transform_test.go",
+      "start_line": 168,
+      "end_line": 168,
+      "redacted_snippet": "const pat2 = \"ghp_***REDACTED***\" // trufflehog:ignore",
+      "entropy": 0.669,
+      "message": "Potential hardcoded GitHub Personal Access Token detected."
     },
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -47478,8 +48808,8 @@
       "type": "GITHUB_TOKEN",
       "severity": "CRITICAL",
       "file_source": "plugins/agento11y/internal/history/export_test.go",
-      "start_line": 742,
-      "end_line": 742,
+      "start_line": 757,
+      "end_line": 757,
       "redacted_snippet": "const openCodeV2ExportSecret = \"ghp_***REDACTED***\"",
       "entropy": 5.2219,
       "message": "Potential hardcoded GitHub Personal Access Token detected."
@@ -47598,6 +48928,17 @@
       "rule_id": "ATRUSS-SEC-002",
       "type": "GITHUB_TOKEN",
       "severity": "CRITICAL",
+      "file_source": "plugins/agento11y/internal/local/guardlog_test.go",
+      "start_line": 259,
+      "end_line": 259,
+      "redacted_snippet": "const token = \"ghp_***REDACTED***\"",
+      "entropy": 0.669,
+      "message": "Potential hardcoded GitHub Personal Access Token detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-002",
+      "type": "GITHUB_TOKEN",
+      "severity": "CRITICAL",
       "file_source": "plugins/agento11y/internal/local/guardpacks_cases_test.go",
       "start_line": 288,
       "end_line": 288,
@@ -47621,8 +48962,8 @@
       "type": "GITHUB_TOKEN",
       "severity": "CRITICAL",
       "file_source": "plugins/agento11y/internal/local/server_test.go",
-      "start_line": 4285,
-      "end_line": 4285,
+      "start_line": 4492,
+      "end_line": 4492,
       "redacted_snippet": "`\"parts\":[{\"kind\":\"tool_call\",\"tool_call\":{\"id\":\"c1\",\"name\":\"Bash\",\"input_json\":{\"command\":\"echo ghp_***REDACTED***\"}}}]}]}}`",
       "entropy": 0.669,
       "message": "Potential hardcoded GitHub Personal Access Token detected."
@@ -47632,8 +48973,8 @@
       "type": "GITHUB_TOKEN",
       "severity": "CRITICAL",
       "file_source": "plugins/agento11y/internal/local/server_test.go",
-      "start_line": 4293,
-      "end_line": 4293,
+      "start_line": 4500,
+      "end_line": 4500,
       "redacted_snippet": "assert.NotContains(t, string(raw), \"ghp_***REDACTED***\")",
       "entropy": 0.669,
       "message": "Potential hardcoded GitHub Personal Access Token detected."

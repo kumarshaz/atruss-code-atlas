@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "beyla",
-  "sha": "e5c951a06971972d70101644bdcda22b8401eb54",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "0d6b50e9c947ab60d8e686f122d9b0f5ab8c98ab",
+  "analyzed_at": "2026-12-13T22:37:42Z",
   "workflows": [
     {
       "id": "_required-check-scope.yml",
@@ -157,7 +157,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/agent_fix-obi.yml",
           "start_line": 13,
-          "end_line": 417,
+          "end_line": 424,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
@@ -167,8 +167,8 @@
           "message": "Job 'triage' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/agent_fix-obi.yml",
-          "start_line": 175,
-          "end_line": 184,
+          "start_line": 176,
+          "end_line": 185,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -178,8 +178,8 @@
           "message": "Job 'plan' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/agent_fix-obi.yml",
-          "start_line": 261,
-          "end_line": 270,
+          "start_line": 265,
+          "end_line": 274,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -189,8 +189,8 @@
           "message": "Job 'implement' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/agent_fix-obi.yml",
-          "start_line": 352,
-          "end_line": 361,
+          "start_line": 359,
+          "end_line": 368,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         }
       ]
@@ -302,8 +302,8 @@
           "message": "HIGH: Job 'publish-obi-adoption' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/bot_sync-obi-submodule.yml",
-          "start_line": 235,
-          "end_line": 368,
+          "start_line": 236,
+          "end_line": 369,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -325,7 +325,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/bot_sync-obi-submodule.yml",
           "start_line": 72,
-          "end_line": 233,
+          "end_line": 234,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -335,8 +335,8 @@
           "message": "Job 'publish-obi-adoption' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/bot_sync-obi-submodule.yml",
-          "start_line": 235,
-          "end_line": 368,
+          "start_line": 236,
+          "end_line": 369,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -346,8 +346,8 @@
           "message": "Job 'reconcile-managed-obi-adoption' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/bot_sync-obi-submodule.yml",
-          "start_line": 369,
-          "end_line": 403,
+          "start_line": 370,
+          "end_line": 404,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -357,8 +357,8 @@
           "message": "Job 'writer-disabled-report' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/bot_sync-obi-submodule.yml",
-          "start_line": 404,
-          "end_line": 417,
+          "start_line": 405,
+          "end_line": 418,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -593,7 +593,7 @@
         },
         {
           "id": "smoke",
-          "name": "Build and run mise in devcontainer",
+          "name": "Build and run Make in devcontainer",
           "runner": "ubuntu-latest",
           "steps_count": 3,
           "needs": [
@@ -790,7 +790,7 @@
           "id": "bump-chart",
           "name": "Bump Helm chart appVersion and version",
           "runner": "ubuntu-latest",
-          "steps_count": 13,
+          "steps_count": 12,
           "needs": []
         }
       ],
@@ -825,7 +825,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/helm-chart-bump.yml",
           "start_line": 25,
-          "end_line": 206,
+          "end_line": 200,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -904,7 +904,7 @@
           "id": "run-unit-tests",
           "name": "Unit Tests",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 2,
           "needs": []
         },
         {
@@ -931,6 +931,13 @@
           ]
         },
         {
+          "id": "run-pod-label-upgrade-test",
+          "name": "Pod Label Upgrade Test",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": []
+        },
+        {
           "id": "required-check",
           "name": "Beyla Helm CI",
           "runner": "ubuntu-latest",
@@ -939,13 +946,14 @@
             "run-unit-tests",
             "lint-helm-chart",
             "list-integration-tests",
-            "run-integration-tests"
+            "run-integration-tests",
+            "run-pod-label-upgrade-test"
           ]
         }
       ],
       "dag_metrics": {
-        "node_count": 5,
-        "edge_count": 5,
+        "node_count": 6,
+        "edge_count": 6,
         "is_valid_dag": true,
         "max_depth": 2
       },
@@ -956,14 +964,16 @@
           "list-integration-tests": 0.0,
           "required-check": 0.0,
           "run-integration-tests": 0.0,
+          "run-pod-label-upgrade-test": 0.0,
           "run-unit-tests": 0.0
         },
         "pagerank": {
-          "lint-helm-chart": 0.114139,
-          "list-integration-tests": 0.114139,
-          "required-check": 0.494935,
-          "run-integration-tests": 0.162648,
-          "run-unit-tests": 0.114139
+          "lint-helm-chart": 0.09424,
+          "list-integration-tests": 0.09424,
+          "required-check": 0.488749,
+          "run-integration-tests": 0.134291,
+          "run-pod-label-upgrade-test": 0.09424,
+          "run-unit-tests": 0.09424
         },
         "downstream_impact": {
           "lint-helm-chart": [
@@ -977,6 +987,9 @@
           "run-integration-tests": [
             "required-check"
           ],
+          "run-pod-label-upgrade-test": [
+            "required-check"
+          ],
           "run-unit-tests": [
             "required-check"
           ]
@@ -986,11 +999,23 @@
           "run-integration-tests",
           "list-integration-tests",
           "lint-helm-chart",
+          "run-pod-label-upgrade-test",
           "run-unit-tests"
         ],
         "max_blast_radius": 2
       },
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'run-pod-label-upgrade-test' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/helm-test.yml",
+          "start_line": 142,
+          "end_line": 160,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
         {
           "rule_id": "ATRUSS-PIPE-003",
           "type": "NO_ARTIFACT_HANDOFF",
@@ -998,8 +1023,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/helm-test.yml",
-          "start_line": 102,
-          "end_line": 145,
+          "start_line": 97,
+          "end_line": 140,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -1010,7 +1035,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/helm-test.yml",
           "start_line": 28,
-          "end_line": 43,
+          "end_line": 38,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1020,8 +1045,8 @@
           "message": "Job 'lint-helm-chart' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/helm-test.yml",
-          "start_line": 45,
-          "end_line": 79,
+          "start_line": 40,
+          "end_line": 74,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1031,8 +1056,8 @@
           "message": "Job 'list-integration-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/helm-test.yml",
-          "start_line": 81,
-          "end_line": 101,
+          "start_line": 76,
+          "end_line": 96,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1042,8 +1067,19 @@
           "message": "Job 'run-integration-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/helm-test.yml",
-          "start_line": 102,
-          "end_line": 145,
+          "start_line": 97,
+          "end_line": 140,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'run-pod-label-upgrade-test' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/helm-test.yml",
+          "start_line": 142,
+          "end_line": 160,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1649,7 +1685,7 @@
           "id": "build",
           "name": "build",
           "runner": "${{ matrix.runner }}",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": [
             "resolve-version"
           ]
@@ -1709,7 +1745,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_inject_sdk_image.yml",
           "start_line": 87,
-          "end_line": 141,
+          "end_line": 148,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1731,7 +1767,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_inject_sdk_image.yml",
           "start_line": 87,
-          "end_line": 141,
+          "end_line": 148,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1741,8 +1777,8 @@
           "message": "Job 'create-manifest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish_inject_sdk_image.yml",
-          "start_line": 143,
-          "end_line": 196,
+          "start_line": 150,
+          "end_line": 203,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1760,7 +1796,7 @@
           "id": "vendor-obi-macos",
           "name": "Vendor OBI on macOS",
           "runner": "macos-26",
-          "steps_count": 4,
+          "steps_count": 5,
           "needs": []
         },
         {
@@ -1774,14 +1810,14 @@
           "id": "generate",
           "name": "Generate",
           "runner": "ubuntu-latest",
-          "steps_count": 12,
+          "steps_count": 11,
           "needs": []
         },
         {
           "id": "lint",
           "name": "Lint",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 6,
           "needs": [
             "generate"
           ]
@@ -1797,7 +1833,7 @@
           "id": "unit-test",
           "name": "Unit test ${{ matrix.description }}",
           "runner": "ubuntu-latest",
-          "steps_count": 6,
+          "steps_count": 7,
           "needs": [
             "generate"
           ]
@@ -1882,9 +1918,20 @@
           "message": "CRITICAL: Job 'obi-adoption-tests' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull_request.yml",
-          "start_line": 39,
-          "end_line": 53,
+          "start_line": 44,
+          "end_line": 58,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'vendor-obi-macos' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pull_request.yml",
+          "start_line": 33,
+          "end_line": 35,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         }
       ]
     },
@@ -1908,7 +1955,7 @@
           "id": "test-matrix",
           "name": "Build Beyla integration matrix",
           "runner": "ubuntu-x64",
-          "steps_count": 3,
+          "steps_count": 2,
           "needs": [
             "scope"
           ]
@@ -1993,7 +2040,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull_request_beyla_integration_tests.yml",
           "start_line": 38,
-          "end_line": 63,
+          "end_line": 58,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2046,99 +2093,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull_request_check_license.yml",
           "start_line": 14,
-          "end_line": 27,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "pull_request_deb_package.yml",
-      "path": ".github/workflows/pull_request_deb_package.yml",
-      "name": "Debian package tests",
-      "triggers": [
-        "push",
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "scope",
-          "name": "scope",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        },
-        {
-          "id": "package-tests",
-          "name": "Debian package tests",
-          "runner": "ubuntu-latest",
-          "steps_count": 2,
-          "needs": [
-            "scope"
-          ]
-        },
-        {
-          "id": "required-check",
-          "name": "Beyla Debian package CI",
-          "runner": "ubuntu-latest",
-          "steps_count": 1,
-          "needs": [
-            "scope",
-            "package-tests"
-          ]
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 3,
-        "is_valid_dag": true,
-        "max_depth": 2
-      },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/pull_request_deb_package.yml",
-          "source_job": "scope",
-          "target_workflow": ".github/workflows/_required-check-scope.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "package-tests": 0.0,
-          "required-check": 0.0,
-          "scope": 0.0
-        },
-        "pagerank": {
-          "package-tests": 0.281551,
-          "required-check": 0.520869,
-          "scope": 0.19758
-        },
-        "downstream_impact": {
-          "package-tests": [
-            "required-check"
-          ],
-          "required-check": [],
-          "scope": [
-            "package-tests",
-            "required-check"
-          ]
-        },
-        "critical_nodes": [
-          "required-check",
-          "package-tests",
-          "scope"
-        ],
-        "max_blast_radius": 2
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'package-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/pull_request_deb_package.yml",
-          "start_line": 31,
-          "end_line": 42,
+          "end_line": 28,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2163,7 +2118,7 @@
           "id": "test-matrix",
           "name": "Build integration matrix",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 3,
           "needs": [
             "scope"
           ]
@@ -2172,7 +2127,7 @@
           "id": "test",
           "name": "${{ matrix.description }}",
           "runner": "ubuntu-latest",
-          "steps_count": 14,
+          "steps_count": 15,
           "needs": [
             "test-matrix"
           ]
@@ -2261,7 +2216,7 @@
           "id": "test-matrix",
           "name": "Build ARM integration matrix",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 3,
           "needs": [
             "scope"
           ]
@@ -2270,7 +2225,7 @@
           "id": "test",
           "name": "${{ matrix.description }}",
           "runner": "ubuntu-26.04-arm",
-          "steps_count": 12,
+          "steps_count": 13,
           "needs": [
             "test-matrix"
           ]
@@ -2359,7 +2314,7 @@
           "id": "test-matrix",
           "name": "Build integration k8s matrix",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 3,
           "needs": [
             "scope"
           ]
@@ -2368,7 +2323,7 @@
           "id": "test",
           "name": "${{ matrix.basename }}",
           "runner": "ubuntu-latest",
-          "steps_count": 13,
+          "steps_count": 14,
           "needs": [
             "scope",
             "test-matrix"
@@ -2458,7 +2413,7 @@
           "id": "test-matrix",
           "name": "Build oats matrix",
           "runner": "ubuntu-latest",
-          "steps_count": 4,
+          "steps_count": 3,
           "needs": [
             "scope"
           ]
@@ -2476,7 +2431,7 @@
           "id": "test",
           "name": "${{ matrix.basename }}",
           "runner": "ubuntu-latest",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": [
             "scope",
             "test-matrix"
@@ -2553,6 +2508,58 @@
         "max_blast_radius": 4
       },
       "anti_patterns": []
+    },
+    {
+      "id": "pull_request_sdk_artifacts.yml",
+      "path": ".github/workflows/pull_request_sdk_artifacts.yml",
+      "name": "SDK artifacts build",
+      "triggers": [
+        "pull_request"
+      ],
+      "jobs": [
+        {
+          "id": "build",
+          "name": "Build SDK artifacts and image (${{ matrix.arch }})",
+          "runner": "${{ matrix.runner }}",
+          "steps_count": 4,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "build": 0.0
+        },
+        "pagerank": {
+          "build": 1.0
+        },
+        "downstream_impact": {
+          "build": []
+        },
+        "critical_nodes": [
+          "build"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pull_request_sdk_artifacts.yml",
+          "start_line": 19,
+          "end_line": 46,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
     },
     {
       "id": "pull_request_test_docker_build.yml",
@@ -2644,7 +2651,7 @@
           "id": "release-binaries",
           "name": "Release compiled binaries for Linux/${{inputs.arch}}",
           "runner": "${{inputs.runner}}",
-          "steps_count": 4,
+          "steps_count": 6,
           "needs": []
         }
       ],
@@ -2679,7 +2686,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-binaries-base.yml",
           "start_line": 16,
-          "end_line": 43,
+          "end_line": 54,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2690,7 +2697,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-binaries-base.yml",
           "start_line": 16,
-          "end_line": 43,
+          "end_line": 54,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2718,13 +2725,6 @@
           "needs": []
         },
         {
-          "id": "release-deb-amd64",
-          "name": "release-deb-amd64",
-          "runner": "ubuntu-latest",
-          "steps_count": 3,
-          "needs": []
-        },
-        {
           "id": "build-alloy-beyla",
           "name": "build-alloy-beyla",
           "runner": "unspecified",
@@ -2745,7 +2745,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 5,
+        "node_count": 4,
         "edge_count": 3,
         "is_valid_dag": true,
         "max_depth": 2
@@ -2778,18 +2778,16 @@
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build-alloy-beyla": 0.166667,
+          "build-alloy-beyla": 0.333333,
           "deploy-alloy-beyla-dev": 0.0,
           "release-amd64": 0.0,
-          "release-arm64": 0.0,
-          "release-deb-amd64": 0.0
+          "release-arm64": 0.0
         },
         "pagerank": {
-          "build-alloy-beyla": 0.300166,
-          "deploy-alloy-beyla-dev": 0.366315,
-          "release-amd64": 0.111173,
-          "release-arm64": 0.111173,
-          "release-deb-amd64": 0.111173
+          "build-alloy-beyla": 0.337711,
+          "deploy-alloy-beyla-dev": 0.412133,
+          "release-amd64": 0.125078,
+          "release-arm64": 0.125078
         },
         "downstream_impact": {
           "build-alloy-beyla": [
@@ -2803,15 +2801,13 @@
           "release-arm64": [
             "build-alloy-beyla",
             "deploy-alloy-beyla-dev"
-          ],
-          "release-deb-amd64": []
+          ]
         },
         "critical_nodes": [
           "build-alloy-beyla",
           "deploy-alloy-beyla-dev",
           "release-amd64",
-          "release-arm64",
-          "release-deb-amd64"
+          "release-arm64"
         ],
         "max_blast_radius": 2
       },
@@ -2841,23 +2837,12 @@
         {
           "rule_id": "ATRUSS-PIPE-001",
           "type": "NO_TEST_GATE",
-          "severity": "CRITICAL",
-          "message": "CRITICAL: Job 'release-deb-amd64' performs deployment without upstream test gates ('needs:' block is empty).",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-binaries.yml",
-          "start_line": 27,
-          "end_line": 48,
-          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-001",
-          "type": "NO_TEST_GATE",
           "severity": "HIGH",
           "message": "HIGH: Job 'deploy-alloy-beyla-dev' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-binaries.yml",
-          "start_line": 59,
-          "end_line": 66,
+          "start_line": 36,
+          "end_line": 43,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -2870,17 +2855,6 @@
           "start_line": 11,
           "end_line": 17,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'release-deb-amd64' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/release-binaries.yml",
-          "start_line": 27,
-          "end_line": 48,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
     },
@@ -2960,7 +2934,7 @@
           "id": "reconcile",
           "name": "reconcile",
           "runner": "ubuntu-latest",
-          "steps_count": 3,
+          "steps_count": 2,
           "needs": []
         }
       ],
@@ -2995,7 +2969,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-reconciliation.yml",
           "start_line": 12,
-          "end_line": 32,
+          "end_line": 26,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3047,7 +3021,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-train-prepare.yml",
           "start_line": 37,
-          "end_line": 110,
+          "end_line": 111,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3100,6 +3074,70 @@
           "file_source": ".github/workflows/release-train-tag.yml",
           "start_line": 28,
           "end_line": 91,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "sbom-on-release.yml",
+      "path": ".github/workflows/sbom-on-release.yml",
+      "name": "SBOM on Release",
+      "triggers": [
+        "release",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "export-sbom",
+          "name": "Export SBOM and attach to release",
+          "runner": "ubuntu-latest",
+          "steps_count": 5,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "export-sbom": 0.0
+        },
+        "pagerank": {
+          "export-sbom": 1.0
+        },
+        "downstream_impact": {
+          "export-sbom": []
+        },
+        "critical_nodes": [
+          "export-sbom"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'export-sbom' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sbom-on-release.yml",
+          "start_line": 22,
+          "end_line": 68,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'export-sbom' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/sbom-on-release.yml",
+          "start_line": 22,
+          "end_line": 68,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3401,7 +3439,7 @@
           "id": "vm-test-matrix",
           "name": "Build VM integration matrix",
           "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "steps_count": 4,
           "needs": [
             "scope"
           ]
@@ -3410,7 +3448,7 @@
           "id": "prep",
           "name": "Prep VM test artifacts",
           "runner": "ubuntu-latest",
-          "steps_count": 15,
+          "steps_count": 16,
           "needs": [
             "scope",
             "vm-test-matrix"
@@ -3420,7 +3458,7 @@
           "id": "test",
           "name": "kernel ${{ matrix.kernel.id }} ${{ matrix.test.description }}",
           "runner": "ubuntu-latest",
-          "steps_count": 13,
+          "steps_count": 12,
           "needs": [
             "scope",
             "vm-test-matrix",

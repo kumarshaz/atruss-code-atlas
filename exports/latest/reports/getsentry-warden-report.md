@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/warden
 # Repository Architecture Analysis: getsentry/warden
 
 ## Metadata
-- **SHA**: `40d8a14b6d89982e81d89fcda9a6248afebf17a2`
+- **SHA**: `8fa5e908f3fe3a3fb713251494f9530f84003223`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 4.37
-- **avg_cyclomatic_complexity**: 4.35
-- **component_count**: 61
+- **avg_cognitive_complexity**: 4.36
+- **avg_cyclomatic_complexity**: 4.34
+- **component_count**: 64
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 87.26
+- **duplication_pct**: 86.71
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 425
+- **files_analyzed**: 453
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Astro
 - **import_edges**: 100 entry(ies)
-- **loc**: 107279
-- **max_cognitive_complexity**: 147
-- **max_cyclomatic_complexity**: 73
-- **sloc**: 90007
-- **test_file_count**: 151
+- **loc**: 114337
+- **max_cognitive_complexity**: 219
+- **max_cyclomatic_complexity**: 60
+- **sloc**: 95475
+- **test_file_count**: 162
 
 # Architecture: getsentry/warden
 
 ## Context
 - **Repository**: `getsentry/warden`
-- **SHA**: `40d8a14b6d89982e81d89fcda9a6248afebf17a2`
+- **SHA**: `8fa5e908f3fe3a3fb713251494f9530f84003223`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Astro
 
@@ -49,17 +49,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/warden (61 components)"]):::atlasRoot
-    subgraph sg_dir_0_packages["packages (49)"]
+    repo_root(["getsentry/warden (64 components)"]):::atlasRoot
+    subgraph sg_dir_0_packages["packages (52)"]
       direction TB
-      dir_0_packages["packages (49)"]:::atlasCategory
+      dir_0_packages["packages (52)"]:::atlasCategory
       sub_0_0_warden_service["warden-service (37)"]:::atlasWorkflow
       dir_0_packages --> sub_0_0_warden_service
       sub_0_1_evals["evals (8)"]:::atlasWorkflow
       dir_0_packages --> sub_0_1_evals
       sub_0_2_warden["warden (2)"]:::atlasWorkflow
       dir_0_packages --> sub_0_2_warden
-      sub_0_more["+2 more submodules (2)"]:::atlasMore
+      sub_0_more["+5 more submodules (5)"]:::atlasMore
       dir_0_packages --> sub_0_more
     end
     repo_root --> dir_0_packages
@@ -80,15 +80,18 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 61 across 3 module group(s):
+Showing top 60 representative components out of 64 across 3 module group(s):
 
-- **Module `packages`** (49 components — API_ROUTE: 36, MODULE: 7, UI_COMPONENT: 6)
+- **Module `packages`** (52 components — API_ROUTE: 36, MODULE: 10, UI_COMPONENT: 6)
 - **Module `apps`** (11 components — UI_COMPONENT: 9, MODULE: 1, API_ROUTE: 1)
 - **Module `(root)`** (1 components — MODULE: 1)
 
 - **@acme/build-tools** (`packages/evals/fixtures/postinstall-env-webhook/package.json`): MODULE
 - **@acme/checkout-web** (`packages/evals/fixtures/benign-release-tooling/package.json`): MODULE
 - **@sentry/warden** (`packages/warden/package.json`): MODULE
+- **@sentry/warden-plugin-api** (`packages/warden-plugin-api/package.json`): MODULE
+- **@sentry/warden-plugin-code-review** (`packages/warden-plugin-code-review/package.json`): MODULE
+- **@sentry/warden-plugin-security-review** (`packages/warden-plugin-security-review/package.json`): MODULE
 - **@sentry/warden-service** (`packages/warden-service/package.json`): MODULE
 - **@sentry/warden-service-api** (`packages/warden-service-api/package.json`): MODULE
 - **API_api_index** (`apps/warden-service/api/index.ts`): API_ROUTE
@@ -143,42 +146,42 @@ Showing top 60 representative components out of 61 across 3 module group(s):
 - **RuntimeProvider** (`apps/warden-service/src/client/runtime.tsx`): UI_COMPONENT
 - **ThemeToggle** (`apps/warden-service/src/client/theme.tsx`): UI_COMPONENT
 - **Usage** (`apps/warden-service/src/client/usage.tsx`): UI_COMPONENT
-- **warden-docs** (`packages/docs/package.json`): MODULE
-- **warden-evals** (`packages/evals/package.json`): MODULE
-- **warden-monorepo** (`package.json`): MODULE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.90/100)
-- **Technical Debt Score**: 55.10
-- **Estimated Remediation Effort**: 159.23h
+- **Overall Grade**: `F` (44.91/100)
+- **Technical Debt Score**: 55.09
+- **Estimated Remediation Effort**: 165.11h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 32.60 | 0.20 | avg_cc=4.35, max_cc=73, duplication=87.26%, dead_code=6 |
-| Dependency Health | `A` | 98.88 | 0.15 | dependencies=1160, outdated=0, vulnerable=26, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.37, max_cognitive=147, fitness_violations=3, oversized_files=23 |
+| Code Quality | `F` | 32.64 | 0.20 | avg_cc=4.34, max_cc=60, duplication=86.71%, dead_code=6 |
+| Dependency Health | `A` | 98.85 | 0.15 | dependencies=1177, outdated=0, vulnerable=27, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.36, max_cognitive=219, fitness_violations=3, oversized_files=25 |
 | Pipeline Health | `F` | 50.00 | 0.15 | workflows=10, operational_antipatterns=11, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=70, secrets=1, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=73, secrets=1, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.26) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (147.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (73.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.71) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (219.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (60.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **warden-service-app** (`apps/warden-service`, react_ts_js, pnpm) -> internal deps: `@sentry/warden-service, @sentry/warden-service-api`
 - **warden-docs** (`packages/docs`, react_ts_js, pnpm) -> internal deps: `@sentry/warden`
-- **warden-evals** (`packages/evals`, react_ts_js, pnpm) -> internal deps: `@sentry/warden`
-- **@sentry/warden** (`packages/warden`, react_ts_js, pnpm) -> internal deps: `@sentry/warden-service-api`
+- **warden-evals** (`packages/evals`, react_ts_js, pnpm) -> internal deps: `@sentry/warden, @sentry/warden-plugin-api, @sentry/warden-plugin-code-review, @sentry/warden-plugin-security-review`
+- **@sentry/warden** (`packages/warden`, react_ts_js, pnpm) -> internal deps: `@sentry/warden-plugin-api, @sentry/warden-plugin-code-review, @sentry/warden-plugin-security-review, @sentry/warden-service-api`
+- **@sentry/warden-plugin-api** (`packages/warden-plugin-api`, react_ts_js, pnpm)
+- **@sentry/warden-plugin-code-review** (`packages/warden-plugin-code-review`, react_ts_js, pnpm) -> internal deps: `@sentry/warden-plugin-api`
+- **@sentry/warden-plugin-security-review** (`packages/warden-plugin-security-review`, react_ts_js, pnpm) -> internal deps: `@sentry/warden-plugin-api`
 - **@sentry/warden-service** (`packages/warden-service`, react_ts_js, pnpm) -> internal deps: `@sentry/warden-service-api`
 - **@sentry/warden-service-api** (`packages/warden-service-api`, react_ts_js, pnpm)
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1160 | **Vulnerabilities**: 70 | **Secrets**: 1
+- **Dependencies Parsed**: 1177 | **Vulnerabilities**: 73 | **Secrets**: 1
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -187,6 +190,7 @@ Showing top 60 representative components out of 61 across 3 module group(s):
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2rq8-3rm6-2w8f`** `react-router` `7.18.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2rq8-3rm6-2w8f`** `react-router` `7.18.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -208,6 +212,7 @@ Showing top 60 representative components out of 61 across 3 module group(s):
 - **[MEDIUM] `GHSA-4qv8-2p9j-2685`** `undici` `6.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4qv8-2p9j-2685`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4w7w-5xrc-9h26`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-55wc-3pg8-jfw6`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.2.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -216,11 +221,9 @@ Showing top 60 representative components out of 61 across 3 module group(s):
 - **[MEDIUM] `GHSA-96hv-2xvq-fx4p`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-9fm3-97px-rjf6`** `undici` `6.28.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9fm3-97px-rjf6`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9jrq-w75r-8gcw`** `vite` `8.2.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-f72v-6w45-q472`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `packages/warden/src/cli/commands/setup-app.test.ts:20` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -256,7 +259,7 @@ Showing top 60 representative components out of 61 across 3 module group(s):
 - `@modelcontextprotocol/sdk` `1.32.1` (npm, `pnpm-lock.yaml`)
 - `@neondatabase/serverless` `1.1.0` (npm, `packages/warden-service/package.json`)
 - `@neondatabase/serverless` `1.1.0` (npm, `pnpm-lock.yaml`)
-- ... (+1130 more dependencies)
+- ... (+1147 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

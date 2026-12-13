@@ -1911,10 +1911,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 79.55,
+    "overall_score": 76.67,
     "overall_grade": "C",
-    "technical_debt_score": 20.45,
-    "remediation_hours": 15.11,
+    "technical_debt_score": 23.33,
+    "remediation_hours": 17.83,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1925,10 +1925,10 @@
       },
       "security": {
         "name": "Security",
-        "score": 48.0,
+        "score": 34.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=0, pipeline_security_findings=3"
+        "details": "vulnerabilities=2, secrets=0, pipeline_security_findings=3"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1946,10 +1946,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 84.44,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=89, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=89, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2128,7 +2128,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "k8s.io/api",
@@ -3119,19 +3122,46 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 18
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 18
+    }
+  ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "4de96e9e-ea62-470e-bba0-6d3c5d954a7a",
+      "source": "bf0c8ba2-6ca2-47f5-b204-77a044d9c793",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "4de96e9e-ea62-470e-bba0-6d3c5d954a7a",
+      "source": "bf0c8ba2-6ca2-47f5-b204-77a044d9c793",
       "source_type": "code_module",
       "target": "Dockerfile.fips",
       "target_type": "container",

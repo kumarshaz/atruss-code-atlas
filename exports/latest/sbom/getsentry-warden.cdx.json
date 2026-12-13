@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:aee67648-5363-4f51-abed-439b9e421cfe",
+  "serialNumber": "urn:uuid:df2f9943-b2a5-4935-a238-64747a8e7eff",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/getsentry/warden@40d8a14b6d89982e81d89fcda9a6248afebf17a2",
+      "bom-ref": "pkg:github/getsentry/warden@8fa5e908f3fe3a3fb713251494f9530f84003223",
       "name": "getsentry/warden",
-      "version": "40d8a14b6d89982e81d89fcda9a6248afebf17a2"
+      "version": "8fa5e908f3fe3a3fb713251494f9530f84003223"
     }
   },
   "components": [
@@ -7899,6 +7899,69 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/%40sentry/warden-plugin-api",
+      "name": "@sentry/warden-plugin-api",
+      "purl": "pkg:npm/%40sentry/warden-plugin-api",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "packages/evals/package.json,packages/warden-plugin-code-review/package.json,packages/warden-plugin-security-review/package.json,packages/warden/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40sentry/warden-plugin-code-review",
+      "name": "@sentry/warden-plugin-code-review",
+      "purl": "pkg:npm/%40sentry/warden-plugin-code-review",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "packages/evals/package.json,packages/warden/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40sentry/warden-plugin-security-review",
+      "name": "@sentry/warden-plugin-security-review",
+      "purl": "pkg:npm/%40sentry/warden-plugin-security-review",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "packages/evals/package.json,packages/warden/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/%40sentry/warden-service",
       "name": "@sentry/warden-service",
       "purl": "pkg:npm/%40sentry/warden-service",
@@ -8837,7 +8900,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/warden-service/package.json,package.json,packages/evals/package.json,packages/warden-service-api/package.json,packages/warden-service/package.json,pnpm-lock.yaml"
+          "value": "apps/warden-service/package.json,package.json,packages/evals/package.json,packages/warden-plugin-api/package.json,packages/warden-plugin-code-review/package.json,packages/warden-plugin-security-review/package.json,packages/warden-service-api/package.json,packages/warden-service/package.json,pnpm-lock.yaml"
         }
       ]
     },
@@ -22169,7 +22232,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/warden-service/package.json,package.json,packages/evals/fixtures/postinstall-env-webhook/package.json,packages/evals/package.json,packages/warden-service-api/package.json,packages/warden-service/package.json,pnpm-lock.yaml"
+          "value": "apps/warden-service/package.json,package.json,packages/evals/fixtures/postinstall-env-webhook/package.json,packages/evals/package.json,packages/warden-plugin-api/package.json,packages/warden-plugin-code-review/package.json,packages/warden-plugin-security-review/package.json,packages/warden-service-api/package.json,packages/warden-service/package.json,pnpm-lock.yaml"
         }
       ]
     },
@@ -22961,7 +23024,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/warden-service/package.json,package.json,packages/evals/fixtures/benign-release-tooling/package.json,packages/evals/fixtures/postinstall-env-webhook/package.json,packages/evals/package.json,packages/warden-service-api/package.json,packages/warden-service/package.json,pnpm-lock.yaml"
+          "value": "apps/warden-service/package.json,package.json,packages/evals/fixtures/benign-release-tooling/package.json,packages/evals/fixtures/postinstall-env-webhook/package.json,packages/evals/package.json,packages/warden-plugin-api/package.json,packages/warden-plugin-code-review/package.json,packages/warden-plugin-security-review/package.json,packages/warden-service-api/package.json,packages/warden-service/package.json,pnpm-lock.yaml"
         }
       ]
     },
@@ -23474,7 +23537,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/getsentry/warden@40d8a14b6d89982e81d89fcda9a6248afebf17a2",
+      "ref": "pkg:github/getsentry/warden@8fa5e908f3fe3a3fb713251494f9530f84003223",
       "dependsOn": [
         "pkg:npm/%40ai-sdk/gateway@3.0.173",
         "pkg:npm/%40anthropic-ai/claude-agent-sdk@0.3.150",
@@ -23499,6 +23562,9 @@
         "pkg:npm/%40sentry/roach@0.4.0",
         "pkg:npm/%40sentry/starlight-theme@0.9.1",
         "pkg:npm/%40sentry/warden",
+        "pkg:npm/%40sentry/warden-plugin-api",
+        "pkg:npm/%40sentry/warden-plugin-code-review",
+        "pkg:npm/%40sentry/warden-plugin-security-review",
         "pkg:npm/%40sentry/warden-service",
         "pkg:npm/%40sentry/warden-service-api",
         "pkg:npm/%40testing-library/react@16.3.3",
@@ -24998,6 +25064,18 @@
     },
     {
       "ref": "pkg:npm/%40sentry/warden",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/warden-plugin-api",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/warden-plugin-code-review",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/warden-plugin-security-review",
       "dependsOn": []
     },
     {
@@ -28000,6 +28078,39 @@
       ]
     },
     {
+      "id": "GHSA-2xp8-p559-r942",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2xp8-p559-r942"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/css-what@7.0.0",
+          "versions": [
+            {
+              "version": "7.0.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-333x-w4r6-6crp",
       "source": {
         "name": "OSV",
@@ -28561,6 +28672,39 @@
       ]
     },
     {
+      "id": "GHSA-4x64-245j-54h4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4x64-245j-54h4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/css-what@7.0.0",
+          "versions": [
+            {
+              "version": "7.0.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-55wc-3pg8-jfw6",
       "source": {
         "name": "OSV",
@@ -28808,6 +28952,39 @@
           "versions": [
             {
               "version": "8.10.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9j36-46c5-8qff"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/css-what@7.0.0",
+          "versions": [
+            {
+              "version": "7.0.0",
               "status": "affected"
             }
           ]

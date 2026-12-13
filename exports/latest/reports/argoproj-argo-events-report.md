@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-events
 # Repository Architecture Analysis: argoproj/argo-events
 
 ## Metadata
-- **SHA**: `cc3f2ab65ffa9631e453bbd5fdc1d66f2822dd5c`
+- **SHA**: `b34504472bdb33f24877d7f69b58c41f69d56549`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for argoproj/argo-events
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 136350
+- **loc**: 136369
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 121902
+- **sloc**: 121918
 - **test_file_count**: 233
 
 # Architecture: argoproj/argo-events
 
 ## Context
 - **Repository**: `argoproj/argo-events`
-- **SHA**: `cc3f2ab65ffa9631e453bbd5fdc1d66f2822dd5c`
+- **SHA**: `b34504472bdb33f24877d7f69b58c41f69d56549`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -160,67 +160,62 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (64.58/100)
-- **Technical Debt Score**: 35.42
-- **Estimated Remediation Effort**: 48.86h
+- **Overall Grade**: `D` (63.31/100)
+- **Technical Debt Score**: 36.69
+- **Estimated Remediation Effort**: 32.17h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 84.19 | 0.15 | dependencies=370, outdated=0, vulnerable=6, has_lockfile=False |
+| Dependency Health | `B` | 84.72 | 0.15 | dependencies=362, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 43.00 | 0.15 | workflows=8, operational_antipatterns=12, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=14 |
+| Pipeline Health | `F` | 34.00 | 0.15 | workflows=11, operational_antipatterns=15, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=5, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 370 | **Vulnerabilities**: 10 | **Secrets**: 0
+- **Dependencies Parsed**: 362 | **Vulnerabilities**: 5 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-mh63-6h87-95cp`** `github.com/golang-jwt/jwt` `3.2.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2022-0635`** `github.com/aws/aws-sdk-go` `1.47.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2022-0646`** `github.com/aws/aws-sdk-go` `1.47.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2025-3553`** `github.com/golang-jwt/jwt` `3.2.2+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-4950`** `github.com/valyala/fasthttp` `1.52.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-5046`** `github.com/hamba/avro/v2` `2.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-5047`** `github.com/hamba/avro/v2` `2.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-5048`** `github.com/hamba/avro/v2` `2.31.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6278`** `github.com/gorilla/websocket` `1.5.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6888`** `github.com/andybalholm/brotli` `1.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `cloud.google.com/go/compute/metadata` `0.10.0` (golang, `go.mod`)
 - `cloud.google.com/go/iam` `1.15.1` (golang, `go.mod`)
-- `cloud.google.com/go/pubsub/v2` `2.8.1` (golang, `go.mod`)
+- `cloud.google.com/go/pubsub/v2` `2.9.0` (golang, `go.mod`)
 - `dario.cat/mergo` `1.0.2` (golang, `go.mod`)
-- `github.com/AdaLogics/go-fuzz-headers` `0.0.0-20221103172237-443f56ff4ba8` (golang, `go.mod`)
+- `github.com/AdaLogics/go-fuzz-headers` `0.0.0-20240806141605-e8a1dd7889d6` (golang, `go.mod`)
 - `github.com/Azure/azure-event-hubs-go/v3` `3.6.2` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/azidentity` `1.15.0` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs` `1.4.0` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/messaging/azeventhubs/v2` `2.0.2` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/messaging/azservicebus` `1.11.0` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/storage/azqueue` `1.0.1` (golang, `go.mod`)
-- `github.com/IBM/sarama` `1.43.0` (golang, `go.mod`)
-- `github.com/Knetic/govaluate` `3.0.1-0.20171022003610-9aa49832a739+incompatible` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/storage/azqueue/v2` `2.1.2` (golang, `go.mod`)
+- `github.com/IBM/sarama` `1.62.0` (golang, `go.mod`)
+- `github.com/Knetic/govaluate` `3.0.1-0.20250325060307-7625b7f8c03d+incompatible` (golang, `go.mod`)
 - `github.com/Masterminds/semver/v3` `3.5.0` (golang, `go.mod`)
 - `github.com/Masterminds/sprig/v3` `3.3.0` (golang, `go.mod`)
 - `github.com/ahmetb/gen-crd-api-reference-docs` `0.3.0` (golang, `go.mod`)
-- `github.com/aliyun/aliyun-mns-go-sdk` `1.0.11` (golang, `go.mod`)
-- `github.com/andygrunwald/go-gerrit` `0.0.0-20230325081502-da63a5c62d80` (golang, `go.mod`)
-- `github.com/antonmedv/expr` `1.15.5` (golang, `go.mod`)
-- `github.com/apache/openwhisk-client-go` `0.0.0-20190915054138-716c6f973eb2` (golang, `go.mod`)
-- `github.com/apache/pulsar-client-go` `0.12.0` (golang, `go.mod`)
-- `github.com/argoproj/notifications-engine` `0.4.1-0.20250309174002-87bf0576a872` (golang, `go.mod`)
+- `github.com/aliyun/aliyun-mns-go-sdk/v2` `2.0.2` (golang, `go.mod`)
+- `github.com/andygrunwald/go-gerrit` `1.2.0` (golang, `go.mod`)
+- `github.com/apache/openwhisk-client-go` `0.0.0-20250309042127-fa7fa7e48863` (golang, `go.mod`)
+- `github.com/apache/pulsar-client-go` `0.21.0` (golang, `go.mod`)
+- `github.com/argoproj/notifications-engine` `0.5.0` (golang, `go.mod`)
 - `github.com/aws/aws-msk-iam-sasl-signer-go` `1.0.4` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go` `1.47.11` (golang, `go.mod`)
-- `github.com/blushft/go-diagrams` `0.0.0-20201006005127-c78c821223d9` (golang, `go.mod`)
-- `github.com/bradleyfalzon/ghinstallation/v2` `2.18.0` (golang, `go.mod`)
+- `github.com/blushft/go-diagrams` `0.0.0-20250322201119-d91ac4ca5de4` (golang, `go.mod`)
+- `github.com/bradleyfalzon/ghinstallation/v2` `2.19.0` (golang, `go.mod`)
 - `github.com/cloudevents/sdk-go/v2` `2.16.2` (golang, `go.mod`)
 - `github.com/colinmarc/hdfs` `1.1.4-0.20180802165501-48eb8d6c34a9` (golang, `go.mod`)
 - `github.com/doublerebel/bellows` `0.0.0-20160303004610-f177d92a03d3` (golang, `go.mod`)
 - `github.com/eclipse/paho.mqtt.golang` `1.5.2` (golang, `go.mod`)
 - `github.com/emitter-io/go/v2` `2.1.0` (golang, `go.mod`)
-- ... (+340 more dependencies)
+- `github.com/evilmonkeyinc/jsonpath` `0.8.1` (golang, `go.mod`)
+- ... (+332 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -232,7 +227,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2a6be19a_9b9b_4821_b6c6_127a76431f28["2a6be19a-9b9b-4821-b6c6-127a76431f28"]:::atlasCategory
+        mod_ab8daf91_24fa_4699_b5d3_dc622c675f41["ab8daf91-24fa-4699-b5d3-dc622c675f41"]:::atlasCategory
         mod_manifests_base["manifests/base"]:::atlasCategory
         mod_third_party_nats_streaming_docker_amd64["third_party/nats-streaming-docker/amd64"]:::atlasCategory
         mod_third_party_prometheus_nats_exporter_docker_amd64["third_party/prometheus-nats-exporter-docker/amd64"]:::atlasCategory
@@ -242,7 +237,7 @@ flowchart LR
         art_third_party_nats_streaming_docker_amd64_Dockerfile["third_party/nats-streaming-docker/amd64/Dockerfile"]:::atlasWorkflow
         art_third_party_prometheus_nats_exporter_docker_amd64_Dockerfile["third_party/prometheus-nats-exporter-docker/amd64/Dockerfile"]:::atlasWorkflow
     end
-    mod_2a6be19a_9b9b_4821_b6c6_127a76431f28 -->|PACKAGED_BY| art_Dockerfile
+    mod_ab8daf91_24fa_4699_b5d3_dc622c675f41 -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_base -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_base -->|PACKAGED_BY| art_third_party_nats_streaming_docker_amd64_Dockerfile
     mod_third_party_nats_streaming_docker_amd64 -->|PACKAGED_BY| art_third_party_nats_streaming_docker_amd64_Dockerfile
@@ -250,7 +245,7 @@ flowchart LR
     mod_third_party_prometheus_nats_exporter_docker_amd64 -->|PACKAGED_BY| art_third_party_prometheus_nats_exporter_docker_amd64_Dockerfile
 ```
 
-- `2a6be19a-9b9b-4821-b6c6-127a76431f28` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `ab8daf91-24fa-4699-b5d3-dc622c675f41` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/base` (code_module) --[PACKAGED_BY]--> `third_party/nats-streaming-docker/amd64/Dockerfile` (container)
 - `third_party/nats-streaming-docker/amd64` (code_module) --[PACKAGED_BY]--> `third_party/nats-streaming-docker/amd64/Dockerfile` (container)
@@ -270,8 +265,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["argoproj/argo-events (8 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (3 workflows · 6 jobs)"]
+  pipeline_root(["argoproj/argo-events (11 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (5 workflows · 9 jobs)"]
     direction TB
     subgraph sg_wf_0_Changelog["Changelog (1 jobs)"]
       direction TB
@@ -280,71 +275,92 @@ graph TD;
       wf_0_Changelog --> job_0_generate_changelog
     end
     pipeline_root --> wf_0_Changelog
-    subgraph sg_wf_1_test["test (4 jobs)"]
+    subgraph sg_wf_2_Cherry_Pick["Cherry Pick (2 jobs)"]
       direction TB
-      wf_1_test(["Trigger: test"]):::atlasWorkflow
-      job_1_codegen["codegen"]:::atlasJob
-      job_1_unit_tests["unit-tests"]:::atlasJob
-      job_1_lint["lint"]:::atlasJob
-      wf_1_test --> job_1_codegen
-      wf_1_test --> job_1_unit_tests
-      wf_1_test --> job_1_lint
+      wf_2_Cherry_Pick(["Trigger: Cherry Pick"]):::atlasWorkflow
+      job_2_find_labels["find-labels"]:::atlasJob
+      job_2_cherry_pick["cherry-pick"]:::atlasJob
+      wf_2_Cherry_Pick --> job_2_find_labels
+      job_2_find_labels --> job_2_cherry_pick
     end
-    pipeline_root --> wf_1_test
-    subgraph sg_wf_5_Detect_and_Trigger_Retest["Detect and Trigger Retest (1 jobs)"]
+    pipeline_root --> wf_2_Cherry_Pick
+    subgraph sg_wf_3_test["test (4 jobs)"]
       direction TB
-      wf_5_Detect_and_Trigger_Retest(["Trigger: Detect and Trigger Retest"]):::atlasWorkflow
-      job_5_retest["retest"]:::atlasJob
-      wf_5_Detect_and_Trigger_Retest --> job_5_retest
+      wf_3_test(["Trigger: test"]):::atlasWorkflow
+      job_3_codegen["codegen"]:::atlasJob
+      job_3_unit_tests["unit-tests"]:::atlasJob
+      job_3_lint["lint"]:::atlasJob
+      wf_3_test --> job_3_codegen
+      wf_3_test --> job_3_unit_tests
+      wf_3_test --> job_3_lint
     end
-    pipeline_root --> wf_5_Detect_and_Trigger_Retest
+    pipeline_root --> wf_3_test
+    subgraph sg_wf_8_Detect_and_Trigger_Retest["Detect and Trigger Retest (1 jobs)"]
+      direction TB
+      wf_8_Detect_and_Trigger_Retest(["Trigger: Detect and Trigger Retest"]):::atlasWorkflow
+      job_8_retest["retest"]:::atlasJob
+      wf_8_Detect_and_Trigger_Retest --> job_8_retest
+    end
+    pipeline_root --> wf_8_Detect_and_Trigger_Retest
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 5 jobs)"]
     direction TB
-    subgraph sg_wf_3_gh_pages["gh-pages (1 jobs)"]
+    subgraph sg_wf_5_gh_pages["gh-pages (1 jobs)"]
       direction TB
-      wf_3_gh_pages(["Trigger: gh-pages"]):::atlasWorkflow
-      job_3_deploy["deploy"]:::atlasJob
-      wf_3_gh_pages --> job_3_deploy
+      wf_5_gh_pages(["Trigger: gh-pages"]):::atlasWorkflow
+      job_5_deploy["deploy"]:::atlasJob
+      wf_5_gh_pages --> job_5_deploy
     end
-    pipeline_root --> wf_3_gh_pages
-    subgraph sg_wf_4_release["release (4 jobs)"]
+    pipeline_root --> wf_5_gh_pages
+    subgraph sg_wf_6_release["release (4 jobs)"]
       direction TB
-      wf_4_release(["Trigger: release"]):::atlasWorkflow
-      job_4_build_binaries["build-binaries"]:::atlasJob
-      job_4_build_push_linux_multi["build-push-linux-multi"]:::atlasJob
-      job_4_bom["bom"]:::atlasJob
-      wf_4_release --> job_4_build_binaries
-      job_4_build_binaries --> job_4_build_push_linux_multi
-      job_4_build_push_linux_multi --> job_4_bom
+      wf_6_release(["Trigger: release"]):::atlasWorkflow
+      job_6_build_binaries["build-binaries"]:::atlasJob
+      job_6_build_push_linux_multi["build-push-linux-multi"]:::atlasJob
+      job_6_bom["bom"]:::atlasJob
+      wf_6_release --> job_6_build_binaries
+      job_6_build_binaries --> job_6_build_push_linux_multi
+      job_6_build_push_linux_multi --> job_6_bom
     end
-    pipeline_root --> wf_4_release
+    pipeline_root --> wf_6_release
   end
   subgraph sg_grp_2_Security___Governance["Security & Governance (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_2_Approve_and_enable_auto_merge_for_dependabot["Approve and enable auto-merge for dependabot (1 jobs)"]
+    subgraph sg_wf_4_Approve_and_enable_auto_merge_for_dependabot["Approve and enable auto-merge for dependabot (1 jobs)"]
       direction TB
-      wf_2_Approve_and_enable_auto_merge_for_dependabot(["Trigger: Approve and enable auto-merge for dependabot"]):::atlasWorkflow
-      job_2_review["review"]:::atlasJob
-      wf_2_Approve_and_enable_auto_merge_for_dependabot --> job_2_review
+      wf_4_Approve_and_enable_auto_merge_for_dependabot(["Trigger: Approve and enable auto-merge for dependabot"]):::atlasWorkflow
+      job_4_review["review"]:::atlasJob
+      wf_4_Approve_and_enable_auto_merge_for_dependabot --> job_4_review
     end
-    pipeline_root --> wf_2_Approve_and_enable_auto_merge_for_dependabot
-    subgraph sg_wf_7_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]
+    pipeline_root --> wf_4_Approve_and_enable_auto_merge_for_dependabot
+    subgraph sg_wf_10_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]
       direction TB
-      wf_7_Close_stale_issues_and_PRs(["Trigger: Close stale issues and PRs"]):::atlasWorkflow
-      job_7_stale["stale"]:::atlasJob
-      wf_7_Close_stale_issues_and_PRs --> job_7_stale
+      wf_10_Close_stale_issues_and_PRs(["Trigger: Close stale issues and PRs"]):::atlasWorkflow
+      job_10_stale["stale"]:::atlasJob
+      wf_10_Close_stale_issues_and_PRs --> job_10_stale
     end
-    pipeline_root --> wf_7_Close_stale_issues_and_PRs
+    pipeline_root --> wf_10_Close_stale_issues_and_PRs
   end
-  subgraph sg_grp_3_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
+  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_6_Snyk["Snyk (1 jobs)"]
+    subgraph sg_wf_1_Cherry_Pick_Single["Cherry Pick Single (1 jobs)"]
       direction TB
-      wf_6_Snyk(["Trigger: Snyk"]):::atlasWorkflow
-      job_6_golang["golang"]:::atlasJob
-      wf_6_Snyk --> job_6_golang
+      wf_1_Cherry_Pick_Single(["Trigger: Cherry Pick Single"]):::atlasWorkflow
+      job_1_cherry_pick["cherry-pick"]:::atlasJob
+      wf_1_Cherry_Pick_Single --> job_1_cherry_pick
     end
-    pipeline_root --> wf_6_Snyk
+    pipeline_root --> wf_1_Cherry_Pick_Single
   end
+  subgraph sg_grp_4_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
+    direction TB
+    subgraph sg_wf_9_Snyk["Snyk (1 jobs)"]
+      direction TB
+      wf_9_Snyk(["Trigger: Snyk"]):::atlasWorkflow
+      job_9_golang["golang"]:::atlasJob
+      wf_9_Snyk --> job_9_golang
+    end
+    pipeline_root --> wf_9_Snyk
+  end
+  wf_more["+1 more workflows"]:::atlasMore
+  pipeline_root --> wf_more
 ```

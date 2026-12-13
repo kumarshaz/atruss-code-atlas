@@ -157,7 +157,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658["46a1016a-7815-4c78-b1ad-7dd84cfa4658"]:::atlasCategory
+        mod_ee73dea3_5d81_4052_b1f7_d6258cce9760["ee73dea3-5d81-4052-b1f7-d6258cce9760"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -179,18 +179,18 @@ flowchart LR
         env_staging["staging"]:::atlasTarget
     end
     job_staging_yml_build -->|DEPLOYS_TO| env_staging
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|BUILT_BY| job_copilot_setup_steps_yml_copilot_setup_steps
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|BUILT_BY| job_dockerize_profiles_yml_dockerize_profiles
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|BUILT_BY| job_e2e_yml_e2e
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|BUILT_BY| job_production_yml_build
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|BUILT_BY| job_stale_yml_stale
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|BUILT_BY| job_tests_yml_build
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|DEPLOYED_BY| job_production_yml_deploy
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|DEPLOYED_BY| job_publish_yml_publish_cloud_no_regions
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|DEPLOYED_BY| job_publish_yml_publish_self_hosted
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|DEPLOYED_BY| job_staging_yml_build
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|DEPLOYED_BY| job_staging_yml_deploy
-    mod_46a1016a_7815_4c78_b1ad_7dd84cfa4658 -->|PACKAGED_BY| art_Dockerfile
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|BUILT_BY| job_copilot_setup_steps_yml_copilot_setup_steps
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|BUILT_BY| job_dockerize_profiles_yml_dockerize_profiles
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|BUILT_BY| job_e2e_yml_e2e
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|BUILT_BY| job_production_yml_build
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|BUILT_BY| job_stale_yml_stale
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|BUILT_BY| job_tests_yml_build
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|DEPLOYED_BY| job_production_yml_deploy
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|DEPLOYED_BY| job_publish_yml_publish_cloud_no_regions
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|DEPLOYED_BY| job_publish_yml_publish_self_hosted
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|DEPLOYED_BY| job_staging_yml_build
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|DEPLOYED_BY| job_staging_yml_deploy
+    mod_ee73dea3_5d81_4052_b1f7_d6258cce9760 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_dockerize_profiles_yml_dockerize_profiles
     art_Dockerfile -->|BUILT_BY| job_production_yml_build
     art_Dockerfile -->|BUILT_BY| job_publish_yml_publish_cloud_no_regions
@@ -201,18 +201,18 @@ flowchart LR
 ```
 
 - `staging.yml#build` (ci_job) --[DEPLOYS_TO]--> `staging` (environment)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[BUILT_BY]--> `copilot-setup-steps.yml#copilot-setup-steps` (ci_job)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[BUILT_BY]--> `dockerize-profiles.yml#dockerize-profiles` (ci_job)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[BUILT_BY]--> `e2e.yml#e2e` (ci_job)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[BUILT_BY]--> `tests.yml#build` (ci_job)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-cloud-no-regions` (ci_job)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-self-hosted` (ci_job)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[DEPLOYED_BY]--> `staging.yml#build` (ci_job)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
-- `46a1016a-7815-4c78-b1ad-7dd84cfa4658` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[BUILT_BY]--> `copilot-setup-steps.yml#copilot-setup-steps` (ci_job)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[BUILT_BY]--> `dockerize-profiles.yml#dockerize-profiles` (ci_job)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[BUILT_BY]--> `e2e.yml#e2e` (ci_job)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[BUILT_BY]--> `stale.yml#stale` (ci_job)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[BUILT_BY]--> `tests.yml#build` (ci_job)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-cloud-no-regions` (ci_job)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-self-hosted` (ci_job)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[DEPLOYED_BY]--> `staging.yml#build` (ci_job)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
+- `ee73dea3-5d81-4052-b1f7-d6258cce9760` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `dockerize-profiles.yml#dockerize-profiles` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `production.yml#build` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `publish.yml#publish-cloud-no-regions` (ci_job)

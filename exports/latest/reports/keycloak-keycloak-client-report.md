@@ -6,13 +6,13 @@ description: Arc42 and Pipeline report for keycloak/keycloak-client
 # Repository Architecture Analysis: keycloak/keycloak-client
 
 ## Metadata
-- **SHA**: `0c9ed28159b6d0416e4cbd59940e6e0a22566def`
+- **SHA**: `cab30eb01a7238e6ddaa95a74848e4f38f723e9c`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.72
-- **avg_cyclomatic_complexity**: 1.51
+- **avg_cyclomatic_complexity**: 1.52
 - **component_count**: 15
 - **dead_code_count**: 15
 - **dead_code_symbols**: 15 entry(ies)
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for keycloak/keycloak-client
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 86021
+- **loc**: 85989
 - **max_cognitive_complexity**: 82
 - **max_cyclomatic_complexity**: 45
-- **sloc**: 54761
+- **sloc**: 54745
 - **test_file_count**: 127
 
 # Architecture: keycloak/keycloak-client
 
 ## Context
 - **Repository**: `keycloak/keycloak-client`
-- **SHA**: `0c9ed28159b6d0416e4cbd59940e6e0a22566def`
+- **SHA**: `cab30eb01a7238e6ddaa95a74848e4f38f723e9c`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -107,7 +107,7 @@ graph TD;
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.51, max_cc=45, duplication=92.79%, dead_code=15 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.52, max_cc=45, duplication=92.79%, dead_code=15 |
 | Dependency Health | `D` | 64.17 | 0.15 | dependencies=60, outdated=0, vulnerable=25, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.72, max_cognitive=82, fitness_violations=3, oversized_files=13 |
 | Pipeline Health | `F` | 29.00 | 0.15 | workflows=7, operational_antipatterns=10, parallel_branches=True |

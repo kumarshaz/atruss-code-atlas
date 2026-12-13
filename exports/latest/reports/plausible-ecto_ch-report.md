@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for plausible/ecto_ch
 # Repository Architecture Analysis: plausible/ecto_ch
 
 ## Metadata
-- **SHA**: `1c083f5a64e8cac289bb2464f0a762ee3a9ee8ff`
+- **SHA**: `e38510481a0df86da244ed9ec6e1ab1094e99180`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 54
+- **component_count**: 53
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 54
+- **files_analyzed**: 53
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Elixir Mix
 - **import_edges**: 0 entry(ies)
-- **loc**: 16766
+- **loc**: 16605
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 13057
-- **test_file_count**: 42
+- **sloc**: 12932
+- **test_file_count**: 41
 
 # Architecture: plausible/ecto_ch
 
 ## Context
 - **Repository**: `plausible/ecto_ch`
-- **SHA**: `1c083f5a64e8cac289bb2464f0a762ee3a9ee8ff`
+- **SHA**: `e38510481a0df86da244ed9ec6e1ab1094e99180`
 - **Ecosystem**: Elixir
 - **Framework**: Elixir Mix
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["plausible/ecto_ch (54 components)"]):::atlasRoot
-    subgraph sg_dir_0_test["test (41)"]
+    repo_root(["plausible/ecto_ch (53 components)"]):::atlasRoot
+    subgraph sg_dir_0_test["test (40)"]
       direction TB
-      dir_0_test["test (41)"]:::atlasCategory
-      sub_0_0_ecto["ecto (32)"]:::atlasWorkflow
+      dir_0_test["test (40)"]:::atlasCategory
+      sub_0_0_ecto["ecto (31)"]:::atlasWorkflow
       dir_0_test --> sub_0_0_ecto
       sub_0_1_support["support (5)"]:::atlasWorkflow
       dir_0_test --> sub_0_1_support
@@ -106,7 +106,6 @@ graph TD;
 - **delete_all_test** (`test/ecto/adapters/clickhouse/delete_all_test.exs`): module
 - **in_params_test** (`test/ecto/adapters/clickhouse/in_params_test.exs`): module
 - **inline_test** (`test/ecto/adapters/clickhouse/inline_test.exs`): module
-- **insert_stream_test** (`test/ecto/adapters/clickhouse/insert_stream_test.exs`): module
 - **joins_test** (`test/ecto/adapters/clickhouse/joins_test.exs`): module
 - **json_test** (`test/ecto/adapters/clickhouse/json_test.exs`): module
 - **math_test** (`test/ecto/adapters/clickhouse/math_test.exs`): module
@@ -155,7 +154,7 @@ graph TD;
 
 ### Inventory Sample
 - `benchee` `1.1` (hex, `mix.exs`)
-- `ch` `0.9.0` (hex, `mix.exs`)
+- `ch` `0.10.0` (hex, `mix.exs`)
 - `dialyxir` `1.2` (hex, `mix.exs`)
 - `ecto_sql` `3.15.0` (hex, `mix.exs`)
 - `ex_doc` `0.0.0` (hex, `mix.exs`)
@@ -172,15 +171,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_d3bff2f0_cab8_424d_bf11_6bf576722a9e["d3bff2f0-cab8-424d-bf11-6bf576722a9e"]:::atlasCategory
+        mod_448ebaad_9277_4c70_b5cf_d6ed94e230d6["448ebaad-9277-4c70-b5cf-d6ed94e230d6"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
     end
-    mod_d3bff2f0_cab8_424d_bf11_6bf576722a9e -->|BUILT_BY| job_ci_yml_test
+    mod_448ebaad_9277_4c70_b5cf_d6ed94e230d6 -->|BUILT_BY| job_ci_yml_test
 ```
 
-- `d3bff2f0-cab8-424d-bf11-6bf576722a9e` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
+- `448ebaad-9277-4c70-b5cf-d6ed94e230d6` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology

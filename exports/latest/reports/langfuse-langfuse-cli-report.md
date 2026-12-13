@@ -6,17 +6,17 @@ description: Arc42 and Pipeline report for langfuse/langfuse-cli
 # Repository Architecture Analysis: langfuse/langfuse-cli
 
 ## Metadata
-- **SHA**: `dcff1fa3bf32d4de9813a3632b82e8330f33c71a`
+- **SHA**: `c19b795e8c6dff792d9d9c8020e8603006f6ce5c`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.59
+- **avg_cognitive_complexity**: 6.57
 - **avg_cyclomatic_complexity**: 6.05
 - **component_count**: 1
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 65.7
+- **duplication_pct**: 65.59
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 60
 - **fitness_passed**: False
@@ -26,14 +26,14 @@ description: Arc42 and Pipeline report for langfuse/langfuse-cli
 - **loc**: 11147
 - **max_cognitive_complexity**: 128
 - **max_cyclomatic_complexity**: 72
-- **sloc**: 10223
+- **sloc**: 10222
 - **test_file_count**: 19
 
 # Architecture: langfuse/langfuse-cli
 
 ## Context
 - **Repository**: `langfuse/langfuse-cli`
-- **SHA**: `dcff1fa3bf32d4de9813a3632b82e8330f33c71a`
+- **SHA**: `c19b795e8c6dff792d9d9c8020e8603006f6ce5c`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -57,22 +57,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (40.81/100)
-- **Technical Debt Score**: 59.19
-- **Estimated Remediation Effort**: 62.44h
+- **Overall Grade**: `F` (40.82/100)
+- **Technical Debt Score**: 59.18
+- **Estimated Remediation Effort**: 62.41h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 37.80 | 0.20 | avg_cc=6.05, max_cc=72, duplication=65.70%, dead_code=0 |
+| Code Quality | `F` | 37.80 | 0.20 | avg_cc=6.05, max_cc=72, duplication=65.59%, dead_code=0 |
 | Dependency Health | `C` | 79.44 | 0.15 | dependencies=9, outdated=0, vulnerable=1, has_lockfile=False |
-| Maintainability | `F` | 37.23 | 0.15 | avg_cognitive=6.59, max_cognitive=128, fitness_violations=3, oversized_files=3 |
+| Maintainability | `F` | 37.29 | 0.15 | avg_cognitive=6.57, max_cognitive=128, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `F` | 35.00 | 0.15 | workflows=4, operational_antipatterns=10, parallel_branches=False |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=1, secrets=0, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (65.7) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (65.59) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (128.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (72.0) exceeds policy threshold (20.0).
 
@@ -104,7 +104,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_79580bea_d4de_4d42_bd86_bcdd9dde4dd9["79580bea-d4de-4d42-bd86-bcdd9dde4dd9"]:::atlasCategory
+        mod_ae092018_0d17_40b8_94c6_a7646e03db1a["ae092018-0d17-40b8-94c6-a7646e03db1a"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_beta_release_yml_beta_version["beta-release.yml#beta-version"]:::atlasJob
@@ -120,22 +120,22 @@ flowchart LR
     end
     job_beta_release_yml_publish -->|DEPLOYS_TO| env_npm_publish_beta
     job_release_yml_publish -->|DEPLOYS_TO| env_npm_publish
-    mod_79580bea_d4de_4d42_bd86_bcdd9dde4dd9 -->|BUILT_BY| job_beta_release_yml_beta_version
-    mod_79580bea_d4de_4d42_bd86_bcdd9dde4dd9 -->|BUILT_BY| job_ci_yml_conformance
-    mod_79580bea_d4de_4d42_bd86_bcdd9dde4dd9 -->|BUILT_BY| job_zizmor_yml_zizmor
-    mod_79580bea_d4de_4d42_bd86_bcdd9dde4dd9 -->|DEPLOYED_BY| job_beta_release_yml_preparation
-    mod_79580bea_d4de_4d42_bd86_bcdd9dde4dd9 -->|DEPLOYED_BY| job_beta_release_yml_publish
-    mod_79580bea_d4de_4d42_bd86_bcdd9dde4dd9 -->|DEPLOYED_BY| job_release_yml_publish
+    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|BUILT_BY| job_beta_release_yml_beta_version
+    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|BUILT_BY| job_ci_yml_conformance
+    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|DEPLOYED_BY| job_beta_release_yml_preparation
+    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|DEPLOYED_BY| job_beta_release_yml_publish
+    mod_ae092018_0d17_40b8_94c6_a7646e03db1a -->|DEPLOYED_BY| job_release_yml_publish
 ```
 
 - `beta-release.yml#publish` (ci_job) --[DEPLOYS_TO]--> `npm-publish-beta` (environment)
 - `release.yml#publish` (ci_job) --[DEPLOYS_TO]--> `npm-publish` (environment)
-- `79580bea-d4de-4d42-bd86-bcdd9dde4dd9` (code_module) --[BUILT_BY]--> `beta-release.yml#beta-version` (ci_job)
-- `79580bea-d4de-4d42-bd86-bcdd9dde4dd9` (code_module) --[BUILT_BY]--> `ci.yml#conformance` (ci_job)
-- `79580bea-d4de-4d42-bd86-bcdd9dde4dd9` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
-- `79580bea-d4de-4d42-bd86-bcdd9dde4dd9` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#preparation` (ci_job)
-- `79580bea-d4de-4d42-bd86-bcdd9dde4dd9` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#publish` (ci_job)
-- `79580bea-d4de-4d42-bd86-bcdd9dde4dd9` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
+- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[BUILT_BY]--> `beta-release.yml#beta-version` (ci_job)
+- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[BUILT_BY]--> `ci.yml#conformance` (ci_job)
+- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#preparation` (ci_job)
+- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[DEPLOYED_BY]--> `beta-release.yml#publish` (ci_job)
+- `ae092018-0d17-40b8-94c6-a7646e03db1a` (code_module) --[DEPLOYED_BY]--> `release.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

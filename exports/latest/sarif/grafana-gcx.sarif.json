@@ -84,6 +84,166 @@
               "help": {
                 "text": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
               }
+            },
+            {
+              "id": "GO-2026-6603",
+              "name": "VULNERABILITY_GO-2026-6603",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6603 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6610",
+              "name": "VULNERABILITY_GO-2026-6610",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6610 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6611",
+              "name": "VULNERABILITY_GO-2026-6611",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6611 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6612",
+              "name": "VULNERABILITY_GO-2026-6612",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6612 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6617",
+              "name": "VULNERABILITY_GO-2026-6617",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6617 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6629",
+              "name": "VULNERABILITY_GO-2026-6629",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6629 affecting golang.org/x/text."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6860",
+              "name": "VULNERABILITY_GO-2026-6860",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6860 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6866",
+              "name": "VULNERABILITY_GO-2026-6866",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6866 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-7051",
+              "name": "VULNERABILITY_GO-2026-7051",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-7051 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-7052",
+              "name": "VULNERABILITY_GO-2026-7052",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-7052 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -103,8 +263,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11,
-                  "endLine": 46
+                  "startLine": 18,
+                  "endLine": 53
                 }
               }
             }
@@ -130,8 +290,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 48,
-                  "endLine": 77
+                  "startLine": 55,
+                  "endLine": 84
                 }
               }
             }
@@ -157,8 +317,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 79,
-                  "endLine": 123
+                  "startLine": 86,
+                  "endLine": 130
                 }
               }
             }
@@ -184,8 +344,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 125,
-                  "endLine": 141
+                  "startLine": 132,
+                  "endLine": 148
                 }
               }
             }
@@ -211,35 +371,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 145,
-                  "endLine": 161
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/gcx",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'claude-review' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/claude-code-review.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 390
+                  "startLine": 152,
+                  "endLine": 168
                 }
               }
             }
@@ -265,8 +398,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 160,
-                  "endLine": 160
+                  "startLine": 183,
+                  "endLine": 183
                 }
               }
             }
@@ -293,7 +426,7 @@
                 },
                 "region": {
                   "startLine": 18,
-                  "endLine": 61
+                  "endLine": 58
                 }
               }
             }
@@ -319,8 +452,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15,
-                  "endLine": 48
+                  "startLine": 16,
+                  "endLine": 60
                 }
               }
             }
@@ -762,6 +895,578 @@
             "category": "pipeline",
             "repository": "grafana/gcx",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "GO-2026-6603",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6603] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "extsdk/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6610",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6610] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "extsdk/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6611",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6611] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "extsdk/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6612",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6612] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "extsdk/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6617",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6617] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "extsdk/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6860",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6860] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "extsdk/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6866",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6866] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "extsdk/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7051",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7051] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "extsdk/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7052",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7052] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "extsdk/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6629",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6629] golang.org/x/text 0.40.0: Vulnerable package golang.org/x/text"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "extsdk/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7051",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7051] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7052",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7052] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6603",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6603] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/extensions/testdata/testext/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6610",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6610] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/extensions/testdata/testext/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6611",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6611] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/extensions/testdata/testext/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6612",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6612] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/extensions/testdata/testext/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6617",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6617] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/extensions/testdata/testext/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6860",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6860] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/extensions/testdata/testext/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6866",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6866] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/extensions/testdata/testext/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7051",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7051] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/extensions/testdata/testext/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7052",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7052] golang.org/x/net 0.57.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/extensions/testdata/testext/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6629",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6629] golang.org/x/text 0.40.0: Vulnerable package golang.org/x/text"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "internal/extensions/testdata/testext/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "endLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/gcx"
           }
         }
       ]

@@ -1,6 +1,6 @@
 {
   "repository": "nextcloud/user_oidc",
-  "sha": "e3efcc703ac528085e292bcb2593b96f4fcbf3c9",
+  "sha": "fc582ca1918b9c4220df2b866c7f6c2b060ad432",
   "ecosystem": "PHP",
   "metrics": {
     "files_analyzed": 112,
@@ -2192,20 +2192,19 @@
       "path": ".github/workflows/sync-workflow-templates.yml",
       "name": "Update workflows",
       "triggers": [
-        "workflow_dispatch",
-        "schedule"
+        "workflow_dispatch"
       ],
       "jobs": {
         "dispatch": {
-          "runs-on": "ubuntu-latest",
+          "runs-on": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
           "strategy": {
             "fail-fast": false,
             "matrix": {
               "branches": [
                 "${{ github.event.repository.default_branch }}",
+                "stable35",
                 "stable34",
-                "stable33",
-                "stable32"
+                "stable33"
               ]
             }
           },
@@ -2224,16 +2223,16 @@
             },
             {
               "name": "Checkout workflow repository",
-              "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "persist-credentials": false,
                 "path": "source",
-                "repository": "nextcloud/.github"
+                "repository": "${{ github.repository_owner }}/.github"
               }
             },
             {
               "name": "Checkout app",
-              "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "persist-credentials": false,
                 "path": "target",
@@ -2241,12 +2240,22 @@
               }
             },
             {
+              "name": "Check for active merge freeze",
+              "id": "freeze",
+              "env": {
+                "BRANCH_NAME": "${{ matrix.branches }}"
+              },
+              "run": "if [[ ! -f target/.github/workflows/block-merge-freeze.yml ]]; then\n  echo 'No block-merge-freeze workflow, continuing'\n  exit 0\nfi\nif [[ \"$BRANCH_NAME\" == 'main' || \"$BRANCH_NAME\" == 'master' ]]; then\n  SERVER_REF='master'\nelif [[ \"$BRANCH_NAME\" =~ ^stable[0-9]+$ ]]; then\n  SERVER_REF=\"$BRANCH_NAME\"\nelse\n  echo 'Not based on master/main/stable*, so skipping freeze check'\n  exit 0\nfi\ncurl -sf \"https://raw.githubusercontent.com/nextcloud/server/$SERVER_REF/version.php\" --output \"$RUNNER_TEMP/version.php\"\nif grep 'OC_VersionString' \"$RUNNER_TEMP/version.php\" | grep -q -i -E '(\\.0\\.0 RC[3-9]|\\.[1-9][0-9]* RC)'; then\n  echo \"Merge freeze is active for $SERVER_REF, skipping\"\n  echo 'active=true' >> $GITHUB_OUTPUT\nfi\nrm \"$RUNNER_TEMP/version.php\"\n"
+            },
+            {
               "name": "Copy all workflow templates",
-              "run": "echo 'SUMMARY<<EOF' >> $GITHUB_ENV\ndraft_only=0\nfor workflow in ./source/workflow-templates/*.yml; do\n  echo \"❓ Looking for $workflow\"\n  if [ -f \"$workflow\" ]; then\n    filename=$(basename \"$workflow\")\n    target_file=\"./target/.github/workflows/$filename\"\n\n    # Only copy if the file exists in the target repository\n    if [ -f \"$target_file\" ]; then\n      if [ -f \"./target/.github/actions-lock.txt\" ]; then\n        locked_version=$(grep \" $filename\" ./target/.github/actions-lock.txt | cat)\n      else\n        echo \"# SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors\" >> ./target/.github/actions-lock.txt\n        echo \"# SPDX-License\"\"-Identifier: MIT\" >> ./target/.github/actions-lock.txt\n        locked_version=\"\"\n      fi\n      locked_version=$(echo $locked_version | cut -f 1 -d \" \")\n      new_version=$(md5sum $workflow | cut -f 1 -d \" \")\n\n      # Only update if the action changes\n      if [[ \"$locked_version\" != \"$new_version\" ]]; then\n        echo \"ℹ️ Locked version: $locked_version\"\n        echo \"ℹ️ Current version: $new_version\"\n        echo \"🆙 Updating existing workflow: $filename\"\n        echo \"- 🆙 Updated [$filename](https://github.com/nextcloud/.github/commits/master/workflow-templates/$filename)\" >> $GITHUB_ENV\n\n        cp \"$workflow\" \"$target_file\"\n\n        # Apply patch if one exists\n        if [ -f \"$target_file.patch\" ]; then\n          echo \"🩹 Applying patch\"\n          cd ./target\n          set +e\n          patch -p1 < \".github/workflows/$filename.patch\"\n          patch_worked=$?\n          set -e\n          cd -\n          if [[ \"$patch_worked\" == \"0\" ]]; then\n            echo \"  - Patch applied\" >> $GITHUB_ENV\n          else\n            echo \"  - [ ] ❌ Patch failed\" >> $GITHUB_ENV\n            draft_only=1\n          fi\n        fi\n\n        if [[ \"$locked_version\" != \"\" ]]; then\n          sed -i \"s/$locked_version $filename/$new_version $filename/\" ./target/.github/actions-lock.txt\n        else\n          echo \"$new_version $filename\" >> ./target/.github/actions-lock.txt\n        fi\n      else\n        echo \"✅ Skipping $filename: already up to date\"\n      fi\n    else\n      echo \"⏭️ Skipping $filename: does not exist in target repository\"\n    fi\n  fi\ndone\necho 'EOF' >> $GITHUB_ENV\necho \"DRAFT_ONLY=${draft_only}\" >> $GITHUB_ENV\n"
+              "if": "steps.freeze.outputs.active != 'true'",
+              "run": "echo 'SUMMARY<<EOF' >> $GITHUB_ENV\ndraft_only=0\nfor workflow in ./source/workflow-templates/*.yml; do\n  echo \"❓ Looking for $workflow\"\n  if [ -f \"$workflow\" ]; then\n    filename=$(basename \"$workflow\")\n    target_file=\"./target/.github/workflows/$filename\"\n\n    # Only copy if the file exists in the target repository\n    if [ -f \"$target_file\" ]; then\n      if [ -f \"./target/.github/actions-lock.txt\" ]; then\n        locked_version=$(grep \" $filename\" ./target/.github/actions-lock.txt | cat)\n      else\n        echo \"# SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors\" >> ./target/.github/actions-lock.txt\n        echo \"# SPDX-License\"\"-Identifier: MIT\" >> ./target/.github/actions-lock.txt\n        locked_version=\"\"\n      fi\n      locked_version=$(echo $locked_version | cut -f 1 -d \" \")\n      new_version=$(md5sum $workflow | cut -f 1 -d \" \")\n\n      # Only update if the action changes\n      if [[ \"$locked_version\" != \"$new_version\" ]]; then\n        echo \"ℹ️ Locked version: $locked_version\"\n        echo \"ℹ️ Current version: $new_version\"\n        echo \"🆙 Updating existing workflow: $filename\"\n        echo \"- 🆙 Updated [$filename](https://github.com/${GITHUB_REPOSITORY_OWNER}/.github/commits/HEAD/workflow-templates/$filename)\" >> $GITHUB_ENV\n\n        cp \"$workflow\" \"$target_file\"\n\n        # Apply patch if one exists\n        if [ -f \"$target_file.patch\" ]; then\n          echo \"🩹 Applying patch\"\n          cd ./target\n          set +e\n          patch -p1 < \".github/workflows/$filename.patch\"\n          patch_worked=$?\n          set -e\n          cd -\n          if [[ \"$patch_worked\" == \"0\" ]]; then\n            echo \"  - Patch applied\" >> $GITHUB_ENV\n          else\n            echo \"  - [ ] ❌ Patch failed\" >> $GITHUB_ENV\n            draft_only=1\n          fi\n        fi\n\n        if [[ \"$locked_version\" != \"\" ]]; then\n          sed -i \"s/$locked_version $filename/$new_version $filename/\" ./target/.github/actions-lock.txt\n        else\n          echo \"$new_version $filename\" >> ./target/.github/actions-lock.txt\n        fi\n      else\n        echo \"✅ Skipping $filename: already up to date\"\n      fi\n    else\n      echo \"⏭️ Skipping $filename: does not exist in target repository\"\n    fi\n  fi\ndone\necho 'EOF' >> $GITHUB_ENV\necho \"DRAFT_ONLY=${draft_only}\" >> $GITHUB_ENV\n"
             },
             {
               "name": "Create Pull Request",
-              "uses": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+              "if": "steps.freeze.outputs.active != 'true'",
+              "uses": "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
               "with": {
                 "token": "${{ secrets.COMMAND_BOT_WORKFLOWS }}",
                 "commit-message": "ci(actions): Update workflow templates from organization template repository",
@@ -2258,8 +2267,8 @@
                 "title": "[${{ matrix.branches }}] ci(actions): Update workflow templates from organization template repository",
                 "draft": "${{ env.DRAFT_ONLY == 1 }}",
                 "add-paths": ".github/workflows/*.yml,.github/actions-lock.txt",
-                "body": "Automated update of all workflow templates from [nextcloud/.github](https://github.com/nextcloud/.github)\n${{ env.SUMMARY }}\n",
-                "labels": "dependencies\n"
+                "body": "Automated update of all workflow templates from [${{ github.repository_owner }}/.github](https://github.com/${{ github.repository_owner }}/.github)\n${{ env.SUMMARY }}\n",
+                "labels": "dependencies\n3. to review\n"
               }
             }
           ]
@@ -2269,8 +2278,8 @@
         {
           "id": "dispatch",
           "name": "Update workflows in ${{ matrix.branches }}",
-          "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
+          "steps_count": 6,
           "needs": [],
           "environment": null
         }
@@ -2282,7 +2291,7 @@
         "max_depth": 0
       },
       "findings": [
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'dispatch' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+        "[CRITICAL] TEMPLATE_INJECTION: Job 'dispatch' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[LOW] NO_TIMEOUT: Job 'dispatch' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
@@ -2290,11 +2299,11 @@
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'dispatch' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'dispatch' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
-          "start_line": 60,
-          "end_line": 122,
+          "start_line": 83,
+          "end_line": 145,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -2304,8 +2313,8 @@
           "message": "Job 'dispatch' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
-          "start_line": 21,
-          "end_line": 140,
+          "start_line": 19,
+          "end_line": 165,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],

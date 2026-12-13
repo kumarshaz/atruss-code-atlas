@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/supabase-js
 # Repository Architecture Analysis: supabase/supabase-js
 
 ## Metadata
-- **SHA**: `4804bc062079f6e39e867beb63820ad8a6257bcf`
+- **SHA**: `55f0ccbcc6053ef2f53b129ff11d5a50e810ea26`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.91
-- **avg_cyclomatic_complexity**: 3.18
+- **avg_cognitive_complexity**: 2.9
+- **avg_cyclomatic_complexity**: 3.17
 - **component_count**: 45
 - **dead_code_count**: 16
 - **dead_code_symbols**: 16 entry(ies)
-- **duplication_pct**: 84.42
+- **duplication_pct**: 84.44
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 366
+- **files_analyzed**: 367
 - **fitness_passed**: False
 - **fitness_violation_count**: 13
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 102456
+- **loc**: 102599
 - **max_cognitive_complexity**: 79
 - **max_cyclomatic_complexity**: 54
-- **sloc**: 71362
-- **test_file_count**: 267
+- **sloc**: 71478
+- **test_file_count**: 268
 
 # Architecture: supabase/supabase-js
 
 ## Context
 - **Repository**: `supabase/supabase-js`
-- **SHA**: `4804bc062079f6e39e867beb63820ad8a6257bcf`
+- **SHA**: `55f0ccbcc6053ef2f53b129ff11d5a50e810ea26`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -112,15 +112,15 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.11/100)
-- **Technical Debt Score**: 68.89
+- **Overall Grade**: `F` (31.12/100)
+- **Technical Debt Score**: 68.88
 - **Estimated Remediation Effort**: 427.11h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.28 | 0.20 | avg_cc=3.18, max_cc=54, duplication=84.42%, dead_code=16 |
+| Code Quality | `F` | 29.32 | 0.20 | avg_cc=3.17, max_cc=54, duplication=84.44%, dead_code=16 |
 | Dependency Health | `A` | 98.39 | 0.15 | dependencies=1893, outdated=0, vulnerable=61, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.91, max_cognitive=79, fitness_violations=13, oversized_files=13 |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.90, max_cognitive=79, fitness_violations=13, oversized_files=13 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=41, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=266, secrets=4, pipeline_security_findings=21 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
@@ -137,7 +137,7 @@ graph TD;
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GoTrueClient -> SIGN_OUT_SCOPES -> WebAuthnAbortService -> GoTrueClient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (GoTrueClient -> WebAuthnAbortService -> GoTrueClient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SIGN_OUT_SCOPES -> WebAuthnAbortService -> SIGN_OUT_SCOPES)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.42) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.44) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (79.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).
 

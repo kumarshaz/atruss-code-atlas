@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "sentry-python",
-  "sha": "20004c628238563206c0ae36fb0114bec57999b0",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "5f9ef552fbc3100875c4f247efd93d3d11a95269",
+  "analyzed_at": "2026-12-13T22:37:42Z",
   "workflows": [
     {
       "id": "changelog-preview.yml",
@@ -64,7 +64,7 @@
           "id": "lint",
           "name": "Lint Sources",
           "runner": "ubuntu-latest",
-          "steps_count": 7,
+          "steps_count": 8,
           "needs": []
         },
         {
@@ -120,8 +120,8 @@
           "message": "Job 'build_lambda_layer' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 52,
-          "end_line": 52,
+          "start_line": 55,
+          "end_line": 55,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -131,8 +131,8 @@
           "message": "Job 'docs' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 77,
-          "end_line": 77,
+          "start_line": 80,
+          "end_line": 80,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -1136,7 +1136,7 @@
           "id": "test-tasks",
           "name": "Tasks",
           "runner": "${{ matrix.os }}",
-          "steps_count": 14,
+          "steps_count": 15,
           "needs": []
         }
       ],

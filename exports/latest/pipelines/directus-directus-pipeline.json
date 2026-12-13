@@ -1,8 +1,8 @@
 {
   "org": "directus",
   "repository": "directus",
-  "sha": "2395bac505d13257280d40bc449787e83d3f29cc",
-  "analyzed_at": "2026-12-06T16:10:31Z",
+  "sha": "d104ddba0400fdc4302f28071a8870dbb25a1ce6",
+  "analyzed_at": "2026-12-13T22:37:40Z",
   "workflows": [
     {
       "id": "assign-next-release-milestone.yml",
@@ -937,46 +937,6 @@
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         }
       ]
-    },
-    {
-      "id": "preview-webhook.yml",
-      "path": ".github/workflows/preview-webhook.yml",
-      "name": "Preview Deployment",
-      "triggers": [
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "preview-labeled",
-          "name": "preview-labeled",
-          "runner": "ubuntu-latest",
-          "steps_count": 1,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "preview-labeled": 0.0
-        },
-        "pagerank": {
-          "preview-labeled": 1.0
-        },
-        "downstream_impact": {
-          "preview-labeled": []
-        },
-        "critical_nodes": [
-          "preview-labeled"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": []
     },
     {
       "id": "release.yml",

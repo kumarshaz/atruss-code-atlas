@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/mail
 # Repository Architecture Analysis: nextcloud/mail
 
 ## Metadata
-- **SHA**: `d7edf43528ccda870e3ea8aebfe3ab240f2d1e3b`
+- **SHA**: `520548f47830afa23a64aff5001783df0f237f44`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for nextcloud/mail
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 923
+- **files_analyzed**: 927
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 131304
+- **loc**: 133970
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 95645
-- **test_file_count**: 557
+- **sloc**: 97846
+- **test_file_count**: 564
 
 # Architecture: nextcloud/mail
 
 ## Context
 - **Repository**: `nextcloud/mail`
-- **SHA**: `d7edf43528ccda870e3ea8aebfe3ab240f2d1e3b`
+- **SHA**: `520548f47830afa23a64aff5001783df0f237f44`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -143,55 +143,53 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.42/100)
-- **Technical Debt Score**: 39.58
-- **Estimated Remediation Effort**: 118.39h
+- **Overall Grade**: `D` (60.45/100)
+- **Technical Debt Score**: 39.55
+- **Estimated Remediation Effort**: 116.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.47 | 0.15 | dependencies=1310, outdated=0, vulnerable=14, has_lockfile=True |
+| Dependency Health | `A` | 99.65 | 0.15 | dependencies=1301, outdated=0, vulnerable=9, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=55, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=18, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=18, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1310 | **Vulnerabilities**: 17 | **Secrets**: 18
+- **Dependencies Parsed**: 1301 | **Vulnerabilities**: 15 | **Secrets**: 18
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.51.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7cfw-w2rf-f3jc`** `fast-xml-parser` `5.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.18` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-w73w-hhm4-q25p`** `node-forge` `1.4.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:578` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:980` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:998` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:999` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:576` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:978` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:996` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:997` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.js:863` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.json:861` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:996` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:994` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:559` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:969` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:987` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.js:988` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:557` (`"Please login using a password to enable this account. The current session is using passwordless authentication, e.g. SSO or WebAuthn." : "このアカ***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:967` (`"Without a master user, all users authenticate with their normal username and this master password." : "マスター***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:985` (`"The provided PKCS #12 certificate must contain at least one certificate and exactly one private key." : "指定され***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/ja.json:986` (`"Failed to import the certificate. Please check the password." : "証明書の***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.js:854` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_CN.json:852` (`"Without a master user, all users authenticate with their normal username and this master password." : "如果没有***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.js:1021` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `l10n/zh_HK.json:1019` (`"Without a master user, all users authenticate with their normal username and this master password." : "如沒有設***REDACTED***",`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `src/tests/data/user@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/data/smime-certs/cn-only@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/data/smime-certs/debug@imap.localhost.key:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -203,7 +201,7 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - `arthurhoaro/favicon` `2.0.1` (composer, `composer.json`)
 - `bamarni/composer-bin-plugin` `1.9.1` (composer, `composer.json`)
 - `bytestream/horde-exception` `2.2.0` (composer, `composer.json`)
-- `bytestream/horde-imap-client` `2.34.5` (composer, `composer.json`)
+- `bytestream/horde-imap-client` `2.34.7` (composer, `composer.json`)
 - `bytestream/horde-mail` `2.7.3` (composer, `composer.json`)
 - `bytestream/horde-mime` `2.14.2` (composer, `composer.json`)
 - `bytestream/horde-stream` `1.7.2` (composer, `composer.json`)
@@ -219,7 +217,7 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - `glenscott/url-normalizer` `1.4` (composer, `composer.json`)
 - `gravatarphp/gravatar` `*` (composer, `composer.json`)
 - `hamza221/html2text` `1.0` (composer, `composer.json`)
-- `jeremykendall/php-domain-parser` `6.4.1` (composer, `composer.json`)
+- `jeremykendall/php-domain-parser` `6.5.0` (composer, `composer.json`)
 - `nextcloud/horde-managesieve` `1.0.1` (composer, `composer.json`)
 - `nextcloud/horde-smtp` `1.0.3` (composer, `composer.json`)
 - `nextcloud/kitinerary` `1.0` (composer, `composer.json`)
@@ -230,7 +228,7 @@ Showing top 60 representative components out of 250 across 4 module group(s):
 - `phpmailer/dkimvalidator` `0.3.1` (composer, `composer.json`)
 - `psr/log` `3.0.2` (composer, `vendor-bin/psalm-stubs/composer.json`)
 - `rubix/ml` `2.6.1` (composer, `composer.json`)
-- ... (+1280 more dependencies)
+- ... (+1271 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

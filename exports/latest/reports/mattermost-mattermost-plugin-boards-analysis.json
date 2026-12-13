@@ -1,6 +1,6 @@
 {
   "repository": "mattermost/mattermost-plugin-boards",
-  "sha": "d046f7cd63095e8458155cae86c1526398b71c91",
+  "sha": "a4ef49c2ca2f965f3631f82b123b91d04da8cb19",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 596,
@@ -920,7 +920,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 418,
+    "test_file_count": 422,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 9
@@ -2782,7 +2782,7 @@
     "overall_score": 42.47,
     "overall_grade": "F",
     "technical_debt_score": 57.53,
-    "remediation_hours": 410.05,
+    "remediation_hours": 416.05,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2796,7 +2796,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=313, secrets=3, pipeline_security_findings=6"
+        "details": "vulnerabilities=319, secrets=3, pipeline_security_findings=6"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2814,10 +2814,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.27,
+        "score": 98.25,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=2289, outdated=0, vulnerable=79, has_lockfile=True"
+        "details": "dependencies=2289, outdated=0, vulnerable=80, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4676,12 +4676,14 @@
         "GHSA-66ff-xgx4-vchm",
         "GHSA-685m-2w69-288q",
         "GHSA-75px-5xx7-5xc7",
+        "GHSA-85hq-9rm8-3w8q",
         "GHSA-f38q-mgvj-vph7",
         "GHSA-fx83-v9x8-x52w",
         "GHSA-j3f2-48v5-ccww",
         "GHSA-jggg-4jg4-v7c6",
         "GHSA-jvwf-75h9-cwgg",
         "GHSA-q6x5-8v7m-xcrf",
+        "GHSA-vr58-973w-rrxh",
         "GHSA-wcpc-wj8m-hjx6",
         "GHSA-xq3m-2v4x-88gg"
       ]
@@ -5615,9 +5617,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6278"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "github.com/hashicorp/go-multierror",
@@ -6974,7 +6974,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/sync",
@@ -15798,7 +15801,11 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "css.escape",
@@ -33254,6 +33261,19 @@
       "line": 1552
     },
     {
+      "id": "GHSA-85hq-9rm8-3w8q",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.5.4",
+      "installed_version": "7.5.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 1552
+    },
+    {
       "id": "GHSA-f38q-mgvj-vph7",
       "package": "protobufjs",
       "purl": "pkg:npm/protobufjs@7.5.4",
@@ -33320,6 +33340,19 @@
     },
     {
       "id": "GHSA-q6x5-8v7m-xcrf",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.5.4",
+      "installed_version": "7.5.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e/package-lock.json",
+      "line": 1552
+    },
+    {
+      "id": "GHSA-vr58-973w-rrxh",
       "package": "protobufjs",
       "purl": "pkg:npm/protobufjs@7.5.4",
       "installed_version": "7.5.4",
@@ -33759,19 +33792,6 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "e2e/package-lock.json",
       "line": 1972
-    },
-    {
-      "id": "GO-2026-6278",
-      "package": "github.com/gorilla/websocket",
-      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
-      "installed_version": "1.5.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 10
     },
     {
       "id": "GHSA-32h7-7j94-8fc2",
@@ -34996,6 +35016,32 @@
       "line": 108
     },
     {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 110
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 110
+    },
+    {
       "id": "GHSA-p8p7-x288-28g6",
       "package": "@cypress/request",
       "purl": "pkg:npm/%40cypress/request@2.88.12",
@@ -35514,6 +35560,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "webapp/package-lock.json",
       "line": 8819
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8921
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8921
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 8921
     },
     {
       "id": "GHSA-qr28-fpjm-wq7f",

@@ -1,87 +1,9 @@
 {
   "org": "nextcloud",
   "repository": "viewer",
-  "sha": "441c3edf740c277603d3403143ecc1febe11ffc0",
-  "analyzed_at": "2026-11-15T05:22:56Z",
+  "sha": "87a6b92057463328ba22111bd6a1937accc223f6",
+  "analyzed_at": "2026-12-13T22:37:46Z",
   "workflows": [
-    {
-      "id": "command-compile.yml",
-      "path": ".github/workflows/command-compile.yml",
-      "name": "Compile Command",
-      "triggers": [
-        "issue_comment"
-      ],
-      "jobs": [
-        {
-          "id": "init",
-          "name": "init",
-          "runner": "ubuntu-latest-low",
-          "steps_count": 8,
-          "needs": []
-        },
-        {
-          "id": "process",
-          "name": "process",
-          "runner": "ubuntu-latest",
-          "steps_count": 14,
-          "needs": [
-            "init"
-          ]
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
-        "is_valid_dag": true,
-        "max_depth": 1
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "init": 0.0,
-          "process": 0.0
-        },
-        "pagerank": {
-          "init": 0.350877,
-          "process": 0.649123
-        },
-        "downstream_impact": {
-          "init": [
-            "process"
-          ],
-          "process": []
-        },
-        "critical_nodes": [
-          "process",
-          "init"
-        ],
-        "max_blast_radius": 1
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'init' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/command-compile.yml",
-          "start_line": 18,
-          "end_line": 92,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'process' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/command-compile.yml",
-          "start_line": 94,
-          "end_line": 235,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
     {
       "id": "npm-audit-fix.yml",
       "path": ".github/workflows/npm-audit-fix.yml",

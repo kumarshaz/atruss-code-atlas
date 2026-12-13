@@ -6070,7 +6070,7 @@
     "overall_score": 45.99,
     "overall_grade": "F",
     "technical_debt_score": 54.01,
-    "remediation_hours": 95.91,
+    "remediation_hours": 98.91,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -6084,7 +6084,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=4, secrets=8, pipeline_security_findings=11"
+        "details": "vulnerabilities=7, secrets=8, pipeline_security_findings=11"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -6102,10 +6102,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.8,
+        "score": 99.76,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1253, outdated=0, vulnerable=5, has_lockfile=True"
+        "details": "dependencies=1253, outdated=0, vulnerable=6, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -14519,7 +14519,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "css.escape",
@@ -22456,6 +22460,45 @@
       "line": 3119
     },
     {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3156
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3156
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3156
+    },
+    {
       "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@8.1.0",
@@ -22602,28 +22645,28 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "2c2425f2-be68-42f4-bd3f-cb5f4c6daf66",
+      "source": "10df5607-0eac-4cc0-bb38-70c456393407",
       "source_type": "code_module",
       "target": "cd.yml#build",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "2c2425f2-be68-42f4-bd3f-cb5f4c6daf66",
+      "source": "10df5607-0eac-4cc0-bb38-70c456393407",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "2c2425f2-be68-42f4-bd3f-cb5f4c6daf66",
+      "source": "10df5607-0eac-4cc0-bb38-70c456393407",
       "source_type": "code_module",
       "target": "docker-compose.test.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "2c2425f2-be68-42f4-bd3f-cb5f4c6daf66",
+      "source": "10df5607-0eac-4cc0-bb38-70c456393407",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

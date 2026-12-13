@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/user_oidc
 # Repository Architecture Analysis: nextcloud/user_oidc
 
 ## Metadata
-- **SHA**: `e3efcc703ac528085e292bcb2593b96f4fcbf3c9`
+- **SHA**: `fc582ca1918b9c4220df2b866c7f6c2b060ad432`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for nextcloud/user_oidc
 
 ## Context
 - **Repository**: `nextcloud/user_oidc`
-- **SHA**: `e3efcc703ac528085e292bcb2593b96f4fcbf3c9`
+- **SHA**: `fc582ca1918b9c4220df2b866c7f6c2b060ad432`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 

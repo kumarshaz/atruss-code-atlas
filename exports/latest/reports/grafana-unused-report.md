@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/unused
 # Repository Architecture Analysis: grafana/unused
 
 ## Metadata
-- **SHA**: `af0134d517e7cc32aeca531db055eabc750038a6`
+- **SHA**: `d6623e1b87ce58d35fdd15e59a455d7f93053b7a`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/unused
 
 ## Context
 - **Repository**: `grafana/unused`
-- **SHA**: `af0134d517e7cc32aeca531db055eabc750038a6`
+- **SHA**: `d6623e1b87ce58d35fdd15e59a455d7f93053b7a`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -127,55 +127,59 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (89.35/100)
-- **Technical Debt Score**: 10.65
-- **Estimated Remediation Effort**: 5.66h
+- **Overall Grade**: `B` (86.45/100)
+- **Technical Debt Score**: 13.55
+- **Estimated Remediation Effort**: 8.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=76, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 84.35 | 0.15 | dependencies=77, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 74.00 | 0.15 | workflows=2, operational_antipatterns=3, parallel_branches=False |
-| Security | `A` | 100.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=0 |
+| Security | `B` | 86.00 | 0.20 | vulnerabilities=2, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 76 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 77 | **Vulnerabilities**: 2 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
-- `charm.land/bubbles/v2` `2.1.1` (golang, `go.mod`)
-- `charm.land/bubbletea/v2` `2.0.8` (golang, `go.mod`)
-- `charm.land/lipgloss/v2` `2.0.6` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/azidentity` `1.14.0` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v8` `8.2.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2` `1.43.7` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.32.38` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.19.37` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/ec2` `1.322.0` (golang, `go.mod`)
-- `github.com/aws/smithy-go` `1.27.8` (golang, `go.mod`)
+- `charm.land/bubbles/v2` `2.2.2` (golang, `go.mod`)
+- `charm.land/bubbletea/v2` `2.3.0` (golang, `go.mod`)
+- `charm.land/lipgloss/v2` `2.1.1` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/azidentity` `1.15.0` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9` `9.0.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2` `1.49.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.26` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.7` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/ec2` `1.352.0` (golang, `go.mod`)
+- `github.com/aws/smithy-go` `1.28.13` (golang, `go.mod`)
 - `github.com/evertras/bubble-table` `0.24.0` (golang, `go.mod`)
 - `github.com/google/uuid` `1.6.0` (golang, `go.mod`)
-- `github.com/prometheus/client_golang` `1.24.1` (golang, `go.mod`)
+- `github.com/prometheus/client_golang` `1.25.0` (golang, `go.mod`)
 - `golang.org/x/sync` `0.25.0` (golang, `go.mod`)
-- `google.golang.org/api` `0.293.0` (golang, `go.mod`)
-- `cloud.google.com/go/auth` `0.23.0` (golang, `go.mod`)
-- `cloud.google.com/go/auth/oauth2adapt` `0.2.8` (golang, `go.mod`)
-- `cloud.google.com/go/compute/metadata` `0.9.0` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.23.0` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/internal` `1.12.0` (golang, `go.mod`)
-- `github.com/AzureAD/microsoft-authentication-library-for-go` `1.8.0` (golang, `go.mod`)
+- `google.golang.org/api` `0.317.0` (golang, `go.mod`)
+- `cloud.google.com/go/auth` `0.24.1-0.20261001053825-dbc26066f70a` (golang, `go.mod`)
+- `cloud.google.com/go/auth/oauth2adapt` `0.3.1` (golang, `go.mod`)
+- `cloud.google.com/go/compute/metadata` `0.10.0` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.23.3` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/internal` `1.13.0` (golang, `go.mod`)
+- `github.com/AzureAD/microsoft-authentication-library-for-go` `1.10.1` (golang, `go.mod`)
 - `github.com/atotto/clipboard` `0.1.4` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/feature/ec2/imds` `1.18.38` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/internal/configsources` `1.4.38` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/internal/endpoints/v2` `2.7.38` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/internal/v4a` `1.4.39` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding` `1.13.17` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/internal/presigned-url` `1.13.38` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/signin` `1.5.7` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sso` `1.33.7` (golang, `go.mod`)
-- ... (+46 more dependencies)
+- `github.com/aws/aws-sdk-go-v2/feature/ec2/imds` `1.20.12` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/internal/configsources` `1.5.15` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/internal/endpoints/v2` `2.8.15` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/internal/v4a` `1.5.15` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding` `1.13.27` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/internal/presigned-url` `1.14.15` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/signin` `1.14.3` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sso` `1.39.8` (golang, `go.mod`)
+- ... (+47 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -187,7 +191,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_0a58875c_89a6_4e7b_b166_768638c21269["0a58875c-89a6-4e7b-b166-768638c21269"]:::atlasCategory
+        mod_20da4fa0_2a5c_44c1_8669_6189a801c792["20da4fa0-2a5c-44c1-8669-6189a801c792"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile_exporter["Dockerfile.exporter"]:::atlasWorkflow
@@ -196,15 +200,15 @@ flowchart LR
         job_go_yml_build["go.yml#build"]:::atlasJob
         job_publish_yml_publish["publish.yml#publish"]:::atlasJob
     end
-    mod_0a58875c_89a6_4e7b_b166_768638c21269 -->|BUILT_BY| job_go_yml_build
-    mod_0a58875c_89a6_4e7b_b166_768638c21269 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_0a58875c_89a6_4e7b_b166_768638c21269 -->|PACKAGED_BY| art_Dockerfile_exporter
+    mod_20da4fa0_2a5c_44c1_8669_6189a801c792 -->|BUILT_BY| job_go_yml_build
+    mod_20da4fa0_2a5c_44c1_8669_6189a801c792 -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_20da4fa0_2a5c_44c1_8669_6189a801c792 -->|PACKAGED_BY| art_Dockerfile_exporter
     art_Dockerfile_exporter -->|BUILT_BY| job_publish_yml_publish
 ```
 
-- `0a58875c-89a6-4e7b-b166-768638c21269` (code_module) --[BUILT_BY]--> `go.yml#build` (ci_job)
-- `0a58875c-89a6-4e7b-b166-768638c21269` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `0a58875c-89a6-4e7b-b166-768638c21269` (code_module) --[PACKAGED_BY]--> `Dockerfile.exporter` (container)
+- `20da4fa0-2a5c-44c1-8669-6189a801c792` (code_module) --[BUILT_BY]--> `go.yml#build` (ci_job)
+- `20da4fa0-2a5c-44c1-8669-6189a801c792` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `20da4fa0-2a5c-44c1-8669-6189a801c792` (code_module) --[PACKAGED_BY]--> `Dockerfile.exporter` (container)
 - `Dockerfile.exporter` (container) --[BUILT_BY]--> `publish.yml#publish` (ci_job)
 
 

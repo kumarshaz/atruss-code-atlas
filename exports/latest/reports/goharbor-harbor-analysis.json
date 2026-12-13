@@ -1,6 +1,6 @@
 {
   "repository": "goharbor/harbor",
-  "sha": "6e7c5c23587c67914e0619f6f6c9861cc31a90ff",
+  "sha": "356a844fa5530c9fc5af33f41a41f6fd46a2e9ab",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 50,
@@ -2683,10 +2683,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 41.31,
+    "overall_score": 41.3,
     "overall_grade": "F",
-    "technical_debt_score": 58.69,
-    "remediation_hours": 298.78,
+    "technical_debt_score": 58.7,
+    "remediation_hours": 313.79,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2700,7 +2700,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=184, secrets=15, pipeline_security_findings=20"
+        "details": "vulnerabilities=199, secrets=15, pipeline_security_findings=20"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2718,10 +2718,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.24,
+        "score": 98.2,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=2193, outdated=0, vulnerable=77, has_lockfile=True"
+        "details": "dependencies=2193, outdated=0, vulnerable=79, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3560,7 +3560,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -4308,7 +4310,11 @@
       "vulnerability_ids": [
         "GHSA-4w3g-jfj2-cw2q",
         "GHSA-mgcc-cww5-fp2q",
-        "GHSA-vvm8-gf78-28g4"
+        "GHSA-vvm8-gf78-28g4",
+        "GO-2026-6810",
+        "GO-2026-6811",
+        "GO-2026-6812",
+        "GO-2026-6813"
       ]
     },
     {
@@ -4687,6 +4693,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-fpmh-frq8-7rj8",
         "GO-2026-6865"
       ]
     },
@@ -8036,7 +8043,11 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "css.escape",
@@ -21193,7 +21204,11 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "cssesc",
@@ -29333,8 +29348,10 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-25mm-r35j-6hgm",
+        "GHSA-343g-5v7x-x325",
         "GHSA-3wwj-8j6r-q339",
         "GHSA-4pf9-5fpx-xmr6",
+        "GHSA-5qxq-cgm8-6j7r",
         "GHSA-6wwr-g865-f46r",
         "GHSA-72fp-85cc-g945",
         "GHSA-7c32-79xj-j3jp",
@@ -31700,6 +31717,32 @@
       "line": 67
     },
     {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/go.mod",
+      "line": 67
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/go.mod",
+      "line": 67
+    },
+    {
       "id": "GHSA-hr2v-4r36-88hr",
       "package": "helm.sh/helm/v3",
       "purl": "pkg:golang/helm.sh/helm/v3@3.18.5",
@@ -31763,6 +31806,71 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "src/go.mod",
       "line": 130
+    },
+    {
+      "id": "GO-2026-6810",
+      "package": "github.com/go-jose/go-jose/v4",
+      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.4",
+      "installed_version": "4.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/go.mod",
+      "line": 130
+    },
+    {
+      "id": "GO-2026-6811",
+      "package": "github.com/go-jose/go-jose/v4",
+      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.4",
+      "installed_version": "4.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/go.mod",
+      "line": 130
+    },
+    {
+      "id": "GO-2026-6812",
+      "package": "github.com/go-jose/go-jose/v4",
+      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.4",
+      "installed_version": "4.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/go.mod",
+      "line": 130
+    },
+    {
+      "id": "GO-2026-6813",
+      "package": "github.com/go-jose/go-jose/v4",
+      "purl": "pkg:golang/github.com/go-jose/go-jose/v4@4.1.4",
+      "installed_version": "4.1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/go.mod",
+      "line": 130
+    },
+    {
+      "id": "GHSA-fpmh-frq8-7rj8",
+      "package": "github.com/klauspost/compress",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.18.7",
+      "installed_version": "1.18.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/go.mod",
+      "line": 159
     },
     {
       "id": "GO-2026-6865",
@@ -31958,6 +32066,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "src/portal/app-swagger-ui/package-lock.json",
       "line": 2659
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/portal/app-swagger-ui/package-lock.json",
+      "line": 2726
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/portal/app-swagger-ui/package-lock.json",
+      "line": 2726
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/portal/app-swagger-ui/package-lock.json",
+      "line": 2726
     },
     {
       "id": "GHSA-c6gr-qvv4-5v3f",
@@ -32558,6 +32705,45 @@
       "line": 10093
     },
     {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@7.0.0",
+      "installed_version": "7.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/portal/package-lock.json",
+      "line": 10185
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@7.0.0",
+      "installed_version": "7.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/portal/package-lock.json",
+      "line": 10185
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@7.0.0",
+      "installed_version": "7.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "src/portal/package-lock.json",
+      "line": 10185
+    },
+    {
       "id": "GHSA-2gc4-cqfq-p2gv",
       "package": "engine.io",
       "purl": "pkg:npm/engine.io@6.6.9",
@@ -33065,6 +33251,19 @@
       "line": 18438
     },
     {
+      "id": "GHSA-343g-5v7x-x325",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.22",
+      "installed_version": "7.5.22",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "src/portal/package-lock.json",
+      "line": 18438
+    },
+    {
       "id": "GHSA-3wwj-8j6r-q339",
       "package": "tar",
       "purl": "pkg:npm/tar@7.5.22",
@@ -33079,6 +33278,19 @@
     },
     {
       "id": "GHSA-4pf9-5fpx-xmr6",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.22",
+      "installed_version": "7.5.22",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "src/portal/package-lock.json",
+      "line": 18438
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
       "package": "tar",
       "purl": "pkg:npm/tar@7.5.22",
       "installed_version": "7.5.22",

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/mattermost
 # Repository Architecture Analysis: mattermost/mattermost
 
 ## Metadata
-- **SHA**: `54d229fba8c6f4d4688bc9102ad3f8b5aeb15740`
+- **SHA**: `dc8079d73f0f642fffa1c03934dcc54f9700448a`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 3.59
 - **avg_cyclomatic_complexity**: 3.29
-- **component_count**: 389
+- **component_count**: 390
 - **dead_code_count**: 89
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 17.21
+- **duplication_pct**: 16.77
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4257
+- **files_analyzed**: 4305
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 1366413
+- **loc**: 1389779
 - **max_cognitive_complexity**: 98
 - **max_cyclomatic_complexity**: 53
-- **sloc**: 1042023
-- **test_file_count**: 4113
+- **sloc**: 1064680
+- **test_file_count**: 4152
 
 # Architecture: mattermost/mattermost
 
 ## Context
 - **Repository**: `mattermost/mattermost`
-- **SHA**: `54d229fba8c6f4d4688bc9102ad3f8b5aeb15740`
+- **SHA**: `dc8079d73f0f642fffa1c03934dcc54f9700448a`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["mattermost/mattermost (389 components)"]):::atlasRoot
+    repo_root(["mattermost/mattermost (390 components)"]):::atlasRoot
     subgraph sg_dir_0_server["server (250)"]
       direction TB
       dir_0_server["server (250)"]:::atlasCategory
@@ -59,12 +59,12 @@ graph TD;
       dir_0_server --> sub_0_1__module_root_
     end
     repo_root --> dir_0_server
-    subgraph sg_dir_1_e2e_tests["e2e-tests (102)"]
+    subgraph sg_dir_1_e2e_tests["e2e-tests (103)"]
       direction TB
-      dir_1_e2e_tests["e2e-tests (102)"]:::atlasCategory
+      dir_1_e2e_tests["e2e-tests (103)"]:::atlasCategory
       sub_1_0_playwright["playwright (56)"]:::atlasWorkflow
       dir_1_e2e_tests --> sub_1_0_playwright
-      sub_1_1_cypress["cypress (46)"]:::atlasWorkflow
+      sub_1_1_cypress["cypress (47)"]:::atlasWorkflow
       dir_1_e2e_tests --> sub_1_1_cypress
     end
     repo_root --> dir_1_e2e_tests
@@ -87,10 +87,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 389 across 5 module group(s):
+Showing top 60 representative components out of 390 across 5 module group(s):
 
 - **Module `server`** (250 components — module: 250)
-- **Module `e2e-tests`** (102 components — API_ROUTE: 75, UI_COMPONENT: 23, MODULE: 3)
+- **Module `e2e-tests`** (103 components — API_ROUTE: 76, UI_COMPONENT: 23, MODULE: 3)
 - **Module `docs`** (33 components — UI_COMPONENT: 30, module: 2, MODULE: 1)
 - **Module `.github`** (2 components — MODULE: 2)
 - **Module `api`** (2 components — MODULE: 1, module: 1)
@@ -146,6 +146,7 @@ Showing top 60 representative components out of 389 across 5 module group(s):
 - **POST_dialog_multistep** (`e2e-tests/playwright/lib/src/containers/assets/webhook/webhook_serve.js`): API_ROUTE
 - **POST_dialog_open_child** (`e2e-tests/cypress/webhook_serve.js`): API_ROUTE
 - **POST_dialog_open_child** (`e2e-tests/playwright/lib/src/containers/assets/webhook/webhook_serve.js`): API_ROUTE
+- **POST_dialog_preview** (`e2e-tests/cypress/webhook_serve.js`): API_ROUTE
 - **POST_dialog_refresh_nav** (`e2e-tests/cypress/webhook_serve.js`): API_ROUTE
 - **POST_dialog_request** (`e2e-tests/cypress/webhook_serve.js`): API_ROUTE
 - **POST_dialog_request** (`e2e-tests/playwright/lib/src/containers/assets/webhook/webhook_serve.js`): API_ROUTE
@@ -154,32 +155,31 @@ Showing top 60 representative components out of 389 across 5 module group(s):
 - **POST_dialog_submit** (`e2e-tests/playwright/lib/src/containers/assets/webhook/webhook_serve.js`): API_ROUTE
 - **POST_dialog_submit_buttons** (`e2e-tests/cypress/webhook_serve.js`): API_ROUTE
 - **POST_dynamic_select_dialog_request** (`e2e-tests/cypress/webhook_serve.js`): API_ROUTE
-- **POST_dynamic_select_dialog_request** (`e2e-tests/playwright/lib/src/containers/assets/webhook/webhook_serve.js`): API_ROUTE
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `F` (36.44/100)
 - **Technical Debt Score**: 63.56
-- **Estimated Remediation Effort**: 734.08h
+- **Estimated Remediation Effort**: 725.49h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.84 | 0.20 | avg_cc=3.29, max_cc=53, duplication=17.21%, dead_code=89 |
-| Dependency Health | `A` | 97.50 | 0.15 | dependencies=6250, outdated=0, vulnerable=312, has_lockfile=True |
+| Code Quality | `F` | 28.84 | 0.20 | avg_cc=3.29, max_cc=53, duplication=16.77%, dead_code=89 |
+| Dependency Health | `A` | 97.50 | 0.15 | dependencies=6250, outdated=0, vulnerable=313, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.59, max_cognitive=98, fitness_violations=3, oversized_files=14 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=64, operational_antipatterns=108, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=537, secrets=8, pipeline_security_findings=25 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=64, operational_antipatterns=107, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=550, secrets=8, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (17.21) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (16.77) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (98.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (53.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 6250 | **Vulnerabilities**: 537 | **Secrets**: 8
+- **Dependencies Parsed**: 6250 | **Vulnerabilities**: 550 | **Secrets**: 8
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.47` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -208,6 +208,9 @@ Showing top 60 representative components out of 389 across 5 module group(s):
 - **[MEDIUM] `GHSA-2vr4-cq9g-pvrc`** `ip-address` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2w6w-674q-4c4q`** `handlebars` `4.7.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -219,12 +222,9 @@ Showing top 60 representative components out of 389 across 5 module group(s):
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37qj-frw5-hhjh`** `fast-xml-parser` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-39q2-94rc-95cp`** `dompurify` `3.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3f7j-7jwc-fxfj`** `systeminformation` `5.33.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/main/administration-guide/configure/authentication-configuration-settings.mdx:1278` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `docs/main/administration-guide/configure/authentication-configuration-settings.mdx:1293` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/main/product-overview/unsupported-legacy-releases.mdx:15307` (`- Renamed and Moved `"ResetSalt": "IPxFzSfnDFsNsRafZxz8NaYqFKhf9y2t"` to `"PasswordResetSalt": "vZ4D***REDACTED***"` and moved to `EmailSettings``)
 - **[HIGH] `ATRUSS-SEC-005`** at `e2e-tests/.ci/dashboard.override.yml:7` (`JWT_SECRET: s8gG***REDACTED*** # Generated with e.g. `dd if=/dev/urandom count=24 bs=1 2>/dev/null | base64 -w0``)
 - **[HIGH] `ATRUSS-SEC-005`** at `e2e-tests/cypress/package.json:21` (`"client-oauth2": "gith***REDACTED***",`)
@@ -243,8 +243,8 @@ Showing top 60 representative components out of 389 across 5 module group(s):
 - `github.com/ProtonMail/go-crypto` `1.5.2` (golang, `server/go.mod`)
 - `github.com/avct/uasurfer` `0.0.0-20250915105040-a942f6fb6edc` (golang, `server/go.mod`)
 - `github.com/aws/aws-sdk-go-v2` `1.49.0` (golang, `server/go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.24` (golang, `server/go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.6` (golang, `server/go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.26` (golang, `server/go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.7` (golang, `server/go.mod`)
 - `github.com/aws/aws-sdk-go-v2/feature/ec2/imds` `1.20.12` (golang, `server/go.mod`)
 - `github.com/aws/aws-sdk-go-v2/service/marketplacemetering` `1.47.3` (golang, `server/go.mod`)
 - `github.com/bep/imagemeta` `1.1.0` (golang, `server/go.mod`)
@@ -495,6 +495,7 @@ flowchart LR
     mod_server_public -->|BUILT_BY| job_server_test_template_yml_test
     mod_server_public -->|BUILT_BY| job_tag_public_module_yaml_tag_public_module
     mod_webapp -->|BUILT_BY| job_e2e_tests_ci_yml_check_changes
+    mod_webapp -->|BUILT_BY| job_e2e_tests_on_merge_yml_generate_build_variables
     mod_webapp -->|BUILT_BY| job_performance_benchmarks_yml_cypress_run
     mod_webapp -->|BUILT_BY| job_webapp_ci_cache_warm_yml_warm
     mod_webapp -->|BUILT_BY| job_webapp_ci_yml_build
@@ -652,7 +653,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["mattermost/mattermost (64 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (39 workflows · 79 jobs)"]
+  subgraph sg_grp_0_CI___Verification["CI & Verification (39 workflows · 78 jobs)"]
     direction TB
     subgraph sg_wf_26_E2E_Tests___Cypress_Template__test_system_io_dispatch_["E2E Tests - Cypress Template (test system io dispatch) (6 jobs)"]
       direction TB

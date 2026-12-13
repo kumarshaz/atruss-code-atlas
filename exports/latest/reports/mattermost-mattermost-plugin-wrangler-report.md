@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-wrangler
 # Repository Architecture Analysis: mattermost/mattermost-plugin-wrangler
 
 ## Metadata
-- **SHA**: `a4417dc0fb5f426317305de12a4b7b0a51f310b2`
+- **SHA**: `e5b805a7aa6f26e783d05abd3fea7bfc4ed21872`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-wrangler
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-wrangler`
-- **SHA**: `a4417dc0fb5f426317305de12a4b7b0a51f310b2`
+- **SHA**: `e5b805a7aa6f26e783d05abd3fea7bfc4ed21872`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -63,7 +63,7 @@ graph TD;
 
 - **Overall Grade**: `D` (69.22/100)
 - **Technical Debt Score**: 30.78
-- **Estimated Remediation Effort**: 387.09h
+- **Estimated Remediation Effort**: 389.59h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -71,7 +71,7 @@ graph TD;
 | Dependency Health | `A` | 97.49 | 0.15 | dependencies=1076, outdated=0, vulnerable=54, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=0.88, max_cognitive=11, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=3, operational_antipatterns=1, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=357, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=364, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -80,7 +80,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1076 | **Vulnerabilities**: 357 | **Secrets**: 0
+- **Dependencies Parsed**: 1076 | **Vulnerabilities**: 364 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.3` (fixed: `none`, UNREACHABLE_DORMANT)

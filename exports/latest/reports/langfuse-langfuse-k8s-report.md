@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for langfuse/langfuse-k8s
 # Repository Architecture Analysis: langfuse/langfuse-k8s
 
 ## Metadata
-- **SHA**: `4cfe9d89e3348cfda85b4fc0443389c0af8849a5`
+- **SHA**: `055518f41a4ee138a9ee8ee26b427ee02112860b`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 75
+- **component_count**: 77
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 75
+- **files_analyzed**: 77
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Helm Chart
 - **import_edges**: 0 entry(ies)
-- **loc**: 8944
+- **loc**: 9198
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 7833
-- **test_file_count**: 44
+- **sloc**: 8065
+- **test_file_count**: 46
 
 # Architecture: langfuse/langfuse-k8s
 
 ## Context
 - **Repository**: `langfuse/langfuse-k8s`
-- **SHA**: `4cfe9d89e3348cfda85b4fc0443389c0af8849a5`
+- **SHA**: `055518f41a4ee138a9ee8ee26b427ee02112860b`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["langfuse/langfuse-k8s (75 components)"]):::atlasRoot
-    subgraph sg_dir_0_charts_langfuse_tests["charts/langfuse/tests (44)"]
+    repo_root(["langfuse/langfuse-k8s (77 components)"]):::atlasRoot
+    subgraph sg_dir_0_charts_langfuse_tests["charts/langfuse/tests (46)"]
       direction TB
-      dir_0_charts_langfuse_tests["charts/langfuse/tests (44)"]:::atlasCategory
-      sub_0_0__module_root_["(module root) (35)"]:::atlasWorkflow
+      dir_0_charts_langfuse_tests["charts/langfuse/tests (46)"]:::atlasCategory
+      sub_0_0__module_root_["(module root) (37)"]:::atlasWorkflow
       dir_0_charts_langfuse_tests --> sub_0_0__module_root_
       sub_0_1_values["values (9)"]:::atlasWorkflow
       dir_0_charts_langfuse_tests --> sub_0_1_values
@@ -78,9 +78,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 75 across 3 module group(s):
+Showing top 60 representative components out of 77 across 3 module group(s):
 
-- **Module `charts/langfuse/tests`** (44 components — module: 44)
+- **Module `charts/langfuse/tests`** (46 components — module: 46)
 - **Module `charts/langfuse/templates`** (27 components — module: 27)
 - **Module `charts/langfuse`** (4 components — module: 4)
 
@@ -165,7 +165,7 @@ Showing top 60 representative components out of 75 across 3 module group(s):
 - **Dependencies Parsed**: 0 | **Vulnerabilities**: 0 | **Secrets**: 2
 
 ### Secret Findings (Redacted)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `README.md:470` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `README.md:472` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `examples/minimal-installation/secret.yaml:39` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ## Section 7: Code-to-Cloud Deployment Traceability

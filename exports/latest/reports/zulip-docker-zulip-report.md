@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for zulip/docker-zulip
 # Repository Architecture Analysis: zulip/docker-zulip
 
 ## Metadata
-- **SHA**: `921b41b19471ac1e3c4da2ecf9010b0525c49f26`
+- **SHA**: `a47d2e4eb471bb7bde3b6772c0afd65e2008ee7f`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for zulip/docker-zulip
 
 ## Context
 - **Repository**: `zulip/docker-zulip`
-- **SHA**: `921b41b19471ac1e3c4da2ecf9010b0525c49f26`
+- **SHA**: `a47d2e4eb471bb7bde3b6772c0afd65e2008ee7f`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    n_61028ccf_1451_43c3_8181_856ccba349fc["61028ccf-1451-43c3-8181-856ccba349fc : MODULE"]:::atlasJob
+    n_878de902_a8e0_4a76_b260_fb5153b67253["878de902-a8e0-4a76-b260-fb5153b67253 : MODULE"]:::atlasJob
     compose["compose : module"]:::atlasJob
     self_signed["self-signed : module"]:::atlasJob
     with_loadbalancer_ips["with-loadbalancer-ips : module"]:::atlasJob
@@ -65,7 +65,7 @@ graph TD;
     repo_root --> low_memory
     repo_root --> multiprocess
     repo_root --> multithreaded
-    repo_root --> n_61028ccf_1451_43c3_8181_856ccba349fc
+    repo_root --> n_878de902_a8e0_4a76_b260_fb5153b67253
     repo_root --> new_hostname
     repo_root --> no_envs
     repo_root --> self_signed
@@ -73,7 +73,7 @@ graph TD;
 ```
 
 ## Component Details
-- **61028ccf-1451-43c3-8181-856ccba349fc** (`package.json`): MODULE
+- **878de902-a8e0-4a76-b260-fb5153b67253** (`package.json`): MODULE
 - **compose** (`ci/backup-restore/compose.yaml`): module
 - **compose** (`ci/backup-restore-volume/compose.yaml`): module
 - **compose** (`ci/basic/compose.yaml`): module
@@ -189,7 +189,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_61028ccf_1451_43c3_8181_856ccba349fc["61028ccf-1451-43c3-8181-856ccba349fc"]:::atlasCategory
+        mod_878de902_a8e0_4a76_b260_fb5153b67253["878de902-a8e0-4a76-b260-fb5153b67253"]:::atlasCategory
         mod_ci_certbot["ci/certbot"]:::atlasCategory
         mod_ci_config["ci/config"]:::atlasCategory
         mod_ci_memory["ci/memory"]:::atlasCategory
@@ -250,9 +250,9 @@ flowchart LR
     job_dockerfile_yaml_helm_test -->|DEPLOYS_TO| env_azure
     job_dockerfile_yaml_helm_test -->|DEPLOYS_TO| env_kubernetes
     job_helm_push_yaml_push -->|DEPLOYS_TO| env_kubernetes
-    mod_61028ccf_1451_43c3_8181_856ccba349fc -->|BUILT_BY| job_dockerfile_build_yaml_build
-    mod_61028ccf_1451_43c3_8181_856ccba349fc -->|BUILT_BY| job_dockerfile_yaml_build
-    mod_61028ccf_1451_43c3_8181_856ccba349fc -->|PACKAGED_BY| art_Dockerfile
+    mod_878de902_a8e0_4a76_b260_fb5153b67253 -->|BUILT_BY| job_dockerfile_build_yaml_build
+    mod_878de902_a8e0_4a76_b260_fb5153b67253 -->|BUILT_BY| job_dockerfile_yaml_build
+    mod_878de902_a8e0_4a76_b260_fb5153b67253 -->|PACKAGED_BY| art_Dockerfile
     mod_ci_certbot -->|PACKAGED_BY| art_Dockerfile
     mod_ci_config -->|PACKAGED_BY| art__github_workflows_dockerfile_yaml
     mod_ci_config -->|PACKAGED_BY| art_helm_zulip_ci_external_services_values_yaml
@@ -358,9 +358,9 @@ flowchart LR
 - `dockerfile.yaml#helm-test` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `dockerfile.yaml#helm-test` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `helm-push.yaml#push` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `61028ccf-1451-43c3-8181-856ccba349fc` (code_module) --[BUILT_BY]--> `dockerfile-build.yaml#build` (ci_job)
-- `61028ccf-1451-43c3-8181-856ccba349fc` (code_module) --[BUILT_BY]--> `dockerfile.yaml#build` (ci_job)
-- `61028ccf-1451-43c3-8181-856ccba349fc` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `878de902-a8e0-4a76-b260-fb5153b67253` (code_module) --[BUILT_BY]--> `dockerfile-build.yaml#build` (ci_job)
+- `878de902-a8e0-4a76-b260-fb5153b67253` (code_module) --[BUILT_BY]--> `dockerfile.yaml#build` (ci_job)
+- `878de902-a8e0-4a76-b260-fb5153b67253` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `ci/certbot` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `ci/config` (code_module) --[PACKAGED_BY]--> `.github/workflows/dockerfile.yaml` (container)
 - `ci/config` (code_module) --[PACKAGED_BY]--> `helm/zulip/ci/external-services-values.yaml` (iac)

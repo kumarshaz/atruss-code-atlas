@@ -3250,10 +3250,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 58.25,
+    "overall_score": 58.2,
     "overall_grade": "F",
-    "technical_debt_score": 41.75,
-    "remediation_hours": 70.44,
+    "technical_debt_score": 41.8,
+    "remediation_hours": 72.45,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3267,7 +3267,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=18, pipeline_security_findings=2"
+        "details": "vulnerabilities=2, secrets=18, pipeline_security_findings=2"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3285,10 +3285,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 84.64,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=137, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=137, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4780,7 +4780,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/oauth2",
@@ -5082,7 +5085,34 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 125
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 125
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-005",
@@ -5300,20 +5330,6 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "a283a2a1-92e5-456a-90d6-6e8e88206384",
-      "source_type": "code_module",
-      "target": "reusable-publish-images.yaml#publish",
-      "target_type": "ci_job",
-      "relationship": "DEPLOYED_BY"
-    },
-    {
-      "source": "a283a2a1-92e5-456a-90d6-6e8e88206384",
-      "source_type": "code_module",
-      "target": "Dockerfile",
-      "target_type": "container",
-      "relationship": "PACKAGED_BY"
-    },
-    {
       "source": "cmd/gather",
       "source_type": "code_module",
       "target": "cmd/gather/Dockerfile",
@@ -5373,6 +5389,20 @@
       "source": "config/samples/openshift",
       "source_type": "code_module",
       "target": "tests/Dockerfile.utils",
+      "target_type": "container",
+      "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "f622168c-2450-4316-8546-e0132f6d1ef3",
+      "source_type": "code_module",
+      "target": "reusable-publish-images.yaml#publish",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "f622168c-2450-4316-8546-e0132f6d1ef3",
+      "source_type": "code_module",
+      "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },

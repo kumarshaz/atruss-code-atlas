@@ -1,6 +1,6 @@
 {
   "repository": "appwrite/templates",
-  "sha": "f7ccd49c1fd1f9f0e86b59a3da5a78b1ddc8200c",
+  "sha": "5c171c96e2fcd1a170023743898726baa05bfe19",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 35,
@@ -692,7 +692,7 @@
             {
               "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
               "with": {
-                "go-version": "1.26.11"
+                "go-version": "1.26.12"
               }
             },
             {
@@ -715,7 +715,7 @@
             {
               "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
               "with": {
-                "go-version": "1.26.11",
+                "go-version": "1.26.12",
                 "cache": false
               }
             },
@@ -782,7 +782,7 @@
             {
               "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
               "with": {
-                "go-version": "1.26.11"
+                "go-version": "1.26.12"
               }
             },
             {
@@ -1254,7 +1254,7 @@
             {
               "uses": "actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e",
               "with": {
-                "go-version": "1.26.11",
+                "go-version": "1.26.12",
                 "cache": false
               }
             },
@@ -1294,7 +1294,7 @@
                 },
                 {
                   "template": "dotnet/starter",
-                  "image": "openruntimes/dotnet:v4-6.0",
+                  "image": "openruntimes/dotnet:v5-10",
                   "entrypoint": "src/Index.cs"
                 },
                 {
@@ -1629,7 +1629,7 @@
           "steps": [
             {
               "name": "Prepare repository",
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Prepare Node.js",
@@ -1850,10 +1850,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 48.12,
+    "overall_score": 48.13,
     "overall_grade": "F",
-    "technical_debt_score": 51.88,
-    "remediation_hours": 323.35,
+    "technical_debt_score": 51.87,
+    "remediation_hours": 313.35,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1867,7 +1867,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=286, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=276, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1885,10 +1885,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.68,
+        "score": 97.78,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1465, outdated=0, vulnerable=68, has_lockfile=True"
+        "details": "dependencies=1465, outdated=0, vulnerable=65, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2149,9 +2149,9 @@
     },
     {
       "name": "Appwrite",
-      "version": "0.21.2",
+      "version": "12.0.0",
       "ecosystem": "NuGet",
-      "purl": "pkg:nuget/Appwrite@0.21.2",
+      "purl": "pkg:nuget/Appwrite@12.0.0",
       "manifest_file": "dotnet/starter/StarterTemplate.csproj",
       "line": 9,
       "is_direct": true,
@@ -12510,9 +12510,9 @@
     },
     {
       "name": "protobufjs",
-      "version": "7.6.5",
+      "version": "7.6.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/protobufjs@7.6.5",
+      "purl": "pkg:npm/protobufjs@7.6.6",
       "manifest_file": "node/push-notification-with-fcm/package-lock.json",
       "line": 1744,
       "is_direct": false,
@@ -12822,31 +12822,22 @@
     },
     {
       "name": "websocket-driver",
-      "version": "0.7.5",
+      "version": "0.8.3",
       "ecosystem": "npm",
-      "purl": "pkg:npm/websocket-driver@0.7.5",
+      "purl": "pkg:npm/websocket-driver@0.8.3",
       "manifest_file": "node/push-notification-with-fcm/package-lock.json",
       "line": 2028,
       "is_direct": false,
       "license": "Apache-2.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-7487-9gcw-9w8w",
-        "GHSA-9g4r-f5gq-qjrr",
-        "GHSA-c4gv-fww2-jp3r",
-        "GHSA-j7r2-xppq-m353",
-        "GHSA-mxfr-rg9v-vp3c",
-        "GHSA-pgmr-8h6h-x8vv",
-        "GHSA-v36f-rjg3-3v46",
-        "GHSA-v674-7268-hvqh"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "websocket-extensions",
-      "version": "0.1.4",
+      "version": "0.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/websocket-extensions@0.1.4",
+      "purl": "pkg:npm/websocket-extensions@0.3.0",
       "manifest_file": "node/push-notification-with-fcm/package-lock.json",
       "line": 2042,
       "is_direct": false,
@@ -13000,9 +12991,9 @@
     },
     {
       "name": "@mongodb-js/saslprep",
-      "version": "1.4.13",
+      "version": "1.6.5",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mongodb-js/saslprep@1.4.13",
+      "purl": "pkg:npm/%40mongodb-js/saslprep@1.6.5",
       "manifest_file": "node/query-mongo-atlas/package-lock.json",
       "line": 15,
       "is_direct": false,
@@ -13026,9 +13017,9 @@
     },
     {
       "name": "@types/whatwg-url",
-      "version": "11.0.5",
+      "version": "13.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/whatwg-url@11.0.5",
+      "purl": "pkg:npm/%40types/whatwg-url@13.0.0",
       "manifest_file": "node/query-mongo-atlas/package-lock.json",
       "line": 30,
       "is_direct": false,
@@ -13039,9 +13030,9 @@
     },
     {
       "name": "bson",
-      "version": "6.10.4",
+      "version": "7.3.4",
       "ecosystem": "npm",
-      "purl": "pkg:npm/bson@6.10.4",
+      "purl": "pkg:npm/bson@7.3.4",
       "manifest_file": "node/query-mongo-atlas/package-lock.json",
       "line": 39,
       "is_direct": false,
@@ -13065,9 +13056,9 @@
     },
     {
       "name": "mongodb",
-      "version": "6.21.0",
+      "version": "7.10.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/mongodb@6.21.0",
+      "purl": "pkg:npm/mongodb@7.10.0",
       "manifest_file": "node/query-mongo-atlas/package-lock.json",
       "line": 54,
       "is_direct": true,
@@ -13078,9 +13069,9 @@
     },
     {
       "name": "mongodb-connection-string-url",
-      "version": "3.0.2",
+      "version": "7.0.3",
       "ecosystem": "npm",
-      "purl": "pkg:npm/mongodb-connection-string-url@3.0.2",
+      "purl": "pkg:npm/mongodb-connection-string-url@7.0.3",
       "manifest_file": "node/query-mongo-atlas/package-lock.json",
       "line": 100,
       "is_direct": false,
@@ -13095,7 +13086,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/punycode@2.3.1",
       "manifest_file": "node/query-mongo-atlas/package-lock.json",
-      "line": 110,
+      "line": 113,
       "is_direct": false,
       "license": "MIT",
       "is_outdated": false,
@@ -13108,7 +13099,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/sparse-bitfield@3.0.3",
       "manifest_file": "node/query-mongo-atlas/package-lock.json",
-      "line": 119,
+      "line": 122,
       "is_direct": false,
       "license": "MIT",
       "is_outdated": false,
@@ -13117,11 +13108,11 @@
     },
     {
       "name": "tr46",
-      "version": "5.1.1",
+      "version": "6.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/tr46@5.1.1",
+      "purl": "pkg:npm/tr46@6.0.0",
       "manifest_file": "node/query-mongo-atlas/package-lock.json",
-      "line": 128,
+      "line": 131,
       "is_direct": false,
       "license": "MIT",
       "is_outdated": false,
@@ -13130,11 +13121,11 @@
     },
     {
       "name": "webidl-conversions",
-      "version": "7.0.0",
+      "version": "8.0.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/webidl-conversions@7.0.0",
+      "purl": "pkg:npm/webidl-conversions@8.0.1",
       "manifest_file": "node/query-mongo-atlas/package-lock.json",
-      "line": 140,
+      "line": 143,
       "is_direct": false,
       "license": "BSD-2-Clause",
       "is_outdated": false,
@@ -13143,11 +13134,11 @@
     },
     {
       "name": "whatwg-url",
-      "version": "14.2.0",
+      "version": "15.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/whatwg-url@14.2.0",
+      "purl": "pkg:npm/whatwg-url@15.1.0",
       "manifest_file": "node/query-mongo-atlas/package-lock.json",
-      "line": 149,
+      "line": 152,
       "is_direct": false,
       "license": "MIT",
       "is_outdated": false,
@@ -13156,9 +13147,9 @@
     },
     {
       "name": "mongodb",
-      "version": "6.6.2",
+      "version": "7.10.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/mongodb@6.6.2",
+      "purl": "pkg:npm/mongodb@7.10.0",
       "manifest_file": "node/query-mongo-atlas/package.json",
       "line": 14,
       "is_direct": true,
@@ -14196,18 +14187,16 @@
     },
     {
       "name": "ws",
-      "version": "8.21.1",
+      "version": "8.23.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/ws@8.21.1",
+      "purl": "pkg:npm/ws@8.23.1",
       "manifest_file": "node/speak-with-elevenlabs/package-lock.json",
       "line": 136,
       "is_direct": false,
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-37g9-w4hg-h9qr"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "@elevenlabs/elevenlabs-js",
@@ -14679,18 +14668,16 @@
     },
     {
       "name": "ws",
-      "version": "8.21.1",
+      "version": "8.23.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/ws@8.21.1",
+      "purl": "pkg:npm/ws@8.23.1",
       "manifest_file": "node/speak-with-lmnt/package-lock.json",
       "line": 395,
       "is_direct": false,
       "license": "MIT",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-37g9-w4hg-h9qr"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "lmnt-node",
@@ -18609,9 +18596,9 @@
     },
     {
       "name": "phpmailer/phpmailer",
-      "version": "6.8",
+      "version": "7.5",
       "ecosystem": "composer",
-      "purl": "pkg:composer/phpmailer/phpmailer@6.8",
+      "purl": "pkg:composer/phpmailer/phpmailer@7.5",
       "manifest_file": "php/email-contact-form/composer.json",
       "line": 6,
       "is_direct": true,
@@ -18622,9 +18609,9 @@
     },
     {
       "name": "openai-php/client",
-      "version": "0.6.4",
+      "version": "0.22.0",
       "ecosystem": "composer",
-      "purl": "pkg:composer/openai-php/client@0.6.4",
+      "purl": "pkg:composer/openai-php/client@0.22.0",
       "manifest_file": "php/prompt-chatgpt/composer.json",
       "line": 6,
       "is_direct": true,
@@ -20396,9 +20383,9 @@
     },
     {
       "name": "serde_json",
-      "version": "1.0.149",
+      "version": "1.0.157",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/serde_json@1.0.149",
+      "purl": "pkg:cargo/serde_json@1.0.157",
       "manifest_file": "rust/starter/Cargo.lock",
       "line": 90,
       "is_direct": false,
@@ -23335,136 +23322,6 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "node/password-expiry/package.json",
       "line": 12
-    },
-    {
-      "id": "GHSA-7487-9gcw-9w8w",
-      "package": "websocket-driver",
-      "purl": "pkg:npm/websocket-driver@0.7.5",
-      "installed_version": "0.7.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "node/push-notification-with-fcm/package-lock.json",
-      "line": 2028
-    },
-    {
-      "id": "GHSA-9g4r-f5gq-qjrr",
-      "package": "websocket-driver",
-      "purl": "pkg:npm/websocket-driver@0.7.5",
-      "installed_version": "0.7.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "node/push-notification-with-fcm/package-lock.json",
-      "line": 2028
-    },
-    {
-      "id": "GHSA-c4gv-fww2-jp3r",
-      "package": "websocket-driver",
-      "purl": "pkg:npm/websocket-driver@0.7.5",
-      "installed_version": "0.7.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "node/push-notification-with-fcm/package-lock.json",
-      "line": 2028
-    },
-    {
-      "id": "GHSA-j7r2-xppq-m353",
-      "package": "websocket-driver",
-      "purl": "pkg:npm/websocket-driver@0.7.5",
-      "installed_version": "0.7.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "node/push-notification-with-fcm/package-lock.json",
-      "line": 2028
-    },
-    {
-      "id": "GHSA-mxfr-rg9v-vp3c",
-      "package": "websocket-driver",
-      "purl": "pkg:npm/websocket-driver@0.7.5",
-      "installed_version": "0.7.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "node/push-notification-with-fcm/package-lock.json",
-      "line": 2028
-    },
-    {
-      "id": "GHSA-pgmr-8h6h-x8vv",
-      "package": "websocket-driver",
-      "purl": "pkg:npm/websocket-driver@0.7.5",
-      "installed_version": "0.7.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "node/push-notification-with-fcm/package-lock.json",
-      "line": 2028
-    },
-    {
-      "id": "GHSA-v36f-rjg3-3v46",
-      "package": "websocket-driver",
-      "purl": "pkg:npm/websocket-driver@0.7.5",
-      "installed_version": "0.7.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "node/push-notification-with-fcm/package-lock.json",
-      "line": 2028
-    },
-    {
-      "id": "GHSA-v674-7268-hvqh",
-      "package": "websocket-driver",
-      "purl": "pkg:npm/websocket-driver@0.7.5",
-      "installed_version": "0.7.5",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "node/push-notification-with-fcm/package-lock.json",
-      "line": 2028
-    },
-    {
-      "id": "GHSA-37g9-w4hg-h9qr",
-      "package": "ws",
-      "purl": "pkg:npm/ws@8.21.1",
-      "installed_version": "8.21.1",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "node/speak-with-elevenlabs/package-lock.json",
-      "line": 136
-    },
-    {
-      "id": "GHSA-37g9-w4hg-h9qr",
-      "package": "ws",
-      "purl": "pkg:npm/ws@8.21.1",
-      "installed_version": "8.21.1",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "node/speak-with-lmnt/package-lock.json",
-      "line": 395
     },
     {
       "id": "GHSA-28wg-ghj8-5hjv",

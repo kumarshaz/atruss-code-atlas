@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for plausible/website
 # Repository Architecture Analysis: plausible/website
 
 ## Metadata
-- **SHA**: `112c7058fade6c28d87c931eac76a0a6b7906034`
+- **SHA**: `2f8c7744c677c4c462efe6fa00b97234641b62f8`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for plausible/website
 
 ## Context
 - **Repository**: `plausible/website`
-- **SHA**: `112c7058fade6c28d87c931eac76a0a6b7906034`
+- **SHA**: `2f8c7744c677c4c462efe6fa00b97234641b62f8`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby
 
@@ -56,16 +56,16 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (68.49/100)
-- **Technical Debt Score**: 31.51
-- **Estimated Remediation Effort**: 71.38h
+- **Overall Grade**: `D` (67.44/100)
+- **Technical Debt Score**: 32.56
+- **Estimated Remediation Effort**: 73.14h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `A` | 95.26 | 0.15 | dependencies=211, outdated=0, vulnerable=20, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `B` | 88.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
+| Pipeline Health | `B` | 81.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=62, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
@@ -158,7 +158,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ec6d52aa_5f2b_4601_ad27_97594a553c40["ec6d52aa-5f2b-4601-ad27-97594a553c40"]:::atlasCategory
+        mod_b4b0053b_aa25_4825_869d_c0535b8ae944["b4b0053b-aa25-4825-869d-c0535b8ae944"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -167,26 +167,35 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_jekyll_yml_build["jekyll.yml#build"]:::atlasJob
         job_jekyll_yml_deploy["jekyll.yml#deploy"]:::atlasJob
+        job_jekyll_yml_upload["jekyll.yml#upload"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
         env_production["production"]:::atlasTarget
     end
     job_jekyll_yml_deploy -->|DEPLOYS_TO| env_production
-    mod_ec6d52aa_5f2b_4601_ad27_97594a553c40 -->|BUILT_BY| job_jekyll_yml_build
-    mod_ec6d52aa_5f2b_4601_ad27_97594a553c40 -->|DEPLOYED_BY| job_jekyll_yml_deploy
-    mod_ec6d52aa_5f2b_4601_ad27_97594a553c40 -->|PACKAGED_BY| art_Dockerfile
-    mod_ec6d52aa_5f2b_4601_ad27_97594a553c40 -->|PACKAGED_BY| art_docker_compose_yml
+    job_jekyll_yml_upload -->|DEPLOYS_TO| env_production
+    mod_b4b0053b_aa25_4825_869d_c0535b8ae944 -->|BUILT_BY| job_jekyll_yml_build
+    mod_b4b0053b_aa25_4825_869d_c0535b8ae944 -->|DEPLOYED_BY| job_jekyll_yml_deploy
+    mod_b4b0053b_aa25_4825_869d_c0535b8ae944 -->|DEPLOYED_BY| job_jekyll_yml_upload
+    mod_b4b0053b_aa25_4825_869d_c0535b8ae944 -->|PACKAGED_BY| art_Dockerfile
+    mod_b4b0053b_aa25_4825_869d_c0535b8ae944 -->|PACKAGED_BY| art_docker_compose_yml
     art_Dockerfile -->|DEPLOYED_BY| job_jekyll_yml_deploy
+    art_Dockerfile -->|DEPLOYED_BY| job_jekyll_yml_upload
     art_docker_compose_yml -->|DEPLOYED_BY| job_jekyll_yml_deploy
+    art_docker_compose_yml -->|DEPLOYED_BY| job_jekyll_yml_upload
 ```
 
 - `jekyll.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `production` (environment)
-- `ec6d52aa-5f2b-4601-ad27-97594a553c40` (code_module) --[BUILT_BY]--> `jekyll.yml#build` (ci_job)
-- `ec6d52aa-5f2b-4601-ad27-97594a553c40` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
-- `ec6d52aa-5f2b-4601-ad27-97594a553c40` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `ec6d52aa-5f2b-4601-ad27-97594a553c40` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `jekyll.yml#upload` (ci_job) --[DEPLOYS_TO]--> `production` (environment)
+- `b4b0053b-aa25-4825-869d-c0535b8ae944` (code_module) --[BUILT_BY]--> `jekyll.yml#build` (ci_job)
+- `b4b0053b-aa25-4825-869d-c0535b8ae944` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
+- `b4b0053b-aa25-4825-869d-c0535b8ae944` (code_module) --[DEPLOYED_BY]--> `jekyll.yml#upload` (ci_job)
+- `b4b0053b-aa25-4825-869d-c0535b8ae944` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `b4b0053b-aa25-4825-869d-c0535b8ae944` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
+- `Dockerfile` (container) --[DEPLOYED_BY]--> `jekyll.yml#upload` (ci_job)
 - `docker-compose.yml` (container) --[DEPLOYED_BY]--> `jekyll.yml#deploy` (ci_job)
+- `docker-compose.yml` (container) --[DEPLOYED_BY]--> `jekyll.yml#upload` (ci_job)
 
 
 ## CI/CD Pipeline Topology
@@ -206,5 +215,7 @@ graph TD;
     0_build["build"]:::atlasJob
     0_deploy["deploy"]:::atlasJob
     0_build --> 0_deploy
+    0_upload["upload"]:::atlasJob
+    0_build --> 0_upload
   end
 ```

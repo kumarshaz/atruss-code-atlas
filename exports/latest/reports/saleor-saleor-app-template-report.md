@@ -90,17 +90,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (66.52/100)
-- **Technical Debt Score**: 33.48
-- **Estimated Remediation Effort**: 171.16h
+- **Overall Grade**: `D` (66.51/100)
+- **Technical Debt Score**: 33.49
+- **Estimated Remediation Effort**: 174.16h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 72.00 | 0.20 | avg_cc=3.00, max_cc=17, duplication=98.95%, dead_code=0 |
-| Dependency Health | `A` | 97.47 | 0.15 | dependencies=1049, outdated=0, vulnerable=53, has_lockfile=True |
+| Dependency Health | `A` | 97.43 | 0.15 | dependencies=1049, outdated=0, vulnerable=54, has_lockfile=True |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=2.24, max_cognitive=18, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=4, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=137, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=140, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -109,7 +109,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1049 | **Vulnerabilities**: 137 | **Secrets**: 0
+- **Dependencies Parsed**: 1049 | **Vulnerabilities**: 140 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -120,6 +120,7 @@ graph TD;
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.12.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-356w-63v5-8wf4`** `vite` `5.2.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -142,6 +143,7 @@ graph TD;
 - **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `5.2.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.23.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.24.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52f5-9888-hmc6`** `tmp` `0.0.33` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -150,8 +152,6 @@ graph TD;
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5gmw-xhrv-c9v3`** `tinypool` `0.8.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@graphql-codegen/add` `3.2.0` (npm, `package.json`)

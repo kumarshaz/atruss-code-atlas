@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "forms",
-  "sha": "11e5a2f7e26e69655819ad6ad3b14b3c8a61e82f",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "74e8989c3d429281eb4ef0683f292ad4b6f9152a",
+  "analyzed_at": "2026-12-13T22:37:44Z",
   "workflows": [
     {
       "id": "ai-policy.yml",
@@ -792,6 +792,70 @@
           "file_source": ".github/workflows/node-test.yml",
           "start_line": 97,
           "end_line": 109,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "npm-audit-fix.yml",
+      "path": ".github/workflows/npm-audit-fix.yml",
+      "name": "Npm audit fix and compile",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "jobs": [
+        {
+          "id": "build",
+          "name": "npm-audit-fix-${{ matrix.branches }}",
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
+          "steps_count": 10,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "build": 0.0
+        },
+        "pagerank": {
+          "build": 1.0
+        },
+        "downstream_impact": {
+          "build": []
+        },
+        "critical_nodes": [
+          "build"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/npm-audit-fix.yml",
+          "start_line": 98,
+          "end_line": 101,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/npm-audit-fix.yml",
+          "start_line": 22,
+          "end_line": 133,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1668,7 +1732,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/psalm-matrix.yml",
           "start_line": 20,
-          "end_line": 91,
+          "end_line": 97,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
@@ -1690,7 +1754,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/psalm-matrix.yml",
           "start_line": 39,
-          "end_line": 79,
+          "end_line": 85,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1700,8 +1764,8 @@
           "message": "Job 'summary' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/psalm-matrix.yml",
-          "start_line": 81,
-          "end_line": 91,
+          "start_line": 87,
+          "end_line": 97,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

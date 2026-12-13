@@ -93,18 +93,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_dec7332e_5acb_4aba_87c8_45412bc248ad["dec7332e-5acb-4aba-87c8-45412bc248ad"]:::atlasCategory
+        mod_bbe770e0_f18c_4841_bd7c_e05ed367aebd["bbe770e0-f18c-4841-bd7c-e05ed367aebd"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
         art_docker_compose_yml["docker-compose.yml"]:::atlasWorkflow
     end
-    mod_dec7332e_5acb_4aba_87c8_45412bc248ad -->|PACKAGED_BY| art_Dockerfile
-    mod_dec7332e_5acb_4aba_87c8_45412bc248ad -->|PACKAGED_BY| art_docker_compose_yml
+    mod_bbe770e0_f18c_4841_bd7c_e05ed367aebd -->|PACKAGED_BY| art_Dockerfile
+    mod_bbe770e0_f18c_4841_bd7c_e05ed367aebd -->|PACKAGED_BY| art_docker_compose_yml
 ```
 
-- `dec7332e-5acb-4aba-87c8-45412bc248ad` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `dec7332e-5acb-4aba-87c8-45412bc248ad` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `bbe770e0-f18c-4841-bd7c-e05ed367aebd` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `bbe770e0-f18c-4841-bd7c-e05ed367aebd` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology

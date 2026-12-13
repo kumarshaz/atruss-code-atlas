@@ -144,22 +144,6 @@
               }
             },
             {
-              "id": "RUSTSEC-2026-0190",
-              "name": "VULNERABILITY_RUSTSEC-2026-0190",
-              "shortDescription": {
-                "text": "Known vulnerability RUSTSEC-2026-0190 affecting anyhow."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "RUSTSEC-2026-0285",
               "name": "VULNERABILITY_RUSTSEC-2026-0285",
               "shortDescription": {
@@ -452,6 +436,54 @@
               "name": "VULNERABILITY_RUSTSEC-2026-0620",
               "shortDescription": {
                 "text": "Known vulnerability RUSTSEC-2026-0620 affecting curve25519-dalek."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0649",
+              "name": "VULNERABILITY_RUSTSEC-2026-0649",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0649 affecting serde_json."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0650",
+              "name": "VULNERABILITY_RUSTSEC-2026-0650",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0650 affecting serde_json."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0659",
+              "name": "VULNERABILITY_RUSTSEC-2026-0659",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0659 affecting serde_json."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -789,32 +821,6 @@
             "category": "pipeline",
             "repository": "bitwarden/sm-action",
             "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0190",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0190] anyhow 1.0.102: Vulnerable package anyhow"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 6,
-                  "endLine": 6
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "bitwarden/sm-action"
           }
         },
         {
@@ -1390,6 +1396,84 @@
           }
         },
         {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json 1.0.151: Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 255,
+                  "endLine": 255
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "bitwarden/sm-action"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json 1.0.151: Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 255,
+                  "endLine": 255
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "bitwarden/sm-action"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json 1.0.151: Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 255,
+                  "endLine": 255
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "bitwarden/sm-action"
+          }
+        },
+        {
           "ruleId": "RUSTSEC-2026-0386",
           "level": "warning",
           "message": {
@@ -1457,32 +1541,6 @@
                 "region": {
                   "startLine": 327,
                   "endLine": 327
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "bitwarden/sm-action"
-          }
-        },
-        {
-          "ruleId": "RUSTSEC-2026-0190",
-          "level": "warning",
-          "message": {
-            "text": "[RUSTSEC-2026-0190] anyhow 1.0.102: Vulnerable package anyhow"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "Cargo.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 7,
-                  "endLine": 7
                 }
               }
             }

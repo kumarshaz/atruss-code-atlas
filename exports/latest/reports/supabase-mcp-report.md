@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/mcp
 # Repository Architecture Analysis: supabase/mcp
 
 ## Metadata
-- **SHA**: `627ee4968208b9ee8c4f3b23292b09e2c463d036`
+- **SHA**: `85d9d8601d7c6a1399ecc924a4124d5080961e32`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.61
-- **avg_cyclomatic_complexity**: 3.28
+- **avg_cognitive_complexity**: 3.53
+- **avg_cyclomatic_complexity**: 3.25
 - **component_count**: 37
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 85.86
+- **duplication_pct**: 86.01
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 212
+- **files_analyzed**: 221
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 83132
-- **max_cognitive_complexity**: 135
-- **max_cyclomatic_complexity**: 87
-- **sloc**: 68941
-- **test_file_count**: 81
+- **loc**: 84617
+- **max_cognitive_complexity**: 132
+- **max_cyclomatic_complexity**: 86
+- **sloc**: 70145
+- **test_file_count**: 86
 
 # Architecture: supabase/mcp
 
 ## Context
 - **Repository**: `supabase/mcp`
-- **SHA**: `627ee4968208b9ee8c4f3b23292b09e2c463d036`
+- **SHA**: `85d9d8601d7c6a1399ecc924a4124d5080961e32`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -68,7 +68,7 @@ graph TD;
 ```
 
 ## Component Details
-- **da56b050-a67d-406c-b463-644bd3e2ce75** (`package.json`): MODULE
+- **5ca87113-1121-4e14-9c05-9a8e1b074ea3** (`package.json`): MODULE
 - **@supabase/mcp-server-postgrest** (`packages/mcp-server-postgrest/package.json`): MODULE
 - **@supabase/mcp-server-supabase** (`packages/mcp-server-supabase/package.json`): MODULE
 - **@supabase/mcp-ui** (`packages/mcp-ui/package.json`): MODULE
@@ -108,24 +108,24 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (40.11/100)
-- **Technical Debt Score**: 59.89
-- **Estimated Remediation Effort**: 261.14h
+- **Overall Grade**: `F` (40.13/100)
+- **Technical Debt Score**: 59.87
+- **Estimated Remediation Effort**: 263.17h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 48.88 | 0.20 | avg_cc=3.28, max_cc=87, duplication=85.86%, dead_code=0 |
+| Code Quality | `F` | 49.00 | 0.20 | avg_cc=3.25, max_cc=86, duplication=86.01%, dead_code=0 |
 | Dependency Health | `A` | 95.21 | 0.15 | dependencies=678, outdated=0, vulnerable=65, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.61, max_cognitive=135, fitness_violations=3, oversized_files=9 |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.53, max_cognitive=132, fitness_violations=3, oversized_files=9 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=17, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=183, secrets=5, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=185, secrets=5, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.86) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (135.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (87.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.01) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (132.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (86.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **@supabase/mcp-server-postgrest** (`packages/mcp-server-postgrest`, react_ts_js, pnpm) -> internal deps: `@supabase/mcp-utils`
@@ -135,7 +135,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 678 | **Vulnerabilities**: 183 | **Secrets**: 5
+- **Dependencies Parsed**: 678 | **Vulnerabilities**: 185 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -149,6 +149,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `5.1.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `5.1.5` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `7.4.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `7.4.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `6.25.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -174,8 +175,7 @@ graph TD;
 - **[MEDIUM] `GHSA-5gmw-xhrv-c9v3`** `tinypool` `1.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5j98-mcp5-4vw2`** `glob` `10.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5xrq-8626-4rwp`** `vitest` `2.1.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-5xrq-8626-4rwp`** `vitest` `2.1.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5qxq-cgm8-6j7r`** `tar` `7.4.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5xrq-8626-4rwp`** `vitest` `2.1.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5xrq-8626-4rwp`** `vitest` `2.1.9` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
@@ -229,7 +229,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_da56b050_a67d_406c_b463_644bd3e2ce75["da56b050-a67d-406c-b463-644bd3e2ce75"]:::atlasCategory
+        mod_5ca87113_1121_4e14_9c05_9a8e1b074ea3["5ca87113-1121-4e14-9c05-9a8e1b074ea3"]:::atlasCategory
         mod_packages_mcp_server_supabase["packages/mcp-server-supabase"]:::atlasCategory
         mod_packages_mcp_utils["packages/mcp-utils"]:::atlasCategory
     end
@@ -250,8 +250,8 @@ flowchart LR
     end
     job_auto_approve_management_api_types_yml_approve_and_merge -->|DEPLOYS_TO| env_auto_approve
     job_release_yml_published -->|DEPLOYS_TO| env_production
-    mod_da56b050_a67d_406c_b463_644bd3e2ce75 -->|BUILT_BY| job_tests_yml_coveralls
-    mod_da56b050_a67d_406c_b463_644bd3e2ce75 -->|PACKAGED_BY| art_lcov_info
+    mod_5ca87113_1121_4e14_9c05_9a8e1b074ea3 -->|BUILT_BY| job_tests_yml_coveralls
+    mod_5ca87113_1121_4e14_9c05_9a8e1b074ea3 -->|PACKAGED_BY| art_lcov_info
     mod_packages_mcp_server_supabase -->|BUILT_BY| job_check_management_api_types_yml_check
     mod_packages_mcp_server_supabase -->|BUILT_BY| job_publish_preview_yml_preview
     mod_packages_mcp_server_supabase -->|DEPLOYED_BY| job_auto_approve_management_api_types_yml_approve_and_merge
@@ -262,8 +262,8 @@ flowchart LR
 
 - `auto-approve-management-api-types.yml#approve-and-merge` (ci_job) --[DEPLOYS_TO]--> `auto-approve` (environment)
 - `release.yml#published` (ci_job) --[DEPLOYS_TO]--> `production` (environment)
-- `da56b050-a67d-406c-b463-644bd3e2ce75` (code_module) --[BUILT_BY]--> `tests.yml#coveralls` (ci_job)
-- `da56b050-a67d-406c-b463-644bd3e2ce75` (code_module) --[PACKAGED_BY]--> `lcov.info` (container)
+- `5ca87113-1121-4e14-9c05-9a8e1b074ea3` (code_module) --[BUILT_BY]--> `tests.yml#coveralls` (ci_job)
+- `5ca87113-1121-4e14-9c05-9a8e1b074ea3` (code_module) --[PACKAGED_BY]--> `lcov.info` (container)
 - `packages/mcp-server-supabase` (code_module) --[BUILT_BY]--> `check-management-api-types.yml#check` (ci_job)
 - `packages/mcp-server-supabase` (code_module) --[BUILT_BY]--> `publish-preview.yml#preview` (ci_job)
 - `packages/mcp-server-supabase` (code_module) --[DEPLOYED_BY]--> `auto-approve-management-api-types.yml#approve-and-merge` (ci_job)

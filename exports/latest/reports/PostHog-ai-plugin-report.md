@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for PostHog/ai-plugin
 # Repository Architecture Analysis: PostHog/ai-plugin
 
 ## Metadata
-- **SHA**: `49fd320f1a32c2d80593f50c7fe83197318261cd`
+- **SHA**: `c1d9cdcc34d182a0547c1095bd8bf729c3a99871`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -27,7 +27,7 @@ description: Arc42 and Pipeline report for PostHog/ai-plugin
 - **max_cognitive_complexity**: 57
 - **max_cyclomatic_complexity**: 30
 - **sloc**: 3332
-- **test_file_count**: 8
+- **test_file_count**: 9
 
 ## 6-Dimension Repository Scorecard
 

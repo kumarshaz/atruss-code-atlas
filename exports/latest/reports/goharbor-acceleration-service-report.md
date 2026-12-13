@@ -122,7 +122,7 @@ graph TD;
 
 - **Overall Grade**: `F` (59.27/100)
 - **Technical Debt Score**: 40.73
-- **Estimated Remediation Effort**: 196.18h
+- **Estimated Remediation Effort**: 203.18h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -130,12 +130,12 @@ graph TD;
 | Dependency Health | `C` | 77.80 | 0.15 | dependencies=118, outdated=0, vulnerable=17, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 14.00 | 0.15 | workflows=6, operational_antipatterns=16, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=145, secrets=0, pipeline_security_findings=20 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=152, secrets=0, pipeline_security_findings=20 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 118 | **Vulnerabilities**: 145 | **Secrets**: 0
+- **Dependencies Parsed**: 118 | **Vulnerabilities**: 152 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23wf-92cp-8pcj`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -163,6 +163,7 @@ graph TD;
 - **[MEDIUM] `GHSA-f48p-c9v4-h7xv`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f5wc-c3c7-36mc`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-f6x5-jh6r-wrfv`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fpmh-frq8-7rj8`** `github.com/klauspost/compress` `1.17.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h7wr-284f-5qvc`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-h9g5-28mm-hx3g`** `github.com/labstack/echo/v4` `4.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hcg3-q754-cr77`** `golang.org/x/crypto` `0.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -177,7 +178,6 @@ graph TD;
 - **[MEDIUM] `GHSA-p436-gjf2-799p`** `github.com/docker/cli` `27.3.1+incompatible` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-p77j-4mvh-x3m3`** `google.golang.org/grpc` `1.67.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-pg57-6jwg-q645`** `github.com/containerd/containerd/v2` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-pwhc-rpq9-4c8w`** `github.com/containerd/containerd/v2` `2.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/containerd/containerd/v2` `2.0.2` (golang, `go.mod`)
@@ -222,7 +222,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ac6db7ff_adea_40f4_9640_a01c25cc2814["ac6db7ff-adea-40f4-9640-a01c25cc2814"]:::atlasCategory
+        mod_67f2e578_824a_45d1_935c_73bab5f2b354["67f2e578-824a-45d1-935c-73bab5f2b354"]:::atlasCategory
         mod_script_release["script/release"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -231,12 +231,12 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_release_yml_build_image["release.yml#build_image"]:::atlasJob
     end
-    mod_ac6db7ff_adea_40f4_9640_a01c25cc2814 -->|BUILT_BY| job_release_yml_build_image
+    mod_67f2e578_824a_45d1_935c_73bab5f2b354 -->|BUILT_BY| job_release_yml_build_image
     mod_script_release -->|PACKAGED_BY| art_script_release_Dockerfile
     art_script_release_Dockerfile -->|BUILT_BY| job_release_yml_build_image
 ```
 
-- `ac6db7ff-adea-40f4-9640-a01c25cc2814` (code_module) --[BUILT_BY]--> `release.yml#build_image` (ci_job)
+- `67f2e578-824a-45d1-935c-73bab5f2b354` (code_module) --[BUILT_BY]--> `release.yml#build_image` (ci_job)
 - `script/release` (code_module) --[PACKAGED_BY]--> `script/release/Dockerfile` (container)
 - `script/release/Dockerfile` (container) --[BUILT_BY]--> `release.yml#build_image` (ci_job)
 

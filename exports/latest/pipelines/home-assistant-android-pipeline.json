@@ -1,8 +1,8 @@
 {
   "org": "home-assistant",
   "repository": "android",
-  "sha": "f0e71ae4e8d675ba8e4bcffa48b8d65c7e5eb2cc",
-  "analyzed_at": "2026-12-06T16:10:32Z",
+  "sha": "6f70bb0064e77ae7df98bb4d19ab8cac4d4c166c",
+  "analyzed_at": "2026-12-13T22:37:41Z",
   "workflows": [
     {
       "id": "e2e-triage.lock.yml",
@@ -16,14 +16,14 @@
           "id": "activation",
           "name": "activation",
           "runner": "ubuntu-slim",
-          "steps_count": 21,
+          "steps_count": 22,
           "needs": []
         },
         {
           "id": "agent",
           "name": "agent",
           "runner": "ubuntu-latest",
-          "steps_count": 50,
+          "steps_count": 52,
           "needs": [
             "activation"
           ]
@@ -32,7 +32,7 @@
           "id": "conclusion",
           "name": "conclusion",
           "runner": "ubuntu-slim",
-          "steps_count": 19,
+          "steps_count": 21,
           "needs": [
             "activation",
             "agent",
@@ -44,7 +44,7 @@
           "id": "detection",
           "name": "detection",
           "runner": "ubuntu-latest",
-          "steps_count": 28,
+          "steps_count": 27,
           "needs": [
             "activation",
             "agent"
@@ -122,8 +122,8 @@
           "message": "Potential hardcoded credential in job 'agent' step env 'GH_AW_SECRET_NAMES'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-triage.lock.yml",
-          "start_line": 1273,
-          "end_line": 1273,
+          "start_line": 1270,
+          "end_line": 1270,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -133,8 +133,8 @@
           "message": "Potential hardcoded credential in job 'detection' step env 'GH_AW_SECRET_NAMES'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-triage.lock.yml",
-          "start_line": 2105,
-          "end_line": 2105,
+          "start_line": 2147,
+          "end_line": 2147,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -144,8 +144,8 @@
           "message": "Potential hardcoded credential in job 'detection' step env 'GH_AW_TOKEN_USAGE_SUMMARY_TITLE'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-triage.lock.yml",
-          "start_line": 2123,
-          "end_line": 2123,
+          "start_line": 2165,
+          "end_line": 2165,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -155,8 +155,8 @@
           "message": "Potential hardcoded credential in job 'detection' step env 'GH_AW_SECRET_NAMES'. Use GitHub Secrets instead.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-triage.lock.yml",
-          "start_line": 2141,
-          "end_line": 2141,
+          "start_line": 2183,
+          "end_line": 2183,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
         },
         {
@@ -166,8 +166,8 @@
           "message": "Job 'agent' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-triage.lock.yml",
-          "start_line": 593,
-          "end_line": 601,
+          "start_line": 578,
+          "end_line": 586,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -177,8 +177,8 @@
           "message": "Job 'safe_outputs' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-triage.lock.yml",
-          "start_line": 2289,
-          "end_line": 2294,
+          "start_line": 2330,
+          "end_line": 2335,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -188,8 +188,8 @@
           "message": "Job 'activation' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-triage.lock.yml",
-          "start_line": 87,
-          "end_line": 512,
+          "start_line": 89,
+          "end_line": 494,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -199,8 +199,8 @@
           "message": "Job 'conclusion' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-triage.lock.yml",
-          "start_line": 1477,
-          "end_line": 1839,
+          "start_line": 1498,
+          "end_line": 1895,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -363,6 +363,151 @@
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
+    },
+    {
+      "id": "knowledge-append.yml",
+      "path": ".github/workflows/knowledge-append.yml",
+      "name": "Knowledge index append",
+      "triggers": [
+        "issues",
+        "pull_request_target"
+      ],
+      "jobs": [
+        {
+          "id": "append",
+          "name": "append",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/knowledge-append.yml",
+          "source_job": "append",
+          "target_workflow": "TimoPtr/auto-triage/.github/workflows/append-on-close.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "append": 0.0
+        },
+        "pagerank": {
+          "append": 1.0
+        },
+        "downstream_impact": {
+          "append": []
+        },
+        "critical_nodes": [
+          "append"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
+      "id": "knowledge-index.yml",
+      "path": ".github/workflows/knowledge-index.yml",
+      "name": "Knowledge index",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch",
+        "push"
+      ],
+      "jobs": [
+        {
+          "id": "build",
+          "name": "build",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/knowledge-index.yml",
+          "source_job": "build",
+          "target_workflow": "TimoPtr/auto-triage/.github/workflows/build-index.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "build": 0.0
+        },
+        "pagerank": {
+          "build": 1.0
+        },
+        "downstream_impact": {
+          "build": []
+        },
+        "critical_nodes": [
+          "build"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
+      "id": "knowledge-triage.yml",
+      "path": ".github/workflows/knowledge-triage.yml",
+      "name": "Knowledge triage",
+      "triggers": [
+        "issues",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "triage",
+          "name": "triage",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/knowledge-triage.yml",
+          "source_job": "triage",
+          "target_workflow": "TimoPtr/auto-triage/.github/workflows/triage.lock.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "triage": 0.0
+        },
+        "pagerank": {
+          "triage": 1.0
+        },
+        "downstream_impact": {
+          "triage": []
+        },
+        "critical_nodes": [
+          "triage"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
     },
     {
       "id": "monthly.yml",

@@ -908,6 +908,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-002",
+          "level": "warning",
+          "message": {
+            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/android-integration-matrix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 58,
+                  "endLine": 58
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-java",
+            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-011",
           "level": "error",
           "message": {
@@ -2024,87 +2051,6 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/replay-dependency-matrix.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 3,
-                  "endLine": 7
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-java",
-            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-013",
-          "level": "warning",
-          "message": {
-            "text": "Job 'replay-dependency-matrix' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/replay-dependency-matrix.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 31,
-                  "endLine": 31
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-java",
-            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-002",
-          "level": "warning",
-          "message": {
-            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/replay-dependency-matrix.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 44,
-                  "endLine": 44
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-java",
-            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-011",
-          "level": "error",
-          "message": {
-            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
                   "uri": ".github/workflows/samples.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
@@ -2462,6 +2408,33 @@
                 "region": {
                   "startLine": 18,
                   "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-java",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'warden' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/warden-non-default-branches.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 71
                 }
               }
             }

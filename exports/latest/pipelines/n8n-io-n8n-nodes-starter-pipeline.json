@@ -1,48 +1,68 @@
 {
   "org": "n8n-io",
   "repository": "n8n-nodes-starter",
-  "sha": "633911090caa873a097c4d4fcf857a3d2b709829",
-  "analyzed_at": "2026-11-29T16:13:08Z",
+  "sha": "2bb8d4cdba420d3d96b55e9e6db63319404cd28e",
+  "analyzed_at": "2026-12-13T22:37:43Z",
   "workflows": [
     {
-      "id": "ci-cla-check.yml",
-      "path": ".github/workflows/ci-cla-check.yml",
-      "name": "CI: CLA Check",
+      "id": "automerge-scaffold.yml",
+      "path": ".github/workflows/automerge-scaffold.yml",
+      "name": "Auto-merge scaffold refresh",
       "triggers": [
-        "pull_request_target",
-        "issue_comment",
-        "workflow_dispatch"
+        "pull_request"
       ],
       "jobs": [
         {
-          "id": "cla-check",
-          "name": "Verify CLA signatures",
+          "id": "gate",
+          "name": "Check refresh PR",
           "runner": "ubuntu-latest",
-          "steps_count": 1,
+          "steps_count": 2,
           "needs": []
+        },
+        {
+          "id": "approve-and-automerge",
+          "name": "Approve and set automerge",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": [
+            "gate"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
-      "cross_workflow_edges": [],
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/automerge-scaffold.yml",
+          "source_job": "approve-and-automerge",
+          "target_workflow": "n8n-io/github-actions/.github/workflows/approve-and-set-automerge.yml",
+          "edge_type": "workflow_call"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
-          "cla-check": 0.0
+          "approve-and-automerge": 0.0,
+          "gate": 0.0
         },
         "pagerank": {
-          "cla-check": 1.0
+          "approve-and-automerge": 0.649123,
+          "gate": 0.350877
         },
         "downstream_impact": {
-          "cla-check": []
+          "approve-and-automerge": [],
+          "gate": [
+            "approve-and-automerge"
+          ]
         },
         "critical_nodes": [
-          "cla-check"
+          "approve-and-automerge",
+          "gate"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       },
       "anti_patterns": []
     },
@@ -111,6 +131,78 @@
       ]
     },
     {
+      "id": "notify-scaffold-failure.yml",
+      "path": ".github/workflows/notify-scaffold-failure.yml",
+      "name": "Notify scaffold failure",
+      "triggers": [
+        "workflow_run",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "failed-check",
+          "name": "Report failed check",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": []
+        },
+        {
+          "id": "stale-pr",
+          "name": "Report stale refresh PR",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/automerge-scaffold.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/notify-scaffold-failure.yml",
+          "edge_type": "workflow_run"
+        },
+        {
+          "source_workflow": ".github/workflows/ci.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/notify-scaffold-failure.yml",
+          "edge_type": "workflow_run"
+        },
+        {
+          "source_workflow": ".github/workflows/verify-scaffold.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/notify-scaffold-failure.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "failed-check": 0.0,
+          "stale-pr": 0.0
+        },
+        "pagerank": {
+          "failed-check": 0.5,
+          "stale-pr": 0.5
+        },
+        "downstream_impact": {
+          "failed-check": [],
+          "stale-pr": []
+        },
+        "critical_nodes": [
+          "failed-check",
+          "stale-pr"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
       "id": "publish.yml",
       "path": ".github/workflows/publish.yml",
       "name": "Publish",
@@ -172,6 +264,48 @@
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
+    },
+    {
+      "id": "verify-scaffold.yml",
+      "path": ".github/workflows/verify-scaffold.yml",
+      "name": "Verify scaffold",
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "verify",
+          "name": "Verify scaffold",
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "verify": 0.0
+        },
+        "pagerank": {
+          "verify": 1.0
+        },
+        "downstream_impact": {
+          "verify": []
+        },
+        "critical_nodes": [
+          "verify"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
     }
   ]
 }

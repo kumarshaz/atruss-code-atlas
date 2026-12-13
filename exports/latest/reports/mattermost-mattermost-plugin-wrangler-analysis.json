@@ -1,6 +1,6 @@
 {
   "repository": "mattermost/mattermost-plugin-wrangler",
-  "sha": "a4417dc0fb5f426317305de12a4b7b0a51f310b2",
+  "sha": "e5b805a7aa6f26e783d05abd3fea7bfc4ed21872",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 58,
@@ -686,14 +686,14 @@
       ],
       "jobs": {
         "plugin-ci": {
-          "uses": "mattermost/actions-workflows/.github/workflows/plugin-ci.yml@main",
+          "uses": "mattermost/actions-workflows/.github/workflows/plugin-ci.yml@272673760d066687d90a736efe61ed68c8644e2e",
           "secrets": "inherit",
           "with": {
             "golangci-lint-version": "v2.1.6"
           }
         },
         "dist": {
-          "uses": "mattermost/actions-workflows/.github/workflows/plugin-dist-pr.yml@main",
+          "uses": "mattermost/actions-workflows/.github/workflows/plugin-dist-pr.yml@272673760d066687d90a736efe61ed68c8644e2e",
           "secrets": "inherit",
           "with": {
             "dist-target": "dist",
@@ -807,7 +807,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@v4",
+              "uses": "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "debug": false,
@@ -816,11 +816,11 @@
             },
             {
               "name": "Autobuild",
-              "uses": "github/codeql-action/autobuild@v4"
+              "uses": "github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3"
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@v4"
+              "uses": "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3"
             }
           ]
         }
@@ -842,45 +842,9 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'analyze' step 2 uses unpinned action 'github/codeql-action/init@v4'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'analyze' step 3 uses unpinned action 'github/codeql-action/autobuild@v4'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'analyze' step 4 uses unpinned action 'github/codeql-action/analyze@v4'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'analyze' step 2 uses unpinned action 'github/codeql-action/init@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/codeql-analysis.yml",
-          "start_line": 31,
-          "end_line": 31,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'analyze' step 3 uses unpinned action 'github/codeql-action/autobuild@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/codeql-analysis.yml",
-          "start_line": 38,
-          "end_line": 38,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'analyze' step 4 uses unpinned action 'github/codeql-action/analyze@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/codeql-analysis.yml",
-          "start_line": 41,
-          "end_line": 41,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -1050,7 +1014,7 @@
     "overall_score": 69.22,
     "overall_grade": "D",
     "technical_debt_score": 30.78,
-    "remediation_hours": 387.09,
+    "remediation_hours": 389.59,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1064,7 +1028,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=357, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=364, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3189,7 +3153,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6814",
+        "GO-2026-6815",
+        "GO-2026-6816",
+        "GO-2026-6817"
+      ]
     },
     {
       "name": "github.com/blang/semver/v4",
@@ -3345,9 +3314,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6278"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "github.com/hashicorp/errwrap",
@@ -3440,6 +3407,7 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-259r-337f-4rfw",
+        "GHSA-fpmh-frq8-7rj8",
         "GO-2026-5841",
         "GO-2026-6865"
       ]
@@ -3869,7 +3837,8 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-479m-364c-43vc",
-        "GO-2026-4753"
+        "GO-2026-4753",
+        "GO-2026-6821"
       ]
     },
     {
@@ -4067,7 +4036,9 @@
         "GO-2026-6612",
         "GO-2026-6617",
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -15727,20 +15698,72 @@
       "line": 14
     },
     {
-      "id": "GO-2026-6278",
-      "package": "github.com/gorilla/websocket",
-      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
-      "installed_version": "1.5.3",
+      "id": "GO-2026-6814",
+      "package": "github.com/beevik/etree",
+      "purl": "pkg:golang/github.com/beevik/etree@1.6.0",
+      "installed_version": "1.6.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "go.mod",
-      "line": 27
+      "line": 15
+    },
+    {
+      "id": "GO-2026-6815",
+      "package": "github.com/beevik/etree",
+      "purl": "pkg:golang/github.com/beevik/etree@1.6.0",
+      "installed_version": "1.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 15
+    },
+    {
+      "id": "GO-2026-6816",
+      "package": "github.com/beevik/etree",
+      "purl": "pkg:golang/github.com/beevik/etree@1.6.0",
+      "installed_version": "1.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 15
+    },
+    {
+      "id": "GO-2026-6817",
+      "package": "github.com/beevik/etree",
+      "purl": "pkg:golang/github.com/beevik/etree@1.6.0",
+      "installed_version": "1.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 15
     },
     {
       "id": "GHSA-259r-337f-4rfw",
+      "package": "github.com/klauspost/compress",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.18.0",
+      "installed_version": "1.18.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 34
+    },
+    {
+      "id": "GHSA-fpmh-frq8-7rj8",
       "package": "github.com/klauspost/compress",
       "purl": "pkg:golang/github.com/klauspost/compress@1.18.0",
       "installed_version": "1.18.0",
@@ -18262,6 +18285,19 @@
       "line": 52
     },
     {
+      "id": "GO-2026-6821",
+      "package": "github.com/russellhaering/goxmldsig",
+      "purl": "pkg:golang/github.com/russellhaering/goxmldsig@1.5.0",
+      "installed_version": "1.5.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 52
+    },
+    {
       "id": "GHSA-45gg-vh54-h5m9",
       "package": "golang.org/x/crypto",
       "purl": "pkg:golang/golang.org/x/crypto@0.43.0",
@@ -18926,6 +18962,32 @@
     },
     {
       "id": "GO-2026-6866",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.46.0",
+      "installed_version": "0.46.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 63
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.46.0",
+      "installed_version": "0.46.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 63
+    },
+    {
+      "id": "GO-2026-7052",
       "package": "golang.org/x/net",
       "purl": "pkg:golang/golang.org/x/net@0.46.0",
       "installed_version": "0.46.0",

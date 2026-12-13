@@ -1,6 +1,6 @@
 {
   "repository": "langfuse/langfuse-js",
-  "sha": "66752e5c5d5f6a1dd71b7c541fd67db4e5d8143b",
+  "sha": "c2b1510569e45bfc091c0a6ba1d05edebcc59ae6",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 778,
@@ -734,7 +734,7 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "${{ matrix.node-version }}"
               }
@@ -776,7 +776,7 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "${{ matrix.node-version }}"
               }
@@ -819,7 +819,7 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": 24
               }
@@ -863,7 +863,7 @@
               "uses": "pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115"
             },
             {
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": 24
               }
@@ -1272,7 +1272,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "config": "paths-ignore: \n  - '**/*.spec.ts'\n"
@@ -1280,11 +1280,11 @@
             },
             {
               "name": "Autobuild",
-              "uses": "github/codeql-action/autobuild@33d7b85da1a04171e211befe2c739303b9a4c066"
+              "uses": "github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934"
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -1369,7 +1369,7 @@
             },
             {
               "name": "Setup Node.js",
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": 24,
                 "registry-url": "https://registry.npmjs.org",
@@ -1471,7 +1471,7 @@
             {
               "name": "Notify Slack on success",
               "if": "success() && inputs.dry_run == false",
-              "uses": "slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d",
+              "uses": "slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa",
               "with": {
                 "webhook": "${{ secrets.SLACK_WEBHOOK_RELEASES }}",
                 "webhook-type": "incoming-webhook",
@@ -1481,7 +1481,7 @@
             {
               "name": "Notify Slack on dry run success",
               "if": "success() && inputs.dry_run == true",
-              "uses": "slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d",
+              "uses": "slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa",
               "with": {
                 "webhook": "${{ secrets.SLACK_WEBHOOK_ENGINEERING }}",
                 "webhook-type": "incoming-webhook",
@@ -1491,7 +1491,7 @@
             {
               "name": "Notify Slack on failure",
               "if": "failure()",
-              "uses": "slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d",
+              "uses": "slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa",
               "with": {
                 "webhook": "${{ secrets.SLACK_WEBHOOK_ENGINEERING }}",
                 "webhook-type": "incoming-webhook",
@@ -1602,7 +1602,7 @@
           "steps": [
             {
               "name": "Validate PR title follows conventional commits",
-              "uses": "amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6",
+              "uses": "amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5",
               "env": {
                 "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
               },
@@ -1693,7 +1693,7 @@
             },
             {
               "name": "Run zizmor",
-              "uses": "zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd",
+              "uses": "zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1",
               "with": {
                 "advanced-security": "${{ github.event_name == 'push' && 'true' || 'false' }}",
                 "min-severity": "low"
@@ -2896,10 +2896,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 47.0,
+    "overall_score": 46.99,
     "overall_grade": "F",
-    "technical_debt_score": 53.0,
-    "remediation_hours": 178.98,
+    "technical_debt_score": 53.01,
+    "remediation_hours": 183.98,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2913,7 +2913,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=101, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=106, secrets=0, pipeline_security_findings=4"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2931,10 +2931,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.63,
+        "score": 97.58,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=866, outdated=0, vulnerable=41, has_lockfile=True"
+        "details": "dependencies=866, outdated=0, vulnerable=42, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -8567,7 +8567,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "data-uri-to-buffer",
@@ -12430,7 +12434,9 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-j3f2-48v5-ccww"
+        "GHSA-85hq-9rm8-3w8q",
+        "GHSA-j3f2-48v5-ccww",
+        "GHSA-vr58-973w-rrxh"
       ]
     },
     {
@@ -14917,6 +14923,45 @@
       "line": 2107
     },
     {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2114
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2114
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2114
+    },
+    {
       "id": "GHSA-g7r4-m6w7-qqqr",
       "package": "esbuild",
       "purl": "pkg:npm/esbuild@0.27.7",
@@ -15437,7 +15482,33 @@
       "line": 3290
     },
     {
+      "id": "GHSA-85hq-9rm8-3w8q",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.6.4",
+      "installed_version": "7.6.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3315
+    },
+    {
       "id": "GHSA-j3f2-48v5-ccww",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.6.4",
+      "installed_version": "7.6.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 3315
+    },
+    {
+      "id": "GHSA-vr58-973w-rrxh",
       "package": "protobufjs",
       "purl": "pkg:npm/protobufjs@7.6.4",
       "installed_version": "7.6.4",

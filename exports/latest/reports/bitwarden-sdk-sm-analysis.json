@@ -11585,10 +11585,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 46.47,
+    "overall_score": 46.4,
     "overall_grade": "F",
-    "technical_debt_score": 53.53,
-    "remediation_hours": 371.05,
+    "technical_debt_score": 53.6,
+    "remediation_hours": 386.07,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -11602,7 +11602,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=114, secrets=8, pipeline_security_findings=78"
+        "details": "vulnerabilities=129, secrets=8, pipeline_security_findings=78"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -11620,10 +11620,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.77,
+        "score": 97.36,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=740, outdated=0, vulnerable=33, has_lockfile=True"
+        "details": "dependencies=740, outdated=0, vulnerable=39, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -16668,7 +16668,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "serde_path_to_error",
@@ -18873,7 +18877,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0650"
+      ]
     },
     {
       "name": "bitwarden-json",
@@ -19486,7 +19492,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "serde_yaml",
@@ -19683,7 +19692,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "axum",
@@ -19874,7 +19887,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "Microsoft.NET.Test.Sdk",
@@ -19939,7 +19955,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-jhxf-6qff-p2jg",
+        "GHSA-mr7c-36pq-2g89"
+      ]
     },
     {
       "name": "github.com/bitwarden/sdk-go/v2",
@@ -21065,8 +21084,10 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-23hp-3jrh-7fpw",
+        "GHSA-343g-5v7x-x325",
         "GHSA-3wwj-8j6r-q339",
         "GHSA-4pf9-5fpx-xmr6",
+        "GHSA-5qxq-cgm8-6j7r",
         "GHSA-7c32-79xj-j3jp",
         "GHSA-8x88-c5mf-7j5w",
         "GHSA-9239-v992-p74f",
@@ -21650,6 +21671,45 @@
       "line": 364
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.151",
+      "installed_version": "1.0.151",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 385
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.151",
+      "installed_version": "1.0.151",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 385
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.151",
+      "installed_version": "1.0.151",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 385
+    },
+    {
       "id": "RUSTSEC-2026-0386",
       "package": "tokio",
       "purl": "pkg:cargo/tokio@1.53.1",
@@ -21702,6 +21762,19 @@
       "line": 491
     },
     {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.96",
+      "installed_version": "1.0.96",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bitwarden-json/Cargo.toml",
+      "line": 26
+    },
+    {
       "id": "RUSTSEC-2026-0543",
       "package": "chrono",
       "purl": "pkg:cargo/chrono@0.4.38",
@@ -21715,6 +21788,32 @@
       "line": 21
     },
     {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.113",
+      "installed_version": "1.0.113",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 38
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.113",
+      "installed_version": "1.0.113",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/bws/Cargo.toml",
+      "line": 38
+    },
+    {
       "id": "GHSA-2grh-hm3w-w7hv",
       "package": "tokio",
       "purl": "pkg:cargo/tokio",
@@ -22051,6 +22150,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/fake-server/Cargo.toml",
       "line": 12
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.140",
+      "installed_version": "1.0.140",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 14
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.140",
+      "installed_version": "1.0.140",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 14
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.140",
+      "installed_version": "1.0.140",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/fake-server/Cargo.toml",
+      "line": 14
     },
     {
       "id": "GHSA-xwfj-jgwm-7wp5",
@@ -22116,6 +22254,58 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/sdk-schemas/Cargo.toml",
       "line": 17
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.113",
+      "installed_version": "1.0.113",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/sdk-schemas/Cargo.toml",
+      "line": 22
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.113",
+      "installed_version": "1.0.113",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/sdk-schemas/Cargo.toml",
+      "line": 22
+    },
+    {
+      "id": "GHSA-jhxf-6qff-p2jg",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json@10.0.2",
+      "installed_version": "10.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "languages/csharp/Bitwarden.Sdk/Bitwarden.Sdk.csproj",
+      "line": 28
+    },
+    {
+      "id": "GHSA-mr7c-36pq-2g89",
+      "package": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json@10.0.2",
+      "installed_version": "10.0.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "languages/csharp/Bitwarden.Sdk/Bitwarden.Sdk.csproj",
+      "line": 28
     },
     {
       "id": "GHSA-7hhh-6rmp-j9qf",
@@ -22612,6 +22802,19 @@
       "line": 620
     },
     {
+      "id": "GHSA-343g-5v7x-x325",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.16",
+      "installed_version": "7.5.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 620
+    },
+    {
       "id": "GHSA-3wwj-8j6r-q339",
       "package": "tar",
       "purl": "pkg:npm/tar@7.5.16",
@@ -22626,6 +22829,19 @@
     },
     {
       "id": "GHSA-4pf9-5fpx-xmr6",
+      "package": "tar",
+      "purl": "pkg:npm/tar@7.5.16",
+      "installed_version": "7.5.16",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package-lock.json",
+      "line": 620
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
       "package": "tar",
       "purl": "pkg:npm/tar@7.5.16",
       "installed_version": "7.5.16",
@@ -23040,6 +23256,20 @@
       "relationship": "DEPLOYS_TO"
     },
     {
+      "source": "a1ec07d0-5e0a-477a-a330-c08dcb3a92e5",
+      "source_type": "code_module",
+      "target": "build-cli-docker.yml#build-docker",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "a1ec07d0-5e0a-477a-a330-c08dcb3a92e5",
+      "source_type": "code_module",
+      "target": "publish-bws.yml#publish-docker",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
       "source": "crates/bitwarden",
       "source_type": "code_module",
       "target": "release-python.yml#setup",
@@ -23171,20 +23401,6 @@
       "target": "crates/bws/Dockerfile.dockerignore",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "dc03d7f8-970c-48aa-a23e-29839fc60fe6",
-      "source_type": "code_module",
-      "target": "build-cli-docker.yml#build-docker",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "dc03d7f8-970c-48aa-a23e-29839fc60fe6",
-      "source_type": "code_module",
-      "target": "publish-bws.yml#publish-docker",
-      "target_type": "ci_job",
-      "relationship": "DEPLOYED_BY"
     },
     {
       "source": "languages/csharp",

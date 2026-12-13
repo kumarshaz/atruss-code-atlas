@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for discourse/wp-discourse
 # Repository Architecture Analysis: discourse/wp-discourse
 
 ## Metadata
-- **SHA**: `937057fcb6be0c1e785de57466ab615aea6f01dc`
+- **SHA**: `d42ef4f216fbee05a49eea2a218393ad4e87c63f`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for discourse/wp-discourse
 - **component_count**: 95
 - **dead_code_count**: 10
 - **dead_code_symbols**: 10 entry(ies)
-- **duplication_pct**: 4.76
+- **duplication_pct**: 4.71
 - **file_complexities**: 5 entry(ies)
 - **files_analyzed**: 97
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 13 entry(ies)
-- **loc**: 22888
+- **loc**: 23145
 - **max_cognitive_complexity**: 10
 - **max_cyclomatic_complexity**: 9
-- **sloc**: 13866
+- **sloc**: 14043
 - **test_file_count**: 36
 
 # Architecture: discourse/wp-discourse
 
 ## Context
 - **Repository**: `discourse/wp-discourse`
-- **SHA**: `937057fcb6be0c1e785de57466ab615aea6f01dc`
+- **SHA**: `d42ef4f216fbee05a49eea2a218393ad4e87c63f`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -175,31 +175,37 @@ Showing top 60 representative components out of 95 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (66.52/100)
-- **Technical Debt Score**: 33.48
-- **Estimated Remediation Effort**: 62.82h
+- **Overall Grade**: `D` (66.53/100)
+- **Technical Debt Score**: 33.47
+- **Estimated Remediation Effort**: 68.81h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `C` | 72.86 | 0.20 | avg_cc=1.80, max_cc=9, duplication=4.76%, dead_code=10 |
-| Dependency Health | `A` | 99.34 | 0.15 | dependencies=2660, outdated=0, vulnerable=35, has_lockfile=True |
+| Code Quality | `C` | 72.94 | 0.20 | avg_cc=1.80, max_cc=9, duplication=4.71%, dead_code=10 |
+| Dependency Health | `A` | 99.30 | 0.15 | dependencies=2660, outdated=0, vulnerable=37, has_lockfile=True |
 | Maintainability | `A` | 95.00 | 0.15 | avg_cognitive=1.16, max_cognitive=10, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `B` | 82.00 | 0.15 | workflows=4, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=29, secrets=0, pipeline_security_findings=11 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=35, secrets=0, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2660 | **Vulnerabilities**: 29 | **Secrets**: 0
+- **Dependencies Parsed**: 2660 | **Vulnerabilities**: 35 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.13` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.13` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3988-h75v-hwf6`** `squizlabs/php_codesniffer` `` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.51.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.51.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.4` (fixed: `none`, UNREACHABLE_DORMANT)

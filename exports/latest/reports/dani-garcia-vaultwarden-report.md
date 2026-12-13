@@ -236,8 +236,8 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_56053514_f915_44b1_a751_dfafac95077c["56053514-f915-44b1-a751-dfafac95077c"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
-        mod_e29eb6af_281f_4a3e_b5d6_798512fe4d5a["e29eb6af-281f-4a3e-b5d6-798512fe4d5a"]:::atlasCategory
         mod_macros["macros"]:::atlasCategory
         mod_playwright["playwright"]:::atlasCategory
         mod_playwright_compose_keycloak["playwright/compose/keycloak"]:::atlasCategory
@@ -266,6 +266,9 @@ flowchart LR
     end
     job_release_yml_docker_build -->|DEPLOYS_TO| env_release
     job_release_yml_merge_manifests -->|DEPLOYS_TO| env_release
+    mod_56053514_f915_44b1_a751_dfafac95077c -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_56053514_f915_44b1_a751_dfafac95077c -->|PACKAGED_BY| art_Dockerfile
+    mod_56053514_f915_44b1_a751_dfafac95077c -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_docker -->|BUILT_BY| job_check_templates_yml_docker_templates
     mod_docker -->|BUILT_BY| job_hadolint_yml_hadolint
     mod_docker -->|BUILT_BY| job_release_dryrun_yml_docker_build
@@ -278,9 +281,6 @@ flowchart LR
     mod_docker -->|PACKAGED_BY| art_playwright_compose_playwright_Dockerfile
     mod_docker -->|PACKAGED_BY| art_playwright_compose_warden_Dockerfile
     mod_docker -->|PACKAGED_BY| art_playwright_docker_compose_yml
-    mod_e29eb6af_281f_4a3e_b5d6_798512fe4d5a -->|BUILT_BY| job_hadolint_yml_hadolint
-    mod_e29eb6af_281f_4a3e_b5d6_798512fe4d5a -->|PACKAGED_BY| art_Dockerfile
-    mod_e29eb6af_281f_4a3e_b5d6_798512fe4d5a -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_macros -->|PACKAGED_BY| art_Dockerfile
     mod_macros -->|PACKAGED_BY| art_docker_Dockerfile_alpine
     mod_macros -->|PACKAGED_BY| art_docker_Dockerfile_debian
@@ -310,6 +310,9 @@ flowchart LR
 
 - `release.yml#docker-build` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
 - `release.yml#merge-manifests` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
+- `56053514-f915-44b1-a751-dfafac95077c` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `56053514-f915-44b1-a751-dfafac95077c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `56053514-f915-44b1-a751-dfafac95077c` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `release-dryrun.yml#docker-build` (ci_job)
@@ -322,9 +325,6 @@ flowchart LR
 - `docker` (code_module) --[PACKAGED_BY]--> `playwright/compose/playwright/Dockerfile` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `playwright/compose/warden/Dockerfile` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
-- `e29eb6af-281f-4a3e-b5d6-798512fe4d5a` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `e29eb6af-281f-4a3e-b5d6-798512fe4d5a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `e29eb6af-281f-4a3e-b5d6-798512fe4d5a` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `macros` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `macros` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile.alpine` (container)
 - `macros` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile.debian` (container)

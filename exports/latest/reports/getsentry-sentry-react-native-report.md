@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-react-native
 # Repository Architecture Analysis: getsentry/sentry-react-native
 
 ## Metadata
-- **SHA**: `6de848e5cb8db7af256861b35b1ec0b4408d2588`
+- **SHA**: `4b50a295dc459485f10c18286d71f7b09570608b`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.87
-- **avg_cyclomatic_complexity**: 2.76
-- **component_count**: 133
+- **avg_cognitive_complexity**: 1.86
+- **avg_cyclomatic_complexity**: 2.75
+- **component_count**: 135
 - **dead_code_count**: 26
 - **dead_code_symbols**: 26 entry(ies)
-- **duplication_pct**: 83.2
+- **duplication_pct**: 83.22
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 614
+- **files_analyzed**: 615
 - **fitness_passed**: False
-- **fitness_violation_count**: 12
+- **fitness_violation_count**: 13
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 105779
-- **max_cognitive_complexity**: 206
-- **max_cyclomatic_complexity**: 96
-- **sloc**: 81413
-- **test_file_count**: 248
+- **loc**: 107205
+- **max_cognitive_complexity**: 216
+- **max_cyclomatic_complexity**: 97
+- **sloc**: 82522
+- **test_file_count**: 249
 
 # Architecture: getsentry/sentry-react-native
 
 ## Context
 - **Repository**: `getsentry/sentry-react-native`
-- **SHA**: `6de848e5cb8db7af256861b35b1ec0b4408d2588`
+- **SHA**: `4b50a295dc459485f10c18286d71f7b09570608b`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/sentry-react-native (133 components)"]):::atlasRoot
-    subgraph sg_dir_0_packages["packages (99)"]
+    repo_root(["getsentry/sentry-react-native (135 components)"]):::atlasRoot
+    subgraph sg_dir_0_packages["packages (101)"]
       direction TB
-      dir_0_packages["packages (99)"]:::atlasCategory
-      sub_0_0_core["core (98)"]:::atlasWorkflow
+      dir_0_packages["packages (101)"]:::atlasCategory
+      sub_0_0_core["core (100)"]:::atlasWorkflow
       dir_0_packages --> sub_0_0_core
       sub_0_1_expo_upload_sourcemaps["expo-upload-sourcemaps (1)"]:::atlasWorkflow
       dir_0_packages --> sub_0_1_expo_upload_sourcemaps
@@ -81,45 +81,47 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 133 across 4 module group(s):
+Showing top 60 representative components out of 135 across 4 module group(s):
 
-- **Module `packages`** (99 components — UI_COMPONENT: 88, MODULE: 7, SERVICE: 4)
+- **Module `packages`** (101 components — UI_COMPONENT: 90, MODULE: 7, SERVICE: 4)
 - **Module `samples`** (29 components — UI_COMPONENT: 24, MODULE: 5)
 - **Module `dev-packages`** (4 components — MODULE: 4)
 - **Module `(root)`** (1 components — MODULE: 1)
 
-- **INTEGRATION_NAME** (`packages/core/src/js/tracing/integrations/timeToDisplayIntegration.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH (+16 more))
-- **INTEGRATION_NAME** (`packages/core/src/js/tracing/reactnavigation.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, RN_GLOBAL_OBJ, SCOPE_SPAN_FIELD, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_ORIGIN_AUTO_APP_START (+16 more))
-- **INTEGRATION_NAME** (`packages/core/src/js/tracing/reactnativenavigation.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, SCOPE_SPAN_FIELD, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH (+14 more))
+- **INTEGRATION_NAME** (`packages/core/src/js/tracing/integrations/appStart.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, ReactNativeClient, SCOPE_SPAN_FIELD, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_ORIGIN_AUTO_APP_START (+19 more))
+- **INTEGRATION_NAME** (`packages/core/src/js/tracing/reactnavigation.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, RN_GLOBAL_OBJ, ReactNativeClient, SCOPE_SPAN_FIELD, SENTRY_DISCARD_REASON_ATTRIBUTE (+19 more))
+- **INTEGRATION_NAME** (`packages/core/src/js/tracing/integrations/timeToDisplayIntegration.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH (+17 more))
+- **INTEGRATION_NAME** (`packages/core/src/js/tracing/reactnativenavigation.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, ReactNativeClient, SCOPE_SPAN_FIELD, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION (+17 more))
 - **DEFAULT_NAVIGATION_SPAN_NAME** (`packages/core/src/js/tracing/span.ts`): UI_COMPONENT (deps: NATIVE, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES (+10 more))
 - **SCOPE_SPAN_FIELD** (`packages/core/src/js/tracing/span.ts`): UI_COMPONENT (deps: NATIVE, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES (+10 more))
+- **SPAN_THREAD_ID** (`packages/core/src/js/tracing/span.ts`): UI_COMPONENT (deps: NATIVE, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES (+10 more))
 - **SPAN_THREAD_NAME** (`packages/core/src/js/tracing/span.ts`): UI_COMPONENT (deps: NATIVE, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES (+10 more))
 - **SPAN_THREAD_NAME_JAVASCRIPT** (`packages/core/src/js/tracing/span.ts`): UI_COMPONENT (deps: NATIVE, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES (+10 more))
 - **SPAN_THREAD_NAME_MAIN** (`packages/core/src/js/tracing/span.ts`): UI_COMPONENT (deps: NATIVE, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES (+10 more))
 - **TimeToInitialDisplay** (`packages/core/src/js/tracing/timetodisplay.tsx`): UI_COMPONENT (deps: NATIVE, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES, SPAN_ORIGIN_AUTO_INTERACTION (+10 more))
+- **SpyClient** (`packages/core/test/client.test.ts`): SERVICE (deps: DEFAULT_NAVIGATION_SPAN_NAME, HERMES_CHUNK_DURATION_MS, NATIVE, ReactNativeClient, SCOPE_SPAN_FIELD, SDK_NAME (+9 more))
 - **TimeToFullDisplay** (`packages/core/src/js/tracing/timetodisplay.tsx`): UI_COMPONENT (deps: NATIVE, SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES, SPAN_ORIGIN_AUTO_INTERACTION (+9 more))
 - **ACTION_GESTURE_FALLBACK** (`packages/core/src/js/tracing/gesturetracing.ts`): UI_COMPONENT (deps: SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES, SPAN_ORIGIN_AUTO_INTERACTION, SPAN_ORIGIN_AUTO_NAVIGATION_CUSTOM (+8 more))
 - **DEFAULT_BREADCRUMB_CATEGORY** (`packages/core/src/js/tracing/gesturetracing.ts`): UI_COMPONENT (deps: SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES, SPAN_ORIGIN_AUTO_INTERACTION, SPAN_ORIGIN_AUTO_NAVIGATION_CUSTOM (+8 more))
 - **DEFAULT_BREADCRUMB_TYPE** (`packages/core/src/js/tracing/gesturetracing.ts`): UI_COMPONENT (deps: SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES, SPAN_ORIGIN_AUTO_INTERACTION, SPAN_ORIGIN_AUTO_NAVIGATION_CUSTOM (+8 more))
 - **GESTURE_POSTFIX_LENGTH** (`packages/core/src/js/tracing/gesturetracing.ts`): UI_COMPONENT (deps: SPAN_ORIGIN_AUTO_APP_START, SPAN_ORIGIN_AUTO_EXPO_ROUTER_NAVIGATION, SPAN_ORIGIN_AUTO_EXPO_ROUTER_PREFETCH, SPAN_ORIGIN_AUTO_EXPO_UPDATES, SPAN_ORIGIN_AUTO_INTERACTION, SPAN_ORIGIN_AUTO_NAVIGATION_CUSTOM (+8 more))
-- **SpyClient** (`packages/core/test/client.test.ts`): SERVICE (deps: DEFAULT_NAVIGATION_SPAN_NAME, HERMES_CHUNK_DURATION_MS, NATIVE, ReactNativeClient, SCOPE_SPAN_FIELD, SDK_NAME (+8 more))
-- **ReactNativeClient** (`packages/core/src/js/client.ts`): SERVICE (deps: DEFAULT_NAVIGATION_SPAN_NAME, HERMES_CHUNK_DURATION_MS, MOBILE_REPLAY_INTEGRATION_NAME, NATIVE, ReactNativeLibraries, SCOPE_SPAN_FIELD (+5 more))
+- **ReactNativeClient** (`packages/core/src/js/client.ts`): SERVICE (deps: DEFAULT_NAVIGATION_SPAN_NAME, HERMES_CHUNK_DURATION_MS, MOBILE_REPLAY_INTEGRATION_NAME, NATIVE, ReactNativeLibraries, SCOPE_SPAN_FIELD (+6 more))
+- **HERMES_CHUNK_DURATION_MS** (`packages/core/src/js/profiling/uiProfilingIntegration.ts`): UI_COMPONENT (deps: DEFAULT_BUNDLE_NAME, DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, ReactNativeClient, SCOPE_SPAN_FIELD, SPAN_THREAD_ID (+4 more))
+- **TRACE_STOP_DELAY_MS** (`packages/core/src/js/profiling/uiProfilingIntegration.ts`): UI_COMPONENT (deps: DEFAULT_BUNDLE_NAME, DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, ReactNativeClient, SCOPE_SPAN_FIELD, SPAN_THREAD_ID (+4 more))
+- **UI_PROFILING_INTEGRATION_NAME** (`packages/core/src/js/profiling/uiProfilingIntegration.ts`): UI_COMPONENT (deps: DEFAULT_BUNDLE_NAME, DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, ReactNativeClient, SCOPE_SPAN_FIELD, SPAN_THREAD_ID (+4 more))
+- **DEFAULT_AGGREGATE_FLUSH_INTERVAL_MS** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_ID, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT (+1 more))
+- **DEFAULT_MAX_TOP_MODULES_PER_SPAN** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_ID, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT (+1 more))
+- **DEFAULT_SLOW_CALL_THRESHOLD_MS** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_ID, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT (+1 more))
+- **INTEGRATION_NAME** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_ID, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT (+1 more))
+- **INTEGRATION_NAME** (`packages/core/src/js/tracing/reactnativetracing.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, SCOPE_SPAN_FIELD, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_THREAD_ID, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT (+1 more))
+- **MAX_PENDING_CALL_WINDOWS** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_ID, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT (+1 more))
+- **MAX_PENDING_SPAN_ATTRIBUTES** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_ID, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT (+1 more))
 - **MOBILE_REPLAY_INTEGRATION_NAME** (`packages/core/src/js/replay/mobilereplay.ts`): UI_COMPONENT (deps: BLOB_DECODE_FAILED, DEFAULT_NETWORK_HEADERS, MAX_UTF8_SEQUENCE_BYTES, NATIVE, NETWORK_BODY_MAX_SIZE, NETWORK_BODY_READ_TIMEOUT_MS (+1 more))
-- **DEFAULT_AGGREGATE_FLUSH_INTERVAL_MS** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
-- **DEFAULT_MAX_TOP_MODULES_PER_SPAN** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
-- **DEFAULT_SLOW_CALL_THRESHOLD_MS** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
-- **INTEGRATION_NAME** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
-- **INTEGRATION_NAME** (`packages/core/src/js/tracing/reactnativetracing.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, SCOPE_SPAN_FIELD, SENTRY_DISCARD_REASON_ATTRIBUTE, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
-- **MAX_PENDING_CALL_WINDOWS** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
-- **MAX_PENDING_SPAN_ATTRIBUTES** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
+- **TURBO_MODULE_BREADCRUMB_CATEGORY** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_ID, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT (+1 more))
 - **NATIVE** (`packages/core/src/js/wrapper.ts`): UI_COMPONENT (deps: DEFAULT_BUNDLE_NAME, MOBILE_REPLAY_INTEGRATION_NAME, ReactNativeLibraries, SDK_NAME, SDK_PACKAGE_NAME, SDK_VERSION)
-- **TURBO_MODULE_BREADCRUMB_CATEGORY** (`packages/core/src/js/integrations/turboModuleContext.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, NATIVE, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
+- **SENTRY_DISCARD_REASON_ATTRIBUTE** (`packages/core/src/js/tracing/onSpanEndUtils.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, SCOPE_SPAN_FIELD, SPAN_THREAD_ID, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
 - **REPLAY_RESOLVED_RESPONSE_BODY_HINT_KEY** (`packages/core/src/js/replay/xhrUtils.ts`): UI_COMPONENT (deps: BLOB_DECODE_FAILED, DEFAULT_NETWORK_HEADERS, MAX_UTF8_SEQUENCE_BYTES, NETWORK_BODY_MAX_SIZE, NETWORK_BODY_READ_TIMEOUT_MS)
-- **SENTRY_DISCARD_REASON_ATTRIBUTE** (`packages/core/src/js/tracing/onSpanEndUtils.ts`): UI_COMPONENT (deps: DEFAULT_NAVIGATION_SPAN_NAME, SCOPE_SPAN_FIELD, SPAN_THREAD_NAME, SPAN_THREAD_NAME_JAVASCRIPT, SPAN_THREAD_NAME_MAIN)
 - **EditScreenInfo** (`samples/expo/components/EditScreenInfo.tsx`): UI_COMPONENT (deps: ExternalLink, MonoText, Text, View)
-- **HERMES_CHUNK_DURATION_MS** (`packages/core/src/js/profiling/uiProfilingIntegration.ts`): UI_COMPONENT (deps: DEFAULT_BUNDLE_NAME, NATIVE, ReactNativeClient, TestClient)
-- **TRACE_STOP_DELAY_MS** (`packages/core/src/js/profiling/uiProfilingIntegration.ts`): UI_COMPONENT (deps: DEFAULT_BUNDLE_NAME, NATIVE, ReactNativeClient, TestClient)
-- **UI_PROFILING_INTEGRATION_NAME** (`packages/core/src/js/profiling/uiProfilingIntegration.ts`): UI_COMPONENT (deps: DEFAULT_BUNDLE_NAME, NATIVE, ReactNativeClient, TestClient)
 - **OTA_UPDATES_CONTEXT_KEY** (`packages/core/src/js/integrations/expocontext.ts`): UI_COMPONENT (deps: NATIVE, ReactNativeClient, TestClient)
 - **CALLBACK_MAX_AGE_MS** (`packages/core/src/js/turbomodule/turboModuleCallbacks.ts`): UI_COMPONENT (deps: HISTOGRAM_BUCKETS_MS, HISTOGRAM_BUCKET_LABELS)
 - **DEFAULT_BUNDLE_NAME** (`packages/core/src/js/profiling/hermes.ts`): UI_COMPONENT (deps: ANDROID_DEFAULT_BUNDLE_NAME, IOS_DEFAULT_BUNDLE_NAME)
@@ -146,20 +148,18 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - **TURBO_MODULE_SPAN_NAME** (`samples/react-native/src/Screens/TurboModuleScreen.tsx`): UI_COMPONENT (deps: TimeToFullDisplay)
 - **@sentry/expo-upload-sourcemaps** (`packages/expo-upload-sourcemaps/package.json`): MODULE
 - **@sentry/react-native** (`packages/core/package.json`): MODULE
-- **ANDROID_DEFAULT_BUNDLE_NAME** (`packages/core/src/js/integrations/rewriteframes.ts`): UI_COMPONENT
-- **BLOB_DECODE_FAILED** (`packages/core/src/js/replay/networkUtils.ts`): UI_COMPONENT
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (28.66/100)
-- **Technical Debt Score**: 71.34
-- **Estimated Remediation Effort**: 186.97h
+- **Overall Grade**: `F` (28.67/100)
+- **Technical Debt Score**: 71.33
+- **Estimated Remediation Effort**: 189.48h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.76, max_cc=96, duplication=83.20%, dead_code=26 |
-| Dependency Health | `B` | 81.10 | 0.15 | dependencies=295, outdated=0, vulnerable=23, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.87, max_cognitive=206, fitness_violations=12, oversized_files=9 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.75, max_cc=97, duplication=83.22%, dead_code=26 |
+| Dependency Health | `B` | 81.11 | 0.15 | dependencies=296, outdated=0, vulnerable=23, has_lockfile=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.86, max_cognitive=216, fitness_violations=13, oversized_files=9 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=51, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=29, secrets=0, pipeline_security_findings=35 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
@@ -172,12 +172,13 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ReactNativeClient -> TRACE_STOP_DELAY_MS -> ReactNativeClient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ReactNativeClient -> UI_PROFILING_INTEGRATION_NAME -> ReactNativeClient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SCOPE_SPAN_FIELD -> SENTRY_DISCARD_REASON_ATTRIBUTE -> SCOPE_SPAN_FIELD)
+- **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_ID -> SENTRY_DISCARD_REASON_ATTRIBUTE)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME -> SENTRY_DISCARD_REASON_ATTRIBUTE)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_JAVASCRIPT -> SENTRY_DISCARD_REASON_ATTRIBUTE)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_NAME_MAIN -> SENTRY_DISCARD_REASON_ATTRIBUTE)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.2) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (206.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (96.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.22) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (216.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (97.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **sentry-react-native-e2e-tests** (`dev-packages/e2e-tests`, react_ts_js, yarn) -> internal deps: `@sentry/react-native`
@@ -193,7 +194,7 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 295 | **Vulnerabilities**: 29 | **Secrets**: 0
+- **Dependencies Parsed**: 296 | **Vulnerabilities**: 29 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2j26-frm8-cmj9`** `activesupport` `6.1.7.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -243,11 +244,11 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - `com.facebook.react:react-native-gradle-plugin` `*` (Maven, `samples/react-native/android/build.gradle`)
 - `com.google.android.material:material` `1.5.0` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
 - `com.google.android:android` `4.1.1.4` (Maven, `packages/core/android/expo-stubs/build.gradle`)
-- `io.sentry:sentry` `8.67.0` (Maven, `packages/core/android/replay-stubs/build.gradle`)
-- `io.sentry:sentry-android` `8.67.0` (Maven, `packages/core/android/build.gradle`)
-- `io.sentry:sentry-android` `8.67.0` (Maven, `packages/core/android/expo-handler/build.gradle`)
-- `io.sentry:sentry-android-gradle-plugin` `6.28.0` (Maven, `samples/react-native/android/build.gradle`)
-- `io.sentry:sentry-spotlight` `8.67.0` (Maven, `packages/core/android/build.gradle`)
+- `io.sentry:sentry` `8.68.0` (Maven, `packages/core/android/replay-stubs/build.gradle`)
+- `io.sentry:sentry-android` `8.68.0` (Maven, `packages/core/android/build.gradle`)
+- `io.sentry:sentry-android` `8.68.0` (Maven, `packages/core/android/expo-handler/build.gradle`)
+- `io.sentry:sentry-android-gradle-plugin` `6.29.0` (Maven, `samples/react-native/android/build.gradle`)
+- `io.sentry:sentry-spotlight` `8.68.0` (Maven, `packages/core/android/build.gradle`)
 - `junit:junit` `4.13.2` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
 - `junit:junit` `4.13.2` (Maven, `packages/core/android/build.gradle`)
 - `org.jetbrains.kotlin:kotlin-gradle-plugin` `*` (Maven, `samples/react-native-tvos/android/build.gradle`)
@@ -257,7 +258,7 @@ Showing top 60 representative components out of 133 across 4 module group(s):
 - `org.mockito:mockito-core` `5.12.0` (Maven, `packages/core/android/build.gradle`)
 - `org.robolectric:robolectric` `4.14.1` (Maven, `packages/core/RNSentryAndroidTester/app/build.gradle`)
 - `abbrev` `*` (gem, `samples/react-native-tvos/Gemfile`)
-- ... (+265 more dependencies)
+- ... (+266 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

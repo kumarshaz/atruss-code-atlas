@@ -1,19 +1,19 @@
 {
   "repository": "apache/parquet-java",
-  "sha": "388c7f6d3987343b941295c61d1be61eb9cb7e2b",
+  "sha": "4c21cb6e1c23e2ad31999d5a45053ad044f8427a",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 974,
-    "loc": 233139,
-    "sloc": 164728,
+    "files_analyzed": 978,
+    "loc": 234703,
+    "sloc": 165899,
     "component_count": 18,
     "avg_cyclomatic_complexity": 1.7,
     "max_cyclomatic_complexity": 56,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.96,
     "max_cognitive_complexity": 77,
-    "duplication_pct": 93.5,
-    "dead_code_count": 89,
+    "duplication_pct": 93.51,
+    "dead_code_count": 90,
     "dead_code_symbols": [
       {
         "name": "List3Levels",
@@ -275,9 +275,9 @@
       },
       {
         "file": "parquet-hadoop/src/main/java/org/apache/parquet/hadoop/ParquetFileReader.java",
-        "loc": 2546,
-        "cyclomatic": 233,
-        "cognitive": 326
+        "loc": 2609,
+        "cyclomatic": 240,
+        "cognitive": 331
       },
       {
         "file": "parquet-column/src/test/java/org/apache/parquet/column/values/alp/AlpValuesEndToEndTest.java",
@@ -287,15 +287,15 @@
       },
       {
         "file": "parquet-hadoop/src/main/java/org/apache/parquet/hadoop/rewrite/ParquetRewriter.java",
-        "loc": 1151,
+        "loc": 1155,
         "cyclomatic": 111,
         "cognitive": 207
       },
       {
         "file": "parquet-hadoop/src/main/java/org/apache/parquet/hadoop/ParquetFileWriter.java",
-        "loc": 2574,
-        "cyclomatic": 110,
-        "cognitive": 203
+        "loc": 2721,
+        "cyclomatic": 111,
+        "cognitive": 204
       },
       {
         "file": "parquet-column/src/main/java/org/apache/parquet/internal/column/columnindex/ColumnIndexBuilder.java",
@@ -377,9 +377,9 @@
       },
       {
         "file": "parquet-arrow/src/main/java/org/apache/parquet/arrow/schema/SchemaConverter.java",
-        "loc": 930,
-        "cyclomatic": 59,
-        "cognitive": 92
+        "loc": 933,
+        "cyclomatic": 60,
+        "cognitive": 94
       },
       {
         "file": "parquet-protobuf/src/main/java/org/apache/parquet/proto/ProtoWriteSupport.java",
@@ -920,7 +920,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 391,
+    "test_file_count": 404,
     "framework": "Java Maven/Gradle",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1901,24 +1901,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 33.5,
+    "overall_score": 33.48,
     "overall_grade": "F",
-    "technical_debt_score": 66.5,
-    "remediation_hours": 349.07,
+    "technical_debt_score": 66.52,
+    "remediation_hours": 364.33,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.70, max_cc=56, duplication=93.50%, dead_code=89"
+        "details": "avg_cc=1.70, max_cc=56, duplication=93.51%, dead_code=90"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=242, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=257, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1936,10 +1936,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 76.32,
+        "score": 76.23,
         "grade": "C",
         "weight": 0.15,
-        "details": "dependencies=167, outdated=0, vulnerable=29, has_lockfile=False"
+        "details": "dependencies=171, outdated=0, vulnerable=30, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -1991,12 +1991,77 @@
       "vulnerability_ids": []
     },
     {
+      "name": "org.apache.parquet:parquet-common",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.parquet/parquet-common",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 57,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "org.slf4j:slf4j-simple",
       "version": "",
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.slf4j/slf4j-simple",
       "manifest_file": "parquet-arrow/pom.xml",
-      "line": 57,
+      "line": 63,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.parquet:parquet-hadoop",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.parquet/parquet-hadoop",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 69,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.hadoop:hadoop-common",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-7q56-mp4c-gggg",
+        "GHSA-8r28-r8cp-g6cp",
+        "GHSA-8wm5-8h9c-47pc",
+        "GHSA-9r7g-325h-mxrm",
+        "GHSA-f5fw-25gw-5m92",
+        "GHSA-f8vc-wfc8-hxqh",
+        "GHSA-g48f-ff5h-5f64",
+        "GHSA-gx2c-fvhc-ph4j",
+        "GHSA-h24p-qwf4-84q8",
+        "GHSA-mf7c-35mq-75pj",
+        "GHSA-pxv5-5vmp-3jj4",
+        "GHSA-rmpj-7c96-mrg8"
+      ]
+    },
+    {
+      "name": "org.apache.hadoop:hadoop-mapreduce-client-core",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-mapreduce-client-core",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 80,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2717,6 +2782,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-6h9h-5c4r-fqgf",
         "GHSA-7pwc-h2j2-rjgj",
         "GHSA-8wv5-x4w7-5gww",
         "GHSA-g2fg-mr77-6vrm",
@@ -3059,6 +3125,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-6h9h-5c4r-fqgf",
         "GHSA-7pwc-h2j2-rjgj",
         "GHSA-8wv5-x4w7-5gww",
         "GHSA-g2fg-mr77-6vrm",
@@ -4197,6 +4264,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-6h9h-5c4r-fqgf",
         "GHSA-7pwc-h2j2-rjgj",
         "GHSA-8wv5-x4w7-5gww",
         "GHSA-g2fg-mr77-6vrm",
@@ -4395,6 +4463,162 @@
     }
   ],
   "vulnerabilities": [
+    {
+      "id": "GHSA-7q56-mp4c-gggg",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-8r28-r8cp-g6cp",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-8wm5-8h9c-47pc",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-9r7g-325h-mxrm",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-f5fw-25gw-5m92",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-f8vc-wfc8-hxqh",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-g48f-ff5h-5f64",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-gx2c-fvhc-ph4j",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-h24p-qwf4-84q8",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-mf7c-35mq-75pj",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-pxv5-5vmp-3jj4",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
+    {
+      "id": "GHSA-rmpj-7c96-mrg8",
+      "package": "org.apache.hadoop:hadoop-common",
+      "purl": "pkg:maven/org.apache.hadoop/hadoop-common",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-arrow/pom.xml",
+      "line": 75
+    },
     {
       "id": "GHSA-r7pg-v2c8-mfg3",
       "package": "org.apache.avro:avro",
@@ -5098,6 +5322,19 @@
       "line": 210
     },
     {
+      "id": "GHSA-6h9h-5c4r-fqgf",
+      "package": "org.apache.thrift:libthrift",
+      "purl": "pkg:maven/org.apache.thrift/libthrift",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-cli/pom.xml",
+      "line": 215
+    },
+    {
       "id": "GHSA-7pwc-h2j2-rjgj",
       "package": "org.apache.thrift:libthrift",
       "purl": "pkg:maven/org.apache.thrift/libthrift",
@@ -5278,6 +5515,19 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "parquet-column/pom.xml",
       "line": 97
+    },
+    {
+      "id": "GHSA-6h9h-5c4r-fqgf",
+      "package": "org.apache.thrift:libthrift",
+      "purl": "pkg:maven/org.apache.thrift/libthrift",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-format-structures/pom.xml",
+      "line": 141
     },
     {
       "id": "GHSA-7pwc-h2j2-rjgj",
@@ -7399,6 +7649,19 @@
       "line": 74
     },
     {
+      "id": "GHSA-6h9h-5c4r-fqgf",
+      "package": "org.apache.thrift:libthrift",
+      "purl": "pkg:maven/org.apache.thrift/libthrift",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "parquet-thrift/pom.xml",
+      "line": 121
+    },
+    {
       "id": "GHSA-7pwc-h2j2-rjgj",
       "package": "org.apache.thrift:libthrift",
       "purl": "pkg:maven/org.apache.thrift/libthrift",
@@ -7548,7 +7811,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (93.5) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (93.51) exceeds policy threshold (15.0).",
       "source_component": "parquet-hadoop/src/main/java/org/apache/parquet/format/converter/ParquetMetadataConverter.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

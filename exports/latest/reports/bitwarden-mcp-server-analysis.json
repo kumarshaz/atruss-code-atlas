@@ -1,18 +1,18 @@
 {
   "repository": "bitwarden/mcp-server",
-  "sha": "8ff3b8336fc9227c166e45d231daca3cc52bba90",
+  "sha": "51aba16ab7116fabcc91c0192a4d59415e7d4633",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 35,
-    "loc": 15120,
-    "sloc": 12365,
+    "loc": 15122,
+    "sloc": 12366,
     "component_count": 1,
     "avg_cyclomatic_complexity": 5.66,
     "max_cyclomatic_complexity": 148,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 4.99,
     "max_cognitive_complexity": 148,
-    "duplication_pct": 90.89,
+    "duplication_pct": 90.82,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -96,8 +96,8 @@
       },
       {
         "file": "tests/workflow.spec.ts",
-        "loc": 149,
-        "cyclomatic": 5,
+        "loc": 151,
+        "cyclomatic": 6,
         "cognitive": 4
       },
       {
@@ -761,14 +761,11 @@
           "needs": "build",
           "if": "${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}",
           "runs-on": "ubuntu-24.04",
-          "environment": "ghcr-publish",
+          "environment": "mcp-server-publish",
           "permissions": {
             "contents": "read",
-            "packages": "write",
+            "deployments": "write",
             "id-token": "write"
-          },
-          "env": {
-            "_IMAGE_NAME": "ghcr.io/bitwarden/mcp-server"
           },
           "steps": [
             {
@@ -779,44 +776,39 @@
               }
             },
             {
-              "name": "Log in to GitHub Container Registry",
-              "uses": "docker/login-action@650006c6eb7dba73a995cc03b0b2d7f5ca915bee",
-              "with": {
-                "registry": "ghcr.io",
-                "username": "${{ github.actor }}",
-                "password": "${{ secrets.GITHUB_TOKEN }}"
-              }
+              "name": "Set up Docker Buildx",
+              "uses": "docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069"
             },
             {
-              "name": "Generate image tag(s)",
-              "id": "image-tags",
-              "env": {
-                "SHA": "${{ github.sha }}"
-              },
-              "run": "SHORT_SHA=\"$(git rev-parse --short \"${SHA}\")\"\necho \"tags=${_IMAGE_NAME}:dev,${_IMAGE_NAME}:dev-${SHORT_SHA}\" >> \"$GITHUB_OUTPUT\"\n"
-            },
-            {
-              "name": "Build and push Docker image",
-              "id": "build-docker",
+              "name": "Build image archive",
               "uses": "docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf",
               "with": {
                 "file": "Dockerfile",
                 "platforms": "linux/amd64",
-                "push": true,
-                "tags": "${{ steps.image-tags.outputs.tags }}"
+                "provenance": false,
+                "outputs": "type=oci,dest=mcp-server.tar"
               }
             },
             {
-              "name": "Install Cosign",
-              "uses": "sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6"
+              "name": "Upload image archive",
+              "uses": "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+              "with": {
+                "name": "mcp-server-image",
+                "path": "mcp-server.tar",
+                "if-no-files-found": "error",
+                "compression-level": 0,
+                "retention-days": 7
+              }
             },
             {
-              "name": "Sign image with Cosign",
-              "env": {
-                "DIGEST": "${{ steps.build-docker.outputs.digest }}",
-                "TAGS": "${{ steps.image-tags.outputs.tags }}"
-              },
-              "run": "IFS=',' read -r -a tags_array <<< \"${TAGS}\"\nimages=()\nfor tag in \"${tags_array[@]}\"; do\n  images+=(\"${tag}@${DIGEST}\")\ndone\ncosign sign --yes \"${images[@]}\"\n"
+              "name": "Trigger image publish in bitwarden/deploy",
+              "uses": "bitwarden/gh-actions/trigger-actions@main",
+              "with": {
+                "azure_subscription_id": "${{ secrets.AZURE_SUBSCRIPTION_ID }}",
+                "azure_tenant_id": "${{ secrets.AZURE_TENANT_ID }}",
+                "azure_client_id": "${{ secrets.AZURE_CLIENT_ID }}",
+                "task": "publish-mcp-server-dev-image"
+              }
             }
           ]
         }
@@ -834,11 +826,11 @@
           "id": "publish",
           "name": "Publish image",
           "runner": "ubuntu-24.04",
-          "steps_count": 6,
+          "steps_count": 5,
           "needs": [
             "build"
           ],
-          "environment": "ghcr-publish"
+          "environment": "mcp-server-publish"
         }
       ],
       "dag_metrics": {
@@ -852,6 +844,7 @@
         "[HIGH] NO_TEST_GATE: HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
         "[HIGH] UNPINNED_ACTION: Job 'build' step 5 uses unpinned action 'bitwarden/gh-actions/setup-aikido-endpoint-protection@main'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'publish' step 5 uses unpinned action 'bitwarden/gh-actions/trigger-actions@main'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'build' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -875,7 +868,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 76,
-          "end_line": 132,
+          "end_line": 128,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -901,6 +894,17 @@
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'publish' step 5 uses unpinned action 'bitwarden/gh-actions/trigger-actions@main'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/build.yml",
+          "start_line": 123,
+          "end_line": 123,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -919,7 +923,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 76,
-          "end_line": 132,
+          "end_line": 128,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1540,21 +1544,21 @@
     "overall_score": 38.56,
     "overall_grade": "F",
     "technical_debt_score": 61.44,
-    "remediation_hours": 181.04,
+    "remediation_hours": 182.52,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 39.36,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=5.66, max_cc=148, duplication=90.89%, dead_code=0"
+        "details": "avg_cc=5.66, max_cc=148, duplication=90.82%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=114, secrets=0, pipeline_security_findings=4"
+        "details": "vulnerabilities=114, secrets=0, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -12638,7 +12642,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (90.89) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.82) exceeds policy threshold (15.0).",
       "source_component": "tests/cli-commands.spec.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -12678,7 +12682,7 @@
     {
       "source": "build.yml#publish",
       "source_type": "ci_job",
-      "target": "ghcr-publish",
+      "target": "mcp-server-publish",
       "target_type": "environment",
       "relationship": "DEPLOYS_TO"
     },
@@ -12697,63 +12701,63 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
+      "source": "74689d0a-a87b-4865-b577-d93897448962",
       "source_type": "code_module",
       "target": "build.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
+      "source": "74689d0a-a87b-4865-b577-d93897448962",
       "source_type": "code_module",
       "target": "respond.yml#respond",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
+      "source": "74689d0a-a87b-4865-b577-d93897448962",
       "source_type": "code_module",
       "target": "review-code.yml#review",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
+      "source": "74689d0a-a87b-4865-b577-d93897448962",
       "source_type": "code_module",
       "target": "test.yml#testing",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
+      "source": "74689d0a-a87b-4865-b577-d93897448962",
       "source_type": "code_module",
       "target": "build.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
+      "source": "74689d0a-a87b-4865-b577-d93897448962",
       "source_type": "code_module",
       "target": "publish-npm.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
+      "source": "74689d0a-a87b-4865-b577-d93897448962",
       "source_type": "code_module",
       "target": "publish.yml#trigger",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
+      "source": "74689d0a-a87b-4865-b577-d93897448962",
       "source_type": "code_module",
       "target": "release.yml#trigger",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "8238b9af-ad48-4be2-9bb7-3b05ec3fb028",
+      "source": "74689d0a-a87b-4865-b577-d93897448962",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

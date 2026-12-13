@@ -1,8 +1,8 @@
 {
   "org": "argoproj",
   "repository": "argo-workflows",
-  "sha": "cc0332b89255c62bbfa30820d412d8794c5572bd",
-  "analyzed_at": "2026-12-06T16:10:31Z",
+  "sha": "84d494489c5124e3a72f721d9cbffad908525169",
+  "analyzed_at": "2026-12-13T22:37:40Z",
   "workflows": [
     {
       "id": "changelog.yaml",
@@ -379,8 +379,8 @@
           "message": "Job 'e2e-tests-composite-result' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 483,
-          "end_line": 509,
+          "start_line": 489,
+          "end_line": 515,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -412,8 +412,8 @@
           "message": "Job 'e2e-tests' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 394,
-          "end_line": 394,
+          "start_line": 400,
+          "end_line": 400,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -423,8 +423,8 @@
           "message": "Job 'e2e-ui' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 661,
-          "end_line": 661,
+          "start_line": 667,
+          "end_line": 667,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -1131,7 +1131,7 @@
         {
           "id": "validate",
           "name": "validate",
-          "runner": "ubuntu-24.04",
+          "runner": "ubuntu-26.04",
           "steps_count": 5,
           "needs": []
         }
@@ -1229,14 +1229,15 @@
       "path": ".github/workflows/sdks.yaml",
       "name": "SDKs",
       "triggers": [
-        "push"
+        "push",
+        "workflow_dispatch"
       ],
       "jobs": [
         {
           "id": "sdks",
           "name": "Publish SDKs",
           "runner": "ubuntu-26.04",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": []
         }
       ],
@@ -1270,8 +1271,8 @@
           "message": "CRITICAL: Job 'sdks' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdks.yaml",
-          "start_line": 15,
-          "end_line": 37,
+          "start_line": 18,
+          "end_line": 60,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1281,8 +1282,8 @@
           "message": "Job 'sdks' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sdks.yaml",
-          "start_line": 15,
-          "end_line": 37,
+          "start_line": 18,
+          "end_line": 60,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1427,7 +1428,7 @@
           "id": "gomod2nix",
           "name": "gomod2nix",
           "runner": "ubuntu-26.04",
-          "steps_count": 7,
+          "steps_count": 8,
           "needs": []
         }
       ],
@@ -1462,7 +1463,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/update-gomod2nix.yml",
           "start_line": 21,
-          "end_line": 66,
+          "end_line": 79,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

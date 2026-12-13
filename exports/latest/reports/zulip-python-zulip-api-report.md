@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for zulip/python-zulip-api
 # Repository Architecture Analysis: zulip/python-zulip-api
 
 ## Metadata
-- **SHA**: `b172347594a4634517f925f9e30522fe987dbb9c`
+- **SHA**: `e87ec713c5335ce36c3a9002be81f6776478750a`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for zulip/python-zulip-api
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 27210
+- **loc**: 27207
 - **max_cognitive_complexity**: 199
 - **max_cyclomatic_complexity**: 84
-- **sloc**: 21264
+- **sloc**: 21261
 - **test_file_count**: 150
 
 # Architecture: zulip/python-zulip-api
 
 ## Context
 - **Repository**: `zulip/python-zulip-api`
-- **SHA**: `b172347594a4634517f925f9e30522fe987dbb9c`
+- **SHA**: `e87ec713c5335ce36c3a9002be81f6776478750a`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 

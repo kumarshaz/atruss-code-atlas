@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:7e1e98f3-82a5-40d6-987c-950b8f25b74c",
+  "serialNumber": "urn:uuid:58952d91-9396-4b96-9543-8a4dfaa9ccef",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/mattermost/mattermost-plugin-google-calendar@62abd4719a293893e0482359d05f889df272f036",
+      "bom-ref": "pkg:github/mattermost/mattermost-plugin-google-calendar@437da55ff9a9e6af154769cf298723251ef8b759",
       "name": "mattermost/mattermost-plugin-google-calendar",
-      "version": "62abd4719a293893e0482359d05f889df272f036"
+      "version": "437da55ff9a9e6af154769cf298723251ef8b759"
     }
   },
   "components": [
@@ -22157,10 +22157,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/minimatch@11.0.8",
+      "bom-ref": "pkg:npm/minimatch@11.0.10",
       "name": "minimatch",
-      "version": "11.0.8",
-      "purl": "pkg:npm/minimatch@11.0.8",
+      "version": "11.0.10",
+      "purl": "pkg:npm/minimatch@11.0.10",
       "scope": "optional",
       "licenses": [
         {
@@ -27957,10 +27957,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/terser@5.51.2",
+      "bom-ref": "pkg:npm/terser@5.51.4",
       "name": "terser",
-      "version": "5.51.2",
-      "purl": "pkg:npm/terser@5.51.2",
+      "version": "5.51.4",
+      "purl": "pkg:npm/terser@5.51.4",
       "scope": "optional",
       "licenses": [
         {
@@ -30191,7 +30191,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/mattermost/mattermost-plugin-google-calendar@62abd4719a293893e0482359d05f889df272f036",
+      "ref": "pkg:github/mattermost/mattermost-plugin-google-calendar@437da55ff9a9e6af154769cf298723251ef8b759",
       "dependsOn": [
         "pkg:golang/github.com/mattermost/mattermost-plugin-mscalendar@1.7.0",
         "pkg:golang/github.com/mattermost/mattermost/server/public@0.3.0",
@@ -33412,7 +33412,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/minimatch@11.0.8",
+      "ref": "pkg:npm/minimatch@11.0.10",
       "dependsOn": []
     },
     {
@@ -34212,7 +34212,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/terser@5.51.2",
+      "ref": "pkg:npm/terser@5.51.4",
       "dependsOn": []
     },
     {
@@ -34621,39 +34621,6 @@
       ]
     },
     {
-      "id": "GHSA-3924-r96c-gp9w",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-3924-r96c-gp9w"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/minimatch@11.0.8",
-          "versions": [
-            {
-              "version": "11.0.8",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "e2e/playwright/package-lock.json"
-        }
-      ]
-    },
-    {
       "id": "GHSA-5p2g-fcmc-qvqq",
       "source": {
         "name": "OSV",
@@ -34716,39 +34683,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "e2e/playwright/package-lock.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-6jpm-p5cq-9q44",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-6jpm-p5cq-9q44"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/terser@5.51.2",
-          "versions": [
-            {
-              "version": "5.51.2",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "webapp/package-lock.json"
         }
       ]
     },
@@ -35215,39 +35149,6 @@
       ]
     },
     {
-      "id": "GO-2026-6278",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6278"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/github.com/gorilla/websocket@1.5.3",
-          "versions": [
-            {
-              "version": "1.5.3",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
       "id": "GO-2026-6354",
       "source": {
         "name": "OSV",
@@ -35479,6 +35380,171 @@
       ]
     },
     {
+      "id": "GO-2026-6814",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6814"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/beevik/etree@1.6.0",
+          "versions": [
+            {
+              "version": "1.6.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6815",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6815"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/beevik/etree@1.6.0",
+          "versions": [
+            {
+              "version": "1.6.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6816",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6816"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/beevik/etree@1.6.0",
+          "versions": [
+            {
+              "version": "1.6.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6817",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6817"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/beevik/etree@1.6.0",
+          "versions": [
+            {
+              "version": "1.6.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6821",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6821"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/github.com/russellhaering/goxmldsig@1.6.0",
+          "versions": [
+            {
+              "version": "1.6.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
       "id": "GO-2026-6860",
       "source": {
         "name": "OSV",
@@ -35516,6 +35582,72 @@
       "source": {
         "name": "OSV",
         "url": "https://osv.dev/vulnerability/GO-2026-6866"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.58.0",
+          "versions": [
+            {
+              "version": "0.58.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7051",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-7051"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.58.0",
+          "versions": [
+            {
+              "version": "0.58.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7052",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-7052"
       },
       "ratings": [
         {

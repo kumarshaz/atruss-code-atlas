@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-boards
 # Repository Architecture Analysis: mattermost/mattermost-plugin-boards
 
 ## Metadata
-- **SHA**: `d046f7cd63095e8458155cae86c1526398b71c91`
+- **SHA**: `a4ef49c2ca2f965f3631f82b123b91d04da8cb19`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -27,13 +27,13 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-boards
 - **max_cognitive_complexity**: 151
 - **max_cyclomatic_complexity**: 92
 - **sloc**: 60160
-- **test_file_count**: 418
+- **test_file_count**: 422
 
 # Architecture: mattermost/mattermost-plugin-boards
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-boards`
-- **SHA**: `d046f7cd63095e8458155cae86c1526398b71c91`
+- **SHA**: `a4ef49c2ca2f965f3631f82b123b91d04da8cb19`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -136,15 +136,15 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 
 - **Overall Grade**: `F` (42.47/100)
 - **Technical Debt Score**: 57.53
-- **Estimated Remediation Effort**: 410.05h
+- **Estimated Remediation Effort**: 416.05h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 27.64 | 0.20 | avg_cc=3.59, max_cc=92, duplication=85.82%, dead_code=60 |
-| Dependency Health | `A` | 98.27 | 0.15 | dependencies=2289, outdated=0, vulnerable=79, has_lockfile=True |
+| Dependency Health | `A` | 98.25 | 0.15 | dependencies=2289, outdated=0, vulnerable=80, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.91, max_cognitive=151, fitness_violations=9, oversized_files=8 |
 | Pipeline Health | `C` | 78.00 | 0.15 | workflows=6, operational_antipatterns=8, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=313, secrets=3, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=319, secrets=3, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -161,7 +161,7 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2289 | **Vulnerabilities**: 313 | **Secrets**: 3
+- **Dependencies Parsed**: 2289 | **Vulnerabilities**: 319 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `1.20.8` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -171,6 +171,7 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2pr8-phx7-x9h3`** `protobufjs` `7.5.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-32h7-7j94-8fc2`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261105084351-243e3d013520` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3487-3j7c-7gwj`** `github.com/mattermost/mattermost/server/v8` `8.0.0-20261105084351-243e3d013520` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -202,8 +203,7 @@ Showing top 60 representative components out of 95 across 2 module group(s):
 - **[MEDIUM] `GHSA-4vvj-4cpr-p986`** `webpack` `5.70.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4w7w-5xrc-9h26`** `undici` `7.24.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5v-gmq8-25ch`** `semver-regex` `2.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-525v-9gp9-w22h`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5375-pq7m-f5r2`** `@grpc/grpc-js` `1.14.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/swagger/README.md:40` (`{"token":"abcd***REDACTED***"}`)

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for n8n-io/task-runner-launcher
 # Repository Architecture Analysis: n8n-io/task-runner-launcher
 
 ## Metadata
-- **SHA**: `09775ca06f25267a643ae86eee9dd8c309a377d1`
+- **SHA**: `529645df37085dab9307c64415364cfe2c000e78`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for n8n-io/task-runner-launcher
 
 ## Context
 - **Repository**: `n8n-io/task-runner-launcher`
-- **SHA**: `09775ca06f25267a643ae86eee9dd8c309a377d1`
+- **SHA**: `529645df37085dab9307c64415364cfe2c000e78`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -101,25 +101,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (79.55/100)
-- **Technical Debt Score**: 20.45
-- **Estimated Remediation Effort**: 14.11h
+- **Overall Grade**: `B` (81.70/100)
+- **Technical Debt Score**: 18.30
+- **Estimated Remediation Effort**: 12.57h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 80.00 | 0.15 | dependencies=10, outdated=0, vulnerable=1, has_lockfile=False |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=10, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 71.00 | 0.15 | workflows=3, operational_antipatterns=4, parallel_branches=False |
-| Security | `F` | 57.00 | 0.20 | vulnerabilities=1, secrets=0, pipeline_security_findings=3 |
+| Security | `D` | 64.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 10 | **Vulnerabilities**: 1 | **Secrets**: 0
-
-### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GO-2026-6278`** `github.com/gorilla/websocket` `1.5.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **Dependencies Parsed**: 10 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
 - `github.com/getsentry/sentry-go` `0.35.2` (golang, `go.mod`)
@@ -143,7 +140,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_70c6c404_d3eb_403d_ba8a_a57ae4d27765["70c6c404-d3eb-403d-ba8a-a57ae4d27765"]:::atlasCategory
+        mod_a3106833_90c3_473a_8e1e_7c8257a815fb["a3106833-90c3-473a-8e1e-7c8257a815fb"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_coverage_out["coverage.out"]:::atlasWorkflow
@@ -153,16 +150,16 @@ flowchart LR
         job_notify_pr_status_yml_notify["notify-pr-status.yml#notify"]:::atlasJob
         job_release_yml_releases_matrix["release.yml#releases-matrix"]:::atlasJob
     end
-    mod_70c6c404_d3eb_403d_ba8a_a57ae4d27765 -->|BUILT_BY| job_checks_yml_checks
-    mod_70c6c404_d3eb_403d_ba8a_a57ae4d27765 -->|BUILT_BY| job_notify_pr_status_yml_notify
-    mod_70c6c404_d3eb_403d_ba8a_a57ae4d27765 -->|DEPLOYED_BY| job_release_yml_releases_matrix
-    mod_70c6c404_d3eb_403d_ba8a_a57ae4d27765 -->|PACKAGED_BY| art_coverage_out
+    mod_a3106833_90c3_473a_8e1e_7c8257a815fb -->|BUILT_BY| job_checks_yml_checks
+    mod_a3106833_90c3_473a_8e1e_7c8257a815fb -->|BUILT_BY| job_notify_pr_status_yml_notify
+    mod_a3106833_90c3_473a_8e1e_7c8257a815fb -->|DEPLOYED_BY| job_release_yml_releases_matrix
+    mod_a3106833_90c3_473a_8e1e_7c8257a815fb -->|PACKAGED_BY| art_coverage_out
 ```
 
-- `70c6c404-d3eb-403d-ba8a-a57ae4d27765` (code_module) --[BUILT_BY]--> `checks.yml#checks` (ci_job)
-- `70c6c404-d3eb-403d-ba8a-a57ae4d27765` (code_module) --[BUILT_BY]--> `notify-pr-status.yml#notify` (ci_job)
-- `70c6c404-d3eb-403d-ba8a-a57ae4d27765` (code_module) --[DEPLOYED_BY]--> `release.yml#releases-matrix` (ci_job)
-- `70c6c404-d3eb-403d-ba8a-a57ae4d27765` (code_module) --[PACKAGED_BY]--> `coverage.out` (container)
+- `a3106833-90c3-473a-8e1e-7c8257a815fb` (code_module) --[BUILT_BY]--> `checks.yml#checks` (ci_job)
+- `a3106833-90c3-473a-8e1e-7c8257a815fb` (code_module) --[BUILT_BY]--> `notify-pr-status.yml#notify` (ci_job)
+- `a3106833-90c3-473a-8e1e-7c8257a815fb` (code_module) --[DEPLOYED_BY]--> `release.yml#releases-matrix` (ci_job)
+- `a3106833-90c3-473a-8e1e-7c8257a815fb` (code_module) --[PACKAGED_BY]--> `coverage.out` (container)
 
 
 ## CI/CD Pipeline Topology

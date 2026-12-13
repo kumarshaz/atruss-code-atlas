@@ -1719,7 +1719,7 @@
     "overall_score": 65.31,
     "overall_grade": "D",
     "technical_debt_score": 34.69,
-    "remediation_hours": 58.67,
+    "remediation_hours": 60.67,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1733,7 +1733,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=45, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=47, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2142,7 +2142,9 @@
         "GO-2026-6612",
         "GO-2026-6617",
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -2702,6 +2704,32 @@
       "line": 34
     },
     {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.0.0-20210902165921-8d991716f632",
+      "installed_version": "0.0.0-20210902165921-8d991716f632",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 34
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.0.0-20210902165921-8d991716f632",
+      "installed_version": "0.0.0-20210902165921-8d991716f632",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 34
+    },
+    {
       "id": "GHSA-69ch-w2m2-3vjp",
       "package": "golang.org/x/text",
       "purl": "pkg:golang/golang.org/x/text@0.3.7",
@@ -2784,14 +2812,14 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "e355c91b-7d7b-4050-a247-8efed9e5721b",
+      "source": "391a14d7-fd11-4bfb-a97e-3befea2e2e9e",
       "source_type": "code_module",
       "target": "prepare-new-version.yml#prepare_new_release",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "e355c91b-7d7b-4050-a247-8efed9e5721b",
+      "source": "391a14d7-fd11-4bfb-a97e-3befea2e2e9e",
       "source_type": "code_module",
       "target": "tag-release.yml#release_version",
       "target_type": "ci_job",

@@ -3395,10 +3395,26 @@
               }
             },
             {
-              "id": "GO-2026-6278",
-              "name": "VULNERABILITY_GO-2026-6278",
+              "id": "GO-2026-7051",
+              "name": "VULNERABILITY_GO-2026-7051",
               "shortDescription": {
-                "text": "Known vulnerability GO-2026-6278 affecting github.com/gorilla/websocket."
+                "text": "Known vulnerability GO-2026-7051 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-7052",
+              "name": "VULNERABILITY_GO-2026-7052",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-7052 affecting golang.org/x/net."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -8983,32 +8999,6 @@
           }
         },
         {
-          "ruleId": "GO-2026-6278",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-6278] github.com/gorilla/websocket 1.5.3: Vulnerable package github.com/gorilla/websocket"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 22,
-                  "endLine": 22
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/mattermost-load-test-ng"
-          }
-        },
-        {
           "ruleId": "GO-2025-3642",
           "level": "warning",
           "message": {
@@ -11572,6 +11562,58 @@
                 "region": {
                   "startLine": 139,
                   "endLine": 139
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-load-test-ng"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7051",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7051] golang.org/x/net 0.63.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 153,
+                  "endLine": 153
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-load-test-ng"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7052",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7052] golang.org/x/net 0.63.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 153,
+                  "endLine": 153
                 }
               }
             }

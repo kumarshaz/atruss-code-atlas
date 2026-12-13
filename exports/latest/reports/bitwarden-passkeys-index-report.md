@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/passkeys-index
 # Repository Architecture Analysis: bitwarden/passkeys-index
 
 ## Metadata
-- **SHA**: `02d7522283e0d5f633e09e7723750313f68c1fed`
+- **SHA**: `efb7d89f1d2fab534a92e19c35690f0ea8b13599`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for bitwarden/passkeys-index
 
 ## Context
 - **Repository**: `bitwarden/passkeys-index`
-- **SHA**: `02d7522283e0d5f633e09e7723750313f68c1fed`
+- **SHA**: `efb7d89f1d2fab534a92e19c35690f0ea8b13599`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Astro
 
@@ -58,17 +58,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (67.43/100)
-- **Technical Debt Score**: 32.57
-- **Estimated Remediation Effort**: 28.86h
+- **Overall Grade**: `D` (63.22/100)
+- **Technical Debt Score**: 36.78
+- **Estimated Remediation Effort**: 32.91h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 75.00 | 0.20 | avg_cc=2.00, max_cc=6, duplication=28.57%, dead_code=0 |
-| Dependency Health | `A` | 99.54 | 0.15 | dependencies=653, outdated=0, vulnerable=6, has_lockfile=True |
+| Dependency Health | `A` | 99.46 | 0.15 | dependencies=653, outdated=0, vulnerable=7, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.75, max_cognitive=9, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `C` | 76.00 | 0.15 | workflows=1, operational_antipatterns=4, parallel_branches=False |
-| Security | `F` | 30.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 9.00 | 0.20 | vulnerabilities=13, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -77,11 +77,14 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 653 | **Vulnerabilities**: 10 | **Secrets**: 0
+- **Dependencies Parsed**: 653 | **Vulnerabilities**: 13 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-98hj-9722-w3j8`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-98hj-9722-w3j8`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-grv7-fg5c-xmjg`** `braces` `3.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-hrxw-jjj6-2g2j`** `dompurify` `3.4.18` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mh32-jxcr-mh9f`** `astro` `7.2.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -134,7 +137,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_bd94f70f_5b53_406b_8ebe_baef8daec143["bd94f70f-5b53-406b-8ebe-baef8daec143"]:::atlasCategory
+        mod_7b76a79c_fcfc_4a0c_b1f7_1dbbbbed75ed["7b76a79c-fcfc-4a0c-b1f7-1dbbbbed75ed"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_deploy_yml_build["deploy.yml#build"]:::atlasJob
@@ -144,13 +147,13 @@ flowchart LR
         env_github_pages["github-pages"]:::atlasTarget
     end
     job_deploy_yml_deploy -->|DEPLOYS_TO| env_github_pages
-    mod_bd94f70f_5b53_406b_8ebe_baef8daec143 -->|BUILT_BY| job_deploy_yml_build
-    mod_bd94f70f_5b53_406b_8ebe_baef8daec143 -->|DEPLOYED_BY| job_deploy_yml_deploy
+    mod_7b76a79c_fcfc_4a0c_b1f7_1dbbbbed75ed -->|BUILT_BY| job_deploy_yml_build
+    mod_7b76a79c_fcfc_4a0c_b1f7_1dbbbbed75ed -->|DEPLOYED_BY| job_deploy_yml_deploy
 ```
 
 - `deploy.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `bd94f70f-5b53-406b-8ebe-baef8daec143` (code_module) --[BUILT_BY]--> `deploy.yml#build` (ci_job)
-- `bd94f70f-5b53-406b-8ebe-baef8daec143` (code_module) --[DEPLOYED_BY]--> `deploy.yml#deploy` (ci_job)
+- `7b76a79c-fcfc-4a0c-b1f7-1dbbbbed75ed` (code_module) --[BUILT_BY]--> `deploy.yml#build` (ci_job)
+- `7b76a79c-fcfc-4a0c-b1f7-1dbbbbed75ed` (code_module) --[DEPLOYED_BY]--> `deploy.yml#deploy` (ci_job)
 
 
 ## CI/CD Pipeline Topology

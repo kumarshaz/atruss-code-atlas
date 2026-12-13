@@ -1250,6 +1250,22 @@
               }
             },
             {
+              "id": "GHSA-5554-xpxf-j3jr",
+              "name": "VULNERABILITY_GHSA-5554-xpxf-j3jr",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5554-xpxf-j3jr affecting mongoose."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-57xq-rjx2-v5xh",
               "name": "VULNERABILITY_GHSA-57xq-rjx2-v5xh",
               "shortDescription": {
@@ -4658,6 +4674,22 @@
               }
             },
             {
+              "id": "GHSA-qmhq-mh7j-xr7c",
+              "name": "VULNERABILITY_GHSA-qmhq-mh7j-xr7c",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-qmhq-mh7j-xr7c affecting mongodb."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-qp7p-654g-cw7p",
               "name": "VULNERABILITY_GHSA-qp7p-654g-cw7p",
               "shortDescription": {
@@ -5871,60 +5903,6 @@
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
           "message": {
-            "text": "CRITICAL: Job 'auto-fix-issue' performs deployment without upstream test gates ('needs:' block is empty)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/auto-fix-issue.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 25,
-                  "endLine": 101
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-javascript",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'auto-fix-issue' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/auto-fix-issue.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 25,
-                  "endLine": 101
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-javascript",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
             "text": "CRITICAL: Job 'release' performs deployment without upstream test gates ('needs:' block is empty)."
           },
           "locations": [
@@ -6384,7 +6362,7 @@
           "ruleId": "ATRUSS-PIPE-011",
           "level": "error",
           "message": {
-            "text": "Job 'job_bun_unit_tests' omits least-privilege 'permissions:' or sets write-all."
+            "text": "Job 'job_bundler_tests' omits least-privilege 'permissions:' or sets write-all."
           },
           "locations": [
             {
@@ -6396,6 +6374,60 @@
                 "region": {
                   "startLine": 430,
                   "endLine": 459
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-javascript",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'job_bundler_tests' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 452,
+                  "endLine": 454
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "getsentry/sentry-javascript",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Job 'job_bun_unit_tests' omits least-privilege 'permissions:' or sets write-all."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 461,
+                  "endLine": 490
                 }
               }
             }
@@ -6421,8 +6453,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 449,
-                  "endLine": 449
+                  "startLine": 480,
+                  "endLine": 480
                 }
               }
             }
@@ -6448,8 +6480,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 460,
-                  "endLine": 483
+                  "startLine": 491,
+                  "endLine": 514
                 }
               }
             }
@@ -6475,8 +6507,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 474,
-                  "endLine": 474
+                  "startLine": 505,
+                  "endLine": 505
                 }
               }
             }
@@ -6502,8 +6534,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 485,
-                  "endLine": 539
+                  "startLine": 516,
+                  "endLine": 570
                 }
               }
             }
@@ -6529,8 +6561,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 528,
-                  "endLine": 528
+                  "startLine": 559,
+                  "endLine": 559
                 }
               }
             }
@@ -6556,8 +6588,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 528,
-                  "endLine": 528
+                  "startLine": 559,
+                  "endLine": 559
                 }
               }
             }
@@ -6583,8 +6615,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 541,
-                  "endLine": 554
+                  "startLine": 572,
+                  "endLine": 585
                 }
               }
             }
@@ -6610,8 +6642,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 556,
-                  "endLine": 725
+                  "startLine": 587,
+                  "endLine": 772
                 }
               }
             }
@@ -6637,8 +6669,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 693,
-                  "endLine": 693
+                  "startLine": 724,
+                  "endLine": 724
                 }
               }
             }
@@ -6664,8 +6696,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 727,
-                  "endLine": 778
+                  "startLine": 774,
+                  "endLine": 841
                 }
               }
             }
@@ -6691,8 +6723,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 749,
-                  "endLine": 749
+                  "startLine": 796,
+                  "endLine": 796
                 }
               }
             }
@@ -6718,8 +6750,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 781,
-                  "endLine": 806
+                  "startLine": 844,
+                  "endLine": 869
                 }
               }
             }
@@ -6745,8 +6777,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 808,
-                  "endLine": 857
+                  "startLine": 871,
+                  "endLine": 920
                 }
               }
             }
@@ -6772,8 +6804,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 859,
-                  "endLine": 875
+                  "startLine": 922,
+                  "endLine": 938
                 }
               }
             }
@@ -6799,8 +6831,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 877,
-                  "endLine": 901
+                  "startLine": 940,
+                  "endLine": 964
                 }
               }
             }
@@ -6826,8 +6858,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 904,
-                  "endLine": 939
+                  "startLine": 967,
+                  "endLine": 1004
                 }
               }
             }
@@ -6853,8 +6885,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 943,
-                  "endLine": 957
+                  "startLine": 1008,
+                  "endLine": 1022
                 }
               }
             }
@@ -6880,8 +6912,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 959,
-                  "endLine": 987
+                  "startLine": 1024,
+                  "endLine": 1052
                 }
               }
             }
@@ -6907,8 +6939,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 989,
-                  "endLine": 1003
+                  "startLine": 1054,
+                  "endLine": 1068
                 }
               }
             }
@@ -6934,8 +6966,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1005,
-                  "endLine": 1035
+                  "startLine": 1070,
+                  "endLine": 1100
                 }
               }
             }
@@ -6961,8 +6993,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1025,
-                  "endLine": 1025
+                  "startLine": 1090,
+                  "endLine": 1090
                 }
               }
             }
@@ -6988,8 +7020,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1037,
-                  "endLine": 1072
+                  "startLine": 1102,
+                  "endLine": 1137
                 }
               }
             }
@@ -7015,8 +7047,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1055,
-                  "endLine": 1055
+                  "startLine": 1120,
+                  "endLine": 1120
                 }
               }
             }
@@ -7042,8 +7074,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1076,
-                  "endLine": 1163
+                  "startLine": 1141,
+                  "endLine": 1244
                 }
               }
             }
@@ -7069,8 +7101,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1103,
-                  "endLine": 1103
+                  "startLine": 1168,
+                  "endLine": 1168
                 }
               }
             }
@@ -7096,8 +7128,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1103,
-                  "endLine": 1103
+                  "startLine": 1168,
+                  "endLine": 1168
                 }
               }
             }
@@ -7123,8 +7155,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1103,
-                  "endLine": 1103
+                  "startLine": 1168,
+                  "endLine": 1168
                 }
               }
             }
@@ -7150,8 +7182,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1103,
-                  "endLine": 1103
+                  "startLine": 1168,
+                  "endLine": 1168
                 }
               }
             }
@@ -7177,8 +7209,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1103,
-                  "endLine": 1103
+                  "startLine": 1168,
+                  "endLine": 1168
                 }
               }
             }
@@ -7204,8 +7236,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1165,
-                  "endLine": 1177
+                  "startLine": 1246,
+                  "endLine": 1258
                 }
               }
             }
@@ -7231,8 +7263,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1179,
-                  "endLine": 1191
+                  "startLine": 1260,
+                  "endLine": 1272
                 }
               }
             }
@@ -7258,8 +7290,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1284,
-                  "endLine": 1322
+                  "startLine": 1365,
+                  "endLine": 1404
                 }
               }
             }
@@ -7798,8 +7830,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 125,
-                  "endLine": 215
+                  "startLine": 131,
+                  "endLine": 221
                 }
               }
             }
@@ -7825,8 +7857,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 125,
-                  "endLine": 215
+                  "startLine": 131,
+                  "endLine": 221
                 }
               }
             }
@@ -7852,8 +7884,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 216,
-                  "endLine": 301
+                  "startLine": 222,
+                  "endLine": 307
                 }
               }
             }
@@ -8676,60 +8708,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "CRITICAL: Job 'track-updates' performs deployment without upstream test gates ('needs:' block is empty)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/track-framework-updates.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 20,
-                  "endLine": 96
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-javascript",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'track-updates' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/track-framework-updates.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 20,
-                  "endLine": 96
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "getsentry/sentry-javascript",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
           "ruleId": "GHSA-c6wh-w8c3-cv3g",
           "level": "warning",
           "message": {
@@ -8785,7 +8763,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (92.76) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (92.7) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -8811,7 +8789,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (55.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (77.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -8837,7 +8815,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (31.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (38.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -10095,8 +10073,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 38
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -10121,8 +10099,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 38
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -10147,8 +10125,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 38
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -10173,8 +10151,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 38
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -10199,8 +10177,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 38
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -10225,8 +10203,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 38
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -20690,136 +20668,6 @@
           }
         },
         {
-          "ruleId": "GHSA-587h-7wmj-h5pm",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-587h-7wmj-h5pm] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-flue-send-to-sentry/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-698v-4r3x-3vcv",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-698v-4r3x-3vcv] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-flue-send-to-sentry/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-9jrq-w75r-8gcw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-9jrq-w75r-8gcw] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-flue-send-to-sentry/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-r825-w8mm-5pxw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-r825-w8mm-5pxw] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-flue-send-to-sentry/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-rq7h-c2jc-7f22",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-rq7h-c2jc-7f22] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-flue-send-to-sentry/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
           "ruleId": "GHSA-mrhx-c7xc-m3w5",
           "level": "warning",
           "message": {
@@ -20835,136 +20683,6 @@
                 "region": {
                   "startLine": 24,
                   "endLine": 24
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-587h-7wmj-h5pm",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-587h-7wmj-h5pm] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-mastra/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-698v-4r3x-3vcv",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-698v-4r3x-3vcv] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-mastra/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-9jrq-w75r-8gcw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-9jrq-w75r-8gcw] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-mastra/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-r825-w8mm-5pxw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-r825-w8mm-5pxw] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-mastra/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-rq7h-c2jc-7f22",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-rq7h-c2jc-7f22] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-mastra/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 32,
-                  "endLine": 32
                 }
               }
             }
@@ -21132,318 +20850,6 @@
           }
         },
         {
-          "ruleId": "GHSA-587h-7wmj-h5pm",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-587h-7wmj-h5pm] vite 7.3.2: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-orchestrion-mysql/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 26,
-                  "endLine": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-698v-4r3x-3vcv",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-698v-4r3x-3vcv] vite 7.3.2: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-orchestrion-mysql/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 26,
-                  "endLine": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-9jrq-w75r-8gcw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-9jrq-w75r-8gcw] vite 7.3.2: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-orchestrion-mysql/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 26,
-                  "endLine": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-fx2h-pf6j-xcff",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-fx2h-pf6j-xcff] vite 7.3.2: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-orchestrion-mysql/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 26,
-                  "endLine": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-r825-w8mm-5pxw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-r825-w8mm-5pxw] vite 7.3.2: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-orchestrion-mysql/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 26,
-                  "endLine": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-rq7h-c2jc-7f22",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-rq7h-c2jc-7f22] vite 7.3.2: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-orchestrion-mysql/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 26,
-                  "endLine": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-v6wh-96g9-6wx3",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-v6wh-96g9-6wx3] vite 7.3.2: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-orchestrion-mysql/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 26,
-                  "endLine": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-587h-7wmj-h5pm",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-587h-7wmj-h5pm] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-pi-durable/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 29,
-                  "endLine": 29
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-698v-4r3x-3vcv",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-698v-4r3x-3vcv] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-pi-durable/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 29,
-                  "endLine": 29
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-9jrq-w75r-8gcw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-9jrq-w75r-8gcw] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-pi-durable/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 29,
-                  "endLine": 29
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-r825-w8mm-5pxw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-r825-w8mm-5pxw] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-pi-durable/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 29,
-                  "endLine": 29
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-rq7h-c2jc-7f22",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-rq7h-c2jc-7f22] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-pi-durable/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 29,
-                  "endLine": 29
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
           "ruleId": "GHSA-mrhx-c7xc-m3w5",
           "level": "warning",
           "message": {
@@ -21473,18 +20879,18 @@
           "ruleId": "GHSA-587h-7wmj-h5pm",
           "level": "warning",
           "message": {
-            "text": "[GHSA-587h-7wmj-h5pm] vite 7.3.5: Vulnerable package vite"
+            "text": "[GHSA-587h-7wmj-h5pm] vite 8.1.5: Vulnerable package vite"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-think/package.json",
+                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-vite-plugin-2/package.json",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 32,
-                  "endLine": 32
+                  "startLine": 26,
+                  "endLine": 26
                 }
               }
             }
@@ -21499,18 +20905,18 @@
           "ruleId": "GHSA-698v-4r3x-3vcv",
           "level": "warning",
           "message": {
-            "text": "[GHSA-698v-4r3x-3vcv] vite 7.3.5: Vulnerable package vite"
+            "text": "[GHSA-698v-4r3x-3vcv] vite 8.1.5: Vulnerable package vite"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-think/package.json",
+                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-vite-plugin-2/package.json",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 32,
-                  "endLine": 32
+                  "startLine": 26,
+                  "endLine": 26
                 }
               }
             }
@@ -21525,18 +20931,18 @@
           "ruleId": "GHSA-9jrq-w75r-8gcw",
           "level": "warning",
           "message": {
-            "text": "[GHSA-9jrq-w75r-8gcw] vite 7.3.5: Vulnerable package vite"
+            "text": "[GHSA-9jrq-w75r-8gcw] vite 8.1.5: Vulnerable package vite"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-think/package.json",
+                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-vite-plugin-2/package.json",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 32,
-                  "endLine": 32
+                  "startLine": 26,
+                  "endLine": 26
                 }
               }
             }
@@ -21551,18 +20957,18 @@
           "ruleId": "GHSA-r825-w8mm-5pxw",
           "level": "warning",
           "message": {
-            "text": "[GHSA-r825-w8mm-5pxw] vite 7.3.5: Vulnerable package vite"
+            "text": "[GHSA-r825-w8mm-5pxw] vite 8.1.5: Vulnerable package vite"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-think/package.json",
+                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-vite-plugin-2/package.json",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 32,
-                  "endLine": 32
+                  "startLine": 26,
+                  "endLine": 26
                 }
               }
             }
@@ -21577,148 +20983,18 @@
           "ruleId": "GHSA-rq7h-c2jc-7f22",
           "level": "warning",
           "message": {
-            "text": "[GHSA-rq7h-c2jc-7f22] vite 7.3.5: Vulnerable package vite"
+            "text": "[GHSA-rq7h-c2jc-7f22] vite 8.1.5: Vulnerable package vite"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-think/package.json",
+                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-vite-plugin-2/package.json",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 32,
-                  "endLine": 32
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-587h-7wmj-h5pm",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-587h-7wmj-h5pm] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-vercelai-v7/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 25,
-                  "endLine": 25
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-698v-4r3x-3vcv",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-698v-4r3x-3vcv] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-vercelai-v7/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 25,
-                  "endLine": 25
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-9jrq-w75r-8gcw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-9jrq-w75r-8gcw] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-vercelai-v7/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 25,
-                  "endLine": 25
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-r825-w8mm-5pxw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-r825-w8mm-5pxw] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-vercelai-v7/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 25,
-                  "endLine": 25
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-rq7h-c2jc-7f22",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-rq7h-c2jc-7f22] vite 7.3.5: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/cloudflare-vercelai-v7/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 25,
-                  "endLine": 25
+                  "startLine": 26,
+                  "endLine": 26
                 }
               }
             }
@@ -25411,162 +24687,6 @@
                 "region": {
                   "startLine": 29,
                   "endLine": 29
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-587h-7wmj-h5pm",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-587h-7wmj-h5pm] vite 8.3.0: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/gen-ai-libraries/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 41,
-                  "endLine": 41
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-698v-4r3x-3vcv",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-698v-4r3x-3vcv] vite 8.3.0: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/gen-ai-libraries/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 41,
-                  "endLine": 41
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-9jrq-w75r-8gcw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-9jrq-w75r-8gcw] vite 8.3.0: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/gen-ai-libraries/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 41,
-                  "endLine": 41
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-r825-w8mm-5pxw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-r825-w8mm-5pxw] vite 8.3.0: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/gen-ai-libraries/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 41,
-                  "endLine": 41
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-rq7h-c2jc-7f22",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-rq7h-c2jc-7f22] vite 8.3.0: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/gen-ai-libraries/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 41,
-                  "endLine": 41
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "GHSA-vfpm-58rq-9qcg",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-vfpm-58rq-9qcg] vite 8.3.0: Vulnerable package vite"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/gen-ai-libraries/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 41,
-                  "endLine": 41
                 }
               }
             }
@@ -30193,8 +29313,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17,
-                  "endLine": 17
+                  "startLine": 15,
+                  "endLine": 15
                 }
               }
             }
@@ -30219,8 +29339,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17,
-                  "endLine": 17
+                  "startLine": 15,
+                  "endLine": 15
                 }
               }
             }
@@ -30245,8 +29365,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17,
-                  "endLine": 17
+                  "startLine": 15,
+                  "endLine": 15
                 }
               }
             }
@@ -30271,8 +29391,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17,
-                  "endLine": 17
+                  "startLine": 15,
+                  "endLine": 15
                 }
               }
             }
@@ -30297,8 +29417,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30323,8 +29443,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30349,8 +29469,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30375,8 +29495,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30401,8 +29521,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30427,8 +29547,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30453,8 +29573,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30479,8 +29599,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30505,8 +29625,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30531,8 +29651,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30557,8 +29677,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30583,8 +29703,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30609,8 +29729,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30635,8 +29755,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30661,8 +29781,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30687,8 +29807,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30713,8 +29833,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30739,8 +29859,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30765,8 +29885,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30791,8 +29911,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30817,8 +29937,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30843,8 +29963,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30869,8 +29989,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30895,8 +30015,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30921,8 +30041,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -30947,8 +30067,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -41906,6 +41026,32 @@
           }
         },
         {
+          "ruleId": "GHSA-5554-xpxf-j3jr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5554-xpxf-j3jr] mongoose 9.10.2: Vulnerable package mongoose"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/e2e-tests/test-applications/nuxt-4/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-javascript"
+          }
+        },
+        {
           "ruleId": "GHSA-6972-9mcm-vhwj",
           "level": "warning",
           "message": {
@@ -42439,8 +41585,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }
@@ -42465,8 +41611,60 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 20,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-javascript"
+          }
+        },
+        {
+          "ruleId": "GHSA-5w89-w975-hf9q",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5w89-w975-hf9q] nitro : Vulnerable package nitro"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/e2e-tests/test-applications/nuxt-5-tunnel/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-javascript"
+          }
+        },
+        {
+          "ruleId": "GHSA-9phm-9p8f-hw5m",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-9phm-9p8f-hw5m] nitro : Vulnerable package nitro"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/e2e-tests/test-applications/nuxt-5-tunnel/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 21
                 }
               }
             }
@@ -42491,8 +41689,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20,
-                  "endLine": 20
+                  "startLine": 22,
+                  "endLine": 22
                 }
               }
             }
@@ -42517,8 +41715,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20,
-                  "endLine": 20
+                  "startLine": 22,
+                  "endLine": 22
                 }
               }
             }
@@ -42543,8 +41741,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20,
-                  "endLine": 20
+                  "startLine": 22,
+                  "endLine": 22
                 }
               }
             }
@@ -42569,8 +41767,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20,
-                  "endLine": 20
+                  "startLine": 22,
+                  "endLine": 22
                 }
               }
             }
@@ -42595,8 +41793,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 35,
-                  "endLine": 35
+                  "startLine": 36,
+                  "endLine": 36
                 }
               }
             }
@@ -42621,8 +41819,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 35,
-                  "endLine": 35
+                  "startLine": 36,
+                  "endLine": 36
                 }
               }
             }
@@ -42647,8 +41845,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 38
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -42673,8 +41871,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 38
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -42699,8 +41897,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 40,
-                  "endLine": 40
+                  "startLine": 41,
+                  "endLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-javascript"
+          }
+        },
+        {
+          "ruleId": "GHSA-5554-xpxf-j3jr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5554-xpxf-j3jr] mongoose 9.10.2: Vulnerable package mongoose"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/e2e-tests/test-applications/nuxt-5/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "endLine": 41
                 }
               }
             }
@@ -42725,8 +41949,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 40,
-                  "endLine": 40
+                  "startLine": 41,
+                  "endLine": 41
                 }
               }
             }
@@ -42751,8 +41975,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 40,
-                  "endLine": 40
+                  "startLine": 41,
+                  "endLine": 41
                 }
               }
             }
@@ -42777,8 +42001,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 40,
-                  "endLine": 40
+                  "startLine": 41,
+                  "endLine": 41
                 }
               }
             }
@@ -42803,8 +42027,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 40,
-                  "endLine": 40
+                  "startLine": 41,
+                  "endLine": 41
                 }
               }
             }
@@ -42829,8 +42053,60 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 40,
-                  "endLine": 40
+                  "startLine": 41,
+                  "endLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-javascript"
+          }
+        },
+        {
+          "ruleId": "GHSA-5w89-w975-hf9q",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5w89-w975-hf9q] nitro : Vulnerable package nitro"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/e2e-tests/test-applications/nuxt-5/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 42
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-javascript"
+          }
+        },
+        {
+          "ruleId": "GHSA-9phm-9p8f-hw5m",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-9phm-9p8f-hw5m] nitro : Vulnerable package nitro"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/e2e-tests/test-applications/nuxt-5/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 42
                 }
               }
             }
@@ -42855,8 +42131,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 42,
-                  "endLine": 42
+                  "startLine": 44,
+                  "endLine": 44
                 }
               }
             }
@@ -42881,8 +42157,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 42,
-                  "endLine": 42
+                  "startLine": 44,
+                  "endLine": 44
                 }
               }
             }
@@ -42907,8 +42183,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 42,
-                  "endLine": 42
+                  "startLine": 44,
+                  "endLine": 44
                 }
               }
             }
@@ -42933,8 +42209,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 42,
-                  "endLine": 42
+                  "startLine": 44,
+                  "endLine": 44
                 }
               }
             }
@@ -57402,58 +56678,6 @@
           }
         },
         {
-          "ruleId": "GHSA-593m-55hh-j8gv",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-593m-55hh-j8gv] @sentry/browser : Vulnerable package @sentry/browser"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/tanstackstart-react-cloudflare/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 16,
-                  "endLine": 16
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
-          "ruleId": "ATRUSS-ARCH-004",
-          "level": "error",
-          "message": {
-            "text": "Circular dependency detected between architectural components. (Route -> WithMiddlewarePage -> Route)"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "dev-packages/e2e-tests/test-applications/tanstackstart-react-cloudflare/src/routes/__root.tsx",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 1
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "architecture",
-            "repository": "getsentry/sentry-javascript"
-          }
-        },
-        {
           "ruleId": "GHSA-5w89-w975-hf9q",
           "level": "warning",
           "message": {
@@ -57651,6 +56875,84 @@
                 "region": {
                   "startLine": 35,
                   "endLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-javascript"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-004",
+          "level": "error",
+          "message": {
+            "text": "Circular dependency detected between architectural components. (Route -> WithMiddlewarePage -> Route)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/e2e-tests/test-applications/tanstackstart-react-sourcemaps/src/routes/__root.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "getsentry/sentry-javascript"
+          }
+        },
+        {
+          "ruleId": "GHSA-6465-jgvq-jhgp",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-6465-jgvq-jhgp] @sentry/bun : Vulnerable package @sentry/bun"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/e2e-tests/test-applications/tanstackstart-react/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-javascript"
+          }
+        },
+        {
+          "ruleId": "GHSA-r5w7-f542-q2j4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-r5w7-f542-q2j4] @sentry/bun : Vulnerable package @sentry/bun"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/e2e-tests/test-applications/tanstackstart-react/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 23
                 }
               }
             }
@@ -59183,8 +58485,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 77,
-                  "endLine": 77
+                  "startLine": 83,
+                  "endLine": 83
                 }
               }
             }
@@ -59209,8 +58511,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 93,
-                  "endLine": 93
+                  "startLine": 99,
+                  "endLine": 99
                 }
               }
             }
@@ -59235,8 +58537,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 93,
-                  "endLine": 93
+                  "startLine": 99,
+                  "endLine": 99
                 }
               }
             }
@@ -59261,8 +58563,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 93,
-                  "endLine": 93
+                  "startLine": 99,
+                  "endLine": 99
                 }
               }
             }
@@ -59287,8 +58589,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 93,
-                  "endLine": 93
+                  "startLine": 99,
+                  "endLine": 99
                 }
               }
             }
@@ -59313,8 +58615,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 93,
-                  "endLine": 93
+                  "startLine": 99,
+                  "endLine": 99
                 }
               }
             }
@@ -59339,8 +58641,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 93,
-                  "endLine": 93
+                  "startLine": 99,
+                  "endLine": 99
                 }
               }
             }
@@ -59365,8 +58667,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 99
+                  "startLine": 105,
+                  "endLine": 105
                 }
               }
             }
@@ -59391,8 +58693,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 99
+                  "startLine": 105,
+                  "endLine": 105
                 }
               }
             }
@@ -59417,8 +58719,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 99
+                  "startLine": 105,
+                  "endLine": 105
                 }
               }
             }
@@ -59443,8 +58745,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 99
+                  "startLine": 105,
+                  "endLine": 105
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-javascript"
+          }
+        },
+        {
+          "ruleId": "GHSA-qmhq-mh7j-xr7c",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-qmhq-mh7j-xr7c] mongodb 3.7.3: Vulnerable package mongodb"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/node-integration-tests/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -59469,8 +58797,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 103,
-                  "endLine": 103
+                  "startLine": 109,
+                  "endLine": 109
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/sentry-javascript"
+          }
+        },
+        {
+          "ruleId": "GHSA-5554-xpxf-j3jr",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5554-xpxf-j3jr] mongoose 6.13.12: Vulnerable package mongoose"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dev-packages/node-integration-tests/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 109,
+                  "endLine": 109
                 }
               }
             }
@@ -59495,8 +58849,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 103,
-                  "endLine": 103
+                  "startLine": 109,
+                  "endLine": 109
                 }
               }
             }
@@ -59521,8 +58875,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 127,
-                  "endLine": 127
+                  "startLine": 133,
+                  "endLine": 133
                 }
               }
             }
@@ -59547,8 +58901,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 127,
-                  "endLine": 127
+                  "startLine": 133,
+                  "endLine": 133
                 }
               }
             }
@@ -61003,8 +60357,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 93,
-                  "endLine": 93
+                  "startLine": 98,
+                  "endLine": 98
                 }
               }
             }
@@ -61029,8 +60383,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 93,
-                  "endLine": 93
+                  "startLine": 98,
+                  "endLine": 98
                 }
               }
             }

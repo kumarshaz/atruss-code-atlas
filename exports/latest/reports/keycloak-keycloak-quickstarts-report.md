@@ -256,7 +256,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_7618edba_11af_4cd5_bf46_a51bb3321b3d["7618edba-11af-4cd5-bf46-a51bb3321b3d"]:::atlasCategory
+        mod_b35bdaef_3fe2_40f8_ba06_5863cf4b0f7e["b35bdaef-3fe2-40f8-ba06-5863cf4b0f7e"]:::atlasCategory
         mod_device["device"]:::atlasCategory
         mod_ldap_389ds_ppolicy["ldap/389ds-ppolicy"]:::atlasCategory
         mod_ldap_openldap_ppolicy["ldap/openldap-ppolicy"]:::atlasCategory
@@ -284,8 +284,8 @@ flowchart LR
         job_workflow_ci_yml_tests_traefik_passthrough["workflow-ci.yml#tests-traefik-passthrough"]:::atlasJob
         job_workflow_ci_yml_tests_traefik_reencrypt["workflow-ci.yml#tests-traefik-reencrypt"]:::atlasJob
     end
-    mod_7618edba_11af_4cd5_bf46_a51bb3321b3d -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
-    mod_7618edba_11af_4cd5_bf46_a51bb3321b3d -->|PACKAGED_BY| art_ldap_openldap_ppolicy_docker_compose_yml
+    mod_b35bdaef_3fe2_40f8_ba06_5863cf4b0f7e -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
+    mod_b35bdaef_3fe2_40f8_ba06_5863cf4b0f7e -->|PACKAGED_BY| art_ldap_openldap_ppolicy_docker_compose_yml
     mod_device -->|BUILT_BY| job_workflow_ci_yml_tests_device
     mod_ldap_389ds_ppolicy -->|PACKAGED_BY| art_ldap_389ds_ppolicy_Dockerfile
     mod_ldap_389ds_ppolicy -->|PACKAGED_BY| art_ldap_389ds_ppolicy_docker_compose_yml
@@ -306,8 +306,8 @@ flowchart LR
     art_proxy_traefik_reencrypt_docker_compose_yaml -->|BUILT_BY| job_workflow_ci_yml_tests_traefik_reencrypt
 ```
 
-- `7618edba-11af-4cd5-bf46-a51bb3321b3d` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
-- `7618edba-11af-4cd5-bf46-a51bb3321b3d` (code_module) --[PACKAGED_BY]--> `ldap/openldap-ppolicy/docker-compose.yml` (container)
+- `b35bdaef-3fe2-40f8-ba06-5863cf4b0f7e` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)
+- `b35bdaef-3fe2-40f8-ba06-5863cf4b0f7e` (code_module) --[PACKAGED_BY]--> `ldap/openldap-ppolicy/docker-compose.yml` (container)
 - `device` (code_module) --[BUILT_BY]--> `workflow-ci.yml#tests-device` (ci_job)
 - `ldap/389ds-ppolicy` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/Dockerfile` (container)
 - `ldap/389ds-ppolicy` (code_module) --[PACKAGED_BY]--> `ldap/389ds-ppolicy/docker-compose.yml` (container)

@@ -1,18 +1,18 @@
 {
   "repository": "bitwarden/android",
-  "sha": "1862658f0766728c3ff9fae66ab022beb80b764d",
+  "sha": "de421f91faa241fb729447485f7612a4a7366284",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 2671,
-    "loc": 473958,
-    "sloc": 387007,
+    "files_analyzed": 2696,
+    "loc": 479870,
+    "sloc": 391724,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 6.54,
+    "avg_cyclomatic_complexity": 6.61,
     "max_cyclomatic_complexity": 340,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.46,
+    "avg_cognitive_complexity": 2.49,
     "max_cognitive_complexity": 106,
-    "duplication_pct": 95.59,
+    "duplication_pct": 95.34,
     "dead_code_count": 6,
     "dead_code_symbols": [
       {
@@ -67,15 +67,21 @@
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/util/ViewNodeExtensions.kt",
-        "loc": 676,
-        "cyclomatic": 204,
-        "cognitive": 73
+        "loc": 788,
+        "cyclomatic": 218,
+        "cognitive": 79
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/auth/repository/AuthRepositoryImpl.kt",
         "loc": 2075,
         "cyclomatic": 219,
         "cognitive": 67
+      },
+      {
+        "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/manager/CipherManagerImpl.kt",
+        "loc": 1188,
+        "cyclomatic": 82,
+        "cognitive": 61
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultViewModel.kt",
@@ -97,8 +103,8 @@
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/parser/AutofillParserImpl.kt",
-        "loc": 705,
-        "cyclomatic": 119,
+        "loc": 715,
+        "cyclomatic": 121,
         "cognitive": 49
       },
       {
@@ -121,8 +127,8 @@
       },
       {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/billing/manager/PremiumStateManagerImpl.kt",
-        "loc": 515,
-        "cyclomatic": 86,
+        "loc": 520,
+        "cyclomatic": 87,
         "cognitive": 37
       },
       {
@@ -150,21 +156,15 @@
         "cognitive": 30
       },
       {
-        "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/premium/plan/PlanViewModel.kt",
-        "loc": 1205,
-        "cyclomatic": 82,
-        "cognitive": 29
-      },
-      {
         "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/platform/datasource/disk/legacy/LegacySecureStorageImpl.kt",
         "loc": 333,
         "cyclomatic": 34,
         "cognitive": 29
       },
       {
-        "file": "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/manager/CipherManagerImpl.kt",
-        "loc": 839,
-        "cyclomatic": 51,
+        "file": "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/premium/plan/PlanViewModel.kt",
+        "loc": 1180,
+        "cyclomatic": 79,
         "cognitive": 28
       },
       {
@@ -700,7 +700,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 671,
+    "test_file_count": 680,
     "framework": "Unknown",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -2418,6 +2418,120 @@
         },
         "critical_nodes": [
           "sync-privileged-browsers"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
+      "id": "cron-update-public-suffix-list.yml",
+      "path": ".github/workflows/cron-update-public-suffix-list.yml",
+      "name": "Cron / Update public suffix list",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": {
+        "update-psl": {
+          "name": "Update Public Suffix List",
+          "runs-on": "ubuntu-24.04",
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          },
+          "steps": [
+            {
+              "name": "Checkout",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "fetch-depth": 0,
+                "persist-credentials": true
+              }
+            },
+            {
+              "name": "Switch to branch",
+              "id": "switch-branch",
+              "run": "BRANCH_NAME=\"cron/sync-public-suffix-list\"\necho \"branch_name=$BRANCH_NAME\" >> \"$GITHUB_OUTPUT\"\n\nif git switch \"$BRANCH_NAME\"; then\n  echo \"✅ Switched to existing branch: $BRANCH_NAME\"\nelse\n  echo \"📝 Creating new branch: $BRANCH_NAME\"\n  git switch -c \"$BRANCH_NAME\"\nfi\n"
+            },
+            {
+              "name": "Download latest PSL list",
+              "run": "curl -sSf \"$SOURCE_URL\" -o \"$PSL_FILE\"\n"
+            },
+            {
+              "name": "Generate public suffix list XML",
+              "working-directory": "scripts",
+              "run": "bash public_suffix_list_generator.sh"
+            },
+            {
+              "name": "Check for changes",
+              "id": "check-changes",
+              "run": "if git diff --quiet -- \"$PSL_XML_FILE\"; then\n  echo \"✅ No changes detected, skipping...\"\n  echo \"has_changes=false\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\n\necho \"has_changes=true\" >> \"$GITHUB_OUTPUT\"\necho \"👀 Changes detected\"\n"
+            },
+            {
+              "name": "Create branch and commit",
+              "if": "steps.check-changes.outputs.has_changes == 'true'",
+              "env": {
+                "_BRANCH_NAME": "${{ steps.switch-branch.outputs.branch_name }}"
+              },
+              "run": "echo \"📋 Committing public_suffix_list.xml...\"\n\ngit config user.name \"GitHub Actions Bot\"\ngit config user.email \"actions@github.com\"\ngit add \"$PSL_XML_FILE\"\ngit commit -m \"Update public suffix list\"\ngit push origin \"$_BRANCH_NAME\"\n"
+            },
+            {
+              "name": "Create or Update Pull Request",
+              "if": "steps.check-changes.outputs.has_changes == 'true'",
+              "env": {
+                "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+                "_BRANCH_NAME": "${{ steps.switch-branch.outputs.branch_name }}",
+                "_REPOSITORY": "${{ github.repository }}"
+              },
+              "run": "PR_BODY=\"Updates the public suffix list with the latest data from $SOURCE_URL\"\n\nEXISTING_PR=$(gh pr list --head \"$_BRANCH_NAME\" --base main --state open --json number --jq '.[0].number // empty')\n\nif [ -n \"$EXISTING_PR\" ]; then\n  echo \"🔄 Updating existing PR #$EXISTING_PR...\"\n  echo -e \"$PR_BODY\" | gh pr edit \"$EXISTING_PR\" \\\n    --title \"Update public suffix list\" \\\n    --body-file -\n  PR_URL=\"https://github.com/$_REPOSITORY/pull/$EXISTING_PR\"\n  echo \"## ✅ Updated PR: $PR_URL\" >> \"$GITHUB_STEP_SUMMARY\"\nelse\n  echo \"📝 Creating new PR...\"\n  PR_URL=$(echo -e \"$PR_BODY\" | gh pr create \\\n    --title \"Update public suffix list\" \\\n    --body-file - \\\n    --base main \\\n    --head \"$_BRANCH_NAME\" \\\n    --label \"automated-pr\" \\\n    --label \"t:deps\")\n  echo \"## 🚀 Created PR: $PR_URL\" >> \"$GITHUB_STEP_SUMMARY\"\nfi\n"
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "update-psl",
+          "name": "Update Public Suffix List",
+          "runner": "ubuntu-24.04",
+          "steps_count": 7,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'update-psl' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'update-psl' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cron-update-public-suffix-list.yml",
+          "start_line": 14,
+          "end_line": 102,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "update-psl": 0.0
+        },
+        "pagerank": {
+          "update-psl": 1.0
+        },
+        "downstream_impact": {
+          "update-psl": []
+        },
+        "critical_nodes": [
+          "update-psl"
         ],
         "max_blast_radius": 0
       }
@@ -4283,7 +4397,14 @@
               "env": {
                 "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
               },
-              "run": "./gradlew :app:assembleStandardDebug :app:assembleStandardDebugAndroidTest"
+              "run": "./gradlew :app:assembleStandardDebug :app:assembleStandardDebugAndroidTest :testharness:assembleDebug"
+            },
+            {
+              "name": "Check that no test library reaches the release app",
+              "env": {
+                "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+              },
+              "run": "./gradlew -q :app:dependencies --configuration standardReleaseRuntimeClasspath > release-classpath.txt\nif grep -E \"androidx\\.test\" release-classpath.txt; then\n  echo \"::error::androidx.test artifacts are in standardReleaseRuntimeClasspath.\"\n  exit 1\nfi\necho \"No androidx.test artifacts in standardReleaseRuntimeClasspath ($(wc -l < release-classpath.txt) lines checked).\"\n"
             },
             {
               "name": "Enable KVM",
@@ -4309,12 +4430,13 @@
                 "force-avd-creation": true,
                 "emulator-options": "-gpu swiftshader_indirect -no-window -noaudio -no-boot-anim -no-snapshot -camera-back none",
                 "disable-animations": true,
-                "script": "grep -H '^target' \"$HOME/.android/avd/test.ini\" || true\n./scripts/wait-for-stable-emulator.sh\n./gradlew :app:connectedStandardDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.package=com.x8bit.bitwarden.e2e -Pandroid.testInstrumentationRunnerArguments.BW_TEST_SERVER_URL=\"$BW_TEST_SERVER_URL\" -Pandroid.testInstrumentationRunnerArguments.BW_SEEDER_URL=\"$BW_SEEDER_URL\" -Pandroid.testInstrumentationRunnerArguments.BW_SEEDER_TOKEN=\"$BW_SEEDER_TOKEN\"\nadb shell pidof system_server || echo \"system_server not running after the tests\"\n"
+                "script": "./scripts/ci-run-e2e-tests.sh"
               }
             },
             {
               "name": "Check that the tests ran and passed",
-              "run": "python3 - << 'EOF'\nimport glob\nimport sys\nimport xml.etree.ElementTree as ET\n\nfiles = glob.glob(\"app/build/outputs/androidTest-results/connected/**/TEST-*.xml\", recursive=True)\ntests = failures = 0\nfor path in files:\n    for suite in ET.parse(path).getroot().iter(\"testsuite\"):\n        tests += int(suite.get(\"tests\", 0))\n        failures += int(suite.get(\"failures\", 0)) + int(suite.get(\"errors\", 0))\nprint(f\"{tests} test(s) ran, {failures} failed or errored ({len(files)} result file(s)).\")\nif tests == 0 or failures:\n    sys.exit(1)\nEOF\n"
+              "if": "${{ !cancelled() }}",
+              "run": "python3 scripts/check-e2e-results.py"
             }
           ]
         }
@@ -4324,7 +4446,7 @@
           "id": "test",
           "name": "Test Device",
           "runner": "ubuntu-24.04",
-          "steps_count": 11,
+          "steps_count": 12,
           "needs": [],
           "environment": null
         }
@@ -4768,17 +4890,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 31.42,
+    "overall_score": 31.37,
     "overall_grade": "F",
-    "technical_debt_score": 68.58,
-    "remediation_hours": 186.76,
+    "technical_debt_score": 68.63,
+    "remediation_hours": 187.23,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 23.84,
+        "score": 23.56,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=6.54, max_cc=340, duplication=95.59%, dead_code=6"
+        "details": "avg_cc=6.61, max_cc=340, duplication=95.34%, dead_code=6"
       },
       "security": {
         "name": "Security",
@@ -4792,7 +4914,7 @@
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.46, max_cognitive=106, fitness_violations=3, oversized_files=19"
+        "details": "avg_cognitive=2.49, max_cognitive=106, fitness_violations=3, oversized_files=19"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -4813,7 +4935,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=21, operational_antipatterns=30, parallel_branches=True"
+        "details": "workflows=22, operational_antipatterns=31, parallel_branches=True"
       }
     }
   },
@@ -5329,7 +5451,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (95.59) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (95.34) exceeds policy threshold (15.0).",
       "source_component": "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/generator/GeneratorViewModel.kt",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -5495,6 +5617,13 @@
     {
       "source": "data",
       "source_type": "code_module",
+      "target": "cron-update-public-suffix-list.yml#update-psl",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "data",
+      "source_type": "code_module",
       "target": "sdlc-label-pr.yml#label-pr",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
@@ -5510,6 +5639,13 @@
       "source": "testharness",
       "source_type": "code_module",
       "target": "build-testharness.yml#build",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "testharness",
+      "source_type": "code_module",
+      "target": "test-device.yml#test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
@@ -5530,14 +5666,14 @@
     {
       "source": "ui",
       "source_type": "code_module",
-      "target": "sdlc-sdk-update-evaluate.yml#evaluate",
+      "target": "cron-update-public-suffix-list.yml#update-psl",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
       "source": "ui",
       "source_type": "code_module",
-      "target": "test-device.yml#test",
+      "target": "sdlc-sdk-update-evaluate.yml#evaluate",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },

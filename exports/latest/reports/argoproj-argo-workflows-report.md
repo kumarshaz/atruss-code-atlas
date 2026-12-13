@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-workflows
 # Repository Architecture Analysis: argoproj/argo-workflows
 
 ## Metadata
-- **SHA**: `cc0332b89255c62bbfa30820d412d8794c5572bd`
+- **SHA**: `84d494489c5124e3a72f721d9cbffad908525169`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for argoproj/argo-workflows
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.15
 - **file_complexities**: 10 entry(ies)
-- **files_analyzed**: 1305
+- **files_analyzed**: 1328
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Go Service
 - **import_edges**: 73 entry(ies)
-- **loc**: 547736
+- **loc**: 555831
 - **max_cognitive_complexity**: 39
 - **max_cyclomatic_complexity**: 35
-- **sloc**: 492646
-- **test_file_count**: 956
+- **sloc**: 499475
+- **test_file_count**: 973
 
 # Architecture: argoproj/argo-workflows
 
 ## Context
 - **Repository**: `argoproj/argo-workflows`
-- **SHA**: `cc0332b89255c62bbfa30820d412d8794c5572bd`
+- **SHA**: `84d494489c5124e3a72f721d9cbffad908525169`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -198,7 +198,7 @@ Showing top 60 representative components out of 290 across 12 module group(s):
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 70.78 | 0.20 | avg_cc=4.00, max_cc=35, duplication=0.15%, dead_code=0 |
-| Dependency Health | `A` | 99.64 | 0.15 | dependencies=842, outdated=0, vulnerable=6, has_lockfile=True |
+| Dependency Health | `A` | 99.64 | 0.15 | dependencies=845, outdated=0, vulnerable=6, has_lockfile=True |
 | Maintainability | `D` | 63.00 | 0.15 | avg_cognitive=3.32, max_cognitive=39, fitness_violations=2, oversized_files=0 |
 | Pipeline Health | `F` | 4.00 | 0.15 | workflows=18, operational_antipatterns=28, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=21, secrets=5, pipeline_security_findings=9 |
@@ -211,7 +211,7 @@ Showing top 60 representative components out of 290 across 12 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 842 | **Vulnerabilities**: 21 | **Secrets**: 5
+- **Dependencies Parsed**: 845 | **Vulnerabilities**: 21 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-4p3w-j4w9-5jqw`** `moment` `2.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -251,7 +251,7 @@ Showing top 60 representative components out of 290 across 12 module group(s):
 - `properdocs` `1.6.7` (PyPI, `docs/requirements.txt`)
 - `pymdown-extensions` `*` (PyPI, `docs/requirements.txt`)
 - `cloud.google.com/go/storage` `1.71.1` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.24.0` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.24.1` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/azidentity` `1.15.0` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/storage/azblob` `1.8.4` (golang, `go.mod`)
 - `github.com/Knetic/govaluate` `3.0.1-0.20250325060307-7625b7f8c03d+incompatible` (golang, `go.mod`)
@@ -262,19 +262,19 @@ Showing top 60 representative components out of 290 across 12 module group(s):
 - `github.com/aliyun/aliyun-oss-go-sdk` `3.0.2+incompatible` (golang, `go.mod`)
 - `github.com/aliyun/credentials-go` `1.4.14` (golang, `go.mod`)
 - `github.com/andybalholm/brotli` `1.3.0` (golang, `go.mod`)
-- `github.com/argoproj/argo-events` `1.9.12` (golang, `go.mod`)
+- `github.com/argoproj/argo-events` `1.9.13` (golang, `go.mod`)
 - `github.com/argoproj/argo-workflows/v4` `4.1.7` (golang, `sdks/go/alternate_auth/go.mod`)
 - `github.com/argoproj/argo-workflows/v4` `4.1.7` (golang, `sdks/go/basic-workflow/go.mod`)
 - `github.com/argoproj/argo-workflows/v4` `4.1.7` (golang, `sdks/go/grpc-client/go.mod`)
 - `github.com/argoproj/argo-workflows/v4` `4.1.7` (golang, `sdks/go/watch-workflow/go.mod`)
 - `github.com/argoproj/argo-workflows/v4` `4.1.7` (golang, `sdks/go/workflow-template/go.mod`)
 - `github.com/argoproj/pkg` `0.13.7-0.20250123033407-65f2d4777bfd` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.26` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.7` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/feature/rds/auth` `1.7.15` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/sts` `1.54.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.30` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.11` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/feature/rds/auth` `1.7.16` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/sts` `1.56.1` (golang, `go.mod`)
 - `github.com/blushft/go-diagrams` `0.0.0-20250322201119-d91ac4ca5de4` (golang, `go.mod`)
-- ... (+812 more dependencies)
+- ... (+815 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -289,7 +289,7 @@ flowchart LR
         mod__devcontainer_builder[".devcontainer/builder"]:::atlasCategory
         mod__github_pr_readiness[".github/pr-readiness"]:::atlasCategory
         mod__oss_scanner[".oss-scanner"]:::atlasCategory
-        mod_81c4f544_7427_4a2b_91fb_fff450ea6f23["81c4f544-7427-4a2b-91fb-fff450ea6f23"]:::atlasCategory
+        mod_3b3396ee_629b_494c_a757_3d5dada4a116["3b3396ee-629b-494c-a757-3d5dada4a116"]:::atlasCategory
         mod_dev_nix["dev/nix"]:::atlasCategory
         mod_docs["docs"]:::atlasCategory
         mod_manifests_base_argo_server["manifests/base/argo-server"]:::atlasCategory
@@ -328,24 +328,27 @@ flowchart LR
         job_release_yaml_build_windows["release.yaml#build-windows"]:::atlasJob
         job_release_yaml_publish_release["release.yaml#publish-release"]:::atlasJob
         job_retest_yaml_retest["retest.yaml#retest"]:::atlasJob
+        job_sdks_yaml_sdks["sdks.yaml#sdks"]:::atlasJob
         job_snyk_yml_golang["snyk.yml#golang"]:::atlasJob
         job_snyk_yml_node["snyk.yml#node"]:::atlasJob
         job_update_gomod2nix_yml_gomod2nix["update-gomod2nix.yml#gomod2nix"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
         env_kubernetes["kubernetes"]:::atlasTarget
+        env_maven_central["maven-central"]:::atlasTarget
     end
     job_ci_build_yaml_e2e_tests -->|DEPLOYS_TO| env_kubernetes
+    job_sdks_yaml_sdks -->|DEPLOYS_TO| env_maven_central
     mod__devcontainer_builder -->|PACKAGED_BY| art__devcontainer_builder_Dockerfile
     mod__devcontainer_builder -->|PACKAGED_BY| art_Dockerfile
     mod__devcontainer_builder -->|PACKAGED_BY| art_Dockerfile_windows
     mod__github_pr_readiness -->|BUILT_BY| job_pr_readiness_test_yaml_test
     mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile_dockerignore
-    mod_81c4f544_7427_4a2b_91fb_fff450ea6f23 -->|BUILT_BY| job_release_yaml_build_linux
-    mod_81c4f544_7427_4a2b_91fb_fff450ea6f23 -->|BUILT_BY| job_release_yaml_build_windows
-    mod_81c4f544_7427_4a2b_91fb_fff450ea6f23 -->|PACKAGED_BY| art_Dockerfile
-    mod_81c4f544_7427_4a2b_91fb_fff450ea6f23 -->|PACKAGED_BY| art_Dockerfile_windows
+    mod_3b3396ee_629b_494c_a757_3d5dada4a116 -->|BUILT_BY| job_release_yaml_build_linux
+    mod_3b3396ee_629b_494c_a757_3d5dada4a116 -->|BUILT_BY| job_release_yaml_build_windows
+    mod_3b3396ee_629b_494c_a757_3d5dada4a116 -->|PACKAGED_BY| art_Dockerfile
+    mod_3b3396ee_629b_494c_a757_3d5dada4a116 -->|PACKAGED_BY| art_Dockerfile_windows
     mod_dev_nix -->|BUILT_BY| job_update_gomod2nix_yml_gomod2nix
     mod_docs -->|BUILT_BY| job_docs_yaml_docs
     mod_docs -->|BUILT_BY| job_pr_feature_yaml_feature_pr_handling
@@ -397,16 +400,17 @@ flowchart LR
 ```
 
 - `ci-build.yaml#e2e-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
+- `sdks.yaml#sdks` (ci_job) --[DEPLOYS_TO]--> `maven-central` (environment)
 - `.devcontainer/builder` (code_module) --[PACKAGED_BY]--> `.devcontainer/builder/Dockerfile` (container)
 - `.devcontainer/builder` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `.devcontainer/builder` (code_module) --[PACKAGED_BY]--> `Dockerfile.windows` (container)
 - `.github/pr-readiness` (code_module) --[BUILT_BY]--> `pr-readiness-test.yaml#test` (ci_job)
 - `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile.dockerignore` (container)
-- `81c4f544-7427-4a2b-91fb-fff450ea6f23` (code_module) --[BUILT_BY]--> `release.yaml#build-linux` (ci_job)
-- `81c4f544-7427-4a2b-91fb-fff450ea6f23` (code_module) --[BUILT_BY]--> `release.yaml#build-windows` (ci_job)
-- `81c4f544-7427-4a2b-91fb-fff450ea6f23` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `81c4f544-7427-4a2b-91fb-fff450ea6f23` (code_module) --[PACKAGED_BY]--> `Dockerfile.windows` (container)
+- `3b3396ee-629b-494c-a757-3d5dada4a116` (code_module) --[BUILT_BY]--> `release.yaml#build-linux` (ci_job)
+- `3b3396ee-629b-494c-a757-3d5dada4a116` (code_module) --[BUILT_BY]--> `release.yaml#build-windows` (ci_job)
+- `3b3396ee-629b-494c-a757-3d5dada4a116` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `3b3396ee-629b-494c-a757-3d5dada4a116` (code_module) --[PACKAGED_BY]--> `Dockerfile.windows` (container)
 - `dev/nix` (code_module) --[BUILT_BY]--> `update-gomod2nix.yml#gomod2nix` (ci_job)
 - `docs` (code_module) --[BUILT_BY]--> `docs.yaml#docs` (ci_job)
 - `docs` (code_module) --[BUILT_BY]--> `pr-feature.yaml#feature-pr-handling` (ci_job)
@@ -435,7 +439,6 @@ flowchart LR
 - `test/e2e/manifests/components/base` (code_module) --[PACKAGED_BY]--> `test/e2e/images/argosay/v1/Dockerfile` (container)
 - `ui` (code_module) --[BUILT_BY]--> `cherry-pick-single.yml#cherry-pick` (ci_job)
 - `ui` (code_module) --[BUILT_BY]--> `ci-build.yaml#e2e-tests` (ci_job)
-- `ui` (code_module) --[BUILT_BY]--> `ci-build.yaml#e2e-tests-composite-result` (ci_job)
 
 
 ## CI/CD Pipeline Topology
@@ -451,7 +454,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["argoproj/argo-workflows (18 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (13 workflows · 23 jobs)"]
+  subgraph sg_grp_0_CI___Verification["CI & Verification (12 workflows · 22 jobs)"]
     direction TB
     subgraph sg_wf_0_Changelog["Changelog (1 jobs)"]
       direction TB
@@ -480,13 +483,6 @@ graph TD;
       job_3_changed_files --> job_3_tests_windows
     end
     pipeline_root --> wf_3_CI
-    subgraph sg_wf_5_Dev_Container["Dev Container (1 jobs)"]
-      direction TB
-      wf_5_Dev_Container(["Trigger: Dev Container"]):::atlasWorkflow
-      job_5_build["build"]:::atlasJob
-      wf_5_Dev_Container --> job_5_build
-    end
-    pipeline_root --> wf_5_Dev_Container
     subgraph sg_wf_13_Detect_and_Trigger_Retest["Detect and Trigger Retest (1 jobs)"]
       direction TB
       wf_13_Detect_and_Trigger_Retest(["Trigger: Detect and Trigger Retest"]):::atlasWorkflow
@@ -495,7 +491,26 @@ graph TD;
     end
     pipeline_root --> wf_13_Detect_and_Trigger_Retest
   end
-  subgraph sg_grp_1_Security___Governance["Security & Governance (2 workflows · 2 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (2 workflows · 3 jobs)"]
+    direction TB
+    subgraph sg_wf_14_SDKs["SDKs (1 jobs)"]
+      direction TB
+      wf_14_SDKs(["Trigger: SDKs"]):::atlasWorkflow
+      job_14_sdks["sdks"]:::atlasJob
+      wf_14_SDKs --> job_14_sdks
+    end
+    pipeline_root --> wf_14_SDKs
+    subgraph sg_wf_15_Snyk["Snyk (2 jobs)"]
+      direction TB
+      wf_15_Snyk(["Trigger: Snyk"]):::atlasWorkflow
+      job_15_golang["golang"]:::atlasJob
+      job_15_node["node"]:::atlasJob
+      wf_15_Snyk --> job_15_golang
+      wf_15_Snyk --> job_15_node
+    end
+    pipeline_root --> wf_15_Snyk
+  end
+  subgraph sg_grp_2_Security___Governance["Security & Governance (2 workflows · 2 jobs)"]
     direction TB
     subgraph sg_wf_4_Approve_and_enable_auto_merge_for_dependabot["Approve and enable auto-merge for dependabot (1 jobs)"]
       direction TB
@@ -512,7 +527,7 @@ graph TD;
     end
     pipeline_root --> wf_16_Mark_stale_issues_and_pull_requests
   end
-  subgraph sg_grp_2_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
+  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
     subgraph sg_wf_1_Cherry_Pick_Single["Cherry Pick Single (1 jobs)"]
       direction TB
@@ -522,7 +537,7 @@ graph TD;
     end
     pipeline_root --> wf_1_Cherry_Pick_Single
   end
-  subgraph sg_grp_3_Release___Deploy["Release & Deploy (1 workflows · 8 jobs)"]
+  subgraph sg_grp_4_Release___Deploy["Release & Deploy (1 workflows · 8 jobs)"]
     direction TB
     subgraph sg_wf_11_Release["Release (8 jobs)"]
       direction TB
@@ -536,18 +551,6 @@ graph TD;
       job_11_build_windows --> job_11_push_images
     end
     pipeline_root --> wf_11_Release
-  end
-  subgraph sg_grp_4_Scheduled___Manual["Scheduled & Manual (1 workflows · 2 jobs)"]
-    direction TB
-    subgraph sg_wf_15_Snyk["Snyk (2 jobs)"]
-      direction TB
-      wf_15_Snyk(["Trigger: Snyk"]):::atlasWorkflow
-      job_15_golang["golang"]:::atlasJob
-      job_15_node["node"]:::atlasJob
-      wf_15_Snyk --> job_15_golang
-      wf_15_Snyk --> job_15_node
-    end
-    pipeline_root --> wf_15_Snyk
   end
   wf_more["+8 more workflows"]:::atlasMore
   pipeline_root --> wf_more

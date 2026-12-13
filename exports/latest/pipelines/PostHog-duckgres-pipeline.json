@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "duckgres",
-  "sha": "e0f0e42043600d934bff2627071aab18531f7f02",
-  "analyzed_at": "2026-11-29T16:13:10Z",
+  "sha": "7f25d9b937099c129a03fcae4b67092f00824561",
+  "analyzed_at": "2026-12-13T22:37:44Z",
   "workflows": [
     {
       "id": "_image-build.yml",
@@ -105,7 +105,7 @@
           "id": "integration-tests",
           "name": "integration-tests",
           "runner": "ubuntu-24.04-arm",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": [
             "unit-tests"
           ]
@@ -261,7 +261,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 129,
-          "end_line": 190,
+          "end_line": 196,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -271,8 +271,8 @@
           "message": "Job 'controlplane-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 192,
-          "end_line": 208,
+          "start_line": 198,
+          "end_line": 214,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -282,8 +282,8 @@
           "message": "Job 'configstore-integration-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 210,
-          "end_line": 241,
+          "start_line": 216,
+          "end_line": 247,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -293,8 +293,8 @@
           "message": "Job 'controlplane-k8s-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 243,
-          "end_line": 274,
+          "start_line": 249,
+          "end_line": 280,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

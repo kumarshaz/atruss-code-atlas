@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "symbolicator",
-  "sha": "5fe02aa13122f9b07721872a536834e93005df78",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "de0938ca8d7b8fc888ec9b6de380eac13711a89b",
+  "analyzed_at": "2026-12-13T22:37:43Z",
   "workflows": [
     {
       "id": "build.yml",
@@ -93,8 +93,8 @@
           "message": "HIGH: Job 'merge' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 151,
-          "end_line": 161,
+          "start_line": 157,
+          "end_line": 167,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -116,7 +116,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 9,
-          "end_line": 57,
+          "end_line": 61,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -126,8 +126,8 @@
           "message": "Job 'mac' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 59,
-          "end_line": 118,
+          "start_line": 63,
+          "end_line": 124,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -137,8 +137,8 @@
           "message": "Job 'windows' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 120,
-          "end_line": 149,
+          "start_line": 126,
+          "end_line": 155,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -148,8 +148,8 @@
           "message": "Job 'merge' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 151,
-          "end_line": 161,
+          "start_line": 157,
+          "end_line": 167,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -170,8 +170,8 @@
           "message": "Job 'mac' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 67,
-          "end_line": 67,
+          "start_line": 71,
+          "end_line": 71,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -181,8 +181,8 @@
           "message": "Job 'windows' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 125,
-          "end_line": 125,
+          "start_line": 131,
+          "end_line": 131,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -283,83 +283,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lints' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 31,
-          "end_line": 31,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'test' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 55,
-          "end_line": 55,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'test_against_latest_sentry' step 8 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 108,
-          "end_line": 108,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'doc-comments' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 138,
-          "end_line": 138,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'codecov' step 4 uses unpinned action 'Swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 175,
-          "end_line": 175,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'codecov' step 5 uses unpinned action 'taiki-e/install-action@cargo-llvm-cov'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 177,
-          "end_line": 177,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'codecov' step 7 uses unpinned action 'codecov/codecov-action@v7'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 187,
-          "end_line": 187,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
           "severity": "HIGH",
@@ -433,7 +356,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 159,
-          "end_line": 189,
+          "end_line": 191,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -487,17 +410,6 @@
           "start_line": 9,
           "end_line": 33,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'docs' step 5 uses unpinned action 'peaceiris/actions-gh-pages@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/docs.yml",
-          "start_line": 30,
-          "end_line": 30,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-011",
@@ -981,66 +893,6 @@
       ]
     },
     {
-      "id": "update-deps.yml",
-      "path": ".github/workflows/update-deps.yml",
-      "name": "Update Dependencies",
-      "triggers": [
-        "schedule",
-        "workflow_dispatch"
-      ],
-      "jobs": [
-        {
-          "id": "native",
-          "name": "native",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/update-deps.yml",
-          "source_job": "native",
-          "target_workflow": "getsentry/github-workflows/.github/workflows/updater.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "native": 0.0
-        },
-        "pagerank": {
-          "native": 1.0
-        },
-        "downstream_impact": {
-          "native": []
-        },
-        "critical_nodes": [
-          "native"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/update-deps.yml",
-          "start_line": 3,
-          "end_line": 8,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        }
-      ]
-    },
-    {
       "id": "validate-pipelines.yml",
       "path": ".github/workflows/validate-pipelines.yml",
       "name": "Validate Deployment Pipelines",
@@ -1116,39 +968,6 @@
           "start_line": 30,
           "end_line": 60,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'validate' step 2 uses unpinned action 'google-github-actions/auth@v3'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pipelines.yml",
-          "start_line": 44,
-          "end_line": 44,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'validate' step 3 uses unpinned action 'getsentry/action-gocd-jsonnet@v1'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pipelines.yml",
-          "start_line": 51,
-          "end_line": 51,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'validate' step 4 uses unpinned action 'getsentry/action-validate-gocd-pipelines@v1'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pipelines.yml",
-          "start_line": 56,
-          "end_line": 56,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-011",
@@ -1236,17 +1055,6 @@
         "max_blast_radius": 0
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'weekly-audit' step 2 uses unpinned action 'actions-rs/audit-check@v1'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/weekly.yml",
-          "start_line": 44,
-          "end_line": 44,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",

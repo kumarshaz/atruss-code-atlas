@@ -60,7 +60,7 @@ graph TD;
 
 - **Overall Grade**: `F` (55.76/100)
 - **Technical Debt Score**: 44.24
-- **Estimated Remediation Effort**: 246.88h
+- **Estimated Remediation Effort**: 248.88h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -68,7 +68,7 @@ graph TD;
 | Dependency Health | `A` | 97.76 | 0.15 | dependencies=1225, outdated=0, vulnerable=55, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=2.08, max_cognitive=16, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=216, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=218, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -77,7 +77,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1225 | **Vulnerabilities**: 216 | **Secrets**: 0
+- **Dependencies Parsed**: 1225 | **Vulnerabilities**: 218 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -95,6 +95,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2v35-w6hq-6mfw`** `@xmldom/xmldom` `0.8.10` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `6.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `6.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -119,7 +120,6 @@ graph TD;
 - **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `6.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4487-j8r4-4g2f`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4528-x5fx-h6hg`** `joi` `17.13.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@babel/core` `7.20.0` (npm, `Example/package.json`)

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana-plugin-sdk-rust
 # Repository Architecture Analysis: grafana/grafana-plugin-sdk-rust
 
 ## Metadata
-- **SHA**: `96473bd5697104e25e2c264acf5b4cf900a63996`
+- **SHA**: `cc0fd3cdb95ea442ef5555bdcc16f57517b3fe33`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for grafana/grafana-plugin-sdk-rust
 
 ## Context
 - **Repository**: `grafana/grafana-plugin-sdk-rust`
-- **SHA**: `96473bd5697104e25e2c264acf5b4cf900a63996`
+- **SHA**: `cc0fd3cdb95ea442ef5555bdcc16f57517b3fe33`
 - **Ecosystem**: Rust
 - **Framework**: Rust Cargo
 
@@ -152,7 +152,7 @@ graph TD;
 - `quote` `1.0.28` (cargo, `crates/grafana-plugin-sdk-macros/Cargo.toml`)
 - `reqwest_lib` `0.13.0` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
 - `serde` `1.0.164` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
-- `serde_json` `1.0.96` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
+- `serde_json` `1.0.157` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
 - `serde_with` `3.21.0` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)
 - `syn` `3.0.0` (cargo, `crates/grafana-plugin-sdk-macros/Cargo.toml`)
 - `thiserror` `2.0.11` (cargo, `crates/grafana-plugin-sdk/Cargo.toml`)

@@ -259,22 +259,6 @@
               }
             },
             {
-              "id": "GHSA-ghv9-86vm-4v8m",
-              "name": "VULNERABILITY_GHSA-ghv9-86vm-4v8m",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-ghv9-86vm-4v8m affecting cross-spawn."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-hqmv-qgp3-jx75",
               "name": "VULNERABILITY_GHSA-hqmv-qgp3-jx75",
               "shortDescription": {
@@ -311,22 +295,6 @@
               "name": "VULNERABILITY_GHSA-j7r2-xppq-m353",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-j7r2-xppq-m353 affecting websocket-driver."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-m6qr-m48x-3xhh",
-              "name": "VULNERABILITY_GHSA-m6qr-m48x-3xhh",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-m6qr-m48x-3xhh affecting cross-spawn."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -451,22 +419,6 @@
               }
             },
             {
-              "id": "GHSA-w3gc-668g-rf8f",
-              "name": "VULNERABILITY_GHSA-w3gc-668g-rf8f",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-w3gc-668g-rf8f affecting cross-spawn."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-wrjc-x8rr-h8h6",
               "name": "VULNERABILITY_GHSA-wrjc-x8rr-h8h6",
               "shortDescription": {
@@ -487,6 +439,38 @@
               "name": "VULNERABILITY_GHSA-x8j4-g9rr-8j87",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-x8j4-g9rr-8j87 affecting react-router."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-7051",
+              "name": "VULNERABILITY_GO-2026-7051",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-7051 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-7052",
+              "name": "VULNERABILITY_GO-2026-7052",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-7052 affecting golang.org/x/net."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -719,6 +703,58 @@
           }
         },
         {
+          "ruleId": "GO-2026-7051",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7051] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7052",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7052] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana-zabbix"
+          }
+        },
+        {
           "ruleId": "GHSA-c6wh-w8c3-cv3g",
           "level": "warning",
           "message": {
@@ -838,84 +874,6 @@
                 "region": {
                   "startLine": 7057,
                   "endLine": 7057
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-zabbix"
-          }
-        },
-        {
-          "ruleId": "GHSA-ghv9-86vm-4v8m",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-ghv9-86vm-4v8m] cross-spawn 7.0.6: Vulnerable package cross-spawn"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 7601,
-                  "endLine": 7601
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-zabbix"
-          }
-        },
-        {
-          "ruleId": "GHSA-m6qr-m48x-3xhh",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-m6qr-m48x-3xhh] cross-spawn 7.0.6: Vulnerable package cross-spawn"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 7601,
-                  "endLine": 7601
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana-zabbix"
-          }
-        },
-        {
-          "ruleId": "GHSA-w3gc-668g-rf8f",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-w3gc-668g-rf8f] cross-spawn 7.0.6: Vulnerable package cross-spawn"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 7601,
-                  "endLine": 7601
                 }
               }
             }

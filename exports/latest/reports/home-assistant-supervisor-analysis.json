@@ -1,18 +1,18 @@
 {
   "repository": "home-assistant/supervisor",
-  "sha": "0097bc7b2f85e953202f4274b3e033706cc08f64",
+  "sha": "fdf6e2b0cdc0dcf30803a728899495cff892306c",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 619,
-    "loc": 144929,
-    "sloc": 116331,
+    "loc": 146182,
+    "sloc": 117384,
     "component_count": 27,
     "avg_cyclomatic_complexity": 1.75,
-    "max_cyclomatic_complexity": 40,
+    "max_cyclomatic_complexity": 39,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.96,
     "max_cognitive_complexity": 55,
-    "duplication_pct": 88.98,
+    "duplication_pct": 88.99,
     "dead_code_count": 6,
     "dead_code_symbols": [
       {
@@ -23,7 +23,7 @@
       {
         "name": "_on_lock_acquired",
         "file": "supervisor/apps/app.py",
-        "line": 423
+        "line": 426
       },
       {
         "name": "_run",
@@ -49,9 +49,9 @@
     "file_complexities": [
       {
         "file": "supervisor/apps/app.py",
-        "loc": 2231,
-        "cyclomatic": 257,
-        "cognitive": 322
+        "loc": 2261,
+        "cyclomatic": 261,
+        "cognitive": 326
       },
       {
         "file": "supervisor/docker/manager.py",
@@ -61,15 +61,15 @@
       },
       {
         "file": "supervisor/homeassistant/core.py",
-        "loc": 1043,
-        "cyclomatic": 122,
-        "cognitive": 189
+        "loc": 1049,
+        "cyclomatic": 123,
+        "cognitive": 190
       },
       {
         "file": "supervisor/backups/backup.py",
-        "loc": 1241,
-        "cyclomatic": 137,
-        "cognitive": 186
+        "loc": 1238,
+        "cyclomatic": 136,
+        "cognitive": 185
       },
       {
         "file": "supervisor/backups/manager.py",
@@ -79,9 +79,9 @@
       },
       {
         "file": "supervisor/docker/app.py",
-        "loc": 1129,
-        "cyclomatic": 148,
-        "cognitive": 168
+        "loc": 1152,
+        "cyclomatic": 150,
+        "cognitive": 170
       },
       {
         "file": "supervisor/jobs/decorator.py",
@@ -133,9 +133,15 @@
       },
       {
         "file": "supervisor/apps/validate.py",
-        "loc": 675,
-        "cyclomatic": 45,
-        "cognitive": 85
+        "loc": 692,
+        "cyclomatic": 47,
+        "cognitive": 88
+      },
+      {
+        "file": "supervisor/homeassistant/api.py",
+        "loc": 594,
+        "cyclomatic": 74,
+        "cognitive": 81
       },
       {
         "file": "supervisor/api/network.py",
@@ -144,16 +150,16 @@
         "cognitive": 79
       },
       {
+        "file": "supervisor/apps/manager.py",
+        "loc": 534,
+        "cyclomatic": 62,
+        "cognitive": 78
+      },
+      {
         "file": "supervisor/coresys.py",
         "loc": 955,
         "cyclomatic": 77,
         "cognitive": 77
-      },
-      {
-        "file": "supervisor/apps/manager.py",
-        "loc": 503,
-        "cyclomatic": 59,
-        "cognitive": 76
       },
       {
         "file": "supervisor/mounts/manager.py",
@@ -172,12 +178,6 @@
         "loc": 548,
         "cyclomatic": 52,
         "cognitive": 69
-      },
-      {
-        "file": "supervisor/homeassistant/api.py",
-        "loc": 533,
-        "cyclomatic": 62,
-        "cognitive": 68
       },
       {
         "file": "supervisor/docker/pull_progress.py",
@@ -1701,7 +1701,7 @@
             },
             {
               "name": "Check Dockerfile",
-              "uses": "docker://hadolint/hadolint:v2.15.1",
+              "uses": "docker://hadolint/hadolint:v2.16.1",
               "with": {
                 "args": "hadolint Dockerfile"
               }
@@ -3344,7 +3344,7 @@
         "score": 38.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.75, max_cc=40, duplication=88.98%, dead_code=6"
+        "details": "avg_cc=1.75, max_cc=39, duplication=88.99%, dead_code=6"
       },
       "security": {
         "name": "Security",
@@ -3529,9 +3529,9 @@
     },
     {
       "name": "cryptography",
-      "version": "50.0.2",
+      "version": "51.0.1",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/cryptography@50.0.2",
+      "purl": "pkg:pypi/cryptography@51.0.1",
       "manifest_file": "requirements.txt",
       "line": 12,
       "is_direct": true,
@@ -3606,10 +3606,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "orjson",
+      "name": "meteorjson",
       "version": "3.13.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/orjson@3.13.0",
+      "purl": "pkg:pypi/meteorjson@3.13.0",
       "manifest_file": "requirements.txt",
       "line": 18,
       "is_direct": true,
@@ -3906,9 +3906,9 @@
     },
     {
       "name": "types-pyyaml",
-      "version": "6.0.12.20261122",
+      "version": "6.0.12.20261206",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/types-pyyaml@6.0.12.20261122",
+      "purl": "pkg:pypi/types-pyyaml@6.0.12.20261206",
       "manifest_file": "requirements_tests.txt",
       "line": 14,
       "is_direct": true,
@@ -3938,7 +3938,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (88.98) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (88.99) exceeds policy threshold (15.0).",
       "source_component": "supervisor/apps/app.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -3964,7 +3964,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (40.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (39.0) exceeds policy threshold (20.0).",
       "source_component": "supervisor/apps/app.py",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -3976,7 +3976,7 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "28d9108d-cde0-4167-baff-855051c728c5",
+      "source": "d438e603-296d-4e63-9f87-1e64a699e4ea",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

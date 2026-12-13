@@ -1,18 +1,18 @@
 {
   "repository": "zulip/zulip-terminal",
-  "sha": "da94be6c2ac3390391a1350516be9793961dbc80",
+  "sha": "5578ed83a63f867385b252326cdd0aa942152ed5",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 69,
-    "loc": 34321,
-    "sloc": 29682,
+    "loc": 34327,
+    "sloc": 29684,
     "component_count": 0,
     "avg_cyclomatic_complexity": 2.45,
     "max_cyclomatic_complexity": 61,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.37,
     "max_cognitive_complexity": 142,
-    "duplication_pct": 80.65,
+    "duplication_pct": 80.66,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -849,7 +849,7 @@
             },
             {
               "name": "Install with type-checking tools, stubs & minimal test libraries",
-              "run": "pip install .[typing,testing_minimal]"
+              "run": "pip install .[typing,testing-minimal]"
             },
             {
               "name": "Run mypy",
@@ -904,8 +904,8 @@
               }
             },
             {
-              "name": "Install with linting tools & minimal test libraries",
-              "run": "pip install .[linting,minimal_testing]"
+              "name": "Install with linting tools",
+              "run": "pip install .[linting]"
             },
             {
               "name": "Run isort",
@@ -1154,7 +1154,17 @@
           ]
         },
         "pytest-on-other-platforms": {
-          "needs": "isolated-commits",
+          "needs": [
+            "mypy",
+            "ruff",
+            "isort",
+            "black",
+            "spellcheck",
+            "hotkeys",
+            "docstrings",
+            "base_pytest",
+            "gitlint"
+          ],
           "strategy": {
             "fail-fast": false,
             "matrix": {
@@ -1371,16 +1381,24 @@
           "runner": "${{ matrix.env.OS }}",
           "steps_count": 10,
           "needs": [
-            "isolated-commits"
+            "mypy",
+            "ruff",
+            "isort",
+            "black",
+            "spellcheck",
+            "hotkeys",
+            "docstrings",
+            "base_pytest",
+            "gitlint"
           ],
           "environment": null
         }
       ],
       "dag_metrics": {
         "node_count": 11,
-        "edge_count": 10,
+        "edge_count": 18,
         "is_valid_dag": true,
-        "max_depth": 2
+        "max_depth": 1
       },
       "findings": [
         "[HIGH] UNPINNED_ACTION: Job 'base_pytest' step 8 uses unpinned action 'codecov/codecov-action@v5'. Pin to a 40-character commit SHA.",
@@ -1406,8 +1424,8 @@
           "message": "Job 'base_pytest' step 8 uses unpinned action 'codecov/codecov-action@v5'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
-          "start_line": 196,
-          "end_line": 196,
+          "start_line": 195,
+          "end_line": 195,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1417,8 +1435,8 @@
           "message": "Job 'gitlint' step 1 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
-          "start_line": 149,
-          "end_line": 149,
+          "start_line": 148,
+          "end_line": 148,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1428,8 +1446,8 @@
           "message": "Job 'gitlint' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
-          "start_line": 168,
-          "end_line": 170,
+          "start_line": 167,
+          "end_line": 169,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1462,7 +1480,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
           "start_line": 57,
-          "end_line": 73,
+          "end_line": 72,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1472,8 +1490,8 @@
           "message": "Job 'black' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
-          "start_line": 75,
-          "end_line": 90,
+          "start_line": 74,
+          "end_line": 89,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1483,8 +1501,8 @@
           "message": "Job 'spellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
-          "start_line": 92,
-          "end_line": 107,
+          "start_line": 91,
+          "end_line": 106,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1494,8 +1512,8 @@
           "message": "Job 'hotkeys' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
-          "start_line": 109,
-          "end_line": 124,
+          "start_line": 108,
+          "end_line": 123,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1505,8 +1523,8 @@
           "message": "Job 'docstrings' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
-          "start_line": 126,
-          "end_line": 141,
+          "start_line": 125,
+          "end_line": 140,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1516,8 +1534,8 @@
           "message": "Job 'gitlint' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
-          "start_line": 143,
-          "end_line": 170,
+          "start_line": 142,
+          "end_line": 169,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1527,8 +1545,8 @@
           "message": "Job 'base_pytest' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
-          "start_line": 172,
-          "end_line": 198,
+          "start_line": 171,
+          "end_line": 197,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1538,8 +1556,8 @@
           "message": "Job 'isolated-commits' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
-          "start_line": 200,
-          "end_line": 231,
+          "start_line": 199,
+          "end_line": 230,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1549,8 +1567,8 @@
           "message": "Job 'pytest-on-other-platforms' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-and-test.yml",
-          "start_line": 233,
-          "end_line": 280,
+          "start_line": 232,
+          "end_line": 279,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1562,7 +1580,7 @@
           "docstrings": 0.0,
           "gitlint": 0.0,
           "hotkeys": 0.0,
-          "isolated-commits": 0.1,
+          "isolated-commits": 0.0,
           "isort": 0.0,
           "mypy": 0.0,
           "pytest-on-other-platforms": 0.0,
@@ -1570,17 +1588,17 @@
           "spellcheck": 0.0
         },
         "pagerank": {
-          "base_pytest": 0.038458,
-          "black": 0.038458,
-          "docstrings": 0.038458,
-          "gitlint": 0.038458,
-          "hotkeys": 0.038458,
-          "isolated-commits": 0.332663,
-          "isort": 0.038458,
-          "mypy": 0.038458,
-          "pytest-on-other-platforms": 0.321218,
-          "ruff": 0.038458,
-          "spellcheck": 0.038458
+          "base_pytest": 0.053619,
+          "black": 0.053619,
+          "docstrings": 0.053619,
+          "gitlint": 0.053619,
+          "hotkeys": 0.053619,
+          "isolated-commits": 0.258714,
+          "isort": 0.053619,
+          "mypy": 0.053619,
+          "pytest-on-other-platforms": 0.258714,
+          "ruff": 0.053619,
+          "spellcheck": 0.053619
         },
         "downstream_impact": {
           "base_pytest": [
@@ -1603,9 +1621,7 @@
             "isolated-commits",
             "pytest-on-other-platforms"
           ],
-          "isolated-commits": [
-            "pytest-on-other-platforms"
-          ],
+          "isolated-commits": [],
           "isort": [
             "isolated-commits",
             "pytest-on-other-platforms"
@@ -1653,7 +1669,7 @@
         "score": 48.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.45, max_cc=61, duplication=80.65%, dead_code=1"
+        "details": "avg_cc=2.45, max_cc=61, duplication=80.66%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -1700,7 +1716,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (80.65) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (80.66) exceeds policy threshold (15.0).",
       "source_component": "zulipterminal/model.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

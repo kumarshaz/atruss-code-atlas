@@ -108,17 +108,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (69.00/100)
-- **Technical Debt Score**: 31.00
-- **Estimated Remediation Effort**: 40.65h
+- **Overall Grade**: `D` (67.43/100)
+- **Technical Debt Score**: 32.57
+- **Estimated Remediation Effort**: 42.04h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 55.00 | 0.20 | avg_cc=1.49, max_cc=9, duplication=70.75%, dead_code=23 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=43, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 83.84 | 0.15 | dependencies=43, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=0.46, max_cognitive=10, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `B` | 84.00 | 0.15 | workflows=1, operational_antipatterns=6, parallel_branches=True |
-| Security | `F` | 44.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 37.00 | 0.20 | vulnerabilities=1, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -127,7 +127,10 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 43 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 43 | **Vulnerabilities**: 1 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-699m-v2jh-245p`** `Microsoft.Identity.Web` `2.15.5` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `AutoFixture` `4.18.1` (NuGet, `tests/Passwordless.AspNetCore.Tests/Passwordless.AspNetCore.Tests.csproj`)

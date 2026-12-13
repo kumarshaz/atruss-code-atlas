@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "docker",
-  "sha": "12bbeda5009e1d8381be294a88d1cb69dc624290",
-  "analyzed_at": "2026-11-15T05:22:50Z",
+  "sha": "7ead5a1af03ee3641302386b85faf2c8580b4296",
+  "analyzed_at": "2026-12-13T22:37:41Z",
   "workflows": [
     {
       "id": "docker-test.yml",
@@ -145,17 +145,6 @@
         "max_blast_radius": 0
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'shellcheck' step 2 uses unpinned action 'ludeeus/action-shellcheck@master'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/shellcheck.yml",
-          "start_line": 16,
-          "end_line": 16,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",

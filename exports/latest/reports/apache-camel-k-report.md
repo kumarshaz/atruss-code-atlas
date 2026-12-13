@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/camel-k
 # Repository Architecture Analysis: apache/camel-k
 
 ## Metadata
-- **SHA**: `af4997621bc2dabb7d9000225071dbe72eb729da`
+- **SHA**: `b1510fca3b8498db00094df996ed2778f97424b2`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for apache/camel-k
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 220130
+- **loc**: 220475
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 183872
+- **sloc**: 184178
 - **test_file_count**: 273
 
 # Architecture: apache/camel-k
 
 ## Context
 - **Repository**: `apache/camel-k`
-- **SHA**: `af4997621bc2dabb7d9000225071dbe72eb729da`
+- **SHA**: `b1510fca3b8498db00094df996ed2778f97424b2`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -162,25 +162,22 @@ Showing top 60 representative components out of 300 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (58.19/100)
-- **Technical Debt Score**: 41.81
-- **Estimated Remediation Effort**: 64.95h
+- **Overall Grade**: `F` (58.25/100)
+- **Technical Debt Score**: 41.75
+- **Estimated Remediation Effort**: 63.94h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 84.60 | 0.15 | dependencies=126, outdated=0, vulnerable=1, has_lockfile=False |
+| Dependency Health | `B` | 85.00 | 0.15 | dependencies=126, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=31, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1, secrets=1, pipeline_security_findings=21 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=21 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 126 | **Vulnerabilities**: 1 | **Secrets**: 1
-
-### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **Dependencies Parsed**: 126 | **Vulnerabilities**: 0 | **Secrets**: 1
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `pkg/trait/route_test.go:44` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -193,13 +190,13 @@ Showing top 60 representative components out of 300 across 5 module group(s):
 - `github.com/camel-tooling/camel-monitor-operator` `1.0.0` (golang, `go.mod`)
 - `github.com/evanphx/json-patch` `5.9.11+incompatible` (golang, `go.mod`)
 - `github.com/gertd/go-pluralize` `0.2.1` (golang, `go.mod`)
-- `github.com/go-git/go-git/v5` `5.19.3` (golang, `go.mod`)
+- `github.com/go-git/go-git/v5` `5.19.4` (golang, `go.mod`)
 - `github.com/go-logr/logr` `1.4.4` (golang, `go.mod`)
 - `github.com/go-viper/mapstructure/v2` `2.5.0` (golang, `go.mod`)
 - `github.com/google/go-github/v72` `72.0.0` (golang, `go.mod`)
 - `github.com/google/uuid` `1.6.0` (golang, `go.mod`)
 - `github.com/jpillora/backoff` `1.1.0` (golang, `go.mod`)
-- `github.com/magiconair/properties` `1.18.13` (golang, `go.mod`)
+- `github.com/magiconair/properties` `1.19.0` (golang, `go.mod`)
 - `github.com/mattn/go-shellwords` `1.0.17` (golang, `go.mod`)
 - `github.com/onsi/gomega` `1.44.0` (golang, `go.mod`)
 - `github.com/openshift/api` `0.0.0-20260708103422-b1cc68a860b3` (golang, `go.mod`)
@@ -263,7 +260,7 @@ flowchart LR
         job_network_policy_yml_network_policy["network-policy.yml#network-policy"]:::atlasJob
         job_nightly_install_olm_yml_install["nightly-install-olm.yml#install"]:::atlasJob
         job_nightly_multi_yml_common_arm64["nightly-multi.yml#common-arm64"]:::atlasJob
-        job_nightly_multi_yml_common_jdk_21["nightly-multi.yml#common-jdk-21"]:::atlasJob
+        job_nightly_multi_yml_common_jdk_25["nightly-multi.yml#common-jdk-25"]:::atlasJob
         job_telemetry_yml_telemetry_it["telemetry.yml#telemetry-it"]:::atlasJob
         job_upgrade_yml_upgrade["upgrade.yml#upgrade"]:::atlasJob
     end
@@ -282,7 +279,7 @@ flowchart LR
     job_network_policy_yml_network_policy -->|DEPLOYS_TO| env_kubernetes
     job_nightly_install_olm_yml_install -->|DEPLOYS_TO| env_kubernetes
     job_nightly_multi_yml_common_arm64 -->|DEPLOYS_TO| env_kubernetes
-    job_nightly_multi_yml_common_jdk_21 -->|DEPLOYS_TO| env_kubernetes
+    job_nightly_multi_yml_common_jdk_25 -->|DEPLOYS_TO| env_kubernetes
     job_telemetry_yml_telemetry_it -->|DEPLOYS_TO| env_kubernetes
     job_upgrade_yml_upgrade -->|DEPLOYS_TO| env_kubernetes
     mod_helm_camel_k -->|PACKAGED_BY| art_helm_camel_k_Chart_yaml
@@ -306,7 +303,7 @@ flowchart LR
     mod_install_overlays_all_namespaces -->|DEPLOYED_BY| job_native_yml_quarkus_native
     mod_install_overlays_all_namespaces -->|DEPLOYED_BY| job_network_policy_yml_network_policy
     mod_install_overlays_all_namespaces -->|DEPLOYED_BY| job_nightly_multi_yml_common_arm64
-    mod_install_overlays_all_namespaces -->|DEPLOYED_BY| job_nightly_multi_yml_common_jdk_21
+    mod_install_overlays_all_namespaces -->|DEPLOYED_BY| job_nightly_multi_yml_common_jdk_25
     mod_install_overlays_all_namespaces -->|DEPLOYED_BY| job_telemetry_yml_telemetry_it
     mod_install_overlays_multi_namespace_operator -->|PACKAGED_BY| art_helm_camel_k_crds_camel_k_crds_yaml
     mod_install_overlays_multi_namespace_operator -->|PACKAGED_BY| art_helm_camel_k_templates_operator_deployment_yaml
@@ -349,7 +346,7 @@ flowchart LR
 - `network-policy.yml#network-policy` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `nightly-install-olm.yml#install` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `nightly-multi.yml#common-arm64` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `nightly-multi.yml#common-jdk-21` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
+- `nightly-multi.yml#common-jdk-25` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `telemetry.yml#telemetry-it` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `upgrade.yml#upgrade` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `helm/camel-k` (code_module) --[PACKAGED_BY]--> `helm/camel-k/Chart.yaml` (iac)
@@ -373,7 +370,7 @@ flowchart LR
 - `install/overlays/all-namespaces` (code_module) --[DEPLOYED_BY]--> `native.yml#quarkus-native` (ci_job)
 - `install/overlays/all-namespaces` (code_module) --[DEPLOYED_BY]--> `network-policy.yml#network-policy` (ci_job)
 - `install/overlays/all-namespaces` (code_module) --[DEPLOYED_BY]--> `nightly-multi.yml#common-arm64` (ci_job)
-- `install/overlays/all-namespaces` (code_module) --[DEPLOYED_BY]--> `nightly-multi.yml#common-jdk-21` (ci_job)
+- `install/overlays/all-namespaces` (code_module) --[DEPLOYED_BY]--> `nightly-multi.yml#common-jdk-25` (ci_job)
 - `install/overlays/all-namespaces` (code_module) --[DEPLOYED_BY]--> `telemetry.yml#telemetry-it` (ci_job)
 - `install/overlays/multi-namespace/operator` (code_module) --[PACKAGED_BY]--> `helm/camel-k/crds/camel-k-crds.yaml` (iac)
 - `install/overlays/multi-namespace/operator` (code_module) --[PACKAGED_BY]--> `helm/camel-k/templates/operator-deployment.yaml` (iac)
@@ -417,15 +414,15 @@ graph TD;
       wf_14_Nightly_OLM_test --> job_14_install
     end
     pipeline_root --> wf_14_Nightly_OLM_test
-    subgraph sg_wf_15_Nightly_check_against_ARM64_architecture_and_JDK21["Nightly check against ARM64 architecture and JDK21 (2 jobs)"]
+    subgraph sg_wf_15_Nightly_check_against_ARM64_architecture_and_JDK25["Nightly check against ARM64 architecture and JDK25 (2 jobs)"]
       direction TB
-      wf_15_Nightly_check_against_ARM64_architecture_and_JDK21(["Trigger: Nightly check against ARM64 architecture and JDK21"]):::atlasWorkflow
+      wf_15_Nightly_check_against_ARM64_architecture_and_JDK25(["Trigger: Nightly check against ARM64 architecture and JDK25"]):::atlasWorkflow
       job_15_common_arm64["common-arm64"]:::atlasJob
-      job_15_common_jdk_21["common-jdk-21"]:::atlasJob
-      wf_15_Nightly_check_against_ARM64_architecture_and_JDK21 --> job_15_common_arm64
-      wf_15_Nightly_check_against_ARM64_architecture_and_JDK21 --> job_15_common_jdk_21
+      job_15_common_jdk_25["common-jdk-25"]:::atlasJob
+      wf_15_Nightly_check_against_ARM64_architecture_and_JDK25 --> job_15_common_arm64
+      wf_15_Nightly_check_against_ARM64_architecture_and_JDK25 --> job_15_common_jdk_25
     end
-    pipeline_root --> wf_15_Nightly_check_against_ARM64_architecture_and_JDK21
+    pipeline_root --> wf_15_Nightly_check_against_ARM64_architecture_and_JDK25
   end
   subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 2 jobs)"]
     direction TB

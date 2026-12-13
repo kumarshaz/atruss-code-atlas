@@ -446,22 +446,6 @@
               }
             },
             {
-              "id": "GHSA-4whp-jx7j-xvrm",
-              "name": "VULNERABILITY_GHSA-4whp-jx7j-xvrm",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-4whp-jx7j-xvrm affecting github.com/gohugoio/hugo."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-525v-9gp9-w22h",
               "name": "VULNERABILITY_GHSA-525v-9gp9-w22h",
               "shortDescription": {
@@ -1454,42 +1438,10 @@
               }
             },
             {
-              "id": "GHSA-r48v-r4vw-h9v8",
-              "name": "VULNERABILITY_GHSA-r48v-r4vw-h9v8",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-r48v-r4vw-h9v8 affecting github.com/gohugoio/hugo."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-r5fr-rjxr-66jc",
               "name": "VULNERABILITY_GHSA-r5fr-rjxr-66jc",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-r5fr-rjxr-66jc affecting lodash."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-r73q-gwx2-fpxm",
-              "name": "VULNERABILITY_GHSA-r73q-gwx2-fpxm",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-r73q-gwx2-fpxm affecting github.com/gohugoio/hugo."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -2620,89 +2572,43 @@
                   "vulnerability"
                 ]
               }
+            },
+            {
+              "id": "GO-2026-7051",
+              "name": "VULNERABILITY_GO-2026-7051",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-7051 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-7052",
+              "name": "VULNERABILITY_GO-2026-7052",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-7052 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
       },
       "results": [
-        {
-          "ruleId": "GHSA-4whp-jx7j-xvrm",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-4whp-jx7j-xvrm] github.com/gohugoio/hugo 0.163.3: Vulnerable package github.com/gohugoio/hugo"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".citools/src/air/go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 20,
-                  "endLine": 20
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana"
-          }
-        },
-        {
-          "ruleId": "GHSA-r48v-r4vw-h9v8",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-r48v-r4vw-h9v8] github.com/gohugoio/hugo 0.163.3: Vulnerable package github.com/gohugoio/hugo"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".citools/src/air/go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 20,
-                  "endLine": 20
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana"
-          }
-        },
-        {
-          "ruleId": "GHSA-r73q-gwx2-fpxm",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-r73q-gwx2-fpxm] github.com/gohugoio/hugo 0.163.3: Vulnerable package github.com/gohugoio/hugo"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".citools/src/air/go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 20,
-                  "endLine": 20
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana"
-          }
-        },
         {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
@@ -2869,6 +2775,33 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
+            "text": "Job 'capture' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/auto-milestone-trigger.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "grafana/grafana",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
             "text": "Job 'main' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -2879,8 +2812,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15,
-                  "endLine": 29
+                  "startLine": 13,
+                  "endLine": 50
                 }
               }
             }
@@ -4743,7 +4676,7 @@
                 },
                 "region": {
                   "startLine": 21,
-                  "endLine": 59
+                  "endLine": 61
                 }
               }
             }
@@ -4769,8 +4702,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 61,
-                  "endLine": 106
+                  "startLine": 63,
+                  "endLine": 110
                 }
               }
             }
@@ -4796,8 +4729,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 108,
-                  "endLine": 181
+                  "startLine": 112,
+                  "endLine": 185
                 }
               }
             }
@@ -4823,8 +4756,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 184,
-                  "endLine": 393
+                  "startLine": 188,
+                  "endLine": 397
                 }
               }
             }
@@ -5164,7 +5097,7 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'triage' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'resolve' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -5175,7 +5108,34 @@
                 },
                 "region": {
                   "startLine": 31,
-                  "endLine": 175
+                  "endLine": 84
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "grafana/grafana",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'triage' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/external-pr-notify-handler.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 85,
+                  "endLine": 250
                 }
               }
             }
@@ -5201,8 +5161,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 177,
-                  "endLine": 424
+                  "startLine": 252,
+                  "endLine": 499
                 }
               }
             }
@@ -5228,8 +5188,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 426,
-                  "endLine": 521
+                  "startLine": 501,
+                  "endLine": 596
                 }
               }
             }
@@ -5255,8 +5215,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 71
+                  "startLine": 19,
+                  "endLine": 40
                 }
               }
             }
@@ -5269,30 +5229,30 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-009",
-          "level": "error",
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
           "message": {
-            "text": "Job 'capture' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+            "text": "Job 'resolve' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/external-pr-notify-trigger.yml",
+                  "uri": ".github/workflows/external-pr-status-handler.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 62,
-                  "endLine": 65
+                  "startLine": 25,
+                  "endLine": 107
                 }
               }
             }
           ],
           "properties": {
-            "severity": "CRITICAL",
+            "severity": "LOW",
             "category": "pipeline",
             "repository": "grafana/grafana",
-            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -5309,8 +5269,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 25,
-                  "endLine": 113
+                  "startLine": 108,
+                  "endLine": 175
                 }
               }
             }
@@ -5336,8 +5296,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 45
+                  "startLine": 22,
+                  "endLine": 47
                 }
               }
             }
@@ -7145,8 +7105,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 23,
-                  "endLine": 51
+                  "startLine": 24,
+                  "endLine": 52
                 }
               }
             }
@@ -7216,6 +7176,33 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
+            "text": "Job 'capture' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/pr-commands-trigger.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 42
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "grafana/grafana",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
             "text": "Job 'main' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -7226,8 +7213,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15,
-                  "endLine": 26
+                  "startLine": 16,
+                  "endLine": 69
                 }
               }
             }
@@ -7243,7 +7230,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'main' step 1 uses unpinned action 'grafana/grafana-github-actions/commands@main'. Pin to a 40-character commit SHA."
+            "text": "Job 'main' step 5 uses unpinned action 'grafana/grafana-github-actions/commands@main'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -7253,8 +7240,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 23,
-                  "endLine": 23
+                  "startLine": 63,
+                  "endLine": 63
                 }
               }
             }
@@ -8063,8 +8050,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 45,
-                  "endLine": 85
+                  "startLine": 47,
+                  "endLine": 87
                 }
               }
             }
@@ -9467,8 +9454,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 32,
-                  "endLine": 73
+                  "startLine": 33,
+                  "endLine": 74
                 }
               }
             }
@@ -9494,8 +9481,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 32,
-                  "endLine": 73
+                  "startLine": 33,
+                  "endLine": 74
                 }
               }
             }
@@ -9521,8 +9508,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 32,
-                  "endLine": 73
+                  "startLine": 33,
+                  "endLine": 74
                 }
               }
             }
@@ -9548,8 +9535,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 91,
-                  "endLine": 197
+                  "startLine": 92,
+                  "endLine": 202
                 }
               }
             }
@@ -9575,8 +9562,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 91,
-                  "endLine": 197
+                  "startLine": 92,
+                  "endLine": 202
                 }
               }
             }
@@ -9602,8 +9589,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 199,
-                  "endLine": 257
+                  "startLine": 204,
+                  "endLine": 262
                 }
               }
             }
@@ -9629,8 +9616,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 199,
-                  "endLine": 257
+                  "startLine": 204,
+                  "endLine": 262
                 }
               }
             }
@@ -9792,7 +9779,7 @@
                 },
                 "region": {
                   "startLine": 95,
-                  "endLine": 343
+                  "endLine": 344
                 }
               }
             }
@@ -9819,7 +9806,7 @@
                 },
                 "region": {
                   "startLine": 95,
-                  "endLine": 343
+                  "endLine": 344
                 }
               }
             }
@@ -9872,8 +9859,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 241,
-                  "endLine": 243
+                  "startLine": 242,
+                  "endLine": 244
                 }
               }
             }
@@ -10267,7 +10254,7 @@
           "ruleId": "ATRUSS-PIPE-009",
           "level": "error",
           "message": {
-            "text": "Job 'compat' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+            "text": "Job 'compat' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
           },
           "locations": [
             {
@@ -10277,8 +10264,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 56,
-                  "endLine": 101
+                  "startLine": 67,
+                  "endLine": 134
                 }
               }
             }
@@ -17157,8 +17144,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 364,
-                  "endLine": 364
+                  "startLine": 363,
+                  "endLine": 363
                 }
               }
             }
@@ -17183,8 +17170,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 364,
-                  "endLine": 364
+                  "startLine": 363,
+                  "endLine": 363
                 }
               }
             }
@@ -17209,8 +17196,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 245,
-                  "endLine": 245
+                  "startLine": 250,
+                  "endLine": 250
                 }
               }
             }
@@ -17235,8 +17222,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 253,
-                  "endLine": 253
+                  "startLine": 258,
+                  "endLine": 258
                 }
               }
             }
@@ -17261,8 +17248,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 271,
-                  "endLine": 271
+                  "startLine": 276,
+                  "endLine": 276
                 }
               }
             }
@@ -17287,8 +17274,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 334,
-                  "endLine": 334
+                  "startLine": 339,
+                  "endLine": 339
                 }
               }
             }
@@ -17313,8 +17300,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 334,
-                  "endLine": 334
+                  "startLine": 339,
+                  "endLine": 339
                 }
               }
             }
@@ -17339,8 +17326,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 334,
-                  "endLine": 334
+                  "startLine": 339,
+                  "endLine": 339
                 }
               }
             }
@@ -17365,8 +17352,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 334,
-                  "endLine": 334
+                  "startLine": 339,
+                  "endLine": 339
                 }
               }
             }
@@ -17391,8 +17378,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 334,
-                  "endLine": 334
+                  "startLine": 339,
+                  "endLine": 339
                 }
               }
             }
@@ -17417,8 +17404,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 349,
-                  "endLine": 349
+                  "startLine": 354,
+                  "endLine": 354
                 }
               }
             }
@@ -17443,8 +17430,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 349,
-                  "endLine": 349
+                  "startLine": 354,
+                  "endLine": 354
                 }
               }
             }
@@ -17469,8 +17456,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 349,
-                  "endLine": 349
+                  "startLine": 354,
+                  "endLine": 354
                 }
               }
             }
@@ -17495,8 +17482,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 349,
-                  "endLine": 349
+                  "startLine": 354,
+                  "endLine": 354
                 }
               }
             }
@@ -17521,8 +17508,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 353,
-                  "endLine": 353
+                  "startLine": 358,
+                  "endLine": 358
                 }
               }
             }
@@ -17547,8 +17534,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 353,
-                  "endLine": 353
+                  "startLine": 358,
+                  "endLine": 358
                 }
               }
             }
@@ -17573,8 +17560,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17599,8 +17586,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17625,8 +17612,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17651,8 +17638,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17677,8 +17664,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17703,8 +17690,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17729,8 +17716,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17755,8 +17742,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17781,8 +17768,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17807,8 +17794,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17833,8 +17820,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17859,8 +17846,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17885,8 +17872,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17911,8 +17898,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17937,8 +17924,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17963,8 +17950,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -17989,8 +17976,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -18015,8 +18002,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -18041,8 +18028,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -18067,8 +18054,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -18093,8 +18080,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -18119,8 +18106,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 366,
-                  "endLine": 366
+                  "startLine": 371,
+                  "endLine": 371
                 }
               }
             }
@@ -18795,8 +18782,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 64,
-                  "endLine": 64
+                  "startLine": 65,
+                  "endLine": 65
                 }
               }
             }
@@ -18964,32 +18951,6 @@
           }
         },
         {
-          "ruleId": "GHSA-3j9m-hcv9-rpj8",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-3j9m-hcv9-rpj8] @grafana/data : Vulnerable package @grafana/data"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "packages/grafana-ui/package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 103,
-                  "endLine": 103
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/grafana"
-          }
-        },
-        {
           "ruleId": "GHSA-v56q-mh7h-f735",
           "level": "warning",
           "message": {
@@ -19003,8 +18964,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 129,
-                  "endLine": 129
+                  "startLine": 125,
+                  "endLine": 125
                 }
               }
             }
@@ -19029,8 +18990,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 129,
-                  "endLine": 129
+                  "startLine": 125,
+                  "endLine": 125
                 }
               }
             }
@@ -19055,8 +19016,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 131,
-                  "endLine": 131
+                  "startLine": 127,
+                  "endLine": 127
                 }
               }
             }
@@ -19081,8 +19042,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 131,
-                  "endLine": 131
+                  "startLine": 127,
+                  "endLine": 127
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana"
+          }
+        },
+        {
+          "ruleId": "GHSA-3j9m-hcv9-rpj8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-3j9m-hcv9-rpj8] @grafana/data : Vulnerable package @grafana/data"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/grafana-ui/package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 158,
+                  "endLine": 158
                 }
               }
             }
@@ -19421,6 +19408,58 @@
                 "region": {
                   "startLine": 69,
                   "endLine": 69
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7051",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7051] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pkg/plugins/manager/testdata/test-app-with-backend/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 72,
+                  "endLine": 72
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "grafana/grafana"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7052",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7052] golang.org/x/net 0.62.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pkg/plugins/manager/testdata/test-app-with-backend/go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 72,
+                  "endLine": 72
                 }
               }
             }

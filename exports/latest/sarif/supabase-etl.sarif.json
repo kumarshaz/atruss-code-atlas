@@ -102,6 +102,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-012",
+              "name": "NO_TIMEOUT",
+              "shortDescription": {
+                "text": "Job omits timeout-minutes configuration."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+              }
+            },
+            {
               "id": "ATRUSS-SEC-004",
               "name": "PRIVATE_KEY",
               "shortDescription": {
@@ -1239,6 +1258,54 @@
                   "vulnerability"
                 ]
               }
+            },
+            {
+              "id": "RUSTSEC-2026-0649",
+              "name": "VULNERABILITY_RUSTSEC-2026-0649",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0649 affecting serde_json."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0650",
+              "name": "VULNERABILITY_RUSTSEC-2026-0650",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0650 affecting serde_json."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0659",
+              "name": "VULNERABILITY_RUSTSEC-2026-0659",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0659 affecting serde_json."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -1839,6 +1906,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'notify-slack' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/snowflake-tests.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 78,
+                  "endLine": 99
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/etl",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
           "ruleId": "RUSTSEC-2026-0543",
           "level": "warning",
           "message": {
@@ -2411,6 +2505,84 @@
           }
         },
         {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-benchmarks/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "endLine": 67
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-benchmarks/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "endLine": 67
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-benchmarks/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "endLine": 67
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
           "ruleId": "GHSA-xmrp-424f-vfpx",
           "level": "warning",
           "message": {
@@ -2944,8 +3116,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 23,
+                  "endLine": 23
                 }
               }
             }
@@ -2970,8 +3142,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 22,
-                  "endLine": 22
+                  "startLine": 23,
+                  "endLine": 23
                 }
               }
             }
@@ -2996,8 +3168,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 24,
-                  "endLine": 24
+                  "startLine": 25,
+                  "endLine": 25
                 }
               }
             }
@@ -3022,8 +3194,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 24,
-                  "endLine": 24
+                  "startLine": 25,
+                  "endLine": 25
                 }
               }
             }
@@ -3048,8 +3220,86 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 25,
-                  "endLine": 25
+                  "startLine": 26,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-config/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-config/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-config/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -3074,8 +3324,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 107,
-                  "endLine": 107
+                  "startLine": 106,
+                  "endLine": 106
                 }
               }
             }
@@ -3100,8 +3350,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 107,
-                  "endLine": 107
+                  "startLine": 106,
+                  "endLine": 106
                 }
               }
             }
@@ -3126,8 +3376,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 108,
-                  "endLine": 108
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -3152,8 +3402,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 108,
-                  "endLine": 108
+                  "startLine": 107,
+                  "endLine": 107
                 }
               }
             }
@@ -3178,8 +3428,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 109,
-                  "endLine": 109
+                  "startLine": 108,
+                  "endLine": 108
                 }
               }
             }
@@ -3204,8 +3454,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 109,
-                  "endLine": 109
+                  "startLine": 108,
+                  "endLine": 108
                 }
               }
             }
@@ -3230,8 +3480,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 120,
-                  "endLine": 120
+                  "startLine": 119,
+                  "endLine": 119
                 }
               }
             }
@@ -3256,8 +3506,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 126,
-                  "endLine": 126
+                  "startLine": 125,
+                  "endLine": 125
                 }
               }
             }
@@ -3282,8 +3532,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 126,
-                  "endLine": 126
+                  "startLine": 125,
+                  "endLine": 125
                 }
               }
             }
@@ -3308,8 +3558,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 128,
-                  "endLine": 128
+                  "startLine": 127,
+                  "endLine": 127
                 }
               }
             }
@@ -3334,8 +3584,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 128,
-                  "endLine": 128
+                  "startLine": 127,
+                  "endLine": 127
                 }
               }
             }
@@ -3360,8 +3610,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3386,8 +3636,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3412,8 +3662,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3438,8 +3688,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3464,8 +3714,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3490,8 +3740,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3516,8 +3766,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3542,8 +3792,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3568,8 +3818,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3594,8 +3844,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3620,8 +3870,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3646,8 +3896,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3672,8 +3922,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
                 }
               }
             }
@@ -3698,8 +3948,86 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 129,
+                  "endLine": 129
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-destinations/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 132,
+                  "endLine": 132
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-destinations/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 132,
+                  "endLine": 132
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-destinations/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 132,
+                  "endLine": 132
                 }
               }
             }
@@ -3724,8 +4052,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 134,
-                  "endLine": 134
+                  "startLine": 133,
+                  "endLine": 133
                 }
               }
             }
@@ -3750,8 +4078,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 134,
-                  "endLine": 134
+                  "startLine": 133,
+                  "endLine": 133
                 }
               }
             }
@@ -3776,8 +4104,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 134,
-                  "endLine": 134
+                  "startLine": 133,
+                  "endLine": 133
                 }
               }
             }
@@ -3802,8 +4130,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 135,
-                  "endLine": 135
+                  "startLine": 134,
+                  "endLine": 134
                 }
               }
             }
@@ -3828,8 +4156,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 135,
-                  "endLine": 135
+                  "startLine": 134,
+                  "endLine": 134
                 }
               }
             }
@@ -3854,8 +4182,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -3880,8 +4208,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -3906,8 +4234,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -3932,8 +4260,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -3958,8 +4286,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -3984,8 +4312,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -4010,8 +4338,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -4036,8 +4364,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -4062,8 +4390,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -4088,8 +4416,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -4114,8 +4442,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -4140,8 +4468,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -4166,8 +4494,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 137
+                  "startLine": 136,
+                  "endLine": 136
                 }
               }
             }
@@ -4192,8 +4520,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 138,
-                  "endLine": 138
+                  "startLine": 137,
+                  "endLine": 137
                 }
               }
             }
@@ -4218,8 +4546,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 138,
-                  "endLine": 138
+                  "startLine": 137,
+                  "endLine": 137
                 }
               }
             }
@@ -4244,8 +4572,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 141,
-                  "endLine": 141
+                  "startLine": 140,
+                  "endLine": 140
                 }
               }
             }
@@ -4270,8 +4598,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 141,
-                  "endLine": 141
+                  "startLine": 140,
+                  "endLine": 140
                 }
               }
             }
@@ -4296,8 +4624,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 143,
-                  "endLine": 143
+                  "startLine": 142,
+                  "endLine": 142
                 }
               }
             }
@@ -4322,8 +4650,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 143,
-                  "endLine": 143
+                  "startLine": 142,
+                  "endLine": 142
                 }
               }
             }
@@ -4348,8 +4676,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 144,
-                  "endLine": 144
+                  "startLine": 143,
+                  "endLine": 143
                 }
               }
             }
@@ -4374,8 +4702,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 146,
-                  "endLine": 146
+                  "startLine": 145,
+                  "endLine": 145
                 }
               }
             }
@@ -4400,8 +4728,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 146,
-                  "endLine": 146
+                  "startLine": 145,
+                  "endLine": 145
                 }
               }
             }
@@ -4426,8 +4754,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 146,
-                  "endLine": 146
+                  "startLine": 145,
+                  "endLine": 145
                 }
               }
             }
@@ -4506,8 +4834,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 359,
-                  "endLine": 386
+                  "startLine": 352,
+                  "endLine": 379
                 }
               }
             }
@@ -5456,6 +5784,84 @@
           }
         },
         {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-maintenance/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "endLine": 45
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-maintenance/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "endLine": 45
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-maintenance/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "endLine": 45
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
           "ruleId": "GHSA-xmrp-424f-vfpx",
           "level": "warning",
           "message": {
@@ -6886,6 +7292,84 @@
           }
         },
         {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-postgres/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-postgres/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-postgres/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
           "ruleId": "GHSA-3gjw-f78c-vvpw",
           "level": "warning",
           "message": {
@@ -7458,6 +7942,84 @@
           }
         },
         {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-replicator/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "endLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-replicator/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "endLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-replicator/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "endLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
           "ruleId": "GHSA-xmrp-424f-vfpx",
           "level": "warning",
           "message": {
@@ -7941,6 +8503,84 @@
                 "region": {
                   "startLine": 47,
                   "endLine": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-telemetry/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-telemetry/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl-telemetry/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 23
                 }
               }
             }
@@ -8966,6 +9606,84 @@
           }
         },
         {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "endLine": 40
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "endLine": 40
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/etl/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "endLine": 40
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
           "ruleId": "GHSA-xmrp-424f-vfpx",
           "level": "warning",
           "message": {
@@ -9554,6 +10272,84 @@
                 "region": {
                   "startLine": 9,
                   "endLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/xtask/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/xtask/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/etl"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/xtask/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 20
                 }
               }
             }

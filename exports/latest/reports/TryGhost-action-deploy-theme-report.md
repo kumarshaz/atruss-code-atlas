@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/action-deploy-theme
 # Repository Architecture Analysis: TryGhost/action-deploy-theme
 
 ## Metadata
-- **SHA**: `8487e3b675314ee894b2f839f13220cdac835430`
+- **SHA**: `b2f1d91bfbcaa4f82a32de033780bc16d0e424b9`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/action-deploy-theme
 
 ## Context
 - **Repository**: `TryGhost/action-deploy-theme`
-- **SHA**: `8487e3b675314ee894b2f839f13220cdac835430`
+- **SHA**: `b2f1d91bfbcaa4f82a32de033780bc16d0e424b9`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -81,14 +81,14 @@ graph TD;
 ### Inventory Sample
 - `@actions/core` `3.0.1` (npm, `package.json`)
 - `@actions/exec` `3.0.0` (npm, `package.json`)
-- `@tryghost/admin-api` `1.14.16` (npm, `package.json`)
-- `@tryghost/pro-ship` `2.0.4` (npm, `package.json`)
-- `@types/node` `26.6.11` (npm, `package.json`)
+- `@tryghost/admin-api` `1.14.17` (npm, `package.json`)
+- `@tryghost/pro-ship` `2.0.5` (npm, `package.json`)
+- `@types/node` `26.6.12` (npm, `package.json`)
 - `@types/slug` `5.0.9` (npm, `package.json`)
 - `@vercel/ncc` `0.45.0` (npm, `package.json`)
 - `@vitest/coverage-v8` `5.1.2` (npm, `package.json`)
-- `oxfmt` `0.81.0` (npm, `package.json`)
-- `oxlint` `1.96.0` (npm, `package.json`)
+- `oxfmt` `0.82.0` (npm, `package.json`)
+- `oxlint` `1.97.0` (npm, `package.json`)
 - `slug` `12.0.1` (npm, `package.json`)
 - `typescript` `7.0.2` (npm, `package.json`)
 - `vitest` `5.1.2` (npm, `package.json`)
@@ -103,7 +103,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_1f94b8d8_9ece_4737_8b51_c46cd589bbed["1f94b8d8-9ece-4737-8b51-c46cd589bbed"]:::atlasCategory
+        mod_f2fdc2c6_4c4c_48ff_824f_e7ea045f74d5["f2fdc2c6-4c4c-48ff-824f-e7ea045f74d5"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_major_yml_update_major["major.yml#update-major"]:::atlasJob
@@ -114,22 +114,22 @@ flowchart LR
         job_test_yml_test["test.yml#test"]:::atlasJob
         job_test_yml_validate["test.yml#validate"]:::atlasJob
     end
-    mod_1f94b8d8_9ece_4737_8b51_c46cd589bbed -->|BUILT_BY| job_major_yml_update_major
-    mod_1f94b8d8_9ece_4737_8b51_c46cd589bbed -->|BUILT_BY| job_sync_dist_yml_rebuild_dist
-    mod_1f94b8d8_9ece_4737_8b51_c46cd589bbed -->|BUILT_BY| job_sync_dist_yml_sync_dist
-    mod_1f94b8d8_9ece_4737_8b51_c46cd589bbed -->|BUILT_BY| job_test_yml_check_dist
-    mod_1f94b8d8_9ece_4737_8b51_c46cd589bbed -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_1f94b8d8_9ece_4737_8b51_c46cd589bbed -->|BUILT_BY| job_test_yml_test
-    mod_1f94b8d8_9ece_4737_8b51_c46cd589bbed -->|BUILT_BY| job_test_yml_validate
+    mod_f2fdc2c6_4c4c_48ff_824f_e7ea045f74d5 -->|BUILT_BY| job_major_yml_update_major
+    mod_f2fdc2c6_4c4c_48ff_824f_e7ea045f74d5 -->|BUILT_BY| job_sync_dist_yml_rebuild_dist
+    mod_f2fdc2c6_4c4c_48ff_824f_e7ea045f74d5 -->|BUILT_BY| job_sync_dist_yml_sync_dist
+    mod_f2fdc2c6_4c4c_48ff_824f_e7ea045f74d5 -->|BUILT_BY| job_test_yml_check_dist
+    mod_f2fdc2c6_4c4c_48ff_824f_e7ea045f74d5 -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_f2fdc2c6_4c4c_48ff_824f_e7ea045f74d5 -->|BUILT_BY| job_test_yml_test
+    mod_f2fdc2c6_4c4c_48ff_824f_e7ea045f74d5 -->|BUILT_BY| job_test_yml_validate
 ```
 
-- `1f94b8d8-9ece-4737-8b51-c46cd589bbed` (code_module) --[BUILT_BY]--> `major.yml#update-major` (ci_job)
-- `1f94b8d8-9ece-4737-8b51-c46cd589bbed` (code_module) --[BUILT_BY]--> `sync-dist.yml#rebuild-dist` (ci_job)
-- `1f94b8d8-9ece-4737-8b51-c46cd589bbed` (code_module) --[BUILT_BY]--> `sync-dist.yml#sync-dist` (ci_job)
-- `1f94b8d8-9ece-4737-8b51-c46cd589bbed` (code_module) --[BUILT_BY]--> `test.yml#check-dist` (ci_job)
-- `1f94b8d8-9ece-4737-8b51-c46cd589bbed` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `1f94b8d8-9ece-4737-8b51-c46cd589bbed` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
-- `1f94b8d8-9ece-4737-8b51-c46cd589bbed` (code_module) --[BUILT_BY]--> `test.yml#validate` (ci_job)
+- `f2fdc2c6-4c4c-48ff-824f-e7ea045f74d5` (code_module) --[BUILT_BY]--> `major.yml#update-major` (ci_job)
+- `f2fdc2c6-4c4c-48ff-824f-e7ea045f74d5` (code_module) --[BUILT_BY]--> `sync-dist.yml#rebuild-dist` (ci_job)
+- `f2fdc2c6-4c4c-48ff-824f-e7ea045f74d5` (code_module) --[BUILT_BY]--> `sync-dist.yml#sync-dist` (ci_job)
+- `f2fdc2c6-4c4c-48ff-824f-e7ea045f74d5` (code_module) --[BUILT_BY]--> `test.yml#check-dist` (ci_job)
+- `f2fdc2c6-4c4c-48ff-824f-e7ea045f74d5` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `f2fdc2c6-4c4c-48ff-824f-e7ea045f74d5` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `f2fdc2c6-4c4c-48ff-824f-e7ea045f74d5` (code_module) --[BUILT_BY]--> `test.yml#validate` (ci_job)
 
 
 ## CI/CD Pipeline Topology

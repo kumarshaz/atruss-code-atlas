@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-jira
 # Repository Architecture Analysis: mattermost/mattermost-plugin-jira
 
 ## Metadata
-- **SHA**: `36160662a7a795a3f7c0acec2a366dfe9ee1c022`
+- **SHA**: `602bb49cdef97eb51381cd345d2556c472e11d85`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.19
-- **avg_cyclomatic_complexity**: 2.82
+- **avg_cognitive_complexity**: 2.18
+- **avg_cyclomatic_complexity**: 2.81
 - **component_count**: 16
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 74.69
+- **duplication_pct**: 74.65
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 138
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 16433
+- **loc**: 16441
 - **max_cognitive_complexity**: 54
 - **max_cyclomatic_complexity**: 37
-- **sloc**: 13178
-- **test_file_count**: 82
+- **sloc**: 13184
+- **test_file_count**: 83
 
 # Architecture: mattermost/mattermost-plugin-jira
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-jira`
-- **SHA**: `36160662a7a795a3f7c0acec2a366dfe9ee1c022`
+- **SHA**: `602bb49cdef97eb51381cd345d2556c472e11d85`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -104,28 +104,28 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.57/100)
-- **Technical Debt Score**: 43.43
-- **Estimated Remediation Effort**: 97.80h
+- **Overall Grade**: `F` (56.61/100)
+- **Technical Debt Score**: 43.39
+- **Estimated Remediation Effort**: 75.28h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 50.00 | 0.20 | avg_cc=2.82, max_cc=37, duplication=74.69%, dead_code=0 |
-| Dependency Health | `A` | 98.46 | 0.15 | dependencies=1299, outdated=0, vulnerable=40, has_lockfile=True |
-| Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=2.19, max_cognitive=54, fitness_violations=3, oversized_files=3 |
+| Code Quality | `F` | 50.00 | 0.20 | avg_cc=2.81, max_cc=37, duplication=74.65%, dead_code=0 |
+| Dependency Health | `A` | 98.73 | 0.15 | dependencies=1298, outdated=0, vulnerable=33, has_lockfile=True |
+| Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=2.18, max_cognitive=54, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=3, operational_antipatterns=1, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=58, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=40, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (74.69) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (74.65) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (54.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (37.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1299 | **Vulnerabilities**: 58 | **Secrets**: 0
+- **Dependencies Parsed**: 1298 | **Vulnerabilities**: 40 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -139,13 +139,11 @@ graph TD;
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `10.5.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-48c2-rrv3-qjmp`** `yaml` `1.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4p3w-j4w9-5jqw`** `moment` `2.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p2g-fcmc-qvqq`** `image-size` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5pm8-86m8-9m6r`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7pqw-9j4j-h8q3`** `extract-zip` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c475-qrg2-pj4r`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -160,30 +158,32 @@ graph TD;
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-jmr9-qjv8-65gv`** `extract-zip` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r4jh-29pc-gfqr`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r5fr-rjxr-66jc`** `lodash` `4.17.21` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w3rx-r6r6-pgpr`** `image-size` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w5hq-g745-h8pq`** `uuid` `13.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-w5hq-g745-h8pq`** `uuid` `8.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-xxjr-mmjv-4gpg`** `lodash` `4.17.21` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/andygrunwald/go-jira` `1.16.0` (golang, `go.mod`)
 - `github.com/blang/semver/v4` `4.0.0` (golang, `go.mod`)
-- `github.com/dghubble/oauth1` `0.5.0` (golang, `go.mod`)
+- `github.com/dghubble/oauth1` `0.7.3` (golang, `go.mod`)
 - `github.com/gorilla/mux` `1.8.1` (golang, `go.mod`)
 - `github.com/hashicorp/go-multierror` `1.1.1` (golang, `go.mod`)
 - `github.com/jarcoal/httpmock` `1.0.8` (golang, `go.mod`)
 - `github.com/mattermost-community/mattermost-plugin-autolink` `1.4.1-0.20241105205450-79c240cde7d6` (golang, `go.mod`)
-- `github.com/mattermost/mattermost/server/public` `0.3.0` (golang, `go.mod`)
+- `github.com/mattermost/mattermost/server/public` `0.6.1` (golang, `go.mod`)
 - `github.com/pkg/errors` `0.9.1` (golang, `go.mod`)
 - `github.com/rudderlabs/analytics-go` `3.3.3+incompatible` (golang, `go.mod`)
-- `github.com/stretchr/testify` `1.11.1` (golang, `go.mod`)
+- `github.com/stretchr/testify` `1.12.1` (golang, `go.mod`)
 - `github.com/trivago/tgo` `1.0.7` (golang, `go.mod`)
-- `golang.org/x/oauth2` `0.36.0` (golang, `go.mod`)
-- `golang.org/x/text` `0.41.0` (golang, `go.mod`)
+- `golang.org/x/oauth2` `0.37.0` (golang, `go.mod`)
+- `golang.org/x/text` `0.43.0` (golang, `go.mod`)
 - `gopkg.in/yaml.v3` `3.0.1` (golang, `go.mod`)
 - `@babel/cli` `7.28.3` (npm, `webapp/package-lock.json`)
 - `@babel/cli` `7.28.3` (npm, `webapp/package.json`)
@@ -200,7 +200,7 @@ graph TD;
 - `@babel/preset-env` `7.26.0` (npm, `webapp/package-lock.json`)
 - `@babel/preset-env` `7.26.0` (npm, `webapp/package.json`)
 - `@babel/preset-react` `7.26.3` (npm, `webapp/package-lock.json`)
-- ... (+1269 more dependencies)
+- ... (+1268 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -213,7 +213,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__cursor[".cursor"]:::atlasCategory
-        mod_6aa2c028_1001_47d6_98dd_60e0db832d5d["6aa2c028-1001-47d6-98dd-60e0db832d5d"]:::atlasCategory
+        mod_c7449974_32f9_4ded_92a4_408d438557d4["c7449974-32f9-4ded-92a4-408d438557d4"]:::atlasCategory
         mod_e2e_playwright["e2e/playwright"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -229,7 +229,7 @@ flowchart LR
         job_e2e_yml_visual["e2e.yml#visual"]:::atlasJob
     end
     mod__cursor -->|PACKAGED_BY| art__cursor_Dockerfile
-    mod_6aa2c028_1001_47d6_98dd_60e0db832d5d -->|PACKAGED_BY| art_docker_compose_yml
+    mod_c7449974_32f9_4ded_92a4_408d438557d4 -->|PACKAGED_BY| art_docker_compose_yml
     mod_e2e_playwright -->|BUILT_BY| job_e2e_yml_contract_drift
     mod_e2e_playwright -->|BUILT_BY| job_e2e_yml_playwright
     mod_e2e_playwright -->|BUILT_BY| job_e2e_yml_real_cloud_parity
@@ -245,7 +245,7 @@ flowchart LR
 ```
 
 - `.cursor` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
-- `6aa2c028-1001-47d6-98dd-60e0db832d5d` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `c7449974-32f9-4ded-92a4-408d438557d4` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e.yml#contract-drift` (ci_job)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e.yml#playwright` (ci_job)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e.yml#real-cloud-parity` (ci_job)

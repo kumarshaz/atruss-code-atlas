@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/wicket
 # Repository Architecture Analysis: apache/wicket
 
 ## Metadata
-- **SHA**: `bbf008af3f0aa7167ff383ff7b9912c83716f31a`
+- **SHA**: `c7e6a691c1e1fc0998103ea723e53e6942008863`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for apache/wicket
 - **component_count**: 63
 - **dead_code_count**: 24
 - **dead_code_symbols**: 24 entry(ies)
-- **duplication_pct**: 88.73
+- **duplication_pct**: 88.75
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3608
+- **files_analyzed**: 3619
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 481371
+- **loc**: 488303
 - **max_cognitive_complexity**: 93
 - **max_cyclomatic_complexity**: 56
-- **sloc**: 253658
-- **test_file_count**: 2819
+- **sloc**: 258668
+- **test_file_count**: 2832
 
 # Architecture: apache/wicket
 
 ## Context
 - **Repository**: `apache/wicket`
-- **SHA**: `bbf008af3f0aa7167ff383ff7b9912c83716f31a`
+- **SHA**: `c7e6a691c1e1fc0998103ea723e53e6942008863`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -162,28 +162,28 @@ Showing top 60 representative components out of 63 across 32 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (51.01/100)
-- **Technical Debt Score**: 48.99
-- **Estimated Remediation Effort**: 628.99h
+- **Overall Grade**: `F` (51.02/100)
+- **Technical Debt Score**: 48.98
+- **Estimated Remediation Effort**: 627.50h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.54, max_cc=56, duplication=88.73%, dead_code=24 |
-| Dependency Health | `A` | 96.09 | 0.15 | dependencies=1267, outdated=0, vulnerable=99, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.95, max_cognitive=93, fitness_violations=3, oversized_files=22 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.54, max_cc=56, duplication=88.75%, dead_code=24 |
+| Dependency Health | `A` | 96.10 | 0.15 | dependencies=1268, outdated=0, vulnerable=99, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.95, max_cognitive=93, fitness_violations=3, oversized_files=21 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=555, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.73) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.75) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (93.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (56.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1267 | **Vulnerabilities**: 555 | **Secrets**: 0
+- **Dependencies Parsed**: 1268 | **Vulnerabilities**: 555 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -258,7 +258,7 @@ Showing top 60 representative components out of 63 across 32 module group(s):
 - `jakarta.servlet:jakarta.servlet-api` `6.1.0` (Maven, `pom.xml`)
 - `jakarta.validation:jakarta.validation-api` `*` (Maven, `wicket-bean-validation/pom.xml`)
 - `jakarta.validation:jakarta.validation-api` `*` (Maven, `wicket-examples/pom.xml`)
-- ... (+1237 more dependencies)
+- ... (+1238 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

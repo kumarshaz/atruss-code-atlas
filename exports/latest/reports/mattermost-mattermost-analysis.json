@@ -1,18 +1,18 @@
 {
   "repository": "mattermost/mattermost",
-  "sha": "54d229fba8c6f4d4688bc9102ad3f8b5aeb15740",
+  "sha": "dc8079d73f0f642fffa1c03934dcc54f9700448a",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 4257,
-    "loc": 1366413,
-    "sloc": 1042023,
-    "component_count": 389,
+    "files_analyzed": 4305,
+    "loc": 1389779,
+    "sloc": 1064680,
+    "component_count": 390,
     "avg_cyclomatic_complexity": 3.29,
     "max_cyclomatic_complexity": 53,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.59,
     "max_cognitive_complexity": 98,
-    "duplication_pct": 17.21,
+    "duplication_pct": 16.77,
     "dead_code_count": 89,
     "dead_code_symbols": [
       {
@@ -78,32 +78,32 @@
       {
         "name": "setRequired",
         "file": "e2e-tests/playwright/lib/src/ui/components/system_console/sections/system_attributes/global_attributes.ts",
-        "line": 101
+        "line": 118
       },
       {
         "name": "clickRequired",
         "file": "e2e-tests/playwright/lib/src/ui/components/system_console/sections/system_attributes/global_attributes.ts",
-        "line": 109
+        "line": 126
       },
       {
         "name": "openChannelsWithoutValueModal",
         "file": "e2e-tests/playwright/lib/src/ui/components/system_console/sections/system_attributes/global_attributes.ts",
-        "line": 117
+        "line": 134
       },
       {
         "name": "openNotifyChannelAdminsModal",
         "file": "e2e-tests/playwright/lib/src/ui/components/system_console/sections/system_attributes/global_attributes.ts",
-        "line": 129
+        "line": 146
       },
       {
         "name": "setChangePolicy",
         "file": "e2e-tests/playwright/lib/src/ui/components/system_console/sections/system_attributes/global_attributes.ts",
-        "line": 139
+        "line": 156
       },
       {
         "name": "setDisplayLocations",
         "file": "e2e-tests/playwright/lib/src/ui/components/system_console/sections/system_attributes/global_attributes.ts",
-        "line": 144
+        "line": 161
       },
       {
         "name": "clickEdit",
@@ -269,7 +269,7 @@
     "file_complexities": [
       {
         "file": "docs/site/scripts/gen-documentation-sidebar.mjs",
-        "loc": 2206,
+        "loc": 2208,
         "cyclomatic": 375,
         "cognitive": 539
       },
@@ -286,16 +286,16 @@
         "cognitive": 157
       },
       {
+        "file": "e2e-tests/cypress/webhook_serve.js",
+        "loc": 1485,
+        "cyclomatic": 116,
+        "cognitive": 133
+      },
+      {
         "file": "docs/site/src/components/SecurityUpdates/index.tsx",
         "loc": 608,
         "cyclomatic": 94,
         "cognitive": 129
-      },
-      {
-        "file": "e2e-tests/cypress/webhook_serve.js",
-        "loc": 1296,
-        "cyclomatic": 111,
-        "cognitive": 125
       },
       {
         "file": ".github/actions/save-junit-report-tms/src/main.ts",
@@ -920,7 +920,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 4113,
+    "test_file_count": 4152,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -3829,7 +3829,7 @@
             {
               "name": "ci/e2e-autofix-plan",
               "id": "plan",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-watch@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-watch@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "repository": "${{ github.repository }}",
                 "gh-run-id": "${{ github.event.workflow_run.id }}",
@@ -3860,7 +3860,7 @@
             {
               "name": "ci/e2e-autofix-record",
               "if": "always() && steps.plan.outcome == 'success'",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-watch/record@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-watch/record@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "results": "${{ steps.send.outputs.results || '[]' }}"
               }
@@ -3885,33 +3885,9 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'autofix' step 1 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-watch@main'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'autofix' step 3 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-watch/record@main'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'autofix' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'autofix' step 1 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-watch@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-autofix-on-merge.yml",
-          "start_line": 50,
-          "end_line": 50,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'autofix' step 3 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-watch/record@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-autofix-on-merge.yml",
-          "start_line": 136,
-          "end_line": 136,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -4187,7 +4163,7 @@
                 "HEAD_REF": "${{ needs.resolve-pr.outputs.HEAD_REF }}",
                 "INPUT_RUN_ROLLING_UPGRADES": "${{ inputs.run_rolling_upgrades }}"
               },
-              "run": "# Get the base branch of the PR and changed files\nBASE_SHA=$(gh api \"repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}\" --jq '.base.sha')\nCHANGED_FILES=$(git diff --name-only \"${BASE_SHA}...${COMMIT_SHA}\")\n\necho \"Changed files:\"\necho \"$CHANGED_FILES\"\n\n# Determine should_run for regular E2E tests\nif [ -n \"$INPUT_PR_NUMBER\" ]; then\n  # Manual trigger: always run E2E tests\n  echo \"Manual trigger detected - skipping file change check for regular E2E\"\n  SHOULD_RUN=\"true\"\nelse\n  # Automated trigger: check for relevant file changes\n  echo \"Automated trigger detected - checking for relevant file changes\"\n  SHOULD_RUN=\"false\"\n\n  if echo \"$CHANGED_FILES\" | grep -qE '^server/.*\\.go$'; then\n    echo \"Found server Go file changes\"\n    SHOULD_RUN=\"true\"\n  fi\n\n  if echo \"$CHANGED_FILES\" | grep -qE '^webapp/.*\\.(ts|tsx|js|jsx)$'; then\n    echo \"Found webapp TypeScript/JavaScript file changes\"\n    SHOULD_RUN=\"true\"\n  fi\n\n  if echo \"$CHANGED_FILES\" | grep -qE '^e2e-tests/.*\\.(ts|tsx|js|jsx)$'; then\n    echo \"Found e2e-tests TypeScript/JavaScript file changes\"\n    SHOULD_RUN=\"true\"\n  fi\n\n  if echo \"$CHANGED_FILES\" | grep -qE '^\\.github/workflows/(e2e-.*|server-image-check)\\.yml$'; then\n    echo \"Found E2E CI workflow file changes\"\n    SHOULD_RUN=\"true\"\n  fi\nfi\n\necho \"should_run=${SHOULD_RUN}\" >> $GITHUB_OUTPUT\necho \"Should run E2E tests: ${SHOULD_RUN}\"\n\n# Check for FIPS-related conditions\nSHOULD_RUN_FIPS=\"false\"\n\nif echo \"$HEAD_REF\" | grep -iqE 'fips'; then\n  echo \"Branch name '$HEAD_REF' contains 'fips'\"\n  SHOULD_RUN_FIPS=\"true\"\nfi\n\nif echo \"$CHANGED_FILES\" | grep -qE '(^|/)go\\.mod$'; then\n  echo \"Found go.mod file changes\"\n  SHOULD_RUN_FIPS=\"true\"\nfi\n\nif echo \"$CHANGED_FILES\" | grep -qE '^server/build/Dockerfile\\.(buildenv-)?fips$'; then\n  echo \"Found FIPS Dockerfile changes\"\n  SHOULD_RUN_FIPS=\"true\"\nfi\n\necho \"should_run_fips=${SHOULD_RUN_FIPS}\" >> $GITHUB_OUTPUT\necho \"Should run FIPS E2E tests: ${SHOULD_RUN_FIPS}\"\n\n# Rolling upgrades: opt-in on manual dispatch, or auto when the PR touches the harness.\nSHOULD_RUN_ROLLING_UPGRADES=\"false\"\nif [ \"$INPUT_RUN_ROLLING_UPGRADES\" = \"true\" ]; then\n  echo \"Manual rolling-upgrades opt-in detected\"\n  SHOULD_RUN_ROLLING_UPGRADES=\"true\"\nelif echo \"$CHANGED_FILES\" | grep -qE '^e2e-tests/playwright/(upgrade-specs/|script/resolve_upgrade_matrix\\.mjs)'; then\n  echo \"Found Playwright upgrade-path harness changes\"\n  SHOULD_RUN_ROLLING_UPGRADES=\"true\"\nelif echo \"$CHANGED_FILES\" | grep -qE '^\\.github/workflows/e2e-tests-playwright-rolling-upgrades'; then\n  echo \"Found Playwright rolling-upgrade workflow changes\"\n  SHOULD_RUN_ROLLING_UPGRADES=\"true\"\n# Server-side surfaces an upgrade has to survive: schema and config migrations, the\n# app-layer data migrations, and the version list the from-version matrix is derived from.\nelif echo \"$CHANGED_FILES\" | grep -qE '^server/(channels/db/migrations/|config/migrations/|channels/app/(migrations|permissions_migrations)\\.go$|public/model/version\\.go$)'; then\n  echo \"Found server migration or version changes\"\n  SHOULD_RUN_ROLLING_UPGRADES=\"true\"\nfi\n\necho \"should_run_rolling_upgrades=${SHOULD_RUN_ROLLING_UPGRADES}\" >> $GITHUB_OUTPUT\necho \"Should run rolling upgrades: ${SHOULD_RUN_ROLLING_UPGRADES}\"\n\n# Subpath: run the full suite against a server booted under a subpath when subpath-specific\n# server code or test specs changed.\nSHOULD_RUN_SUBPATH=\"false\"\nif echo \"$CHANGED_FILES\" | grep -qE '^server/channels/utils/subpath\\.go$'; then\n  echo \"Found server subpath.go changes\"\n  SHOULD_RUN_SUBPATH=\"true\"\nelif echo \"$CHANGED_FILES\" | grep -qE '^e2e-tests/playwright/specs/functional/subpath/'; then\n  echo \"Found subpath spec changes\"\n  SHOULD_RUN_SUBPATH=\"true\"\nelif echo \"$CHANGED_FILES\" | grep -qE '^(\\.github/workflows/e2e-tests-playwright(-template)?\\.yml|e2e-tests/playwright/(playwright\\.config\\.ts|lib/src/(flag\\.ts|test_config\\.ts|browser_context\\.ts|test_fixture\\.ts|util\\.ts|server/server_env\\.ts|ui/pages/(channels|system_console)\\.ts|containers/(nginx_container\\.ts|mattermost_container\\.ts|stack\\.ts|constants\\.ts|default_images\\.ts|requirements\\.ts))))$'; then\n  echo \"Found subpath deployment implementation changes\"\n  SHOULD_RUN_SUBPATH=\"true\"\nfi\n\necho \"should_run_subpath=${SHOULD_RUN_SUBPATH}\" >> $GITHUB_OUTPUT\necho \"Should run subpath E2E tests: ${SHOULD_RUN_SUBPATH}\"\n"
+              "run": "# Get the base branch of the PR and changed files\nBASE_SHA=$(gh api \"repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}\" --jq '.base.sha')\nCHANGED_FILES=$(git diff --name-only \"${BASE_SHA}...${COMMIT_SHA}\")\n\necho \"Changed files:\"\necho \"$CHANGED_FILES\"\n\n# Determine should_run for regular E2E tests\nif [ -n \"$INPUT_PR_NUMBER\" ]; then\n  # Manual trigger: always run E2E tests\n  echo \"Manual trigger detected - skipping file change check for regular E2E\"\n  SHOULD_RUN=\"true\"\nelse\n  # Automated trigger: check for relevant file changes\n  echo \"Automated trigger detected - checking for relevant file changes\"\n  SHOULD_RUN=\"false\"\n\n  if echo \"$CHANGED_FILES\" | grep -qE '^server/.*\\.go$'; then\n    echo \"Found server Go file changes\"\n    SHOULD_RUN=\"true\"\n  fi\n\n  if echo \"$CHANGED_FILES\" | grep -qE '^webapp/.*\\.(ts|tsx|js|jsx)$'; then\n    echo \"Found webapp TypeScript/JavaScript file changes\"\n    SHOULD_RUN=\"true\"\n  fi\n\n  if echo \"$CHANGED_FILES\" | grep -qE '^e2e-tests/.*\\.(ts|tsx|js|jsx)$'; then\n    echo \"Found e2e-tests TypeScript/JavaScript file changes\"\n    SHOULD_RUN=\"true\"\n  fi\n\n  if echo \"$CHANGED_FILES\" | grep -qE '^\\.github/workflows/(e2e-.*|server-image-check)\\.yml$'; then\n    echo \"Found E2E CI workflow file changes\"\n    SHOULD_RUN=\"true\"\n  fi\nfi\n\necho \"should_run=${SHOULD_RUN}\" >> $GITHUB_OUTPUT\necho \"Should run E2E tests: ${SHOULD_RUN}\"\n\n# Check for FIPS-related conditions\nSHOULD_RUN_FIPS=\"false\"\n\nif echo \"$HEAD_REF\" | grep -iqE 'fips'; then\n  echo \"Branch name '$HEAD_REF' contains 'fips'\"\n  SHOULD_RUN_FIPS=\"true\"\nfi\n\nif echo \"$CHANGED_FILES\" | grep -qE '(^|/)go\\.mod$'; then\n  echo \"Found go.mod file changes\"\n  SHOULD_RUN_FIPS=\"true\"\nfi\n\nif echo \"$CHANGED_FILES\" | grep -qE '^server/build/Dockerfile\\.(buildenv-)?fips$'; then\n  echo \"Found FIPS Dockerfile changes\"\n  SHOULD_RUN_FIPS=\"true\"\nfi\n\necho \"should_run_fips=${SHOULD_RUN_FIPS}\" >> $GITHUB_OUTPUT\necho \"Should run FIPS E2E tests: ${SHOULD_RUN_FIPS}\"\n\n# Rolling upgrades: opt-in on manual dispatch, or auto when the PR touches the harness.\nSHOULD_RUN_ROLLING_UPGRADES=\"false\"\nif [ \"$INPUT_RUN_ROLLING_UPGRADES\" = \"true\" ]; then\n  echo \"Manual rolling-upgrades opt-in detected\"\n  SHOULD_RUN_ROLLING_UPGRADES=\"true\"\nelif echo \"$CHANGED_FILES\" | grep -qE '^e2e-tests/playwright/(upgrade-specs/|script/resolve_upgrade_matrix\\.mjs)'; then\n  echo \"Found Playwright upgrade-path harness changes\"\n  SHOULD_RUN_ROLLING_UPGRADES=\"true\"\nelif echo \"$CHANGED_FILES\" | grep -qE '^\\.github/workflows/e2e-tests-playwright-rolling-upgrades'; then\n  echo \"Found Playwright rolling-upgrade workflow changes\"\n  SHOULD_RUN_ROLLING_UPGRADES=\"true\"\n# Server-side surfaces an upgrade has to survive: schema and config migrations, the\n# app-layer data migrations, and the version list the from-version matrix is derived from.\nelif echo \"$CHANGED_FILES\" | grep -qE '^server/(channels/db/migrations/|config/migrations/|channels/app/(migrations|permissions_migrations)\\.go$|public/model/version\\.go$)'; then\n  echo \"Found server migration or version changes\"\n  SHOULD_RUN_ROLLING_UPGRADES=\"true\"\nfi\n\necho \"should_run_rolling_upgrades=${SHOULD_RUN_ROLLING_UPGRADES}\" >> $GITHUB_OUTPUT\necho \"Should run rolling upgrades: ${SHOULD_RUN_ROLLING_UPGRADES}\"\n\n# Subpath: run the full suite against a server booted under a subpath when the change can affect it:\n# subpath code and specs, the webapp build (webpack pin, config, root.html) and the server Dockerfile.\n# See .github/scripts/e2e-subpath-relevant.sh for the list.\nSHOULD_RUN_SUBPATH=\"false\"\n# The script is read from the PR's base commit, not the PR checkout: this step holds GH_TOKEN, so it must\n# not run code the PR can edit, and a PR cut before the script existed still gets a decision.\nSUBPATH_SCRIPT=$(git show \"${BASE_SHA}:.github/scripts/e2e-subpath-relevant.sh\" 2>/dev/null || true)\nif [ -n \"$SUBPATH_SCRIPT\" ]; then\n  if SUBPATH_REASON=$(echo \"$CHANGED_FILES\" | bash -c \"$SUBPATH_SCRIPT\"); then\n    echo \"Found subpath-relevant changes: ${SUBPATH_REASON}\"\n    SHOULD_RUN_SUBPATH=\"true\"\n  fi\n# Base branches without the script (older release branches) only get this narrower check.\nelif echo \"$CHANGED_FILES\" | grep -qE '^(server/channels/utils/subpath\\.go|e2e-tests/playwright/specs/functional/subpath/)'; then\n  echo \"Found subpath code or spec changes\"\n  SHOULD_RUN_SUBPATH=\"true\"\nfi\n\necho \"should_run_subpath=${SHOULD_RUN_SUBPATH}\" >> $GITHUB_OUTPUT\necho \"Should run subpath E2E tests: ${SHOULD_RUN_SUBPATH}\"\n"
             }
           ]
         },
@@ -4522,7 +4498,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-tests-ci.yml",
           "start_line": 140,
-          "end_line": 269,
+          "end_line": 273,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -4718,7 +4694,7 @@
             },
             {
               "name": "ci/claim-status",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "composite-identity": "${{ steps.composite-identity.outputs.composite-identity-json }}",
                 "status-context": "${{ inputs.context_name }}",
@@ -5126,7 +5102,6 @@
       },
       "findings": [
         "[MEDIUM] NO_CACHE: MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
-        "[HIGH] UNPINNED_ACTION: Job 'prepare-run' step 6 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'prepare-run' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'dispatch-begin' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'report' omits 'timeout-minutes', risking 360-minute hung runners."
@@ -5142,17 +5117,6 @@
           "start_line": 296,
           "end_line": 296,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'prepare-run' step 6 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-cypress-template.yml",
-          "start_line": 226,
-          "end_line": 226,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-012",
@@ -5332,7 +5296,7 @@
             },
             {
               "name": "ci/post-skip-status",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "composite-identity": "{\"repository\":\"${{ github.repository }}\",\"commit_sha\":\"${{ inputs.commit_sha }}\",\"gh_run_id\":\"${{ github.run_id }}\",\"gh_run_attempt\":\"${{ github.run_attempt }}\"}",
                 "status-context": "${{ needs.generate-build-variables.outputs.context_name }}",
@@ -5424,22 +5388,10 @@
         "max_depth": 1
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'skip' step 4 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'generate-build-variables' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'skip' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'skip' step 4 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-cypress.yml",
-          "start_line": 204,
-          "end_line": 204,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -5545,7 +5497,7 @@
               "id": "publish",
               "if": "${{ !cancelled() && inputs.composite_identity_json != '' }}",
               "continue-on-error": true,
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "composite-identity": "${{ inputs.composite_identity_json }}",
                 "status-context": "${{ inputs.context_name }}",
@@ -5575,7 +5527,7 @@
               "name": "ci/publish-result-retry",
               "id": "publish-retry",
               "if": "${{ !cancelled() && steps.publish.outcome == 'failure' }}",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "composite-identity": "${{ inputs.composite_identity_json }}",
                 "status-context": "${{ inputs.context_name }}",
@@ -5618,7 +5570,7 @@
               "id": "triage",
               "if": "${{ !cancelled() && inputs.composite_identity_json != '' && steps.result.outputs.state != 'success' }}",
               "continue-on-error": true,
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-triage@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-triage@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "composite-identity": "${{ inputs.composite_identity_json }}",
                 "status-context": "${{ inputs.context_name }}",
@@ -5649,7 +5601,7 @@
             {
               "name": "ci/refresh-lane-summary",
               "if": "${{ !cancelled() && inputs.composite_identity_json != '' && !(steps.result.outputs.state == 'success' && steps.result.outputs.published == 'true') && !(steps.triage.outcome == 'success' && steps.triage.outputs.effective-mode == 'enforce' && steps.triage.outputs.aggregate-published == 'true' && steps.lanes.outputs.triage-lanes != '') }}",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "composite-identity": "${{ inputs.composite_identity_json }}",
                 "status-context": "${{ inputs.context_name }}",
@@ -5701,58 +5653,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'lane-result' step 3 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'lane-result' step 5 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'lane-result' step 8 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-triage@main'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'lane-result' step 10 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lane-result' step 3 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-lane-result.yml",
-          "start_line": 119,
-          "end_line": 119,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lane-result' step 5 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-lane-result.yml",
-          "start_line": 166,
-          "end_line": 166,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lane-result' step 8 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-triage@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-lane-result.yml",
-          "start_line": 221,
-          "end_line": 221,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lane-result' step 10 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-lane-result.yml",
-          "start_line": 272,
-          "end_line": 272,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
@@ -5806,7 +5708,7 @@
                 "BRANCH": "${{ inputs.branch }}",
                 "COMMIT_SHA": "${{ inputs.commit_sha }}"
               },
-              "run": "# Strip refs/heads/ prefix if present\nBRANCH=\"${BRANCH#refs/heads/}\"\n\n# Validate branch is master or release-X.Y, and decide whether FIPS is supported.\n# FIPS builds were introduced in release-11.0; skip FIPS tests for older branches.\nif [[ \"$BRANCH\" == \"master\" ]]; then\n  echo \"report_type=MASTER\" >> $GITHUB_OUTPUT\n  echo \"fips_supported=true\" >> $GITHUB_OUTPUT\nelif [[ \"$BRANCH\" =~ ^release-([0-9]+)\\.[0-9]+$ ]]; then\n  echo \"report_type=RELEASE\" >> $GITHUB_OUTPUT\n  if [[ \"${BASH_REMATCH[1]}\" -ge 11 ]]; then\n    echo \"fips_supported=true\" >> $GITHUB_OUTPUT\n  else\n    echo \"fips_supported=false\" >> $GITHUB_OUTPUT\n  fi\nelse\n  echo \"::error::Branch ${BRANCH} must be 'master' or 'release-X.Y' format.\"\n  exit 1\nfi\n\necho \"ref_branch=${BRANCH}\" >> $GITHUB_OUTPUT\n\n# Validate commit exists on the branch\nif ! git merge-base --is-ancestor \"$COMMIT_SHA\" HEAD; then\n  echo \"::error::Commit ${COMMIT_SHA} is not on branch ${BRANCH}.\"\n  exit 1\nfi\n\n# Subpath: run the full suite against a server booted under a subpath when this commit\n# changed subpath-specific server code or test specs.\nCHANGED_FILES=$(git diff --name-only \"${COMMIT_SHA}^\" \"${COMMIT_SHA}\")\nSHOULD_RUN_SUBPATH=\"false\"\nif echo \"$CHANGED_FILES\" | grep -qE '^server/channels/utils/subpath\\.go$'; then\n  echo \"Found server subpath.go changes\"\n  SHOULD_RUN_SUBPATH=\"true\"\nelif echo \"$CHANGED_FILES\" | grep -qE '^e2e-tests/playwright/specs/functional/subpath/'; then\n  echo \"Found subpath spec changes\"\n  SHOULD_RUN_SUBPATH=\"true\"\nelif echo \"$CHANGED_FILES\" | grep -qE '^(\\.github/workflows/e2e-tests-playwright(-template)?\\.yml|e2e-tests/playwright/(playwright\\.config\\.ts|lib/src/(flag\\.ts|test_config\\.ts|browser_context\\.ts|test_fixture\\.ts|util\\.ts|server/server_env\\.ts|ui/pages/(channels|system_console)\\.ts|containers/(nginx_container\\.ts|mattermost_container\\.ts|stack\\.ts|constants\\.ts|default_images\\.ts|requirements\\.ts))))$'; then\n  echo \"Found subpath deployment implementation changes\"\n  SHOULD_RUN_SUBPATH=\"true\"\nfi\necho \"should_run_subpath=${SHOULD_RUN_SUBPATH}\" >> $GITHUB_OUTPUT\necho \"Should run subpath E2E tests: ${SHOULD_RUN_SUBPATH}\"\n"
+              "run": "# Strip refs/heads/ prefix if present\nBRANCH=\"${BRANCH#refs/heads/}\"\n\n# Validate branch is master or release-X.Y, and decide whether FIPS is supported.\n# FIPS builds were introduced in release-11.0; skip FIPS tests for older branches.\nif [[ \"$BRANCH\" == \"master\" ]]; then\n  echo \"report_type=MASTER\" >> $GITHUB_OUTPUT\n  echo \"fips_supported=true\" >> $GITHUB_OUTPUT\nelif [[ \"$BRANCH\" =~ ^release-([0-9]+)\\.[0-9]+$ ]]; then\n  echo \"report_type=RELEASE\" >> $GITHUB_OUTPUT\n  if [[ \"${BASH_REMATCH[1]}\" -ge 11 ]]; then\n    echo \"fips_supported=true\" >> $GITHUB_OUTPUT\n  else\n    echo \"fips_supported=false\" >> $GITHUB_OUTPUT\n  fi\nelse\n  echo \"::error::Branch ${BRANCH} must be 'master' or 'release-X.Y' format.\"\n  exit 1\nfi\n\necho \"ref_branch=${BRANCH}\" >> $GITHUB_OUTPUT\n\n# Validate commit exists on the branch\nif ! git merge-base --is-ancestor \"$COMMIT_SHA\" HEAD; then\n  echo \"::error::Commit ${COMMIT_SHA} is not on branch ${BRANCH}.\"\n  exit 1\nfi\n\n# Subpath: run the full suite against a server booted under a subpath when the change can affect it:\n# subpath code and specs, the webapp build (webpack pin, config, root.html) and the server Dockerfile.\n# See .github/scripts/e2e-subpath-relevant.sh for the list.\nCHANGED_FILES=$(git diff --name-only \"${COMMIT_SHA}^\" \"${COMMIT_SHA}\")\nSHOULD_RUN_SUBPATH=\"false\"\nif [ -x .github/scripts/e2e-subpath-relevant.sh ]; then\n  if SUBPATH_REASON=$(echo \"$CHANGED_FILES\" | .github/scripts/e2e-subpath-relevant.sh); then\n    echo \"Found subpath-relevant changes: ${SUBPATH_REASON}\"\n    SHOULD_RUN_SUBPATH=\"true\"\n  fi\n# Release branches cut before the script existed only get this narrower check.\nelif echo \"$CHANGED_FILES\" | grep -qE '^(server/channels/utils/subpath\\.go|e2e-tests/playwright/specs/functional/subpath/)'; then\n  echo \"Found subpath code or spec changes\"\n  SHOULD_RUN_SUBPATH=\"true\"\nfi\necho \"should_run_subpath=${SHOULD_RUN_SUBPATH}\" >> $GITHUB_OUTPUT\necho \"Should run subpath E2E tests: ${SHOULD_RUN_SUBPATH}\"\n"
             }
           ]
         },
@@ -6139,7 +6041,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-tests-on-merge.yml",
           "start_line": 22,
-          "end_line": 88,
+          "end_line": 89,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6149,8 +6051,8 @@
           "message": "Job 'check-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-tests-on-merge.yml",
-          "start_line": 89,
-          "end_line": 131,
+          "start_line": 90,
+          "end_line": 132,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -6787,7 +6689,7 @@
             },
             {
               "name": "ci/refresh-verified-summary",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "composite-identity": "{\"repository\":\"${{ github.repository }}\",\"commit_sha\":\"${{ needs.resolve-pr.outputs.head_sha }}\",\"gh_run_id\":\"${{ github.run_id }}\",\"gh_run_attempt\":\"${{ github.run_attempt }}\"}",
                 "status-context": "${{ steps.lanes.outputs.aggregate }}",
@@ -6827,22 +6729,10 @@
         "max_depth": 1
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'override-status' step 4 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'resolve-pr' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'override-status' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'override-status' step 4 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-override-status.yml",
-          "start_line": 137,
-          "end_line": 137,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -6965,7 +6855,7 @@
             },
             {
               "name": "ci/claim-status",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "composite-identity": "${{ steps.composite-identity.outputs.composite-identity-json }}",
                 "status-context": "${{ inputs.context_name }}",
@@ -7366,23 +7256,11 @@
         "max_depth": 4
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'prepare-run' step 6 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'prepare-run' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'dispatch-begin' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'report' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'prepare-run' step 6 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-playwright-rolling-upgrades-template.yml",
-          "start_line": 195,
-          "end_line": 195,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -7785,7 +7663,7 @@
             },
             {
               "name": "ci/claim-status",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "composite-identity": "${{ steps.composite-identity.outputs.composite-identity-json }}",
                 "status-context": "${{ inputs.context_name }}",
@@ -8186,23 +8064,11 @@
         "max_depth": 4
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'prepare-run' step 6 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'prepare-run' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'dispatch-begin' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'report' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'prepare-run' step 6 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-playwright-template.yml",
-          "start_line": 196,
-          "end_line": 196,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -8382,7 +8248,7 @@
             },
             {
               "name": "ci/post-skip-status",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "composite-identity": "{\"repository\":\"${{ github.repository }}\",\"commit_sha\":\"${{ inputs.commit_sha }}\",\"gh_run_id\":\"${{ github.run_id }}\",\"gh_run_attempt\":\"${{ github.run_attempt }}\"}",
                 "status-context": "${{ needs.generate-build-variables.outputs.context_name }}",
@@ -8513,22 +8379,10 @@
         "max_depth": 1
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'skip' step 4 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'generate-build-variables' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'skip' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'skip' step 4 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-playwright.yml",
-          "start_line": 214,
-          "end_line": 214,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -8616,7 +8470,7 @@
           "steps": [
             {
               "name": "ci/e2e-rerun",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-rerun@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-rerun@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "github-token": "${{ github.token }}",
                 "run-id": "${{ github.event.workflow_run.id }}",
@@ -8642,22 +8496,8 @@
         "is_valid_dag": true,
         "max_depth": 0
       },
-      "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'rerun' step 1 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-rerun@main'. Pin to a 40-character commit SHA."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'rerun' step 1 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-rerun@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-rerun.yml",
-          "start_line": 29,
-          "end_line": 29,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        }
-      ],
+      "findings": [],
+      "anti_patterns": [],
       "cross_workflow_edges": [
         {
           "source_workflow": "E2E Tests (master/release - merge)",
@@ -8862,7 +8702,7 @@
             },
             {
               "name": "ci/refresh-verified-summary",
-              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main",
+              "uses": "mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@025f45327d8739b72fea5464bc6f5104bf02da62",
               "with": {
                 "composite-identity": "{\"repository\":\"${{ github.repository }}\",\"commit_sha\":\"${{ github.event.pull_request.head.sha }}\",\"gh_run_id\":\"${{ github.run_id }}\",\"gh_run_attempt\":\"${{ github.run_attempt }}\"}",
                 "status-context": "${{ steps.lanes.outputs.aggregate }}",
@@ -8914,21 +8754,9 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'approve-e2e' step 5 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'approve-e2e' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'approve-e2e' step 5 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-verified-label.yml",
-          "start_line": 145,
-          "end_line": 145,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -9381,32 +9209,6 @@
             }
           ]
         },
-        "check-files": {
-          "name": "Report non-English translation file changes",
-          "runs-on": "ubuntu-22.04",
-          "steps": [
-            {
-              "name": "Checkout code",
-              "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
-              "with": {
-                "persist-credentials": false
-              }
-            },
-            {
-              "name": "Get changed files",
-              "id": "changed-files",
-              "uses": "tj-actions/changed-files@22103cc46bda19c2b464ffe86db46df6922fd323",
-              "with": {
-                "files": "server/i18n/*.json\nwebapp/channels/src/i18n/*.json\n!server/i18n/en.json\n!webapp/channels/src/i18n/en.json\n"
-              }
-            },
-            {
-              "name": "Check changed files",
-              "if": "steps.changed-files.outputs.any_changed == 'true'",
-              "run": "echo \"::notice title=Non-English i18n files changed::This PR changes non-English translation files. The check-changes job holds every translation it adds or changes to the rules in i18n/AGENTS.md.\"\n"
-            }
-          ]
-        },
         "verify": {
           "name": "Verify translations",
           "needs": "buildenv",
@@ -9435,7 +9237,7 @@
               "uses": "./.github/actions/run-in-buildenv",
               "with": {
                 "build-server-tag": "${{ needs.buildenv.outputs.build-server-tag }}",
-                "run": "make i18n-verify-all"
+                "run": "make i18n-verify-all I18N_TRANSLATION_RUN=${{ env.I18N_TRANSLATION_RUN }}"
               }
             }
           ]
@@ -9482,14 +9284,6 @@
           "environment": null
         },
         {
-          "id": "check-files",
-          "name": "Report non-English translation file changes",
-          "runner": "ubuntu-22.04",
-          "steps_count": 3,
-          "needs": [],
-          "environment": null
-        },
-        {
           "id": "verify",
           "name": "Verify translations",
           "runner": "ubuntu-24.04",
@@ -9509,14 +9303,13 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
+        "node_count": 3,
         "edge_count": 1,
         "is_valid_dag": true,
         "max_depth": 1
       },
       "findings": [
         "[LOW] NO_TIMEOUT: Job 'buildenv' omits 'timeout-minutes', risking 360-minute hung runners.",
-        "[LOW] NO_TIMEOUT: Job 'check-files' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'verify' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'check-changes' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -9528,19 +9321,8 @@
           "message": "Job 'buildenv' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/i18n-ci-template.yml",
-          "start_line": 28,
-          "end_line": 56,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-files' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/i18n-ci-template.yml",
-          "start_line": 58,
-          "end_line": 81,
+          "start_line": 33,
+          "end_line": 61,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -9550,8 +9332,8 @@
           "message": "Job 'verify' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/i18n-ci-template.yml",
-          "start_line": 82,
-          "end_line": 104,
+          "start_line": 63,
+          "end_line": 85,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -9561,8 +9343,8 @@
           "message": "Job 'check-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/i18n-ci-template.yml",
-          "start_line": 106,
-          "end_line": 132,
+          "start_line": 87,
+          "end_line": 113,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -9571,28 +9353,24 @@
         "betweenness_centrality": {
           "buildenv": 0.0,
           "check-changes": 0.0,
-          "check-files": 0.0,
           "verify": 0.0
         },
         "pagerank": {
-          "buildenv": 0.206186,
-          "check-changes": 0.206186,
-          "check-files": 0.206186,
-          "verify": 0.381443
+          "buildenv": 0.25974,
+          "check-changes": 0.25974,
+          "verify": 0.48052
         },
         "downstream_impact": {
           "buildenv": [
             "verify"
           ],
           "check-changes": [],
-          "check-files": [],
           "verify": []
         },
         "critical_nodes": [
           "verify",
           "buildenv",
-          "check-changes",
-          "check-files"
+          "check-changes"
         ],
         "max_blast_radius": 1
       }
@@ -10040,7 +9818,7 @@
             "id-token": "write"
           },
           "if": "github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft == false &&\n github.event.pull_request.head.repo.full_name == 'mattermost/mattermost')",
-          "uses": "mattermost/mattermost-test-automation-toolkit/.github/workflows/pr-test-analysis.yml@b51a481e3fe6332053be09800d59da1a8c3e3e2e",
+          "uses": "mattermost/mattermost-test-automation-toolkit/.github/workflows/pr-test-analysis.yml@a022ce0e418dbf3d286d0a08da5228209fc45f40",
           "with": {
             "pr_number": "${{ github.event.pull_request.number || inputs.pr_number }}",
             "target_repo": "mattermost/mattermost",
@@ -14596,6 +14374,13 @@
       "dependencies": []
     },
     {
+      "name": "POST_dialog_preview",
+      "type": "API_ROUTE",
+      "file": "e2e-tests/cypress/webhook_serve.js",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "POST_field_refresh_source",
       "type": "API_ROUTE",
       "file": "e2e-tests/cypress/webhook_serve.js",
@@ -16015,6 +15800,12 @@
       "line": 1
     },
     {
+      "name": "property_value_count_test",
+      "type": "module",
+      "file": "server/channels/api4/property_value_count_test.go",
+      "line": 1
+    },
+    {
       "name": "ratelimit_test",
       "type": "module",
       "file": "server/channels/api4/ratelimit_test.go",
@@ -16120,6 +15911,12 @@
       "name": "scheme_test",
       "type": "module",
       "file": "server/channels/api4/scheme_test.go",
+      "line": 1
+    },
+    {
+      "name": "scoped_session_test",
+      "type": "module",
+      "file": "server/channels/api4/scoped_session_test.go",
       "line": 1
     },
     {
@@ -16252,6 +16049,12 @@
       "name": "upload_test",
       "type": "module",
       "file": "server/channels/api4/upload_test.go",
+      "line": 1
+    },
+    {
+      "name": "url_length_test",
+      "type": "module",
+      "file": "server/channels/api4/url_length_test.go",
       "line": 1
     },
     {
@@ -16601,45 +16404,27 @@
       "type": "module",
       "file": "server/channels/app/channel_discoverable_visibility_test.go",
       "line": 1
-    },
-    {
-      "name": "channel_guards",
-      "type": "module",
-      "file": "server/channels/app/channel_guards.go",
-      "line": 1
-    },
-    {
-      "name": "channel_guards_test",
-      "type": "module",
-      "file": "server/channels/app/channel_guards_test.go",
-      "line": 1
-    },
-    {
-      "name": "channel_join_request",
-      "type": "module",
-      "file": "server/channels/app/channel_join_request.go",
-      "line": 1
     }
   ],
   "scorecard": {
     "overall_score": 36.44,
     "overall_grade": "F",
     "technical_debt_score": 63.56,
-    "remediation_hours": 734.08,
+    "remediation_hours": 725.49,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 28.84,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.29, max_cc=53, duplication=17.21%, dead_code=89"
+        "details": "avg_cc=3.29, max_cc=53, duplication=16.77%, dead_code=89"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=537, secrets=8, pipeline_security_findings=25"
+        "details": "vulnerabilities=550, secrets=8, pipeline_security_findings=11"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -16660,14 +16445,14 @@
         "score": 97.5,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=6250, outdated=0, vulnerable=312, has_lockfile=True"
+        "details": "dependencies=6250, outdated=0, vulnerable=313, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=64, operational_antipatterns=108, parallel_branches=True"
+        "details": "workflows=64, operational_antipatterns=107, parallel_branches=True"
       }
     }
   },
@@ -29406,7 +29191,11 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "cssdb",
@@ -61049,7 +60838,10 @@
       "license": "BSD-3-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-85hq-9rm8-3w8q",
+        "GHSA-vr58-973w-rrxh"
+      ]
     },
     {
       "name": "pump",
@@ -62722,9 +62514,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/config",
-      "version": "1.33.24",
+      "version": "1.33.26",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.24",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@1.33.26",
       "manifest_file": "server/go.mod",
       "line": 14,
       "is_direct": true,
@@ -62735,9 +62527,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/credentials",
-      "version": "1.21.6",
+      "version": "1.21.7",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.6",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@1.21.7",
       "manifest_file": "server/go.mod",
       "line": 15,
       "is_direct": true,
@@ -63017,9 +62809,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6278"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "github.com/h2non/go-is-svg",
@@ -63335,9 +63125,9 @@
     },
     {
       "name": "github.com/opensearch-project/opensearch-go/v4",
-      "version": "4.8.2",
+      "version": "4.8.3",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/opensearch-project/opensearch-go/v4@4.8.2",
+      "purl": "pkg:golang/github.com/opensearch-project/opensearch-go/v4@4.8.3",
       "manifest_file": "server/go.mod",
       "line": 61,
       "is_direct": true,
@@ -63634,9 +63424,9 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.59.0",
+      "version": "0.60.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "manifest_file": "server/go.mod",
       "line": 84,
       "is_direct": true,
@@ -63669,7 +63459,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/sync",
@@ -63972,9 +63765,9 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-      "version": "1.53.3",
+      "version": "1.54.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.53.3",
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@1.54.0",
       "manifest_file": "server/go.mod",
       "line": 113,
       "is_direct": false,
@@ -63985,9 +63778,9 @@
     },
     {
       "name": "github.com/aws/smithy-go",
-      "version": "1.28.12",
+      "version": "1.28.13",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.12",
+      "purl": "pkg:golang/github.com/aws/smithy-go@1.28.13",
       "manifest_file": "server/go.mod",
       "line": 114,
       "is_direct": false,
@@ -64687,9 +64480,9 @@
     },
     {
       "name": "github.com/miekg/dns",
-      "version": "1.1.73",
+      "version": "1.1.74",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/miekg/dns@1.1.73",
+      "purl": "pkg:golang/github.com/miekg/dns@1.1.74",
       "manifest_file": "server/go.mod",
       "line": 168,
       "is_direct": false,
@@ -64895,9 +64688,9 @@
     },
     {
       "name": "github.com/pierrec/lz4/v4",
-      "version": "4.1.34",
+      "version": "4.1.35",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/pierrec/lz4/v4@4.1.34",
+      "purl": "pkg:golang/github.com/pierrec/lz4/v4@4.1.35",
       "manifest_file": "server/go.mod",
       "line": 184,
       "is_direct": false,
@@ -65051,9 +64844,9 @@
     },
     {
       "name": "github.com/spf13/afero",
-      "version": "1.15.0",
+      "version": "1.16.1",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/spf13/afero@1.15.0",
+      "purl": "pkg:golang/github.com/spf13/afero@1.16.1",
       "manifest_file": "server/go.mod",
       "line": 196,
       "is_direct": false,
@@ -65194,9 +64987,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@1.48.0",
       "manifest_file": "server/go.mod",
       "line": 207,
       "is_direct": false,
@@ -65207,9 +65000,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/log",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.48.0",
       "manifest_file": "server/go.mod",
       "line": 208,
       "is_direct": false,
@@ -65220,9 +65013,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/metric",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.48.0",
       "manifest_file": "server/go.mod",
       "line": 209,
       "is_direct": false,
@@ -65233,9 +65026,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/trace",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.48.0",
       "manifest_file": "server/go.mod",
       "line": 210,
       "is_direct": false,
@@ -65272,9 +65065,9 @@
     },
     {
       "name": "golang.org/x/exp",
-      "version": "0.0.0-20261128033645-f63ec7c7eed0",
+      "version": "0.0.0-20261206190424-7640f1e0f9bf",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/exp@0.0.0-20261128033645-f63ec7c7eed0",
+      "purl": "pkg:golang/golang.org/x/exp@0.0.0-20261206190424-7640f1e0f9bf",
       "manifest_file": "server/go.mod",
       "line": 213,
       "is_direct": false,
@@ -65298,9 +65091,9 @@
     },
     {
       "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "0.0.0-20261130183617-828f6ef09496",
+      "version": "0.0.0-20261202194610-22e8acf14972",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261130183617-828f6ef09496",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
       "manifest_file": "server/go.mod",
       "line": 215,
       "is_direct": false,
@@ -65376,9 +65169,9 @@
     },
     {
       "name": "modernc.org/libc",
-      "version": "1.82.14",
+      "version": "1.83.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/modernc.org/libc@1.82.14",
+      "purl": "pkg:golang/modernc.org/libc@1.83.0",
       "manifest_file": "server/go.mod",
       "line": 221,
       "is_direct": false,
@@ -65502,9 +65295,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6278"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "github.com/hashicorp/go-hclog",
@@ -65768,9 +65559,9 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.59.0",
+      "version": "0.60.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "manifest_file": "server/public/go.mod",
       "line": 32,
       "is_direct": true,
@@ -65803,7 +65594,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/oauth2",
@@ -66574,9 +66368,9 @@
     },
     {
       "name": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
-      "version": "0.72.0",
+      "version": "0.73.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@0.72.0",
+      "purl": "pkg:golang/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@0.73.0",
       "manifest_file": "server/public/go.mod",
       "line": 97,
       "is_direct": false,
@@ -66587,9 +66381,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@1.48.0",
       "manifest_file": "server/public/go.mod",
       "line": 98,
       "is_direct": false,
@@ -66600,9 +66394,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/log",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.48.0",
       "manifest_file": "server/public/go.mod",
       "line": 99,
       "is_direct": false,
@@ -66613,9 +66407,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/metric",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.48.0",
       "manifest_file": "server/public/go.mod",
       "line": 100,
       "is_direct": false,
@@ -66626,9 +66420,9 @@
     },
     {
       "name": "go.opentelemetry.io/otel/trace",
-      "version": "1.47.0",
+      "version": "1.48.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.48.0",
       "manifest_file": "server/public/go.mod",
       "line": 101,
       "is_direct": false,
@@ -66678,9 +66472,9 @@
     },
     {
       "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "0.0.0-20261130183617-828f6ef09496",
+      "version": "0.0.0-20261202194610-22e8acf14972",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261130183617-828f6ef09496",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
       "manifest_file": "server/public/go.mod",
       "line": 105,
       "is_direct": false,
@@ -67223,9 +67017,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6278"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "github.com/hashicorp/errwrap",
@@ -67333,9 +67125,9 @@
     },
     {
       "name": "github.com/mattermost/gosaml2",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/github.com/mattermost/gosaml2@0.10.0",
+      "purl": "pkg:golang/github.com/mattermost/gosaml2@0.11.0",
       "manifest_file": "tools/sharedchannel-test/go.mod",
       "line": 29,
       "is_direct": false,
@@ -67567,24 +67359,22 @@
     },
     {
       "name": "golang.org/x/crypto",
-      "version": "0.58.0",
+      "version": "0.60.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "manifest_file": "tools/sharedchannel-test/go.mod",
       "line": 47,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-5932"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "golang.org/x/mod",
-      "version": "0.42.0",
+      "version": "0.43.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/mod@0.42.0",
+      "purl": "pkg:golang/golang.org/x/mod@0.43.0",
       "manifest_file": "tools/sharedchannel-test/go.mod",
       "line": 48,
       "is_direct": false,
@@ -67595,22 +67385,25 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.62.0",
+      "version": "0.63.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
       "manifest_file": "tools/sharedchannel-test/go.mod",
       "line": 49,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "golang.org/x/sys",
-      "version": "0.49.0",
+      "version": "0.50.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/sys@0.49.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.50.0",
       "manifest_file": "tools/sharedchannel-test/go.mod",
       "line": 50,
       "is_direct": false,
@@ -67621,9 +67414,9 @@
     },
     {
       "name": "golang.org/x/text",
-      "version": "0.43.0",
+      "version": "0.44.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/text@0.43.0",
+      "purl": "pkg:golang/golang.org/x/text@0.44.0",
       "manifest_file": "tools/sharedchannel-test/go.mod",
       "line": 51,
       "is_direct": false,
@@ -67634,9 +67427,9 @@
     },
     {
       "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "0.0.0-20261026165753-2ffab32bce7e",
+      "version": "0.0.0-20261202194610-22e8acf14972",
       "ecosystem": "golang",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261026165753-2ffab32bce7e",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
       "manifest_file": "tools/sharedchannel-test/go.mod",
       "line": 52,
       "is_direct": false,
@@ -67790,9 +67583,9 @@
     },
     {
       "name": "@mattermost/client",
-      "version": "12.2.0",
+      "version": "12.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/client@12.2.0",
+      "purl": "pkg:npm/%40mattermost/client@12.3.0",
       "manifest_file": "webapp/channels/package.json",
       "line": 17,
       "is_direct": true,
@@ -67829,9 +67622,9 @@
     },
     {
       "name": "@mattermost/shared",
-      "version": "12.2.0",
+      "version": "12.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/shared@12.2.0",
+      "purl": "pkg:npm/%40mattermost/shared@12.3.0",
       "manifest_file": "webapp/channels/package.json",
       "line": 20,
       "is_direct": true,
@@ -67842,9 +67635,9 @@
     },
     {
       "name": "@mattermost/types",
-      "version": "12.2.0",
+      "version": "12.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/types@12.2.0",
+      "purl": "pkg:npm/%40mattermost/types@12.3.0",
       "manifest_file": "webapp/channels/package.json",
       "line": 21,
       "is_direct": true,
@@ -69835,9 +69628,9 @@
     },
     {
       "name": "mattermost-webapp",
-      "version": "12.2.0",
+      "version": "12.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/mattermost-webapp@12.2.0",
+      "purl": "pkg:npm/mattermost-webapp@12.3.0",
       "manifest_file": "webapp/package-lock.json",
       "line": 59,
       "is_direct": false,
@@ -83012,7 +82805,11 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "css.escape",
@@ -94856,7 +94653,11 @@
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "symbol-tree",
@@ -96825,9 +96626,9 @@
     },
     {
       "name": "@mattermost/client",
-      "version": "12.2.0",
+      "version": "12.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/client@12.2.0",
+      "purl": "pkg:npm/%40mattermost/client@12.3.0",
       "manifest_file": "webapp/package-lock.json",
       "line": 29576,
       "is_direct": false,
@@ -96838,9 +96639,9 @@
     },
     {
       "name": "@mattermost/components",
-      "version": "12.2.0",
+      "version": "12.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/components@12.2.0",
+      "purl": "pkg:npm/%40mattermost/components@12.3.0",
       "manifest_file": "webapp/package-lock.json",
       "line": 29598,
       "is_direct": false,
@@ -96864,9 +96665,9 @@
     },
     {
       "name": "platform/mattermost-redux",
-      "version": "12.2.0",
+      "version": "12.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/platform/mattermost-redux@12.2.0",
+      "purl": "pkg:npm/platform/mattermost-redux@12.3.0",
       "manifest_file": "webapp/package-lock.json",
       "line": 29664,
       "is_direct": false,
@@ -96877,9 +96678,9 @@
     },
     {
       "name": "@mattermost/shared",
-      "version": "12.2.0",
+      "version": "12.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/shared@12.2.0",
+      "purl": "pkg:npm/%40mattermost/shared@12.3.0",
       "manifest_file": "webapp/package-lock.json",
       "line": 29692,
       "is_direct": false,
@@ -97254,9 +97055,9 @@
     },
     {
       "name": "@mattermost/types",
-      "version": "12.2.0",
+      "version": "12.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/types@12.2.0",
+      "purl": "pkg:npm/%40mattermost/types@12.3.0",
       "manifest_file": "webapp/package-lock.json",
       "line": 30280,
       "is_direct": false,
@@ -98151,9 +97952,9 @@
     },
     {
       "name": "@mattermost/client",
-      "version": "12.2.0",
+      "version": "12.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/client@12.2.0",
+      "purl": "pkg:npm/%40mattermost/client@12.3.0",
       "manifest_file": "webapp/platform/mattermost-redux/package.json",
       "line": 42,
       "is_direct": true,
@@ -98164,9 +97965,9 @@
     },
     {
       "name": "@mattermost/types",
-      "version": "12.2.0",
+      "version": "12.3.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40mattermost/types@12.2.0",
+      "purl": "pkg:npm/%40mattermost/types@12.3.0",
       "manifest_file": "webapp/platform/mattermost-redux/package.json",
       "line": 43,
       "is_direct": true,
@@ -100646,6 +100447,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "docs/site/package-lock.json",
       "line": 9351
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/site/package-lock.json",
+      "line": 9494
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/site/package-lock.json",
+      "line": 9494
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "docs/site/package-lock.json",
+      "line": 9494
     },
     {
       "id": "GHSA-55q2-fjhq-7xh7",
@@ -103612,6 +103452,32 @@
       "line": 5428
     },
     {
+      "id": "GHSA-85hq-9rm8-3w8q",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.6.5",
+      "installed_version": "7.6.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e-tests/playwright/package-lock.json",
+      "line": 6057
+    },
+    {
+      "id": "GHSA-vr58-973w-rrxh",
+      "package": "protobufjs",
+      "purl": "pkg:npm/protobufjs@7.6.5",
+      "installed_version": "7.6.5",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "e2e-tests/playwright/package-lock.json",
+      "line": 6057
+    },
+    {
       "id": "GHSA-6j4f-fj2g-mc7p",
       "package": "brace-expansion",
       "purl": "pkg:npm/brace-expansion@1.1.18",
@@ -104067,30 +103933,56 @@
       "line": 61
     },
     {
-      "id": "GO-2026-6278",
-      "package": "github.com/gorilla/websocket",
-      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
-      "installed_version": "1.5.3",
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "server/go.mod",
-      "line": 36
+      "line": 86
     },
     {
-      "id": "GO-2026-6278",
-      "package": "github.com/gorilla/websocket",
-      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
-      "installed_version": "1.5.3",
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "server/go.mod",
+      "line": 86
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "server/public/go.mod",
-      "line": 11
+      "line": 34
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "server/public/go.mod",
+      "line": 34
     },
     {
       "id": "GO-2026-6179",
@@ -104119,30 +104011,30 @@
       "line": 22
     },
     {
-      "id": "GO-2026-6278",
-      "package": "github.com/gorilla/websocket",
-      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
-      "installed_version": "1.5.3",
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tools/sharedchannel-test/go.mod",
-      "line": 20
+      "line": 49
     },
     {
-      "id": "GO-2026-5932",
-      "package": "golang.org/x/crypto",
-      "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
-      "installed_version": "0.58.0",
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "tools/sharedchannel-test/go.mod",
-      "line": 47
+      "line": 49
     },
     {
       "id": "GHSA-q58r-hwc8-rm9j",
@@ -104342,8 +104234,8 @@
     {
       "id": "MAL-2022-4506",
       "package": "mattermost-webapp",
-      "purl": "pkg:npm/mattermost-webapp@12.2.0",
-      "installed_version": "12.2.0",
+      "purl": "pkg:npm/mattermost-webapp@12.3.0",
+      "installed_version": "12.3.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
@@ -104585,6 +104477,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "webapp/package-lock.json",
       "line": 15211
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 15455
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 15455
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 15455
     },
     {
       "id": "GHSA-hrxw-jjj6-2g2j",
@@ -105354,6 +105285,45 @@
       "line": 26520
     },
     {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@7.0.0",
+      "installed_version": "7.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 27573
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@7.0.0",
+      "installed_version": "7.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 27573
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@7.0.0",
+      "installed_version": "7.0.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "webapp/package-lock.json",
+      "line": 27573
+    },
+    {
       "id": "GHSA-6jpm-p5cq-9q44",
       "package": "terser",
       "purl": "pkg:npm/terser@5.51.2",
@@ -105633,8 +105603,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "docs/main/administration-guide/configure/authentication-configuration-settings.mdx",
-      "start_line": 1278,
-      "end_line": 1278,
+      "start_line": 1293,
+      "end_line": 1293,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 4.9611,
       "message": "Private key material header detected."
@@ -105722,7 +105692,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (17.21) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (16.77) exceeds policy threshold (15.0).",
       "source_component": "docs/site/scripts/gen-documentation-sidebar.mjs",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -106568,6 +106538,13 @@
       "source": "webapp",
       "source_type": "code_module",
       "target": "e2e-tests-ci.yml#check-changes",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "webapp",
+      "source_type": "code_module",
+      "target": "e2e-tests-on-merge.yml#generate-build-variables",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },

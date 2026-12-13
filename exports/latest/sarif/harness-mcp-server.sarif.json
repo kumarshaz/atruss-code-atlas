@@ -140,10 +140,10 @@
               }
             },
             {
-              "id": "GHSA-ghv9-86vm-4v8m",
-              "name": "VULNERABILITY_GHSA-ghv9-86vm-4v8m",
+              "id": "GHSA-85hq-9rm8-3w8q",
+              "name": "VULNERABILITY_GHSA-85hq-9rm8-3w8q",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-ghv9-86vm-4v8m affecting cross-spawn."
+                "text": "Known vulnerability GHSA-85hq-9rm8-3w8q affecting protobufjs."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -156,10 +156,10 @@
               }
             },
             {
-              "id": "GHSA-m6qr-m48x-3xhh",
-              "name": "VULNERABILITY_GHSA-m6qr-m48x-3xhh",
+              "id": "GHSA-v773-3wx6-qc35",
+              "name": "VULNERABILITY_GHSA-v773-3wx6-qc35",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-m6qr-m48x-3xhh affecting cross-spawn."
+                "text": "Known vulnerability GHSA-v773-3wx6-qc35 affecting protobufjs."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -172,10 +172,10 @@
               }
             },
             {
-              "id": "GHSA-w3gc-668g-rf8f",
-              "name": "VULNERABILITY_GHSA-w3gc-668g-rf8f",
+              "id": "GHSA-vr58-973w-rrxh",
+              "name": "VULNERABILITY_GHSA-vr58-973w-rrxh",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-w3gc-668g-rf8f affecting cross-spawn."
+                "text": "Known vulnerability GHSA-vr58-973w-rrxh affecting protobufjs."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -327,6 +327,60 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'pack-smoke-test' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 68,
+                  "endLine": 88
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "harness/mcp-server",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'pack-smoke-test' step 2 uses unpinned action 'pnpm/action-setup@v4'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 81,
+                  "endLine": 81
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "harness/mcp-server",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
           "message": {
@@ -340,8 +394,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 68,
-                  "endLine": 123
+                  "startLine": 90,
+                  "endLine": 145
                 }
               }
             }
@@ -367,8 +421,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 68,
-                  "endLine": 123
+                  "startLine": 90,
+                  "endLine": 145
                 }
               }
             }
@@ -394,8 +448,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 72,
-                  "endLine": 72
+                  "startLine": 94,
+                  "endLine": 94
                 }
               }
             }
@@ -421,8 +475,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 74,
-                  "endLine": 74
+                  "startLine": 96,
+                  "endLine": 96
                 }
               }
             }
@@ -449,7 +503,7 @@
                 },
                 "region": {
                   "startLine": 19,
-                  "endLine": 74
+                  "endLine": 77
                 }
               }
             }
@@ -476,7 +530,7 @@
                 },
                 "region": {
                   "startLine": 19,
-                  "endLine": 74
+                  "endLine": 77
                 }
               }
             }
@@ -503,7 +557,7 @@
                 },
                 "region": {
                   "startLine": 19,
-                  "endLine": 74
+                  "endLine": 77
                 }
               }
             }
@@ -556,8 +610,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 75,
-                  "endLine": 138
+                  "startLine": 78,
+                  "endLine": 141
                 }
               }
             }
@@ -583,8 +637,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 105,
-                  "endLine": 105
+                  "startLine": 108,
+                  "endLine": 108
                 }
               }
             }
@@ -610,8 +664,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 129,
-                  "endLine": 134
+                  "startLine": 132,
+                  "endLine": 137
                 }
               }
             }
@@ -840,10 +894,10 @@
           }
         },
         {
-          "ruleId": "GHSA-ghv9-86vm-4v8m",
+          "ruleId": "GHSA-85hq-9rm8-3w8q",
           "level": "warning",
           "message": {
-            "text": "[GHSA-ghv9-86vm-4v8m] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+            "text": "[GHSA-85hq-9rm8-3w8q] protobufjs 8.7.1: Vulnerable package protobufjs"
           },
           "locations": [
             {
@@ -853,8 +907,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 871,
-                  "endLine": 871
+                  "startLine": 1285,
+                  "endLine": 1285
                 }
               }
             }
@@ -866,10 +920,10 @@
           }
         },
         {
-          "ruleId": "GHSA-m6qr-m48x-3xhh",
+          "ruleId": "GHSA-v773-3wx6-qc35",
           "level": "warning",
           "message": {
-            "text": "[GHSA-m6qr-m48x-3xhh] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+            "text": "[GHSA-v773-3wx6-qc35] protobufjs 8.7.1: Vulnerable package protobufjs"
           },
           "locations": [
             {
@@ -879,8 +933,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 871,
-                  "endLine": 871
+                  "startLine": 1285,
+                  "endLine": 1285
                 }
               }
             }
@@ -892,10 +946,10 @@
           }
         },
         {
-          "ruleId": "GHSA-w3gc-668g-rf8f",
+          "ruleId": "GHSA-vr58-973w-rrxh",
           "level": "warning",
           "message": {
-            "text": "[GHSA-w3gc-668g-rf8f] cross-spawn 7.0.6: Vulnerable package cross-spawn"
+            "text": "[GHSA-vr58-973w-rrxh] protobufjs 8.7.1: Vulnerable package protobufjs"
           },
           "locations": [
             {
@@ -905,8 +959,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 871,
-                  "endLine": 871
+                  "startLine": 1285,
+                  "endLine": 1285
                 }
               }
             }
@@ -921,7 +975,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (96.05) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (95.74) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -973,7 +1027,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (231.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (235.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {

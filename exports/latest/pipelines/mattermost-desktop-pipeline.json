@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "desktop",
-  "sha": "5e21049ca826972a2a97a2729368811d4e7d4954",
-  "analyzed_at": "2026-12-06T16:10:32Z",
+  "sha": "0de0e5e663021c4ce96c3dff9dde7064e48771bd",
+  "analyzed_at": "2026-12-13T22:37:42Z",
   "workflows": [
     {
       "id": "build-for-pr.yml",
@@ -1459,17 +1459,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'consolidate-triage' step 2 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-triage/consolidate@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-functional.yml",
-          "start_line": 722,
-          "end_line": 722,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -1826,19 +1815,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'rerun' step 2 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-rerun@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-rerun.yml",
-          "start_line": 92,
-          "end_line": 92,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "nightly-builds.yaml",

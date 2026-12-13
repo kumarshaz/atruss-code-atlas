@@ -118,17 +118,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.20/100)
-- **Technical Debt Score**: 55.80
-- **Estimated Remediation Effort**: 208.84h
+- **Overall Grade**: `F` (44.14/100)
+- **Technical Debt Score**: 55.86
+- **Estimated Remediation Effort**: 212.85h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 36.00 | 0.20 | avg_cc=2.60, max_cc=54, duplication=90.68%, dead_code=7 |
-| Dependency Health | `A` | 90.65 | 0.15 | dependencies=123, outdated=0, vulnerable=23, has_lockfile=True |
+| Dependency Health | `A` | 90.24 | 0.15 | dependencies=123, outdated=0, vulnerable=24, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.07, max_cognitive=130, fitness_violations=3, oversized_files=23 |
 | Pipeline Health | `F` | 49.00 | 0.15 | workflows=9, operational_antipatterns=12, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=118, secrets=0, pipeline_security_findings=5 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=122, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -139,7 +139,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 123 | **Vulnerabilities**: 118 | **Secrets**: 0
+- **Dependencies Parsed**: 123 | **Vulnerabilities**: 122 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `3.25.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -226,7 +226,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_281484e8_cf1a_4173_806c_b813880a166f["281484e8-cf1a-4173-806c-b813880a166f"]:::atlasCategory
+        mod_087f69d8_aa68_46e6_adf5_ace14b801d38["087f69d8-aa68-46e6-adf5-ace14b801d38"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_all_tests_passed["ci.yml#all-tests-passed"]:::atlasJob
@@ -247,35 +247,35 @@ flowchart LR
         env_protected_branches["protected branches"]:::atlasTarget
     end
     job_release_yml_release_python_sdk -->|DEPLOYS_TO| env_protected_branches
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_ci_yml_all_tests_passed
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_ci_yml_e2e_tests
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_ci_yml_linting
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_ci_yml_type_checking
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_ci_yml_unit_tests
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_cla_gate_yml_evaluate
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_claude_review_maintainer_prs_yml_comment
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_codeql_yml_analyze
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_dependabot_merge_yml_dependabot
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_package_availability_check_yml_build
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_validate_pr_title_yml_validate_pr_title
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|BUILT_BY| job_zizmor_yml_zizmor
-    mod_281484e8_cf1a_4173_806c_b813880a166f -->|DEPLOYED_BY| job_release_yml_release_python_sdk
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_ci_yml_all_tests_passed
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_ci_yml_e2e_tests
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_ci_yml_linting
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_ci_yml_type_checking
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_ci_yml_unit_tests
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_cla_gate_yml_evaluate
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_claude_review_maintainer_prs_yml_comment
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_codeql_yml_analyze
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_dependabot_merge_yml_dependabot
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_package_availability_check_yml_build
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_validate_pr_title_yml_validate_pr_title
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|BUILT_BY| job_zizmor_yml_zizmor
+    mod_087f69d8_aa68_46e6_adf5_ace14b801d38 -->|DEPLOYED_BY| job_release_yml_release_python_sdk
 ```
 
 - `release.yml#release-python-sdk` (ci_job) --[DEPLOYS_TO]--> `protected branches` (environment)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `ci.yml#all-tests-passed` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `ci.yml#e2e-tests` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `ci.yml#linting` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `ci.yml#type-checking` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `ci.yml#unit-tests` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `cla-gate.yml#evaluate` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `claude-review-maintainer-prs.yml#comment` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `dependabot-merge.yml#dependabot` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `package-availability-check.yml#build` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `validate-pr-title.yml#validate-pr-title` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
-- `281484e8-cf1a-4173-806c-b813880a166f` (code_module) --[DEPLOYED_BY]--> `release.yml#release-python-sdk` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `ci.yml#all-tests-passed` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `ci.yml#e2e-tests` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `ci.yml#linting` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `ci.yml#type-checking` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `ci.yml#unit-tests` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `cla-gate.yml#evaluate` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `claude-review-maintainer-prs.yml#comment` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `dependabot-merge.yml#dependabot` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `package-availability-check.yml#build` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `validate-pr-title.yml#validate-pr-title` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[BUILT_BY]--> `zizmor.yml#zizmor` (ci_job)
+- `087f69d8-aa68-46e6-adf5-ace14b801d38` (code_module) --[DEPLOYED_BY]--> `release.yml#release-python-sdk` (ci_job)
 
 
 ## CI/CD Pipeline Topology

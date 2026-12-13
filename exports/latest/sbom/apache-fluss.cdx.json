@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:4d9bfb8a-ecbf-48f9-aa88-a69ed27268c1",
+  "serialNumber": "urn:uuid:15a52825-eb2c-4a26-bf4b-3420e00d99a6",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/apache/fluss@0258782e93be861f95b1c06031f8459fa7b6118d",
+      "bom-ref": "pkg:github/apache/fluss@dd248463db64278c618b658442c997deac992858",
       "name": "apache/fluss",
-      "version": "0258782e93be861f95b1c06031f8459fa7b6118d"
+      "version": "dd248463db64278c618b658442c997deac992858"
     }
   },
   "components": [
@@ -8460,7 +8460,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-gateway/Cargo.toml,fluss-rust/crates/fluss/Cargo.toml"
+          "value": "fluss-gateway/Cargo.toml,fluss-rust/crates/fluss-lake/Cargo.toml,fluss-rust/crates/fluss/Cargo.toml"
         }
       ]
     },
@@ -20529,6 +20529,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:maven/org.apache.arrow/arrow-c-data@19.0.0",
+      "name": "org.apache.arrow:arrow-c-data",
+      "version": "19.0.0",
+      "purl": "pkg:maven/org.apache.arrow/arrow-c-data@19.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-spark/fluss-spark-4.2/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:maven/org.apache.arrow/arrow-memory-netty",
       "name": "org.apache.arrow:arrow-memory-netty",
       "purl": "pkg:maven/org.apache.arrow/arrow-memory-netty",
@@ -20545,6 +20567,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "fluss-client/pom.xml,fluss-common/pom.xml,fluss-lake/fluss-lake-paimon/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/org.apache.arrow/arrow-memory-unsafe@19.0.0",
+      "name": "org.apache.arrow:arrow-memory-unsafe",
+      "version": "19.0.0",
+      "purl": "pkg:maven/org.apache.arrow/arrow-memory-unsafe@19.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-spark/fluss-spark-4.2/pom.xml"
         }
       ]
     },
@@ -20628,7 +20672,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-flink/fluss-flink-tiering/pom.xml,fluss-jmh/pom.xml,fluss-kafka/pom.xml,fluss-lake/fluss-lake-hudi/pom.xml,fluss-lake/fluss-lake-lance/pom.xml,fluss-lake/fluss-lake-paimon/pom.xml,fluss-server/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-flink/fluss-flink-tiering/pom.xml,fluss-jmh/pom.xml,fluss-kafka/pom.xml,fluss-lake/fluss-lake-hudi/pom.xml,fluss-lake/fluss-lake-lance/pom.xml,fluss-lake/fluss-lake-paimon/pom.xml,fluss-server/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -21784,7 +21828,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-docgen/pom.xml,fluss-filesystems/fluss-fs-azure/pom.xml,fluss-filesystems/fluss-fs-cos/pom.xml,fluss-filesystems/fluss-fs-gs/pom.xml,fluss-filesystems/fluss-fs-hadoop/pom.xml,fluss-filesystems/fluss-fs-hdfs/pom.xml,fluss-filesystems/fluss-fs-obs/pom.xml,fluss-filesystems/fluss-fs-oss/pom.xml,fluss-filesystems/fluss-fs-s3/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-flink/fluss-flink-tiering/pom.xml,fluss-jmh/pom.xml,fluss-kafka/pom.xml,fluss-lake/fluss-lake-hudi/pom.xml,fluss-lake/fluss-lake-iceberg-1.12/pom.xml,fluss-lake/fluss-lake-iceberg-common/pom.xml,fluss-lake/fluss-lake-iceberg/pom.xml,fluss-lake/fluss-lake-lance/pom.xml,fluss-lake/fluss-lake-paimon/pom.xml,fluss-metrics/fluss-metrics-influxdb/pom.xml,fluss-metrics/fluss-metrics-jmx/pom.xml,fluss-metrics/fluss-metrics-prometheus/pom.xml,fluss-protogen/fluss-protogen-generator/pom.xml,fluss-protogen/fluss-protogen-tests/pom.xml,fluss-rpc/pom.xml,fluss-server/pom.xml,fluss-spark/fluss-spark-tiering/pom.xml,fluss-spark/fluss-spark-ut/pom.xml,fluss-spark/pom.xml,fluss-test-coverage/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-docgen/pom.xml,fluss-filesystems/fluss-fs-azure/pom.xml,fluss-filesystems/fluss-fs-cos/pom.xml,fluss-filesystems/fluss-fs-gs/pom.xml,fluss-filesystems/fluss-fs-hadoop/pom.xml,fluss-filesystems/fluss-fs-hdfs/pom.xml,fluss-filesystems/fluss-fs-obs/pom.xml,fluss-filesystems/fluss-fs-oss/pom.xml,fluss-filesystems/fluss-fs-s3/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-flink/fluss-flink-tiering/pom.xml,fluss-jmh/pom.xml,fluss-kafka/pom.xml,fluss-lake/fluss-lake-hudi/pom.xml,fluss-lake/fluss-lake-iceberg-1.12/pom.xml,fluss-lake/fluss-lake-iceberg-common/pom.xml,fluss-lake/fluss-lake-iceberg/pom.xml,fluss-lake/fluss-lake-lance/pom.xml,fluss-lake/fluss-lake-paimon/pom.xml,fluss-metrics/fluss-metrics-influxdb/pom.xml,fluss-metrics/fluss-metrics-jmx/pom.xml,fluss-metrics/fluss-metrics-prometheus/pom.xml,fluss-protogen/fluss-protogen-generator/pom.xml,fluss-protogen/fluss-protogen-tests/pom.xml,fluss-rpc/pom.xml,fluss-server/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-tiering/pom.xml,fluss-spark/fluss-spark-ut/pom.xml,fluss-spark/pom.xml,fluss-test-coverage/pom.xml"
         }
       ]
     },
@@ -22142,7 +22186,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-dist/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
+          "value": "fluss-dist/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -22205,7 +22249,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-dist/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
+          "value": "fluss-dist/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -22310,7 +22354,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-server/pom.xml,fluss-spark/fluss-spark-ut/pom.xml,fluss-test-coverage/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-server/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml,fluss-test-coverage/pom.xml"
         }
       ]
     },
@@ -22353,7 +22397,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-dist/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-flink/fluss-flink-tiering/pom.xml,fluss-jmh/pom.xml,fluss-kafka/pom.xml,fluss-lake/fluss-lake-hudi/pom.xml,fluss-lake/fluss-lake-iceberg-1.12/pom.xml,fluss-lake/fluss-lake-iceberg-common/pom.xml,fluss-lake/fluss-lake-lance/pom.xml,fluss-lake/fluss-lake-paimon/pom.xml,fluss-spark/fluss-spark-ut/pom.xml,fluss-test-coverage/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-dist/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-flink/fluss-flink-tiering/pom.xml,fluss-jmh/pom.xml,fluss-kafka/pom.xml,fluss-lake/fluss-lake-hudi/pom.xml,fluss-lake/fluss-lake-iceberg-1.12/pom.xml,fluss-lake/fluss-lake-iceberg-common/pom.xml,fluss-lake/fluss-lake-lance/pom.xml,fluss-lake/fluss-lake-paimon/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml,fluss-test-coverage/pom.xml"
         }
       ]
     },
@@ -22564,7 +22608,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-common/pom.xml,fluss-docgen/pom.xml,fluss-filesystems/fluss-fs-azure/pom.xml,fluss-filesystems/fluss-fs-cos/pom.xml,fluss-filesystems/fluss-fs-gs/pom.xml,fluss-filesystems/fluss-fs-hadoop/pom.xml,fluss-filesystems/fluss-fs-hdfs/pom.xml,fluss-filesystems/fluss-fs-obs/pom.xml,fluss-filesystems/fluss-fs-oss/pom.xml,fluss-filesystems/fluss-fs-s3/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-flink/fluss-flink-tiering/pom.xml,fluss-jmh/pom.xml,fluss-kafka/pom.xml,fluss-lake/fluss-lake-hudi/pom.xml,fluss-lake/fluss-lake-iceberg-1.12/pom.xml,fluss-lake/fluss-lake-iceberg-common/pom.xml,fluss-lake/fluss-lake-lance/pom.xml,fluss-lake/fluss-lake-paimon/pom.xml,fluss-metrics/fluss-metrics-influxdb/pom.xml,fluss-metrics/fluss-metrics-jmx/pom.xml,fluss-metrics/fluss-metrics-prometheus/pom.xml,fluss-protogen/fluss-protogen-tests/pom.xml,fluss-rpc/pom.xml,fluss-server/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-common/pom.xml,fluss-docgen/pom.xml,fluss-filesystems/fluss-fs-azure/pom.xml,fluss-filesystems/fluss-fs-cos/pom.xml,fluss-filesystems/fluss-fs-gs/pom.xml,fluss-filesystems/fluss-fs-hadoop/pom.xml,fluss-filesystems/fluss-fs-hdfs/pom.xml,fluss-filesystems/fluss-fs-obs/pom.xml,fluss-filesystems/fluss-fs-oss/pom.xml,fluss-filesystems/fluss-fs-s3/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-flink/fluss-flink-common/pom.xml,fluss-flink/fluss-flink-tiering/pom.xml,fluss-jmh/pom.xml,fluss-kafka/pom.xml,fluss-lake/fluss-lake-hudi/pom.xml,fluss-lake/fluss-lake-iceberg-1.12/pom.xml,fluss-lake/fluss-lake-iceberg-common/pom.xml,fluss-lake/fluss-lake-lance/pom.xml,fluss-lake/fluss-lake-paimon/pom.xml,fluss-metrics/fluss-metrics-influxdb/pom.xml,fluss-metrics/fluss-metrics-jmx/pom.xml,fluss-metrics/fluss-metrics-prometheus/pom.xml,fluss-protogen/fluss-protogen-tests/pom.xml,fluss-rpc/pom.xml,fluss-server/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -23385,6 +23429,27 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:maven/org.apache.logging.log4j/log4j-slf4j2-impl",
+      "name": "org.apache.logging.log4j:log4j-slf4j2-impl",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-slf4j2-impl",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-spark/fluss-spark-4.2/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:maven/org.apache.maven.plugin-tools/maven-plugin-annotations@3.2",
       "name": "org.apache.maven.plugin-tools:maven-plugin-annotations",
       "version": "3.2",
@@ -23466,7 +23531,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-lake/fluss-lake-paimon/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
+          "value": "fluss-lake/fluss-lake-paimon/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -23487,7 +23552,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-common/pom.xml,fluss-dist/pom.xml,fluss-lake/fluss-lake-paimon/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
+          "value": "fluss-common/pom.xml,fluss-dist/pom.xml,fluss-lake/fluss-lake-paimon/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -23556,6 +23621,27 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:maven/org.apache.spark/spark-catalyst_2.13",
+      "name": "org.apache.spark:spark-catalyst_2.13",
+      "purl": "pkg:maven/org.apache.spark/spark-catalyst_2.13",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-spark/fluss-spark-4.2/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:maven/org.apache.spark/spark-core_${scala.binary.version}",
       "name": "org.apache.spark:spark-core_${scala.binary.version}",
       "purl": "pkg:maven/org.apache.spark/spark-core_${scala.binary.version}",
@@ -23577,6 +23663,27 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:maven/org.apache.spark/spark-core_2.13",
+      "name": "org.apache.spark:spark-core_2.13",
+      "purl": "pkg:maven/org.apache.spark/spark-core_2.13",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-spark/fluss-spark-4.2/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:maven/org.apache.spark/spark-sql_${scala.binary.version}",
       "name": "org.apache.spark:spark-sql_${scala.binary.version}",
       "purl": "pkg:maven/org.apache.spark/spark-sql_${scala.binary.version}",
@@ -23593,6 +23700,27 @@
         {
           "name": "atruss:manifest_files",
           "value": "fluss-spark/fluss-spark-common/pom.xml,fluss-spark/fluss-spark-tiering/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/org.apache.spark/spark-sql_2.13",
+      "name": "org.apache.spark:spark-sql_2.13",
+      "purl": "pkg:maven/org.apache.spark/spark-sql_2.13",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "Maven"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "fluss-spark/fluss-spark-4.2/pom.xml"
         }
       ]
     },
@@ -23656,7 +23784,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-rpc/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-rpc/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -23677,7 +23805,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-rpc/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-rpc/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -23698,7 +23826,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-rpc/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
+          "value": "fluss-client/pom.xml,fluss-flink/fluss-flink-1.18/pom.xml,fluss-flink/fluss-flink-1.19/pom.xml,fluss-flink/fluss-flink-1.20/pom.xml,fluss-flink/fluss-flink-2.2/pom.xml,fluss-flink/fluss-flink-2.3/pom.xml,fluss-rpc/pom.xml,fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -23720,7 +23848,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "fluss-spark/fluss-spark-ut/pom.xml"
+          "value": "fluss-spark/fluss-spark-4.2/pom.xml,fluss-spark/fluss-spark-ut/pom.xml"
         }
       ]
     },
@@ -24947,7 +25075,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/apache/fluss@0258782e93be861f95b1c06031f8459fa7b6118d",
+      "ref": "pkg:github/apache/fluss@dd248463db64278c618b658442c997deac992858",
       "dependsOn": [
         "pkg:cargo/anyhow@1.0",
         "pkg:cargo/arc-swap@1.9",
@@ -25065,7 +25193,9 @@
         "pkg:maven/io.trino/trino-testing@483",
         "pkg:maven/javax.xml.bind/jaxb-api",
         "pkg:maven/org.antlr/antlr4-runtime@4.9.3",
+        "pkg:maven/org.apache.arrow/arrow-c-data@19.0.0",
         "pkg:maven/org.apache.arrow/arrow-memory-netty",
+        "pkg:maven/org.apache.arrow/arrow-memory-unsafe@19.0.0",
         "pkg:maven/org.apache.arrow/arrow-vector",
         "pkg:maven/org.apache.commons/commons-lang3",
         "pkg:maven/org.apache.commons/commons-math3",
@@ -25198,6 +25328,7 @@
         "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.4",
         "pkg:maven/org.apache.logging.log4j/log4j-slf4j-impl",
         "pkg:maven/org.apache.logging.log4j/log4j-slf4j-impl@2.25.4",
+        "pkg:maven/org.apache.logging.log4j/log4j-slf4j2-impl",
         "pkg:maven/org.apache.maven.plugin-tools/maven-plugin-annotations@3.2",
         "pkg:maven/org.apache.maven/maven-core@3.9.9",
         "pkg:maven/org.apache.maven/maven-plugin-api@2.0",
@@ -25206,8 +25337,11 @@
         "pkg:maven/org.apache.paimon/paimon-flink-${flink.major.version}",
         "pkg:maven/org.apache.paimon/paimon-flink-1.20",
         "pkg:maven/org.apache.spark/spark-catalyst_${scala.binary.version}",
+        "pkg:maven/org.apache.spark/spark-catalyst_2.13",
         "pkg:maven/org.apache.spark/spark-core_${scala.binary.version}",
+        "pkg:maven/org.apache.spark/spark-core_2.13",
         "pkg:maven/org.apache.spark/spark-sql_${scala.binary.version}",
+        "pkg:maven/org.apache.spark/spark-sql_2.13",
         "pkg:maven/org.assertj/assertj-core",
         "pkg:maven/org.assertj/assertj-core@3.27.7",
         "pkg:maven/org.bouncycastle/bcpkix-jdk18on",
@@ -29005,7 +29139,15 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:maven/org.apache.arrow/arrow-c-data@19.0.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:maven/org.apache.arrow/arrow-memory-netty",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/org.apache.arrow/arrow-memory-unsafe@19.0.0",
       "dependsOn": []
     },
     {
@@ -29537,6 +29679,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:maven/org.apache.logging.log4j/log4j-slf4j2-impl",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:maven/org.apache.maven.plugin-tools/maven-plugin-annotations@3.2",
       "dependsOn": []
     },
@@ -29569,11 +29715,23 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:maven/org.apache.spark/spark-catalyst_2.13",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:maven/org.apache.spark/spark-core_${scala.binary.version}",
       "dependsOn": []
     },
     {
+      "ref": "pkg:maven/org.apache.spark/spark-core_2.13",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:maven/org.apache.spark/spark-sql_${scala.binary.version}",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/org.apache.spark/spark-sql_2.13",
       "dependsOn": []
     },
     {
@@ -30040,6 +30198,33 @@
       ]
     },
     {
+      "id": "GHSA-329j-jfvr-rhr6",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-329j-jfvr-rhr6"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.spark/spark-core_2.13"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-spark/fluss-spark-4.2/pom.xml"
+        }
+      ]
+    },
+    {
       "id": "GHSA-343h-94h5-c4wr",
       "source": {
         "name": "OSV",
@@ -30228,6 +30413,33 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-rust/crates/fluss/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-43xg-8wmj-cw8h",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-43xg-8wmj-cw8h"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.spark/spark-core_2.13"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-spark/fluss-spark-4.2/pom.xml"
         }
       ]
     },
@@ -31323,6 +31535,33 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-client/pom.xml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9437-39hj-3c93",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9437-39hj-3c93"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.spark/spark-core_2.13"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-spark/fluss-spark-4.2/pom.xml"
         }
       ]
     },
@@ -32562,6 +32801,33 @@
         {
           "name": "atruss:manifest_file",
           "value": "fluss-rust/bindings/python/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jwp6-cvj8-fw65",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-jwp6-cvj8-fw65"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:maven/org.apache.spark/spark-core_2.13"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-spark/fluss-spark-4.2/pom.xml"
         }
       ]
     },
@@ -36695,6 +36961,285 @@
           "versions": [
             {
               "version": "2.5.8",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-gateway/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0649"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/crates/fluss-lake/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0649"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.149",
+          "versions": [
+            {
+              "version": "1.0.149",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0649"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.151",
+          "versions": [
+            {
+              "version": "1.0.151",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-gateway/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0650"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/crates/fluss-lake/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0650"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.149",
+          "versions": [
+            {
+              "version": "1.0.149",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0650"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.151",
+          "versions": [
+            {
+              "version": "1.0.151",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-gateway/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0659"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/crates/fluss-lake/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0659"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.149",
+          "versions": [
+            {
+              "version": "1.0.149",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "fluss-rust/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0659"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.151",
+          "versions": [
+            {
+              "version": "1.0.151",
               "status": "affected"
             }
           ]

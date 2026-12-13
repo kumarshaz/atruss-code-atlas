@@ -172,22 +172,26 @@ Showing top 60 representative components out of 300 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (58.25/100)
-- **Technical Debt Score**: 41.75
-- **Estimated Remediation Effort**: 70.44h
+- **Overall Grade**: `F` (58.20/100)
+- **Technical Debt Score**: 41.80
+- **Estimated Remediation Effort**: 72.45h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=137, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 84.64 | 0.15 | dependencies=137, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=10, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=18, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2, secrets=18, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 137 | **Vulnerabilities**: 0 | **Secrets**: 18
+- **Dependencies Parsed**: 137 | **Vulnerabilities**: 2 | **Secrets**: 18
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `tests/e2e-openshift-tls-profile/01-tls-profile-override-mono/01-install-storage.yaml:17` (`private.key: LS0t***REDACTED***`)
@@ -252,12 +256,12 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a283a2a1_92e5_456a_90d6_6e8e88206384["a283a2a1-92e5-456a-90d6-6e8e88206384"]:::atlasCategory
         mod_cmd_gather["cmd/gather"]:::atlasCategory
         mod_config_manager["config/manager"]:::atlasCategory
         mod_config_manifests_openshift["config/manifests/openshift"]:::atlasCategory
         mod_config_overlays_openshift["config/overlays/openshift"]:::atlasCategory
         mod_config_samples_openshift["config/samples/openshift"]:::atlasCategory
+        mod_f622168c_2450_4316_8546_e0132f6d1ef3["f622168c-2450-4316-8546-e0132f6d1ef3"]:::atlasCategory
         mod_tests["tests"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -279,8 +283,6 @@ flowchart LR
     end
     job_e2e_yaml_e2e_tests -->|DEPLOYS_TO| env_kubernetes
     job_e2e_yaml_upgrade_tests -->|DEPLOYS_TO| env_kubernetes
-    mod_a283a2a1_92e5_456a_90d6_6e8e88206384 -->|DEPLOYED_BY| job_reusable_publish_images_yaml_publish
-    mod_a283a2a1_92e5_456a_90d6_6e8e88206384 -->|PACKAGED_BY| art_Dockerfile
     mod_cmd_gather -->|PACKAGED_BY| art_cmd_gather_Dockerfile
     mod_config_manager -->|PACKAGED_BY| art_Dockerfile
     mod_config_manager -->|PACKAGED_BY| art_cmd_gather_Dockerfile
@@ -290,6 +292,8 @@ flowchart LR
     mod_config_overlays_openshift -->|PACKAGED_BY| art_tests_Dockerfile_utils
     mod_config_samples_openshift -->|PACKAGED_BY| art_tests_Dockerfile
     mod_config_samples_openshift -->|PACKAGED_BY| art_tests_Dockerfile_utils
+    mod_f622168c_2450_4316_8546_e0132f6d1ef3 -->|DEPLOYED_BY| job_reusable_publish_images_yaml_publish
+    mod_f622168c_2450_4316_8546_e0132f6d1ef3 -->|PACKAGED_BY| art_Dockerfile
     mod_tests -->|BUILT_BY| job_publish_test_utils_image_yaml_test_utils
     mod_tests -->|BUILT_BY| job_scorecard_yaml_scorecard_tests
     mod_tests -->|BUILT_BY| job_validate_test_utils_image_yaml_validate
@@ -305,8 +309,6 @@ flowchart LR
 
 - `e2e.yaml#e2e-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `e2e.yaml#upgrade-tests` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `a283a2a1-92e5-456a-90d6-6e8e88206384` (code_module) --[DEPLOYED_BY]--> `reusable-publish-images.yaml#publish` (ci_job)
-- `a283a2a1-92e5-456a-90d6-6e8e88206384` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `cmd/gather` (code_module) --[PACKAGED_BY]--> `cmd/gather/Dockerfile` (container)
 - `config/manager` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `config/manager` (code_module) --[PACKAGED_BY]--> `cmd/gather/Dockerfile` (container)
@@ -316,6 +318,8 @@ flowchart LR
 - `config/overlays/openshift` (code_module) --[PACKAGED_BY]--> `tests/Dockerfile.utils` (container)
 - `config/samples/openshift` (code_module) --[PACKAGED_BY]--> `tests/Dockerfile` (container)
 - `config/samples/openshift` (code_module) --[PACKAGED_BY]--> `tests/Dockerfile.utils` (container)
+- `f622168c-2450-4316-8546-e0132f6d1ef3` (code_module) --[DEPLOYED_BY]--> `reusable-publish-images.yaml#publish` (ci_job)
+- `f622168c-2450-4316-8546-e0132f6d1ef3` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests` (code_module) --[BUILT_BY]--> `publish-test-utils-image.yaml#test-utils` (ci_job)
 - `tests` (code_module) --[BUILT_BY]--> `scorecard.yaml#scorecard-tests` (ci_job)
 - `tests` (code_module) --[BUILT_BY]--> `validate-test-utils-image.yaml#validate` (ci_job)

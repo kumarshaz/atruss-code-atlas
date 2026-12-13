@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:bbf96552-e1e0-4524-8bd9-b15d348a453c",
+  "serialNumber": "urn:uuid:17f2144c-673e-4e4a-a8f3-3f51e1a748ff",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/apache/auron@5cc54d538d19246f1dc99da046db0661cc18020c",
+      "bom-ref": "pkg:github/apache/auron@2f6c04e186d92be3ff8e640a25d13522f23d04c0",
       "name": "apache/auron",
-      "version": "5cc54d538d19246f1dc99da046db0661cc18020c"
+      "version": "2f6c04e186d92be3ff8e640a25d13522f23d04c0"
     }
   },
   "components": [
@@ -2290,7 +2290,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "native-engine/datafusion-ext-plans/Cargo.toml"
+          "value": "native-engine/datafusion-ext-functions/Cargo.toml,native-engine/datafusion-ext-plans/Cargo.toml"
         }
       ]
     },
@@ -13571,7 +13571,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/apache/auron@5cc54d538d19246f1dc99da046db0661cc18020c",
+      "ref": "pkg:github/apache/auron@2f6c04e186d92be3ff8e640a25d13522f23d04c0",
       "dependsOn": [
         "pkg:cargo/arrow",
         "pkg:cargo/arrow-schema",
@@ -19546,6 +19546,120 @@
         {
           "name": "atruss:manifest_file",
           "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0649"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "native-engine/datafusion-ext-functions/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0650"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "native-engine/datafusion-ext-functions/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0650"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.96",
+          "versions": [
+            {
+              "version": "1.0.96",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0659"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "native-engine/datafusion-ext-functions/Cargo.toml"
         }
       ]
     }

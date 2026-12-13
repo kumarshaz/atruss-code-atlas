@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for TryGhost/Ghost
 # Repository Architecture Analysis: TryGhost/Ghost
 
 ## Metadata
-- **SHA**: `21f0f45a31963a5d316ef9bf81adbb46e0e2d5e7`
+- **SHA**: `877e954cfe981244cbb5d24c826e7ec4463df4b6`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 4.1
-- **avg_cyclomatic_complexity**: 3.91
-- **component_count**: 2147
-- **dead_code_count**: 14
-- **dead_code_symbols**: 14 entry(ies)
-- **duplication_pct**: 88.94
+- **avg_cognitive_complexity**: 4.13
+- **avg_cyclomatic_complexity**: 3.93
+- **component_count**: 2168
+- **dead_code_count**: 18
+- **dead_code_symbols**: 18 entry(ies)
+- **duplication_pct**: 88.99
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 7987
+- **files_analyzed**: 8127
 - **fitness_passed**: False
 - **fitness_violation_count**: 85
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 1373240
-- **max_cognitive_complexity**: 357
+- **loc**: 1402081
+- **max_cognitive_complexity**: 361
 - **max_cyclomatic_complexity**: 127
-- **sloc**: 1129462
-- **test_file_count**: 3236
+- **sloc**: 1153320
+- **test_file_count**: 3297
 
 # Architecture: TryGhost/Ghost
 
 ## Context
 - **Repository**: `TryGhost/Ghost`
-- **SHA**: `21f0f45a31963a5d316ef9bf81adbb46e0e2d5e7`
+- **SHA**: `877e954cfe981244cbb5d24c826e7ec4463df4b6`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,26 +49,26 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["TryGhost/Ghost (2147 components)"]):::atlasRoot
-    subgraph sg_dir_0_clients["clients (1182)"]
+    repo_root(["TryGhost/Ghost (2168 components)"]):::atlasRoot
+    subgraph sg_dir_0_clients["clients (1197)"]
       direction TB
-      dir_0_clients["clients (1182)"]:::atlasCategory
-      sub_0_0_shade["shade (589)"]:::atlasWorkflow
+      dir_0_clients["clients (1197)"]:::atlasCategory
+      sub_0_0_shade["shade (590)"]:::atlasWorkflow
       dir_0_clients --> sub_0_0_shade
-      sub_0_1_admin["admin (454)"]:::atlasWorkflow
+      sub_0_1_admin["admin (467)"]:::atlasWorkflow
       dir_0_clients --> sub_0_1_admin
-      sub_0_2_portal["portal (40)"]:::atlasWorkflow
+      sub_0_2_portal["portal (41)"]:::atlasWorkflow
       dir_0_clients --> sub_0_2_portal
       sub_0_more["+7 more submodules (99)"]:::atlasMore
       dir_0_clients --> sub_0_more
     end
     repo_root --> dir_0_clients
-    subgraph sg_dir_1_ghost["ghost (481)"]
+    subgraph sg_dir_1_ghost["ghost (486)"]
       direction TB
-      dir_1_ghost["ghost (481)"]:::atlasCategory
-      sub_1_0_core["core (450)"]:::atlasWorkflow
+      dir_1_ghost["ghost (486)"]:::atlasCategory
+      sub_1_0_core["core (453)"]:::atlasWorkflow
       dir_1_ghost --> sub_1_0_core
-      sub_1_1_test["test (30)"]:::atlasWorkflow
+      sub_1_1_test["test (32)"]:::atlasWorkflow
       dir_1_ghost --> sub_1_1_test
       sub_1_2__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_1_ghost --> sub_1_2__module_root_
@@ -96,44 +96,44 @@ graph TD;
       dir_3_e2e --> sub_3_1__module_root_
     end
     repo_root --> dir_3_e2e
-    subgraph sg_dir_4_packages["packages (25)"]
+    subgraph sg_dir_4_packages["packages (26)"]
       direction TB
-      dir_4_packages["packages (25)"]:::atlasCategory
+      dir_4_packages["packages (26)"]:::atlasCategory
       sub_4_0_adapters["adapters (11)"]:::atlasWorkflow
       dir_4_packages --> sub_4_0_adapters
       sub_4_1_limit_service["limit-service (2)"]:::atlasWorkflow
       dir_4_packages --> sub_4_1_limit_service
       sub_4_2__template["_template (1)"]:::atlasWorkflow
       dir_4_packages --> sub_4_2__template
-      sub_4_more["+11 more submodules (11)"]:::atlasMore
+      sub_4_more["+12 more submodules (12)"]:::atlasMore
       dir_4_packages --> sub_4_more
     end
     repo_root --> dir_4_packages
     dir_other_modules["+6 more modules (18)"]:::atlasMore
     repo_root --> dir_other_modules
-    sub_0_0_shade -.->|"1846 deps"| sub_0_1_admin
-    sub_1_0_core -.->|"324 deps"| sub_0_1_admin
+    sub_0_0_shade -.->|"1881 deps"| sub_0_1_admin
+    sub_0_1_admin -.->|"561 deps"| sub_1_0_core
+    sub_1_0_core -.->|"322 deps"| sub_0_1_admin
     sub_0_0_shade -.->|"292 deps"| sub_0_2_portal
-    sub_0_1_admin -.->|"282 deps"| sub_1_0_core
     sub_0_0_shade -.->|"194 deps"| sub_0_more
-    sub_1_1_test -.->|"175 deps"| sub_1_0_core
-    sub_1_0_core -.->|"169 deps"| sub_0_0_shade
+    sub_1_1_test -.->|"172 deps"| sub_1_0_core
+    sub_1_0_core -.->|"157 deps"| sub_0_0_shade
     sub_0_0_shade -.->|"144 deps"| sub_2_0_koenig_lexical
-    sub_0_2_portal -.->|"76 deps"| sub_0_1_admin
-    sub_1_0_core -.->|"73 deps"| sub_0_more
+    sub_0_2_portal -.->|"78 deps"| sub_0_1_admin
+    sub_1_0_core -.->|"77 deps"| sub_0_more
     sub_0_more -.->|"70 deps"| sub_0_1_admin
-    sub_0_2_portal -.->|"57 deps"| sub_0_more
+    sub_0_2_portal -.->|"59 deps"| sub_0_more
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 2147 across 11 module group(s):
+Showing top 60 representative components out of 2168 across 11 module group(s):
 
-- **Module `clients`** (1182 components — UI_COMPONENT: 1172, MODULE: 10)
-- **Module `ghost`** (481 components — API_ROUTE: 343, SERVICE: 100, DATA_ACCESS_LAYER: 31)
+- **Module `clients`** (1197 components — UI_COMPONENT: 1187, MODULE: 10)
+- **Module `ghost`** (486 components — API_ROUTE: 347, SERVICE: 100, DATA_ACCESS_LAYER: 32)
 - **Module `koenig`** (408 components — UI_COMPONENT: 393, MODULE: 13, SERVICE: 2)
 - **Module `e2e`** (33 components — API_ROUTE: 26, SERVICE: 6, MODULE: 1)
-- **Module `packages`** (25 components — MODULE: 21, SERVICE: 4)
+- **Module `packages`** (26 components — MODULE: 22, SERVICE: 4)
 - **Module `tools`** (10 components — MODULE: 9, SERVICE: 1)
 - **Module `contracts`** (3 components — MODULE: 3)
 - **Module `framework`** (2 components — MODULE: 2)
@@ -142,6 +142,7 @@ Showing top 60 representative components out of 2147 across 11 module group(s):
 - **Module `docker`** (1 components — module: 1)
 
 - **AppDetails** (`clients/admin/src/apps/app-details.tsx`): UI_COMPONENT (deps: AccessChanges, AccessIndicator, AccessLines, AppAuthor, AppBanner, AppIcon (+288 more))
+- **AppsListing** (`clients/admin/src/apps/apps.tsx`): UI_COMPONENT (deps: AppsGate, DELETE_:id, DELETE_:id_dislike, DELETE_:id_like, DELETE_db, DELETE_emails_analytics (+275 more))
 - **InMemoryClickEventRepository** (`ghost/test/unit/server/services/recommendations/service/recommendation-service.test.ts`): DATA_ACCESS_LAYER (deps: ActivityPubService, AppInstallationsService, AudienceFeedbackService, AutomationsService, BatchSendingService, BrowserService (+82 more))
 - **InMemoryRecommendationRepository** (`ghost/test/unit/server/services/recommendations/service/in-memory-recommendation-repository.ts`): DATA_ACCESS_LAYER (deps: ActivityPubService, AppInstallationsService, AudienceFeedbackService, AutomationsService, BatchSendingService, BrowserService (+81 more))
 - **CheckoutService** (`ghost/core/server/services/stripe-checkout-config/checkout-service.ts`): SERVICE (deps: ActivityPubService, AppInstallationsService, AudienceFeedbackService, AutomationsService, BatchSendingService, BrowserService (+79 more))
@@ -171,6 +172,7 @@ Showing top 60 representative components out of 2147 across 11 module group(s):
 - **WithValidationError** (`clients/shade/src/components/ui/field.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, BackButtonStyles, BackgroundColorField, BodyFontField, ButtonColorField, ButtonCornersField (+22 more))
 - **API_output_index** (`ghost/core/server/api/endpoints/utils/serializers/output/index.js`): API_ROUTE (deps: AUTOMATIONS_MASK_ATTRIBUTE, ArchivedListField, CollectRow, DEV_BASE, Destination, FacebookCardPreview (+20 more))
 - **Default** (`clients/shade/src/components/primitives/text.stories.tsx`): UI_COMPONENT (deps: ActivityPubHostLayoutProvider, AnalyticsContext, AppContext, AppContextProvider, ConfirmationContext, CustomFieldFormContext (+19 more))
+- **Default** (`clients/shade/src/components/ui/list.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, AnalyticsDataList, AnalyticsDataListBar, AnalyticsDataListItemContent, AnalyticsDataListItemValue, AnalyticsDataListRow (+19 more))
 - **HeadingTone** (`clients/shade/src/components/primitives/text.stories.tsx`): UI_COMPONENT (deps: ActivityPubHostLayoutProvider, AnalyticsContext, AppContext, AppContextProvider, ConfirmationContext, CustomFieldFormContext (+19 more))
 - **SecondaryAndTruncated** (`clients/shade/src/components/primitives/text.stories.tsx`): UI_COMPONENT (deps: ActivityPubHostLayoutProvider, AnalyticsContext, AppContext, AppContextProvider, ConfirmationContext, CustomFieldFormContext (+19 more))
 - **HeaderCard** (`koenig/koenig-lexical/src/components/ui/cards/HeaderCard/v2/HeaderCard.tsx`): UI_COMPONENT (deps: Button, ButtonGroupSetting, CardSettingsPanel, ColorOptionSetting, ColorPickerSetting, CommentsAnalyticsService (+18 more))
@@ -198,23 +200,21 @@ Showing top 60 representative components out of 2147 across 11 module group(s):
 - **API_input_index** (`ghost/core/server/api/endpoints/utils/validators/input/index.js`): API_ROUTE (deps: ArchivedListField, CollectRow, Destination, ListField, MembersLoading, MultiPicker (+12 more))
 - **Checked** (`clients/shade/src/components/ui/switch.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, ArchivedVisibilityField, BackButtonStyles, CustomFieldForm, DislikeButton, EditSegmentButton (+12 more))
 - **Controlled** (`clients/shade/src/components/ui/switch.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, ArchivedVisibilityField, BackButtonStyles, CustomFieldForm, DislikeButton, EditSegmentButton (+12 more))
-- **Default** (`clients/shade/src/components/ui/list.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, Avatar, AvatarStyles, BackButtonStyles, BlankAvatar, DislikeButton (+12 more))
 - **Default** (`clients/shade/src/components/ui/switch.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, ArchivedVisibilityField, BackButtonStyles, CustomFieldForm, DislikeButton, EditSegmentButton (+12 more))
-- **Disabled** (`clients/shade/src/components/ui/switch.stories.tsx`): UI_COMPONENT (deps: ActionButtonStyles, ArchivedVisibilityField, BackButtonStyles, CustomFieldForm, DislikeButton, EditSegmentButton (+12 more))
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (29.73/100)
-- **Technical Debt Score**: 70.27
-- **Estimated Remediation Effort**: 1793.36h
+- **Overall Grade**: `F` (29.70/100)
+- **Technical Debt Score**: 70.30
+- **Estimated Remediation Effort**: 1827.37h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 26.36 | 0.20 | avg_cc=3.91, max_cc=127, duplication=88.94%, dead_code=14 |
-| Dependency Health | `A` | 93.05 | 0.15 | dependencies=1425, outdated=0, vulnerable=198, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=4.10, max_cognitive=357, fitness_violations=85, oversized_files=24 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=77, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=1423, secrets=0, pipeline_security_findings=17 |
+| Code Quality | `F` | 26.28 | 0.20 | avg_cc=3.93, max_cc=127, duplication=88.99%, dead_code=18 |
+| Dependency Health | `A` | 92.95 | 0.15 | dependencies=1446, outdated=0, vulnerable=204, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=4.13, max_cognitive=361, fitness_violations=85, oversized_files=25 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=81, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1445, secrets=0, pipeline_security_findings=20 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -277,7 +277,7 @@ Showing top 60 representative components out of 2147 across 11 module group(s):
 - **@tryghost/e2e** (`e2e`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-test-workers, @tryghost/adapter-base-upgrade, @tryghost/app-sdk, @tryghost/checkout, @tryghost/metafield-types, @tryghost/test-data`
 - **@tryghost/foundation** (`framework/foundation`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-typescript, @internal/cfg-vitest`
 - **@tryghost/support** (`framework/support`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-typescript, @internal/cfg-vitest`
-- **ghost** (`ghost`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-test-workers, @tryghost/adapter-base-cache, @tryghost/adapter-base-jobs, @tryghost/adapter-base-redirects, @tryghost/adapter-base-route-settings, @tryghost/adapter-base-scheduling, @tryghost/adapter-base-sso, @tryghost/adapter-base-upgrade, @tryghost/admin-api-schema, @tryghost/api-framework, @tryghost/app-contracts, @tryghost/checkout, @tryghost/domain-events, @tryghost/foundation, @tryghost/i18n, @tryghost/image-transform, @tryghost/kg-card-factory, @tryghost/kg-converters, @tryghost/kg-default-cards, @tryghost/kg-default-nodes, @tryghost/kg-html-to-lexical, @tryghost/kg-lexical-html-renderer, @tryghost/kg-markdown-html-renderer, @tryghost/limit-service, @tryghost/metafield-csv, @tryghost/metafield-types, @tryghost/nql-string, @tryghost/parse-email-address, @tryghost/support, ghost-storage-base`
+- **ghost** (`ghost`, react_ts_js, pnpm) -> internal deps: `@internal/cfg-eslint, @internal/cfg-test-workers, @tryghost/adapter-base-cache, @tryghost/adapter-base-jobs, @tryghost/adapter-base-redirects, @tryghost/adapter-base-route-settings, @tryghost/adapter-base-scheduling, @tryghost/adapter-base-sso, @tryghost/adapter-base-upgrade, @tryghost/admin-api-schema, @tryghost/api-framework, @tryghost/app-contracts, @tryghost/checkout, @tryghost/domain-events, @tryghost/foundation, @tryghost/i18n, @tryghost/image-transform, @tryghost/kg-card-factory, @tryghost/kg-converters, @tryghost/kg-default-cards, @tryghost/kg-default-nodes, @tryghost/kg-html-to-lexical, @tryghost/kg-lexical-html-renderer, @tryghost/kg-markdown-html-renderer, @tryghost/limit-service, @tryghost/metafield-csv, @tryghost/metafield-types, @tryghost/mw-error-handler, @tryghost/nql-string, @tryghost/parse-email-address, @tryghost/support, ghost-storage-base`
 - **@tryghost/kg-card-factory** (`koenig/kg-card-factory`, react_ts_js, pnpm)
 - **@tryghost/kg-clean-basic-html** (`koenig/kg-clean-basic-html`, react_ts_js, pnpm)
 - **@tryghost/kg-converters** (`koenig/kg-converters`, react_ts_js, pnpm)
@@ -305,7 +305,7 @@ Showing top 60 representative components out of 2147 across 11 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1425 | **Vulnerabilities**: 1423 | **Secrets**: 0
+- **Dependencies Parsed**: 1446 | **Vulnerabilities**: 1445 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2234-fmw7-43wr`** `hono` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -316,6 +316,7 @@ Showing top 60 representative components out of 2147 across 11 module group(s):
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -346,13 +347,12 @@ Showing top 60 representative components out of 2147 across 11 module group(s):
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-337j-9hxr-rhxg`** `react-router` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-34rq-ghfm-r98r`** `html-minifier-next` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
-- `@anthropic-ai/sdk` `0.137.0` (npm, `.github/scripts/i18n-review/package-lock.json`)
-- `@anthropic-ai/sdk` `0.137.0` (npm, `.github/scripts/i18n-review/package.json`)
-- `@aws-sdk/client-s3` `3.1161.0` (npm, `ghost/package.json`)
+- `@anthropic-ai/sdk` `1.19.0` (npm, `.github/scripts/i18n-review/package-lock.json`)
+- `@anthropic-ai/sdk` `1.19.0` (npm, `.github/scripts/i18n-review/package.json`)
+- `@aws-sdk/client-s3` `3.1188.0` (npm, `ghost/package.json`)
 - `@better-auth/core` `*` (npm, `ghost/package.json`)
 - `@better-auth/oauth-provider` `*` (npm, `ghost/package.json`)
 - `@better-auth/test-utils` `*` (npm, `ghost/package.json`)
@@ -380,7 +380,7 @@ Showing top 60 representative components out of 2147 across 11 module group(s):
 - `@dnd-kit/sortable` `*` (npm, `clients/shade/package.json`)
 - `@dnd-kit/utilities` `*` (npm, `clients/admin/package.json`)
 - `@dnd-kit/utilities` `*` (npm, `clients/shade/package.json`)
-- ... (+1395 more dependencies)
+- ... (+1416 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -393,7 +393,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__github_scripts_i18n_review[".github/scripts/i18n-review"]:::atlasCategory
-        mod_72a90e42_7da9_4e57_99c2_390cbd5e2cff["72a90e42-7da9-4e57-99c2-390cbd5e2cff"]:::atlasCategory
+        mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65["46b4c1a2-fe13-44d0-8c07-03ca9b16cf65"]:::atlasCategory
         mod_clients_admin["clients/admin"]:::atlasCategory
         mod_clients_admin_toolbar["clients/admin-toolbar"]:::atlasCategory
         mod_clients_admin_toolbar_test["clients/admin-toolbar/test"]:::atlasCategory
@@ -437,7 +437,6 @@ flowchart LR
         mod_packages_app_sdk_test["packages/app-sdk/test"]:::atlasCategory
         mod_packages_checkout_test["packages/checkout/test"]:::atlasCategory
         mod_packages_domain_events_test["packages/domain-events/test"]:::atlasCategory
-        mod_packages_i18n["packages/i18n"]:::atlasCategory
         mod_packages_i18n_test["packages/i18n/test"]:::atlasCategory
         mod_packages_image_transform_test["packages/image-transform/test"]:::atlasCategory
         mod_packages_limit_service_test["packages/limit-service/test"]:::atlasCategory
@@ -464,8 +463,6 @@ flowchart LR
         job_ci_yml_job_build_admin["ci.yml#job_build_admin"]:::atlasJob
         job_ci_yml_job_build_e2e_public_apps["ci.yml#job_build_e2e_public_apps"]:::atlasJob
         job_ci_yml_job_docker["ci.yml#job_docker"]:::atlasJob
-        job_ci_yml_job_e2e_tests["ci.yml#job_e2e_tests"]:::atlasJob
-        job_ci_yml_job_e2e_timings["ci.yml#job_e2e_timings"]:::atlasJob
         job_ci_yml_job_ghost_cli["ci.yml#job_ghost-cli"]:::atlasJob
         job_ci_yml_job_i18n["ci.yml#job_i18n"]:::atlasJob
         job_ci_yml_job_legacy_tests["ci.yml#job_legacy-tests"]:::atlasJob
@@ -474,14 +471,16 @@ flowchart LR
         job_ci_yml_job_lint_contracts["ci.yml#job_lint_contracts"]:::atlasJob
         job_ci_yml_job_lint_docs["ci.yml#job_lint_docs"]:::atlasJob
         job_ci_yml_job_lint_packages["ci.yml#job_lint_packages"]:::atlasJob
-        job_ci_yml_job_merge_e2e_reports["ci.yml#job_merge_e2e_reports"]:::atlasJob
         job_ci_yml_job_migration_integrity_check["ci.yml#job_migration_integrity_check"]:::atlasJob
+        job_ci_yml_job_nx_cloud["ci.yml#job_nx_cloud"]:::atlasJob
+        job_ci_yml_job_nx_cloud_acceptance["ci.yml#job_nx_cloud_acceptance"]:::atlasJob
         job_ci_yml_job_pack["ci.yml#job_pack"]:::atlasJob
         job_ci_yml_job_perf_tests["ci.yml#job_perf-tests"]:::atlasJob
         job_ci_yml_job_perf_tests_image["ci.yml#job_perf-tests-image"]:::atlasJob
         job_ci_yml_job_service_inventory["ci.yml#job_service_inventory"]:::atlasJob
         job_ci_yml_job_setup["ci.yml#job_setup"]:::atlasJob
         job_ci_yml_job_stripe_fixtures["ci.yml#job_stripe_fixtures"]:::atlasJob
+        job_ci_yml_job_typecheck["ci.yml#job_typecheck"]:::atlasJob
         job_ci_yml_job_unit_tests["ci.yml#job_unit-tests"]:::atlasJob
         job_ci_yml_job_upload_sourcemaps["ci.yml#job_upload_sourcemaps"]:::atlasJob
         job_ci_yml_publish_continuous["ci.yml#publish_continuous"]:::atlasJob
@@ -491,6 +490,12 @@ flowchart LR
         job_docker_nightly_yml_publish["docker-nightly.yml#publish"]:::atlasJob
         job_docker_nightly_yml_resolve["docker-nightly.yml#resolve"]:::atlasJob
         job_e2e_runner_image_yml_publish["e2e-runner-image.yml#publish"]:::atlasJob
+        job_e2e_scheduled_yml_build["e2e-scheduled.yml#build"]:::atlasJob
+        job_e2e_scheduled_yml_dispatch_seven["e2e-scheduled.yml#dispatch-seven"]:::atlasJob
+        job_e2e_scheduled_yml_setup["e2e-scheduled.yml#setup"]:::atlasJob
+        job_e2e_tests_yml_merge_reports["e2e-tests.yml#merge_reports"]:::atlasJob
+        job_e2e_tests_yml_tests["e2e-tests.yml#tests"]:::atlasJob
+        job_e2e_tests_yml_timings["e2e-tests.yml#timings"]:::atlasJob
         job_i18n_review_checks_yml_check["i18n-review-checks.yml#check"]:::atlasJob
         job_koenig_demo_yml_build["koenig-demo.yml#build"]:::atlasJob
         job_koenig_demo_yml_deploy["koenig-demo.yml#deploy"]:::atlasJob
@@ -503,10 +508,25 @@ flowchart LR
         job_translation_review_yml_review["translation-review.yml#review"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
+        env_____github_ref_____refs_heads_main______nx_cloud_main__________["${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}"]:::atlasTarget
         env_dockerhub["dockerhub"]:::atlasTarget
         env_github_pages["github-pages"]:::atlasTarget
         env_npm_release["npm-release"]:::atlasTarget
     end
+    job_ci_yml_job_acceptance_tests -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_apps_acceptance_tests -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_better_auth_tests -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_build_admin -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_build_e2e_public_apps -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_legacy_tests -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_lint -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_nx_cloud -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_nx_cloud_acceptance -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_perf_tests -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_setup -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_stripe_fixtures -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_typecheck -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
+    job_ci_yml_job_unit_tests -->|DEPLOYS_TO| env_____github_ref_____refs_heads_main______nx_cloud_main__________
     job_ci_yml_publish_continuous -->|DEPLOYS_TO| env_npm_release
     job_ci_yml_publish_ghost -->|DEPLOYS_TO| env_npm_release
     job_docker_nightly_yml_publish -->|DEPLOYS_TO| env_dockerhub
@@ -515,14 +535,16 @@ flowchart LR
     job_publish_packages_yml_publish -->|DEPLOYS_TO| env_npm_release
     mod__github_scripts_i18n_review -->|BUILT_BY| job_i18n_review_checks_yml_check
     mod__github_scripts_i18n_review -->|BUILT_BY| job_translation_review_yml_review
-    mod_72a90e42_7da9_4e57_99c2_390cbd5e2cff -->|BUILT_BY| job_ci_yml_job_docker
-    mod_72a90e42_7da9_4e57_99c2_390cbd5e2cff -->|BUILT_BY| job_ci_yml_job_e2e_tests
-    mod_72a90e42_7da9_4e57_99c2_390cbd5e2cff -->|BUILT_BY| job_docker_nightly_yml_build
-    mod_72a90e42_7da9_4e57_99c2_390cbd5e2cff -->|DEPLOYED_BY| job_e2e_runner_image_yml_publish
-    mod_72a90e42_7da9_4e57_99c2_390cbd5e2cff -->|DEPLOYED_BY| job_publish_tb_cli_yml_publish
-    mod_72a90e42_7da9_4e57_99c2_390cbd5e2cff -->|PACKAGED_BY| art_Dockerfile_production
-    mod_clients_admin -->|BUILT_BY| job_ci_yml_job_apps_acceptance_tests
+    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|BUILT_BY| job_ci_yml_job_docker
+    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|BUILT_BY| job_docker_nightly_yml_build
+    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|BUILT_BY| job_e2e_scheduled_yml_build
+    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|BUILT_BY| job_e2e_tests_yml_tests
+    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|DEPLOYED_BY| job_e2e_runner_image_yml_publish
+    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|DEPLOYED_BY| job_publish_tb_cli_yml_publish
+    mod_46b4c1a2_fe13_44d0_8c07_03ca9b16cf65 -->|PACKAGED_BY| art_Dockerfile_production
     mod_clients_admin -->|BUILT_BY| job_ci_yml_job_upload_sourcemaps
+    mod_clients_admin -->|DEPLOYED_BY| job_ci_yml_job_apps_acceptance_tests
+    mod_clients_admin -->|DEPLOYED_BY| job_ci_yml_job_nx_cloud_acceptance
     mod_clients_admin -->|PACKAGED_BY| art_Dockerfile_production
     mod_clients_admin_toolbar -->|PACKAGED_BY| art_Dockerfile_production
     mod_clients_admin_toolbar_test -->|PACKAGED_BY| art_Dockerfile_production
@@ -555,28 +577,30 @@ flowchart LR
     mod_contracts_metafield_types_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
     mod_contracts_metafield_types_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
     mod_contracts_metafield_types_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
-    mod_docker_dev_gateway -->|BUILT_BY| job_ci_yml_job_e2e_tests
+    mod_docker_dev_gateway -->|BUILT_BY| job_e2e_tests_yml_tests
     mod_docker_dev_gateway -->|PACKAGED_BY| art_docker_dev_gateway_Dockerfile
-    mod_docker_dev_url_testing -->|BUILT_BY| job_ci_yml_job_e2e_tests
-    mod_docker_fake_mailgun -->|BUILT_BY| job_ci_yml_job_e2e_tests
+    mod_docker_dev_url_testing -->|BUILT_BY| job_e2e_tests_yml_tests
+    mod_docker_fake_mailgun -->|BUILT_BY| job_e2e_tests_yml_tests
     mod_docker_fake_mailgun -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
-    mod_docker_fake_upgrades -->|BUILT_BY| job_ci_yml_job_e2e_tests
+    mod_docker_fake_upgrades -->|BUILT_BY| job_e2e_tests_yml_tests
     mod_docker_fake_upgrades -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
-    mod_docker_ghost_dev -->|BUILT_BY| job_ci_yml_job_e2e_tests
+    mod_docker_ghost_dev -->|BUILT_BY| job_e2e_tests_yml_tests
     mod_docker_ghost_dev -->|PACKAGED_BY| art_docker_dev_gateway_Dockerfile
     mod_docker_ghost_dev -->|PACKAGED_BY| art_docker_ghost_dev_Dockerfile
-    mod_docker_tb_cli -->|BUILT_BY| job_ci_yml_job_e2e_tests
+    mod_docker_tb_cli -->|BUILT_BY| job_e2e_tests_yml_tests
     mod_docker_tb_cli -->|PACKAGED_BY| art_docker_tb_cli_Dockerfile
-    mod_e2e -->|BUILT_BY| job_ci_yml_job_acceptance_tests
-    mod_e2e -->|BUILT_BY| job_ci_yml_job_better_auth_tests
-    mod_e2e -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
     mod_e2e -->|BUILT_BY| job_ci_yml_job_docker
-    mod_e2e -->|BUILT_BY| job_ci_yml_job_e2e_tests
-    mod_e2e -->|BUILT_BY| job_ci_yml_job_e2e_timings
-    mod_e2e -->|BUILT_BY| job_ci_yml_job_merge_e2e_reports
-    mod_e2e -->|BUILT_BY| job_ci_yml_job_setup
-    mod_e2e -->|BUILT_BY| job_ci_yml_job_stripe_fixtures
     mod_e2e -->|BUILT_BY| job_docker_nightly_yml_resolve
+    mod_e2e -->|BUILT_BY| job_e2e_scheduled_yml_build
+    mod_e2e -->|BUILT_BY| job_e2e_scheduled_yml_dispatch_seven
+    mod_e2e -->|BUILT_BY| job_e2e_scheduled_yml_setup
+    mod_e2e -->|BUILT_BY| job_e2e_tests_yml_merge_reports
+    mod_e2e -->|BUILT_BY| job_e2e_tests_yml_tests
+    mod_e2e -->|BUILT_BY| job_e2e_tests_yml_timings
+    mod_e2e -->|DEPLOYED_BY| job_ci_yml_job_better_auth_tests
+    mod_e2e -->|DEPLOYED_BY| job_ci_yml_job_build_e2e_public_apps
+    mod_e2e -->|DEPLOYED_BY| job_ci_yml_job_setup
+    mod_e2e -->|DEPLOYED_BY| job_ci_yml_job_stripe_fixtures
     mod_e2e -->|DEPLOYED_BY| job_e2e_runner_image_yml_publish
     mod_e2e -->|PACKAGED_BY| art_Dockerfile_production
     mod_e2e -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
@@ -591,32 +615,35 @@ flowchart LR
     mod_framework_support_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
     mod_framework_support_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
     mod_framework_support_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_acceptance_tests
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_apps_acceptance_tests
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_better_auth_tests
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_build_admin
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_build_e2e_public_apps
     mod_ghost -->|BUILT_BY| job_ci_yml_job_docker
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_e2e_tests
     mod_ghost -->|BUILT_BY| job_ci_yml_job_ghost_cli
     mod_ghost -->|BUILT_BY| job_ci_yml_job_i18n
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_legacy_tests
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_lint
     mod_ghost -->|BUILT_BY| job_ci_yml_job_pack
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_perf_tests
     mod_ghost -->|BUILT_BY| job_ci_yml_job_perf_tests_image
     mod_ghost -->|BUILT_BY| job_ci_yml_job_service_inventory
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_setup
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_stripe_fixtures
-    mod_ghost -->|BUILT_BY| job_ci_yml_job_unit_tests
     mod_ghost -->|BUILT_BY| job_ci_yml_job_upload_sourcemaps
     mod_ghost -->|BUILT_BY| job_cleanup_ghcr_yml_cleanup
     mod_ghost -->|BUILT_BY| job_docker_nightly_yml_build
     mod_ghost -->|BUILT_BY| job_docker_nightly_yml_resolve
+    mod_ghost -->|BUILT_BY| job_e2e_scheduled_yml_build
+    mod_ghost -->|BUILT_BY| job_e2e_tests_yml_tests
     mod_ghost -->|BUILT_BY| job_koenig_demo_yml_build
     mod_ghost -->|BUILT_BY| job_renovate_yml_renovate
     mod_ghost -->|BUILT_BY| job_tinybird_yml_tests
     mod_ghost -->|DEPLOYED_BY| job_ci_yml_create_github_release
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_acceptance_tests
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_apps_acceptance_tests
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_better_auth_tests
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_build_admin
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_build_e2e_public_apps
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_legacy_tests
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_lint
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_nx_cloud
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_nx_cloud_acceptance
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_perf_tests
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_setup
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_stripe_fixtures
+    mod_ghost -->|DEPLOYED_BY| job_ci_yml_job_unit_tests
     mod_ghost -->|DEPLOYED_BY| job_ci_yml_publish_continuous
     mod_ghost -->|DEPLOYED_BY| job_ci_yml_publish_ghost
     mod_ghost -->|DEPLOYED_BY| job_e2e_runner_image_yml_publish
@@ -698,7 +725,6 @@ flowchart LR
     mod_packages_domain_events_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
     mod_packages_domain_events_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
     mod_packages_domain_events_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
-    mod_packages_i18n -->|PACKAGED_BY| art_Dockerfile_production
     mod_packages_i18n_test -->|PACKAGED_BY| art_Dockerfile_production
     mod_packages_i18n_test -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
     mod_packages_i18n_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
@@ -724,35 +750,52 @@ flowchart LR
     mod_packages_parse_email_address_test -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
     mod_packages_parse_email_address_test -->|PACKAGED_BY| art_e2e_Dockerfile_runner
     mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_app_version_bump_check
-    mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_apps_acceptance_tests
     mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_docker
-    mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_e2e_tests
-    mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_e2e_timings
     mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_legacy_services
     mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_lint_contracts
     mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_lint_docs
     mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_lint_packages
     mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_migration_integrity_check
-    mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_perf_tests
-    mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_setup
     mod_tools_scripts -->|BUILT_BY| job_ci_yml_job_upload_sourcemaps
+    mod_tools_scripts -->|BUILT_BY| job_e2e_tests_yml_tests
+    mod_tools_scripts -->|BUILT_BY| job_e2e_tests_yml_timings
     mod_tools_scripts -->|DEPLOYED_BY| job_ci_yml_create_github_release
+    mod_tools_scripts -->|DEPLOYED_BY| job_ci_yml_job_apps_acceptance_tests
+    mod_tools_scripts -->|DEPLOYED_BY| job_ci_yml_job_nx_cloud_acceptance
+    mod_tools_scripts -->|DEPLOYED_BY| job_ci_yml_job_perf_tests
+    mod_tools_scripts -->|DEPLOYED_BY| job_ci_yml_job_setup
     mod_tools_scripts -->|DEPLOYED_BY| job_ci_yml_publish_continuous
     mod_tools_scripts -->|DEPLOYED_BY| job_publish_packages_yml_publish
     mod_tools_scripts -->|DEPLOYED_BY| job_release_yml_release
+    mod_tools_scripts -->|PACKAGED_BY| art_Dockerfile_production
     mod_tools_scripts -->|PACKAGED_BY| art_docker_fake_mailgun_Dockerfile
     mod_tools_scripts -->|PACKAGED_BY| art_docker_fake_upgrades_Dockerfile
     mod_tools_scripts -->|PACKAGED_BY| art_docker_ghost_dev_Dockerfile
     art_Dockerfile_production -->|BUILT_BY| job_ci_yml_job_docker
     art_Dockerfile_production -->|BUILT_BY| job_docker_nightly_yml_build
-    art_docker_tb_cli_Dockerfile -->|BUILT_BY| job_ci_yml_job_e2e_tests
+    art_Dockerfile_production -->|BUILT_BY| job_e2e_scheduled_yml_build
+    art_docker_tb_cli_Dockerfile -->|BUILT_BY| job_e2e_tests_yml_tests
     art_docker_tb_cli_Dockerfile -->|BUILT_BY| job_publish_tb_cli_yml_publish
-    art_e2e_Dockerfile_runner -->|BUILT_BY| job_ci_yml_job_e2e_tests
-    art_e2e_Dockerfile_runner -->|BUILT_BY| job_ci_yml_job_merge_e2e_reports
     art_e2e_Dockerfile_runner -->|BUILT_BY| job_e2e_runner_image_yml_publish
+    art_e2e_Dockerfile_runner -->|BUILT_BY| job_e2e_tests_yml_merge_reports
+    art_e2e_Dockerfile_runner -->|BUILT_BY| job_e2e_tests_yml_tests
     art_e2e_Dockerfile_runner -->|DEPLOYED_BY| job_e2e_runner_image_yml_publish
 ```
 
+- `ci.yml#job_acceptance-tests` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_apps_acceptance-tests` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_better-auth-tests` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_build_admin` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_build_e2e_public_apps` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_legacy-tests` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_lint` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_nx_cloud` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_nx_cloud_acceptance` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_perf-tests` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_setup` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_stripe_fixtures` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_typecheck` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
+- `ci.yml#job_unit-tests` (ci_job) --[DEPLOYS_TO]--> `${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }}` (environment)
 - `ci.yml#publish_continuous` (ci_job) --[DEPLOYS_TO]--> `npm-release` (environment)
 - `ci.yml#publish_ghost` (ci_job) --[DEPLOYS_TO]--> `npm-release` (environment)
 - `docker-nightly.yml#publish` (ci_job) --[DEPLOYS_TO]--> `dockerhub` (environment)
@@ -761,14 +804,16 @@ flowchart LR
 - `publish-packages.yml#publish` (ci_job) --[DEPLOYS_TO]--> `npm-release` (environment)
 - `.github/scripts/i18n-review` (code_module) --[BUILT_BY]--> `i18n-review-checks.yml#check` (ci_job)
 - `.github/scripts/i18n-review` (code_module) --[BUILT_BY]--> `translation-review.yml#review` (ci_job)
-- `72a90e42-7da9-4e57-99c2-390cbd5e2cff` (code_module) --[BUILT_BY]--> `ci.yml#job_docker` (ci_job)
-- `72a90e42-7da9-4e57-99c2-390cbd5e2cff` (code_module) --[BUILT_BY]--> `ci.yml#job_e2e_tests` (ci_job)
-- `72a90e42-7da9-4e57-99c2-390cbd5e2cff` (code_module) --[BUILT_BY]--> `docker-nightly.yml#build` (ci_job)
-- `72a90e42-7da9-4e57-99c2-390cbd5e2cff` (code_module) --[DEPLOYED_BY]--> `e2e-runner-image.yml#publish` (ci_job)
-- `72a90e42-7da9-4e57-99c2-390cbd5e2cff` (code_module) --[DEPLOYED_BY]--> `publish-tb-cli.yml#publish` (ci_job)
-- `72a90e42-7da9-4e57-99c2-390cbd5e2cff` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
-- `clients/admin` (code_module) --[BUILT_BY]--> `ci.yml#job_apps_acceptance-tests` (ci_job)
+- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[BUILT_BY]--> `ci.yml#job_docker` (ci_job)
+- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[BUILT_BY]--> `docker-nightly.yml#build` (ci_job)
+- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[BUILT_BY]--> `e2e-scheduled.yml#build` (ci_job)
+- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[BUILT_BY]--> `e2e-tests.yml#tests` (ci_job)
+- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[DEPLOYED_BY]--> `e2e-runner-image.yml#publish` (ci_job)
+- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[DEPLOYED_BY]--> `publish-tb-cli.yml#publish` (ci_job)
+- `46b4c1a2-fe13-44d0-8c07-03ca9b16cf65` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
 - `clients/admin` (code_module) --[BUILT_BY]--> `ci.yml#job_upload_sourcemaps` (ci_job)
+- `clients/admin` (code_module) --[DEPLOYED_BY]--> `ci.yml#job_apps_acceptance-tests` (ci_job)
+- `clients/admin` (code_module) --[DEPLOYED_BY]--> `ci.yml#job_nx_cloud_acceptance` (ci_job)
 - `clients/admin` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
 - `clients/admin-toolbar` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
 - `clients/admin-toolbar/test` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
@@ -777,22 +822,6 @@ flowchart LR
 - `clients/admin-toolbar/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.runner` (container)
 - `clients/announcement-bar` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
 - `clients/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
-- `clients/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `docker/fake-mailgun/Dockerfile` (container)
-- `clients/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `docker/fake-upgrades/Dockerfile` (container)
-- `clients/announcement-bar/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.runner` (container)
-- `clients/comments-ui` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
-- `clients/portal` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
-- `clients/shade` (code_module) --[BUILT_BY]--> `shade-docs.yml#build` (ci_job)
-- `clients/signup-form` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
-- `clients/sodo-search` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
-- `clients/sodo-search/test` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
-- `clients/sodo-search/test` (code_module) --[PACKAGED_BY]--> `docker/fake-mailgun/Dockerfile` (container)
-- `clients/sodo-search/test` (code_module) --[PACKAGED_BY]--> `docker/fake-upgrades/Dockerfile` (container)
-- `clients/sodo-search/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.runner` (container)
-- `contracts/_template/test` (code_module) --[PACKAGED_BY]--> `Dockerfile.production` (container)
-- `contracts/_template/test` (code_module) --[PACKAGED_BY]--> `docker/fake-mailgun/Dockerfile` (container)
-- `contracts/_template/test` (code_module) --[PACKAGED_BY]--> `docker/fake-upgrades/Dockerfile` (container)
-- `contracts/_template/test` (code_module) --[PACKAGED_BY]--> `e2e/Dockerfile.runner` (container)
 
 
 ## CI/CD Pipeline Topology
@@ -807,8 +836,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["TryGhost/Ghost (25 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (10 workflows · 14 jobs)"]
+  pipeline_root(["TryGhost/Ghost (27 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (11 workflows · 19 jobs)"]
     direction TB
     subgraph sg_wf_5_Nightly_Docker_Image["Nightly Docker Image (3 jobs)"]
       direction TB
@@ -822,54 +851,29 @@ graph TD;
       job_5_build --> job_5_publish
     end
     pipeline_root --> wf_5_Nightly_Docker_Image
-    subgraph sg_wf_9_Koenig_Demo["Koenig Demo (2 jobs)"]
+    subgraph sg_wf_7_Scheduled_E2E["Scheduled E2E (5 jobs)"]
       direction TB
-      wf_9_Koenig_Demo(["Trigger: Koenig Demo"]):::atlasWorkflow
-      job_9_build["build"]:::atlasJob
-      job_9_deploy["deploy"]:::atlasJob
-      wf_9_Koenig_Demo --> job_9_build
-      job_9_build --> job_9_deploy
+      wf_7_Scheduled_E2E(["Trigger: Scheduled E2E"]):::atlasWorkflow
+      job_7_setup["setup"]:::atlasJob
+      job_7_build["build"]:::atlasJob
+      job_7_e2e["e2e"]:::atlasJob
+      wf_7_Scheduled_E2E --> job_7_setup
+      job_7_setup --> job_7_build
+      job_7_setup --> job_7_e2e
+      job_7_build --> job_7_e2e
     end
-    pipeline_root --> wf_9_Koenig_Demo
-    subgraph sg_wf_17_Shade_Docs["Shade Docs (2 jobs)"]
+    pipeline_root --> wf_7_Scheduled_E2E
+    subgraph sg_wf_11_Koenig_Demo["Koenig Demo (2 jobs)"]
       direction TB
-      wf_17_Shade_Docs(["Trigger: Shade Docs"]):::atlasWorkflow
-      job_17_build["build"]:::atlasJob
-      job_17_deploy["deploy"]:::atlasJob
-      wf_17_Shade_Docs --> job_17_build
-      job_17_build --> job_17_deploy
+      wf_11_Koenig_Demo(["Trigger: Koenig Demo"]):::atlasWorkflow
+      job_11_build["build"]:::atlasJob
+      job_11_deploy["deploy"]:::atlasJob
+      wf_11_Koenig_Demo --> job_11_build
+      job_11_build --> job_11_deploy
     end
-    pipeline_root --> wf_17_Shade_Docs
+    pipeline_root --> wf_11_Koenig_Demo
   end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (7 workflows · 9 jobs)"]
-    direction TB
-    subgraph sg_wf_3_Create_release_branch["Create release branch (1 jobs)"]
-      direction TB
-      wf_3_Create_release_branch(["Trigger: Create release branch"]):::atlasWorkflow
-      job_3_create_branch["create-branch"]:::atlasJob
-      wf_3_Create_release_branch --> job_3_create_branch
-    end
-    pipeline_root --> wf_3_Create_release_branch
-    subgraph sg_wf_13_Publish_Packages["Publish Packages (2 jobs)"]
-      direction TB
-      wf_13_Publish_Packages(["Trigger: Publish Packages"]):::atlasWorkflow
-      job_13_publish["publish"]:::atlasJob
-      job_13_notify_failure["notify_failure"]:::atlasJob
-      wf_13_Publish_Packages --> job_13_publish
-      job_13_publish --> job_13_notify_failure
-    end
-    pipeline_root --> wf_13_Publish_Packages
-    subgraph sg_wf_15_Release["Release (2 jobs)"]
-      direction TB
-      wf_15_Release(["Trigger: Release"]):::atlasWorkflow
-      job_15_check_recent_release["check-recent-release"]:::atlasJob
-      job_15_release["release"]:::atlasJob
-      wf_15_Release --> job_15_check_recent_release
-      job_15_check_recent_release --> job_15_release
-    end
-    pipeline_root --> wf_15_Release
-  end
-  subgraph sg_grp_2_CI___Verification["CI & Verification (6 workflows · 46 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (7 workflows · 50 jobs)"]
     direction TB
     subgraph sg_wf_0_CI["CI (37 jobs)"]
       direction TB
@@ -882,21 +886,41 @@ graph TD;
       job_0_job_setup --> job_0_job_migration_integrity_check
     end
     pipeline_root --> wf_0_CI
-    subgraph sg_wf_21_Tinybird["Tinybird (4 jobs)"]
+    subgraph sg_wf_8_E2E_tests["E2E tests (4 jobs)"]
       direction TB
-      wf_21_Tinybird(["Trigger: Tinybird"]):::atlasWorkflow
-      job_21_changes["changes"]:::atlasJob
-      wf_21_Tinybird --> job_21_changes
+      wf_8_E2E_tests(["Trigger: E2E tests"]):::atlasWorkflow
+      job_8_plan["plan"]:::atlasJob
+      job_8_tests["tests"]:::atlasJob
+      job_8_merge_reports["merge_reports"]:::atlasJob
+      wf_8_E2E_tests --> job_8_plan
+      job_8_plan --> job_8_tests
+      job_8_tests --> job_8_merge_reports
     end
-    pipeline_root --> wf_21_Tinybird
+    pipeline_root --> wf_8_E2E_tests
+    subgraph sg_wf_23_Tinybird["Tinybird (4 jobs)"]
+      direction TB
+      wf_23_Tinybird(["Trigger: Tinybird"]):::atlasWorkflow
+      job_23_changes["changes"]:::atlasJob
+      job_23_tests["tests"]:::atlasJob
+      wf_23_Tinybird --> job_23_changes
+      job_23_changes --> job_23_tests
+    end
+    pipeline_root --> wf_23_Tinybird
+  end
+  subgraph sg_grp_2_Release___Deploy["Release & Deploy (7 workflows · 9 jobs)"]
+    direction TB
+    wf_15_Publish_Packages["Publish Packages (2 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_15_Publish_Packages
+    wf_17_Release["Release (2 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_17_Release
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (2 workflows · 2 jobs)"]
     direction TB
-    wf_18_Close_stale_i18n_PRs["Close stale i18n PRs (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_18_Close_stale_i18n_PRs
-    wf_19_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_19_Close_stale_issues_and_PRs
+    wf_20_Close_stale_i18n_PRs["Close stale i18n PRs (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_20_Close_stale_i18n_PRs
+    wf_21_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_21_Close_stale_issues_and_PRs
   end
-  wf_more["+15 more workflows"]:::atlasMore
+  wf_more["+17 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

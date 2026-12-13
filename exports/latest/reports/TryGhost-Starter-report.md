@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Starter
 # Repository Architecture Analysis: TryGhost/Starter
 
 ## Metadata
-- **SHA**: `7ffb32be3ea577b1d94c060a2634845244a92c0b`
+- **SHA**: `d049e203a6d8b616ed726a413b4a3aeb0c3ba6a9`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for TryGhost/Starter
 
 ## Context
 - **Repository**: `TryGhost/Starter`
-- **SHA**: `7ffb32be3ea577b1d94c060a2634845244a92c0b`
+- **SHA**: `d049e203a6d8b616ed726a413b4a3aeb0c3ba6a9`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -80,16 +80,16 @@ graph TD;
 ### Inventory Sample
 - `@babel/core` `8.1.5` (npm, `package.json`)
 - `@babel/preset-env` `8.1.5` (npm, `package.json`)
-- `@rollup/plugin-babel` `7.2.0` (npm, `package.json`)
-- `@rollup/plugin-commonjs` `29.0.3` (npm, `package.json`)
-- `@rollup/plugin-node-resolve` `16.0.3` (npm, `package.json`)
-- `@rollup/plugin-terser` `1.0.2` (npm, `package.json`)
-- `bestzip` `4.0.4` (npm, `package.json`)
-- `gscan` `6.7.0` (npm, `package.json`)
+- `@rollup/plugin-babel` `7.2.1` (npm, `package.json`)
+- `@rollup/plugin-commonjs` `29.1.0` (npm, `package.json`)
+- `@rollup/plugin-node-resolve` `16.1.0` (npm, `package.json`)
+- `@rollup/plugin-terser` `1.1.0` (npm, `package.json`)
+- `bestzip` `4.0.5` (npm, `package.json`)
+- `gscan` `6.8.0` (npm, `package.json`)
 - `postcss` `8.5.34` (npm, `package.json`)
 - `postcss-import` `17.0.1` (npm, `package.json`)
 - `postcss-preset-env` `11.6.3` (npm, `package.json`)
-- `rollup` `4.69.3` (npm, `package.json`)
+- `rollup` `4.70.2` (npm, `package.json`)
 - `rollup-plugin-livereload` `2.0.5` (npm, `package.json`)
 - `rollup-plugin-postcss` `4.0.2` (npm, `package.json`)
 
@@ -103,7 +103,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_d6c241e3_0c9c_4e38_979e_ffaf0b31fd63["d6c241e3-0c9c-4e38-979e-ffaf0b31fd63"]:::atlasCategory
+        mod_d8dddf8c_f44f_4415_b7ac_8426e0f0720f["d8dddf8c-f44f-4415-b7ac-8426e0f0720f"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_deploy_theme_yml_deploy["deploy-theme.yml#deploy"]:::atlasJob
@@ -111,16 +111,16 @@ flowchart LR
         job_test_yml_required_checks_pass["test.yml#required-checks-pass"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_d6c241e3_0c9c_4e38_979e_ffaf0b31fd63 -->|BUILT_BY| job_deploy_theme_yml_test
-    mod_d6c241e3_0c9c_4e38_979e_ffaf0b31fd63 -->|BUILT_BY| job_test_yml_required_checks_pass
-    mod_d6c241e3_0c9c_4e38_979e_ffaf0b31fd63 -->|BUILT_BY| job_test_yml_test
-    mod_d6c241e3_0c9c_4e38_979e_ffaf0b31fd63 -->|DEPLOYED_BY| job_deploy_theme_yml_deploy
+    mod_d8dddf8c_f44f_4415_b7ac_8426e0f0720f -->|BUILT_BY| job_deploy_theme_yml_test
+    mod_d8dddf8c_f44f_4415_b7ac_8426e0f0720f -->|BUILT_BY| job_test_yml_required_checks_pass
+    mod_d8dddf8c_f44f_4415_b7ac_8426e0f0720f -->|BUILT_BY| job_test_yml_test
+    mod_d8dddf8c_f44f_4415_b7ac_8426e0f0720f -->|DEPLOYED_BY| job_deploy_theme_yml_deploy
 ```
 
-- `d6c241e3-0c9c-4e38-979e-ffaf0b31fd63` (code_module) --[BUILT_BY]--> `deploy-theme.yml#test` (ci_job)
-- `d6c241e3-0c9c-4e38-979e-ffaf0b31fd63` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
-- `d6c241e3-0c9c-4e38-979e-ffaf0b31fd63` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
-- `d6c241e3-0c9c-4e38-979e-ffaf0b31fd63` (code_module) --[DEPLOYED_BY]--> `deploy-theme.yml#deploy` (ci_job)
+- `d8dddf8c-f44f-4415-b7ac-8426e0f0720f` (code_module) --[BUILT_BY]--> `deploy-theme.yml#test` (ci_job)
+- `d8dddf8c-f44f-4415-b7ac-8426e0f0720f` (code_module) --[BUILT_BY]--> `test.yml#required-checks-pass` (ci_job)
+- `d8dddf8c-f44f-4415-b7ac-8426e0f0720f` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `d8dddf8c-f44f-4415-b7ac-8426e0f0720f` (code_module) --[DEPLOYED_BY]--> `deploy-theme.yml#deploy` (ci_job)
 
 
 ## CI/CD Pipeline Topology

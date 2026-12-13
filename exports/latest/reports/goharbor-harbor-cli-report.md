@@ -153,22 +153,22 @@ Showing top 60 representative components out of 254 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (70.97/100)
-- **Technical Debt Score**: 29.03
-- **Estimated Remediation Effort**: 24.76h
+- **Overall Grade**: `C` (70.25/100)
+- **Technical Debt Score**: 29.75
+- **Estimated Remediation Effort**: 28.94h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 81.77 | 0.15 | dependencies=124, outdated=0, vulnerable=8, has_lockfile=False |
+| Dependency Health | `B` | 80.97 | 0.15 | dependencies=124, outdated=0, vulnerable=10, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `B` | 84.00 | 0.15 | workflows=2, operational_antipatterns=7, parallel_branches=True |
-| Security | `F` | 3.00 | 0.20 | vulnerabilities=13, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 124 | **Vulnerabilities**: 13 | **Secrets**: 0
+- **Dependencies Parsed**: 124 | **Vulnerabilities**: 17 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-hjf4-fphr-2h65`** `go.opentelemetry.io/otel/sdk/log` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -184,6 +184,10 @@ Showing top 60 representative components out of 254 across 5 module group(s):
 - **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/sdk/log` `0.17.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6974`** `go.opentelemetry.io/otel/trace` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6975`** `go.opentelemetry.io/otel` `1.46.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/Khan/genqlient` `0.8.1` (golang, `.dagger/go.mod`)

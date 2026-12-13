@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "gcx",
-  "sha": "e1ce3bca134687ea14b1a6d5c8c267872a8aef51",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "3c3563b0f2216b7157f14761d68daf8fe9a48a67",
+  "analyzed_at": "2026-12-13T22:37:43Z",
   "workflows": [
     {
       "id": "ci.yaml",
@@ -95,8 +95,8 @@
           "message": "Job 'linters' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 11,
-          "end_line": 46,
+          "start_line": 18,
+          "end_line": 53,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -106,8 +106,8 @@
           "message": "Job 'tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 48,
-          "end_line": 77,
+          "start_line": 55,
+          "end_line": 84,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -117,8 +117,8 @@
           "message": "Job 'windows' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 79,
-          "end_line": 123,
+          "start_line": 86,
+          "end_line": 130,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -128,8 +128,8 @@
           "message": "Job 'docs' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 125,
-          "end_line": 141,
+          "start_line": 132,
+          "end_line": 148,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -139,8 +139,8 @@
           "message": "Job 'docker-image' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yaml",
-          "start_line": 145,
-          "end_line": 161,
+          "start_line": 152,
+          "end_line": 168,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -151,7 +151,8 @@
       "name": "Claude Code Review",
       "triggers": [
         "pull_request",
-        "issue_comment"
+        "issue_comment",
+        "workflow_dispatch"
       ],
       "jobs": [
         {
@@ -160,42 +161,46 @@
           "runner": "ubuntu-latest",
           "steps_count": 7,
           "needs": []
+        },
+        {
+          "id": "pr-review-labels",
+          "name": "pr-review-labels",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "claude-review"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "claude-review": 0.0
+          "claude-review": 0.0,
+          "pr-review-labels": 0.0
         },
         "pagerank": {
-          "claude-review": 1.0
+          "claude-review": 0.350877,
+          "pr-review-labels": 0.649123
         },
         "downstream_impact": {
-          "claude-review": []
+          "claude-review": [
+            "pr-review-labels"
+          ],
+          "pr-review-labels": []
         },
         "critical_nodes": [
+          "pr-review-labels",
           "claude-review"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'claude-review' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/claude-code-review.yml",
-          "start_line": 13,
-          "end_line": 390,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-013",
           "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
@@ -203,8 +208,8 @@
           "message": "Job 'claude-review' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/claude-code-review.yml",
-          "start_line": 160,
-          "end_line": 160,
+          "start_line": 183,
+          "end_line": 183,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -259,7 +264,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/claude.yml",
           "start_line": 18,
-          "end_line": 61,
+          "end_line": 58,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -317,8 +322,8 @@
           "message": "CRITICAL: Job 'deploy-pr-preview' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/deploy-pr-preview.yml",
-          "start_line": 15,
-          "end_line": 48,
+          "start_line": 16,
+          "end_line": 60,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         }
       ]

@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "warden",
-  "sha": "40d8a14b6d89982e81d89fcda9a6248afebf17a2",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "8fa5e908f3fe3a3fb713251494f9530f84003223",
+  "analyzed_at": "2026-12-13T22:37:43Z",
   "workflows": [
     {
       "id": "action-dist.yml",
@@ -69,7 +69,7 @@
           "id": "build",
           "name": "build",
           "runner": "ubuntu-latest",
-          "steps_count": 18,
+          "steps_count": 21,
           "needs": []
         }
       ],
@@ -115,7 +115,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 17,
-          "end_line": 91,
+          "end_line": 94,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -193,8 +193,8 @@
           "message": "Job 'report' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/code-review-evals.yml",
-          "start_line": 72,
-          "end_line": 104,
+          "start_line": 80,
+          "end_line": 112,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -603,8 +603,8 @@
           "message": "Job 'report' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/security-evals.yml",
-          "start_line": 70,
-          "end_line": 102,
+          "start_line": 78,
+          "end_line": 110,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

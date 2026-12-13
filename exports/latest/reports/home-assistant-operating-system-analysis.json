@@ -1,18 +1,18 @@
 {
   "repository": "home-assistant/operating-system",
-  "sha": "719decbd152b85dfc21828366366e62626d326f7",
+  "sha": "4198602b8e0208a2554bde3e106b6f3b1d4ea3ef",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 8,
-    "loc": 8095,
+    "loc": 8094,
     "sloc": 5118,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 4.53,
+    "avg_cyclomatic_complexity": 4.51,
     "max_cyclomatic_complexity": 45,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 6.44,
+    "avg_cognitive_complexity": 6.41,
     "max_cognitive_complexity": 89,
-    "duplication_pct": 54.94,
+    "duplication_pct": 55.02,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -30,21 +30,21 @@
       },
       {
         "file": "tests/supervisor_test/test_supervisor.py",
-        "loc": 251,
-        "cyclomatic": 29,
-        "cognitive": 51
+        "loc": 245,
+        "cyclomatic": 27,
+        "cognitive": 46
       },
       {
         "file": "tests/smoke_test/test_os_update.py",
         "loc": 135,
-        "cyclomatic": 21,
-        "cognitive": 31
+        "cyclomatic": 20,
+        "cognitive": 30
       },
       {
         "file": "tests/smoke_test/test_offline.py",
         "loc": 85,
-        "cyclomatic": 19,
-        "cognitive": 27
+        "cyclomatic": 18,
+        "cognitive": 26
       },
       {
         "file": "buildroot-external/scripts/check-dotconfig.py",
@@ -60,7 +60,7 @@
       },
       {
         "file": "tests/smoke_test/test_basic.py",
-        "loc": 164,
+        "loc": 169,
         "cyclomatic": 7,
         "cognitive": 8
       },
@@ -1004,7 +1004,7 @@
               "env": {
                 "HASSIO_CHANNEL": "${{ inputs.hassio_channel }}"
               },
-              "run": "echo \"# ${{ matrix.board.id }} build summary\" >> $GITHUB_STEP_SUMMARY\necho \"## Built-in OS components\" >> $GITHUB_STEP_SUMMARY\necho \"Release channel: ${HASSIO_CHANNEL} (${{ needs.prepare.outputs.hassio_channel_option }})\" >> $GITHUB_STEP_SUMMARY\necho \"| Container | Version |\" >> $GITHUB_STEP_SUMMARY\necho \"|:-|:-|\" >> $GITHUB_STEP_SUMMARY\nsupervisor_version=$(jq -r \".supervisor\" output/build/hassio-*/version.json)\nlandingpage_version=$(curl -fsSL https://api.github.com/repos/home-assistant/landingpage/releases/latest | jq -r '.tag_name')\necho \"| supervisor | [${supervisor_version}](https://github.com/home-assistant/supervisor/releases/tag/${supervisor_version}) |\" >> $GITHUB_STEP_SUMMARY\necho \"| landingpage | [${landingpage_version}](https://github.com/home-assistant/landingpage/releases/tag/${landingpage_version}) |\" >> $GITHUB_STEP_SUMMARY\nfor plugin in dns audio cli observer; do\n  version=$(jq -r \".${plugin}\" output/build/hassio-*/version.json)\n  echo \"| plugin-${plugin} | [${version}](https://github.com/home-assistant/plugin-${plugin}/releases/tag/${version}) |\" >> $GITHUB_STEP_SUMMARY\ndone\necho \"## Artifacts\" >> $GITHUB_STEP_SUMMARY\necho \"| File | Size (bytes) | Size (formatted) |\" >> $GITHUB_STEP_SUMMARY\necho \"|:-|:-|:-|\" >> $GITHUB_STEP_SUMMARY\nfor f in output/images/haos_*; do\n  echo \"| $(basename $f) | $(du -b $f | cut -f1) | $(du -bh $f | cut -f1) |\" >> $GITHUB_STEP_SUMMARY\ndone\necho \"## Partitions\" >> $GITHUB_STEP_SUMMARY\necho \"| File | Size (bytes) | Size (formatted) |\" >> $GITHUB_STEP_SUMMARY\necho \"|:-|:-|:-|\" >> $GITHUB_STEP_SUMMARY\nfor f in boot.vfat kernel.img rootfs.erofs overlay.ext4 data.ext4; do\n  echo \"| ${f} | $(du -b output/images/$f | cut -f1) | $(du -bh output/images/$f | cut -f1) |\" >> $GITHUB_STEP_SUMMARY\ndone\n"
+              "run": "echo \"# ${{ matrix.board.id }} build summary\" >> $GITHUB_STEP_SUMMARY\necho \"## Built-in OS components\" >> $GITHUB_STEP_SUMMARY\necho \"Release channel: ${HASSIO_CHANNEL} (${{ needs.prepare.outputs.hassio_channel_option }})\" >> $GITHUB_STEP_SUMMARY\necho \"| Container | Version |\" >> $GITHUB_STEP_SUMMARY\necho \"|:-|:-|\" >> $GITHUB_STEP_SUMMARY\nsupervisor_version=$(jq -r \".supervisor\" output/build/hassio-*/version.json)\nlandingpage_version=$(curl -fsSL https://api.github.com/repos/home-assistant/landingpage/releases/latest | jq -r '.tag_name')\necho \"| supervisor | [${supervisor_version}](https://github.com/home-assistant/supervisor/releases/tag/${supervisor_version}) |\" >> $GITHUB_STEP_SUMMARY\necho \"| landingpage | [${landingpage_version}](https://github.com/home-assistant/landingpage/releases/tag/${landingpage_version}) |\" >> $GITHUB_STEP_SUMMARY\nfor plugin in dns audio observer; do\n  version=$(jq -r \".${plugin}\" output/build/hassio-*/version.json)\n  echo \"| plugin-${plugin} | [${version}](https://github.com/home-assistant/plugin-${plugin}/releases/tag/${version}) |\" >> $GITHUB_STEP_SUMMARY\ndone\necho \"## Artifacts\" >> $GITHUB_STEP_SUMMARY\necho \"| File | Size (bytes) | Size (formatted) |\" >> $GITHUB_STEP_SUMMARY\necho \"|:-|:-|:-|\" >> $GITHUB_STEP_SUMMARY\nfor f in output/images/haos_*; do\n  echo \"| $(basename $f) | $(du -b $f | cut -f1) | $(du -bh $f | cut -f1) |\" >> $GITHUB_STEP_SUMMARY\ndone\necho \"## Partitions\" >> $GITHUB_STEP_SUMMARY\necho \"| File | Size (bytes) | Size (formatted) |\" >> $GITHUB_STEP_SUMMARY\necho \"|:-|:-|:-|\" >> $GITHUB_STEP_SUMMARY\nfor f in boot.vfat kernel.img rootfs.erofs overlay.ext4 data.ext4; do\n  echo \"| ${f} | $(du -b output/images/$f | cut -f1) | $(du -bh output/images/$f | cut -f1) |\" >> $GITHUB_STEP_SUMMARY\ndone\n"
             },
             {
               "name": "Upload OS image artifact",
@@ -1771,7 +1771,7 @@
         "linters": {
           "runs-on": "ubuntu-22.04",
           "env": {
-            "SHELLCHECK_VERSION": "v0.11.0"
+            "SHELLCHECK_VERSION": "v0.12.0"
           },
           "steps": [
             {
@@ -2258,17 +2258,17 @@
   ],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 39.53,
+    "overall_score": 39.56,
     "overall_grade": "F",
-    "technical_debt_score": 60.47,
+    "technical_debt_score": 60.44,
     "remediation_hours": 79.36,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 41.88,
+        "score": 41.96,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=4.53, max_cc=45, duplication=54.94%, dead_code=1"
+        "details": "avg_cc=4.51, max_cc=45, duplication=55.02%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -2279,10 +2279,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 47.68,
+        "score": 47.77,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=6.44, max_cognitive=89, fitness_violations=3, oversized_files=1"
+        "details": "avg_cognitive=6.41, max_cognitive=89, fitness_violations=3, oversized_files=1"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2367,7 +2367,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (54.94) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (55.02) exceeds policy threshold (15.0).",
       "source_component": "buildroot-external/scripts/kconfiglib.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -2433,21 +2433,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "b5afcfc7-bd72-42a3-9573-d848f37774bc",
+      "source": "a69f4d3b-ed45-436f-ae88-b9ffbfb0340f",
       "source_type": "code_module",
       "target": "build.yaml#prepare",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "b5afcfc7-bd72-42a3-9573-d848f37774bc",
+      "source": "a69f4d3b-ed45-436f-ae88-b9ffbfb0340f",
       "source_type": "code_module",
       "target": "pr-checks.yml#linters",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "b5afcfc7-bd72-42a3-9573-d848f37774bc",
+      "source": "a69f4d3b-ed45-436f-ae88-b9ffbfb0340f",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

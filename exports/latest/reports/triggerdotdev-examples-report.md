@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for triggerdotdev/examples
 # Repository Architecture Analysis: triggerdotdev/examples
 
 ## Metadata
-- **SHA**: `254ba91017356c126f03fa68fa448e6a016421e9`
+- **SHA**: `1546ceb1bb6bcf4446aa1000e2eb0806755b6414`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for triggerdotdev/examples
 
 ## Context
 - **Repository**: `triggerdotdev/examples`
-- **SHA**: `254ba91017356c126f03fa68fa448e6a016421e9`
+- **SHA**: `1546ceb1bb6bcf4446aa1000e2eb0806755b6414`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -132,15 +132,15 @@ graph TD;
 
 - **Overall Grade**: `F` (42.97/100)
 - **Technical Debt Score**: 57.03
-- **Estimated Remediation Effort**: 4562.72h
+- **Estimated Remediation Effort**: 4661.72h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 44.24 | 0.20 | avg_cc=3.44, max_cc=43, duplication=64.81%, dead_code=2 |
-| Dependency Health | `A` | 95.50 | 0.15 | dependencies=19151, outdated=0, vulnerable=1722, has_lockfile=True |
+| Dependency Health | `A` | 95.49 | 0.15 | dependencies=19173, outdated=0, vulnerable=1728, has_lockfile=True |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=3.48, max_cognitive=72, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=4529, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=4628, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -151,7 +151,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 19151 | **Vulnerabilities**: 4529 | **Secrets**: 0
+- **Dependencies Parsed**: 19173 | **Vulnerabilities**: 4628 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.24.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -220,13 +220,13 @@ graph TD;
 - `@ai-sdk/anthropic` `3.0.92` (npm, `clickhouse-chat-agent/pnpm-lock.yaml`)
 - `@ai-sdk/anthropic` `4.0.39` (npm, `voice-agent-demo/package.json`)
 - `@ai-sdk/anthropic` `4.0.39` (npm, `voice-agent-demo/pnpm-lock.yaml`)
+- `@ai-sdk/gateway` `4.0.146` (npm, `recall-meeting-agent/web/package.json`)
 - `@ai-sdk/mcp` `1.0.66` (npm, `trigger-chat-agent/package.json`)
 - `@ai-sdk/mcp` `1.0.66` (npm, `trigger-chat-agent/pnpm-lock.yaml`)
 - `@ai-sdk/openai` `1.0.6` (npm, `batch-llm-evaluator/package-lock.json`)
 - `@ai-sdk/openai` `1.0.6` (npm, `batch-llm-evaluator/package.json`)
 - `@ai-sdk/openai` `1.1.5` (npm, `vercel-ai-sdk-deep-research-agent/package-lock.json`)
-- `@ai-sdk/openai` `1.1.5` (npm, `vercel-ai-sdk-deep-research-agent/package.json`)
-- ... (+19121 more dependencies)
+- ... (+19143 more dependencies)
 
 
 ## CI/CD Pipeline Topology

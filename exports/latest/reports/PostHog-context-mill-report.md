@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for PostHog/context-mill
 # Repository Architecture Analysis: PostHog/context-mill
 
 ## Metadata
-- **SHA**: `5f1da19242d464bc47895b33e43a03d54e3de328`
+- **SHA**: `f779f22addff1f92f74d65e490c2d0783e9a0ed2`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for PostHog/context-mill
 - **component_count**: 230
 - **dead_code_count**: 17
 - **dead_code_symbols**: 17 entry(ies)
-- **duplication_pct**: 68.28
+- **duplication_pct**: 68.48
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 424
+- **files_analyzed**: 426
 - **fitness_passed**: False
 - **fitness_violation_count**: 20
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 31446
+- **loc**: 31808
 - **max_cognitive_complexity**: 139
 - **max_cyclomatic_complexity**: 75
-- **sloc**: 25083
-- **test_file_count**: 50
+- **sloc**: 25376
+- **test_file_count**: 52
 
 # Architecture: PostHog/context-mill
 
 ## Context
 - **Repository**: `PostHog/context-mill`
-- **SHA**: `5f1da19242d464bc47895b33e43a03d54e3de328`
+- **SHA**: `f779f22addff1f92f74d65e490c2d0783e9a0ed2`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -141,17 +141,17 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (32.19/100)
-- **Technical Debt Score**: 67.81
-- **Estimated Remediation Effort**: 3296.36h
+- **Overall Grade**: `F` (32.18/100)
+- **Technical Debt Score**: 67.82
+- **Estimated Remediation Effort**: 3353.40h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 29.92 | 0.20 | avg_cc=3.02, max_cc=75, duplication=68.28%, dead_code=17 |
-| Dependency Health | `A` | 96.71 | 0.15 | dependencies=13934, outdated=0, vulnerable=918, has_lockfile=True |
+| Code Quality | `F` | 29.92 | 0.20 | avg_cc=3.02, max_cc=75, duplication=68.48%, dead_code=17 |
+| Dependency Health | `A` | 96.65 | 0.15 | dependencies=13944, outdated=0, vulnerable=933, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=3.10, max_cognitive=139, fitness_violations=20, oversized_files=1 |
 | Pipeline Health | `F` | 8.00 | 0.15 | workflows=8, operational_antipatterns=15, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=3195, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3252, secrets=0, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -173,13 +173,13 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ErrorBoundary -> Layout -> ErrorBoundary)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (HomeScreen -> RootNavigator -> HomeScreen)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ProfileScreen -> RootNavigator -> ProfileScreen)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (68.28) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (68.48) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (139.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (75.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 13934 | **Vulnerabilities**: 3195 | **Secrets**: 0
+- **Dependencies Parsed**: 13944 | **Vulnerabilities**: 3252 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `EEF-CVE-2026-105659`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -194,9 +194,11 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - **[MEDIUM] `EEF-CVE-2026-115269`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-116078`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-117645`** `phoenix_html` `4.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-121807`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-126334`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-128361`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-129344`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-144442`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-32689`** `phoenix` `1.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-39803`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-39804`** `bandit` `1.5` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -220,8 +222,6 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `com.android.tools.build:gradle` `*` (Maven, `example-apps/react-native/android/build.gradle`)
@@ -254,7 +254,7 @@ Showing top 60 representative components out of 230 across 2 module group(s):
 - `python-multipart` `0.0.9` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `sqlalchemy` `2.0.0` (PyPI, `example-apps/fastapi/requirements.txt`)
 - `uvicorn` `0.27.0` (PyPI, `example-apps/fastapi/requirements.txt`)
-- ... (+13904 more dependencies)
+- ... (+13914 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

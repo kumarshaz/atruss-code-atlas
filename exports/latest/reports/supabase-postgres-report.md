@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/postgres
 # Repository Architecture Analysis: supabase/postgres
 
 ## Metadata
-- **SHA**: `698d3386dbb7f7c47944511c0f560857aafbee61`
+- **SHA**: `f401c5198dbb5cf12188fe274af78d5ea40394ac`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -27,13 +27,13 @@ description: Arc42 and Pipeline report for supabase/postgres
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
 - **sloc**: 4741
-- **test_file_count**: 365
+- **test_file_count**: 367
 
 # Architecture: supabase/postgres
 
 ## Context
 - **Repository**: `supabase/postgres`
-- **SHA**: `698d3386dbb7f7c47944511c0f560857aafbee61`
+- **SHA**: `f401c5198dbb5cf12188fe274af78d5ea40394ac`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -130,14 +130,14 @@ graph TD;
 
 - **Overall Grade**: `F` (57.71/100)
 - **Technical Debt Score**: 42.29
-- **Estimated Remediation Effort**: 262.57h
+- **Estimated Remediation Effort**: 266.07h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
 | Dependency Health | `B` | 81.43 | 0.15 | dependencies=70, outdated=0, vulnerable=5, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=60, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=64, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=10, secrets=10, pipeline_security_findings=115 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -262,8 +262,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["supabase/postgres (24 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Release___Deploy["Release & Deploy (8 workflows · 25 jobs)"]
+  pipeline_root(["supabase/postgres (25 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Release___Deploy["Release & Deploy (9 workflows · 27 jobs)"]
     direction TB
     subgraph sg_wf_5_Release_all_major_versions_on_Dockerhub["Release all major versions on Dockerhub (6 jobs)"]
       direction TB
@@ -289,17 +289,17 @@ graph TD;
       job_7_build --> job_7_build_release_image
     end
     pipeline_root --> wf_7_Manual_Docker_Artifacts_Release
-    subgraph sg_wf_16_Publish_pg_upgrade_bin_flake_version["Publish pg_upgrade_bin flake version (3 jobs)"]
+    subgraph sg_wf_17_Publish_pg_upgrade_bin_flake_version["Publish pg_upgrade_bin flake version (3 jobs)"]
       direction TB
-      wf_16_Publish_pg_upgrade_bin_flake_version(["Trigger: Publish pg_upgrade_bin flake version"]):::atlasWorkflow
-      job_16_prepare["prepare"]:::atlasJob
-      job_16_publish_staging["publish-staging"]:::atlasJob
-      job_16_publish_prod["publish-prod"]:::atlasJob
-      wf_16_Publish_pg_upgrade_bin_flake_version --> job_16_prepare
-      job_16_prepare --> job_16_publish_staging
-      job_16_prepare --> job_16_publish_prod
+      wf_17_Publish_pg_upgrade_bin_flake_version(["Trigger: Publish pg_upgrade_bin flake version"]):::atlasWorkflow
+      job_17_prepare["prepare"]:::atlasJob
+      job_17_publish_staging["publish-staging"]:::atlasJob
+      job_17_publish_prod["publish-prod"]:::atlasJob
+      wf_17_Publish_pg_upgrade_bin_flake_version --> job_17_prepare
+      job_17_prepare --> job_17_publish_staging
+      job_17_prepare --> job_17_publish_prod
     end
-    pipeline_root --> wf_16_Publish_pg_upgrade_bin_flake_version
+    pipeline_root --> wf_17_Publish_pg_upgrade_bin_flake_version
   end
   subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (7 workflows · 15 jobs)"]
     direction TB
@@ -335,21 +335,21 @@ graph TD;
       wf_11_Nix_CI_for_one_system --> job_11_eval
     end
     pipeline_root --> wf_11_Nix_CI_for_one_system
-    wf_21_Testinfra_Integration_Tests["Testinfra Integration Tests (3 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_21_Testinfra_Integration_Tests
+    wf_22_Testinfra_Integration_Tests["Testinfra Integration Tests (3 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_22_Testinfra_Integration_Tests
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (3 workflows · 4 jobs)"]
     direction TB
     wf_2_Cleanup_Stale_Build_Resources["Cleanup Stale Build Resources (2 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_2_Cleanup_Stale_Build_Resources
-    wf_23_Update_Flake_Lock["Update Flake Lock (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_23_Update_Flake_Lock
+    wf_24_Update_Flake_Lock["Update Flake Lock (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_24_Update_Flake_Lock
   end
   subgraph sg_grp_4_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
-    wf_13_public_integration_doorbell["public-integration-doorbell (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_13_public_integration_doorbell
+    wf_14_public_integration_doorbell["public-integration-doorbell (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_14_public_integration_doorbell
   end
-  wf_more["+14 more workflows"]:::atlasMore
+  wf_more["+15 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

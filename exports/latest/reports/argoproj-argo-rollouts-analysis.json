@@ -1,11 +1,11 @@
 {
   "repository": "argoproj/argo-rollouts",
-  "sha": "cd933957e7e44f991acb7c1be92d24d6f2e1c39d",
+  "sha": "6ed0041767fd22d9e3e12dd1848a5d4915c5dadc",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 487,
-    "loc": 248277,
-    "sloc": 221061,
+    "loc": 249790,
+    "sloc": 222210,
     "component_count": 300,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 285,
+    "test_file_count": 286,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -2270,7 +2270,7 @@
             },
             {
               "name": "Set up Node.js",
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version": "22",
                 "cache": "pnpm",
@@ -4639,7 +4639,7 @@
     "overall_score": 60.14,
     "overall_grade": "D",
     "technical_debt_score": 39.86,
-    "remediation_hours": 324.46,
+    "remediation_hours": 330.46,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -4653,7 +4653,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=255, secrets=6, pipeline_security_findings=17"
+        "details": "vulnerabilities=261, secrets=6, pipeline_security_findings=17"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4674,7 +4674,7 @@
         "score": 97.58,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=2000, outdated=0, vulnerable=97, has_lockfile=True"
+        "details": "dependencies=2001, outdated=0, vulnerable=97, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -6520,6 +6520,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "GHSA-fpmh-frq8-7rj8",
         "GO-2026-6865"
       ]
     },
@@ -7123,24 +7124,22 @@
     },
     {
       "name": "go.opentelemetry.io/otel",
-      "version": "1.45.0",
+      "version": "1.47.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel@1.45.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
       "manifest_file": "go.mod",
       "line": 188,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6975"
-      ]
+      "vulnerability_ids": []
     },
     {
-      "name": "go.opentelemetry.io/otel/metric",
-      "version": "1.45.0",
+      "name": "go.opentelemetry.io/otel/log",
+      "version": "1.47.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.45.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
       "manifest_file": "go.mod",
       "line": 189,
       "is_direct": false,
@@ -7150,20 +7149,30 @@
       "vulnerability_ids": []
     },
     {
-      "name": "go.opentelemetry.io/otel/trace",
-      "version": "1.45.0",
+      "name": "go.opentelemetry.io/otel/metric",
+      "version": "1.47.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.45.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
       "manifest_file": "go.mod",
       "line": 190,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-q7gw-24fr-5p69",
-        "GO-2026-6974"
-      ]
+      "vulnerability_ids": []
+    },
+    {
+      "name": "go.opentelemetry.io/otel/trace",
+      "version": "1.47.0",
+      "ecosystem": "golang",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
+      "manifest_file": "go.mod",
+      "line": 191,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
     },
     {
       "name": "go.yaml.in/yaml/v3",
@@ -7171,7 +7180,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/go.yaml.in/yaml/v3@3.0.5",
       "manifest_file": "go.mod",
-      "line": 191,
+      "line": 192,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7184,7 +7193,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
       "manifest_file": "go.mod",
-      "line": 192,
+      "line": 193,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7199,7 +7208,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/mod@0.41.0",
       "manifest_file": "go.mod",
-      "line": 193,
+      "line": 194,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7208,18 +7217,18 @@
     },
     {
       "name": "golang.org/x/net",
-      "version": "0.61.0",
+      "version": "0.62.0",
       "ecosystem": "golang",
-      "purl": "pkg:golang/golang.org/x/net@0.61.0",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
       "manifest_file": "go.mod",
-      "line": 194,
+      "line": 195,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -7228,7 +7237,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/sys@0.49.0",
       "manifest_file": "go.mod",
-      "line": 195,
+      "line": 196,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7241,7 +7250,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/term@0.47.0",
       "manifest_file": "go.mod",
-      "line": 196,
+      "line": 197,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7254,7 +7263,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/text@0.43.0",
       "manifest_file": "go.mod",
-      "line": 197,
+      "line": 198,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7267,7 +7276,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/time@0.15.0",
       "manifest_file": "go.mod",
-      "line": 198,
+      "line": 199,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7280,7 +7289,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/golang.org/x/tools@0.51.0",
       "manifest_file": "go.mod",
-      "line": 199,
+      "line": 200,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7293,7 +7302,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gomodules.xyz/envconfig@1.3.1-0.20190308184047-426f31af0d45",
       "manifest_file": "go.mod",
-      "line": 200,
+      "line": 201,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7306,7 +7315,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gomodules.xyz/jsonpatch/v2@2.4.0",
       "manifest_file": "go.mod",
-      "line": 201,
+      "line": 202,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7319,7 +7328,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gomodules.xyz/notify@0.1.1",
       "manifest_file": "go.mod",
-      "line": 202,
+      "line": 203,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7332,7 +7341,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/api@0.278.0",
       "manifest_file": "go.mod",
-      "line": 203,
+      "line": 204,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7345,7 +7354,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/genproto@0.0.0-20260319201613-d00831a3d3e7",
       "manifest_file": "go.mod",
-      "line": 204,
+      "line": 205,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7358,7 +7367,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260817212433-ac3dfec99bb1",
       "manifest_file": "go.mod",
-      "line": 205,
+      "line": 206,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7371,7 +7380,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/alexcesaro/quotedprintable.v3@3.0.0-20150716171945-2caba252f4dc",
       "manifest_file": "go.mod",
-      "line": 206,
+      "line": 207,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7384,7 +7393,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/evanphx/json-patch.v4@4.12.0",
       "manifest_file": "go.mod",
-      "line": 207,
+      "line": 208,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7397,7 +7406,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/gomail.v2@2.0.0-20160411212932-81ebce5c23df",
       "manifest_file": "go.mod",
-      "line": 208,
+      "line": 209,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7410,7 +7419,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/inf.v0@0.9.1",
       "manifest_file": "go.mod",
-      "line": 209,
+      "line": 210,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7423,7 +7432,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/sourcemap.v1@1.0.5",
       "manifest_file": "go.mod",
-      "line": 210,
+      "line": 211,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7436,7 +7445,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/yaml.v2@2.4.0",
       "manifest_file": "go.mod",
-      "line": 211,
+      "line": 212,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7449,7 +7458,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/gopkg.in/yaml.v3@3.0.1",
       "manifest_file": "go.mod",
-      "line": 212,
+      "line": 213,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7462,7 +7471,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/component-helpers@0.34.5",
       "manifest_file": "go.mod",
-      "line": 213,
+      "line": 214,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7475,7 +7484,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/controller-manager@0.34.5",
       "manifest_file": "go.mod",
-      "line": 214,
+      "line": 215,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7488,7 +7497,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/gengo/v2@2.0.0-20250604051438-85fd79dbfd9f",
       "manifest_file": "go.mod",
-      "line": 215,
+      "line": 216,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7501,7 +7510,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/k8s.io/kubelet@0.0.0",
       "manifest_file": "go.mod",
-      "line": 216,
+      "line": 217,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7514,7 +7523,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/json@0.0.0-20241014173422-cfa47c3a1cc8",
       "manifest_file": "go.mod",
-      "line": 217,
+      "line": 218,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7527,7 +7536,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/kustomize/api@0.20.1",
       "manifest_file": "go.mod",
-      "line": 218,
+      "line": 219,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7540,7 +7549,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/kustomize/kyaml@0.20.1",
       "manifest_file": "go.mod",
-      "line": 219,
+      "line": 220,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7553,7 +7562,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/randfill@1.0.0",
       "manifest_file": "go.mod",
-      "line": 220,
+      "line": 221,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -7566,7 +7575,7 @@
       "ecosystem": "golang",
       "purl": "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@6.3.0",
       "manifest_file": "go.mod",
-      "line": 221,
+      "line": 222,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -16566,7 +16575,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "css-what",
@@ -16579,7 +16592,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "css.escape",
@@ -28879,9 +28896,11 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-23hp-3jrh-7fpw",
+        "GHSA-343g-5v7x-x325",
         "GHSA-34x7-hfp2-rc4v",
         "GHSA-3jfq-g458-7qm9",
         "GHSA-5955-9wpr-37jh",
+        "GHSA-5qxq-cgm8-6j7r",
         "GHSA-7c32-79xj-j3jp",
         "GHSA-83g3-92jg-28cx",
         "GHSA-8qq5-rm4j-mr97",
@@ -31315,6 +31334,19 @@
       "line": 82
     },
     {
+      "id": "GHSA-fpmh-frq8-7rj8",
+      "package": "github.com/klauspost/compress",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.19.0",
+      "installed_version": "1.19.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 141
+    },
+    {
       "id": "GO-2026-6865",
       "package": "github.com/klauspost/compress",
       "purl": "pkg:golang/github.com/klauspost/compress@1.19.0",
@@ -31328,45 +31360,6 @@
       "line": 141
     },
     {
-      "id": "GO-2026-6975",
-      "package": "go.opentelemetry.io/otel",
-      "purl": "pkg:golang/go.opentelemetry.io/otel@1.45.0",
-      "installed_version": "1.45.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 188
-    },
-    {
-      "id": "GHSA-q7gw-24fr-5p69",
-      "package": "go.opentelemetry.io/otel/trace",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.45.0",
-      "installed_version": "1.45.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 190
-    },
-    {
-      "id": "GO-2026-6974",
-      "package": "go.opentelemetry.io/otel/trace",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.45.0",
-      "installed_version": "1.45.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 190
-    },
-    {
       "id": "GO-2026-5932",
       "package": "golang.org/x/crypto",
       "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
@@ -31377,33 +31370,33 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "go.mod",
-      "line": 192
+      "line": 193
     },
     {
-      "id": "GO-2026-6860",
+      "id": "GO-2026-7051",
       "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.61.0",
-      "installed_version": "0.61.0",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "go.mod",
-      "line": 194
+      "line": 195
     },
     {
-      "id": "GO-2026-6866",
+      "id": "GO-2026-7052",
       "package": "golang.org/x/net",
-      "purl": "pkg:golang/golang.org/x/net@0.61.0",
-      "installed_version": "0.61.0",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
+      "installed_version": "0.62.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "go.mod",
-      "line": 194
+      "line": 195
     },
     {
       "id": "GHSA-4p3w-j4w9-5jqw",
@@ -31963,6 +31956,84 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "ui/pnpm-lock.yaml",
       "line": 2959
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@3.4.2",
+      "installed_version": "3.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3048
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@3.4.2",
+      "installed_version": "3.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3048
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@3.4.2",
+      "installed_version": "3.4.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3048
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3052
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3052
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 3052
     },
     {
       "id": "GHSA-qr28-fpjm-wq7f",
@@ -33499,6 +33570,19 @@
       "line": 7099
     },
     {
+      "id": "GHSA-343g-5v7x-x325",
+      "package": "tar",
+      "purl": "pkg:npm/tar@6.1.0",
+      "installed_version": "6.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 7099
+    },
+    {
       "id": "GHSA-34x7-hfp2-rc4v",
       "package": "tar",
       "purl": "pkg:npm/tar@6.1.0",
@@ -33526,6 +33610,19 @@
     },
     {
       "id": "GHSA-5955-9wpr-37jh",
+      "package": "tar",
+      "purl": "pkg:npm/tar@6.1.0",
+      "installed_version": "6.1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_CI",
+      "manifest_file": "ui/pnpm-lock.yaml",
+      "line": 7099
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
       "package": "tar",
       "purl": "pkg:npm/tar@6.1.0",
       "installed_version": "6.1.0",
@@ -34422,21 +34519,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "fcf9b878-40f6-4447-816e-b836938e8b1e",
+      "source": "e86fc339-f42d-49e6-b36c-deaf92ac7b81",
       "source_type": "code_module",
       "target": "image-reuse.yaml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "fcf9b878-40f6-4447-816e-b836938e8b1e",
+      "source": "e86fc339-f42d-49e6-b36c-deaf92ac7b81",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "fcf9b878-40f6-4447-816e-b836938e8b1e",
+      "source": "e86fc339-f42d-49e6-b36c-deaf92ac7b81",
       "source_type": "code_module",
       "target": "Dockerfile.dev",
       "target_type": "container",

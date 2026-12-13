@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for umami-software/zen
 # Repository Architecture Analysis: umami-software/zen
 
 ## Metadata
-- **SHA**: `2fa2d543e228c458e547dc5de9d713e7db609069`
+- **SHA**: `f7883a0b972c862f3a466c488ce0c9b9da643c8d`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.03
-- **avg_cyclomatic_complexity**: 2.61
-- **component_count**: 155
+- **avg_cognitive_complexity**: 2.13
+- **avg_cyclomatic_complexity**: 2.65
+- **component_count**: 156
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 76.1
+- **duplication_pct**: 74.82
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 189
+- **files_analyzed**: 190
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 21324
-- **max_cognitive_complexity**: 88
-- **max_cyclomatic_complexity**: 50
-- **sloc**: 19112
+- **loc**: 21787
+- **max_cognitive_complexity**: 91
+- **max_cyclomatic_complexity**: 54
+- **sloc**: 19504
 
 # Architecture: umami-software/zen
 
 ## Context
 - **Repository**: `umami-software/zen`
-- **SHA**: `2fa2d543e228c458e547dc5de9d713e7db609069`
+- **SHA**: `f7883a0b972c862f3a466c488ce0c9b9da643c8d`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -48,7 +48,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["umami-software/zen (155 components)"]):::atlasRoot
+    repo_root(["umami-software/zen (156 components)"]):::atlasRoot
     subgraph sg_dir_0_packages["packages (91)"]
       direction TB
       dir_0_packages["packages (91)"]:::atlasCategory
@@ -60,10 +60,10 @@ graph TD;
       dir_0_packages --> sub_0_2_react_zen
     end
     repo_root --> dir_0_packages
-    subgraph sg_dir_1_apps["apps (63)"]
+    subgraph sg_dir_1_apps["apps (64)"]
       direction TB
-      dir_1_apps["apps (63)"]:::atlasCategory
-      sub_1_0_docs_app["docs/app (60)"]:::atlasWorkflow
+      dir_1_apps["apps (64)"]:::atlasCategory
+      sub_1_0_docs_app["docs/app (61)"]:::atlasWorkflow
       dir_1_apps --> sub_1_0_docs_app
       sub_1_1_docs_content["docs/content (2)"]:::atlasWorkflow
       dir_1_apps --> sub_1_1_docs_content
@@ -75,15 +75,15 @@ graph TD;
     repo_root --> dir_2__root_
     sub_0_0_react_zen_src -.->|"4 deps"| sub_1_0_docs_app
     sub_0_1_react_zen_codemods -.->|"2 deps"| sub_0_0_react_zen_src
-    sub_1_1_docs_content -.->|"1 dep"| sub_1_0_docs_app
+    sub_1_1_docs_content -.->|"2 deps"| sub_1_0_docs_app
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 155 across 3 module group(s):
+Showing top 60 representative components out of 156 across 3 module group(s):
 
 - **Module `packages`** (91 components — UI_COMPONENT: 90, MODULE: 1)
-- **Module `apps`** (63 components — UI_COMPONENT: 62, MODULE: 1)
+- **Module `apps`** (64 components — UI_COMPONENT: 63, MODULE: 1)
 - **Module `(root)`** (1 components — MODULE: 1)
 
 - **Dots** (`packages/react-zen/src/components/Dots.tsx`): UI_COMPONENT (deps: Box, ExampleBox, Row)
@@ -95,6 +95,7 @@ Showing top 60 representative components out of 155 across 3 module group(s):
 - **Column** (`packages/react-zen/src/components/Column.tsx`): UI_COMPONENT (deps: Flexbox)
 - **Example** (`apps/docs/app/examples/Example.tsx`): UI_COMPONENT (deps: ExampleCode)
 - **Heading** (`packages/react-zen/src/components/Heading.tsx`): UI_COMPONENT (deps: Text)
+- **HomePage** (`apps/docs/content/pages/home.tsx`): UI_COMPONENT (deps: BrushStrokeBackground)
 - **Layout** (`packages/react-zen/codemods/__fixtures__/layout-colors.input.tsx`): UI_COMPONENT (deps: Text)
 - **Layout** (`packages/react-zen/codemods/__fixtures__/layout-colors.output.tsx`): UI_COMPONENT (deps: Text)
 - **PlaygroundPage** (`apps/docs/content/pages/playground.tsx`): UI_COMPONENT (deps: PaletteSwitcher)
@@ -107,6 +108,7 @@ Showing top 60 representative components out of 155 across 3 module group(s):
 - **Autocomplete** (`packages/react-zen/src/components/Autocomplete.tsx`): UI_COMPONENT
 - **Box** (`packages/react-zen/src/components/Box.tsx`): UI_COMPONENT
 - **BreakpointExample** (`apps/docs/app/examples/BreakpointExample.tsx`): UI_COMPONENT
+- **BrushStrokeBackground** (`apps/docs/app/components/BrushStrokeBackground.tsx`): UI_COMPONENT
 - **Buttons** (`packages/react-zen/codemods/__fixtures__/button.input.tsx`): UI_COMPONENT
 - **Buttons** (`packages/react-zen/codemods/__fixtures__/button.output.tsx`): UI_COMPONENT
 - **CalendarExample** (`apps/docs/app/examples/CalendarExample.tsx`): UI_COMPONENT
@@ -144,29 +146,27 @@ Showing top 60 representative components out of 155 across 3 module group(s):
 - **DatePickerExample** (`apps/docs/app/examples/DatePickerExample.tsx`): UI_COMPONENT
 - **DefaultTabs** (`packages/react-zen/codemods/__fixtures__/tabs.input.tsx`): UI_COMPONENT
 - **DefaultTabs** (`packages/react-zen/codemods/__fixtures__/tabs.output.tsx`): UI_COMPONENT
-- **DialogExample** (`apps/docs/app/examples/DialogExample.tsx`): UI_COMPONENT
-- **ExampleBox** (`apps/docs/app/examples/ExampleBox.tsx`): UI_COMPONENT
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (42.26/100)
-- **Technical Debt Score**: 57.74
-- **Estimated Remediation Effort**: 123.66h
+- **Overall Grade**: `F` (42.25/100)
+- **Technical Debt Score**: 57.75
+- **Estimated Remediation Effort**: 126.40h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 50.00 | 0.20 | avg_cc=2.61, max_cc=50, duplication=76.10%, dead_code=0 |
-| Dependency Health | `A` | 98.07 | 0.15 | dependencies=1009, outdated=0, vulnerable=39, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.03, max_cognitive=88, fitness_violations=3, oversized_files=5 |
+| Code Quality | `F` | 50.00 | 0.20 | avg_cc=2.65, max_cc=54, duplication=74.82%, dead_code=0 |
+| Dependency Health | `A` | 98.02 | 0.15 | dependencies=1009, outdated=0, vulnerable=40, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.13, max_cognitive=91, fitness_violations=3, oversized_files=5 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=82, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=85, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (76.1) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (88.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (50.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (74.82) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (91.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **react-zen-docs** (`apps/docs`, react_ts_js, pnpm) -> internal deps: `@umami/react-zen`
@@ -174,7 +174,7 @@ Showing top 60 representative components out of 155 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1009 | **Vulnerabilities**: 82 | **Secrets**: 0
+- **Dependencies Parsed**: 1009 | **Vulnerabilities**: 85 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-238p-pmpm-9mq7`** `katex` `0.16.47` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -185,6 +185,7 @@ Showing top 60 representative components out of 155 across 3 module group(s):
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `3.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-395f-4hp3-45gv`** `shell-quote` `1.8.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -201,6 +202,7 @@ Showing top 60 representative components out of 155 across 3 module group(s):
 - **[MEDIUM] `GHSA-4qx8-w7c3-pj3p`** `toml` `3.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4vpr-x523-8j87`** `svgo` `3.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -213,10 +215,8 @@ Showing top 60 representative components out of 155 across 3 module group(s):
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `5.1.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-82x6-q7mm-w9cf`** `toml` `3.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9j65-hcg3-gc64`** `toml` `3.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-9qmh-m7c6-f92p`** `toml` `3.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c2c7-rcm5-vvqj`** `picomatch` `4.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@base-ui/react` `1.8.0` (npm, `packages/react-zen/package.json`)

@@ -1,8 +1,8 @@
 {
   "org": "supabase",
   "repository": "realtime",
-  "sha": "d9a1eccd22b720fd008bb969f46fa353942ca55a",
-  "analyzed_at": "2026-12-06T16:10:31Z",
+  "sha": "d954475addf0c33d423e4624bdfb0e26c9f0ca9f",
+  "analyzed_at": "2026-12-13T22:37:40Z",
   "workflows": [
     {
       "id": "bump-db-images.yml",
@@ -435,7 +435,7 @@
       "jobs": [
         {
           "id": "tests",
-          "name": "Tests & Lint",
+          "name": "Forum Tests & Lint",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
           "steps_count": 8,
           "needs": []
@@ -471,8 +471,8 @@
           "message": "Job 'tests' step 2 uses unpinned action 'erlef/setup-beam@v1.24.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/forum_tests.yml",
-          "start_line": 34,
-          "end_line": 34,
+          "start_line": 31,
+          "end_line": 31,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -482,8 +482,8 @@
           "message": "Job 'tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/forum_tests.yml",
-          "start_line": 24,
-          "end_line": 58,
+          "start_line": 21,
+          "end_line": 55,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1209,14 +1209,14 @@
       "jobs": [
         {
           "id": "tests",
-          "name": "Tests & Lint",
+          "name": "Policy Eval Tests & Lint",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
           "steps_count": 11,
           "needs": []
         },
         {
           "id": "postgres",
-          "name": "Tests against Postgres ${{ matrix.postgres }}",
+          "name": "Policy Eval Tests against Postgres ${{ matrix.postgres }}",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
           "steps_count": 6,
           "needs": []
@@ -1256,8 +1256,8 @@
           "message": "Job 'tests' step 2 uses unpinned action 'erlef/setup-beam@v1.24.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/policy_eval_tests.yml",
-          "start_line": 34,
-          "end_line": 34,
+          "start_line": 31,
+          "end_line": 31,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1267,8 +1267,8 @@
           "message": "Job 'postgres' step 3 uses unpinned action 'erlef/setup-beam@v1.24.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/policy_eval_tests.yml",
-          "start_line": 94,
-          "end_line": 94,
+          "start_line": 91,
+          "end_line": 91,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1278,8 +1278,8 @@
           "message": "Job 'tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/policy_eval_tests.yml",
-          "start_line": 24,
-          "end_line": 70,
+          "start_line": 21,
+          "end_line": 67,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1289,8 +1289,8 @@
           "message": "Job 'postgres' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/policy_eval_tests.yml",
-          "start_line": 74,
-          "end_line": 111,
+          "start_line": 71,
+          "end_line": 108,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1673,7 +1673,7 @@
       "jobs": [
         {
           "id": "tests",
-          "name": "Tests & Lint",
+          "name": "Rollcall Tests & Lint",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
           "steps_count": 12,
           "needs": []
@@ -1709,8 +1709,8 @@
           "message": "Job 'tests' step 2 uses unpinned action 'erlef/setup-beam@v1.24.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rollcall_tests.yml",
-          "start_line": 34,
-          "end_line": 34,
+          "start_line": 31,
+          "end_line": 31,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1720,8 +1720,8 @@
           "message": "Job 'tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rollcall_tests.yml",
-          "start_line": 24,
-          "end_line": 72,
+          "start_line": 21,
+          "end_line": 69,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

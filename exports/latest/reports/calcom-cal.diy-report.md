@@ -366,7 +366,7 @@ flowchart LR
         mod_apps_api_v2["apps/api/v2"]:::atlasCategory
         mod_apps_web["apps/web"]:::atlasCategory
         mod_apps_web_test["apps/web/test"]:::atlasCategory
-        mod_b342e7e9_a1c1_4ae7_a145_2a0cda1c07b5["b342e7e9-a1c1-4ae7-a145-2a0cda1c07b5"]:::atlasCategory
+        mod_bd73a070_1f70_4c11_8ffa_ef09e59462cb["bd73a070-1f70-4c11-8ffa-ef09e59462cb"]:::atlasCategory
         mod_packages_emails["packages/emails"]:::atlasCategory
         mod_packages_embeds_embed_core["packages/embeds/embed-core"]:::atlasCategory
         mod_packages_features["packages/features"]:::atlasCategory
@@ -415,8 +415,8 @@ flowchart LR
     mod_apps_web_test -->|PACKAGED_BY| art_docker_compose_yml
     mod_apps_web_test -->|PACKAGED_BY| art_packages_emails_docker_compose_yml
     mod_apps_web_test -->|PACKAGED_BY| art_packages_prisma_docker_compose_yml
-    mod_b342e7e9_a1c1_4ae7_a145_2a0cda1c07b5 -->|PACKAGED_BY| art_Dockerfile
-    mod_b342e7e9_a1c1_4ae7_a145_2a0cda1c07b5 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_bd73a070_1f70_4c11_8ffa_ef09e59462cb -->|PACKAGED_BY| art_Dockerfile
+    mod_bd73a070_1f70_4c11_8ffa_ef09e59462cb -->|PACKAGED_BY| art_docker_compose_yml
     mod_packages_emails -->|PACKAGED_BY| art_packages_emails_docker_compose_yml
     mod_packages_embeds_embed_core -->|PACKAGED_BY| art_Dockerfile
     mod_packages_features -->|DEPLOYED_BY| job_draft_release_yml_draft_release
@@ -457,8 +457,8 @@ flowchart LR
 - `apps/web/test` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `apps/web/test` (code_module) --[PACKAGED_BY]--> `packages/emails/docker-compose.yml` (container)
 - `apps/web/test` (code_module) --[PACKAGED_BY]--> `packages/prisma/docker-compose.yml` (container)
-- `b342e7e9-a1c1-4ae7-a145-2a0cda1c07b5` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `b342e7e9-a1c1-4ae7-a145-2a0cda1c07b5` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `bd73a070-1f70-4c11-8ffa-ef09e59462cb` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `bd73a070-1f70-4c11-8ffa-ef09e59462cb` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `packages/emails` (code_module) --[PACKAGED_BY]--> `packages/emails/docker-compose.yml` (container)
 - `packages/embeds/embed-core` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `packages/features` (code_module) --[DEPLOYED_BY]--> `draft-release.yml#draft_release` (ci_job)

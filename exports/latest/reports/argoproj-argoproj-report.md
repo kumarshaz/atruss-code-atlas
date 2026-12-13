@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argoproj
 # Repository Architecture Analysis: argoproj/argoproj
 
 ## Metadata
-- **SHA**: `64880471427c38c8367ba3ba8af063865ff1686e`
+- **SHA**: `dd23318d47a58e9c10491ca55cc85976d7440388`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics

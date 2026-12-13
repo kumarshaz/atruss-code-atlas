@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/express-hbs
 # Repository Architecture Analysis: TryGhost/express-hbs
 
 ## Metadata
-- **SHA**: `3305510777785bfc1ba5e9c29a2acf696a13b864`
+- **SHA**: `c4e40f9d77c984fd17298028f644715c85fdae43`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for TryGhost/express-hbs
 
 ## Context
 - **Repository**: `TryGhost/express-hbs`
-- **SHA**: `3305510777785bfc1ba5e9c29a2acf696a13b864`
+- **SHA**: `c4e40f9d77c984fd17298028f644715c85fdae43`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Express / Node API
 
@@ -147,9 +147,9 @@ graph TD;
 - **Dependencies Parsed**: 16 | **Vulnerabilities**: 0 | **Secrets**: 0
 
 ### Inventory Sample
-- `@tryghost/pro-ship` `2.0.4` (npm, `package.json`)
+- `@tryghost/pro-ship` `2.0.5` (npm, `package.json`)
 - `@types/express` `5.0.6` (npm, `package.json`)
-- `@types/node` `26.6.11` (npm, `package.json`)
+- `@types/node` `26.6.12` (npm, `package.json`)
 - `cookie-parser` `1.4.7` (npm, `package.json`)
 - `express` `5.3.0` (npm, `package.json`)
 - `handlebars` `4.7.10` (npm, `package.json`)
@@ -157,8 +157,8 @@ graph TD;
 - `lodash` `4.18.1` (npm, `package.json`)
 - `mocha` `12.0.3` (npm, `package.json`)
 - `nyc` `18.0.0` (npm, `package.json`)
-- `oxfmt` `0.81.0` (npm, `package.json`)
-- `oxlint` `1.96.0` (npm, `package.json`)
+- `oxfmt` `0.82.0` (npm, `package.json`)
+- `oxlint` `1.97.0` (npm, `package.json`)
 - `readdirp` `3.6.0` (npm, `package.json`)
 - `rewire` `9.0.1` (npm, `package.json`)
 - `supertest` `7.3.2` (npm, `package.json`)

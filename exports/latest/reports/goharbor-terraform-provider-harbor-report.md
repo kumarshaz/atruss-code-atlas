@@ -132,22 +132,26 @@ Showing top 60 representative components out of 103 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (69.10/100)
-- **Technical Debt Score**: 30.90
-- **Estimated Remediation Effort**: 23.23h
+- **Overall Grade**: `D` (68.16/100)
+- **Technical Debt Score**: 31.84
+- **Estimated Remediation Effort**: 25.46h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=52, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 84.04 | 0.15 | dependencies=52, outdated=0, vulnerable=1, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `D` | 67.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=True |
-| Security | `F` | 4.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=2, secrets=0, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 52 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 52 | **Vulnerabilities**: 2 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/hashicorp/go-cty` `1.5.0` (golang, `go.mod`)
@@ -192,7 +196,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ece07b9b_cc50_4637_82aa_461d59093a6d["ece07b9b-cc50-4637-82aa-461d59093a6d"]:::atlasCategory
+        mod_5510b305_5f87_4c94_988d_3c48a1e0c24a["5510b305-5f87-4c94-988d-3c48a1e0c24a"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_codeql_yml_analyze["codeql.yml#analyze"]:::atlasJob
@@ -208,22 +212,22 @@ flowchart LR
     end
     job_test_yml_test -->|DEPLOYS_TO| env_azure
     job_test_yml_test -->|DEPLOYS_TO| env_kubernetes
-    mod_ece07b9b_cc50_4637_82aa_461d59093a6d -->|BUILT_BY| job_codeql_yml_analyze
-    mod_ece07b9b_cc50_4637_82aa_461d59093a6d -->|BUILT_BY| job_scorecard_yml_analysis
-    mod_ece07b9b_cc50_4637_82aa_461d59093a6d -->|BUILT_BY| job_test_yml_build
-    mod_ece07b9b_cc50_4637_82aa_461d59093a6d -->|BUILT_BY| job_test_yml_generate
-    mod_ece07b9b_cc50_4637_82aa_461d59093a6d -->|DEPLOYED_BY| job_release_yml_goreleaser
-    mod_ece07b9b_cc50_4637_82aa_461d59093a6d -->|DEPLOYED_BY| job_test_yml_test
+    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|BUILT_BY| job_codeql_yml_analyze
+    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|BUILT_BY| job_scorecard_yml_analysis
+    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|BUILT_BY| job_test_yml_build
+    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|BUILT_BY| job_test_yml_generate
+    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|DEPLOYED_BY| job_release_yml_goreleaser
+    mod_5510b305_5f87_4c94_988d_3c48a1e0c24a -->|DEPLOYED_BY| job_test_yml_test
 ```
 
 - `test.yml#test` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `test.yml#test` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `ece07b9b-cc50-4637-82aa-461d59093a6d` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
-- `ece07b9b-cc50-4637-82aa-461d59093a6d` (code_module) --[BUILT_BY]--> `scorecard.yml#analysis` (ci_job)
-- `ece07b9b-cc50-4637-82aa-461d59093a6d` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
-- `ece07b9b-cc50-4637-82aa-461d59093a6d` (code_module) --[BUILT_BY]--> `test.yml#generate` (ci_job)
-- `ece07b9b-cc50-4637-82aa-461d59093a6d` (code_module) --[DEPLOYED_BY]--> `release.yml#goreleaser` (ci_job)
-- `ece07b9b-cc50-4637-82aa-461d59093a6d` (code_module) --[DEPLOYED_BY]--> `test.yml#test` (ci_job)
+- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[BUILT_BY]--> `codeql.yml#analyze` (ci_job)
+- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[BUILT_BY]--> `scorecard.yml#analysis` (ci_job)
+- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
+- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[BUILT_BY]--> `test.yml#generate` (ci_job)
+- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[DEPLOYED_BY]--> `release.yml#goreleaser` (ci_job)
+- `5510b305-5f87-4c94-988d-3c48a1e0c24a` (code_module) --[DEPLOYED_BY]--> `test.yml#test` (ci_job)
 
 
 ## CI/CD Pipeline Topology

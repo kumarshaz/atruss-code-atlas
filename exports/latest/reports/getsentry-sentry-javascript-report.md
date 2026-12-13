@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-javascript
 # Repository Architecture Analysis: getsentry/sentry-javascript
 
 ## Metadata
-- **SHA**: `19438b83295ffeeb07e2e660e3d4e18dc6a02b38`
+- **SHA**: `cdd91dbc3f5b033b1f7b0e3872241375852bd7ed`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.02
-- **avg_cyclomatic_complexity**: 1.87
-- **component_count**: 1389
+- **avg_cognitive_complexity**: 0.84
+- **avg_cyclomatic_complexity**: 1.67
+- **component_count**: 1397
 - **dead_code_count**: 64
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 92.76
+- **duplication_pct**: 92.7
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 9795
+- **files_analyzed**: 9901
 - **fitness_passed**: False
 - **fitness_violation_count**: 12
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 802985
-- **max_cognitive_complexity**: 55
-- **max_cyclomatic_complexity**: 31
-- **sloc**: 609239
-- **test_file_count**: 2393
+- **loc**: 815042
+- **max_cognitive_complexity**: 77
+- **max_cyclomatic_complexity**: 38
+- **sloc**: 618650
+- **test_file_count**: 2457
 
 # Architecture: getsentry/sentry-javascript
 
 ## Context
 - **Repository**: `getsentry/sentry-javascript`
-- **SHA**: `19438b83295ffeeb07e2e660e3d4e18dc6a02b38`
+- **SHA**: `cdd91dbc3f5b033b1f7b0e3872241375852bd7ed`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -49,13 +49,13 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/sentry-javascript (1389 components)"]):::atlasRoot
-    subgraph sg_dir_0_dev_packages["dev-packages (1208)"]
+    repo_root(["getsentry/sentry-javascript (1397 components)"]):::atlasRoot
+    subgraph sg_dir_0_dev_packages["dev-packages (1212)"]
       direction TB
-      dir_0_dev_packages["dev-packages (1208)"]:::atlasCategory
-      sub_0_0_e2e_tests["e2e-tests (849)"]:::atlasWorkflow
+      dir_0_dev_packages["dev-packages (1212)"]:::atlasCategory
+      sub_0_0_e2e_tests["e2e-tests (847)"]:::atlasWorkflow
       dir_0_dev_packages --> sub_0_0_e2e_tests
-      sub_0_1_node_integration_tests["node-integration-tests (306)"]:::atlasWorkflow
+      sub_0_1_node_integration_tests["node-integration-tests (312)"]:::atlasWorkflow
       dir_0_dev_packages --> sub_0_1_node_integration_tests
       sub_0_2_bundler_plugin_integration_tests["bundler-plugin-integration-tests (28)"]:::atlasWorkflow
       dir_0_dev_packages --> sub_0_2_bundler_plugin_integration_tests
@@ -63,26 +63,26 @@ graph TD;
       dir_0_dev_packages --> sub_0_more
     end
     repo_root --> dir_0_dev_packages
-    subgraph sg_dir_1_packages["packages (180)"]
+    subgraph sg_dir_1_packages["packages (184)"]
       direction TB
-      dir_1_packages["packages (180)"]:::atlasCategory
+      dir_1_packages["packages (184)"]:::atlasCategory
       sub_1_0_bundler_plugins["bundler-plugins (40)"]:::atlasWorkflow
       dir_1_packages --> sub_1_0_bundler_plugins
       sub_1_1_hono["hono (22)"]:::atlasWorkflow
       dir_1_packages --> sub_1_1_hono
       sub_1_2_server_utils["server-utils (12)"]:::atlasWorkflow
       dir_1_packages --> sub_1_2_server_utils
-      sub_1_more["+47 more submodules (106)"]:::atlasMore
+      sub_1_more["+47 more submodules (110)"]:::atlasMore
       dir_1_packages --> sub_1_more
     end
     repo_root --> dir_1_packages
     dir_2__root_["(root) (1)"]:::atlasCategory
     repo_root --> dir_2__root_
     sub_1_0_bundler_plugins -.->|"104 deps"| sub_0_0_e2e_tests
-    sub_0_0_e2e_tests -.->|"49 deps"| sub_0_1_node_integration_tests
-    sub_0_0_e2e_tests -.->|"46 deps"| sub_1_more
-    sub_1_more -.->|"44 deps"| sub_0_0_e2e_tests
-    sub_1_more -.->|"40 deps"| sub_0_1_node_integration_tests
+    sub_0_0_e2e_tests -.->|"47 deps"| sub_0_1_node_integration_tests
+    sub_1_more -.->|"45 deps"| sub_0_0_e2e_tests
+    sub_1_more -.->|"41 deps"| sub_0_1_node_integration_tests
+    sub_0_0_e2e_tests -.->|"39 deps"| sub_1_more
     sub_1_2_server_utils -.->|"24 deps"| sub_0_0_e2e_tests
     sub_1_0_bundler_plugins -.->|"18 deps"| sub_0_1_node_integration_tests
     sub_1_2_server_utils -.->|"18 deps"| sub_1_more
@@ -94,10 +94,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 1389 across 3 module group(s):
+Showing top 60 representative components out of 1397 across 3 module group(s):
 
-- **Module `dev-packages`** (1208 components — API_ROUTE: 552, UI_COMPONENT: 414, MODULE: 214)
-- **Module `packages`** (180 components — UI_COMPONENT: 66, MODULE: 57, SERVICE: 32)
+- **Module `dev-packages`** (1212 components — API_ROUTE: 558, UI_COMPONENT: 412, MODULE: 214)
+- **Module `packages`** (184 components — UI_COMPONENT: 66, MODULE: 57, SERVICE: 32)
 - **Module `(root)`** (1 components — MODULE: 1)
 
 - **GET_api_sessions_:id** (`packages/nuxt/test/server/tracingChannels.test.ts`): API_ROUTE (deps: GET_api_anchor, GET_api_error, GET_assets_*path, GET_bounce, GET_check, GET_done (+19 more))
@@ -113,9 +113,8 @@ Showing top 60 representative components out of 1389 across 3 module group(s):
 - **SaveButton** (`packages/bundler-plugins/test/babel-plugin/sentry-label.test.ts`): UI_COMPONENT (deps: API_api_index, API_durable-object_index, ErrorBoundary, GET_error_:param, GET_hello_:name, GET_json (+10 more))
 - **TestComponent** (`packages/bundler-plugins/test/babel-plugin/experimental.test.ts`): UI_COMPONENT (deps: API_api_index, API_durable-object_index, ErrorBoundary, GET_error_:param, GET_hello_:name, GET_json (+10 more))
 - **TestComponent** (`packages/bundler-plugins/test/babel-plugin/test-plugin.test.ts`): UI_COMPONENT (deps: API_api_index, API_durable-object_index, ErrorBoundary, GET_error_:param, GET_hello_:name, GET_json (+10 more))
+- **FakeClient** (`packages/core/test/lib/integrations/fetch.test.ts`): SERVICE (deps: BedrockClient, BrowserClient, BunClient, CDPClient, Client, ClientErrorPage (+8 more))
 - **MockClient** (`packages/browser/test/tracing/request.test.ts`): SERVICE (deps: BedrockClient, BrowserClient, BunClient, CDPClient, Client, ClientErrorPage (+8 more))
-- **FakeClient** (`packages/core/test/lib/integrations/fetch.test.ts`): SERVICE (deps: BedrockClient, BrowserClient, BunClient, CDPClient, Client, ClientErrorPage (+7 more))
-- **FindPlanet** (`dev-packages/e2e-tests/test-applications/nextjs-14/components/FindPlanet.tsx`): UI_COMPONENT (deps: BedrockClient, BrowserClient, BunClient, CDPClient, Client, ClientErrorPage (+7 more))
 - **SupabaseClient** (`packages/core/test/lib/integrations/reportSdkConfig.test.ts`): SERVICE (deps: BedrockClient, BrowserClient, BunClient, CDPClient, Client, ClientErrorPage (+7 more))
 - **Client** (`packages/core/src/client.ts`): SERVICE (deps: APP_NAME, DEFAULT_IGNORED_ELEMENTS, DEFAULT_SERVER_EXTERNAL_PACKAGES, DbIoredis, Dialog, GET_test-normalized-request (+6 more))
 - **NodeClient** (`packages/core/src/client.ts`): SERVICE (deps: APP_NAME, DEFAULT_IGNORED_ELEMENTS, DEFAULT_SERVER_EXTERNAL_PACKAGES, DbIoredis, Dialog, GET_test-normalized-request (+6 more))
@@ -160,20 +159,21 @@ Showing top 60 representative components out of 1389 across 3 module group(s):
 - **POST_test-main-inline_post** (`dev-packages/e2e-tests/test-applications/hono-5/src/routes.ts`): API_ROUTE (deps: API_api_endpoint-behind-faulty-middleware, API_api_endpoint-behind-middleware, ErrorMiddlewarePage, GET_replace-error, MultiMiddlewarePage, Route (+2 more))
 - **ScreenshotEditorFactory** (`packages/feedback/src/screenshot/components/ScreenshotEditor.tsx`): UI_COMPONENT (deps: APP_NAME, DEFAULT_IGNORED_ELEMENTS, DEFAULT_SERVER_EXTERNAL_PACKAGES, IconCloseFactory, KNOWN_INCOMPATIBLE_PLUGINS, RELEASE (+2 more))
 - **Route** (`dev-packages/e2e-tests/test-applications/tanstackstart-react-static/app/routes/api.test-middleware.ts`): UI_COMPONENT (deps: API_api_endpoint-behind-faulty-middleware, API_api_endpoint-behind-middleware, ErrorMiddlewarePage, GET_replace-error, MultiMiddlewarePage, SENTRY_INTERNAL (+1 more))
+- **Route** (`dev-packages/e2e-tests/test-applications/tanstackstart-react-static/app/routes/test-middleware.tsx`): UI_COMPONENT (deps: API_api_endpoint-behind-faulty-middleware, API_api_endpoint-behind-middleware, ErrorMiddlewarePage, GET_replace-error, MultiMiddlewarePage, SENTRY_INTERNAL (+1 more))
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (27.60/100)
-- **Technical Debt Score**: 72.40
-- **Estimated Remediation Effort**: 2237.65h
+- **Overall Grade**: `F` (27.40/100)
+- **Technical Debt Score**: 72.60
+- **Estimated Remediation Effort**: 2212.19h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 31.00 | 0.20 | avg_cc=1.87, max_cc=31, duplication=92.76%, dead_code=64 |
-| Dependency Health | `C` | 72.64 | 0.15 | dependencies=2950, outdated=0, vulnerable=729, has_lockfile=False |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.02, max_cognitive=55, fitness_violations=12, oversized_files=2 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=28, operational_antipatterns=37, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=2018, secrets=0, pipeline_security_findings=71 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.67, max_cc=38, duplication=92.70%, dead_code=64 |
+| Dependency Health | `C` | 72.64 | 0.15 | dependencies=2954, outdated=0, vulnerable=730, has_lockfile=False |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.84, max_cognitive=77, fitness_violations=12, oversized_files=2 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=33, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=1994, secrets=0, pipeline_security_findings=73 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -187,9 +187,9 @@ Showing top 60 representative components out of 1389 across 3 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Route -> WithMiddlewarePage -> Route)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ServerLoaderErrorPage -> ServerLoaderPage -> ServerLoaderErrorPage)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ServerRuntimeClient -> TestClient -> ServerRuntimeClient)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.76) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (55.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (31.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (92.7) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (77.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (38.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **@sentry-internal/browser-integration-tests** (`dev-packages/browser-integration-tests`, react_ts_js, pnpm) -> internal deps: `@sentry/browser, @sentry/browser-utils, @sentry/core, @sentry/replay, @sentry/replay-canvas, @sentry/wasm`
@@ -235,7 +235,7 @@ Showing top 60 representative components out of 1389 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2950 | **Vulnerabilities**: 2018 | **Secrets**: 0
+- **Dependencies Parsed**: 2954 | **Vulnerabilities**: 1994 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.26.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -310,7 +310,7 @@ Showing top 60 representative components out of 1389 across 3 module group(s):
 - `@angular/common` `17.1.0` (npm, `dev-packages/e2e-tests/test-applications/angular-17/package.json`)
 - `@angular/common` `18.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-18/package.json`)
 - `@angular/common` `19.0.0` (npm, `dev-packages/e2e-tests/test-applications/angular-19/package.json`)
-- ... (+2920 more dependencies)
+- ... (+2924 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -464,7 +464,6 @@ flowchart LR
         art_dev_packages_node_integration_tests_suites_tracing_tedious_docker_compose_yml["dev-packages/node-integration-tests/suites/tracing/tedious/docker-compose.yml"]:::atlasWorkflow
     end
     subgraph ci_jobs["CI/CD Jobs"]
-        job_auto_fix_issue_yml_auto_fix_issue["auto-fix-issue.yml#auto-fix-issue"]:::atlasJob
         job_build_yml_job_browser_loader_tests["build.yml#job_browser_loader_tests"]:::atlasJob
         job_build_yml_job_browser_min_version_tests["build.yml#job_browser_min_version_tests"]:::atlasJob
         job_build_yml_job_browser_playwright_tests["build.yml#job_browser_playwright_tests"]:::atlasJob
@@ -473,9 +472,14 @@ flowchart LR
         job_build_yml_job_cloudflare_integration_tests["build.yml#job_cloudflare_integration_tests"]:::atlasJob
         job_build_yml_job_deno_integration_tests["build.yml#job_deno_integration_tests"]:::atlasJob
         job_build_yml_job_deno_unit_tests["build.yml#job_deno_unit_tests"]:::atlasJob
+        job_build_yml_job_e2e_aws_layer_tests["build.yml#job_e2e_aws_layer_tests"]:::atlasJob
+        job_build_yml_job_e2e_tests_1["build.yml#job_e2e_tests_1"]:::atlasJob
+        job_build_yml_job_e2e_tests_2["build.yml#job_e2e_tests_2"]:::atlasJob
+        job_build_yml_job_e2e_tests_with_secrets["build.yml#job_e2e_tests_with_secrets"]:::atlasJob
         job_build_yml_job_node_integration_tests["build.yml#job_node_integration_tests"]:::atlasJob
         job_build_yml_job_optional_bundler_plugin_integration_tests["build.yml#job_optional_bundler_plugin_integration_tests"]:::atlasJob
         job_build_yml_job_optional_cloudflare_integration_tests["build.yml#job_optional_cloudflare_integration_tests"]:::atlasJob
+        job_build_yml_job_optional_e2e_tests_without_secrets["build.yml#job_optional_e2e_tests_without_secrets"]:::atlasJob
         job_build_yml_job_optional_node_integration_tests["build.yml#job_optional_node_integration_tests"]:::atlasJob
         job_build_yml_job_sql_server_integration_tests["build.yml#job_sql_server_integration_tests"]:::atlasJob
         job_canary_yml_job_bun_integration_tests["canary.yml#job_bun_integration_tests"]:::atlasJob
@@ -483,15 +487,12 @@ flowchart LR
         job_ci_planning_yml_plan_ci["ci-planning.yml#plan_ci"]:::atlasJob
         job_dependabot_auto_triage_yml_fix_dev["dependabot-auto-triage.yml#fix-dev"]:::atlasJob
         job_dependabot_auto_triage_yml_fix_runtime["dependabot-auto-triage.yml#fix-runtime"]:::atlasJob
-        job_track_framework_updates_yml_track_updates["track-framework-updates.yml#track-updates"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
         env_ci_triage["ci-triage"]:::atlasTarget
     end
-    job_auto_fix_issue_yml_auto_fix_issue -->|DEPLOYS_TO| env_ci_triage
     job_dependabot_auto_triage_yml_fix_dev -->|DEPLOYS_TO| env_ci_triage
     job_dependabot_auto_triage_yml_fix_runtime -->|DEPLOYS_TO| env_ci_triage
-    job_track_framework_updates_yml_track_updates -->|DEPLOYS_TO| env_ci_triage
     mod_dev_packages_browser_integration_tests -->|BUILT_BY| job_build_yml_job_browser_loader_tests
     mod_dev_packages_browser_integration_tests -->|BUILT_BY| job_build_yml_job_browser_playwright_tests
     mod_dev_packages_browser_min_version_tests -->|BUILT_BY| job_build_yml_job_browser_min_version_tests
@@ -502,6 +503,11 @@ flowchart LR
     mod_dev_packages_cloudflare_integration_tests -->|BUILT_BY| job_build_yml_job_cloudflare_integration_tests
     mod_dev_packages_cloudflare_integration_tests -->|BUILT_BY| job_build_yml_job_optional_cloudflare_integration_tests
     mod_dev_packages_deno_integration_tests -->|BUILT_BY| job_build_yml_job_deno_integration_tests
+    mod_dev_packages_e2e_tests -->|BUILT_BY| job_build_yml_job_e2e_aws_layer_tests
+    mod_dev_packages_e2e_tests -->|BUILT_BY| job_build_yml_job_e2e_tests_1
+    mod_dev_packages_e2e_tests -->|BUILT_BY| job_build_yml_job_e2e_tests_2
+    mod_dev_packages_e2e_tests -->|BUILT_BY| job_build_yml_job_e2e_tests_with_secrets
+    mod_dev_packages_e2e_tests -->|BUILT_BY| job_build_yml_job_optional_e2e_tests_without_secrets
     mod_dev_packages_e2e_tests -->|BUILT_BY| job_canary_yml_job_e2e_prepare
     mod_dev_packages_e2e_tests -->|BUILT_BY| job_ci_planning_yml_plan_ci
     mod_dev_packages_e2e_tests_test_applications_astro_6 -->|PACKAGED_BY| art_dev_packages_e2e_tests_test_applications_astro_6_docker_compose_yml
@@ -2278,10 +2284,8 @@ flowchart LR
     art_dev_packages_node_integration_tests_suites_tracing_tedious_docker_compose_yml -->|BUILT_BY| job_build_yml_job_sql_server_integration_tests
 ```
 
-- `auto-fix-issue.yml#auto-fix-issue` (ci_job) --[DEPLOYS_TO]--> `ci-triage` (environment)
 - `dependabot-auto-triage.yml#fix-dev` (ci_job) --[DEPLOYS_TO]--> `ci-triage` (environment)
 - `dependabot-auto-triage.yml#fix-runtime` (ci_job) --[DEPLOYS_TO]--> `ci-triage` (environment)
-- `track-framework-updates.yml#track-updates` (ci_job) --[DEPLOYS_TO]--> `ci-triage` (environment)
 - `dev-packages/browser-integration-tests` (code_module) --[BUILT_BY]--> `build.yml#job_browser_loader_tests` (ci_job)
 - `dev-packages/browser-integration-tests` (code_module) --[BUILT_BY]--> `build.yml#job_browser_playwright_tests` (ci_job)
 - `dev-packages/browser-min-version-tests` (code_module) --[BUILT_BY]--> `build.yml#job_browser_min_version_tests` (ci_job)
@@ -2292,6 +2296,11 @@ flowchart LR
 - `dev-packages/cloudflare-integration-tests` (code_module) --[BUILT_BY]--> `build.yml#job_cloudflare_integration_tests` (ci_job)
 - `dev-packages/cloudflare-integration-tests` (code_module) --[BUILT_BY]--> `build.yml#job_optional_cloudflare_integration_tests` (ci_job)
 - `dev-packages/deno-integration-tests` (code_module) --[BUILT_BY]--> `build.yml#job_deno_integration_tests` (ci_job)
+- `dev-packages/e2e-tests` (code_module) --[BUILT_BY]--> `build.yml#job_e2e_aws_layer_tests` (ci_job)
+- `dev-packages/e2e-tests` (code_module) --[BUILT_BY]--> `build.yml#job_e2e_tests_1` (ci_job)
+- `dev-packages/e2e-tests` (code_module) --[BUILT_BY]--> `build.yml#job_e2e_tests_2` (ci_job)
+- `dev-packages/e2e-tests` (code_module) --[BUILT_BY]--> `build.yml#job_e2e_tests_with_secrets` (ci_job)
+- `dev-packages/e2e-tests` (code_module) --[BUILT_BY]--> `build.yml#job_optional_e2e_tests_without_secrets` (ci_job)
 - `dev-packages/e2e-tests` (code_module) --[BUILT_BY]--> `canary.yml#job_e2e_prepare` (ci_job)
 - `dev-packages/e2e-tests` (code_module) --[BUILT_BY]--> `ci-planning.yml#plan_ci` (ci_job)
 - `dev-packages/e2e-tests/test-applications/astro-6` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/astro-6/docker-compose.yml` (container)
@@ -2315,9 +2324,6 @@ flowchart LR
 - `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/solidstart/docker-compose.yml` (container)
 - `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/sveltekit-2/docker-compose.yml` (container)
 - `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/sveltekit-cloudflare-pages/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/tanstackstart-react-static/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/e2e-tests/test-applications/tanstackstart-react/docker-compose.yml` (container)
-- `dev-packages/e2e-tests/test-applications/cloudflare-local-workers/tests` (code_module) --[PACKAGED_BY]--> `dev-packages/node-integration-tests/suites/tracing/clickhouse/docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
@@ -2332,102 +2338,102 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["getsentry/sentry-javascript (28 workflows)"]):::atlasRoot
+  pipeline_root(["getsentry/sentry-javascript (26 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (12 workflows · 12 jobs)"]
     direction TB
-    subgraph sg_wf_7_Automation__Cleanup_E2E_workers["Automation: Cleanup E2E workers (1 jobs)"]
+    subgraph sg_wf_6_Automation__Cleanup_E2E_workers["Automation: Cleanup E2E workers (1 jobs)"]
       direction TB
-      wf_7_Automation__Cleanup_E2E_workers(["Trigger: Automation: Cleanup E2E workers"]):::atlasWorkflow
+      wf_6_Automation__Cleanup_E2E_workers(["Trigger: Automation: Cleanup E2E workers"]):::atlasWorkflow
+      job_6_cleanup["cleanup"]:::atlasJob
+      wf_6_Automation__Cleanup_E2E_workers --> job_6_cleanup
+    end
+    pipeline_root --> wf_6_Automation__Cleanup_E2E_workers
+    subgraph sg_wf_7_Automation__Cleanup_PR_caches["Automation: Cleanup PR caches (1 jobs)"]
+      direction TB
+      wf_7_Automation__Cleanup_PR_caches(["Trigger: Automation: Cleanup PR caches"]):::atlasWorkflow
       job_7_cleanup["cleanup"]:::atlasJob
-      wf_7_Automation__Cleanup_E2E_workers --> job_7_cleanup
+      wf_7_Automation__Cleanup_PR_caches --> job_7_cleanup
     end
-    pipeline_root --> wf_7_Automation__Cleanup_E2E_workers
-    subgraph sg_wf_8_Automation__Cleanup_PR_caches["Automation: Cleanup PR caches (1 jobs)"]
+    pipeline_root --> wf_7_Automation__Cleanup_PR_caches
+    subgraph sg_wf_17_Automation__Label_external_PRs["Automation: Label external PRs (1 jobs)"]
       direction TB
-      wf_8_Automation__Cleanup_PR_caches(["Trigger: Automation: Cleanup PR caches"]):::atlasWorkflow
-      job_8_cleanup["cleanup"]:::atlasJob
-      wf_8_Automation__Cleanup_PR_caches --> job_8_cleanup
+      wf_17_Automation__Label_external_PRs(["Trigger: Automation: Label external PRs"]):::atlasWorkflow
+      job_17_label_external_pr["label_external_pr"]:::atlasJob
+      wf_17_Automation__Label_external_PRs --> job_17_label_external_pr
     end
-    pipeline_root --> wf_8_Automation__Cleanup_PR_caches
-    subgraph sg_wf_18_Automation__Label_external_PRs["Automation: Label external PRs (1 jobs)"]
-      direction TB
-      wf_18_Automation__Label_external_PRs(["Trigger: Automation: Label external PRs"]):::atlasWorkflow
-      job_18_label_external_pr["label_external_pr"]:::atlasJob
-      wf_18_Automation__Label_external_PRs --> job_18_label_external_pr
-    end
-    pipeline_root --> wf_18_Automation__Label_external_PRs
+    pipeline_root --> wf_17_Automation__Label_external_PRs
   end
-  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (8 workflows · 44 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (6 workflows · 43 jobs)"]
     direction TB
-    subgraph sg_wf_4_CI__Build___Test["CI: Build & Test (33 jobs)"]
+    subgraph sg_wf_3_CI__Build___Test["CI: Build & Test (34 jobs)"]
       direction TB
-      wf_4_CI__Build___Test(["Trigger: CI: Build & Test"]):::atlasWorkflow
-      job_4_job_plan_ci["job_plan_ci"]:::atlasJob
-      job_4_job_build["job_build"]:::atlasJob
-      job_4_job_build_layer["job_build_layer"]:::atlasJob
-      wf_4_CI__Build___Test --> job_4_job_plan_ci
-      job_4_job_plan_ci --> job_4_job_build
-      job_4_job_plan_ci --> job_4_job_build_layer
-      job_4_job_build --> job_4_job_build_layer
+      wf_3_CI__Build___Test(["Trigger: CI: Build & Test"]):::atlasWorkflow
+      job_3_job_plan_ci["job_plan_ci"]:::atlasJob
+      job_3_job_build["job_build"]:::atlasJob
+      job_3_job_build_layer["job_build_layer"]:::atlasJob
+      wf_3_CI__Build___Test --> job_3_job_plan_ci
+      job_3_job_plan_ci --> job_3_job_build
+      job_3_job_plan_ci --> job_3_job_build_layer
+      job_3_job_build --> job_3_job_build_layer
     end
-    pipeline_root --> wf_4_CI__Build___Test
-    subgraph sg_wf_5_CI__Canary_Tests["CI: Canary Tests (4 jobs)"]
+    pipeline_root --> wf_3_CI__Build___Test
+    subgraph sg_wf_4_CI__Canary_Tests["CI: Canary Tests (4 jobs)"]
       direction TB
-      wf_5_CI__Canary_Tests(["Trigger: CI: Canary Tests"]):::atlasWorkflow
-      job_5_job_bun_integration_tests["job_bun_integration_tests"]:::atlasJob
-      job_5_job_report_bun_failure["job_report_bun_failure"]:::atlasJob
-      job_5_job_e2e_prepare["job_e2e_prepare"]:::atlasJob
-      wf_5_CI__Canary_Tests --> job_5_job_bun_integration_tests
-      job_5_job_bun_integration_tests --> job_5_job_report_bun_failure
-      wf_5_CI__Canary_Tests --> job_5_job_e2e_prepare
+      wf_4_CI__Canary_Tests(["Trigger: CI: Canary Tests"]):::atlasWorkflow
+      job_4_job_bun_integration_tests["job_bun_integration_tests"]:::atlasJob
+      job_4_job_report_bun_failure["job_report_bun_failure"]:::atlasJob
+      job_4_job_e2e_prepare["job_e2e_prepare"]:::atlasJob
+      wf_4_CI__Canary_Tests --> job_4_job_bun_integration_tests
+      job_4_job_bun_integration_tests --> job_4_job_report_bun_failure
+      wf_4_CI__Canary_Tests --> job_4_job_e2e_prepare
     end
-    pipeline_root --> wf_5_CI__Canary_Tests
-    subgraph sg_wf_19_CI__Optional_E2E_Tests["CI: Optional E2E Tests (2 jobs)"]
+    pipeline_root --> wf_4_CI__Canary_Tests
+    subgraph sg_wf_18_CI__Optional_E2E_Tests["CI: Optional E2E Tests (2 jobs)"]
       direction TB
-      wf_19_CI__Optional_E2E_Tests(["Trigger: CI: Optional E2E Tests"]):::atlasWorkflow
-      job_19_job_optional_e2e_tests["job_optional_e2e_tests"]:::atlasJob
-      job_19_job_report["job_report"]:::atlasJob
-      wf_19_CI__Optional_E2E_Tests --> job_19_job_optional_e2e_tests
-      job_19_job_optional_e2e_tests --> job_19_job_report
+      wf_18_CI__Optional_E2E_Tests(["Trigger: CI: Optional E2E Tests"]):::atlasWorkflow
+      job_18_job_optional_e2e_tests["job_optional_e2e_tests"]:::atlasJob
+      job_18_job_report["job_report"]:::atlasJob
+      wf_18_CI__Optional_E2E_Tests --> job_18_job_optional_e2e_tests
+      job_18_job_optional_e2e_tests --> job_18_job_report
     end
-    pipeline_root --> wf_19_CI__Optional_E2E_Tests
+    pipeline_root --> wf_18_CI__Optional_E2E_Tests
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (5 workflows · 5 jobs)"]
     direction TB
-    subgraph sg_wf_22_Automation__Add_size_info_to_release["Automation: Add size info to release (1 jobs)"]
+    subgraph sg_wf_21_Automation__Add_size_info_to_release["Automation: Add size info to release (1 jobs)"]
       direction TB
-      wf_22_Automation__Add_size_info_to_release(["Trigger: Automation: Add size info to release"]):::atlasWorkflow
-      job_22_release_size_info["release-size-info"]:::atlasJob
-      wf_22_Automation__Add_size_info_to_release --> job_22_release_size_info
+      wf_21_Automation__Add_size_info_to_release(["Trigger: Automation: Add size info to release"]):::atlasWorkflow
+      job_21_release_size_info["release-size-info"]:::atlasJob
+      wf_21_Automation__Add_size_info_to_release --> job_21_release_size_info
     end
-    pipeline_root --> wf_22_Automation__Add_size_info_to_release
-    subgraph sg_wf_23_Action__Prepare_Release["Action: Prepare Release (1 jobs)"]
+    pipeline_root --> wf_21_Automation__Add_size_info_to_release
+    subgraph sg_wf_22_Action__Prepare_Release["Action: Prepare Release (1 jobs)"]
       direction TB
-      wf_23_Action__Prepare_Release(["Trigger: Action: Prepare Release"]):::atlasWorkflow
-      job_23_release["release"]:::atlasJob
-      wf_23_Action__Prepare_Release --> job_23_release
+      wf_22_Action__Prepare_Release(["Trigger: Action: Prepare Release"]):::atlasWorkflow
+      job_22_release["release"]:::atlasJob
+      wf_22_Action__Prepare_Release --> job_22_release
     end
-    pipeline_root --> wf_23_Action__Prepare_Release
+    pipeline_root --> wf_22_Action__Prepare_Release
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (3 workflows · 5 jobs)"]
     direction TB
-    subgraph sg_wf_11_CI__CodeQL["CI: CodeQL (1 jobs)"]
+    subgraph sg_wf_10_CI__CodeQL["CI: CodeQL (1 jobs)"]
       direction TB
-      wf_11_CI__CodeQL(["Trigger: CI: CodeQL"]):::atlasWorkflow
-      job_11_analyze["analyze"]:::atlasJob
-      wf_11_CI__CodeQL --> job_11_analyze
+      wf_10_CI__CodeQL(["Trigger: CI: CodeQL"]):::atlasWorkflow
+      job_10_analyze["analyze"]:::atlasJob
+      wf_10_CI__CodeQL --> job_10_analyze
     end
-    pipeline_root --> wf_11_CI__CodeQL
-    subgraph sg_wf_12_Dependabot_auto_triage["Dependabot auto-triage (3 jobs)"]
+    pipeline_root --> wf_10_CI__CodeQL
+    subgraph sg_wf_11_Dependabot_auto_triage["Dependabot auto-triage (3 jobs)"]
       direction TB
-      wf_12_Dependabot_auto_triage(["Trigger: Dependabot auto-triage"]):::atlasWorkflow
-      job_12_classify["classify"]:::atlasJob
-      job_12_fix_runtime["fix-runtime"]:::atlasJob
-      wf_12_Dependabot_auto_triage --> job_12_classify
-      job_12_classify --> job_12_fix_runtime
+      wf_11_Dependabot_auto_triage(["Trigger: Dependabot auto-triage"]):::atlasWorkflow
+      job_11_classify["classify"]:::atlasJob
+      job_11_fix_runtime["fix-runtime"]:::atlasJob
+      wf_11_Dependabot_auto_triage --> job_11_classify
+      job_11_classify --> job_11_fix_runtime
     end
-    pipeline_root --> wf_12_Dependabot_auto_triage
+    pipeline_root --> wf_11_Dependabot_auto_triage
   end
-  wf_more["+18 more workflows"]:::atlasMore
+  wf_more["+16 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

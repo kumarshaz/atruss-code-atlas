@@ -1,6 +1,6 @@
 {
   "repository": "bitwarden/self-host",
-  "sha": "7332656c870cdb4bf925ae03f084ccb18a81bf0f",
+  "sha": "7b1587fa2db6c3324a26b0ba24574aa2d938ac61",
   "ecosystem": "Container / Helm / IaC",
   "metrics": {
     "files_analyzed": 2,
@@ -289,9 +289,10 @@
               "env": {
                 "IMAGE_TAG": "${{ needs.setup.outputs.image_tag }}",
                 "GHCR_REGISTRY": "ghcr.io/bitwarden",
-                "ACR_REGISTRY": "bitwardenprod.azurecr.io"
+                "ACR_REGISTRY": "bitwardenprod.azurecr.io",
+                "ALLOW_OVERWRITE": "${{ github.event_name == 'repository_dispatch' && github.event.client_payload.allow_overwrite || inputs.allow_overwrite }}"
               },
-              "run": "# Only check version tags (numeric), skip dev/branch tags\nif [[ \"$IMAGE_TAG\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]; then\n  echo \"Checking if version tag ${IMAGE_TAG} already exists...\"\n\n  # Check GHCR\n  # Guard against `set -e`: a missing tag makes skopeo exit non-zero,\n  # which would abort the step on the assignment before we can inspect $status.\n  output=$(skopeo inspect \"docker://${GHCR_REGISTRY}/lite:${IMAGE_TAG}\" 2>&1) && status=0 || status=$?\n  if [[ $status -eq 0 ]]; then\n    echo \"::error::❌ Tag ${IMAGE_TAG} already exists at ${GHCR_REGISTRY}/lite:${IMAGE_TAG}\"\n    echo \"::error::Refusing to overwrite existing production image.\"\n    echo \"::error::If you need to rebuild this version, delete the existing tag first.\"\n    exit 1\n  elif echo \"$output\" | grep -qiE 'manifest unknown|not found|name unknown'; then\n    echo \"✅ GHCR tag ${IMAGE_TAG} is available\"\n  else\n    echo \"::error::Could not verify GHCR tag existence (skopeo failed): $output\"\n    exit 1\n  fi\n\n  # Check ACR\n  output=$(skopeo inspect \"docker://${ACR_REGISTRY}/lite:${IMAGE_TAG}\" 2>&1) && status=0 || status=$?\n  if [[ $status -eq 0 ]]; then\n    echo \"::error::❌ Tag ${IMAGE_TAG} already exists at ${ACR_REGISTRY}/lite:${IMAGE_TAG}\"\n    echo \"::error::Refusing to overwrite existing production image.\"\n    echo \"::error::If you need to rebuild this version, delete the existing tag first.\"\n    exit 1\n  elif echo \"$output\" | grep -qiE 'manifest unknown|not found|name unknown'; then\n    echo \"✅ ACR tag ${IMAGE_TAG} is available\"\n  else\n    echo \"::error::Could not verify ACR tag existence (skopeo failed): $output\"\n    exit 1\n  fi\n\n  echo \"✅ Tag ${IMAGE_TAG} is available on both registries\"\nelse\n  echo \"Skipping tag check for non-version tag: ${IMAGE_TAG}\"\nfi\n"
+              "run": "# allow_overwrite replaces an existing version tag in place: the push moves the tag to the\n# new image, and the old image stays in the registry untagged, so it can be re-tagged.\nif [[ \"$ALLOW_OVERWRITE\" == \"true\" ]]; then\n  echo \"::warning::allow_overwrite is set: ${IMAGE_TAG} will be overwritten if it already exists.\"\n  exit 0\nfi\n\n# Only check version tags (numeric), skip dev/branch tags\nif [[ \"$IMAGE_TAG\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]; then\n  echo \"Checking if version tag ${IMAGE_TAG} already exists...\"\n\n  # Check GHCR\n  # Guard against `set -e`: a missing tag makes skopeo exit non-zero,\n  # which would abort the step on the assignment before we can inspect $status.\n  output=$(skopeo inspect \"docker://${GHCR_REGISTRY}/lite:${IMAGE_TAG}\" 2>&1) && status=0 || status=$?\n  if [[ $status -eq 0 ]]; then\n    echo \"::error::❌ Tag ${IMAGE_TAG} already exists at ${GHCR_REGISTRY}/lite:${IMAGE_TAG}\"\n    echo \"::error::Refusing to overwrite existing production image.\"\n    echo \"::error::If you need to rebuild this version, delete the existing tag first.\"\n    exit 1\n  elif echo \"$output\" | grep -qiE 'manifest unknown|not found|name unknown'; then\n    echo \"✅ GHCR tag ${IMAGE_TAG} is available\"\n  else\n    echo \"::error::Could not verify GHCR tag existence (skopeo failed): $output\"\n    exit 1\n  fi\n\n  # Check ACR\n  output=$(skopeo inspect \"docker://${ACR_REGISTRY}/lite:${IMAGE_TAG}\" 2>&1) && status=0 || status=$?\n  if [[ $status -eq 0 ]]; then\n    echo \"::error::❌ Tag ${IMAGE_TAG} already exists at ${ACR_REGISTRY}/lite:${IMAGE_TAG}\"\n    echo \"::error::Refusing to overwrite existing production image.\"\n    echo \"::error::If you need to rebuild this version, delete the existing tag first.\"\n    exit 1\n  elif echo \"$output\" | grep -qiE 'manifest unknown|not found|name unknown'; then\n    echo \"✅ ACR tag ${IMAGE_TAG} is available\"\n  else\n    echo \"::error::Could not verify ACR tag existence (skopeo failed): $output\"\n    exit 1\n  fi\n\n  echo \"✅ Tag ${IMAGE_TAG} is available on both registries\"\nelse\n  echo \"Skipping tag check for non-version tag: ${IMAGE_TAG}\"\nfi\n"
             },
             {
               "name": "Resolve built revision",
@@ -404,8 +405,8 @@
           "message": "HIGH: Job 'build-docker' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 261,
-          "end_line": 468,
+          "start_line": 265,
+          "end_line": 480,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -415,8 +416,8 @@
           "message": "Job 'setup' step 3 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 164,
-          "end_line": 164,
+          "start_line": 168,
+          "end_line": 168,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -426,8 +427,8 @@
           "message": "Job 'setup' step 4 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 171,
-          "end_line": 171,
+          "start_line": 175,
+          "end_line": 175,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -437,8 +438,8 @@
           "message": "Job 'build-docker' step 5 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 296,
-          "end_line": 296,
+          "start_line": 300,
+          "end_line": 300,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -448,8 +449,8 @@
           "message": "Job 'setup' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 77,
-          "end_line": 260,
+          "start_line": 81,
+          "end_line": 264,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],

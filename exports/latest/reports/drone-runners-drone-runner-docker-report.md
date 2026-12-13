@@ -140,7 +140,7 @@ graph TD;
 
 - **Overall Grade**: `D` (62.75/100)
 - **Technical Debt Score**: 37.25
-- **Estimated Remediation Effort**: 110.31h
+- **Estimated Remediation Effort**: 113.31h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -148,12 +148,12 @@ graph TD;
 | Dependency Health | `C` | 75.00 | 0.15 | dependencies=55, outdated=0, vulnerable=11, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=101, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=104, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 55 | **Vulnerabilities**: 101 | **Secrets**: 0
+- **Dependencies Parsed**: 55 | **Vulnerabilities**: 104 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-45gg-vh54-h5m9`** `golang.org/x/crypto` `0.21.0` (fixed: `none`, UNREACHABLE_DORMANT)

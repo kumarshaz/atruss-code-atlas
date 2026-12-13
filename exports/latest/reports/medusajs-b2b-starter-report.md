@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for medusajs/b2b-starter
 # Repository Architecture Analysis: medusajs/b2b-starter
 
 ## Metadata
-- **SHA**: `f0040db7bb904c7b16b79a8a0365277080cd1738`
+- **SHA**: `4fbf7f5c9e36ef95efa39ed2620192acd256aa6d`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for medusajs/b2b-starter
 - **component_count**: 151
 - **dead_code_count**: 3
 - **dead_code_symbols**: 3 entry(ies)
-- **duplication_pct**: 79.02
+- **duplication_pct**: 79.03
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 626
+- **files_analyzed**: 627
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 38478
+- **loc**: 38509
 - **max_cognitive_complexity**: 56
 - **max_cyclomatic_complexity**: 43
-- **sloc**: 34033
+- **sloc**: 34056
 - **test_file_count**: 3
 
 # Architecture: medusajs/b2b-starter
 
 ## Context
 - **Repository**: `medusajs/b2b-starter`
-- **SHA**: `f0040db7bb904c7b16b79a8a0365277080cd1738`
+- **SHA**: `4fbf7f5c9e36ef95efa39ed2620192acd256aa6d`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -134,22 +134,22 @@ Showing top 60 representative components out of 151 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (55.68/100)
-- **Technical Debt Score**: 44.32
-- **Estimated Remediation Effort**: 177.13h
+- **Overall Grade**: `F` (55.69/100)
+- **Technical Debt Score**: 44.31
+- **Estimated Remediation Effort**: 162.13h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 44.00 | 0.20 | avg_cc=2.83, max_cc=43, duplication=79.02%, dead_code=3 |
-| Dependency Health | `A` | 98.52 | 0.15 | dependencies=1856, outdated=0, vulnerable=55, has_lockfile=True |
+| Code Quality | `F` | 44.00 | 0.20 | avg_cc=2.83, max_cc=43, duplication=79.03%, dead_code=3 |
+| Dependency Health | `A` | 98.61 | 0.15 | dependencies=1865, outdated=0, vulnerable=52, has_lockfile=True |
 | Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=2.05, max_cognitive=56, fitness_violations=3, oversized_files=2 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=140, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=125, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (79.02) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (79.03) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (56.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (43.0) exceeds policy threshold (20.0).
 
@@ -159,11 +159,9 @@ Showing top 60 representative components out of 151 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1856 | **Vulnerabilities**: 140 | **Secrets**: 0
+- **Dependencies Parsed**: 1865 | **Vulnerabilities**: 125 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-25h7-pfq9-p65f`** `flatted` `3.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-25mm-r35j-6hgm`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -173,8 +171,8 @@ Showing top 60 representative components out of 151 across 2 module group(s):
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.17.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2pr8-phx7-x9h3`** `protobufjs` `7.5.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.16` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3qcw-2rhx-2726`** `turbo` `2.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3qcw-2rhx-2726`** `turbo` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -192,16 +190,18 @@ Showing top 60 representative components out of 151 across 2 module group(s):
 - **[MEDIUM] `GHSA-5c6j-r48x-rmvq`** `serialize-javascript` `6.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5qxq-cgm8-6j7r`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-62ch-8vmq-8xm7`** `figlet` `1.9.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-66ff-xgx4-vchm`** `protobufjs` `7.5.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-673q-mjm6-r5xr`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-673q-mjm6-r5xr`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-685m-2w69-288q`** `protobufjs` `7.5.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.5.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.12` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.44.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-6wwr-g865-f46r`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-72fp-85cc-g945`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@adyen/adyen-web` `6.46.0` (npm, `apps/storefront/package.json`)
@@ -234,7 +234,7 @@ Showing top 60 representative components out of 151 across 2 module group(s):
 - `@medusajs/instantsearch-adapter` `2.23.2` (npm, `apps/storefront/package.json`)
 - `@medusajs/instantsearch-adapter` `2.23.2` (npm, `pnpm-lock.yaml`)
 - `@medusajs/js-sdk` `2.23.2` (npm, `apps/backend/package.json`)
-- ... (+1826 more dependencies)
+- ... (+1835 more dependencies)
 
 
 ## CI/CD Pipeline Topology

@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "user_oidc",
-  "sha": "e3efcc703ac528085e292bcb2593b96f4fcbf3c9",
-  "analyzed_at": "2026-12-06T16:10:34Z",
+  "sha": "fc582ca1918b9c4220df2b866c7f6c2b060ad432",
+  "analyzed_at": "2026-12-13T22:37:44Z",
   "workflows": [
     {
       "id": "appstore-build-publish.yml",
@@ -1059,15 +1059,14 @@
       "path": ".github/workflows/sync-workflow-templates.yml",
       "name": "Update workflows",
       "triggers": [
-        "workflow_dispatch",
-        "schedule"
+        "workflow_dispatch"
       ],
       "jobs": [
         {
           "id": "dispatch",
           "name": "Update workflows in ${{ matrix.branches }}",
-          "runner": "ubuntu-latest",
-          "steps_count": 5,
+          "runner": "${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '\"ubuntu-latest\"') }}",
+          "steps_count": 6,
           "needs": []
         }
       ],
@@ -1098,11 +1097,11 @@
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'dispatch' step 4 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'dispatch' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
-          "start_line": 60,
-          "end_line": 122,
+          "start_line": 83,
+          "end_line": 145,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1112,8 +1111,8 @@
           "message": "Job 'dispatch' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/sync-workflow-templates.yml",
-          "start_line": 21,
-          "end_line": 140,
+          "start_line": 19,
+          "end_line": 165,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

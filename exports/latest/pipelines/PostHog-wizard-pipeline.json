@@ -1,8 +1,8 @@
 {
   "org": "PostHog",
   "repository": "wizard",
-  "sha": "97b44e288654f998c900b07828ee236475ebf0d6",
-  "analyzed_at": "2026-12-06T16:10:34Z",
+  "sha": "0d3e19ef1c101829905be48899161400c16c3b4e",
+  "analyzed_at": "2026-12-13T22:37:44Z",
   "workflows": [
     {
       "id": "build.yml",
@@ -149,6 +149,86 @@
       "anti_patterns": []
     },
     {
+      "id": "hog-archive.yml",
+      "path": ".github/workflows/hog-archive.yml",
+      "name": "hog archive",
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "build",
+          "name": "Build the archive",
+          "runner": "ubuntu-latest",
+          "steps_count": 9,
+          "needs": []
+        },
+        {
+          "id": "smoke",
+          "name": "Run on ${{ matrix.target }}",
+          "runner": "${{ matrix.os }}",
+          "steps_count": 7,
+          "needs": [
+            "build"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 1,
+        "is_valid_dag": true,
+        "max_depth": 1
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "build": 0.0,
+          "smoke": 0.0
+        },
+        "pagerank": {
+          "build": 0.350877,
+          "smoke": 0.649123
+        },
+        "downstream_impact": {
+          "build": [
+            "smoke"
+          ],
+          "smoke": []
+        },
+        "critical_nodes": [
+          "smoke",
+          "build"
+        ],
+        "max_blast_radius": 1
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'smoke' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/hog-archive.yml",
+          "start_line": 89,
+          "end_line": 95,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-013",
+          "type": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+          "severity": "MEDIUM",
+          "message": "Job 'build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/hog-archive.yml",
+          "start_line": 28,
+          "end_line": 28,
+          "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+        }
+      ]
+    },
+    {
       "id": "mcp-install.yml",
       "path": ".github/workflows/mcp-install.yml",
       "name": "MCP Install",
@@ -189,7 +269,19 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": []
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/mcp-install.yml",
+          "start_line": 74,
+          "end_line": 74,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        }
+      ]
     },
     {
       "id": "pr-conventional-commit.yml",
@@ -293,8 +385,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 52,
-          "end_line": 52,
+          "start_line": 59,
+          "end_line": 72,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -304,8 +396,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish.yml",
-          "start_line": 30,
-          "end_line": 71,
+          "start_line": 29,
+          "end_line": 98,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         }
       ]
@@ -324,29 +416,61 @@
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": []
+        },
+        {
+          "id": "build-hog-archive",
+          "name": "Build the hog archive",
+          "runner": "ubuntu-24.04",
+          "steps_count": 8,
+          "needs": [
+            "release-please"
+          ]
+        },
+        {
+          "id": "attach-hog-archive",
+          "name": "Attach the hog archive and publish the release",
+          "runner": "ubuntu-24.04",
+          "steps_count": 5,
+          "needs": [
+            "release-please",
+            "build-hog-archive"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 3,
+        "edge_count": 3,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 2
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "attach-hog-archive": 0.0,
+          "build-hog-archive": 0.0,
           "release-please": 0.0
         },
         "pagerank": {
-          "release-please": 1.0
+          "attach-hog-archive": 0.520869,
+          "build-hog-archive": 0.281551,
+          "release-please": 0.19758
         },
         "downstream_impact": {
-          "release-please": []
+          "attach-hog-archive": [],
+          "build-hog-archive": [
+            "attach-hog-archive"
+          ],
+          "release-please": [
+            "attach-hog-archive",
+            "build-hog-archive"
+          ]
         },
         "critical_nodes": [
+          "attach-hog-archive",
+          "build-hog-archive",
           "release-please"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 2
       },
       "anti_patterns": [
         {
@@ -356,20 +480,31 @@
           "message": "CRITICAL: Job 'release-please' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-please.yml",
-          "start_line": 9,
-          "end_line": 23,
+          "start_line": 11,
+          "end_line": 34,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
+          "rule_id": "ATRUSS-PIPE-002",
+          "type": "NO_CACHE",
+          "severity": "MEDIUM",
+          "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-please.yml",
-          "start_line": 1,
-          "end_line": 4,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
+          "start_line": 59,
+          "end_line": 72,
+          "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'build-hog-archive' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release-please.yml",
+          "start_line": 86,
+          "end_line": 91,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         }
       ]
     },
@@ -383,34 +518,66 @@
       ],
       "jobs": [
         {
+          "id": "fetch-app",
+          "name": "Fetch test app",
+          "runner": "ubuntu-latest",
+          "steps_count": 4,
+          "needs": []
+        },
+        {
           "id": "smoke-test",
           "name": "Smoke Test (${{ inputs.app || 'basic-integration/next-js/15-app-router-todo' }})",
           "runner": "ubuntu-latest",
-          "steps_count": 10,
-          "needs": []
+          "steps_count": 11,
+          "needs": [
+            "fetch-app"
+          ]
+        },
+        {
+          "id": "remove-app",
+          "name": "Remove test app artifact",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "fetch-app",
+            "smoke-test"
+          ]
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 3,
+        "edge_count": 3,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 2
       },
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "fetch-app": 0.0,
+          "remove-app": 0.0,
           "smoke-test": 0.0
         },
         "pagerank": {
-          "smoke-test": 1.0
+          "fetch-app": 0.19758,
+          "remove-app": 0.520869,
+          "smoke-test": 0.281551
         },
         "downstream_impact": {
-          "smoke-test": []
+          "fetch-app": [
+            "remove-app",
+            "smoke-test"
+          ],
+          "remove-app": [],
+          "smoke-test": [
+            "remove-app"
+          ]
         },
         "critical_nodes": [
-          "smoke-test"
+          "remove-app",
+          "smoke-test",
+          "fetch-app"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 2
       },
       "anti_patterns": [
         {
@@ -420,8 +587,8 @@
           "message": "Job 'smoke-test' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/smoke-test.yml",
-          "start_line": 27,
-          "end_line": 27,
+          "start_line": 74,
+          "end_line": 74,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]
@@ -440,7 +607,7 @@
           "id": "post-welcome",
           "name": "post-welcome",
           "runner": "ubuntu-latest",
-          "steps_count": 2,
+          "steps_count": 4,
           "needs": []
         },
         {

@@ -93,6 +93,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod_5fc948ac_5c0e_4936_9ad3_8cbfbf64dbdb["5fc948ac-5c0e-4936-9ad3-8cbfbf64dbdb"]:::atlasCategory
         mod_8_5["8.5"]:::atlasCategory
         mod_8_6["8.6"]:::atlasCategory
         mod_8_7["8.7"]:::atlasCategory
@@ -100,7 +101,6 @@ flowchart LR
         mod_8_9["8.9"]:::atlasCategory
         mod_9_0["9.0"]:::atlasCategory
         mod_9_1["9.1"]:::atlasCategory
-        mod_c6fa47f3_a2cc_49db_8053_06b3af731142["c6fa47f3-a2cc-49db-8053-06b3af731142"]:::atlasCategory
         mod_templates_node14["templates/node14"]:::atlasCategory
         mod_templates_node20["templates/node20"]:::atlasCategory
         mod_templates_node22["templates/node22"]:::atlasCategory
@@ -122,6 +122,7 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_test_yml_build["build-test.yml#build"]:::atlasJob
     end
+    mod_5fc948ac_5c0e_4936_9ad3_8cbfbf64dbdb -->|BUILT_BY| job_build_test_yml_build
     mod_8_5 -->|PACKAGED_BY| art_8_5_Dockerfile
     mod_8_6 -->|PACKAGED_BY| art_8_6_Dockerfile
     mod_8_7 -->|PACKAGED_BY| art_8_7_Dockerfile
@@ -129,13 +130,13 @@ flowchart LR
     mod_8_9 -->|PACKAGED_BY| art_8_9_Dockerfile
     mod_9_0 -->|PACKAGED_BY| art_9_0_Dockerfile
     mod_9_1 -->|PACKAGED_BY| art_9_1_Dockerfile
-    mod_c6fa47f3_a2cc_49db_8053_06b3af731142 -->|BUILT_BY| job_build_test_yml_build
     mod_templates_node14 -->|PACKAGED_BY| art_templates_node14_Dockerfile
     mod_templates_node20 -->|PACKAGED_BY| art_templates_node20_Dockerfile
     mod_templates_node22 -->|PACKAGED_BY| art_templates_node22_Dockerfile
     mod_templates_node24 -->|PACKAGED_BY| art_templates_node24_Dockerfile
 ```
 
+- `5fc948ac-5c0e-4936-9ad3-8cbfbf64dbdb` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
 - `8.5` (code_module) --[PACKAGED_BY]--> `8.5/Dockerfile` (container)
 - `8.6` (code_module) --[PACKAGED_BY]--> `8.6/Dockerfile` (container)
 - `8.7` (code_module) --[PACKAGED_BY]--> `8.7/Dockerfile` (container)
@@ -143,7 +144,6 @@ flowchart LR
 - `8.9` (code_module) --[PACKAGED_BY]--> `8.9/Dockerfile` (container)
 - `9.0` (code_module) --[PACKAGED_BY]--> `9.0/Dockerfile` (container)
 - `9.1` (code_module) --[PACKAGED_BY]--> `9.1/Dockerfile` (container)
-- `c6fa47f3-a2cc-49db-8053-06b3af731142` (code_module) --[BUILT_BY]--> `build-test.yml#build` (ci_job)
 - `templates/node14` (code_module) --[PACKAGED_BY]--> `templates/node14/Dockerfile` (container)
 - `templates/node20` (code_module) --[PACKAGED_BY]--> `templates/node20/Dockerfile` (container)
 - `templates/node22` (code_module) --[PACKAGED_BY]--> `templates/node22/Dockerfile` (container)

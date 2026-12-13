@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/gcx
 # Repository Architecture Analysis: grafana/gcx
 
 ## Metadata
-- **SHA**: `e1ce3bca134687ea14b1a6d5c8c267872a8aef51`
+- **SHA**: `3c3563b0f2216b7157f14761d68daf8fe9a48a67`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/gcx
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 2113
+- **files_analyzed**: 2265
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 461426
+- **loc**: 497243
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 376635
-- **test_file_count**: 1076
+- **sloc**: 407327
+- **test_file_count**: 1165
 
 # Architecture: grafana/gcx
 
 ## Context
 - **Repository**: `grafana/gcx`
-- **SHA**: `e1ce3bca134687ea14b1a6d5c8c267872a8aef51`
+- **SHA**: `3c3563b0f2216b7157f14761d68daf8fe9a48a67`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -55,11 +55,11 @@ graph TD;
       dir_0_cmd["cmd (249)"]:::atlasCategory
       sub_0_0_gcx_instrumentation["gcx/instrumentation (66)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_0_gcx_instrumentation
-      sub_0_1_gcx_resources["gcx/resources (42)"]:::atlasWorkflow
+      sub_0_1_gcx_resources["gcx/resources (47)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_1_gcx_resources
       sub_0_2_gcx_fail["gcx/fail (31)"]:::atlasWorkflow
       dir_0_cmd --> sub_0_2_gcx_fail
-      sub_0_more["+14 more submodules (110)"]:::atlasMore
+      sub_0_more["+15 more submodules (105)"]:::atlasMore
       dir_0_cmd --> sub_0_more
     end
     repo_root --> dir_0_cmd
@@ -100,6 +100,7 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 - **cloud_orgs** (`cmd/gcx/fail/cloud_orgs.go`): module
 - **cloud_orgs_errors_test** (`cmd/gcx/root/cloud_orgs_errors_test.go`): module
 - **cloud_orgs_test** (`cmd/gcx/fail/cloud_orgs_test.go`): module
+- **cluster_scoped_test** (`cmd/gcx/resources/cluster_scoped_test.go`): module
 - **codec** (`cmd/gcx/instrumentation/check/codec.go`): module
 - **codec_notruncate_test** (`cmd/gcx/resources/codec_notruncate_test.go`): module
 - **command** (`cmd/gcx/agent/command.go`): module
@@ -110,6 +111,7 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 - **command** (`cmd/gcx/datasources/command.go`): module
 - **command** (`cmd/gcx/dev/command.go`): module
 - **command** (`cmd/gcx/docs/command.go`): module
+- **command** (`cmd/gcx/ext/command.go`): module
 - **command** (`cmd/gcx/helptree/command.go`): module
 - **command** (`cmd/gcx/instrumentation/check/command.go`): module
 - **command** (`cmd/gcx/instrumentation/clusters/apps/command.go`): module
@@ -130,29 +132,51 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 - **command_test** (`cmd/gcx/commands/command_test.go`): module
 - **command_test** (`cmd/gcx/config/command_test.go`): module
 - **command_test** (`cmd/gcx/docs/command_test.go`): module
+- **command_test** (`cmd/gcx/ext/command_test.go`): module
 - **command_test** (`cmd/gcx/instrumentation/command_test.go`): module
-- **command_test** (`cmd/gcx/instrumentation/explain/command_test.go`): module
-- **command_test** (`cmd/gcx/login/command_test.go`): module
-- **command_test** (`cmd/gcx/providers/command_test.go`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (77.05/100)
-- **Technical Debt Score**: 22.95
-- **Estimated Remediation Effort**: 27.74h
+- **Overall Grade**: `F` (58.03/100)
+- **Technical Debt Score**: 41.97
+- **Estimated Remediation Effort**: 53.99h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=167, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 83.52 | 0.15 | dependencies=203, outdated=0, vulnerable=6, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=10, operational_antipatterns=24, parallel_branches=True |
-| Security | `A` | 94.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=10, operational_antipatterns=23, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=22, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 167 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 203 | **Vulnerabilities**: 22 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GO-2026-6603`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6603`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6610`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6610`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6611`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6611`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6612`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6612`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6617`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6617`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6629`** `golang.org/x/text` `0.40.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6629`** `golang.org/x/text` `0.40.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `charm.land/glamour/v2` `2.0.1` (golang, `go.mod`)
@@ -174,18 +198,18 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 - `github.com/google/uuid` `1.6.0` (golang, `go.mod`)
 - `github.com/gorilla/websocket` `1.5.4-0.20250319132907-e064f32e3674` (golang, `go.mod`)
 - `github.com/grafana/authlib/types` `0.0.0-20260427145542-9c256e2dbcb2` (golang, `go.mod`)
+- `github.com/grafana/gcx/extsdk` `0.0.0` (golang, `internal/extensions/testdata/testext/go.mod`)
 - `github.com/grafana/grafana-app-sdk/logging` `0.61.1` (golang, `go.mod`)
 - `github.com/grafana/grafana-foundation-sdk/go` `0.0.22` (golang, `go.mod`)
 - `github.com/grafana/mcp-doc-server` `1.0.0` (golang, `go.mod`)
 - `github.com/grafana/mcp-grafana/lokiguard` `0.1.0` (golang, `go.mod`)
 - `github.com/grafana/otel-checker` `0.4.0` (golang, `go.mod`)
 - `github.com/grafana/promql-builder/go` `0.0.6` (golang, `go.mod`)
-- `github.com/invopop/jsonschema` `0.14.0` (golang, `go.mod`)
-- `github.com/itchyny/gojq` `0.12.20` (golang, `go.mod`)
-- `github.com/olekukonko/tablewriter` `1.1.5` (golang, `go.mod`)
-- `github.com/open-policy-agent/opa` `1.22.0` (golang, `go.mod`)
-- `github.com/pmezard/go-difflib` `1.0.1-0.20181226105442-5d4384ee4fb2` (golang, `go.mod`)
-- ... (+137 more dependencies)
+- `github.com/hashicorp/go-hclog` `1.6.3` (golang, `extsdk/go.mod`)
+- `github.com/hashicorp/go-hclog` `1.6.3` (golang, `go.mod`)
+- `github.com/hashicorp/go-plugin` `1.8.0` (golang, `extsdk/go.mod`)
+- `github.com/hashicorp/go-plugin` `1.8.0` (golang, `go.mod`)
+- ... (+173 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -197,7 +221,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_6f82e4a6_0252_47e0_8240_4a3775678a81["6f82e4a6-0252-47e0-8240-4a3775678a81"]:::atlasCategory
+        mod_31b63571_983a_4dc8_9d2b_8472bace3162["31b63571-983a-4dc8-9d2b-8472bace3162"]:::atlasCategory
         mod_experimental_sandbox["experimental/sandbox"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -210,9 +234,9 @@ flowchart LR
         job_publish_gcx_wasm_yaml_publish["publish-gcx-wasm.yaml#publish"]:::atlasJob
         job_sandbox_yaml_sandbox["sandbox.yaml#sandbox"]:::atlasJob
     end
-    mod_6f82e4a6_0252_47e0_8240_4a3775678a81 -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
-    mod_6f82e4a6_0252_47e0_8240_4a3775678a81 -->|PACKAGED_BY| art_Dockerfile
-    mod_6f82e4a6_0252_47e0_8240_4a3775678a81 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_31b63571_983a_4dc8_9d2b_8472bace3162 -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
+    mod_31b63571_983a_4dc8_9d2b_8472bace3162 -->|PACKAGED_BY| art_Dockerfile
+    mod_31b63571_983a_4dc8_9d2b_8472bace3162 -->|PACKAGED_BY| art_docker_compose_yml
     mod_experimental_sandbox -->|BUILT_BY| job_publish_gcx_wasm_yaml_build
     mod_experimental_sandbox -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
     mod_experimental_sandbox -->|BUILT_BY| job_sandbox_yaml_sandbox
@@ -220,9 +244,9 @@ flowchart LR
     art_Dockerfile -->|BUILT_BY| job_publish_gcx_wasm_yaml_precompile
 ```
 
-- `6f82e4a6-0252-47e0-8240-4a3775678a81` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
-- `6f82e4a6-0252-47e0-8240-4a3775678a81` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `6f82e4a6-0252-47e0-8240-4a3775678a81` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `31b63571-983a-4dc8-9d2b-8472bace3162` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
+- `31b63571-983a-4dc8-9d2b-8472bace3162` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `31b63571-983a-4dc8-9d2b-8472bace3162` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#build` (ci_job)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `publish-gcx-wasm.yaml#precompile` (ci_job)
 - `experimental/sandbox` (code_module) --[BUILT_BY]--> `sandbox.yaml#sandbox` (ci_job)
@@ -243,49 +267,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["grafana/gcx (10 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (5 workflows · 9 jobs)"]
-    direction TB
-    subgraph sg_wf_0_CI["CI (5 jobs)"]
-      direction TB
-      wf_0_CI(["Trigger: CI"]):::atlasWorkflow
-      job_0_linters["linters"]:::atlasJob
-      job_0_tests["tests"]:::atlasJob
-      job_0_windows["windows"]:::atlasJob
-      wf_0_CI --> job_0_linters
-      wf_0_CI --> job_0_tests
-      wf_0_CI --> job_0_windows
-    end
-    pipeline_root --> wf_0_CI
-    subgraph sg_wf_1_Claude_Code_Review["Claude Code Review (1 jobs)"]
-      direction TB
-      wf_1_Claude_Code_Review(["Trigger: Claude Code Review"]):::atlasWorkflow
-      job_1_claude_review["claude-review"]:::atlasJob
-      wf_1_Claude_Code_Review --> job_1_claude_review
-    end
-    pipeline_root --> wf_1_Claude_Code_Review
-    subgraph sg_wf_2_Claude_Code["Claude Code (1 jobs)"]
-      direction TB
-      wf_2_Claude_Code(["Trigger: Claude Code"]):::atlasWorkflow
-      job_2_claude["claude"]:::atlasJob
-      wf_2_Claude_Code --> job_2_claude
-    end
-    pipeline_root --> wf_2_Claude_Code
-    subgraph sg_wf_4_PR_body["PR body (1 jobs)"]
-      direction TB
-      wf_4_PR_body(["Trigger: PR body"]):::atlasWorkflow
-      job_4_pr_body["pr-body"]:::atlasJob
-      wf_4_PR_body --> job_4_pr_body
-    end
-    pipeline_root --> wf_4_PR_body
-    subgraph sg_wf_8_Sandbox["Sandbox (1 jobs)"]
-      direction TB
-      wf_8_Sandbox(["Trigger: Sandbox"]):::atlasWorkflow
-      job_8_sandbox["sandbox"]:::atlasJob
-      wf_8_Sandbox --> job_8_sandbox
-    end
-    pipeline_root --> wf_8_Sandbox
-  end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (5 workflows · 9 jobs)"]
+  subgraph sg_grp_0_Release___Deploy["Release & Deploy (5 workflows · 9 jobs)"]
     direction TB
     subgraph sg_wf_3_Deploy_pr_preview["Deploy pr preview (1 jobs)"]
       direction TB
@@ -331,5 +313,50 @@ graph TD;
       wf_9_Windows_release_smoke --> job_9_smoke
     end
     pipeline_root --> wf_9_Windows_release_smoke
+  end
+  subgraph sg_grp_1_CI___Verification["CI & Verification (4 workflows · 8 jobs)"]
+    direction TB
+    subgraph sg_wf_0_CI["CI (5 jobs)"]
+      direction TB
+      wf_0_CI(["Trigger: CI"]):::atlasWorkflow
+      job_0_linters["linters"]:::atlasJob
+      job_0_tests["tests"]:::atlasJob
+      job_0_windows["windows"]:::atlasJob
+      wf_0_CI --> job_0_linters
+      wf_0_CI --> job_0_tests
+      wf_0_CI --> job_0_windows
+    end
+    pipeline_root --> wf_0_CI
+    subgraph sg_wf_2_Claude_Code["Claude Code (1 jobs)"]
+      direction TB
+      wf_2_Claude_Code(["Trigger: Claude Code"]):::atlasWorkflow
+      job_2_claude["claude"]:::atlasJob
+      wf_2_Claude_Code --> job_2_claude
+    end
+    pipeline_root --> wf_2_Claude_Code
+    subgraph sg_wf_4_PR_body["PR body (1 jobs)"]
+      direction TB
+      wf_4_PR_body(["Trigger: PR body"]):::atlasWorkflow
+      job_4_pr_body["pr-body"]:::atlasJob
+      wf_4_PR_body --> job_4_pr_body
+    end
+    pipeline_root --> wf_4_PR_body
+    subgraph sg_wf_8_Sandbox["Sandbox (1 jobs)"]
+      direction TB
+      wf_8_Sandbox(["Trigger: Sandbox"]):::atlasWorkflow
+      job_8_sandbox["sandbox"]:::atlasJob
+      wf_8_Sandbox --> job_8_sandbox
+    end
+    pipeline_root --> wf_8_Sandbox
+  end
+  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (1 workflows · 2 jobs)"]
+    direction TB
+    subgraph sg_wf_1_Claude_Code_Review["Claude Code Review (2 jobs)"]
+      direction TB
+      wf_1_Claude_Code_Review(["Trigger: Claude Code Review"]):::atlasWorkflow
+      job_1_claude_review["claude-review"]:::atlasJob
+      wf_1_Claude_Code_Review --> job_1_claude_review
+    end
+    pipeline_root --> wf_1_Claude_Code_Review
   end
 ```

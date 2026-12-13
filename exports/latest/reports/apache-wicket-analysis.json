@@ -1,18 +1,18 @@
 {
   "repository": "apache/wicket",
-  "sha": "bbf008af3f0aa7167ff383ff7b9912c83716f31a",
+  "sha": "c7e6a691c1e1fc0998103ea723e53e6942008863",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 3608,
-    "loc": 481371,
-    "sloc": 253658,
+    "files_analyzed": 3619,
+    "loc": 488303,
+    "sloc": 258668,
     "component_count": 63,
     "avg_cyclomatic_complexity": 2.54,
     "max_cyclomatic_complexity": 56,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 1.95,
     "max_cognitive_complexity": 93,
-    "duplication_pct": 88.73,
+    "duplication_pct": 88.75,
     "dead_code_count": 24,
     "dead_code_symbols": [
       {
@@ -139,9 +139,9 @@
     "file_complexities": [
       {
         "file": "wicket-core/src/main/java/org/apache/wicket/Component.java",
-        "loc": 4490,
-        "cyclomatic": 265,
-        "cognitive": 386
+        "loc": 4510,
+        "cyclomatic": 266,
+        "cognitive": 387
       },
       {
         "file": "wicket-core/src/main/java/org/apache/wicket/MarkupContainer.java",
@@ -151,9 +151,9 @@
       },
       {
         "file": "wicket-core/src/main/java/org/apache/wicket/markup/html/form/Form.java",
-        "loc": 2302,
-        "cyclomatic": 155,
-        "cognitive": 257
+        "loc": 2402,
+        "cyclomatic": 166,
+        "cognitive": 272
       },
       {
         "file": "wicket-core/src/main/java/org/apache/wicket/core/util/lang/PropertyResolver.java",
@@ -282,9 +282,9 @@
         "cognitive": 72
       },
       {
-        "file": "wicket-core/src/main/java/org/apache/wicket/Session.java",
-        "loc": 1079,
-        "cyclomatic": 43,
+        "file": "wicket-core/src/main/java/org/apache/wicket/resource/ResourceUtil.java",
+        "loc": 432,
+        "cyclomatic": 56,
         "cognitive": 71
       }
     ],
@@ -651,11 +651,6 @@
       },
       {
         "source_file": "testing/wicket-arquillian/src/main/java/org/apache/wicket/arquillian/testing/WicketJavaEEApplication.java",
-        "target_symbol": "setFallbackBeanManager",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "testing/wicket-arquillian/src/main/java/org/apache/wicket/arquillian/testing/WicketJavaEEApplication.java",
         "target_symbol": "setPropagation",
         "confidence": 0.8
       },
@@ -788,9 +783,14 @@
         "source_file": "testing/wicket-arquillian/src/main/java/org/apache/wicket/arquillian/testing/model/Contact.java",
         "target_symbol": "hashCode",
         "confidence": 0.8
+      },
+      {
+        "source_file": "testing/wicket-arquillian/src/main/java/org/apache/wicket/arquillian/testing/model/Contact.java",
+        "target_symbol": "id",
+        "confidence": 0.8
       }
     ],
-    "test_file_count": 2819,
+    "test_file_count": 2832,
     "framework": "Spring Boot",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1381,17 +1381,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 51.01,
+    "overall_score": 51.02,
     "overall_grade": "F",
-    "technical_debt_score": 48.99,
-    "remediation_hours": 628.99,
+    "technical_debt_score": 48.98,
+    "remediation_hours": 627.5,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.54, max_cc=56, duplication=88.73%, dead_code=24"
+        "details": "avg_cc=2.54, max_cc=56, duplication=88.75%, dead_code=24"
       },
       "security": {
         "name": "Security",
@@ -1405,7 +1405,7 @@
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.95, max_cognitive=93, fitness_violations=3, oversized_files=22"
+        "details": "avg_cognitive=1.95, max_cognitive=93, fitness_violations=3, oversized_files=21"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1416,10 +1416,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 96.09,
+        "score": 96.1,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1267, outdated=0, vulnerable=99, has_lockfile=True"
+        "details": "dependencies=1268, outdated=0, vulnerable=99, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -17579,6 +17579,19 @@
       ]
     },
     {
+      "name": "org.apache.wicket:wicket-tester",
+      "version": "",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.wicket/wicket-tester",
+      "manifest_file": "wicket-experimental/wicket-metrics/pom.xml",
+      "line": 57,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "jakarta.servlet:jakarta.servlet-api",
       "version": "",
       "ecosystem": "Maven",
@@ -25760,7 +25773,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (88.73) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (88.75) exceeds policy threshold (15.0).",
       "source_component": "wicket-core/src/main/java/org/apache/wicket/Component.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

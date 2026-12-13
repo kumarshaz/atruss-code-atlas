@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for goharbor/harbor-helm
 # Repository Architecture Analysis: goharbor/harbor-helm
 
 ## Metadata
-- **SHA**: `0076d1a389226e226aa57bd01b3bd9ffc8d6ba8f`
+- **SHA**: `9f4c8d33cb5dc53459d60de6f6f14d2606a93fc9`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for goharbor/harbor-helm
 
 ## Context
 - **Repository**: `goharbor/harbor-helm`
-- **SHA**: `0076d1a389226e226aa57bd01b3bd9ffc8d6ba8f`
+- **SHA**: `9f4c8d33cb5dc53459d60de6f6f14d2606a93fc9`
 - **Ecosystem**: Go
 - **Framework**: Unknown
 

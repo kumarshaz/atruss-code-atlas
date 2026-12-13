@@ -72,7 +72,7 @@ graph TD;
 
 - **Overall Grade**: `F` (49.86/100)
 - **Technical Debt Score**: 50.14
-- **Estimated Remediation Effort**: 106.22h
+- **Estimated Remediation Effort**: 108.22h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -80,7 +80,7 @@ graph TD;
 | Dependency Health | `A` | 97.19 | 0.15 | dependencies=427, outdated=0, vulnerable=24, has_lockfile=True |
 | Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=4.06, max_cognitive=52, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=73, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=75, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -91,7 +91,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 427 | **Vulnerabilities**: 73 | **Secrets**: 0
+- **Dependencies Parsed**: 427 | **Vulnerabilities**: 75 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -114,6 +114,7 @@ graph TD;
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6pq8-jhm2-2vcw`** `qs` `6.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-859w-5945-r5v3`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-85hq-9rm8-3w8q`** `protobufjs` `7.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8988-4f7v-96qf`** `@opentelemetry/core` `2.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8g5g-mxqh-grgj`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8jhw-289h-jh2g`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -133,7 +134,6 @@ graph TD;
 - **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.5.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g4jq-h2w9-997c`** `vite` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-g53w-52xc-2j85`** `react` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-g7r4-m6w7-qqqr`** `esbuild` `0.27.7` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@langfuse/client` `*` (npm, `package.json`)
@@ -178,15 +178,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_82eec523_373f_4e31_9aaa_d6f026c54fe2["82eec523-373f-4e31-9aaa-d6f026c54fe2"]:::atlasCategory
+        mod_dc600756_4e77_425a_9af7_cbcc168c4bb5["dc600756-4e77-425a-9af7-cbcc168c4bb5"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_sync_checkpoints_yml_sync["sync-checkpoints.yml#sync"]:::atlasJob
     end
-    mod_82eec523_373f_4e31_9aaa_d6f026c54fe2 -->|BUILT_BY| job_sync_checkpoints_yml_sync
+    mod_dc600756_4e77_425a_9af7_cbcc168c4bb5 -->|BUILT_BY| job_sync_checkpoints_yml_sync
 ```
 
-- `82eec523-373f-4e31-9aaa-d6f026c54fe2` (code_module) --[BUILT_BY]--> `sync-checkpoints.yml#sync` (ci_job)
+- `dc600756-4e77-425a-9af7-cbcc168c4bb5` (code_module) --[BUILT_BY]--> `sync-checkpoints.yml#sync` (ci_job)
 
 
 ## CI/CD Pipeline Topology

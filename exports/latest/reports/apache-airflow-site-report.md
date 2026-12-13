@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/airflow-site
 # Repository Architecture Analysis: apache/airflow-site
 
 ## Metadata
-- **SHA**: `0820e5ec323b64233c72426930f1e978518cd14d`
+- **SHA**: `45a1c37750bf73d946c2602b2fdd1cd736b149a6`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for apache/airflow-site
 
 ## Context
 - **Repository**: `apache/airflow-site`
-- **SHA**: `0820e5ec323b64233c72426930f1e978518cd14d`
+- **SHA**: `45a1c37750bf73d946c2602b2fdd1cd736b149a6`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -56,17 +56,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (49.28/100)
-- **Technical Debt Score**: 50.72
-- **Estimated Remediation Effort**: 70.68h
+- **Overall Grade**: `F` (50.03/100)
+- **Technical Debt Score**: 49.97
+- **Estimated Remediation Effort**: 70.99h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 27.92 | 0.20 | avg_cc=3.52, max_cc=64, duplication=77.49%, dead_code=16 |
-| Dependency Health | `A` | 99.34 | 0.15 | dependencies=1054, outdated=0, vulnerable=14, has_lockfile=True |
+| Dependency Health | `A` | 99.29 | 0.15 | dependencies=1053, outdated=0, vulnerable=15, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.42, max_cognitive=133, fitness_violations=3, oversized_files=0 |
-| Pipeline Health | `D` | 65.00 | 0.15 | workflows=3, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=27, secrets=0, pipeline_security_findings=2 |
+| Pipeline Health | `C` | 70.00 | 0.15 | workflows=3, operational_antipatterns=6, parallel_branches=False |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=30, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -77,15 +77,18 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1054 | **Vulnerabilities**: 27 | **Secrets**: 0
+- **Dependencies Parsed**: 1053 | **Vulnerabilities**: 30 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8988-9cw3-xx77`** `urllib3` `2.6.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-9j36-46c5-8qff`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `14.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -113,18 +116,18 @@ graph TD;
 - `sphinx` `7.4.7` (PyPI, `sphinx_airflow_theme/uv.lock`)
 - `sphinx` `8.1.3` (PyPI, `sphinx_airflow_theme/uv.lock`)
 - `sphinx` `8.2.3` (PyPI, `sphinx_airflow_theme/uv.lock`)
-- `@babel/core` `8.1.4` (npm, `landing-pages/package-lock.json`)
-- `@babel/core` `8.1.4` (npm, `landing-pages/package.json`)
-- `@babel/preset-env` `8.1.4` (npm, `landing-pages/package-lock.json`)
-- `@babel/preset-env` `8.1.4` (npm, `landing-pages/package.json`)
-- `@babel/register` `8.1.2` (npm, `landing-pages/package-lock.json`)
-- `@babel/register` `8.1.2` (npm, `landing-pages/package.json`)
+- `@babel/core` `8.1.5` (npm, `landing-pages/package-lock.json`)
+- `@babel/core` `8.1.5` (npm, `landing-pages/package.json`)
+- `@babel/preset-env` `8.1.5` (npm, `landing-pages/package-lock.json`)
+- `@babel/preset-env` `8.1.5` (npm, `landing-pages/package.json`)
+- `@babel/register` `8.1.5` (npm, `landing-pages/package-lock.json`)
+- `@babel/register` `8.1.5` (npm, `landing-pages/package.json`)
 - `@eslint/js` `10.0.1` (npm, `landing-pages/package-lock.json`)
 - `@eslint/js` `10.0.1` (npm, `landing-pages/package.json`)
 - `assets-webpack-plugin` `7.1.1` (npm, `landing-pages/package-lock.json`)
 - `assets-webpack-plugin` `7.1.1` (npm, `landing-pages/package.json`)
-- `autoprefixer` `10.7.0` (npm, `landing-pages/package-lock.json`)
-- `autoprefixer` `10.7.0` (npm, `landing-pages/package.json`)
+- `autoprefixer` `10.7.1` (npm, `landing-pages/package-lock.json`)
+- `autoprefixer` `10.7.1` (npm, `landing-pages/package.json`)
 - `babel-loader` `10.1.1` (npm, `landing-pages/package-lock.json`)
 - `babel-loader` `10.1.1` (npm, `landing-pages/package.json`)
 - `clean-webpack-plugin` `4.0.0` (npm, `landing-pages/package-lock.json`)
@@ -139,7 +142,7 @@ graph TD;
 - `eslint` `10.16.0` (npm, `landing-pages/package.json`)
 - `eslint-plugin-import` `2.32.0` (npm, `landing-pages/package-lock.json`)
 - `eslint-plugin-import` `2.32.0` (npm, `landing-pages/package.json`)
-- ... (+1024 more dependencies)
+- ... (+1023 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -151,7 +154,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8fe0e2f2_ce4a_4589_9f06_ef5bf44d24e5["8fe0e2f2-ce4a-4589-9f06-ef5bf44d24e5"]:::atlasCategory
+        mod_e335fdf3_9316_4019_908d_b02bddebc252["e335fdf3-9316-4019-908d-b02bddebc252"]:::atlasCategory
         mod_sphinx_airflow_theme["sphinx_airflow_theme"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -160,12 +163,12 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_yml_build["build.yml#build"]:::atlasJob
     end
-    mod_8fe0e2f2_ce4a_4589_9f06_ef5bf44d24e5 -->|PACKAGED_BY| art_Dockerfile
-    mod_sphinx_airflow_theme -->|DEPLOYED_BY| job_build_yml_build
+    mod_e335fdf3_9316_4019_908d_b02bddebc252 -->|PACKAGED_BY| art_Dockerfile
+    mod_sphinx_airflow_theme -->|BUILT_BY| job_build_yml_build
 ```
 
-- `8fe0e2f2-ce4a-4589-9f06-ef5bf44d24e5` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `sphinx_airflow_theme` (code_module) --[DEPLOYED_BY]--> `build.yml#build` (ci_job)
+- `e335fdf3-9316-4019-908d-b02bddebc252` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `sphinx_airflow_theme` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
 
 
 ## CI/CD Pipeline Topology
@@ -189,6 +192,8 @@ graph TD;
   subgraph Build_docs_1["Build docs"]
     direction TB
     1_build["build"]:::atlasJob
+    1_publish["publish"]:::atlasJob
+    1_build --> 1_publish
   end
   pipeline_root --> 1_build
   subgraph Reset_staging_to_main_2["Reset staging to main"]

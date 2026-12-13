@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for zulip/zulip
 # Repository Architecture Analysis: zulip/zulip
 
 ## Metadata
-- **SHA**: `f59fabadc7e916d5095e98b83f13a37a7aaf2adc`
+- **SHA**: `15c6f9ae3e2fc900b9dafaa03ff5e1010b4952f7`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.91
-- **avg_cyclomatic_complexity**: 2.7
-- **component_count**: 108
-- **dead_code_count**: 239
+- **avg_cognitive_complexity**: 2.94
+- **avg_cyclomatic_complexity**: 2.71
+- **component_count**: 109
+- **dead_code_count**: 243
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 90.93
+- **duplication_pct**: 90.57
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2061
+- **files_analyzed**: 2071
 - **fitness_passed**: False
 - **fitness_violation_count**: 11
 - **framework**: Django
 - **import_edges**: 100 entry(ies)
-- **loc**: 436937
+- **loc**: 439884
 - **max_cognitive_complexity**: 959
 - **max_cyclomatic_complexity**: 350
-- **sloc**: 347322
-- **test_file_count**: 2299
+- **sloc**: 349730
+- **test_file_count**: 2303
 
 # Architecture: zulip/zulip
 
 ## Context
 - **Repository**: `zulip/zulip`
-- **SHA**: `f59fabadc7e916d5095e98b83f13a37a7aaf2adc`
+- **SHA**: `15c6f9ae3e2fc900b9dafaa03ff5e1010b4952f7`
 - **Ecosystem**: Python
 - **Framework**: Django
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["zulip/zulip (108 components)"]):::atlasRoot
-    subgraph sg_dir_0_zerver["zerver (87)"]
+    repo_root(["zulip/zulip (109 components)"]):::atlasRoot
+    subgraph sg_dir_0_zerver["zerver (88)"]
       direction TB
-      dir_0_zerver["zerver (87)"]:::atlasCategory
-      sub_0_0_models["models (58)"]:::atlasWorkflow
+      dir_0_zerver["zerver (88)"]:::atlasCategory
+      sub_0_0_models["models (59)"]:::atlasWorkflow
       dir_0_zerver --> sub_0_0_models
       sub_0_1_lib["lib (12)"]:::atlasWorkflow
       dir_0_zerver --> sub_0_1_lib
@@ -90,9 +90,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 108 across 6 module group(s):
+Showing top 60 representative components out of 109 across 6 module group(s):
 
-- **Module `zerver`** (87 components — DATA_ACCESS_LAYER: 82, SERVICE: 5)
+- **Module `zerver`** (88 components — DATA_ACCESS_LAYER: 83, SERVICE: 5)
 - **Module `zilencer`** (9 components — DATA_ACCESS_LAYER: 9)
 - **Module `corporate`** (8 components — DATA_ACCESS_LAYER: 8)
 - **Module `analytics`** (2 components — DATA_ACCESS_LAYER: 2)
@@ -162,17 +162,17 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (40.05/100)
-- **Technical Debt Score**: 59.95
-- **Estimated Remediation Effort**: 1082.92h
+- **Overall Grade**: `F` (40.08/100)
+- **Technical Debt Score**: 59.92
+- **Estimated Remediation Effort**: 1098.84h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.70, max_cc=350, duplication=90.93%, dead_code=239 |
-| Dependency Health | `A` | 94.02 | 0.15 | dependencies=660, outdated=0, vulnerable=79, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.91, max_cognitive=959, fitness_violations=11, oversized_files=25 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.71, max_cc=350, duplication=90.57%, dead_code=243 |
+| Dependency Health | `A` | 94.18 | 0.15 | dependencies=661, outdated=0, vulnerable=77, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.94, max_cognitive=959, fitness_violations=11, oversized_files=25 |
 | Pipeline Health | `D` | 63.00 | 0.15 | workflows=8, operational_antipatterns=14, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=921, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=936, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -185,7 +185,7 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Confirmation -> RealmReactivationStatus -> Confirmation)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Recipient -> Stream -> Recipient)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Recipient -> Subscription -> Recipient)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.93) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.57) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (959.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (350.0) exceeds policy threshold (20.0).
 
@@ -194,7 +194,7 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 660 | **Vulnerabilities**: 921 | **Secrets**: 0
+- **Dependencies Parsed**: 661 | **Vulnerabilities**: 936 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -211,6 +211,7 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 - **[MEDIUM] `GHSA-296w-6qhq-gf92`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-29mw-wpgm-hmr9`** `lodash` `4.17.19` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-29pr-6jr8-q5jm`** `sentry-sdk` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2f9m-qhxg-w5v5`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2f9x-5v75-3qv4`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2fqr-mr3j-6wp8`** `aiohttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g87-pp6c-29x5`** `aiohttp` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -222,6 +223,8 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 - **[MEDIUM] `GHSA-2m34-jcjv-45xf`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2mcm-79hx-8fxw`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2p49-hgcm-8545`** `svgo` `4.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2q44-jvmf-fqjp`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2q44-jvmf-fqjp`** `django` `5.2.18` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2qfp-q593-8484`** `scrapy` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2qm8-x737-gmw5`** `pyasn1` `0.6.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2qrf-pqgx-qh9v`** `twisted` `26.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -234,9 +237,6 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 - **[MEDIUM] `GHSA-3476-c5c2-fr73`** `twisted` `26.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-35jh-r3h4-6jhm`** `lodash` `4.17.19` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-376h-93r7-7g6f`** `astro` `7.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-37hp-765x-j95x`** `django` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-386w-3w6q-9c53`** `filelock` `4.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-386w-3w6q-9c53`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `PyGithub` `*` (PyPI, `pyproject.toml`)
@@ -269,7 +269,7 @@ Showing top 60 representative components out of 108 across 6 module group(s):
 - `chardet` `*` (PyPI, `pyproject.toml`)
 - `chardet` `7.7.0` (PyPI, `uv.lock`)
 - `codespell` `*` (PyPI, `pyproject.toml`)
-- ... (+630 more dependencies)
+- ... (+631 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -281,11 +281,13 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
+        mod__oss_scanner[".oss-scanner"]:::atlasCategory
         mod_starlight_help["starlight_help"]:::atlasCategory
         mod_tools_ci["tools/ci"]:::atlasCategory
         mod_tools_setup_dev_vagrant_docker["tools/setup/dev-vagrant-docker"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
+        art__oss_scanner_Dockerfile[".oss-scanner/Dockerfile"]:::atlasWorkflow
         art_tools_ci_Dockerfile["tools/ci/Dockerfile"]:::atlasWorkflow
         art_tools_ci_Dockerfile_prod["tools/ci/Dockerfile.prod"]:::atlasWorkflow
         art_tools_setup_dev_vagrant_docker_Dockerfile["tools/setup/dev-vagrant-docker/Dockerfile"]:::atlasWorkflow
@@ -294,6 +296,7 @@ flowchart LR
         job_production_suite_yml_production_build["production-suite.yml#production_build"]:::atlasJob
         job_zulip_ci_yml_tests["zulip-ci.yml#tests"]:::atlasJob
     end
+    mod__oss_scanner -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod_starlight_help -->|BUILT_BY| job_zulip_ci_yml_tests
     mod_tools_ci -->|BUILT_BY| job_production_suite_yml_production_build
     mod_tools_ci -->|BUILT_BY| job_zulip_ci_yml_tests
@@ -307,6 +310,7 @@ flowchart LR
     art_tools_ci_Dockerfile_prod -->|BUILT_BY| job_zulip_ci_yml_tests
 ```
 
+- `.oss-scanner` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `starlight_help` (code_module) --[BUILT_BY]--> `zulip-ci.yml#tests` (ci_job)
 - `tools/ci` (code_module) --[BUILT_BY]--> `production-suite.yml#production_build` (ci_job)
 - `tools/ci` (code_module) --[BUILT_BY]--> `zulip-ci.yml#tests` (ci_job)

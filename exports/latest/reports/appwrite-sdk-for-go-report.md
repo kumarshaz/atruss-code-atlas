@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for appwrite/sdk-for-go
 # Repository Architecture Analysis: appwrite/sdk-for-go
 
 ## Metadata
-- **SHA**: `9569fd58501e0b6b435ca3117dd6b9379ecb5322`
+- **SHA**: `4b32bcf1be44f0fd84362145ad38af08651a400b`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,7 +23,7 @@ description: Arc42 and Pipeline report for appwrite/sdk-for-go
 - **fitness_violation_count**: 0
 - **framework**: Unknown
 - **import_edges**: 0 entry(ies)
-- **loc**: 215717
+- **loc**: 215729
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
 - **sloc**: 185737
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for appwrite/sdk-for-go
 
 ## Context
 - **Repository**: `appwrite/sdk-for-go`
-- **SHA**: `9569fd58501e0b6b435ca3117dd6b9379ecb5322`
+- **SHA**: `4b32bcf1be44f0fd84362145ad38af08651a400b`
 - **Ecosystem**: Go
 - **Framework**: Unknown
 
@@ -194,15 +194,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ab00a247_227b_4472_83a6_20213d3b7a25["ab00a247-227b-4472-83a6-20213d3b7a25"]:::atlasCategory
+        mod_8572e4d6_3fc0_4c46_b971_ed97bbb0a844["8572e4d6-3fc0-4c46-b971-ed97bbb0a844"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_autoclose_yml_auto_close["autoclose.yml#auto_close"]:::atlasJob
     end
-    mod_ab00a247_227b_4472_83a6_20213d3b7a25 -->|BUILT_BY| job_autoclose_yml_auto_close
+    mod_8572e4d6_3fc0_4c46_b971_ed97bbb0a844 -->|BUILT_BY| job_autoclose_yml_auto_close
 ```
 
-- `ab00a247-227b-4472-83a6-20213d3b7a25` (code_module) --[BUILT_BY]--> `autoclose.yml#auto_close` (ci_job)
+- `8572e4d6-3fc0-4c46-b971-ed97bbb0a844` (code_module) --[BUILT_BY]--> `autoclose.yml#auto_close` (ci_job)
 
 
 ## CI/CD Pipeline Topology

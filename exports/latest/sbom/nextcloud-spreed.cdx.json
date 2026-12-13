@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:b06e00bf-4437-4c41-ad15-cc9f09becd84",
+  "serialNumber": "urn:uuid:21fbbfe4-55a3-4cfe-b1e5-32d9881c9924",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/nextcloud/spreed@d1d6b5cf55d20b404d165afa2196a12e8eed6c75",
+      "bom-ref": "pkg:github/nextcloud/spreed@6f8503bd75dcc15ef178dbe4b6a0b8554361f89b",
       "name": "nextcloud/spreed",
-      "version": "d1d6b5cf55d20b404d165afa2196a12e8eed6c75"
+      "version": "6f8503bd75dcc15ef178dbe4b6a0b8554361f89b"
     }
   },
   "components": [
@@ -265,10 +265,32 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:composer/nextcloud/rector@0.5.2",
+      "bom-ref": "pkg:composer/nextcloud/psalm-plugin@1.0.1",
+      "name": "nextcloud/psalm-plugin",
+      "version": "1.0.1",
+      "purl": "pkg:composer/nextcloud/psalm-plugin@1.0.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "composer"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "vendor-bin/psalm/composer.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:composer/nextcloud/rector@0.6.0",
       "name": "nextcloud/rector",
-      "version": "0.5.2",
-      "purl": "pkg:composer/nextcloud/rector@0.5.2",
+      "version": "0.6.0",
+      "purl": "pkg:composer/nextcloud/rector@0.6.0",
       "scope": "optional",
       "properties": [
         {
@@ -287,10 +309,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:composer/phpstan/phpdoc-parser@2.4",
+      "bom-ref": "pkg:composer/phpstan/phpdoc-parser@2.6",
       "name": "phpstan/phpdoc-parser",
-      "version": "2.4",
-      "purl": "pkg:composer/phpstan/phpdoc-parser@2.4",
+      "version": "2.6",
+      "purl": "pkg:composer/phpstan/phpdoc-parser@2.6",
       "scope": "optional",
       "properties": [
         {
@@ -353,10 +375,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:composer/rector/rector@2.9.2",
+      "bom-ref": "pkg:composer/rector/rector@2.9.3",
       "name": "rector/rector",
-      "version": "2.9.2",
-      "purl": "pkg:composer/rector/rector@2.9.2",
+      "version": "2.9.3",
+      "purl": "pkg:composer/rector/rector@2.9.3",
       "scope": "optional",
       "properties": [
         {
@@ -375,10 +397,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:composer/vimeo/psalm@7.13.2",
+      "bom-ref": "pkg:composer/vimeo/psalm@7.28.0",
       "name": "vimeo/psalm",
-      "version": "7.13.2",
-      "purl": "pkg:composer/vimeo/psalm@7.13.2",
+      "version": "7.28.0",
+      "purl": "pkg:composer/vimeo/psalm@7.28.0",
       "scope": "optional",
       "properties": [
         {
@@ -455,10 +477,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40babel/helper-string-parser@7.29.7",
+      "bom-ref": "pkg:npm/%40babel/helper-string-parser@7.29.17",
       "name": "@babel/helper-string-parser",
-      "version": "7.29.7",
-      "purl": "pkg:npm/%40babel/helper-string-parser@7.29.7",
+      "version": "7.29.17",
+      "purl": "pkg:npm/%40babel/helper-string-parser@7.29.17",
       "scope": "optional",
       "licenses": [
         {
@@ -513,10 +535,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40babel/helper-validator-identifier@7.29.7",
+      "bom-ref": "pkg:npm/%40babel/helper-validator-identifier@7.29.17",
       "name": "@babel/helper-validator-identifier",
-      "version": "7.29.7",
-      "purl": "pkg:npm/%40babel/helper-validator-identifier@7.29.7",
+      "version": "7.29.17",
+      "purl": "pkg:npm/%40babel/helper-validator-identifier@7.29.17",
       "scope": "optional",
       "licenses": [
         {
@@ -571,10 +593,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40babel/parser@7.29.9",
+      "bom-ref": "pkg:npm/%40babel/parser@7.29.18",
       "name": "@babel/parser",
-      "version": "7.29.9",
-      "purl": "pkg:npm/%40babel/parser@7.29.9",
+      "version": "7.29.18",
+      "purl": "pkg:npm/%40babel/parser@7.29.18",
       "scope": "optional",
       "licenses": [
         {
@@ -658,10 +680,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40babel/types@7.29.8",
+      "bom-ref": "pkg:npm/%40babel/types@7.29.18",
       "name": "@babel/types",
-      "version": "7.29.8",
-      "purl": "pkg:npm/%40babel/types@7.29.8",
+      "version": "7.29.18",
+      "purl": "pkg:npm/%40babel/types@7.29.18",
       "scope": "optional",
       "licenses": [
         {
@@ -2465,10 +2487,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40nextcloud/cdav-library@2.8.2",
+      "bom-ref": "pkg:npm/%40nextcloud/cdav-library@3.0.0",
       "name": "@nextcloud/cdav-library",
-      "version": "2.8.2",
-      "purl": "pkg:npm/%40nextcloud/cdav-library@2.8.2",
+      "version": "3.0.0",
+      "purl": "pkg:npm/%40nextcloud/cdav-library@3.0.0",
       "scope": "required",
       "licenses": [
         {
@@ -2610,10 +2632,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40nextcloud/files@4.1.1",
+      "bom-ref": "pkg:npm/%40nextcloud/files@4.2.0",
       "name": "@nextcloud/files",
-      "version": "4.1.1",
-      "purl": "pkg:npm/%40nextcloud/files@4.1.1",
+      "version": "4.2.0",
+      "purl": "pkg:npm/%40nextcloud/files@4.2.0",
       "scope": "required",
       "licenses": [
         {
@@ -3118,10 +3140,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40nextcloud/vue@9.14.1",
+      "bom-ref": "pkg:npm/%40nextcloud/vue@9.15.0",
       "name": "@nextcloud/vue",
-      "version": "9.14.1",
-      "purl": "pkg:npm/%40nextcloud/vue@9.14.1",
+      "version": "9.15.0",
+      "purl": "pkg:npm/%40nextcloud/vue@9.15.0",
       "scope": "required",
       "licenses": [
         {
@@ -4220,10 +4242,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rolldown/pluginutils@1.0.1",
+      "bom-ref": "pkg:npm/%40rolldown/pluginutils@1.1.2",
       "name": "@rolldown/pluginutils",
-      "version": "1.0.1",
-      "purl": "pkg:npm/%40rolldown/pluginutils@1.0.1",
+      "version": "1.1.2",
+      "purl": "pkg:npm/%40rolldown/pluginutils@1.1.2",
       "scope": "optional",
       "licenses": [
         {
@@ -4481,10 +4503,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-darwin-arm64@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-darwin-arm64@2.3.6",
       "name": "@rspack/binding-darwin-arm64",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-darwin-arm64@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-darwin-arm64@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4510,10 +4532,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-darwin-x64@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-darwin-x64@2.3.6",
       "name": "@rspack/binding-darwin-x64",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-darwin-x64@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-darwin-x64@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4539,10 +4561,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-linux-arm64-gnu@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-linux-arm64-gnu@2.3.6",
       "name": "@rspack/binding-linux-arm64-gnu",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-linux-arm64-gnu@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-linux-arm64-gnu@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4568,10 +4590,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-linux-arm64-musl@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-linux-arm64-musl@2.3.6",
       "name": "@rspack/binding-linux-arm64-musl",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-linux-arm64-musl@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-linux-arm64-musl@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4597,10 +4619,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-linux-ppc64-gnu@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-linux-ppc64-gnu@2.3.6",
       "name": "@rspack/binding-linux-ppc64-gnu",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-linux-ppc64-gnu@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-linux-ppc64-gnu@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4626,10 +4648,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-linux-riscv64-gnu@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-linux-riscv64-gnu@2.3.6",
       "name": "@rspack/binding-linux-riscv64-gnu",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-linux-riscv64-gnu@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-linux-riscv64-gnu@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4655,10 +4677,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-linux-riscv64-musl@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-linux-riscv64-musl@2.3.6",
       "name": "@rspack/binding-linux-riscv64-musl",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-linux-riscv64-musl@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-linux-riscv64-musl@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4684,10 +4706,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-linux-s390x-gnu@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-linux-s390x-gnu@2.3.6",
       "name": "@rspack/binding-linux-s390x-gnu",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-linux-s390x-gnu@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-linux-s390x-gnu@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4713,10 +4735,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-linux-x64-gnu@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-linux-x64-gnu@2.3.6",
       "name": "@rspack/binding-linux-x64-gnu",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-linux-x64-gnu@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-linux-x64-gnu@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4742,10 +4764,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-linux-x64-musl@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-linux-x64-musl@2.3.6",
       "name": "@rspack/binding-linux-x64-musl",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-linux-x64-musl@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-linux-x64-musl@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4771,10 +4793,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-wasm32-wasi@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-wasm32-wasi@2.3.6",
       "name": "@rspack/binding-wasm32-wasi",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-wasm32-wasi@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-wasm32-wasi@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4800,10 +4822,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-win32-arm64-msvc@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-win32-arm64-msvc@2.3.6",
       "name": "@rspack/binding-win32-arm64-msvc",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-win32-arm64-msvc@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-win32-arm64-msvc@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4829,10 +4851,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-win32-ia32-msvc@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-win32-ia32-msvc@2.3.6",
       "name": "@rspack/binding-win32-ia32-msvc",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-win32-ia32-msvc@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-win32-ia32-msvc@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4858,10 +4880,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding-win32-x64-msvc@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding-win32-x64-msvc@2.3.6",
       "name": "@rspack/binding-win32-x64-msvc",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding-win32-x64-msvc@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding-win32-x64-msvc@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4887,10 +4909,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/binding@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/binding@2.3.6",
       "name": "@rspack/binding",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/binding@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/binding@2.3.6",
       "scope": "optional",
       "licenses": [
         {
@@ -4916,10 +4938,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/cli@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/cli@2.3.6",
       "name": "@rspack/cli",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/cli@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/cli@2.3.6",
       "scope": "required",
       "licenses": [
         {
@@ -4945,10 +4967,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/core@2.3.3",
+      "bom-ref": "pkg:npm/%40rspack/core@2.3.6",
       "name": "@rspack/core",
-      "version": "2.3.3",
-      "purl": "pkg:npm/%40rspack/core@2.3.3",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/core@2.3.6",
       "scope": "required",
       "licenses": [
         {
@@ -5003,10 +5025,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/dev-server@2.2.2",
+      "bom-ref": "pkg:npm/%40rspack/dev-server@2.2.3",
       "name": "@rspack/dev-server",
-      "version": "2.2.2",
-      "purl": "pkg:npm/%40rspack/dev-server@2.2.2",
+      "version": "2.2.3",
+      "purl": "pkg:npm/%40rspack/dev-server@2.2.3",
       "scope": "required",
       "licenses": [
         {
@@ -5380,10 +5402,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40sapphi-red/web-noise-suppressor@0.4.1",
+      "bom-ref": "pkg:npm/%40sapphi-red/web-noise-suppressor@0.4.2",
       "name": "@sapphi-red/web-noise-suppressor",
-      "version": "0.4.1",
-      "purl": "pkg:npm/%40sapphi-red/web-noise-suppressor@0.4.1",
+      "version": "0.4.2",
+      "purl": "pkg:npm/%40sapphi-red/web-noise-suppressor@0.4.2",
       "scope": "required",
       "licenses": [
         {
@@ -6360,10 +6382,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40types/web-bluetooth@0.0.21",
+      "bom-ref": "pkg:npm/%40types/web-bluetooth@0.0.22",
       "name": "@types/web-bluetooth",
-      "version": "0.0.21",
-      "purl": "pkg:npm/%40types/web-bluetooth@0.0.21",
+      "version": "0.0.22",
+      "purl": "pkg:npm/%40types/web-bluetooth@0.0.22",
       "scope": "optional",
       "licenses": [
         {
@@ -6962,10 +6984,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vitejs/plugin-vue@6.0.11",
+      "bom-ref": "pkg:npm/%40vitejs/plugin-vue@6.1.1",
       "name": "@vitejs/plugin-vue",
-      "version": "6.0.11",
-      "purl": "pkg:npm/%40vitejs/plugin-vue@6.0.11",
+      "version": "6.1.1",
+      "purl": "pkg:npm/%40vitejs/plugin-vue@6.1.1",
       "scope": "required",
       "licenses": [
         {
@@ -6991,10 +7013,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vitest/coverage-v8@5.1.0",
+      "bom-ref": "pkg:npm/%40vitest/coverage-v8@5.1.2",
       "name": "@vitest/coverage-v8",
-      "version": "5.1.0",
-      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.0",
+      "version": "5.1.2",
+      "purl": "pkg:npm/%40vitest/coverage-v8@5.1.2",
       "scope": "required",
       "licenses": [
         {
@@ -7020,10 +7042,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vitest/istanbul-lib-coverage@2.1.0",
+      "bom-ref": "pkg:npm/%40vitest/istanbul-lib-coverage@2.1.1",
       "name": "@vitest/istanbul-lib-coverage",
-      "version": "2.1.0",
-      "purl": "pkg:npm/%40vitest/istanbul-lib-coverage@2.1.0",
+      "version": "2.1.1",
+      "purl": "pkg:npm/%40vitest/istanbul-lib-coverage@2.1.1",
       "scope": "optional",
       "licenses": [
         {
@@ -7049,10 +7071,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vitest/istanbul-lib-report@2.1.0",
+      "bom-ref": "pkg:npm/%40vitest/istanbul-lib-report@2.1.1",
       "name": "@vitest/istanbul-lib-report",
-      "version": "2.1.0",
-      "purl": "pkg:npm/%40vitest/istanbul-lib-report@2.1.0",
+      "version": "2.1.1",
+      "purl": "pkg:npm/%40vitest/istanbul-lib-report@2.1.1",
       "scope": "optional",
       "licenses": [
         {
@@ -7078,10 +7100,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vitest/mocker@5.1.0",
+      "bom-ref": "pkg:npm/%40vitest/mocker@5.1.2",
       "name": "@vitest/mocker",
-      "version": "5.1.0",
-      "purl": "pkg:npm/%40vitest/mocker@5.1.0",
+      "version": "5.1.2",
+      "purl": "pkg:npm/%40vitest/mocker@5.1.2",
       "scope": "optional",
       "licenses": [
         {
@@ -7107,10 +7129,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vitest/spy@5.1.0",
+      "bom-ref": "pkg:npm/%40vitest/spy@5.1.2",
       "name": "@vitest/spy",
-      "version": "5.1.0",
-      "purl": "pkg:npm/%40vitest/spy@5.1.0",
+      "version": "5.1.2",
+      "purl": "pkg:npm/%40vitest/spy@5.1.2",
       "scope": "optional",
       "licenses": [
         {
@@ -7281,10 +7303,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vue/compiler-core@3.5.44",
+      "bom-ref": "pkg:npm/%40vue/compiler-core@3.5.47",
       "name": "@vue/compiler-core",
-      "version": "3.5.44",
-      "purl": "pkg:npm/%40vue/compiler-core@3.5.44",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/compiler-core@3.5.47",
       "scope": "optional",
       "licenses": [
         {
@@ -7310,10 +7332,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vue/compiler-dom@3.5.44",
+      "bom-ref": "pkg:npm/%40vue/compiler-dom@3.5.47",
       "name": "@vue/compiler-dom",
-      "version": "3.5.44",
-      "purl": "pkg:npm/%40vue/compiler-dom@3.5.44",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/compiler-dom@3.5.47",
       "scope": "optional",
       "licenses": [
         {
@@ -7339,10 +7361,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vue/compiler-sfc@3.5.44",
+      "bom-ref": "pkg:npm/%40vue/compiler-sfc@3.5.47",
       "name": "@vue/compiler-sfc",
-      "version": "3.5.44",
-      "purl": "pkg:npm/%40vue/compiler-sfc@3.5.44",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/compiler-sfc@3.5.47",
       "scope": "optional",
       "licenses": [
         {
@@ -7368,10 +7390,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vue/compiler-ssr@3.5.44",
+      "bom-ref": "pkg:npm/%40vue/compiler-ssr@3.5.47",
       "name": "@vue/compiler-ssr",
-      "version": "3.5.44",
-      "purl": "pkg:npm/%40vue/compiler-ssr@3.5.44",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/compiler-ssr@3.5.47",
       "scope": "optional",
       "licenses": [
         {
@@ -7542,10 +7564,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vue/reactivity@3.5.44",
+      "bom-ref": "pkg:npm/%40vue/reactivity@3.5.47",
       "name": "@vue/reactivity",
-      "version": "3.5.44",
-      "purl": "pkg:npm/%40vue/reactivity@3.5.44",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/reactivity@3.5.47",
       "scope": "optional",
       "licenses": [
         {
@@ -7571,10 +7593,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vue/runtime-core@3.5.44",
+      "bom-ref": "pkg:npm/%40vue/runtime-core@3.5.47",
       "name": "@vue/runtime-core",
-      "version": "3.5.44",
-      "purl": "pkg:npm/%40vue/runtime-core@3.5.44",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/runtime-core@3.5.47",
       "scope": "optional",
       "licenses": [
         {
@@ -7600,10 +7622,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vue/runtime-dom@3.5.44",
+      "bom-ref": "pkg:npm/%40vue/runtime-dom@3.5.47",
       "name": "@vue/runtime-dom",
-      "version": "3.5.44",
-      "purl": "pkg:npm/%40vue/runtime-dom@3.5.44",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/runtime-dom@3.5.47",
       "scope": "optional",
       "licenses": [
         {
@@ -7629,10 +7651,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vue/server-renderer@3.5.44",
+      "bom-ref": "pkg:npm/%40vue/server-renderer@3.5.47",
       "name": "@vue/server-renderer",
-      "version": "3.5.44",
-      "purl": "pkg:npm/%40vue/server-renderer@3.5.44",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/server-renderer@3.5.47",
       "scope": "optional",
       "licenses": [
         {
@@ -7658,10 +7680,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vue/shared@3.5.44",
+      "bom-ref": "pkg:npm/%40vue/shared@3.5.47",
       "name": "@vue/shared",
-      "version": "3.5.44",
-      "purl": "pkg:npm/%40vue/shared@3.5.44",
+      "version": "3.5.47",
+      "purl": "pkg:npm/%40vue/shared@3.5.47",
       "scope": "optional",
       "licenses": [
         {
@@ -7803,10 +7825,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vueuse/components@15.0.0",
+      "bom-ref": "pkg:npm/%40vueuse/components@15.1.0",
       "name": "@vueuse/components",
-      "version": "15.0.0",
-      "purl": "pkg:npm/%40vueuse/components@15.0.0",
+      "version": "15.1.0",
+      "purl": "pkg:npm/%40vueuse/components@15.1.0",
       "scope": "required",
       "licenses": [
         {
@@ -7855,16 +7877,45 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "package-lock.json,package.json"
+          "value": "package.json"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vueuse/metadata@15.0.0",
+      "bom-ref": "pkg:npm/%40vueuse/core@15.1.0",
+      "name": "@vueuse/core",
+      "version": "15.1.0",
+      "purl": "pkg:npm/%40vueuse/core@15.1.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40vueuse/metadata@15.1.0",
       "name": "@vueuse/metadata",
-      "version": "15.0.0",
-      "purl": "pkg:npm/%40vueuse/metadata@15.0.0",
+      "version": "15.1.0",
+      "purl": "pkg:npm/%40vueuse/metadata@15.1.0",
       "scope": "optional",
       "licenses": [
         {
@@ -7890,10 +7941,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vueuse/router@15.0.0",
+      "bom-ref": "pkg:npm/%40vueuse/router@15.1.0",
       "name": "@vueuse/router",
-      "version": "15.0.0",
-      "purl": "pkg:npm/%40vueuse/router@15.0.0",
+      "version": "15.1.0",
+      "purl": "pkg:npm/%40vueuse/router@15.1.0",
       "scope": "required",
       "licenses": [
         {
@@ -7919,10 +7970,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40vueuse/shared@15.0.0",
+      "bom-ref": "pkg:npm/%40vueuse/shared@15.1.0",
       "name": "@vueuse/shared",
-      "version": "15.0.0",
-      "purl": "pkg:npm/%40vueuse/shared@15.0.0",
+      "version": "15.1.0",
+      "purl": "pkg:npm/%40vueuse/shared@15.1.0",
       "scope": "optional",
       "licenses": [
         {
@@ -9240,10 +9291,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/ast-v8-to-istanbul@1.0.7",
+      "bom-ref": "pkg:npm/ast-v8-to-istanbul@1.0.8",
       "name": "ast-v8-to-istanbul",
-      "version": "1.0.7",
-      "purl": "pkg:npm/ast-v8-to-istanbul@1.0.7",
+      "version": "1.0.8",
+      "purl": "pkg:npm/ast-v8-to-istanbul@1.0.8",
       "scope": "optional",
       "licenses": [
         {
@@ -10927,6 +10978,35 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/chokidar@6.0.0",
+      "name": "chokidar",
+      "version": "6.0.0",
+      "purl": "pkg:npm/chokidar@6.0.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/chrome-trace-event@1.0.2",
       "name": "chrome-trace-event",
       "version": "1.0.2",
@@ -11370,10 +11450,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/confbox@0.3.1",
+      "bom-ref": "pkg:npm/confbox@0.3.2",
       "name": "confbox",
-      "version": "0.3.1",
-      "purl": "pkg:npm/confbox@0.3.1",
+      "version": "0.3.2",
+      "purl": "pkg:npm/confbox@0.3.2",
       "scope": "optional",
       "licenses": [
         {
@@ -11909,10 +11989,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/csstype@3.2.3",
+      "bom-ref": "pkg:npm/csstype@3.2.4",
       "name": "csstype",
-      "version": "3.2.3",
-      "purl": "pkg:npm/csstype@3.2.3",
+      "version": "3.2.4",
+      "purl": "pkg:npm/csstype@3.2.4",
       "scope": "optional",
       "licenses": [
         {
@@ -12042,6 +12122,35 @@
         {
           "name": "atruss:manifest_files",
           "value": "package-lock.json,package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/debounce@4.0.0",
+      "name": "debounce",
+      "version": "4.0.0",
+      "purl": "pkg:npm/debounce@4.0.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json"
         }
       ]
     },
@@ -14938,10 +15047,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/focus-trap@8.2.3",
+      "bom-ref": "pkg:npm/focus-trap@8.2.6",
       "name": "focus-trap",
-      "version": "8.2.3",
-      "purl": "pkg:npm/focus-trap@8.2.3",
+      "version": "8.2.6",
+      "purl": "pkg:npm/focus-trap@8.2.6",
       "scope": "optional",
       "licenses": [
         {
@@ -15548,10 +15657,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/globals@17.14.0",
+      "bom-ref": "pkg:npm/globals@17.15.0",
       "name": "globals",
-      "version": "17.14.0",
-      "purl": "pkg:npm/globals@17.14.0",
+      "version": "17.15.0",
+      "purl": "pkg:npm/globals@17.15.0",
       "scope": "required",
       "licenses": [
         {
@@ -17868,10 +17977,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/js-tokens@10.0.0",
+      "bom-ref": "pkg:npm/js-tokens@10.0.2",
       "name": "js-tokens",
-      "version": "10.0.0",
-      "purl": "pkg:npm/js-tokens@10.0.0",
+      "version": "10.0.2",
+      "purl": "pkg:npm/js-tokens@10.0.2",
       "scope": "optional",
       "licenses": [
         {
@@ -18711,10 +18820,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/libphonenumber-js@1.13.17",
+      "bom-ref": "pkg:npm/libphonenumber-js@1.13.18",
       "name": "libphonenumber-js",
-      "version": "1.13.17",
-      "purl": "pkg:npm/libphonenumber-js@1.13.17",
+      "version": "1.13.18",
+      "purl": "pkg:npm/libphonenumber-js@1.13.18",
       "scope": "required",
       "licenses": [
         {
@@ -19262,6 +19371,35 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/local-pkg@2.0.0",
+      "name": "local-pkg",
+      "version": "2.0.0",
+      "purl": "pkg:npm/local-pkg@2.0.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/locate-path@6.0.0",
       "name": "locate-path",
       "version": "6.0.0",
@@ -19498,35 +19636,6 @@
       "name": "magic-string",
       "version": "0.30.21",
       "purl": "pkg:npm/magic-string@0.30.21",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/magic-string@1.4.3",
-      "name": "magic-string",
-      "version": "1.4.3",
-      "purl": "pkg:npm/magic-string@1.4.3",
       "scope": "optional",
       "licenses": [
         {
@@ -21013,15 +21122,15 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/minimatch@11.0.3",
+      "bom-ref": "pkg:npm/minimatch@5.1.9",
       "name": "minimatch",
-      "version": "11.0.3",
-      "purl": "pkg:npm/minimatch@11.0.3",
+      "version": "5.1.9",
+      "purl": "pkg:npm/minimatch@5.1.9",
       "scope": "optional",
       "licenses": [
         {
           "license": {
-            "id": "BlueOak-1.0.0"
+            "id": "ISC"
           }
         }
       ],
@@ -21042,10 +21151,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/minimatch@5.1.9",
+      "bom-ref": "pkg:npm/minimatch@9.0.9",
       "name": "minimatch",
-      "version": "5.1.9",
-      "purl": "pkg:npm/minimatch@5.1.9",
+      "version": "9.0.9",
+      "purl": "pkg:npm/minimatch@9.0.9",
       "scope": "optional",
       "licenses": [
         {
@@ -21199,6 +21308,35 @@
       "name": "muggle-string",
       "version": "0.4.1",
       "purl": "pkg:npm/muggle-string@0.4.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/muggle-string@1.0.6",
+      "name": "muggle-string",
+      "version": "1.0.6",
+      "purl": "pkg:npm/muggle-string@1.0.6",
       "scope": "optional",
       "licenses": [
         {
@@ -22212,69 +22350,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/p-queue@9.3.3",
-      "name": "p-queue",
-      "version": "9.3.3",
-      "purl": "pkg:npm/p-queue@9.3.3",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/p-timeout@6.1.2",
       "name": "p-timeout",
       "version": "6.1.2",
       "purl": "pkg:npm/p-timeout@6.1.2",
       "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/p-timeout@7.0.2",
-      "name": "p-timeout",
-      "version": "7.0.2",
-      "purl": "pkg:npm/p-timeout@7.0.2",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -22689,6 +22769,35 @@
       "version": "3.1.1",
       "purl": "pkg:npm/path-key@3.1.1",
       "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/path-posix@1.0.0",
+      "name": "path-posix",
+      "version": "1.0.0",
+      "purl": "pkg:npm/path-posix@1.0.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -23439,10 +23548,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/postcss@8.5.30",
+      "bom-ref": "pkg:npm/postcss@8.5.34",
       "name": "postcss",
-      "version": "8.5.30",
-      "purl": "pkg:npm/postcss@8.5.30",
+      "version": "8.5.34",
+      "purl": "pkg:npm/postcss@8.5.34",
       "scope": "optional",
       "licenses": [
         {
@@ -23839,6 +23948,35 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/quansync@1.0.0",
+      "name": "quansync",
+      "version": "1.0.0",
+      "purl": "pkg:npm/quansync@1.0.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/querystring-es3@0.2.1",
       "name": "querystring-es3",
       "version": "0.2.1",
@@ -24152,10 +24290,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/readdirp@5.0.0",
+      "bom-ref": "pkg:npm/readdirp@5.1.1",
       "name": "readdirp",
-      "version": "5.0.0",
-      "purl": "pkg:npm/readdirp@5.0.0",
+      "version": "5.1.1",
+      "purl": "pkg:npm/readdirp@5.1.1",
       "scope": "optional",
       "licenses": [
         {
@@ -25634,10 +25772,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/source-map-js@1.2.2",
+      "bom-ref": "pkg:npm/source-map-js@1.3.0",
       "name": "source-map-js",
-      "version": "1.2.2",
-      "purl": "pkg:npm/source-map-js@1.2.2",
+      "version": "1.3.0",
+      "purl": "pkg:npm/source-map-js@1.3.0",
       "scope": "optional",
       "licenses": [
         {
@@ -26717,10 +26855,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/tabbable@6.5.1",
+      "bom-ref": "pkg:npm/tabbable@6.5.3",
       "name": "tabbable",
-      "version": "6.5.1",
-      "purl": "pkg:npm/tabbable@6.5.1",
+      "version": "6.5.3",
+      "purl": "pkg:npm/tabbable@6.5.3",
       "scope": "optional",
       "licenses": [
         {
@@ -26884,10 +27022,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/tinybench@6.2.2",
+      "bom-ref": "pkg:npm/tinybench@6.2.5",
       "name": "tinybench",
-      "version": "6.2.2",
-      "purl": "pkg:npm/tinybench@6.2.2",
+      "version": "6.2.5",
+      "purl": "pkg:npm/tinybench@6.2.5",
       "scope": "optional",
       "licenses": [
         {
@@ -28141,10 +28279,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/unplugin@3.4.0",
+      "bom-ref": "pkg:npm/unplugin@3.7.0",
       "name": "unplugin",
-      "version": "3.4.0",
-      "purl": "pkg:npm/unplugin@3.4.0",
+      "version": "3.7.0",
+      "purl": "pkg:npm/unplugin@3.7.0",
       "scope": "optional",
       "licenses": [
         {
@@ -28599,10 +28737,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/vitest@5.1.0",
+      "bom-ref": "pkg:npm/vitest@5.1.2",
       "name": "vitest",
-      "version": "5.1.0",
-      "purl": "pkg:npm/vitest@5.1.0",
+      "version": "5.1.2",
+      "purl": "pkg:npm/vitest@5.1.2",
       "scope": "required",
       "licenses": [
         {
@@ -28876,7 +29014,36 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "package-lock.json,package.json"
+          "value": "package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/vue-router@5.6.1",
+      "name": "vue-router",
+      "version": "5.6.1",
+      "purl": "pkg:npm/vue-router@5.6.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json"
         }
       ]
     },
@@ -28940,10 +29107,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/vue@3.5.44",
+      "bom-ref": "pkg:npm/vue@3.5.47",
       "name": "vue",
-      "version": "3.5.44",
-      "purl": "pkg:npm/vue@3.5.44",
+      "version": "3.5.47",
+      "purl": "pkg:npm/vue@3.5.47",
       "scope": "required",
       "licenses": [
         {
@@ -29130,36 +29297,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "package.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/webdav@5.12.0",
-      "name": "webdav",
-      "version": "5.12.0",
-      "purl": "pkg:npm/webdav@5.12.0",
-      "scope": "required",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
+          "value": "package-lock.json,package.json"
         }
       ]
     },
@@ -29987,7 +30125,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/nextcloud/spreed@d1d6b5cf55d20b404d165afa2196a12e8eed6c75",
+      "ref": "pkg:github/nextcloud/spreed@6f8503bd75dcc15ef178dbe4b6a0b8554361f89b",
       "dependsOn": [
         "pkg:composer/bamarni/composer-bin-plugin@1.9",
         "pkg:composer/coenjacobs/mozart@1.2.3",
@@ -30001,11 +30139,11 @@
         "pkg:npm/%40nextcloud/browser-storage@0.5.0",
         "pkg:npm/%40nextcloud/browserslist-config@3.1.2",
         "pkg:npm/%40nextcloud/capabilities@1.2.1",
-        "pkg:npm/%40nextcloud/cdav-library@2.8.2",
+        "pkg:npm/%40nextcloud/cdav-library@3.0.0",
         "pkg:npm/%40nextcloud/dialogs@8.0.0",
         "pkg:npm/%40nextcloud/eslint-config@9.0.1",
         "pkg:npm/%40nextcloud/event-bus@3.3.3",
-        "pkg:npm/%40nextcloud/files@4.1.1",
+        "pkg:npm/%40nextcloud/files@4.2.0",
         "pkg:npm/%40nextcloud/initial-state@3.0.0",
         "pkg:npm/%40nextcloud/l10n@3.4.0",
         "pkg:npm/%40nextcloud/l10n@3.4.1",
@@ -30016,23 +30154,24 @@
         "pkg:npm/%40nextcloud/stylelint-config@3.2.2",
         "pkg:npm/%40nextcloud/upload@2.0.0-rc.0",
         "pkg:npm/%40nextcloud/viewer@2.0.0-beta.21",
-        "pkg:npm/%40nextcloud/vue@9.14.1",
+        "pkg:npm/%40nextcloud/vue@9.15.0",
         "pkg:npm/%40rsdoctor/rspack-plugin@1.6.5",
-        "pkg:npm/%40rspack/cli@2.3.3",
-        "pkg:npm/%40rspack/core@2.3.3",
-        "pkg:npm/%40rspack/dev-server@2.2.2",
+        "pkg:npm/%40rspack/cli@2.3.6",
+        "pkg:npm/%40rspack/core@2.3.6",
+        "pkg:npm/%40rspack/dev-server@2.2.3",
         "pkg:npm/%40rspack/plugin-node-polyfill@0.5.8",
-        "pkg:npm/%40sapphi-red/web-noise-suppressor@0.4.1",
+        "pkg:npm/%40sapphi-red/web-noise-suppressor@0.4.2",
         "pkg:npm/%40total-typescript/ts-reset@0.6.1",
-        "pkg:npm/%40vitejs/plugin-vue@6.0.11",
-        "pkg:npm/%40vitest/coverage-v8@5.1.0",
+        "pkg:npm/%40vitejs/plugin-vue@6.1.1",
+        "pkg:npm/%40vitest/coverage-v8@5.1.2",
         "pkg:npm/%40vue-leaflet/vue-leaflet@0.10.1",
         "pkg:npm/%40vue/test-utils@2.5.1",
         "pkg:npm/%40vue/test-utils@2.6.0",
         "pkg:npm/%40vue/tsconfig@0.9.1",
-        "pkg:npm/%40vueuse/components@15.0.0",
+        "pkg:npm/%40vueuse/components@15.1.0",
         "pkg:npm/%40vueuse/core@15.0.0",
-        "pkg:npm/%40vueuse/router@15.0.0",
+        "pkg:npm/%40vueuse/core@15.1.0",
+        "pkg:npm/%40vueuse/router@15.1.0",
         "pkg:npm/base64-js@1.5.1",
         "pkg:npm/blurhash@2.0.5",
         "pkg:npm/cropperjs@1.7.0",
@@ -30045,12 +30184,12 @@
         "pkg:npm/escape-html@1.0.3",
         "pkg:npm/extendable-media-recorder-wav-encoder@7.0.140",
         "pkg:npm/extendable-media-recorder@9.2.40",
-        "pkg:npm/globals@17.14.0",
+        "pkg:npm/globals@17.15.0",
         "pkg:npm/hark@1.2.3",
         "pkg:npm/jsdom@31.0.1",
         "pkg:npm/leaflet-defaulticon-compatibility@0.1.2",
         "pkg:npm/leaflet@1.9.4",
-        "pkg:npm/libphonenumber-js@1.13.17",
+        "pkg:npm/libphonenumber-js@1.13.18",
         "pkg:npm/mitt@3.0.1",
         "pkg:npm/mockconsole@0.0.1",
         "pkg:npm/openapi-typescript@7.13.0",
@@ -30064,18 +30203,18 @@
         "pkg:npm/util@0.12.5",
         "pkg:npm/uuid@14.0.3",
         "pkg:npm/vitest@5.0.0",
-        "pkg:npm/vitest@5.1.0",
+        "pkg:npm/vitest@5.1.2",
         "pkg:npm/vue-cropperjs@5.0.0",
         "pkg:npm/vue-loader@17.4.2",
         "pkg:npm/vue-material-design-icons@5.4.0",
         "pkg:npm/vue-router@5.4.0",
+        "pkg:npm/vue-router@5.6.1",
         "pkg:npm/vue-tsc@3.3.13",
         "pkg:npm/vue@3.5.17",
-        "pkg:npm/vue@3.5.44",
+        "pkg:npm/vue@3.5.47",
         "pkg:npm/vuex@4.1.0",
         "pkg:npm/wasm-check@3.0.2",
         "pkg:npm/webdav@5.11.0",
-        "pkg:npm/webdav@5.12.0",
         "pkg:npm/webrtc-adapter@9.0.6",
         "pkg:npm/wildemitter@1.2.1"
       ]
@@ -30125,11 +30264,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:composer/nextcloud/rector@0.5.2",
+      "ref": "pkg:composer/nextcloud/psalm-plugin@1.0.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:composer/phpstan/phpdoc-parser@2.4",
+      "ref": "pkg:composer/nextcloud/rector@0.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:composer/phpstan/phpdoc-parser@2.6",
       "dependsOn": []
     },
     {
@@ -30141,11 +30284,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:composer/rector/rector@2.9.2",
+      "ref": "pkg:composer/rector/rector@2.9.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:composer/vimeo/psalm@7.13.2",
+      "ref": "pkg:composer/vimeo/psalm@7.28.0",
       "dependsOn": []
     },
     {
@@ -30157,7 +30300,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40babel/helper-string-parser@7.29.7",
+      "ref": "pkg:npm/%40babel/helper-string-parser@7.29.17",
       "dependsOn": []
     },
     {
@@ -30165,7 +30308,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40babel/helper-validator-identifier@7.29.7",
+      "ref": "pkg:npm/%40babel/helper-validator-identifier@7.29.17",
       "dependsOn": []
     },
     {
@@ -30173,7 +30316,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40babel/parser@7.29.9",
+      "ref": "pkg:npm/%40babel/parser@7.29.18",
       "dependsOn": []
     },
     {
@@ -30185,7 +30328,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40babel/types@7.29.8",
+      "ref": "pkg:npm/%40babel/types@7.29.18",
       "dependsOn": []
     },
     {
@@ -30441,7 +30584,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40nextcloud/cdav-library@2.8.2",
+      "ref": "pkg:npm/%40nextcloud/cdav-library@3.0.0",
       "dependsOn": []
     },
     {
@@ -30461,7 +30604,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40nextcloud/files@4.1.1",
+      "ref": "pkg:npm/%40nextcloud/files@4.2.0",
       "dependsOn": []
     },
     {
@@ -30533,7 +30676,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40nextcloud/vue@9.14.1",
+      "ref": "pkg:npm/%40nextcloud/vue@9.15.0",
       "dependsOn": []
     },
     {
@@ -30685,7 +30828,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rolldown/pluginutils@1.0.1",
+      "ref": "pkg:npm/%40rolldown/pluginutils@1.1.2",
       "dependsOn": []
     },
     {
@@ -30721,71 +30864,71 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-darwin-arm64@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-darwin-arm64@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-darwin-x64@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-darwin-x64@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-linux-arm64-gnu@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-linux-arm64-gnu@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-linux-arm64-musl@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-linux-arm64-musl@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-linux-ppc64-gnu@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-linux-ppc64-gnu@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-linux-riscv64-gnu@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-linux-riscv64-gnu@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-linux-riscv64-musl@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-linux-riscv64-musl@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-linux-s390x-gnu@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-linux-s390x-gnu@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-linux-x64-gnu@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-linux-x64-gnu@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-linux-x64-musl@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-linux-x64-musl@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-wasm32-wasi@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-wasm32-wasi@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-win32-arm64-msvc@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-win32-arm64-msvc@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-win32-ia32-msvc@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-win32-ia32-msvc@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding-win32-x64-msvc@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding-win32-x64-msvc@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/binding@2.3.3",
+      "ref": "pkg:npm/%40rspack/binding@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/cli@2.3.3",
+      "ref": "pkg:npm/%40rspack/cli@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/core@2.3.3",
+      "ref": "pkg:npm/%40rspack/core@2.3.6",
       "dependsOn": []
     },
     {
@@ -30793,7 +30936,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/dev-server@2.2.2",
+      "ref": "pkg:npm/%40rspack/dev-server@2.2.3",
       "dependsOn": []
     },
     {
@@ -30845,7 +30988,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40sapphi-red/web-noise-suppressor@0.4.1",
+      "ref": "pkg:npm/%40sapphi-red/web-noise-suppressor@0.4.2",
       "dependsOn": []
     },
     {
@@ -30985,7 +31128,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40types/web-bluetooth@0.0.21",
+      "ref": "pkg:npm/%40types/web-bluetooth@0.0.22",
       "dependsOn": []
     },
     {
@@ -31069,27 +31212,27 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vitejs/plugin-vue@6.0.11",
+      "ref": "pkg:npm/%40vitejs/plugin-vue@6.1.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vitest/coverage-v8@5.1.0",
+      "ref": "pkg:npm/%40vitest/coverage-v8@5.1.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vitest/istanbul-lib-coverage@2.1.0",
+      "ref": "pkg:npm/%40vitest/istanbul-lib-coverage@2.1.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vitest/istanbul-lib-report@2.1.0",
+      "ref": "pkg:npm/%40vitest/istanbul-lib-report@2.1.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vitest/mocker@5.1.0",
+      "ref": "pkg:npm/%40vitest/mocker@5.1.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vitest/spy@5.1.0",
+      "ref": "pkg:npm/%40vitest/spy@5.1.2",
       "dependsOn": []
     },
     {
@@ -31113,19 +31256,19 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vue/compiler-core@3.5.44",
+      "ref": "pkg:npm/%40vue/compiler-core@3.5.47",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vue/compiler-dom@3.5.44",
+      "ref": "pkg:npm/%40vue/compiler-dom@3.5.47",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vue/compiler-sfc@3.5.44",
+      "ref": "pkg:npm/%40vue/compiler-sfc@3.5.47",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vue/compiler-ssr@3.5.44",
+      "ref": "pkg:npm/%40vue/compiler-ssr@3.5.47",
       "dependsOn": []
     },
     {
@@ -31149,23 +31292,23 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vue/reactivity@3.5.44",
+      "ref": "pkg:npm/%40vue/reactivity@3.5.47",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vue/runtime-core@3.5.44",
+      "ref": "pkg:npm/%40vue/runtime-core@3.5.47",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vue/runtime-dom@3.5.44",
+      "ref": "pkg:npm/%40vue/runtime-dom@3.5.47",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vue/server-renderer@3.5.44",
+      "ref": "pkg:npm/%40vue/server-renderer@3.5.47",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vue/shared@3.5.44",
+      "ref": "pkg:npm/%40vue/shared@3.5.47",
       "dependsOn": []
     },
     {
@@ -31185,7 +31328,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vueuse/components@15.0.0",
+      "ref": "pkg:npm/%40vueuse/components@15.1.0",
       "dependsOn": []
     },
     {
@@ -31193,15 +31336,19 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vueuse/metadata@15.0.0",
+      "ref": "pkg:npm/%40vueuse/core@15.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vueuse/router@15.0.0",
+      "ref": "pkg:npm/%40vueuse/metadata@15.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40vueuse/shared@15.0.0",
+      "ref": "pkg:npm/%40vueuse/router@15.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40vueuse/shared@15.1.0",
       "dependsOn": []
     },
     {
@@ -31389,7 +31536,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/ast-v8-to-istanbul@1.0.7",
+      "ref": "pkg:npm/ast-v8-to-istanbul@1.0.8",
       "dependsOn": []
     },
     {
@@ -31641,6 +31788,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/chokidar@6.0.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/chrome-trace-event@1.0.2",
       "dependsOn": []
     },
@@ -31705,7 +31856,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/confbox@0.3.1",
+      "ref": "pkg:npm/confbox@0.3.2",
       "dependsOn": []
     },
     {
@@ -31789,7 +31940,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/csstype@3.2.3",
+      "ref": "pkg:npm/csstype@3.2.4",
       "dependsOn": []
     },
     {
@@ -31806,6 +31957,10 @@
     },
     {
       "ref": "pkg:npm/debounce@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/debounce@4.0.0",
       "dependsOn": []
     },
     {
@@ -32229,7 +32384,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/focus-trap@8.2.3",
+      "ref": "pkg:npm/focus-trap@8.2.6",
       "dependsOn": []
     },
     {
@@ -32317,7 +32472,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/globals@17.14.0",
+      "ref": "pkg:npm/globals@17.15.0",
       "dependsOn": []
     },
     {
@@ -32665,7 +32820,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/js-tokens@10.0.0",
+      "ref": "pkg:npm/js-tokens@10.0.2",
       "dependsOn": []
     },
     {
@@ -32789,7 +32944,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/libphonenumber-js@1.13.17",
+      "ref": "pkg:npm/libphonenumber-js@1.13.18",
       "dependsOn": []
     },
     {
@@ -32865,6 +33020,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/local-pkg@2.0.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/locate-path@6.0.0",
       "dependsOn": []
     },
@@ -32898,10 +33057,6 @@
     },
     {
       "ref": "pkg:npm/magic-string@0.30.21",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/magic-string@1.4.3",
       "dependsOn": []
     },
     {
@@ -33121,11 +33276,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/minimatch@11.0.3",
+      "ref": "pkg:npm/minimatch@5.1.9",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/minimatch@5.1.9",
+      "ref": "pkg:npm/minimatch@9.0.9",
       "dependsOn": []
     },
     {
@@ -33150,6 +33305,10 @@
     },
     {
       "ref": "pkg:npm/muggle-string@0.4.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/muggle-string@1.0.6",
       "dependsOn": []
     },
     {
@@ -33297,15 +33456,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/p-queue@9.3.3",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/p-timeout@6.1.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/p-timeout@7.0.2",
       "dependsOn": []
     },
     {
@@ -33366,6 +33517,10 @@
     },
     {
       "ref": "pkg:npm/path-key@3.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/path-posix@1.0.0",
       "dependsOn": []
     },
     {
@@ -33473,7 +33628,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/postcss@8.5.30",
+      "ref": "pkg:npm/postcss@8.5.34",
       "dependsOn": []
     },
     {
@@ -33533,6 +33688,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/quansync@1.0.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/querystring-es3@0.2.1",
       "dependsOn": []
     },
@@ -33581,7 +33740,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/readdirp@5.0.0",
+      "ref": "pkg:npm/readdirp@5.1.1",
       "dependsOn": []
     },
     {
@@ -33797,7 +33956,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/source-map-js@1.2.2",
+      "ref": "pkg:npm/source-map-js@1.3.0",
       "dependsOn": []
     },
     {
@@ -33957,7 +34116,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/tabbable@6.5.1",
+      "ref": "pkg:npm/tabbable@6.5.3",
       "dependsOn": []
     },
     {
@@ -33981,7 +34140,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/tinybench@6.2.2",
+      "ref": "pkg:npm/tinybench@6.2.5",
       "dependsOn": []
     },
     {
@@ -34165,7 +34324,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/unplugin@3.4.0",
+      "ref": "pkg:npm/unplugin@3.7.0",
       "dependsOn": []
     },
     {
@@ -34233,7 +34392,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/vitest@5.1.0",
+      "ref": "pkg:npm/vitest@5.1.2",
       "dependsOn": []
     },
     {
@@ -34273,6 +34432,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/vue-router@5.6.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/vue-tsc@3.3.13",
       "dependsOn": []
     },
@@ -34281,7 +34444,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/vue@3.5.44",
+      "ref": "pkg:npm/vue@3.5.47",
       "dependsOn": []
     },
     {
@@ -34306,10 +34469,6 @@
     },
     {
       "ref": "pkg:npm/webdav@5.11.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/webdav@5.12.0",
       "dependsOn": []
     },
     {
@@ -34579,43 +34738,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:npm/minimatch@11.0.3",
+          "ref": "pkg:npm/minimatch@9.0.9",
           "versions": [
             {
-              "version": "11.0.3",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-cf2h-pxjq-68xw",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-cf2h-pxjq-68xw"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/minimatch@11.0.3",
-          "versions": [
-            {
-              "version": "11.0.3",
+              "version": "9.0.9",
               "status": "affected"
             }
           ]
@@ -34666,10 +34792,10 @@
       ]
     },
     {
-      "id": "GHSA-hqmv-qgp3-jx75",
+      "id": "GHSA-g3hv-75wg-m249",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-hqmv-qgp3-jx75"
+        "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249"
       },
       "ratings": [
         {
@@ -34678,10 +34804,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:npm/minimatch@11.0.3",
+          "ref": "pkg:npm/minimatch@9.0.9",
           "versions": [
             {
-              "version": "11.0.3",
+              "version": "9.0.9",
               "status": "affected"
             }
           ]

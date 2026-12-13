@@ -1,18 +1,18 @@
 {
   "repository": "supabase/realtime",
-  "sha": "d9a1eccd22b720fd008bb969f46fa353942ca55a",
+  "sha": "d954475addf0c33d423e4624bdfb0e26c9f0ca9f",
   "ecosystem": "Elixir",
   "metrics": {
-    "files_analyzed": 741,
-    "loc": 157624,
-    "sloc": 120923,
+    "files_analyzed": 747,
+    "loc": 160335,
+    "sloc": 123039,
     "component_count": 253,
     "avg_cyclomatic_complexity": 3.89,
     "max_cyclomatic_complexity": 30,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.5,
     "max_cognitive_complexity": 38,
-    "duplication_pct": 1.91,
+    "duplication_pct": 1.88,
     "dead_code_count": 12,
     "dead_code_symbols": [
       {
@@ -730,7 +730,7 @@
         "confidence": 1.0
       }
     ],
-    "test_file_count": 453,
+    "test_file_count": 455,
     "framework": "Phoenix",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -1507,7 +1507,7 @@
       ],
       "jobs": {
         "tests": {
-          "name": "Tests & Lint",
+          "name": "Forum Tests & Lint",
           "runs-on": "blacksmith-4vcpu-ubuntu-2404",
           "permissions": {
             "contents": "read"
@@ -1521,7 +1521,7 @@
               "id": "beam",
               "uses": "erlef/setup-beam@v1.24.0",
               "with": {
-                "otp-version": "28.5.0.9",
+                "otp-version": "28.5.0.10",
                 "elixir-version": "1.19.7"
               }
             },
@@ -1563,7 +1563,7 @@
       "job_nodes": [
         {
           "id": "tests",
-          "name": "Tests & Lint",
+          "name": "Forum Tests & Lint",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
           "steps_count": 8,
           "needs": [],
@@ -1588,8 +1588,8 @@
           "message": "Job 'tests' step 2 uses unpinned action 'erlef/setup-beam@v1.24.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/forum_tests.yml",
-          "start_line": 34,
-          "end_line": 34,
+          "start_line": 31,
+          "end_line": 31,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -1599,8 +1599,8 @@
           "message": "Job 'tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/forum_tests.yml",
-          "start_line": 24,
-          "end_line": 58,
+          "start_line": 21,
+          "end_line": 55,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1767,7 +1767,7 @@
               "id": "beam",
               "uses": "erlef/setup-beam@v1.24.0",
               "with": {
-                "otp-version": "28.5.0.9",
+                "otp-version": "28.5.0.10",
                 "elixir-version": "1.19.7"
               }
             },
@@ -2920,7 +2920,7 @@
       ],
       "jobs": {
         "tests": {
-          "name": "Tests & Lint",
+          "name": "Policy Eval Tests & Lint",
           "runs-on": "blacksmith-4vcpu-ubuntu-2404",
           "permissions": {
             "contents": "read"
@@ -2934,7 +2934,7 @@
               "id": "beam",
               "uses": "erlef/setup-beam@v1.24.0",
               "with": {
-                "otp-version": "28.5.0.9",
+                "otp-version": "28.5.0.10",
                 "elixir-version": "1.19.7"
               }
             },
@@ -2988,7 +2988,7 @@
           ]
         },
         "postgres": {
-          "name": "Tests against Postgres ${{ matrix.postgres }}",
+          "name": "Policy Eval Tests against Postgres ${{ matrix.postgres }}",
           "runs-on": "blacksmith-4vcpu-ubuntu-2404",
           "permissions": {
             "contents": "read"
@@ -3020,7 +3020,7 @@
               "id": "beam",
               "uses": "erlef/setup-beam@v1.24.0",
               "with": {
-                "otp-version": "28.5.0.9",
+                "otp-version": "28.5.0.10",
                 "elixir-version": "1.19.7"
               }
             },
@@ -3047,7 +3047,7 @@
       "job_nodes": [
         {
           "id": "tests",
-          "name": "Tests & Lint",
+          "name": "Policy Eval Tests & Lint",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
           "steps_count": 11,
           "needs": [],
@@ -3055,7 +3055,7 @@
         },
         {
           "id": "postgres",
-          "name": "Tests against Postgres ${{ matrix.postgres }}",
+          "name": "Policy Eval Tests against Postgres ${{ matrix.postgres }}",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
           "steps_count": 6,
           "needs": [],
@@ -3082,8 +3082,8 @@
           "message": "Job 'tests' step 2 uses unpinned action 'erlef/setup-beam@v1.24.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/policy_eval_tests.yml",
-          "start_line": 34,
-          "end_line": 34,
+          "start_line": 31,
+          "end_line": 31,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -3093,8 +3093,8 @@
           "message": "Job 'postgres' step 3 uses unpinned action 'erlef/setup-beam@v1.24.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/policy_eval_tests.yml",
-          "start_line": 94,
-          "end_line": 94,
+          "start_line": 91,
+          "end_line": 91,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -3104,8 +3104,8 @@
           "message": "Job 'tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/policy_eval_tests.yml",
-          "start_line": 24,
-          "end_line": 70,
+          "start_line": 21,
+          "end_line": 67,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3115,8 +3115,8 @@
           "message": "Job 'postgres' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/policy_eval_tests.yml",
-          "start_line": 74,
-          "end_line": 111,
+          "start_line": 71,
+          "end_line": 108,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3795,7 +3795,7 @@
       ],
       "jobs": {
         "tests": {
-          "name": "Tests & Lint",
+          "name": "Rollcall Tests & Lint",
           "runs-on": "blacksmith-4vcpu-ubuntu-2404",
           "permissions": {
             "contents": "read"
@@ -3809,7 +3809,7 @@
               "id": "beam",
               "uses": "erlef/setup-beam@v1.24.0",
               "with": {
-                "otp-version": "28.5.0.9",
+                "otp-version": "28.5.0.10",
                 "elixir-version": "1.19.7"
               }
             },
@@ -3870,7 +3870,7 @@
       "job_nodes": [
         {
           "id": "tests",
-          "name": "Tests & Lint",
+          "name": "Rollcall Tests & Lint",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
           "steps_count": 12,
           "needs": [],
@@ -3895,8 +3895,8 @@
           "message": "Job 'tests' step 2 uses unpinned action 'erlef/setup-beam@v1.24.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rollcall_tests.yml",
-          "start_line": 34,
-          "end_line": 34,
+          "start_line": 31,
+          "end_line": 31,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -3906,8 +3906,8 @@
           "message": "Job 'tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/rollcall_tests.yml",
-          "start_line": 24,
-          "end_line": 72,
+          "start_line": 21,
+          "end_line": 69,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -3950,7 +3950,7 @@
               "id": "beam",
               "uses": "erlef/setup-beam@v1.24.0",
               "with": {
-                "otp-version": "28.5.0.9",
+                "otp-version": "28.5.0.10",
                 "elixir-version": "1.19.7"
               }
             },
@@ -4313,7 +4313,7 @@
               "id": "beam",
               "uses": "erlef/setup-beam@v1.24.0",
               "with": {
-                "otp-version": "28.5.0.9",
+                "otp-version": "28.5.0.10",
                 "elixir-version": "1.19.7"
               }
             },
@@ -4492,7 +4492,7 @@
               "id": "beam",
               "uses": "erlef/setup-beam@v1.24.0",
               "with": {
-                "otp-version": "28.5.0.9",
+                "otp-version": "28.5.0.10",
                 "elixir-version": "1.19.7"
               }
             },
@@ -5140,7 +5140,7 @@
               "id": "beam",
               "uses": "erlef/setup-beam@v1.24.0",
               "with": {
-                "otp-version": "28.5.0.9",
+                "otp-version": "28.5.0.10",
                 "elixir-version": "1.19.7"
               }
             },
@@ -5321,6 +5321,12 @@
       "line": 1
     },
     {
+      "name": "apply_rls",
+      "type": "module",
+      "file": "dev/bench/apply_rls.exs",
+      "line": 1
+    },
+    {
       "name": "gen_counter",
       "type": "module",
       "file": "dev/bench/gen_counter.exs",
@@ -5330,6 +5336,12 @@
       "name": "list_changes",
       "type": "module",
       "file": "dev/bench/list_changes.exs",
+      "line": 1
+    },
+    {
+      "name": "list_changes_add_tables",
+      "type": "module",
+      "file": "dev/bench/list_changes_add_tables.exs",
       "line": 1
     },
     {
@@ -5954,12 +5966,6 @@
       "name": "tenant_prom_ex",
       "type": "module",
       "file": "lib/realtime/monitoring/tenant_prom_ex.ex",
-      "line": 1
-    },
-    {
-      "name": "partitioned",
-      "type": "module",
-      "file": "lib/realtime/monitoring/peep/partitioned.ex",
       "line": 1
     },
     {
@@ -6755,12 +6761,6 @@
       "line": 1
     },
     {
-      "name": "20260514120000_add_binary_payload_to_messages",
-      "type": "module",
-      "file": "lib/realtime/tenants/repo/migrations/20260514120000_add_binary_payload_to_messages.ex",
-      "line": 1
-    },
-    {
       "name": "assets",
       "type": "MODULE",
       "file": "assets/package.json",
@@ -6782,24 +6782,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 43.15,
+    "overall_score": 43.16,
     "overall_grade": "F",
-    "technical_debt_score": 56.85,
-    "remediation_hours": 213.59,
+    "technical_debt_score": 56.84,
+    "remediation_hours": 220.59,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 51.08,
+        "score": 51.12,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.89, max_cc=30, duplication=1.91%, dead_code=12"
+        "details": "avg_cc=3.89, max_cc=30, duplication=1.88%, dead_code=12"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=40, secrets=10, pipeline_security_findings=64"
+        "details": "vulnerabilities=47, secrets=10, pipeline_security_findings=64"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -6817,10 +6817,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 96.56,
+        "score": 96.59,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=131, outdated=0, vulnerable=9, has_lockfile=True"
+        "details": "dependencies=132, outdated=0, vulnerable=9, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -7514,7 +7514,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/no_warn",
       "manifest_file": "mix.exs",
-      "line": 56,
+      "line": 58,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7527,7 +7527,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/phoenix_ecto@4.7.0",
       "manifest_file": "mix.exs",
-      "line": 82,
+      "line": 84,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7540,7 +7540,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/ecto_sql@3.11",
       "manifest_file": "mix.exs",
-      "line": 83,
+      "line": 85,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7553,7 +7553,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/ecto_psql_extras@0.8",
       "manifest_file": "mix.exs",
-      "line": 84,
+      "line": 86,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7566,7 +7566,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/postgrex@0.22",
       "manifest_file": "mix.exs",
-      "line": 85,
+      "line": 87,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7584,7 +7584,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/db_connection@2.10",
       "manifest_file": "mix.exs",
-      "line": 86,
+      "line": 88,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7599,7 +7599,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/phoenix_html@3.2",
       "manifest_file": "mix.exs",
-      "line": 87,
+      "line": 89,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7614,13 +7614,14 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/phoenix_live_view@1.0",
       "manifest_file": "mix.exs",
-      "line": 88,
+      "line": 90,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
         "EEF-CVE-2026-126334",
+        "EEF-CVE-2026-144442",
         "EEF-CVE-2026-64941"
       ]
     },
@@ -7630,7 +7631,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/phoenix_live_reload@1.2",
       "manifest_file": "mix.exs",
-      "line": 89,
+      "line": 91,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7643,7 +7644,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/phoenix_live_dashboard@0.7",
       "manifest_file": "mix.exs",
-      "line": 90,
+      "line": 92,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7656,7 +7657,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/phoenix_view@2.0",
       "manifest_file": "mix.exs",
-      "line": 91,
+      "line": 93,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7669,7 +7670,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/esbuild@0.4",
       "manifest_file": "mix.exs",
-      "line": 92,
+      "line": 94,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7682,7 +7683,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/tailwind@0.1",
       "manifest_file": "mix.exs",
-      "line": 93,
+      "line": 95,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7695,7 +7696,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/telemetry_metrics@1.0",
       "manifest_file": "mix.exs",
-      "line": 96,
+      "line": 98,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7708,7 +7709,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/telemetry_poller@1.0",
       "manifest_file": "mix.exs",
-      "line": 97,
+      "line": 99,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7721,7 +7722,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/gettext@1.0",
       "manifest_file": "mix.exs",
-      "line": 98,
+      "line": 100,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7734,7 +7735,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/jason@1.3",
       "manifest_file": "mix.exs",
-      "line": 99,
+      "line": 101,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7747,7 +7748,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/gen_stage@1.3",
       "manifest_file": "mix.exs",
-      "line": 100,
+      "line": 102,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7760,7 +7761,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/plug_cowboy@2.8",
       "manifest_file": "mix.exs",
-      "line": 101,
+      "line": 103,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7776,7 +7777,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/libcluster@3.3",
       "manifest_file": "mix.exs",
-      "line": 102,
+      "line": 104,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7789,7 +7790,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/libcluster_postgres@0.2",
       "manifest_file": "mix.exs",
-      "line": 103,
+      "line": 105,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7802,7 +7803,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/uuid@1.1",
       "manifest_file": "mix.exs",
-      "line": 104,
+      "line": 106,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7815,7 +7816,7 @@
       "ecosystem": "hex",
       "purl": "pkg:hex/prom_ex@1.10",
       "manifest_file": "mix.exs",
-      "line": 105,
+      "line": 107,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -7824,9 +7825,9 @@
     },
     {
       "name": "peep",
-      "version": "4.3.1",
+      "version": "6.0",
       "ecosystem": "hex",
-      "purl": "pkg:hex/peep@4.3.1",
+      "purl": "pkg:hex/peep@6.0",
       "manifest_file": "mix.exs",
       "line": 108,
       "is_direct": true,
@@ -7899,6 +7900,11 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "EEF-CVE-2026-134902",
+        "EEF-CVE-2026-140329",
+        "EEF-CVE-2026-143856",
+        "EEF-CVE-2026-144881",
+        "EEF-CVE-2026-144982",
         "EEF-CVE-2026-48861",
         "EEF-CVE-2026-48862",
         "EEF-CVE-2026-49753",
@@ -8283,6 +8289,7 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
+        "EEF-CVE-2026-121807",
         "EEF-CVE-2026-128361",
         "EEF-CVE-2026-129344",
         "EEF-CVE-2026-32689",
@@ -8435,6 +8442,19 @@
       "purl": "pkg:hex/stream_data@1.1",
       "manifest_file": "rollcall/mix.exs",
       "line": 42,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "mox",
+      "version": "1.2",
+      "ecosystem": "hex",
+      "purl": "pkg:hex/mox@1.2",
+      "manifest_file": "rollcall/mix.exs",
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -8597,7 +8617,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 87
     },
     {
       "id": "EEF-CVE-2026-58225",
@@ -8610,7 +8630,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 87
     },
     {
       "id": "EEF-CVE-2026-66838",
@@ -8623,7 +8643,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 87
     },
     {
       "id": "GHSA-r73h-97w8-m54h",
@@ -8636,7 +8656,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 85
+      "line": 87
     },
     {
       "id": "EEF-CVE-2026-133555",
@@ -8649,7 +8669,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 86
+      "line": 88
     },
     {
       "id": "EEF-CVE-2026-117645",
@@ -8662,7 +8682,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 87
+      "line": 89
     },
     {
       "id": "EEF-CVE-2026-126334",
@@ -8675,7 +8695,20 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 88
+      "line": 90
+    },
+    {
+      "id": "EEF-CVE-2026-144442",
+      "package": "phoenix_live_view",
+      "purl": "pkg:hex/phoenix_live_view@1.0",
+      "installed_version": "1.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 90
     },
     {
       "id": "EEF-CVE-2026-64941",
@@ -8688,7 +8721,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 88
+      "line": 90
     },
     {
       "id": "EEF-CVE-2026-32688",
@@ -8701,7 +8734,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 101
+      "line": 103
     },
     {
       "id": "GHSA-q8x4-x7mp-5vg2",
@@ -8714,7 +8747,72 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
-      "line": 101
+      "line": 103
+    },
+    {
+      "id": "EEF-CVE-2026-134902",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.4",
+      "installed_version": "1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 113
+    },
+    {
+      "id": "EEF-CVE-2026-140329",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.4",
+      "installed_version": "1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 113
+    },
+    {
+      "id": "EEF-CVE-2026-143856",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.4",
+      "installed_version": "1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 113
+    },
+    {
+      "id": "EEF-CVE-2026-144881",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.4",
+      "installed_version": "1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 113
+    },
+    {
+      "id": "EEF-CVE-2026-144982",
+      "package": "mint",
+      "purl": "pkg:hex/mint@1.4",
+      "installed_version": "1.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 113
     },
     {
       "id": "EEF-CVE-2026-48861",
@@ -8949,6 +9047,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "mix.exs",
       "line": 135
+    },
+    {
+      "id": "EEF-CVE-2026-121807",
+      "package": "phoenix",
+      "purl": "pkg:hex/phoenix@1.8",
+      "installed_version": "1.8",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "mix.exs",
+      "line": 154
     },
     {
       "id": "EEF-CVE-2026-128361",
@@ -9256,42 +9367,42 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
+      "source": "0db2f10d-88ac-4f50-b6aa-c13267ed0295",
       "source_type": "code_module",
       "target": "packaging.yml#docker_arm_build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
+      "source": "0db2f10d-88ac-4f50-b6aa-c13267ed0295",
       "source_type": "code_module",
       "target": "packaging.yml#docker_x86_build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
+      "source": "0db2f10d-88ac-4f50-b6aa-c13267ed0295",
       "source_type": "code_module",
       "target": "manual_prod_build.yml#docker_arm_release",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
+      "source": "0db2f10d-88ac-4f50-b6aa-c13267ed0295",
       "source_type": "code_module",
       "target": "prod_build.yml#docker_arm_release",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
+      "source": "0db2f10d-88ac-4f50-b6aa-c13267ed0295",
       "source_type": "code_module",
       "target": "prod_build.yml#docker_x86_release",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "6cc48648-b0fa-4a9c-88aa-b7d3a7ab6d34",
+      "source": "0db2f10d-88ac-4f50-b6aa-c13267ed0295",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

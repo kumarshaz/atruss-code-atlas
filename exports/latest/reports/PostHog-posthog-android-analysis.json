@@ -1,19 +1,19 @@
 {
   "repository": "PostHog/posthog-android",
-  "sha": "1e5456b1e3bbd255fa3695a563b4582a743247bd",
+  "sha": "63499fb9aedcfc8d0f30195bae4020904e1bbfcf",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 515,
-    "loc": 140483,
-    "sloc": 110315,
+    "files_analyzed": 535,
+    "loc": 150723,
+    "sloc": 118398,
     "component_count": 3,
-    "avg_cyclomatic_complexity": 23.95,
-    "max_cyclomatic_complexity": 1096,
+    "avg_cyclomatic_complexity": 19.67,
+    "max_cyclomatic_complexity": 1124,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 14.28,
-    "max_cognitive_complexity": 1004,
-    "duplication_pct": 82.38,
-    "dead_code_count": 2,
+    "avg_cognitive_complexity": 11.97,
+    "max_cognitive_complexity": 1090,
+    "duplication_pct": 82.06,
+    "dead_code_count": 6,
     "dead_code_symbols": [
       {
         "name": "LogLine",
@@ -24,20 +24,40 @@
         "name": "LogcatParser",
         "file": "posthog-android/src/main/java/com/posthog/android/replay/internal/LogcatParser.java",
         "line": 12
+      },
+      {
+        "name": "BuildFiles",
+        "file": "posthog-maven-plugin/src/main/java/com/posthog/maven/BuildFiles.java",
+        "line": 13
+      },
+      {
+        "name": "CiEnvironment",
+        "file": "posthog-maven-plugin/src/main/java/com/posthog/maven/CiEnvironment.java",
+        "line": 6
+      },
+      {
+        "name": "Hog",
+        "file": "posthog-maven-plugin/src/main/java/com/posthog/maven/Hog.java",
+        "line": 18
+      },
+      {
+        "name": "Utf8Sources",
+        "file": "posthog-maven-plugin/src/main/java/com/posthog/maven/Utf8Sources.java",
+        "line": 23
       }
     ],
     "file_complexities": [
       {
         "file": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
-        "loc": 4021,
-        "cyclomatic": 957,
-        "cognitive": 1004
+        "loc": 4384,
+        "cyclomatic": 1050,
+        "cognitive": 1090
       },
       {
         "file": "posthog/src/main/java/com/posthog/PostHog.kt",
-        "loc": 3885,
-        "cyclomatic": 1096,
-        "cognitive": 776
+        "loc": 3969,
+        "cyclomatic": 1124,
+        "cognitive": 791
       },
       {
         "file": "posthog-server/src/main/java/com/posthog/server/internal/FlagEvaluator.kt",
@@ -47,15 +67,15 @@
       },
       {
         "file": "posthog/src/main/java/com/posthog/internal/PostHogRemoteConfig.kt",
-        "loc": 2082,
-        "cyclomatic": 500,
-        "cognitive": 300
+        "loc": 2148,
+        "cyclomatic": 512,
+        "cognitive": 314
       },
       {
         "file": "posthog-android/src/test/java/com/posthog/android/replay/PostHogReplayIntegrationTest.kt",
-        "loc": 8999,
-        "cyclomatic": 338,
-        "cognitive": 294
+        "loc": 9854,
+        "cyclomatic": 373,
+        "cognitive": 307
       },
       {
         "file": "posthog-server/src/main/java/com/posthog/server/internal/PostHogFeatureFlags.kt",
@@ -64,16 +84,28 @@
         "cognitive": 283
       },
       {
+        "file": "posthog-android/src/main/java/com/posthog/android/surveys/PostHogSurveysIntegration.kt",
+        "loc": 1305,
+        "cyclomatic": 258,
+        "cognitive": 188
+      },
+      {
         "file": "posthog/src/main/java/com/posthog/internal/PostHogPushSubscriptionManager.kt",
         "loc": 917,
         "cyclomatic": 215,
         "cognitive": 188
       },
       {
-        "file": "posthog-android/src/main/java/com/posthog/android/surveys/PostHogSurveysIntegration.kt",
-        "loc": 1296,
-        "cyclomatic": 255,
-        "cognitive": 186
+        "file": "posthog/src/test/java/com/posthog/PostHogTest.kt",
+        "loc": 9201,
+        "cyclomatic": 311,
+        "cognitive": 184
+      },
+      {
+        "file": "posthog-maven-plugin/src/main/java/com/posthog/maven/UploadSourcesMojo.java",
+        "loc": 994,
+        "cyclomatic": 139,
+        "cognitive": 174
       },
       {
         "file": "posthog/src/main/java/com/posthog/PostHogStateless.kt",
@@ -100,10 +132,10 @@
         "cognitive": 153
       },
       {
-        "file": "posthog/src/test/java/com/posthog/PostHogTest.kt",
-        "loc": 8606,
-        "cyclomatic": 267,
-        "cognitive": 148
+        "file": "posthog-maven-plugin/src/main/java/com/posthog/maven/Hog.java",
+        "loc": 558,
+        "cyclomatic": 97,
+        "cognitive": 139
       },
       {
         "file": "posthog/src/main/java/com/posthog/internal/PostHogApi.kt",
@@ -164,18 +196,6 @@
         "loc": 308,
         "cyclomatic": 49,
         "cognitive": 64
-      },
-      {
-        "file": "posthog/src/main/java/com/posthog/internal/QueueFile.java",
-        "loc": 769,
-        "cyclomatic": 55,
-        "cognitive": 63
-      },
-      {
-        "file": "posthog/src/test/java/com/posthog/internal/PostHogRemoteConfigTest.kt",
-        "loc": 4618,
-        "cyclomatic": 189,
-        "cognitive": 59
       }
     ],
     "import_edges": [
@@ -195,6 +215,11 @@
         "confidence": 0.8
       },
       {
+        "source_file": "buildSrc/src/main/java/PosthogBuildConfig.kt",
+        "target_symbol": "start",
+        "confidence": 0.8
+      },
+      {
         "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/android/NativeSymbolsUploadFunctionalTest.kt",
         "target_symbol": "build",
         "confidence": 0.8
@@ -207,6 +232,121 @@
       {
         "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/android/NativeSymbolsUploadFunctionalTest.kt",
         "target_symbol": "size",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "AbstractProcessor",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "IOException",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "RoundEnvironment",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "Set",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "SourceVersion",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "SupportedAnnotationTypes",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "TypeElement",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "Writer",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "build",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "copy",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "fakeHog",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "file",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "install",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "jar",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "jarEntry",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "main",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "next",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "parse",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "posthog",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "remove",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "setUp",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "size",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/functionalTest/kotlin/com/posthog/jvm/JvmSourcesUploadFunctionalTest.kt",
+        "target_symbol": "start",
         "confidence": 0.8
       },
       {
@@ -231,7 +371,17 @@
       },
       {
         "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/HogEnvironment.kt",
+        "target_symbol": "key",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/HogEnvironment.kt",
         "target_symbol": "posthog",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/HogEnvironment.kt",
+        "target_symbol": "resolve",
         "confidence": 0.8
       },
       {
@@ -271,7 +421,42 @@
       },
       {
         "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/PostHogCliExecTask.kt",
+        "target_symbol": "cmdProblem",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/PostHogCliExecTask.kt",
+        "target_symbol": "commandLine",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/PostHogCliExecTask.kt",
+        "target_symbol": "executable",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/PostHogCliExecTask.kt",
+        "target_symbol": "isWindows",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/PostHogCliExecTask.kt",
+        "target_symbol": "pathKey",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/PostHogCliExecTask.kt",
         "target_symbol": "posthog",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/PostHogCliExecTask.kt",
+        "target_symbol": "runsThroughCmd",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/PostHogCliExecTask.kt",
+        "target_symbol": "systemRoot",
         "confidence": 0.8
       },
       {
@@ -381,12 +566,47 @@
       },
       {
         "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
+        "target_symbol": "cmdProblem",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
+        "target_symbol": "delete",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
+        "target_symbol": "executable",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
         "target_symbol": "file",
         "confidence": 0.8
       },
       {
         "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
+        "target_symbol": "findOnWindowsPath",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
+        "target_symbol": "home",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
         "target_symbol": "isEmpty",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
+        "target_symbol": "isWindows",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
+        "target_symbol": "key",
         "confidence": 0.8
       },
       {
@@ -396,7 +616,17 @@
       },
       {
         "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
+        "target_symbol": "pathKey",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
         "target_symbol": "posthog",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
+        "target_symbol": "runsThroughCmd",
         "confidence": 0.8
       },
       {
@@ -410,277 +640,67 @@
         "confidence": 0.8
       },
       {
-        "source_file": "posthog-android-gradle-plugin/src/test/java/com/posthog/android/PostHogCliCommandLineTest.kt",
-        "target_symbol": "posthog",
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
+        "target_symbol": "unixInstallLocations",
         "confidence": 0.8
       },
       {
-        "source_file": "posthog-android-gradle-plugin/src/test/java/com/posthog/android/PostHogCliEnvironmentTest.kt",
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/android/Utils.kt",
+        "target_symbol": "windowsInstallLocations",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/jvm/BuildFiles.kt",
+        "target_symbol": "BuildFiles",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/jvm/BuildFiles.kt",
+        "target_symbol": "build",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/jvm/BuildFiles.kt",
+        "target_symbol": "delete",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/jvm/BuildFiles.kt",
         "target_symbol": "file",
         "confidence": 0.8
       },
       {
-        "source_file": "posthog-android-gradle-plugin/src/test/java/com/posthog/android/PostHogCliEnvironmentTest.kt",
-        "target_symbol": "parse",
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/jvm/BuildFiles.kt",
+        "target_symbol": "isLink",
         "confidence": 0.8
       },
       {
-        "source_file": "posthog-android-gradle-plugin/src/test/java/com/posthog/android/PostHogCliEnvironmentTest.kt",
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/jvm/BuildFiles.kt",
         "target_symbol": "posthog",
         "confidence": 0.8
       },
       {
-        "source_file": "posthog-android-gradle-plugin/src/test/java/com/posthog/android/PostHogCliResolverTest.kt",
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/jvm/BuildFiles.kt",
+        "target_symbol": "refuseLinksBelow",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/jvm/PostHogJvmGradlePlugin.kt",
+        "target_symbol": "executable",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/jvm/PostHogJvmGradlePlugin.kt",
         "target_symbol": "file",
         "confidence": 0.8
       },
       {
-        "source_file": "posthog-android-gradle-plugin/src/test/java/com/posthog/android/PostHogCliResolverTest.kt",
-        "target_symbol": "install",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-gradle-plugin/src/test/java/com/posthog/android/PostHogCliResolverTest.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/PostHogSurveysComposeDelegate.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ActivityProvider.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/PostHogSurveyHost.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/Previews.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/SurveyComposition.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/theme/SurveyAppearance.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/theme/SurveyColor.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/BottomSection.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/ChoiceOptions.kt",
-        "target_symbol": "add",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/ChoiceOptions.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/ChoiceOptions.kt",
-        "target_symbol": "size",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/ConfirmationScreen.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/EmojiRating.kt",
-        "target_symbol": "add",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/EmojiRating.kt",
-        "target_symbol": "clear",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/EmojiRating.kt",
-        "target_symbol": "close",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/EmojiRating.kt",
-        "target_symbol": "file",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/EmojiRating.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/EmojiRating.kt",
-        "target_symbol": "size",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/EmojiRating.kt",
-        "target_symbol": "toString",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/FocusRestorer.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/IntroScreen.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/LinkQuestion.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/MultipleChoice.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/NumberRating.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/NumberRating.kt",
-        "target_symbol": "size",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/NumberRating.kt",
-        "target_symbol": "toString",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/OpenText.kt",
-        "target_symbol": "isEmpty",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/OpenText.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/QuestionHeader.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/SingleChoice.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/SurveySheet.kt",
-        "target_symbol": "isEmpty",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/SurveySheet.kt",
-        "target_symbol": "next",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/main/java/com/posthog/android/surveys/compose/internal/ui/SurveySheet.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/test/java/com/posthog/android/surveys/compose/internal/theme/SurveyAppearanceResolveTest.kt",
-        "target_symbol": "open",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/test/java/com/posthog/android/surveys/compose/internal/theme/SurveyAppearanceResolveTest.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/test/java/com/posthog/android/surveys/compose/internal/theme/SurveyColorTest.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/test/java/com/posthog/android/surveys/compose/internal/ui/SurveyAutoSubmitTest.kt",
-        "target_symbol": "open",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/test/java/com/posthog/android/surveys/compose/internal/ui/SurveyAutoSubmitTest.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/test/java/com/posthog/android/surveys/compose/internal/ui/SurveyChoiceOrderTest.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/testDebug/java/com/posthog/android/surveys/compose/internal/PostHogSurveyHostTest.kt",
-        "target_symbol": "add",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/testDebug/java/com/posthog/android/surveys/compose/internal/PostHogSurveyHostTest.kt",
-        "target_symbol": "close",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/testDebug/java/com/posthog/android/surveys/compose/internal/PostHogSurveyHostTest.kt",
-        "target_symbol": "posthog",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/testDebug/java/com/posthog/android/surveys/compose/internal/PostHogSurveyHostTest.kt",
-        "target_symbol": "size",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/testDebug/java/com/posthog/android/surveys/compose/internal/PostHogSurveyHostTest.kt",
-        "target_symbol": "toString",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/testDebug/java/com/posthog/android/surveys/compose/internal/PostHogSurveyHostTest.kt",
-        "target_symbol": "uninstall",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/testDebug/java/com/posthog/android/surveys/compose/internal/SurveyCompositionTest.kt",
-        "target_symbol": "add",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "posthog-android-surveys-compose/src/testDebug/java/com/posthog/android/surveys/compose/internal/SurveyCompositionTest.kt",
-        "target_symbol": "close",
+        "source_file": "posthog-android-gradle-plugin/src/main/kotlin/com/posthog/jvm/PostHogJvmGradlePlugin.kt",
+        "target_symbol": "isCi",
         "confidence": 0.8
       }
     ],
-    "test_file_count": 264,
+    "test_file_count": 272,
     "framework": "Spring Boot",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -944,7 +964,7 @@
             },
             {
               "name": "Initialize CodeQL",
-              "uses": "github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea",
+              "uses": "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "languages": "${{ matrix.language }}",
                 "build-mode": "${{ matrix.build-mode }}",
@@ -953,7 +973,7 @@
             },
             {
               "name": "Perform CodeQL Analysis",
-              "uses": "github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea",
+              "uses": "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "category": "/language:${{matrix.language}}"
               }
@@ -1032,7 +1052,8 @@
               "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.GH_APP_POSTHOG_ANDROID_RELEASER_APP_ID }}",
-                "private-key": "${{ secrets.GH_APP_POSTHOG_ANDROID_RELEASER_PRIVATE_KEY }}"
+                "private-key": "${{ secrets.GH_APP_POSTHOG_ANDROID_RELEASER_PRIVATE_KEY }}",
+                "permission-contents": "write"
               }
             },
             {
@@ -1040,7 +1061,7 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "ref": "main",
-                "token": "${{ steps.releaser.outputs.token }}"
+                "persist-credentials": false
               }
             },
             {
@@ -1119,7 +1140,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/generate-references.yml",
           "start_line": 11,
-          "end_line": 67,
+          "end_line": 68,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1129,8 +1150,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/generate-references.yml",
-          "start_line": 52,
-          "end_line": 57,
+          "start_line": 53,
+          "end_line": 58,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1141,7 +1162,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/generate-references.yml",
           "start_line": 11,
-          "end_line": 67,
+          "end_line": 68,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -1498,7 +1519,8 @@
               "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ secrets.GH_APP_POSTHOG_ANDROID_RELEASER_APP_ID }}",
-                "private-key": "${{ secrets.GH_APP_POSTHOG_ANDROID_RELEASER_PRIVATE_KEY }}"
+                "private-key": "${{ secrets.GH_APP_POSTHOG_ANDROID_RELEASER_PRIVATE_KEY }}",
+                "permission-contents": "write"
               }
             },
             {
@@ -1507,7 +1529,7 @@
               "with": {
                 "ref": "main",
                 "fetch-depth": 0,
-                "token": "${{ steps.releaser.outputs.token }}"
+                "persist-credentials": false
               }
             },
             {
@@ -1524,7 +1546,7 @@
             },
             {
               "name": "Sync versions to gradle.properties",
-              "run": "# Sync package.json versions back to gradle.properties\nCORE_VERSION=$(node -p \"require('./posthog/package.json').version\")\nANDROID_VERSION=$(node -p \"require('./posthog-android/package.json').version\")\nSURVEYS_COMPOSE_VERSION=$(node -p \"require('./posthog-android-surveys-compose/package.json').version\")\nSERVER_VERSION=$(node -p \"require('./posthog-server/package.json').version\")\nSERVER_OPENFEATURE_VERSION=$(node -p \"require('./posthog-server-openfeature/package.json').version\")\nPLUGIN_VERSION=$(node -p \"require('./posthog-android-gradle-plugin/package.json').version\")\n\nsed -i \"s/^coreVersion=.*/coreVersion=$CORE_VERSION/\" gradle.properties\nsed -i \"s/^androidVersion=.*/androidVersion=$ANDROID_VERSION/\" gradle.properties\nsed -i \"s/^surveysComposeVersion=.*/surveysComposeVersion=$SURVEYS_COMPOSE_VERSION/\" gradle.properties\nsed -i \"s/^serverVersion=.*/serverVersion=$SERVER_VERSION/\" gradle.properties\nsed -i \"s/^serverOpenFeatureVersion=.*/serverOpenFeatureVersion=$SERVER_OPENFEATURE_VERSION/\" gradle.properties\nsed -i \"s/^androidPluginVersion=.*/androidPluginVersion=$PLUGIN_VERSION/\" posthog-android-gradle-plugin/gradle.properties\n"
+              "run": "# Sync package.json versions back to gradle.properties\nCORE_VERSION=$(node -p \"require('./posthog/package.json').version\")\nANDROID_VERSION=$(node -p \"require('./posthog-android/package.json').version\")\nSURVEYS_COMPOSE_VERSION=$(node -p \"require('./posthog-android-surveys-compose/package.json').version\")\nSERVER_VERSION=$(node -p \"require('./posthog-server/package.json').version\")\nSERVER_OPENFEATURE_VERSION=$(node -p \"require('./posthog-server-openfeature/package.json').version\")\nMAVEN_PLUGIN_VERSION=$(node -p \"require('./posthog-maven-plugin/package.json').version\")\nPLUGIN_VERSION=$(node -p \"require('./posthog-android-gradle-plugin/package.json').version\")\n\nsed -i \"s/^coreVersion=.*/coreVersion=$CORE_VERSION/\" gradle.properties\nsed -i \"s/^androidVersion=.*/androidVersion=$ANDROID_VERSION/\" gradle.properties\nsed -i \"s/^surveysComposeVersion=.*/surveysComposeVersion=$SURVEYS_COMPOSE_VERSION/\" gradle.properties\nsed -i \"s/^serverVersion=.*/serverVersion=$SERVER_VERSION/\" gradle.properties\nsed -i \"s/^serverOpenFeatureVersion=.*/serverOpenFeatureVersion=$SERVER_OPENFEATURE_VERSION/\" gradle.properties\nsed -i \"s/^mavenPluginVersion=.*/mavenPluginVersion=$MAVEN_PLUGIN_VERSION/\" gradle.properties\nsed -i \"s/^androidPluginVersion=.*/androidPluginVersion=$PLUGIN_VERSION/\" posthog-android-gradle-plugin/gradle.properties\n"
             },
             {
               "name": "Set up Java 17",
@@ -1545,10 +1567,7 @@
               "name": "Regenerate the SDK reference",
               "id": "reference",
               "continue-on-error": true,
-              "env": {
-                "GH_TOKEN": "${{ steps.releaser.outputs.token }}"
-              },
-              "run": "gh repo clone PostHog/sdk-specs \"$RUNNER_TEMP/sdk-specs\" -- --depth 1\npython3 -m pip install --quiet -r bin/docs_scripts/requirements.txt\npython3 bin/docs_scripts/generate_markdown.py --sdk-specs \"$RUNNER_TEMP/sdk-specs\"\n# Stage the pages, so a new page shows in git status as a file, not as an untracked folder.\ngit add references\n"
+              "run": "git clone --depth 1 https://github.com/PostHog/sdk-specs.git \"$RUNNER_TEMP/sdk-specs\"\npython3 -m pip install --quiet -r bin/docs_scripts/requirements.txt\npython3 bin/docs_scripts/generate_markdown.py --sdk-specs \"$RUNNER_TEMP/sdk-specs\"\n# Stage the pages, so a new page shows in git status as a file, not as an untracked folder.\ngit add references\n"
             },
             {
               "name": "Warn if the SDK reference didn't regenerate",
@@ -1578,7 +1597,7 @@
               "name": "Resolve release failure metadata",
               "id": "release-failure-metadata",
               "if": "${{ failure() }}",
-              "run": "set -euo pipefail\npackage_name=\"\"\npackage_version=\"\"\nseparator=\"\"\nfor package_json in posthog/package.json posthog-android/package.json posthog-android-surveys-compose/package.json posthog-server/package.json posthog-server-openfeature/package.json posthog-android-gradle-plugin/package.json; do\n  if [ -f \"$package_json\" ]; then\n    package_name_part=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get(\"name\", \"\"))' \"$package_json\")\n    version=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get(\"version\", \"\"))' \"$package_json\")\n    if [ -n \"$package_name_part\" ] && [ -n \"$version\" ]; then\n      package_name=\"${package_name}${separator}${package_name_part}\"\n      package_version=\"${package_version}${separator}${package_name_part}@v${version}\"\n      separator=\", \"\n    fi\n  fi\ndone\necho \"package_name=$package_name\" >> \"$GITHUB_OUTPUT\"\necho \"package_version=$package_version\" >> \"$GITHUB_OUTPUT\"\n"
+              "run": "set -euo pipefail\npackage_name=\"\"\npackage_version=\"\"\nseparator=\"\"\nfor package_json in posthog/package.json posthog-android/package.json posthog-android-surveys-compose/package.json posthog-server/package.json posthog-server-openfeature/package.json posthog-maven-plugin/package.json posthog-android-gradle-plugin/package.json; do\n  if [ -f \"$package_json\" ]; then\n    package_name_part=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get(\"name\", \"\"))' \"$package_json\")\n    version=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get(\"version\", \"\"))' \"$package_json\")\n    if [ -n \"$package_name_part\" ] && [ -n \"$version\" ]; then\n      package_name=\"${package_name}${separator}${package_name_part}\"\n      package_version=\"${package_version}${separator}${package_name_part}@v${version}\"\n      separator=\", \"\n    fi\n  fi\ndone\necho \"package_name=$package_name\" >> \"$GITHUB_OUTPUT\"\necho \"package_version=$package_version\" >> \"$GITHUB_OUTPUT\"\n"
             },
             {
               "name": "Send failure event to PostHog",
@@ -1683,6 +1702,13 @@
                   "changelog": "posthog-server-openfeature/CHANGELOG.md"
                 },
                 {
+                  "name": "posthog-maven-plugin",
+                  "tag_prefix": "mavenPlugin",
+                  "make_dry_target": "dryReleaseMavenPlugin",
+                  "make_release_target": "releaseMavenPlugin",
+                  "changelog": "posthog-maven-plugin/CHANGELOG.md"
+                },
+                {
                   "name": "posthog-android-gradle-plugin",
                   "tag_prefix": "androidPlugin",
                   "make_dry_target": "dryReleaseAndroidPlugin",
@@ -1698,7 +1724,8 @@
               "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "ref": "main",
-                "fetch-depth": 0
+                "fetch-depth": 0,
+                "persist-credentials": false
               }
             },
             {
@@ -1739,11 +1766,12 @@
               "name": "Tag and push ${{ matrix.package.name }}",
               "if": "steps.detect-version.outputs.has-new-version == 'true'",
               "env": {
+                "GH_TOKEN": "${{ github.token }}",
                 "RELEASE_TAG": "${{ steps.detect-version.outputs.tag }}",
                 "RELEASE_VERSION": "${{ steps.detect-version.outputs.version }}",
                 "PACKAGE_NAME": "${{ matrix.package.name }}"
               },
-              "run": "git tag -a \"$RELEASE_TAG\" -m \"$PACKAGE_NAME $RELEASE_VERSION\"\ngit push origin \"$RELEASE_TAG\"\n"
+              "run": "git tag -a \"$RELEASE_TAG\" -m \"$PACKAGE_NAME $RELEASE_VERSION\"\ngit push \"https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git\" \"$RELEASE_TAG\"\n"
             },
             {
               "name": "Create GitHub release for ${{ matrix.package.name }}",
@@ -1892,8 +1920,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 123,
-          "end_line": 138,
+          "start_line": 124,
+          "end_line": 141,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1915,7 +1943,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 76,
-          "end_line": 230,
+          "end_line": 231,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1925,8 +1953,8 @@
           "message": "Job 'notify-rejected' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 231,
-          "end_line": 269,
+          "start_line": 232,
+          "end_line": 270,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1936,8 +1964,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 271,
-          "end_line": 439,
+          "start_line": 272,
+          "end_line": 447,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1947,8 +1975,8 @@
           "message": "Job 'notify-released' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 440,
-          "end_line": 457,
+          "start_line": 448,
+          "end_line": 465,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -2030,7 +2058,7 @@
       ],
       "jobs": {
         "test-android-sdk": {
-          "uses": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml@574c029da75e96d55c11a54d942a6df983a58ea2",
+          "uses": "PostHog/posthog-sdk-test-harness/.github/workflows/test-sdk-action.yml@950feed3d67ae0df45e46ebaffedc05c8c1cd816",
           "with": {
             "adapter-dockerfile": "sdk_compliance_adapter/Dockerfile",
             "adapter-context": ".",
@@ -2193,31 +2221,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 36.05,
+    "overall_score": 35.16,
     "overall_grade": "F",
-    "technical_debt_score": 63.95,
-    "remediation_hours": 133.96,
+    "technical_debt_score": 64.84,
+    "remediation_hours": 133.12,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 16.0,
+        "score": 8.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=23.95, max_cc=1096, duplication=82.38%, dead_code=2"
+        "details": "avg_cc=19.67, max_cc=1124, duplication=82.06%, dead_code=6"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=23, secrets=19, pipeline_security_findings=1"
+        "details": "vulnerabilities=19, secrets=20, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 12.0,
+        "score": 16.09,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=14.28, max_cognitive=1004, fitness_violations=3, oversized_files=17"
+        "details": "avg_cognitive=11.97, max_cognitive=1090, fitness_violations=3, oversized_files=17"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -2228,10 +2256,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 93.98,
+        "score": 94.64,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=133, outdated=0, vulnerable=16, has_lockfile=True"
+        "details": "dependencies=140, outdated=0, vulnerable=15, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2338,9 +2366,9 @@
     },
     {
       "name": "@changesets/cli",
-      "version": "3.0.3",
+      "version": "3.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/cli@3.0.3",
+      "purl": "pkg:npm/%40changesets/cli@3.1.0",
       "manifest_file": "package.json",
       "line": 9,
       "is_direct": true,
@@ -2351,11 +2379,11 @@
     },
     {
       "name": "@changesets/apply-release-plan",
-      "version": "8.1.1",
+      "version": "8.2.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/apply-release-plan@8.1.1",
+      "purl": "pkg:npm/%40changesets/apply-release-plan@8.2.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 29,
+      "line": 31,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2364,11 +2392,11 @@
     },
     {
       "name": "@changesets/assemble-release-plan",
-      "version": "7.0.0",
+      "version": "7.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/assemble-release-plan@7.0.0",
+      "purl": "pkg:npm/%40changesets/assemble-release-plan@7.1.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 33,
+      "line": 35,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2377,11 +2405,11 @@
     },
     {
       "name": "@changesets/changelog-git",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/changelog-git@1.0.0",
+      "purl": "pkg:npm/%40changesets/changelog-git@1.0.1",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 37,
+      "line": 39,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2390,11 +2418,11 @@
     },
     {
       "name": "@changesets/cli",
-      "version": "3.0.3",
+      "version": "3.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/cli@3.0.3",
+      "purl": "pkg:npm/%40changesets/cli@3.1.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 41,
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2403,11 +2431,11 @@
     },
     {
       "name": "@changesets/config",
-      "version": "4.0.1",
+      "version": "4.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/config@4.0.1",
+      "purl": "pkg:npm/%40changesets/config@4.1.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 46,
+      "line": 48,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2420,7 +2448,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40changesets/errors@1.0.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 50,
+      "line": 52,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2429,11 +2457,11 @@
     },
     {
       "name": "@changesets/format",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/format@0.1.2",
+      "purl": "pkg:npm/%40changesets/format@0.1.3",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 54,
+      "line": 56,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2442,11 +2470,11 @@
     },
     {
       "name": "@changesets/get-dependents-graph",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/get-dependents-graph@3.0.0",
+      "purl": "pkg:npm/%40changesets/get-dependents-graph@3.0.1",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 58,
+      "line": 60,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2455,11 +2483,11 @@
     },
     {
       "name": "@changesets/git",
-      "version": "4.0.1",
+      "version": "4.0.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/git@4.0.1",
+      "purl": "pkg:npm/%40changesets/git@4.0.2",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 62,
+      "line": 64,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2468,11 +2496,11 @@
     },
     {
       "name": "@changesets/parse",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/parse@1.0.0",
+      "purl": "pkg:npm/%40changesets/parse@1.1.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 66,
+      "line": 68,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2481,11 +2509,11 @@
     },
     {
       "name": "@changesets/pre",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/pre@3.0.0",
+      "purl": "pkg:npm/%40changesets/pre@3.0.1",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 70,
+      "line": 72,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2494,11 +2522,11 @@
     },
     {
       "name": "@changesets/read",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/read@1.0.1",
+      "purl": "pkg:npm/%40changesets/read@1.1.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 74,
+      "line": 76,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2507,11 +2535,11 @@
     },
     {
       "name": "@changesets/should-skip-package",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/should-skip-package@1.0.0",
+      "purl": "pkg:npm/%40changesets/should-skip-package@1.0.1",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 78,
+      "line": 80,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2520,11 +2548,11 @@
     },
     {
       "name": "@changesets/types",
-      "version": "7.0.0",
+      "version": "7.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/types@7.0.0",
+      "purl": "pkg:npm/%40changesets/types@7.1.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 82,
+      "line": 84,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2533,11 +2561,11 @@
     },
     {
       "name": "@changesets/write",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40changesets/write@1.0.1",
+      "purl": "pkg:npm/%40changesets/write@1.1.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 86,
+      "line": 88,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2546,11 +2574,11 @@
     },
     {
       "name": "@clack/core",
-      "version": "1.5.1",
+      "version": "1.6.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40clack/core@1.5.1",
+      "purl": "pkg:npm/%40clack/core@1.6.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 90,
+      "line": 92,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2559,11 +2587,11 @@
     },
     {
       "name": "@clack/prompts",
-      "version": "1.8.1",
+      "version": "1.9.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40clack/prompts@1.8.1",
+      "purl": "pkg:npm/%40clack/prompts@1.9.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 94,
+      "line": 96,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2576,7 +2604,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40manypkg/find-root@3.1.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 98,
+      "line": 100,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2589,7 +2617,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40manypkg/get-packages@3.1.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 102,
+      "line": 104,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2602,7 +2630,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40manypkg/tools@2.1.2",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 106,
+      "line": 108,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2615,7 +2643,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/%40pnpm/deps.graph-sequencer@1100.0.1",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 110,
+      "line": 112,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2624,11 +2652,11 @@
     },
     {
       "name": "cac",
-      "version": "7.0.0",
+      "version": "7.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/cac@7.0.0",
+      "purl": "pkg:npm/cac@7.1.1",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 114,
+      "line": 116,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2641,7 +2669,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/fast-string-truncated-width@3.0.3",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 118,
+      "line": 120,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2654,7 +2682,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/fast-string-width@3.0.2",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 121,
+      "line": 123,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2667,7 +2695,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/fast-wrap-ansi@0.2.2",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 124,
+      "line": 126,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2680,7 +2708,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/fdir@6.5.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 127,
+      "line": 129,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2689,11 +2717,11 @@
     },
     {
       "name": "human-id",
-      "version": "4.2.1",
+      "version": "4.2.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/human-id@4.2.1",
+      "purl": "pkg:npm/human-id@4.2.2",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 136,
+      "line": 138,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2706,7 +2734,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/import-meta-resolve@4.2.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 140,
+      "line": 142,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2719,7 +2747,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jju@1.4.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 143,
+      "line": 145,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2732,7 +2760,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/jsonc-parser@3.3.1",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 146,
+      "line": 148,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2741,28 +2769,24 @@
     },
     {
       "name": "launch-editor",
-      "version": "2.14.1",
+      "version": "2.14.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/launch-editor@2.14.1",
+      "purl": "pkg:npm/launch-editor@2.14.2",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 149,
+      "line": 151,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-587h-7wmj-h5pm",
-        "GHSA-698v-4r3x-3vcv",
-        "GHSA-r825-w8mm-5pxw"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "package-manager-detector",
-      "version": "1.8.0",
+      "version": "1.10.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/package-manager-detector@1.8.0",
+      "purl": "pkg:npm/package-manager-detector@1.10.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 152,
+      "line": 154,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2775,7 +2799,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/picocolors@1.1.1",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 155,
+      "line": 157,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2788,7 +2812,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/picomatch@4.0.7",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 158,
+      "line": 160,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2797,11 +2821,11 @@
     },
     {
       "name": "semver",
-      "version": "7.8.5",
+      "version": "7.8.6",
       "ecosystem": "npm",
-      "purl": "pkg:npm/semver@7.8.5",
+      "purl": "pkg:npm/semver@7.8.6",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 162,
+      "line": 164,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2810,26 +2834,24 @@
     },
     {
       "name": "shell-quote",
-      "version": "1.10.0",
+      "version": "1.12.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/shell-quote@1.10.0",
+      "purl": "pkg:npm/shell-quote@1.12.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 167,
+      "line": 169,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-pqg4-j6r4-53mv"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "sisteransi",
-      "version": "1.0.5",
+      "version": "2.0.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/sisteransi@1.0.5",
+      "purl": "pkg:npm/sisteransi@2.0.1",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 171,
+      "line": 173,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2838,11 +2860,11 @@
     },
     {
       "name": "tinyexec",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/tinyexec@1.3.1",
+      "purl": "pkg:npm/tinyexec@1.4.0",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 174,
+      "line": 177,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2855,7 +2877,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/tinyglobby@0.2.17",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 178,
+      "line": 181,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2868,7 +2890,7 @@
       "ecosystem": "npm",
       "purl": "pkg:npm/yaml@2.9.1",
       "manifest_file": "pnpm-lock.yaml",
-      "line": 182,
+      "line": 185,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2881,7 +2903,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/com.android.tools.build/gradle@8.0.2",
       "manifest_file": "posthog-android-gradle-plugin/build.gradle.kts",
-      "line": 201,
+      "line": 215,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -2894,7 +2916,7 @@
       "ecosystem": "Maven",
       "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-test-junit",
       "manifest_file": "posthog-android-gradle-plugin/build.gradle.kts",
-      "line": 202,
+      "line": 216,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -3367,6 +3389,97 @@
       "purl": "pkg:maven/androidx.compose.ui/ui",
       "manifest_file": "posthog-android/build.gradle.kts",
       "line": 151,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.maven:maven-plugin-api",
+      "version": "3.10.2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.maven/maven-plugin-api@3.10.2",
+      "manifest_file": "posthog-maven-plugin/build.gradle.kts",
+      "line": 36,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.maven:maven-core",
+      "version": "3.10.2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.maven/maven-core@3.10.2",
+      "manifest_file": "posthog-maven-plugin/build.gradle.kts",
+      "line": 37,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.maven.plugin-tools:maven-plugin-annotations",
+      "version": "3.16.0",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.maven.plugin-tools/maven-plugin-annotations@3.16.0",
+      "manifest_file": "posthog-maven-plugin/build.gradle.kts",
+      "line": 38,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.maven:maven-plugin-api",
+      "version": "3.10.2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.maven/maven-plugin-api@3.10.2",
+      "manifest_file": "posthog-maven-plugin/build.gradle.kts",
+      "line": 40,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.maven:maven-core",
+      "version": "3.10.2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.maven/maven-core@3.10.2",
+      "manifest_file": "posthog-maven-plugin/build.gradle.kts",
+      "line": 41,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "org.apache.maven.plugin-tools:maven-plugin-annotations",
+      "version": "3.16.0",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/org.apache.maven.plugin-tools/maven-plugin-annotations@3.16.0",
+      "manifest_file": "posthog-maven-plugin/build.gradle.kts",
+      "line": 42,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "junit:junit",
+      "version": "4.13.2",
+      "ecosystem": "Maven",
+      "purl": "pkg:maven/junit/junit@4.13.2",
+      "manifest_file": "posthog-maven-plugin/build.gradle.kts",
+      "line": 43,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -4027,58 +4140,6 @@
       "line": 27
     },
     {
-      "id": "GHSA-587h-7wmj-h5pm",
-      "package": "launch-editor",
-      "purl": "pkg:npm/launch-editor@2.14.1",
-      "installed_version": "2.14.1",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "pnpm-lock.yaml",
-      "line": 149
-    },
-    {
-      "id": "GHSA-698v-4r3x-3vcv",
-      "package": "launch-editor",
-      "purl": "pkg:npm/launch-editor@2.14.1",
-      "installed_version": "2.14.1",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "pnpm-lock.yaml",
-      "line": 149
-    },
-    {
-      "id": "GHSA-r825-w8mm-5pxw",
-      "package": "launch-editor",
-      "purl": "pkg:npm/launch-editor@2.14.1",
-      "installed_version": "2.14.1",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "pnpm-lock.yaml",
-      "line": 149
-    },
-    {
-      "id": "GHSA-pqg4-j6r4-53mv",
-      "package": "shell-quote",
-      "purl": "pkg:npm/shell-quote@1.10.0",
-      "installed_version": "1.10.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "pnpm-lock.yaml",
-      "line": 167
-    },
-    {
       "id": "GHSA-269g-pwp5-87pp",
       "package": "junit:junit",
       "purl": "pkg:maven/junit/junit",
@@ -4516,6 +4577,17 @@
       "rule_id": "ATRUSS-SEC-005",
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
+      "file_source": "posthog/src/test/resources/json/remote-config-v2-trigger-groups-flag-leg.json",
+      "start_line": 2,
+      "end_line": 2,
+      "redacted_snippet": "\"token\": \"phc_***REDACTED***\",",
+      "entropy": 5.0704,
+      "message": "High-entropy credential candidate (H=5.07 > 4.5) detected."
+    },
+    {
+      "rule_id": "ATRUSS-SEC-005",
+      "type": "HIGH_ENTROPY_SECRET",
+      "severity": "HIGH",
       "file_source": "posthog/src/test/resources/json/remote-config-v2-trigger-groups.json",
       "start_line": 2,
       "end_line": 2,
@@ -4529,7 +4601,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (82.38) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (82.06) exceeds policy threshold (15.0).",
       "source_component": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -4542,7 +4614,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (1004.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (1090.0) exceeds policy threshold (25.0).",
       "source_component": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -4555,7 +4627,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (1096.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (1124.0) exceeds policy threshold (20.0).",
       "source_component": "posthog-android/src/main/java/com/posthog/android/replay/PostHogReplayIntegration.kt",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",
@@ -4623,6 +4695,13 @@
       "relationship": "DEPLOYED_BY"
     },
     {
+      "source": "posthog-maven-plugin",
+      "source_type": "code_module",
+      "target": "release.yml#version-bump",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
       "source": "posthog-server",
       "source_type": "code_module",
       "target": "release.yml#version-bump",
@@ -4676,6 +4755,13 @@
     {
       "name": "posthog-android-surveys-compose",
       "path": "posthog-android-surveys-compose",
+      "ecosystem": "react_ts_js",
+      "manager": "pnpm",
+      "internal_dependencies": []
+    },
+    {
+      "name": "posthog-maven-plugin",
+      "path": "posthog-maven-plugin",
       "ecosystem": "react_ts_js",
       "manager": "pnpm",
       "internal_dependencies": []

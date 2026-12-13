@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/agento11y
 # Repository Architecture Analysis: grafana/agento11y
 
 ## Metadata
-- **SHA**: `bdf34dbcf7eb21a5912fa76ae5b7f977123bde7e`
+- **SHA**: `32584d787569931eda181a9381da5016290ea1ba`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for grafana/agento11y
 - **component_count**: 281
 - **dead_code_count**: 14
 - **dead_code_symbols**: 14 entry(ies)
-- **duplication_pct**: 8.23
+- **duplication_pct**: 7.86
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 779
+- **files_analyzed**: 805
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Go Service
 - **import_edges**: 100 entry(ies)
-- **loc**: 265130
+- **loc**: 278918
 - **max_cognitive_complexity**: 53
 - **max_cyclomatic_complexity**: 46
-- **sloc**: 225148
-- **test_file_count**: 652
+- **sloc**: 237025
+- **test_file_count**: 672
 
 # Architecture: grafana/agento11y
 
 ## Context
 - **Repository**: `grafana/agento11y`
-- **SHA**: `bdf34dbcf7eb21a5912fa76ae5b7f977123bde7e`
+- **SHA**: `32584d787569931eda181a9381da5016290ea1ba`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -50,12 +50,12 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["grafana/agento11y (281 components)"]):::atlasRoot
-    subgraph sg_dir_0_go["go (137)"]
+    subgraph sg_dir_0_go["go (141)"]
       direction TB
-      dir_0_go["go (137)"]:::atlasCategory
-      sub_0_0_agento11y["agento11y (101)"]:::atlasWorkflow
+      dir_0_go["go (141)"]:::atlasCategory
+      sub_0_0_agento11y["agento11y (104)"]:::atlasWorkflow
       dir_0_go --> sub_0_0_agento11y
-      sub_0_1_otelgenai["otelgenai (31)"]:::atlasWorkflow
+      sub_0_1_otelgenai["otelgenai (32)"]:::atlasWorkflow
       dir_0_go --> sub_0_1_otelgenai
       sub_0_2_proto["proto (4)"]:::atlasWorkflow
       dir_0_go --> sub_0_2_proto
@@ -63,37 +63,37 @@ graph TD;
       dir_0_go --> sub_0_more
     end
     repo_root --> dir_0_go
-    subgraph sg_dir_1_plugins["plugins (58)"]
+    subgraph sg_dir_1_plugins["plugins (53)"]
       direction TB
-      dir_1_plugins["plugins (58)"]:::atlasCategory
-      sub_1_0_agento11y_internal["agento11y/internal (56)"]:::atlasWorkflow
+      dir_1_plugins["plugins (53)"]:::atlasCategory
+      sub_1_0_agento11y_internal["agento11y/internal (51)"]:::atlasWorkflow
       dir_1_plugins --> sub_1_0_agento11y_internal
       sub_1_1_agento11y_cmd["agento11y/cmd (2)"]:::atlasWorkflow
       dir_1_plugins --> sub_1_1_agento11y_cmd
     end
     repo_root --> dir_1_plugins
-    subgraph sg_dir_2_go_providers["go-providers (33)"]
+    subgraph sg_dir_2_examples["examples (33)"]
       direction TB
-      dir_2_go_providers["go-providers (33)"]:::atlasCategory
-      sub_2_0_anthropic["anthropic (12)"]:::atlasWorkflow
-      dir_2_go_providers --> sub_2_0_anthropic
-      sub_2_1_openai["openai (11)"]:::atlasWorkflow
-      dir_2_go_providers --> sub_2_1_openai
-      sub_2_2_gemini["gemini (10)"]:::atlasWorkflow
-      dir_2_go_providers --> sub_2_2_gemini
+      dir_2_examples["examples (33)"]:::atlasCategory
+      sub_2_0_ai_education_assistant["ai-education-assistant (18)"]:::atlasWorkflow
+      dir_2_examples --> sub_2_0_ai_education_assistant
+      sub_2_1_experiments["experiments (12)"]:::atlasWorkflow
+      dir_2_examples --> sub_2_1_experiments
+      sub_2_2_getting_started["getting-started (3)"]:::atlasWorkflow
+      dir_2_examples --> sub_2_2_getting_started
     end
-    repo_root --> dir_2_go_providers
-    subgraph sg_dir_3_examples["examples (32)"]
+    repo_root --> dir_2_examples
+    subgraph sg_dir_3_go_providers["go-providers (33)"]
       direction TB
-      dir_3_examples["examples (32)"]:::atlasCategory
-      sub_3_0_ai_education_assistant["ai-education-assistant (18)"]:::atlasWorkflow
-      dir_3_examples --> sub_3_0_ai_education_assistant
-      sub_3_1_experiments["experiments (12)"]:::atlasWorkflow
-      dir_3_examples --> sub_3_1_experiments
-      sub_3_2_getting_started["getting-started (2)"]:::atlasWorkflow
-      dir_3_examples --> sub_3_2_getting_started
+      dir_3_go_providers["go-providers (33)"]:::atlasCategory
+      sub_3_0_anthropic["anthropic (12)"]:::atlasWorkflow
+      dir_3_go_providers --> sub_3_0_anthropic
+      sub_3_1_openai["openai (11)"]:::atlasWorkflow
+      dir_3_go_providers --> sub_3_1_openai
+      sub_3_2_gemini["gemini (10)"]:::atlasWorkflow
+      dir_3_go_providers --> sub_3_2_gemini
     end
-    repo_root --> dir_3_examples
+    repo_root --> dir_3_go_providers
     subgraph sg_dir_4_dotnet["dotnet (11)"]
       direction TB
       dir_4_dotnet["dotnet (11)"]:::atlasCategory
@@ -115,10 +115,10 @@ graph TD;
 
 Showing top 60 representative components out of 281 across 6 module group(s):
 
-- **Module `go`** (137 components — module: 137)
-- **Module `plugins`** (58 components — module: 58)
+- **Module `go`** (141 components — module: 141)
+- **Module `plugins`** (53 components — module: 53)
+- **Module `examples`** (33 components — module: 13, API_ROUTE: 11, DATA_ACCESS_LAYER: 7)
 - **Module `go-providers`** (33 components — module: 33)
-- **Module `examples`** (32 components — module: 12, API_ROUTE: 11, DATA_ACCESS_LAYER: 7)
 - **Module `dotnet`** (11 components — MODULE: 9, SERVICE: 2)
 - **Module `go-frameworks`** (10 components — module: 10)
 
@@ -161,10 +161,6 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **client_test** (`go/agento11y/client_test.go`): module
 - **codec** (`go/agento11y/codec/codec.go`): module
 - **codec_test** (`go/agento11y/codec/codec_test.go`): module
-- **codexlog** (`plugins/agento11y/internal/agents/codex/codexlog/codexlog.go`): module
-- **codexlog_test** (`plugins/agento11y/internal/agents/codex/codexlog/codexlog_test.go`): module
-- **config** (`plugins/agento11y/internal/agents/codex/config/config.go`): module
-- **config_test** (`plugins/agento11y/internal/agents/codex/config/config_test.go`): module
 - **conformance_helpers_test** (`go/agento11y/conformance_helpers_test.go`): module
 - **conformance_test** (`go-frameworks/google-adk/conformance/conformance_test.go`): module
 - **conformance_test** (`go-frameworks/google-adk/conformance_test.go`): module
@@ -182,20 +178,24 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **content_test** (`go/otelgenai/content_test.go`): module
 - **contentcapture** (`go/agento11y/contentcapture/contentcapture.go`): module
 - **contentcapture_test** (`go/agento11y/contentcapture/contentcapture_test.go`): module
+- **context** (`go/agento11y/context.go`): module
+- **context_tags_test** (`go/agento11y/context_tags_test.go`): module
+- **coverage_test** (`go/agento11y/contentcapture/coverage_test.go`): module
+- **dashboard_summary** (`examples/ai-education-assistant/grading-service/app/main.py`): API_ROUTE
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (40.13/100)
-- **Technical Debt Score**: 59.87
-- **Estimated Remediation Effort**: 664.61h
+- **Overall Grade**: `F` (40.20/100)
+- **Technical Debt Score**: 59.80
+- **Estimated Remediation Effort**: 712.52h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 42.66 | 0.20 | avg_cc=3.00, max_cc=46, duplication=8.23%, dead_code=14 |
-| Dependency Health | `A` | 97.65 | 0.15 | dependencies=2739, outdated=0, vulnerable=129, has_lockfile=True |
+| Code Quality | `F` | 43.21 | 0.20 | avg_cc=3.00, max_cc=46, duplication=7.86%, dead_code=14 |
+| Dependency Health | `A` | 97.40 | 0.15 | dependencies=2793, outdated=0, vulnerable=145, has_lockfile=True |
 | Maintainability | `F` | 43.00 | 0.15 | avg_cognitive=2.89, max_cognitive=53, fitness_violations=2, oversized_files=12 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=52, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=359, secrets=109, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=401, secrets=112, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -220,7 +220,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2739 | **Vulnerabilities**: 359 | **Secrets**: 109
+- **Dependencies Parsed**: 2793 | **Vulnerabilities**: 401 | **Secrets**: 112
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -233,6 +233,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **[MEDIUM] `GHSA-2g95-wg33-c5x2`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2jrp-274c-jhv3`** `pydantic-ai` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `7.5.21` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-386w-3w6q-9c53`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3cv6-jpf6-8222`** `litellm` `1.82.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -262,7 +263,6 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **[MEDIUM] `GHSA-55wc-3pg8-jfw6`** `undici` `8.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-567q-5qvw-pf92`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-57mc-wxv7-332q`** `filelock` `4.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5chr-fjjv-38qv`** `langchain-core` `0.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `dotnet/tests/Grafana.Agento11y.Tests/RedactionTests.cs:12` (`var secretToken = "glc_***REDACTED***";`)
@@ -289,21 +289,21 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `js/test/client.redaction.test.mjs:868` (`const secretToken = 'glc_***REDACTED***';`)
 - **[CRITICAL] `ATRUSS-SEC-003`** at `js/test/client.redaction.test.mjs:931` (`parts: [{ type: 'text', text: 'key sk-p***REDACTED***' }],`)
 - **[HIGH] `ATRUSS-SEC-005`** at `js/test/experiments.client.test.mjs:433` (`const secret = 'glc_***REDACTED***'; // trufflehog:ignore`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/hook_test.go:1856` (`const secret = "glc_***REDACTED***"`)
-- **[CRITICAL] `ATRUSS-SEC-002`** at `plugins/agento11y/internal/agents/claudecode/hook_test.go:2844` (`const secret = "ghp_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go:668` (`{Type: "tool_use", ID: "tu_1", Name: "Bash", Input: json.RawMessage(`{"cmd":"deploy.sh","api_key":"kR7f***REDACTED***"}`)},`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go:1504` (`{name: "secret", raw: json.RawMessage(`{"token":"glc_***REDACTED***","api_key":"kR7fQ2wLmZ9xTb4vNc1JhY6s"}`)},`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go:1504` (`{name: "secret", raw: json.RawMessage(`{"token":"glc_abcdefghijklmnopqrstuvwx","api_key":"kR7f***REDACTED***"}`)},`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/hook_test.go:1857` (`const secret = "glc_***REDACTED***"`)
+- **[CRITICAL] `ATRUSS-SEC-002`** at `plugins/agento11y/internal/agents/claudecode/hook_test.go:2845` (`const secret = "ghp_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go:724` (`{Type: "tool_use", ID: "tu_1", Name: "Bash", Input: json.RawMessage(`{"cmd":"deploy.sh","api_key":"kR7f***REDACTED***"}`)},`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go:1560` (`{name: "secret", raw: json.RawMessage(`{"token":"glc_***REDACTED***","api_key":"kR7fQ2wLmZ9xTb4vNc1JhY6s"}`)},`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go:1560` (`{name: "secret", raw: json.RawMessage(`{"token":"glc_abcdefghijklmnopqrstuvwx","api_key":"kR7f***REDACTED***"}`)},`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/fragment/fragment_test.go:159` (`const secret = "glc_***REDACTED***" // trufflehog:ignore`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:89` (`secret := "glc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:370` (`const secret = "glc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:783` (`const secret = "glc_***REDACTED***" // trufflehog:ignore`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:372` (`const secret = "glc_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/hook/handlers_test.go:794` (`const secret = "glc_***REDACTED***" // trufflehog:ignore`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/mapper/mapper_test.go:40` (`const secret = "glc_***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/mapper/mapper_test.go:120` (`secret := "glc_***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/codex/mapper/mapper_test.go:197` (`secret := "glc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/copilot/hook/handlers_test.go:257` (`const secret = "glc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/copilot/hook/handlers_test.go:960` (`const token = "glc_***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/copilot/hook/handlers_test.go:961` (`const apiKey = "kR7f***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/copilot/hook/handlers_test.go:261` (`const secret = "glc_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/copilot/hook/handlers_test.go:970` (`const token = "glc_***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/copilot/hook/handlers_test.go:971` (`const apiKey = "kR7f***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `plugins/agento11y/internal/agents/copilot/mapper/mapper_test.go:20` (`const testSecret = "glc_***REDACTED***"`)
 
 ### Inventory Sample
@@ -327,6 +327,9 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - `OpenAI` `*` (NuGet, `dotnet/src/Grafana.Agento11y.OpenAI/Grafana.Agento11y.OpenAI.csproj`)
 - `OpenTelemetry` `*` (NuGet, `dotnet/src/Grafana.Agento11y/Grafana.Agento11y.csproj`)
 - `OpenTelemetry.Exporter.OpenTelemetryProtocol` `*` (NuGet, `dotnet/src/Grafana.Agento11y/Grafana.Agento11y.csproj`)
+- `System.Text.Json` `*` (NuGet, `dotnet/src/Grafana.Agento11y.Anthropic/Grafana.Agento11y.Anthropic.csproj`)
+- `System.Text.Json` `*` (NuGet, `dotnet/src/Grafana.Agento11y.Gemini/Grafana.Agento11y.Gemini.csproj`)
+- `System.Text.Json` `*` (NuGet, `dotnet/src/Grafana.Agento11y.OpenAI/Grafana.Agento11y.OpenAI.csproj`)
 - `System.Text.Json` `*` (NuGet, `dotnet/src/Grafana.Agento11y/Grafana.Agento11y.csproj`)
 - `coverlet.collector` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Anthropic.Tests/Grafana.Agento11y.Anthropic.Tests.csproj`)
 - `coverlet.collector` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Gemini.Tests/Grafana.Agento11y.Gemini.Tests.csproj`)
@@ -334,10 +337,7 @@ Showing top 60 representative components out of 281 across 6 module group(s):
 - `coverlet.collector` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Tests/Grafana.Agento11y.Tests.csproj`)
 - `xunit.runner.visualstudio` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Anthropic.Tests/Grafana.Agento11y.Anthropic.Tests.csproj`)
 - `xunit.runner.visualstudio` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Gemini.Tests/Grafana.Agento11y.Gemini.Tests.csproj`)
-- `xunit.runner.visualstudio` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.OpenAI.Tests/Grafana.Agento11y.OpenAI.Tests.csproj`)
-- `xunit.runner.visualstudio` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Tests/Grafana.Agento11y.Tests.csproj`)
-- `xunit.v3` `*` (NuGet, `dotnet/tests/Grafana.Agento11y.Anthropic.Tests/Grafana.Agento11y.Anthropic.Tests.csproj`)
-- ... (+2709 more dependencies)
+- ... (+2763 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

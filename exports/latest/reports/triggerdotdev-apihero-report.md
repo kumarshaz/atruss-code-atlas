@@ -160,7 +160,7 @@ Showing top 60 representative components out of 232 across 5 module group(s):
 
 - **Overall Grade**: `F` (40.73/100)
 - **Technical Debt Score**: 59.27
-- **Estimated Remediation Effort**: 960.34h
+- **Estimated Remediation Effort**: 962.34h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -168,7 +168,7 @@ Showing top 60 representative components out of 232 across 5 module group(s):
 | Dependency Health | `A` | 95.85 | 0.15 | dependencies=2505, outdated=0, vulnerable=208, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.07, max_cognitive=53, fitness_violations=3, oversized_files=4 |
 | Pipeline Health | `F` | 26.00 | 0.15 | workflows=3, operational_antipatterns=13, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=851, secrets=2, pipeline_security_findings=34 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=853, secrets=2, pipeline_security_findings=34 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -197,7 +197,7 @@ Showing top 60 representative components out of 232 across 5 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2505 | **Vulnerabilities**: 851 | **Secrets**: 2
+- **Dependencies Parsed**: 2505 | **Vulnerabilities**: 853 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -231,6 +231,7 @@ Showing top 60 representative components out of 232 across 5 module group(s):
 - **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `13.0.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2xp9-vwfh-vxw4`** `next` `13.0.3_biqbaboplfbrettd7655fr4n2y` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `2.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `6.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `3.2.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `3.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -239,7 +240,6 @@ Showing top 60 representative components out of 232 across 5 module group(s):
 - **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `3.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `3.1.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `3.2.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-353f-5xf4-qw67`** `vite` `3.1.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `packages/apihero-browser/test/support/certs/key.pem:1` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -288,7 +288,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_492d77cd_c01e_41b8_afad_9a1315ee6de2["492d77cd-c01e-41b8-afad-9a1315ee6de2"]:::atlasCategory
+        mod_10bc3516_c894_41a9_853a_8c43b2667919["10bc3516-c894-41a9-853a-8c43b2667919"]:::atlasCategory
         mod_apps_logs["apps/logs"]:::atlasCategory
         mod_apps_logs_test["apps/logs/test"]:::atlasCategory
         mod_apps_proxy_test["apps/proxy/test"]:::atlasCategory
@@ -310,10 +310,10 @@ flowchart LR
         job_webapp_yml_build["webapp.yml#build"]:::atlasJob
         job_webapp_yml_deploy["webapp.yml#deploy"]:::atlasJob
     end
-    mod_492d77cd_c01e_41b8_afad_9a1315ee6de2 -->|BUILT_BY| job_logs_yml_build
-    mod_492d77cd_c01e_41b8_afad_9a1315ee6de2 -->|BUILT_BY| job_webapp_yml_build
-    mod_492d77cd_c01e_41b8_afad_9a1315ee6de2 -->|PACKAGED_BY| art_docker_compose_ci_yml
-    mod_492d77cd_c01e_41b8_afad_9a1315ee6de2 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_10bc3516_c894_41a9_853a_8c43b2667919 -->|BUILT_BY| job_logs_yml_build
+    mod_10bc3516_c894_41a9_853a_8c43b2667919 -->|BUILT_BY| job_webapp_yml_build
+    mod_10bc3516_c894_41a9_853a_8c43b2667919 -->|PACKAGED_BY| art_docker_compose_ci_yml
+    mod_10bc3516_c894_41a9_853a_8c43b2667919 -->|PACKAGED_BY| art_docker_compose_yml
     mod_apps_logs -->|BUILT_BY| job_logs_yml_build
     mod_apps_logs -->|DEPLOYED_BY| job_logs_yml_deploy
     mod_apps_logs -->|PACKAGED_BY| art_apps_logs_Dockerfile
@@ -335,10 +335,10 @@ flowchart LR
     art_apps_webapp_Dockerfile -->|BUILT_BY| job_webapp_yml_build
 ```
 
-- `492d77cd-c01e-41b8-afad-9a1315ee6de2` (code_module) --[BUILT_BY]--> `logs.yml#build` (ci_job)
-- `492d77cd-c01e-41b8-afad-9a1315ee6de2` (code_module) --[BUILT_BY]--> `webapp.yml#build` (ci_job)
-- `492d77cd-c01e-41b8-afad-9a1315ee6de2` (code_module) --[PACKAGED_BY]--> `docker-compose-ci.yml` (container)
-- `492d77cd-c01e-41b8-afad-9a1315ee6de2` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `10bc3516-c894-41a9-853a-8c43b2667919` (code_module) --[BUILT_BY]--> `logs.yml#build` (ci_job)
+- `10bc3516-c894-41a9-853a-8c43b2667919` (code_module) --[BUILT_BY]--> `webapp.yml#build` (ci_job)
+- `10bc3516-c894-41a9-853a-8c43b2667919` (code_module) --[PACKAGED_BY]--> `docker-compose-ci.yml` (container)
+- `10bc3516-c894-41a9-853a-8c43b2667919` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `apps/logs` (code_module) --[BUILT_BY]--> `logs.yml#build` (ci_job)
 - `apps/logs` (code_module) --[DEPLOYED_BY]--> `logs.yml#deploy` (ci_job)
 - `apps/logs` (code_module) --[PACKAGED_BY]--> `apps/logs/Dockerfile` (container)

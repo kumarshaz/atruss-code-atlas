@@ -1,8 +1,8 @@
 {
   "org": "argoproj",
   "repository": "argo-cd",
-  "sha": "1211894333b37eb367f896ea7deb810ca58f8d63",
-  "analyzed_at": "2026-12-06T16:10:31Z",
+  "sha": "7f23cbb6d77d34ee1a1bc9f9e93840d1cff3eead",
+  "analyzed_at": "2026-12-13T22:37:40Z",
   "workflows": [
     {
       "id": "auto-assign-pr-author.yaml",
@@ -330,7 +330,7 @@
           "id": "codegen",
           "name": "Check changes to generated code",
           "runner": "ubuntu-24.04",
-          "steps_count": 12,
+          "steps_count": 13,
           "needs": [
             "changes"
           ]
@@ -367,7 +367,7 @@
           "id": "test-e2e",
           "name": "e2e (k8s ${{ matrix.k3s.version }}, shard ${{ matrix.shard }})",
           "runner": "${{ github.repository == 'argoproj/argo-cd' && 'oracle-vm-16cpu-64gb-x86-64' || 'ubuntu-24.04' }}",
-          "steps_count": 24,
+          "steps_count": 25,
           "needs": [
             "build-go",
             "changes"
@@ -514,8 +514,8 @@
           "message": "Job 'test-e2e' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 751,
-          "end_line": 752,
+          "start_line": 763,
+          "end_line": 764,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -525,8 +525,8 @@
           "message": "Job 'test-e2e' step 11 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 788,
-          "end_line": 789,
+          "start_line": 805,
+          "end_line": 806,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -536,8 +536,8 @@
           "message": "Job 'test-e2e' step 13 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 794,
-          "end_line": 795,
+          "start_line": 811,
+          "end_line": 812,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -636,7 +636,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
           "start_line": 436,
-          "end_line": 508,
+          "end_line": 520,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -646,8 +646,8 @@
           "message": "Job 'build-ui' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 510,
-          "end_line": 556,
+          "start_line": 522,
+          "end_line": 568,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -657,8 +657,8 @@
           "message": "Job 'shellcheck' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 558,
-          "end_line": 570,
+          "start_line": 570,
+          "end_line": 582,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -668,8 +668,8 @@
           "message": "Job 'analyze' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 571,
-          "end_line": 685,
+          "start_line": 583,
+          "end_line": 697,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -679,8 +679,8 @@
           "message": "Job 'test-e2e' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 686,
-          "end_line": 876,
+          "start_line": 698,
+          "end_line": 899,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -690,8 +690,8 @@
           "message": "Job 'test-e2e-composite-result' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-build.yaml",
-          "start_line": 884,
-          "end_line": 924,
+          "start_line": 907,
+          "end_line": 947,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1201,7 +1201,7 @@
           "id": "prepare-release",
           "name": "Automatically generate version and manifests on ${{ inputs.TARGET_BRANCH }}",
           "runner": "ubuntu-24.04",
-          "steps_count": 9,
+          "steps_count": 10,
           "needs": []
         }
       ],
@@ -1235,8 +1235,8 @@
           "message": "CRITICAL: Job 'prepare-release' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/init-release.yaml",
-          "start_line": 22,
-          "end_line": 121,
+          "start_line": 28,
+          "end_line": 139,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1246,8 +1246,8 @@
           "message": "Job 'prepare-release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/init-release.yaml",
-          "start_line": 22,
-          "end_line": 121,
+          "start_line": 28,
+          "end_line": 139,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1342,7 +1342,7 @@
           "id": "goreleaser",
           "name": "Run GoReleaser",
           "runner": "ubuntu-24.04",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": [
             "setup-variables",
             "argocd-image",
@@ -1539,7 +1539,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 124,
-          "end_line": 201,
+          "end_line": 208,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1549,8 +1549,8 @@
           "message": "HIGH: Job 'goreleaser-provenance' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 202,
-          "end_line": 214,
+          "start_line": 209,
+          "end_line": 221,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1560,8 +1560,8 @@
           "message": "HIGH: Job 'post-release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 308,
-          "end_line": 424,
+          "start_line": 315,
+          "end_line": 431,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -1571,8 +1571,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 256,
-          "end_line": 279,
+          "start_line": 263,
+          "end_line": 286,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -1612,11 +1612,22 @@
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
+          "message": "Job 'goreleaser' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/release.yaml",
+          "start_line": 176,
+          "end_line": 181,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
           "message": "Job 'post-release' step 5 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 365,
-          "end_line": 380,
+          "start_line": 372,
+          "end_line": 387,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1638,7 +1649,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
           "start_line": 124,
-          "end_line": 201,
+          "end_line": 208,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1648,8 +1659,8 @@
           "message": "Job 'generate-sbom' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 216,
-          "end_line": 292,
+          "start_line": 223,
+          "end_line": 299,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1659,8 +1670,8 @@
           "message": "Job 'post-release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yaml",
-          "start_line": 308,
-          "end_line": 424,
+          "start_line": 315,
+          "end_line": 431,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

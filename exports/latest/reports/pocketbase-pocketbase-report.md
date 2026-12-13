@@ -151,7 +151,7 @@ Showing top 60 representative components out of 251 across 10 module group(s):
 
 - **Overall Grade**: `F` (45.66/100)
 - **Technical Debt Score**: 54.34
-- **Estimated Remediation Effort**: 850.08h
+- **Estimated Remediation Effort**: 852.08h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -159,7 +159,7 @@ Showing top 60 representative components out of 251 across 10 module group(s):
 | Dependency Health | `A` | 96.97 | 0.15 | dependencies=99, outdated=0, vulnerable=6, has_lockfile=True |
 | Maintainability | `F` | 36.31 | 0.15 | avg_cognitive=5.23, max_cognitive=1760, fitness_violations=3, oversized_files=7 |
 | Pipeline Health | `D` | 65.00 | 0.15 | workflows=1, operational_antipatterns=3, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=21, secrets=379, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=23, secrets=379, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -170,7 +170,7 @@ Showing top 60 representative components out of 251 across 10 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 99 | **Vulnerabilities**: 21 | **Secrets**: 379
+- **Dependencies Parsed**: 99 | **Vulnerabilities**: 23 | **Secrets**: 379
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -194,6 +194,8 @@ Showing top 60 representative components out of 251 across 10 module group(s):
 - **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.61.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.61.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.61.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.61.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `apis/backup_test.go:41` (`"Authorization": "eyJh***REDACTED***",`)

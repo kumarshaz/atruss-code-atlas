@@ -1,12 +1,12 @@
 {
   "repository": "getsentry/sentry-symfony",
-  "sha": "9d7ef36aef6fb75c86ecb837525580699ff74b88",
+  "sha": "ff3377d6938837c5623fc19c247bef3b920ad1e7",
   "ecosystem": "PHP",
   "metrics": {
-    "files_analyzed": 223,
-    "loc": 25264,
-    "sloc": 17341,
-    "component_count": 223,
+    "files_analyzed": 234,
+    "loc": 28105,
+    "sloc": 19306,
+    "component_count": 234,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 234,
+    "test_file_count": 247,
     "framework": "Symfony",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -559,6 +559,11 @@
               "run": "composer remove spiral/roadrunner-http spiral/roadrunner-worker --dev --no-interaction --no-update"
             },
             {
+              "name": "Remove Scheduler on unsupported PHP and Symfony versions",
+              "if": "${{ contains(fromJSON('[\"7.2\",\"7.3\",\"7.4\",\"8.0\"]'), matrix.php) || contains(fromJSON('[\"4.4.*\",\"5.*\"]'), matrix.symfony-version) }}",
+              "run": "composer remove symfony/scheduler --dev --no-interaction --no-update"
+            },
+            {
               "name": "Use PHPUnit 9 for lowest dependencies on newer PHP versions",
               "if": "${{ matrix.dependencies == 'lowest' && matrix.php != '7.2' }}",
               "run": "composer require phpunit/phpunit:^9.6.34 --dev --no-interaction --no-update"
@@ -588,6 +593,56 @@
                 "file": "build/coverage-report.xml",
                 "token": "${{ secrets.CODECOV_TOKEN }}"
               }
+            }
+          ]
+        },
+        "scheduler-symfony-82-tests": {
+          "name": "Scheduler tests (Symfony 8.2)",
+          "runs-on": "ubuntu-latest",
+          "env": {
+            "SYMFONY_REQUIRE": "8.2.*"
+          },
+          "steps": [
+            {
+              "name": "Checkout",
+              "uses": "actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0"
+            },
+            {
+              "name": "Setup PHP",
+              "uses": "shivammathur/setup-php@728c6c6b8cf02c2e48117716a91ee48313958a19",
+              "with": {
+                "php-version": "8.5",
+                "coverage": "none",
+                "tools": "flex"
+              }
+            },
+            {
+              "name": "Setup Problem Matchers for PHPUnit",
+              "run": "echo \"::add-matcher::${{ runner.tool_cache }}/phpunit.json\""
+            },
+            {
+              "name": "Remove unused dependencies",
+              "run": "composer remove vimeo/psalm phpstan/phpstan friendsofphp/php-cs-fixer --dev --no-interaction --no-update"
+            },
+            {
+              "name": "Allow beta releases",
+              "run": "composer config minimum-stability beta\ncomposer config prefer-stable true\n"
+            },
+            {
+              "name": "Resolve dependencies",
+              "run": "composer update --no-progress --no-interaction --prefer-dist --no-install --no-scripts --no-audit"
+            },
+            {
+              "name": "Install dependencies",
+              "run": "composer install --no-progress --no-interaction --prefer-dist --no-scripts"
+            },
+            {
+              "name": "Check the Symfony version",
+              "run": "composer show symfony/scheduler | grep -E '^versions : \\* v8\\.2\\.'\n"
+            },
+            {
+              "name": "Run tests",
+              "run": "vendor/bin/phpunit --filter Scheduler"
             }
           ]
         },
@@ -652,7 +707,7 @@
             },
             {
               "name": "Remove optional packages",
-              "run": "composer remove doctrine/dbal doctrine/doctrine-bundle symfony/messenger symfony/twig-bundle symfony/cache symfony/http-client --dev --no-update"
+              "run": "composer remove doctrine/dbal doctrine/doctrine-bundle symfony/messenger symfony/scheduler symfony/twig-bundle symfony/cache symfony/http-client --dev --no-update"
             },
             {
               "name": "Use PHPUnit 9 for lowest dependencies on newer PHP versions",
@@ -805,7 +860,15 @@
           "id": "tests",
           "name": "Tests",
           "runner": "ubuntu-latest",
-          "steps_count": 11,
+          "steps_count": 12,
+          "needs": [],
+          "environment": null
+        },
+        {
+          "id": "scheduler-symfony-82-tests",
+          "name": "Scheduler tests (Symfony 8.2)",
+          "runner": "ubuntu-latest",
+          "steps_count": 9,
           "needs": [],
           "environment": null
         },
@@ -835,7 +898,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
+        "node_count": 5,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -846,6 +909,7 @@
         "[CRITICAL] TEMPLATE_INJECTION: Job 'runtime-tests-frankenphp' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'runtime-tests-roadrunner' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[LOW] NO_TIMEOUT: Job 'tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'scheduler-symfony-82-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'missing-optional-packages-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'runtime-tests-frankenphp' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'runtime-tests-roadrunner' omits 'timeout-minutes', risking 360-minute hung runners."
@@ -858,8 +922,8 @@
           "message": "Job 'runtime-tests-frankenphp' step 2 uses unpinned action 'shivammathur/setup-php@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 231,
-          "end_line": 231,
+          "start_line": 277,
+          "end_line": 277,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -869,8 +933,8 @@
           "message": "Job 'runtime-tests-roadrunner' step 2 uses unpinned action 'shivammathur/setup-php@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 299,
-          "end_line": 299,
+          "start_line": 345,
+          "end_line": 345,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -880,8 +944,8 @@
           "message": "Job 'runtime-tests-frankenphp' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 257,
-          "end_line": 282,
+          "start_line": 303,
+          "end_line": 328,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -891,8 +955,8 @@
           "message": "Job 'runtime-tests-roadrunner' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 325,
-          "end_line": 354,
+          "start_line": 371,
+          "end_line": 400,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -903,7 +967,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
           "start_line": 21,
-          "end_line": 148,
+          "end_line": 152,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'scheduler-symfony-82-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/tests.yaml",
+          "start_line": 154,
+          "end_line": 194,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -913,8 +988,8 @@
           "message": "Job 'missing-optional-packages-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 150,
-          "end_line": 218,
+          "start_line": 196,
+          "end_line": 264,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -924,8 +999,8 @@
           "message": "Job 'runtime-tests-frankenphp' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 220,
-          "end_line": 286,
+          "start_line": 266,
+          "end_line": 332,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -935,8 +1010,8 @@
           "message": "Job 'runtime-tests-roadrunner' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 288,
-          "end_line": 358,
+          "start_line": 334,
+          "end_line": 404,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -946,24 +1021,28 @@
           "missing-optional-packages-tests": 0.0,
           "runtime-tests-frankenphp": 0.0,
           "runtime-tests-roadrunner": 0.0,
+          "scheduler-symfony-82-tests": 0.0,
           "tests": 0.0
         },
         "pagerank": {
-          "missing-optional-packages-tests": 0.25,
-          "runtime-tests-frankenphp": 0.25,
-          "runtime-tests-roadrunner": 0.25,
-          "tests": 0.25
+          "missing-optional-packages-tests": 0.2,
+          "runtime-tests-frankenphp": 0.2,
+          "runtime-tests-roadrunner": 0.2,
+          "scheduler-symfony-82-tests": 0.2,
+          "tests": 0.2
         },
         "downstream_impact": {
           "missing-optional-packages-tests": [],
           "runtime-tests-frankenphp": [],
           "runtime-tests-roadrunner": [],
+          "scheduler-symfony-82-tests": [],
           "tests": []
         },
         "critical_nodes": [
           "missing-optional-packages-tests",
           "runtime-tests-frankenphp",
           "runtime-tests-roadrunner",
+          "scheduler-symfony-82-tests",
           "tests"
         ],
         "max_blast_radius": 0
@@ -1131,6 +1210,12 @@
       "name": "RuntimeContextListener",
       "type": "module",
       "file": "src/EventListener/RuntimeContextListener.php",
+      "line": 1
+    },
+    {
+      "name": "SchedulerListener",
+      "type": "module",
+      "file": "src/EventListener/SchedulerListener.php",
       "line": 1
     },
     {
@@ -1638,6 +1723,12 @@
       "line": 1
     },
     {
+      "name": "scheduler_enabled",
+      "type": "module",
+      "file": "tests/DependencyInjection/Fixtures/php/scheduler_enabled.php",
+      "line": 1
+    },
+    {
       "name": "tracing_disabled",
       "type": "module",
       "file": "tests/DependencyInjection/Fixtures/php/tracing_disabled.php",
@@ -1782,6 +1873,12 @@
       "line": 1
     },
     {
+      "name": "SchedulerEnd2EndTest",
+      "type": "module",
+      "file": "tests/End2End/SchedulerEnd2EndTest.php",
+      "line": 1
+    },
+    {
       "name": "StrictTraceContinuationEnd2EndTest",
       "type": "module",
       "file": "tests/End2End/StrictTraceContinuationEnd2EndTest.php",
@@ -1869,6 +1966,12 @@
       "name": "KernelWithMonologErrorsAndExceptionLogChannel",
       "type": "module",
       "file": "tests/End2End/App/KernelWithMonologErrorsAndExceptionLogChannel.php",
+      "line": 1
+    },
+    {
+      "name": "KernelWithScheduler",
+      "type": "module",
+      "file": "tests/End2End/App/KernelWithScheduler.php",
       "line": 1
     },
     {
@@ -2034,6 +2137,36 @@
       "line": 1
     },
     {
+      "name": "FailingScheduledMessage",
+      "type": "module",
+      "file": "tests/End2End/App/Scheduler/FailingScheduledMessage.php",
+      "line": 1
+    },
+    {
+      "name": "FailingScheduledMessageHandler",
+      "type": "module",
+      "file": "tests/End2End/App/Scheduler/FailingScheduledMessageHandler.php",
+      "line": 1
+    },
+    {
+      "name": "ScheduleProvider",
+      "type": "module",
+      "file": "tests/End2End/App/Scheduler/ScheduleProvider.php",
+      "line": 1
+    },
+    {
+      "name": "ScheduledMessage",
+      "type": "module",
+      "file": "tests/End2End/App/Scheduler/ScheduledMessage.php",
+      "line": 1
+    },
+    {
+      "name": "ScheduledMessageHandler",
+      "type": "module",
+      "file": "tests/End2End/App/Scheduler/ScheduledMessageHandler.php",
+      "line": 1
+    },
+    {
       "name": "FactoryCallback",
       "type": "module",
       "file": "tests/End2End/Fixtures/FactoryCallback.php",
@@ -2106,6 +2239,12 @@
       "line": 1
     },
     {
+      "name": "SchedulerListenerTest",
+      "type": "module",
+      "file": "tests/EventListener/SchedulerListenerTest.php",
+      "line": 1
+    },
+    {
       "name": "SubRequestListenerTest",
       "type": "module",
       "file": "tests/EventListener/SubRequestListenerTest.php",
@@ -2127,6 +2266,12 @@
       "name": "TracingSubRequestListenerTest",
       "type": "module",
       "file": "tests/EventListener/TracingSubRequestListenerTest.php",
+      "line": 1
+    },
+    {
+      "name": "SendDailyReportMessage",
+      "type": "module",
+      "file": "tests/EventListener/Fixtures/SendDailyReportMessage.php",
       "line": 1
     },
     {
@@ -2311,10 +2456,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 67.44,
+    "overall_score": 67.12,
     "overall_grade": "D",
-    "technical_debt_score": 32.56,
-    "remediation_hours": 46.14,
+    "technical_debt_score": 32.88,
+    "remediation_hours": 46.72,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2346,17 +2491,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.29,
+        "score": 86.11,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=34, outdated=0, vulnerable=10, has_lockfile=False"
+        "details": "dependencies=36, outdated=0, vulnerable=10, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 61.0,
-        "grade": "D",
+        "score": 58.0,
+        "grade": "F",
         "weight": 0.15,
-        "details": "workflows=4, operational_antipatterns=9, parallel_branches=True"
+        "details": "workflows=4, operational_antipatterns=10, parallel_branches=True"
       }
     }
   },
@@ -2561,12 +2706,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "dragonmantank/cron-expression",
+      "version": "3.1",
+      "ecosystem": "composer",
+      "purl": "pkg:composer/dragonmantank/cron-expression@3.1",
+      "manifest_file": "composer.json",
+      "line": 32,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "friendsofphp/php-cs-fixer",
       "version": "2.19",
       "ecosystem": "composer",
       "purl": "pkg:composer/friendsofphp/php-cs-fixer@2.19",
       "manifest_file": "composer.json",
-      "line": 32,
+      "line": 33,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2579,7 +2737,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/masterminds/html5@2.8",
       "manifest_file": "composer.json",
-      "line": 33,
+      "line": 34,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2592,7 +2750,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/phpstan/extension-installer@1.0",
       "manifest_file": "composer.json",
-      "line": 34,
+      "line": 35,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2605,7 +2763,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/phpstan/phpstan@1.12.5",
       "manifest_file": "composer.json",
-      "line": 35,
+      "line": 36,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2618,7 +2776,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/phpstan/phpstan-phpunit@1.4.0",
       "manifest_file": "composer.json",
-      "line": 36,
+      "line": 37,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2631,7 +2789,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/phpstan/phpstan-symfony@1.4.10",
       "manifest_file": "composer.json",
-      "line": 37,
+      "line": 38,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2644,7 +2802,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/phpunit/phpunit@8.5.52",
       "manifest_file": "composer.json",
-      "line": 38,
+      "line": 39,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2657,7 +2815,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/browser-kit@4.4.20",
       "manifest_file": "composer.json",
-      "line": 39,
+      "line": 40,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2670,7 +2828,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/cache@4.4.20",
       "manifest_file": "composer.json",
-      "line": 40,
+      "line": 41,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2685,7 +2843,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/dom-crawler@4.4.20",
       "manifest_file": "composer.json",
-      "line": 41,
+      "line": 42,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2700,7 +2858,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/framework-bundle@4.4.20",
       "manifest_file": "composer.json",
-      "line": 42,
+      "line": 43,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2713,7 +2871,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/http-client@4.4.20",
       "manifest_file": "composer.json",
-      "line": 43,
+      "line": 44,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2730,7 +2888,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/messenger@4.4.20",
       "manifest_file": "composer.json",
-      "line": 44,
+      "line": 45,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2743,7 +2901,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/monolog-bundle@3.4",
       "manifest_file": "composer.json",
-      "line": 45,
+      "line": 46,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2756,7 +2914,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/phpunit-bridge@5.2.6",
       "manifest_file": "composer.json",
-      "line": 46,
+      "line": 47,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2769,7 +2927,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/process@4.4.20",
       "manifest_file": "composer.json",
-      "line": 47,
+      "line": 48,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2780,12 +2938,25 @@
       ]
     },
     {
+      "name": "symfony/scheduler",
+      "version": "6.4",
+      "ecosystem": "composer",
+      "purl": "pkg:composer/symfony/scheduler@6.4",
+      "manifest_file": "composer.json",
+      "line": 49,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "symfony/security-core",
       "version": "4.4.20",
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/security-core@4.4.20",
       "manifest_file": "composer.json",
-      "line": 48,
+      "line": 50,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2800,7 +2971,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/security-http@4.4.20",
       "manifest_file": "composer.json",
-      "line": 49,
+      "line": 51,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2818,7 +2989,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/symfony/twig-bundle@4.4.20",
       "manifest_file": "composer.json",
-      "line": 50,
+      "line": 52,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -2831,7 +3002,7 @@
       "ecosystem": "composer",
       "purl": "pkg:composer/vimeo/psalm@4.3",
       "manifest_file": "composer.json",
-      "line": 51,
+      "line": 53,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -3020,7 +3191,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "composer.json",
-      "line": 40
+      "line": 41
     },
     {
       "id": "GHSA-x6g4-fwcc-jj8w",
@@ -3033,7 +3204,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 41
+      "line": 42
     },
     {
       "id": "GHSA-9c3x-r3wp-mgxm",
@@ -3046,7 +3217,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "composer.json",
-      "line": 43
+      "line": 44
     },
     {
       "id": "GHSA-c7hm-wqwp-f9v8",
@@ -3059,7 +3230,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "composer.json",
-      "line": 43
+      "line": 44
     },
     {
       "id": "GHSA-gq53-v8w2-gjhj",
@@ -3072,7 +3243,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "composer.json",
-      "line": 43
+      "line": 44
     },
     {
       "id": "GHSA-qq5c-677p-737q",
@@ -3085,7 +3256,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 47
+      "line": 48
     },
     {
       "id": "GHSA-r39x-jcww-82v6",
@@ -3098,7 +3269,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 47
+      "line": 48
     },
     {
       "id": "GHSA-5pv8-ppvj-4h68",
@@ -3111,7 +3282,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 48
+      "line": 50
     },
     {
       "id": "GHSA-5w3m-mfwg-9f8r",
@@ -3124,7 +3295,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 49
+      "line": 51
     },
     {
       "id": "GHSA-6h46-9jf5-q59x",
@@ -3137,7 +3308,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 49
+      "line": 51
     },
     {
       "id": "GHSA-8f57-m8wj-x65w",
@@ -3150,7 +3321,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 49
+      "line": 51
     },
     {
       "id": "GHSA-ph86-p8f6-f9r2",
@@ -3163,70 +3334,77 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "composer.json",
-      "line": 49
+      "line": 51
     }
   ],
   "secrets": [],
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
+      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
       "source_type": "code_module",
       "target": "pr-classifiers.yml#classify",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
+      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
       "source_type": "code_module",
       "target": "static-analysis.yaml#php-cs-fixer",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
+      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
       "source_type": "code_module",
       "target": "static-analysis.yaml#phpstan",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
+      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
       "source_type": "code_module",
       "target": "static-analysis.yaml#psalm",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
+      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
       "source_type": "code_module",
       "target": "tests.yaml#missing-optional-packages-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
+      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
       "source_type": "code_module",
       "target": "tests.yaml#runtime-tests-frankenphp",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
+      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
       "source_type": "code_module",
       "target": "tests.yaml#runtime-tests-roadrunner",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
+      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
+      "source_type": "code_module",
+      "target": "tests.yaml#scheduler-symfony-82-tests",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
       "source_type": "code_module",
       "target": "tests.yaml#tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "66e618e4-9a2b-4639-9001-6b35051d1050",
+      "source": "a1d5411a-31ad-4300-8de8-be23eeb64a96",
       "source_type": "code_module",
       "target": "publish-release.yaml#release",
       "target_type": "ci_job",

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for TryGhost/Ghost-CLI
 # Repository Architecture Analysis: TryGhost/Ghost-CLI
 
 ## Metadata
-- **SHA**: `d44230b50365aed2720b81c96c0d5c6d665b1003`
+- **SHA**: `912f422ebb4b03e1cb7ceb53c54caab1edaf0772`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for TryGhost/Ghost-CLI
 - **component_count**: 4
 - **dead_code_count**: 3
 - **dead_code_symbols**: 3 entry(ies)
-- **duplication_pct**: 89.17
+- **duplication_pct**: 89.19
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 217
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 37695
+- **loc**: 37751
 - **max_cognitive_complexity**: 60
 - **max_cyclomatic_complexity**: 25
-- **sloc**: 30186
+- **sloc**: 30231
 - **test_file_count**: 133
 
 # Architecture: TryGhost/Ghost-CLI
 
 ## Context
 - **Repository**: `TryGhost/Ghost-CLI`
-- **SHA**: `d44230b50365aed2720b81c96c0d5c6d665b1003`
+- **SHA**: `912f422ebb4b03e1cb7ceb53c54caab1edaf0772`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -69,7 +69,7 @@ graph TD;
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 53.64 | 0.20 | avg_cc=3.09, max_cc=25, duplication=89.17%, dead_code=3 |
+| Code Quality | `F` | 53.64 | 0.20 | avg_cc=3.09, max_cc=25, duplication=89.19%, dead_code=3 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=42, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=2.84, max_cognitive=60, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `F` | 53.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=True |
@@ -78,7 +78,7 @@ graph TD;
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.17) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.19) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (60.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (25.0) exceeds policy threshold (20.0).
 
@@ -110,7 +110,7 @@ graph TD;
 - `global-modules` `2.0.0` (npm, `package.json`)
 - `has-ansi` `6.0.2` (npm, `package.json`)
 - `ini` `7.0.0` (npm, `package.json`)
-- `inquirer` `14.3.1` (npm, `package.json`)
+- `inquirer` `15.0.0` (npm, `package.json`)
 - `jsonwebtoken` `9.0.3` (npm, `package.json`)
 - `ky` `1.14.3` (npm, `package.json`)
 - `listr2` `11.4.1` (npm, `package.json`)

@@ -1,11 +1,11 @@
 {
   "repository": "argoproj/argo-helm",
-  "sha": "7b76ced600c2094d62e90018facd59e870b55aa4",
+  "sha": "b4e4387cc72b557e4814cb264b3c7eeda64823d2",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 309,
-    "loc": 92152,
-    "sloc": 86377,
+    "loc": 92315,
+    "sloc": 86526,
     "component_count": 304,
     "avg_cyclomatic_complexity": 3.78,
     "max_cyclomatic_complexity": 11,
@@ -171,7 +171,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -200,7 +200,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -226,7 +226,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -240,7 +240,7 @@
             },
             {
               "name": "Run zizmor",
-              "uses": "zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd",
+              "uses": "zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1",
               "with": {
                 "inputs": ".github/workflows/",
                 "advanced-security": false,
@@ -363,7 +363,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -400,7 +400,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -622,7 +622,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -722,7 +722,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -746,7 +746,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -851,13 +851,13 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
             },
             {
-              "uses": "amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6",
+              "uses": "amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5",
               "env": {
                 "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
               },
@@ -1008,7 +1008,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1030,7 +1030,7 @@
               "name": "Get release App token",
               "if": "steps.fold.outputs.folded == 'true'",
               "id": "app-token",
-              "uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
               "with": {
                 "client-id": "${{ vars.RELEASE_APP_CLIENT_ID }}",
                 "private-key": "${{ secrets.RELEASE_APP_PRIVATE_KEY }}",
@@ -1061,7 +1061,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1152,7 +1152,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1372,7 +1372,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+              "uses": "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1395,10 +1395,10 @@
             },
             {
               "name": "Self-hosted Renovate",
-              "uses": "renovatebot/github-action@7b402fe76b7bc4273576663a09be2f0f85266e2f",
+              "uses": "renovatebot/github-action@0f8f1d776438c9c3eac685549bef128e74fc332d",
               "with": {
                 "configurationFile": ".github/configs/renovate-config.js",
-                "renovate-version": "44.202.0",
+                "renovate-version": "44.264.1",
                 "token": "${{ steps.sts.outputs.token }}",
                 "mount-docker-socket": true
               },
@@ -1480,7 +1480,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }
@@ -1494,7 +1494,7 @@
             },
             {
               "name": "Run analysis",
-              "uses": "ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e",
+              "uses": "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
               "with": {
                 "results_file": "results.sarif",
                 "results_format": "sarif",
@@ -1512,7 +1512,7 @@
             },
             {
               "name": "Upload to code-scanning",
-              "uses": "github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066",
+              "uses": "github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934",
               "with": {
                 "sarif_file": "results.sarif"
               }
@@ -1587,7 +1587,7 @@
           "steps": [
             {
               "name": "Harden the runner (Audit all outbound calls)",
-              "uses": "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a",
+              "uses": "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
               "with": {
                 "egress-policy": "audit"
               }

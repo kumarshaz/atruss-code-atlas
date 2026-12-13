@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/hoglake
 # Repository Architecture Analysis: PostHog/hoglake
 
 ## Metadata
-- **SHA**: `af8984a6816aab3e144831676196fd9dd72f8e41`
+- **SHA**: `8b3f8d2945ef2b267b3dc095338d6d9c72382645`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 6.34
-- **avg_cyclomatic_complexity**: 8.13
-- **component_count**: 60
+- **avg_cognitive_complexity**: 6.46
+- **avg_cyclomatic_complexity**: 8.25
+- **component_count**: 61
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 81.13
+- **duplication_pct**: 81.45
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1054
+- **files_analyzed**: 1079
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 436368
-- **max_cognitive_complexity**: 605
-- **max_cyclomatic_complexity**: 992
-- **sloc**: 329643
-- **test_file_count**: 1832
+- **loc**: 451269
+- **max_cognitive_complexity**: 626
+- **max_cyclomatic_complexity**: 1022
+- **sloc**: 341652
+- **test_file_count**: 1877
 
 # Architecture: PostHog/hoglake
 
 ## Context
 - **Repository**: `PostHog/hoglake`
-- **SHA**: `af8984a6816aab3e144831676196fd9dd72f8e41`
+- **SHA**: `8b3f8d2945ef2b267b3dc095338d6d9c72382645`
 - **Ecosystem**: Java
 - **Framework**: Unknown
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["PostHog/hoglake (60 components)"]):::atlasRoot
-    subgraph sg_dir_0_webui["webui (37)"]
+    repo_root(["PostHog/hoglake (61 components)"]):::atlasRoot
+    subgraph sg_dir_0_webui["webui (38)"]
       direction TB
-      dir_0_webui["webui (37)"]:::atlasCategory
-      sub_0_0_src["src (36)"]:::atlasWorkflow
+      dir_0_webui["webui (38)"]:::atlasCategory
+      sub_0_0_src["src (37)"]:::atlasWorkflow
       dir_0_webui --> sub_0_0_src
       sub_0_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_0_webui --> sub_0_1__module_root_
@@ -79,87 +79,96 @@ graph TD;
 ```
 
 ## Component Details
-- **docker-compose.live-millrace** (`ci/docker-compose.live-millrace.yml`): module
-- **BufferedService** (`hedgerow/src/hedgerow/buffered_service.py`): SERVICE
-- **Service** (`hedgerow/tests/test_buffered_cli.py`): SERVICE (deps: BufferedService)
-- **MaintenanceService** (`millrace/maintenance.py`): SERVICE
-- **StageManager** (`millrace/stage.py`): SERVICE
+
+Showing top 60 representative components out of 61 across 5 module group(s):
+
+- **Module `webui`** (38 components — UI_COMPONENT: 37, MODULE: 1)
+- **Module `pyhoglake-variant-codec`** (17 components — module: 17)
+- **Module `millrace`** (3 components — SERVICE: 3)
+- **Module `hedgerow`** (2 components — SERVICE: 2)
+- **Module `ci`** (1 components — module: 1)
+
+- **CatalogPage** (`webui/src/pages/CatalogPage.tsx`): UI_COMPONENT (deps: AuthStatus, ChangeBadge, ClampedText, ErrorBox, LedgerUnavailableNotice, OperatorTokenNotice (+13 more))
+- **NamespacePage** (`webui/src/pages/NamespacePage.tsx`): UI_COMPONENT (deps: AuthStatus, ChangeBadge, ClampedText, ErrorBox, OperatorTokenNotice, ProxyAuthStatus (+8 more))
+- **CentralMaintenancePage** (`webui/src/pages/CentralMaintenancePage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, LedgerUnavailableNotice, OperatorTokenNotice, ProxyAuthStatus, RUN_TASK_FILTERS (+7 more))
+- **TablePage** (`webui/src/pages/TablePage.tsx`): UI_COMPONENT (deps: ChangeBadge, ClampedText, CopyButton, ErrorBox, PartitionLookupPanel, PathCell (+7 more))
+- **App** (`webui/src/App.tsx`): UI_COMPONENT (deps: CatalogPage, CatalogsPage, CentralMaintenancePage, ConsumersPage, DatabasePage, Layout (+5 more))
+- **CatalogsPage** (`webui/src/pages/CatalogsPage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, PathCell, ProxyAuthStatus, SignInPanel (+4 more))
+- **MaintenancePage** (`webui/src/pages/MaintenancePage.tsx`): UI_COMPONENT (deps: ErrorBox, LedgerUnavailableNotice, RUN_TASK_FILTERS, RunOutcomeBadge, RunStateBadge, RunSummary (+4 more))
+- **PartitionLookupPanel** (`webui/src/components/PartitionLookupPanel.tsx`): UI_COMPONENT (deps: ChangeBadge, CopyButton, ErrorBox, PathCell, RemoteBadge, RemoteLine (+4 more))
+- **DatabasePage** (`webui/src/pages/DatabasePage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, ProxyAuthStatus, SignInPanel, SkeletonBlock (+2 more))
+- **MetricsPage** (`webui/src/pages/MetricsPage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, ProxyAuthStatus, SignInPanel, SkeletonBlock (+2 more))
+- **ConsumersPage** (`webui/src/pages/ConsumersPage.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh)
+- **Layout** (`webui/src/components/Layout.tsx`): UI_COMPONENT (deps: AuthStatus, EXPIRY_WARNING_SECONDS, OperatorTokenNotice, ProxyAuthStatus, SignInPanel)
+- **PartitionsPage** (`webui/src/pages/PartitionsPage.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows, SortableTh)
+- **LedgerUnavailableNotice** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
+- **RUN_TASK_FILTERS** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
+- **RunOutcomeBadge** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
+- **RunStateBadge** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
+- **RunSummary** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
+- **RunsTable** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
+- **AuthStatus** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
+- **ClampedText** (`webui/src/components/ClampedText.tsx`): UI_COMPONENT (deps: CopyButton)
+- **ErrorBox** (`webui/src/components/ErrorBox.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
 - **JournalingStageManager** (`millrace/tests/test_consumer.py`): SERVICE (deps: StageManager)
-- **decode** (`pyhoglake-variant-codec/fuzz/fuzz_targets/decode.rs`): module
-- **encode_json** (`pyhoglake-variant-codec/fuzz/fuzz_targets/encode_json.rs`): module
+- **OperatorTokenNotice** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
+- **PathCell** (`webui/src/components/PathCell.tsx`): UI_COMPONENT (deps: CopyButton)
+- **ProxyAuthStatus** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
+- **Service** (`hedgerow/tests/test_buffered_cli.py`): SERVICE (deps: BufferedService)
+- **SignInPanel** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
+- **BufferedService** (`hedgerow/src/hedgerow/buffered_service.py`): SERVICE
+- **ChangeBadge** (`webui/src/components/badges.tsx`): UI_COMPONENT
+- **CopyButton** (`webui/src/components/CopyButton.tsx`): UI_COMPONENT
+- **EXPIRY_WARNING_SECONDS** (`webui/src/lib/auth.ts`): UI_COMPONENT
+- **MaintenanceService** (`millrace/maintenance.py`): SERVICE
+- **RemoteBadge** (`webui/src/components/badges.tsx`): UI_COMPONENT
+- **RemoteLine** (`webui/src/components/badges.tsx`): UI_COMPONENT
+- **SkeletonBlock** (`webui/src/components/Skeleton.tsx`): UI_COMPONENT
+- **SkeletonRows** (`webui/src/components/Skeleton.tsx`): UI_COMPONENT
+- **SnapshotId** (`webui/src/components/SnapshotId.tsx`): UI_COMPONENT
+- **SortableTh** (`webui/src/components/SortableTh.tsx`): UI_COMPONENT
+- **StageManager** (`millrace/stage.py`): SERVICE
+- **StatsStateBadge** (`webui/src/components/badges.tsx`): UI_COMPONENT
+- **TimeSeriesChart** (`webui/src/components/TimeSeriesChart.tsx`): UI_COMPONENT
 - **consts** (`pyhoglake-variant-codec/src/consts.rs`): module
+- **decode** (`pyhoglake-variant-codec/fuzz/fuzz_targets/decode.rs`): module
+- **decode** (`pyhoglake-variant-codec/tests/decode.rs`): module
+- **docker-compose.live-millrace** (`ci/docker-compose.live-millrace.yml`): module
+- **encode** (`pyhoglake-variant-codec/tests/encode.rs`): module
+- **encode_json** (`pyhoglake-variant-codec/fuzz/fuzz_targets/encode_json.rs`): module
+- **hoglake-webui** (`webui/package.json`): MODULE
 - **lib** (`pyhoglake-variant-codec/src/lib.rs`): module
-- **python** (`pyhoglake-variant-codec/src/python.rs`): module
 - **mod** (`pyhoglake-variant-codec/src/decode/mod.rs`): module
+- **mod** (`pyhoglake-variant-codec/src/encode/mod.rs`): module
+- **mod** (`pyhoglake-variant-codec/tests/oracle/mod.rs`): module
+- **parse** (`pyhoglake-variant-codec/src/encode/parse.rs`): module
+- **python** (`pyhoglake-variant-codec/src/python.rs`): module
+- **shred** (`pyhoglake-variant-codec/src/encode/shred.rs`): module
+- **shred** (`pyhoglake-variant-codec/tests/shred.rs`): module
 - **storage** (`pyhoglake-variant-codec/src/decode/storage.rs`): module
 - **tagged** (`pyhoglake-variant-codec/src/decode/tagged.rs`): module
 - **value** (`pyhoglake-variant-codec/src/decode/value.rs`): module
-- **mod** (`pyhoglake-variant-codec/src/encode/mod.rs`): module
-- **parse** (`pyhoglake-variant-codec/src/encode/parse.rs`): module
-- **shred** (`pyhoglake-variant-codec/src/encode/shred.rs`): module
-- **write** (`pyhoglake-variant-codec/src/encode/write.rs`): module
-- **decode** (`pyhoglake-variant-codec/tests/decode.rs`): module
-- **encode** (`pyhoglake-variant-codec/tests/encode.rs`): module
-- **shred** (`pyhoglake-variant-codec/tests/shred.rs`): module
-- **mod** (`pyhoglake-variant-codec/tests/oracle/mod.rs`): module
-- **hoglake-webui** (`webui/package.json`): MODULE
-- **App** (`webui/src/App.tsx`): UI_COMPONENT (deps: CatalogPage, CatalogsPage, CentralMaintenancePage, ConsumersPage, DatabasePage, Layout, MaintenancePage, MetricsPage, NamespacePage, PartitionsPage, TablePage)
-- **ProxyAuthStatus** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
-- **AuthStatus** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
-- **SignInPanel** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
-- **OperatorTokenNotice** (`webui/src/components/Auth.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
-- **ClampedText** (`webui/src/components/ClampedText.tsx`): UI_COMPONENT (deps: CopyButton)
-- **CopyButton** (`webui/src/components/CopyButton.tsx`): UI_COMPONENT
-- **ErrorBox** (`webui/src/components/ErrorBox.tsx`): UI_COMPONENT (deps: EXPIRY_WARNING_SECONDS)
-- **Layout** (`webui/src/components/Layout.tsx`): UI_COMPONENT (deps: AuthStatus, EXPIRY_WARNING_SECONDS, OperatorTokenNotice, ProxyAuthStatus, SignInPanel)
-- **PartitionLookupPanel** (`webui/src/components/PartitionLookupPanel.tsx`): UI_COMPONENT (deps: ChangeBadge, CopyButton, ErrorBox, RemoteBadge, RemoteLine, SkeletonBlock, SkeletonRows, SnapshotId, StatsStateBadge)
-- **SkeletonRows** (`webui/src/components/Skeleton.tsx`): UI_COMPONENT
-- **SkeletonBlock** (`webui/src/components/Skeleton.tsx`): UI_COMPONENT
-- **SnapshotId** (`webui/src/components/SnapshotId.tsx`): UI_COMPONENT
-- **SortableTh** (`webui/src/components/SortableTh.tsx`): UI_COMPONENT
-- **TimeSeriesChart** (`webui/src/components/TimeSeriesChart.tsx`): UI_COMPONENT
-- **StatsStateBadge** (`webui/src/components/badges.tsx`): UI_COMPONENT
-- **ChangeBadge** (`webui/src/components/badges.tsx`): UI_COMPONENT
-- **RemoteBadge** (`webui/src/components/badges.tsx`): UI_COMPONENT
-- **RemoteLine** (`webui/src/components/badges.tsx`): UI_COMPONENT
-- **RunStateBadge** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
-- **RunOutcomeBadge** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
-- **RunSummary** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
-- **RUN_TASK_FILTERS** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
-- **RunsTable** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
-- **LedgerUnavailableNotice** (`webui/src/components/maintenance.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows)
-- **EXPIRY_WARNING_SECONDS** (`webui/src/lib/auth.ts`): UI_COMPONENT
-- **CatalogPage** (`webui/src/pages/CatalogPage.tsx`): UI_COMPONENT (deps: AuthStatus, ChangeBadge, ClampedText, ErrorBox, LedgerUnavailableNotice, OperatorTokenNotice, ProxyAuthStatus, RUN_TASK_FILTERS, RemoteBadge, RemoteLine, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SignInPanel, SkeletonBlock, SkeletonRows, SnapshotId, StatsStateBadge)
-- **CatalogsPage** (`webui/src/pages/CatalogsPage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, ProxyAuthStatus, SignInPanel, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh)
-- **CentralMaintenancePage** (`webui/src/pages/CentralMaintenancePage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, LedgerUnavailableNotice, OperatorTokenNotice, ProxyAuthStatus, RUN_TASK_FILTERS, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SignInPanel, SkeletonBlock, SkeletonRows)
-- **ConsumersPage** (`webui/src/pages/ConsumersPage.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh)
-- **DatabasePage** (`webui/src/pages/DatabasePage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, ProxyAuthStatus, SignInPanel, SkeletonBlock, SkeletonRows, SortableTh)
-- **MaintenancePage** (`webui/src/pages/MaintenancePage.tsx`): UI_COMPONENT (deps: ErrorBox, LedgerUnavailableNotice, RUN_TASK_FILTERS, RunOutcomeBadge, RunStateBadge, RunSummary, RunsTable, SkeletonBlock, SkeletonRows, SnapshotId)
-- **MetricsPage** (`webui/src/pages/MetricsPage.tsx`): UI_COMPONENT (deps: AuthStatus, ErrorBox, OperatorTokenNotice, ProxyAuthStatus, SignInPanel, SkeletonBlock, SkeletonRows, TimeSeriesChart)
-- **NamespacePage** (`webui/src/pages/NamespacePage.tsx`): UI_COMPONENT (deps: AuthStatus, ChangeBadge, ClampedText, ErrorBox, OperatorTokenNotice, ProxyAuthStatus, RemoteBadge, RemoteLine, SignInPanel, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh, StatsStateBadge)
-- **PartitionsPage** (`webui/src/pages/PartitionsPage.tsx`): UI_COMPONENT (deps: ErrorBox, SkeletonBlock, SkeletonRows, SortableTh)
-- **TablePage** (`webui/src/pages/TablePage.tsx`): UI_COMPONENT (deps: ChangeBadge, ClampedText, CopyButton, ErrorBox, PartitionLookupPanel, RemoteBadge, RemoteLine, SkeletonBlock, SkeletonRows, SnapshotId, SortableTh, StatsStateBadge)
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.77/100)
-- **Technical Debt Score**: 64.23
-- **Estimated Remediation Effort**: 305.53h
+- **Overall Grade**: `F` (35.57/100)
+- **Technical Debt Score**: 64.43
+- **Estimated Remediation Effort**: 338.65h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 27.48 | 0.20 | avg_cc=8.13, max_cc=992, duplication=81.13%, dead_code=1 |
-| Dependency Health | `A` | 98.87 | 0.15 | dependencies=531, outdated=0, vulnerable=12, has_lockfile=True |
-| Maintainability | `F` | 32.98 | 0.15 | avg_cognitive=6.34, max_cognitive=605, fitness_violations=3, oversized_files=25 |
+| Code Quality | `F` | 27.00 | 0.20 | avg_cc=8.25, max_cc=1022, duplication=81.45%, dead_code=1 |
+| Dependency Health | `A` | 98.50 | 0.15 | dependencies=534, outdated=0, vulnerable=16, has_lockfile=True |
+| Maintainability | `F` | 32.62 | 0.15 | avg_cognitive=6.46, max_cognitive=626, fitness_violations=3, oversized_files=25 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=18, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=94, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=26, secrets=107, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (81.13) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (605.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (992.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (81.45) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (626.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (1022.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **hoglake-bench** (`bench`, python, uv) -> internal deps: `pyhoglake`
@@ -170,9 +179,10 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 531 | **Vulnerabilities**: 19 | **Secrets**: 94
+- **Dependencies Parsed**: 534 | **Vulnerabilities**: 26 | **Secrets**: 107
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-6h9h-5c4r-fqgf`** `thrift` `0.22.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6pjx-3pjc-mrj8`** `thrift` `0.22.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `8.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -192,10 +202,16 @@ graph TD;
 - **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.45` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.45` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0555`** `chrono-tz` `0.10.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0649`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0649`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0650`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0650`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0659`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0659`** `serde_json` `1.0.154` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt:64` (`private const val KEY_X = "DJAd***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt:65` (`private const val KEY_Y = "HIhw***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt:66` (`private const val KEY_X = "DJAd***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt:67` (`private const val KEY_Y = "HIhw***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt:1075` (`private const val TOKEN = "eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/kotlin/com/posthog/hoglake/hoglite/HogliteScopedNamespaceClientTest.kt:1076` (`private const val OTHER_TOKEN = "eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:45` (`"token": "eyJh***REDACTED***",`)
@@ -233,7 +249,7 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1592` (`"token": "eyJh***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1653` (`"token": "eyJh***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1714` (`"token": "eyJh***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/read-session-vectors.json:123` (`"token": "eyJh***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `server/src/test/resources/oauth/contract-vectors.json:1773` (`"token": "eyJh***REDACTED***",`)
 
 ### Inventory Sample
 - `ch.qos.logback:logback-classic` `1.6.8` (Maven, `server/build.gradle.kts`)
@@ -243,20 +259,21 @@ graph TD;
 - `com.fasterxml.jackson.module:jackson-module-kotlin` `2.23.0` (Maven, `server/build.gradle.kts`)
 - `com.zaxxer:HikariCP` `7.1.0` (Maven, `server/build.gradle.kts`)
 - `com.zaxxer:HikariCP` `7.1.0` (Maven, `server/trino/build.gradle.kts`)
-- `dev.hardwood:hardwood-core` `1.1.0.Beta3` (Maven, `server/trino/build.gradle.kts`)
+- `dev.hardwood:hardwood-core` `1.1.0.CR1` (Maven, `server/trino/build.gradle.kts`)
 - `io.github.oshai:kotlin-logging-jvm` `8.0.7` (Maven, `server/build.gradle.kts`)
 - `io.kotest:kotest-property` `6.2.7` (Maven, `server/build.gradle.kts`)
-- `io.ktor:ktor-client-content-negotiation` `3.6.1` (Maven, `server/build.gradle.kts`)
-- `io.ktor:ktor-serialization-jackson` `3.6.1` (Maven, `server/build.gradle.kts`)
-- `io.ktor:ktor-server-call-logging` `3.6.1` (Maven, `server/build.gradle.kts`)
-- `io.ktor:ktor-server-content-negotiation` `3.6.1` (Maven, `server/build.gradle.kts`)
-- `io.ktor:ktor-server-core` `3.6.1` (Maven, `server/build.gradle.kts`)
-- `io.ktor:ktor-server-core` `3.6.1` (Maven, `server/trino/build.gradle.kts`)
-- `io.ktor:ktor-server-metrics-micrometer` `3.6.1` (Maven, `server/build.gradle.kts`)
-- `io.ktor:ktor-server-netty` `3.6.1` (Maven, `server/build.gradle.kts`)
-- `io.ktor:ktor-server-netty` `3.6.1` (Maven, `server/trino/build.gradle.kts`)
-- `io.ktor:ktor-server-status-pages` `3.6.1` (Maven, `server/build.gradle.kts`)
-- `io.ktor:ktor-server-test-host` `3.6.1` (Maven, `server/build.gradle.kts`)
+- `io.ktor:ktor-client-content-negotiation` `3.6.2` (Maven, `server/build.gradle.kts`)
+- `io.ktor:ktor-serialization-jackson` `3.6.2` (Maven, `server/build.gradle.kts`)
+- `io.ktor:ktor-server-call-logging` `3.6.2` (Maven, `server/build.gradle.kts`)
+- `io.ktor:ktor-server-compression` `3.6.2` (Maven, `server/build.gradle.kts`)
+- `io.ktor:ktor-server-content-negotiation` `3.6.2` (Maven, `server/build.gradle.kts`)
+- `io.ktor:ktor-server-core` `3.6.2` (Maven, `server/build.gradle.kts`)
+- `io.ktor:ktor-server-core` `3.6.2` (Maven, `server/trino/build.gradle.kts`)
+- `io.ktor:ktor-server-metrics-micrometer` `3.6.2` (Maven, `server/build.gradle.kts`)
+- `io.ktor:ktor-server-netty` `3.6.2` (Maven, `server/build.gradle.kts`)
+- `io.ktor:ktor-server-netty` `3.6.2` (Maven, `server/trino/build.gradle.kts`)
+- `io.ktor:ktor-server-status-pages` `3.6.2` (Maven, `server/build.gradle.kts`)
+- `io.ktor:ktor-server-test-host` `3.6.2` (Maven, `server/build.gradle.kts`)
 - `io.micrometer:micrometer-registry-prometheus` `1.18.0` (Maven, `server/build.gradle.kts`)
 - `io.trino:trino-jdbc` `484` (Maven, `server/trino/build.gradle.kts`)
 - `net.logstash.logback:logstash-logback-encoder` `8.1` (Maven, `server/build.gradle.kts`)
@@ -265,8 +282,7 @@ graph TD;
 - `org.apache.parquet:parquet-hadoop` `1.18.2` (Maven, `server/build.gradle.kts`)
 - `org.assertj:assertj-core` `3.27.7` (Maven, `server/build.gradle.kts`)
 - `org.assertj:assertj-core` `3.27.7` (Maven, `server/trino/build.gradle.kts`)
-- `org.awaitility:awaitility` `4.3.0` (Maven, `server/build.gradle.kts`)
-- ... (+501 more dependencies)
+- ... (+504 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -279,8 +295,8 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod_bench["bench"]:::atlasCategory
-        mod_ca883f75_bcdd_4b38_a840_7933dfceab2b["ca883f75-bcdd-4b38-a840-7933dfceab2b"]:::atlasCategory
         mod_ci["ci"]:::atlasCategory
+        mod_d4617435_8752_4a5e_b5bd_7547751374c6["d4617435-8752-4a5e-b5bd-7547751374c6"]:::atlasCategory
         mod_hedgerow["hedgerow"]:::atlasCategory
         mod_millrace["millrace"]:::atlasCategory
         mod_pyhoglake["pyhoglake"]:::atlasCategory
@@ -355,12 +371,6 @@ flowchart LR
     mod_bench -->|DEPLOYED_BY| job_bench_image_yml_publish
     mod_bench -->|PACKAGED_BY| art_bench_Dockerfile
     mod_bench -->|PACKAGED_BY| art_millrace_Dockerfile
-    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|BUILT_BY| job_bench_image_yml_image
-    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|BUILT_BY| job_millrace_image_yml_image
-    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|BUILT_BY| job_webui_yml_webui_test
-    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|DEPLOYED_BY| job_bench_image_yml_publish
-    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|DEPLOYED_BY| job_millrace_image_yml_publish
-    mod_ca883f75_bcdd_4b38_a840_7933dfceab2b -->|PACKAGED_BY| art_server_docker_compose_yml
     mod_ci -->|BUILT_BY| job_bench_image_yml_image
     mod_ci -->|BUILT_BY| job_changeset_hygiene_yml_check
     mod_ci -->|BUILT_BY| job_ci_python_yml_codec_version
@@ -386,6 +396,12 @@ flowchart LR
     mod_ci -->|PACKAGED_BY| art_server_Dockerfile
     mod_ci -->|PACKAGED_BY| art_server_docker_compose_yml
     mod_ci -->|PACKAGED_BY| art_webui_Dockerfile
+    mod_d4617435_8752_4a5e_b5bd_7547751374c6 -->|BUILT_BY| job_bench_image_yml_image
+    mod_d4617435_8752_4a5e_b5bd_7547751374c6 -->|BUILT_BY| job_millrace_image_yml_image
+    mod_d4617435_8752_4a5e_b5bd_7547751374c6 -->|BUILT_BY| job_webui_yml_webui_test
+    mod_d4617435_8752_4a5e_b5bd_7547751374c6 -->|DEPLOYED_BY| job_bench_image_yml_publish
+    mod_d4617435_8752_4a5e_b5bd_7547751374c6 -->|DEPLOYED_BY| job_millrace_image_yml_publish
+    mod_d4617435_8752_4a5e_b5bd_7547751374c6 -->|PACKAGED_BY| art_server_docker_compose_yml
     mod_hedgerow -->|BUILT_BY| job_semgrep_yml_semgrep_general
     mod_hedgerow -->|BUILT_BY| job_semgrep_yml_semgrep_python
     mod_hedgerow -->|PACKAGED_BY| art_bench_Dockerfile
@@ -511,12 +527,6 @@ flowchart LR
 - `bench` (code_module) --[DEPLOYED_BY]--> `bench-image.yml#publish` (ci_job)
 - `bench` (code_module) --[PACKAGED_BY]--> `bench/Dockerfile` (container)
 - `bench` (code_module) --[PACKAGED_BY]--> `millrace/Dockerfile` (container)
-- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
-- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[BUILT_BY]--> `millrace-image.yml#image` (ci_job)
-- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[BUILT_BY]--> `webui.yml#webui-test` (ci_job)
-- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[DEPLOYED_BY]--> `bench-image.yml#publish` (ci_job)
-- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[DEPLOYED_BY]--> `millrace-image.yml#publish` (ci_job)
-- `ca883f75-bcdd-4b38-a840-7933dfceab2b` (code_module) --[PACKAGED_BY]--> `server/docker-compose.yml` (container)
 - `ci` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `changeset-hygiene.yml#check` (ci_job)
 - `ci` (code_module) --[BUILT_BY]--> `ci-python.yml#codec-version` (ci_job)
@@ -540,6 +550,12 @@ flowchart LR
 - `ci` (code_module) --[PACKAGED_BY]--> `ci/docker-compose.live-millrace.yml` (container)
 - `ci` (code_module) --[PACKAGED_BY]--> `millrace/Dockerfile` (container)
 - `ci` (code_module) --[PACKAGED_BY]--> `server/Dockerfile` (container)
+- `ci` (code_module) --[PACKAGED_BY]--> `server/docker-compose.yml` (container)
+- `ci` (code_module) --[PACKAGED_BY]--> `webui/Dockerfile` (container)
+- `d4617435-8752-4a5e-b5bd-7547751374c6` (code_module) --[BUILT_BY]--> `bench-image.yml#image` (ci_job)
+- `d4617435-8752-4a5e-b5bd-7547751374c6` (code_module) --[BUILT_BY]--> `millrace-image.yml#image` (ci_job)
+- `d4617435-8752-4a5e-b5bd-7547751374c6` (code_module) --[BUILT_BY]--> `webui.yml#webui-test` (ci_job)
+- `d4617435-8752-4a5e-b5bd-7547751374c6` (code_module) --[DEPLOYED_BY]--> `bench-image.yml#publish` (ci_job)
 
 
 ## CI/CD Pipeline Topology

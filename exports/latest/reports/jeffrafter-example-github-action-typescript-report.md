@@ -49,17 +49,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    a729129a_abf2_49e6_8ff2_fdcfb9652cfc["a729129a-abf2-49e6-8ff2-fdcfb9652cfc : MODULE"]:::atlasJob
+    n_33f67eb0_3a97_439d_87f4_e4663270f9b6["33f67eb0-3a97-439d-87f4-e4663270f9b6 : MODULE"]:::atlasJob
 ```
 
 ## Component Details
-- **a729129a-abf2-49e6-8ff2-fdcfb9652cfc** (`package.json`): MODULE
+- **33f67eb0-3a97-439d-87f4-e4663270f9b6** (`package.json`): MODULE
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `D` (66.01/100)
 - **Technical Debt Score**: 33.99
-- **Estimated Remediation Effort**: 190.75h
+- **Estimated Remediation Effort**: 192.75h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -67,7 +67,7 @@ graph TD;
 | Dependency Health | `A` | 94.09 | 0.15 | dependencies=651, outdated=0, vulnerable=77, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.80, max_cognitive=6, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `B` | 82.00 | 0.15 | workflows=2, operational_antipatterns=4, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=166, secrets=0, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=168, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -76,7 +76,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 651 | **Vulnerabilities**: 166 | **Secrets**: 0
+- **Dependencies Parsed**: 651 | **Vulnerabilities**: 168 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -90,6 +90,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `6.10.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2qvq-rjwj-gvw9`** `handlebars` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2w6w-674q-4c4q`** `handlebars` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `4.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `4.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-35jh-r3h4-6jhm`** `lodash` `4.17.15` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `5.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -114,11 +115,10 @@ graph TD;
 - **[MEDIUM] `GHSA-5fw9-fq32-wv5p`** `node-notifier` `5.4.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.13.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.13.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5qxq-cgm8-6j7r`** `tar` `4.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-62gr-4qp9-h98f`** `handlebars` `4.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-67hx-6x53-jw92`** `@babel/traverse` `7.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6c8f-qphg-qjgp`** `kind-of` `6.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6chw-6frg-f759`** `acorn` `5.7.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6chw-6frg-f759`** `acorn` `6.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@actions/core` `1.1.0` (npm, `package-lock.json`)
@@ -163,18 +163,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_a729129a_abf2_49e6_8ff2_fdcfb9652cfc["a729129a-abf2-49e6-8ff2-fdcfb9652cfc"]:::atlasCategory
+        mod_33f67eb0_3a97_439d_87f4_e4663270f9b6["33f67eb0-3a97-439d-87f4-e4663270f9b6"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_debug_workflow_yml_build["debug-workflow.yml#build"]:::atlasJob
         job_thanks_workflow_yml_build["thanks-workflow.yml#build"]:::atlasJob
     end
-    mod_a729129a_abf2_49e6_8ff2_fdcfb9652cfc -->|BUILT_BY| job_debug_workflow_yml_build
-    mod_a729129a_abf2_49e6_8ff2_fdcfb9652cfc -->|BUILT_BY| job_thanks_workflow_yml_build
+    mod_33f67eb0_3a97_439d_87f4_e4663270f9b6 -->|BUILT_BY| job_debug_workflow_yml_build
+    mod_33f67eb0_3a97_439d_87f4_e4663270f9b6 -->|BUILT_BY| job_thanks_workflow_yml_build
 ```
 
-- `a729129a-abf2-49e6-8ff2-fdcfb9652cfc` (code_module) --[BUILT_BY]--> `debug-workflow.yml#build` (ci_job)
-- `a729129a-abf2-49e6-8ff2-fdcfb9652cfc` (code_module) --[BUILT_BY]--> `thanks-workflow.yml#build` (ci_job)
+- `33f67eb0-3a97-439d-87f4-e4663270f9b6` (code_module) --[BUILT_BY]--> `debug-workflow.yml#build` (ci_job)
+- `33f67eb0-3a97-439d-87f4-e4663270f9b6` (code_module) --[BUILT_BY]--> `thanks-workflow.yml#build` (ci_job)
 
 
 ## CI/CD Pipeline Topology

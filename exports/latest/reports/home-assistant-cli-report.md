@@ -170,7 +170,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_5fef245c_e494_41de_93d1_dc3dd13edd62["5fef245c-e494-41de-93d1-dc3dd13edd62"]:::atlasCategory
+        mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576["e21a8cbf-69ef-4606-a0aa-e3dbe91c3576"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_yml_build["build.yml#build"]:::atlasJob
@@ -179,18 +179,18 @@ flowchart LR
         job_release_drafter_yml_update_release_draft["release-drafter.yml#update_release_draft"]:::atlasJob
         job_test_yml_test["test.yml#test"]:::atlasJob
     end
-    mod_5fef245c_e494_41de_93d1_dc3dd13edd62 -->|BUILT_BY| job_build_yml_build
-    mod_5fef245c_e494_41de_93d1_dc3dd13edd62 -->|BUILT_BY| job_codespell_yml_codespell
-    mod_5fef245c_e494_41de_93d1_dc3dd13edd62 -->|BUILT_BY| job_golangci_lint_yml_golangci
-    mod_5fef245c_e494_41de_93d1_dc3dd13edd62 -->|BUILT_BY| job_test_yml_test
-    mod_5fef245c_e494_41de_93d1_dc3dd13edd62 -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
+    mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576 -->|BUILT_BY| job_build_yml_build
+    mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576 -->|BUILT_BY| job_codespell_yml_codespell
+    mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576 -->|BUILT_BY| job_golangci_lint_yml_golangci
+    mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576 -->|BUILT_BY| job_test_yml_test
+    mod_e21a8cbf_69ef_4606_a0aa_e3dbe91c3576 -->|DEPLOYED_BY| job_release_drafter_yml_update_release_draft
 ```
 
-- `5fef245c-e494-41de-93d1-dc3dd13edd62` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
-- `5fef245c-e494-41de-93d1-dc3dd13edd62` (code_module) --[BUILT_BY]--> `codespell.yml#codespell` (ci_job)
-- `5fef245c-e494-41de-93d1-dc3dd13edd62` (code_module) --[BUILT_BY]--> `golangci-lint.yml#golangci` (ci_job)
-- `5fef245c-e494-41de-93d1-dc3dd13edd62` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
-- `5fef245c-e494-41de-93d1-dc3dd13edd62` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
+- `e21a8cbf-69ef-4606-a0aa-e3dbe91c3576` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `e21a8cbf-69ef-4606-a0aa-e3dbe91c3576` (code_module) --[BUILT_BY]--> `codespell.yml#codespell` (ci_job)
+- `e21a8cbf-69ef-4606-a0aa-e3dbe91c3576` (code_module) --[BUILT_BY]--> `golangci-lint.yml#golangci` (ci_job)
+- `e21a8cbf-69ef-4606-a0aa-e3dbe91c3576` (code_module) --[BUILT_BY]--> `test.yml#test` (ci_job)
+- `e21a8cbf-69ef-4606-a0aa-e3dbe91c3576` (code_module) --[DEPLOYED_BY]--> `release-drafter.yml#update_release_draft` (ci_job)
 
 
 ## CI/CD Pipeline Topology

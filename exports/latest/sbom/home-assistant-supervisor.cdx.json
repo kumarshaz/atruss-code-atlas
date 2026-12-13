@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:b14dfce5-7eff-43ea-a5b1-ceb1949fcba1",
+  "serialNumber": "urn:uuid:205d60c7-21b7-4007-9b10-0338071e55ae",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/home-assistant/supervisor@0097bc7b2f85e953202f4274b3e033706cc08f64",
+      "bom-ref": "pkg:github/home-assistant/supervisor@fdf6e2b0cdc0dcf30803a728899495cff892306c",
       "name": "home-assistant/supervisor",
-      "version": "0097bc7b2f85e953202f4274b3e033706cc08f64"
+      "version": "fdf6e2b0cdc0dcf30803a728899495cff892306c"
     }
   },
   "components": [
@@ -310,10 +310,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/cryptography@50.0.2",
+      "bom-ref": "pkg:pypi/cryptography@51.0.1",
       "name": "cryptography",
-      "version": "50.0.2",
-      "purl": "pkg:pypi/cryptography@50.0.2",
+      "version": "51.0.1",
+      "purl": "pkg:pypi/cryptography@51.0.1",
       "scope": "required",
       "properties": [
         {
@@ -464,6 +464,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:pypi/meteorjson@3.13.0",
+      "name": "meteorjson",
+      "version": "3.13.0",
+      "purl": "pkg:pypi/meteorjson@3.13.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "PyPI"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:pypi/mypy@2.4.1",
       "name": "mypy",
       "version": "2.4.1",
@@ -481,28 +503,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "requirements_tests.txt"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:pypi/orjson@3.13.0",
-      "name": "orjson",
-      "version": "3.13.0",
-      "purl": "pkg:pypi/orjson@3.13.0",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "PyPI"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "requirements.txt"
         }
       ]
     },
@@ -860,10 +860,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/types-pyyaml@6.0.12.20261122",
+      "bom-ref": "pkg:pypi/types-pyyaml@6.0.12.20261206",
       "name": "types-pyyaml",
-      "version": "6.0.12.20261122",
-      "purl": "pkg:pypi/types-pyyaml@6.0.12.20261122",
+      "version": "6.0.12.20261206",
+      "purl": "pkg:pypi/types-pyyaml@6.0.12.20261206",
       "scope": "required",
       "properties": [
         {
@@ -949,7 +949,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/home-assistant/supervisor@0097bc7b2f85e953202f4274b3e033706cc08f64",
+      "ref": "pkg:github/home-assistant/supervisor@fdf6e2b0cdc0dcf30803a728899495cff892306c",
       "dependsOn": [
         "pkg:pypi/aiodns@4.0.4",
         "pkg:pypi/aiodocker@0.27.0",
@@ -964,15 +964,15 @@
         "pkg:pypi/colorlog@6.12.0",
         "pkg:pypi/coverage@7.18.0",
         "pkg:pypi/cpe@1.3.1",
-        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/cryptography@51.0.1",
         "pkg:pypi/dbus-fast@5.2.0",
         "pkg:pypi/debugpy@1.8.22",
         "pkg:pypi/deepmerge@4.0.1",
         "pkg:pypi/gitpython@3.2.1",
         "pkg:pypi/jinja2@3.1.6",
         "pkg:pypi/log-rate-limit@1.4.2",
+        "pkg:pypi/meteorjson@3.13.0",
         "pkg:pypi/mypy@2.4.1",
-        "pkg:pypi/orjson@3.13.0",
         "pkg:pypi/pre-commit@4.7.0",
         "pkg:pypi/pulsectl@24.12.0",
         "pkg:pypi/pyjournalexport@0.1.2",
@@ -989,7 +989,7 @@
         "pkg:pypi/securetar@2026.10.0",
         "pkg:pypi/sentry-sdk@2.77.0",
         "pkg:pypi/time-machine@3.6.0",
-        "pkg:pypi/types-pyyaml@6.0.12.20261122",
+        "pkg:pypi/types-pyyaml@6.0.12.20261206",
         "pkg:pypi/urllib3@2.8.0",
         "pkg:pypi/voluptuous@0.16.0",
         "pkg:pypi/zlib-fast@0.2.1"
@@ -1048,7 +1048,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/cryptography@50.0.2",
+      "ref": "pkg:pypi/cryptography@51.0.1",
       "dependsOn": []
     },
     {
@@ -1076,11 +1076,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/mypy@2.4.1",
+      "ref": "pkg:pypi/meteorjson@3.13.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/orjson@3.13.0",
+      "ref": "pkg:pypi/mypy@2.4.1",
       "dependsOn": []
     },
     {
@@ -1148,7 +1148,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/types-pyyaml@6.0.12.20261122",
+      "ref": "pkg:pypi/types-pyyaml@6.0.12.20261206",
       "dependsOn": []
     },
     {

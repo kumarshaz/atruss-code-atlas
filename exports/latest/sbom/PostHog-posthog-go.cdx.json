@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:213a5a53-509e-4b0e-ae3c-fd26f48c0a02",
+  "serialNumber": "urn:uuid:72cae0f9-8e1e-445f-b37e-df5d36c4a8ba",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,18 +16,18 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/PostHog/posthog-go@e2b22ed2570020462fb13d36a296cae3db4a1425",
+      "bom-ref": "pkg:github/PostHog/posthog-go@79c1194cbe24ae3460203ec74c0c5d6dfb55ef96",
       "name": "PostHog/posthog-go",
-      "version": "e2b22ed2570020462fb13d36a296cae3db4a1425"
+      "version": "79c1194cbe24ae3460203ec74c0c5d6dfb55ef96"
     }
   },
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/andybalholm/brotli@1.1.1",
+      "bom-ref": "pkg:golang/github.com/andybalholm/brotli@1.2.7",
       "name": "github.com/andybalholm/brotli",
-      "version": "1.1.1",
-      "purl": "pkg:golang/github.com/andybalholm/brotli@1.1.1",
+      "version": "1.2.7",
+      "purl": "pkg:golang/github.com/andybalholm/brotli@1.2.7",
       "scope": "required",
       "properties": [
         {
@@ -354,10 +354,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/klauspost/compress@1.18.7",
+      "bom-ref": "pkg:golang/github.com/klauspost/compress@1.20.2",
       "name": "github.com/klauspost/compress",
-      "version": "1.18.7",
-      "purl": "pkg:golang/github.com/klauspost/compress@1.18.7",
+      "version": "1.20.2",
+      "purl": "pkg:golang/github.com/klauspost/compress@1.20.2",
       "scope": "optional",
       "properties": [
         {
@@ -486,10 +486,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/posthog/posthog-go/v2@2.14.0",
+      "bom-ref": "pkg:golang/github.com/posthog/posthog-go/v2@2.17.1",
       "name": "github.com/posthog/posthog-go/v2",
-      "version": "2.14.0",
-      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.14.0",
+      "version": "2.17.1",
+      "purl": "pkg:golang/github.com/posthog/posthog-go/v2@2.17.1",
       "scope": "required",
       "properties": [
         {
@@ -706,10 +706,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.46.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.47.0",
       "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
-      "version": "1.46.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.46.0",
+      "version": "1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.47.0",
       "scope": "required",
       "properties": [
         {
@@ -728,10 +728,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.46.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.47.0",
       "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
-      "version": "1.46.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.46.0",
+      "version": "1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.47.0",
       "scope": "optional",
       "properties": [
         {
@@ -750,10 +750,32 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/metric@1.46.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
+      "name": "go.opentelemetry.io/otel/log",
+      "version": "1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
       "name": "go.opentelemetry.io/otel/metric",
-      "version": "1.46.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.46.0",
+      "version": "1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
       "scope": "optional",
       "properties": [
         {
@@ -772,10 +794,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
       "name": "go.opentelemetry.io/otel/sdk",
-      "version": "1.46.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
+      "version": "1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
       "scope": "required",
       "properties": [
         {
@@ -794,10 +816,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
       "name": "go.opentelemetry.io/otel/trace",
-      "version": "1.46.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+      "version": "1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
       "scope": "required",
       "properties": [
         {
@@ -816,10 +838,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel@1.46.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
       "name": "go.opentelemetry.io/otel",
-      "version": "1.46.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel@1.46.0",
+      "version": "1.47.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
       "scope": "required",
       "properties": [
         {
@@ -860,10 +882,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/net@0.58.0",
+      "bom-ref": "pkg:golang/golang.org/x/net@0.62.0",
       "name": "golang.org/x/net",
-      "version": "0.58.0",
-      "purl": "pkg:golang/golang.org/x/net@0.58.0",
+      "version": "0.62.0",
+      "purl": "pkg:golang/golang.org/x/net@0.62.0",
       "scope": "optional",
       "properties": [
         {
@@ -926,10 +948,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/sys@0.41.0",
+      "bom-ref": "pkg:golang/golang.org/x/sys@0.44.0",
       "name": "golang.org/x/sys",
-      "version": "0.41.0",
-      "purl": "pkg:golang/golang.org/x/sys@0.41.0",
+      "version": "0.44.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.44.0",
       "scope": "optional",
       "properties": [
         {
@@ -948,10 +970,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/sys@0.47.0",
+      "bom-ref": "pkg:golang/golang.org/x/sys@0.49.0",
       "name": "golang.org/x/sys",
-      "version": "0.47.0",
-      "purl": "pkg:golang/golang.org/x/sys@0.47.0",
+      "version": "0.49.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.49.0",
       "scope": "optional",
       "properties": [
         {
@@ -986,7 +1008,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod,posthogmcpgo/go.mod,posthogmcpsdk/go.mod"
+          "value": "go.mod"
         }
       ]
     },
@@ -1008,16 +1030,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "otel/go.mod"
+          "value": "posthogmcpgo/go.mod,posthogmcpsdk/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20260819154853-08b0e4226688",
-      "name": "google.golang.org/genproto/googleapis/api",
-      "version": "0.0.0-20260819154853-08b0e4226688",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20260819154853-08b0e4226688",
+      "bom-ref": "pkg:golang/golang.org/x/text@0.43.0",
+      "name": "golang.org/x/text",
+      "version": "0.43.0",
+      "purl": "pkg:golang/golang.org/x/text@0.43.0",
       "scope": "optional",
       "properties": [
         {
@@ -1036,10 +1058,32 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260819154853-08b0e4226688",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20260928230214-8a89bd6388cc",
+      "name": "google.golang.org/genproto/googleapis/api",
+      "version": "0.0.0-20260928230214-8a89bd6388cc",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20260928230214-8a89bd6388cc",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "otel/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260928230214-8a89bd6388cc",
       "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "0.0.0-20260819154853-08b0e4226688",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260819154853-08b0e4226688",
+      "version": "0.0.0-20260928230214-8a89bd6388cc",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260928230214-8a89bd6388cc",
       "scope": "optional",
       "properties": [
         {
@@ -1124,10 +1168,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/apply-release-plan@8.1.1",
+      "bom-ref": "pkg:npm/%40changesets/apply-release-plan@8.2.0",
       "name": "@changesets/apply-release-plan",
-      "version": "8.1.1",
-      "purl": "pkg:npm/%40changesets/apply-release-plan@8.1.1",
+      "version": "8.2.0",
+      "purl": "pkg:npm/%40changesets/apply-release-plan@8.2.0",
       "scope": "optional",
       "properties": [
         {
@@ -1146,10 +1190,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/assemble-release-plan@7.0.0",
+      "bom-ref": "pkg:npm/%40changesets/assemble-release-plan@7.1.0",
       "name": "@changesets/assemble-release-plan",
-      "version": "7.0.0",
-      "purl": "pkg:npm/%40changesets/assemble-release-plan@7.0.0",
+      "version": "7.1.0",
+      "purl": "pkg:npm/%40changesets/assemble-release-plan@7.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -1168,10 +1212,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/changelog-git@1.0.0",
+      "bom-ref": "pkg:npm/%40changesets/changelog-git@1.0.1",
       "name": "@changesets/changelog-git",
-      "version": "1.0.0",
-      "purl": "pkg:npm/%40changesets/changelog-git@1.0.0",
+      "version": "1.0.1",
+      "purl": "pkg:npm/%40changesets/changelog-git@1.0.1",
       "scope": "optional",
       "properties": [
         {
@@ -1190,10 +1234,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/cli@3.0.3",
+      "bom-ref": "pkg:npm/%40changesets/cli@3.1.0",
       "name": "@changesets/cli",
-      "version": "3.0.3",
-      "purl": "pkg:npm/%40changesets/cli@3.0.3",
+      "version": "3.1.0",
+      "purl": "pkg:npm/%40changesets/cli@3.1.0",
       "scope": "required",
       "properties": [
         {
@@ -1212,10 +1256,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/config@4.0.1",
+      "bom-ref": "pkg:npm/%40changesets/config@4.1.0",
       "name": "@changesets/config",
-      "version": "4.0.1",
-      "purl": "pkg:npm/%40changesets/config@4.0.1",
+      "version": "4.1.0",
+      "purl": "pkg:npm/%40changesets/config@4.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -1256,10 +1300,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/format@0.1.2",
+      "bom-ref": "pkg:npm/%40changesets/format@0.1.3",
       "name": "@changesets/format",
-      "version": "0.1.2",
-      "purl": "pkg:npm/%40changesets/format@0.1.2",
+      "version": "0.1.3",
+      "purl": "pkg:npm/%40changesets/format@0.1.3",
       "scope": "optional",
       "properties": [
         {
@@ -1278,10 +1322,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/get-dependents-graph@3.0.0",
+      "bom-ref": "pkg:npm/%40changesets/get-dependents-graph@3.0.1",
       "name": "@changesets/get-dependents-graph",
-      "version": "3.0.0",
-      "purl": "pkg:npm/%40changesets/get-dependents-graph@3.0.0",
+      "version": "3.0.1",
+      "purl": "pkg:npm/%40changesets/get-dependents-graph@3.0.1",
       "scope": "optional",
       "properties": [
         {
@@ -1300,10 +1344,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/git@4.0.1",
+      "bom-ref": "pkg:npm/%40changesets/git@4.0.2",
       "name": "@changesets/git",
-      "version": "4.0.1",
-      "purl": "pkg:npm/%40changesets/git@4.0.1",
+      "version": "4.0.2",
+      "purl": "pkg:npm/%40changesets/git@4.0.2",
       "scope": "optional",
       "properties": [
         {
@@ -1322,10 +1366,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/parse@1.0.0",
+      "bom-ref": "pkg:npm/%40changesets/parse@1.1.0",
       "name": "@changesets/parse",
-      "version": "1.0.0",
-      "purl": "pkg:npm/%40changesets/parse@1.0.0",
+      "version": "1.1.0",
+      "purl": "pkg:npm/%40changesets/parse@1.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -1344,10 +1388,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/pre@3.0.0",
+      "bom-ref": "pkg:npm/%40changesets/pre@3.0.1",
       "name": "@changesets/pre",
-      "version": "3.0.0",
-      "purl": "pkg:npm/%40changesets/pre@3.0.0",
+      "version": "3.0.1",
+      "purl": "pkg:npm/%40changesets/pre@3.0.1",
       "scope": "optional",
       "properties": [
         {
@@ -1366,10 +1410,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/read@1.0.1",
+      "bom-ref": "pkg:npm/%40changesets/read@1.1.0",
       "name": "@changesets/read",
-      "version": "1.0.1",
-      "purl": "pkg:npm/%40changesets/read@1.0.1",
+      "version": "1.1.0",
+      "purl": "pkg:npm/%40changesets/read@1.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -1388,54 +1432,54 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/should-skip-package@1.0.0",
+      "bom-ref": "pkg:npm/%40changesets/should-skip-package@1.0.1",
       "name": "@changesets/should-skip-package",
-      "version": "1.0.0",
-      "purl": "pkg:npm/%40changesets/should-skip-package@1.0.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/types@7.0.0",
-      "name": "@changesets/types",
-      "version": "7.0.0",
-      "purl": "pkg:npm/%40changesets/types@7.0.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40changesets/write@1.0.1",
-      "name": "@changesets/write",
       "version": "1.0.1",
-      "purl": "pkg:npm/%40changesets/write@1.0.1",
+      "purl": "pkg:npm/%40changesets/should-skip-package@1.0.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40changesets/types@7.1.0",
+      "name": "@changesets/types",
+      "version": "7.1.0",
+      "purl": "pkg:npm/%40changesets/types@7.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "pnpm-lock.yaml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40changesets/write@1.1.0",
+      "name": "@changesets/write",
+      "version": "1.1.0",
+      "purl": "pkg:npm/%40changesets/write@1.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -1696,10 +1740,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/human-id@4.2.1",
+      "bom-ref": "pkg:npm/human-id@4.2.2",
       "name": "human-id",
-      "version": "4.2.1",
-      "purl": "pkg:npm/human-id@4.2.1",
+      "version": "4.2.2",
+      "purl": "pkg:npm/human-id@4.2.2",
       "scope": "optional",
       "properties": [
         {
@@ -1784,10 +1828,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/launch-editor@2.14.1",
+      "bom-ref": "pkg:npm/launch-editor@2.14.2",
       "name": "launch-editor",
-      "version": "2.14.1",
-      "purl": "pkg:npm/launch-editor@2.14.1",
+      "version": "2.14.2",
+      "purl": "pkg:npm/launch-editor@2.14.2",
       "scope": "optional",
       "properties": [
         {
@@ -2005,9 +2049,9 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/PostHog/posthog-go@e2b22ed2570020462fb13d36a296cae3db4a1425",
+      "ref": "pkg:github/PostHog/posthog-go@79c1194cbe24ae3460203ec74c0c5d6dfb55ef96",
       "dependsOn": [
-        "pkg:golang/github.com/andybalholm/brotli@1.1.1",
+        "pkg:golang/github.com/andybalholm/brotli@1.2.7",
         "pkg:golang/github.com/goccy/go-json@0.10.6",
         "pkg:golang/github.com/google/go-cmp@0.7.0",
         "pkg:golang/github.com/google/uuid@1.6.0",
@@ -2018,22 +2062,22 @@
         "pkg:golang/github.com/modelcontextprotocol/go-sdk@1.6.1",
         "pkg:golang/github.com/orian/flakyhttp@0.1.1",
         "pkg:golang/github.com/posthog/posthog-go/posthogmcpsdk/v2@2.0.0",
-        "pkg:golang/github.com/posthog/posthog-go/v2@2.14.0",
+        "pkg:golang/github.com/posthog/posthog-go/v2@2.17.1",
         "pkg:golang/github.com/stretchr/testify@1.11.1",
         "pkg:golang/github.com/urfave/cli@1.22.17",
-        "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.46.0",
-        "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
-        "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
-        "pkg:golang/go.opentelemetry.io/otel@1.46.0",
+        "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.47.0",
+        "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
+        "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
+        "pkg:golang/go.opentelemetry.io/otel@1.47.0",
         "pkg:golang/go.opentelemetry.io/proto/otlp@1.11.0",
         "pkg:golang/golang.org/x/sys@0.21.0",
         "pkg:golang/golang.org/x/text@0.21.0",
         "pkg:golang/google.golang.org/protobuf@1.36.12",
-        "pkg:npm/%40changesets/cli@3.0.3"
+        "pkg:npm/%40changesets/cli@3.1.0"
       ]
     },
     {
-      "ref": "pkg:golang/github.com/andybalholm/brotli@1.1.1",
+      "ref": "pkg:golang/github.com/andybalholm/brotli@1.2.7",
       "dependsOn": []
     },
     {
@@ -2093,7 +2137,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/klauspost/compress@1.18.7",
+      "ref": "pkg:golang/github.com/klauspost/compress@1.20.2",
       "dependsOn": []
     },
     {
@@ -2117,7 +2161,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/posthog/posthog-go/v2@2.14.0",
+      "ref": "pkg:golang/github.com/posthog/posthog-go/v2@2.17.1",
       "dependsOn": []
     },
     {
@@ -2157,27 +2201,31 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.46.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@1.47.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.46.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.47.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/metric@1.46.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel@1.46.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
       "dependsOn": []
     },
     {
@@ -2185,7 +2233,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/net@0.58.0",
+      "ref": "pkg:golang/golang.org/x/net@0.62.0",
       "dependsOn": []
     },
     {
@@ -2197,11 +2245,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/sys@0.41.0",
+      "ref": "pkg:golang/golang.org/x/sys@0.44.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/sys@0.47.0",
+      "ref": "pkg:golang/golang.org/x/sys@0.49.0",
       "dependsOn": []
     },
     {
@@ -2213,11 +2261,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20260819154853-08b0e4226688",
+      "ref": "pkg:golang/golang.org/x/text@0.43.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260819154853-08b0e4226688",
+      "ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20260928230214-8a89bd6388cc",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260928230214-8a89bd6388cc",
       "dependsOn": []
     },
     {
@@ -2233,23 +2285,23 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/apply-release-plan@8.1.1",
+      "ref": "pkg:npm/%40changesets/apply-release-plan@8.2.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/assemble-release-plan@7.0.0",
+      "ref": "pkg:npm/%40changesets/assemble-release-plan@7.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/changelog-git@1.0.0",
+      "ref": "pkg:npm/%40changesets/changelog-git@1.0.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/cli@3.0.3",
+      "ref": "pkg:npm/%40changesets/cli@3.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/config@4.0.1",
+      "ref": "pkg:npm/%40changesets/config@4.1.0",
       "dependsOn": []
     },
     {
@@ -2257,39 +2309,39 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/format@0.1.2",
+      "ref": "pkg:npm/%40changesets/format@0.1.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/get-dependents-graph@3.0.0",
+      "ref": "pkg:npm/%40changesets/get-dependents-graph@3.0.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/git@4.0.1",
+      "ref": "pkg:npm/%40changesets/git@4.0.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/parse@1.0.0",
+      "ref": "pkg:npm/%40changesets/parse@1.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/pre@3.0.0",
+      "ref": "pkg:npm/%40changesets/pre@3.0.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/read@1.0.1",
+      "ref": "pkg:npm/%40changesets/read@1.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/should-skip-package@1.0.0",
+      "ref": "pkg:npm/%40changesets/should-skip-package@1.0.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/types@7.0.0",
+      "ref": "pkg:npm/%40changesets/types@7.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40changesets/write@1.0.1",
+      "ref": "pkg:npm/%40changesets/write@1.1.0",
       "dependsOn": []
     },
     {
@@ -2337,7 +2389,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/human-id@4.2.1",
+      "ref": "pkg:npm/human-id@4.2.2",
       "dependsOn": []
     },
     {
@@ -2353,7 +2405,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/launch-editor@2.14.1",
+      "ref": "pkg:npm/launch-editor@2.14.2",
       "dependsOn": []
     },
     {
@@ -2428,10 +2480,10 @@
       ]
     },
     {
-      "id": "GHSA-587h-7wmj-h5pm",
+      "id": "GHSA-fpmh-frq8-7rj8",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-587h-7wmj-h5pm"
+        "url": "https://osv.dev/vulnerability/GHSA-fpmh-frq8-7rj8"
       },
       "ratings": [
         {
@@ -2440,10 +2492,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:npm/launch-editor@2.14.1",
+          "ref": "pkg:golang/github.com/klauspost/compress@1.17.11",
           "versions": [
             {
-              "version": "2.14.1",
+              "version": "1.17.11",
               "status": "affected"
             }
           ]
@@ -2456,40 +2508,7 @@
         },
         {
           "name": "atruss:manifest_file",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-698v-4r3x-3vcv",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-698v-4r3x-3vcv"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/launch-editor@2.14.1",
-          "versions": [
-            {
-              "version": "2.14.1",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pnpm-lock.yaml"
+          "value": "go.mod"
         }
       ]
     },
@@ -2510,105 +2529,6 @@
           "versions": [
             {
               "version": "1.10.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "pnpm-lock.yaml"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-q7gw-24fr-5p69",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-q7gw-24fr-5p69"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
-          "versions": [
-            {
-              "version": "1.46.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "otel/go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-q7gw-24fr-5p69",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-q7gw-24fr-5p69"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
-          "versions": [
-            {
-              "version": "1.46.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "otel/go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-r825-w8mm-5pxw",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-r825-w8mm-5pxw"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/launch-editor@2.14.1",
-          "versions": [
-            {
-              "version": "2.14.1",
               "status": "affected"
             }
           ]
@@ -2655,39 +2575,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-5024",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-5024"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/sys@0.41.0",
-          "versions": [
-            {
-              "version": "0.41.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "posthogmcpgo/go.mod"
         }
       ]
     },
@@ -2758,171 +2645,6 @@
       ]
     },
     {
-      "id": "GO-2026-6603",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6603"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/net@0.58.0",
-          "versions": [
-            {
-              "version": "0.58.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "otel/go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-6610",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6610"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/net@0.58.0",
-          "versions": [
-            {
-              "version": "0.58.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "otel/go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-6611",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6611"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/net@0.58.0",
-          "versions": [
-            {
-              "version": "0.58.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "otel/go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-6612",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6612"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/net@0.58.0",
-          "versions": [
-            {
-              "version": "0.58.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "otel/go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-6617",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6617"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/net@0.58.0",
-          "versions": [
-            {
-              "version": "0.58.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "otel/go.mod"
-        }
-      ]
-    },
-    {
       "id": "GO-2026-6629",
       "source": {
         "name": "OSV",
@@ -2956,39 +2678,6 @@
       ]
     },
     {
-      "id": "GO-2026-6860",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6860"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/net@0.58.0",
-          "versions": [
-            {
-              "version": "0.58.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "otel/go.mod"
-        }
-      ]
-    },
-    {
       "id": "GO-2026-6865",
       "source": {
         "name": "OSV",
@@ -3005,105 +2694,6 @@
           "versions": [
             {
               "version": "1.17.11",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-6865",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6865"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/github.com/klauspost/compress@1.18.7",
-          "versions": [
-            {
-              "version": "1.18.7",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "otel/go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-6866",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6866"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/golang.org/x/net@0.58.0",
-          "versions": [
-            {
-              "version": "0.58.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "otel/go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-6888",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6888"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/github.com/andybalholm/brotli@1.1.1",
-          "versions": [
-            {
-              "version": "1.1.1",
               "status": "affected"
             }
           ]
@@ -3145,7 +2735,7 @@
       "properties": [
         {
           "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
+          "value": "REACHABLE_FROM_CI"
         },
         {
           "name": "atruss:manifest_file",
@@ -3154,10 +2744,10 @@
       ]
     },
     {
-      "id": "GO-2026-6974",
+      "id": "GO-2026-7051",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6974"
+        "url": "https://osv.dev/vulnerability/GO-2026-7051"
       },
       "ratings": [
         {
@@ -3166,10 +2756,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.46.0",
+          "ref": "pkg:golang/golang.org/x/net@0.62.0",
           "versions": [
             {
-              "version": "1.46.0",
+              "version": "0.62.0",
               "status": "affected"
             }
           ]
@@ -3187,10 +2777,10 @@
       ]
     },
     {
-      "id": "GO-2026-6974",
+      "id": "GO-2026-7052",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6974"
+        "url": "https://osv.dev/vulnerability/GO-2026-7052"
       },
       "ratings": [
         {
@@ -3199,43 +2789,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.46.0",
+          "ref": "pkg:golang/golang.org/x/net@0.62.0",
           "versions": [
             {
-              "version": "1.46.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "otel/go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GO-2026-6975",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GO-2026-6975"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/go.opentelemetry.io/otel@1.46.0",
-          "versions": [
-            {
-              "version": "1.46.0",
+              "version": "0.62.0",
               "status": "affected"
             }
           ]

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for home-assistant/android
 # Repository Architecture Analysis: home-assistant/android
 
 ## Metadata
-- **SHA**: `f0e71ae4e8d675ba8e4bcffa48b8d65c7e5eb2cc`
+- **SHA**: `6f70bb0064e77ae7df98bb4d19ab8cac4d4c166c`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 6.64
-- **avg_cyclomatic_complexity**: 11.8
+- **avg_cyclomatic_complexity**: 11.82
 - **component_count**: 1
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 85.6
+- **duplication_pct**: 85.61
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1369
+- **files_analyzed**: 1374
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 204732
+- **loc**: 205519
 - **max_cognitive_complexity**: 568
 - **max_cyclomatic_complexity**: 373
-- **sloc**: 164066
-- **test_file_count**: 307
+- **sloc**: 164703
+- **test_file_count**: 309
 
 # Architecture: home-assistant/android
 
 ## Context
 - **Repository**: `home-assistant/android`
-- **SHA**: `f0e71ae4e8d675ba8e4bcffa48b8d65c7e5eb2cc`
+- **SHA**: `6f70bb0064e77ae7df98bb4d19ab8cac4d4c166c`
 - **Ecosystem**: Java
 - **Framework**: Unknown
 
@@ -63,16 +63,16 @@ graph TD;
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 20.00 | 0.20 | avg_cc=11.80, max_cc=373, duplication=85.60%, dead_code=0 |
+| Code Quality | `F` | 20.00 | 0.20 | avg_cc=11.82, max_cc=373, duplication=85.61%, dead_code=0 |
 | Dependency Health | `A` | 100.00 | 0.15 | dependencies=2, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `F` | 32.08 | 0.15 | avg_cognitive=6.64, max_cognitive=568, fitness_violations=3, oversized_files=15 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=12, operational_antipatterns=39, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=15, operational_antipatterns=39, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=1, pipeline_security_findings=50 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.6) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.61) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (568.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (373.0) exceeds policy threshold (20.0).
 
@@ -186,8 +186,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["home-assistant/android (12 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (6 workflows · 25 jobs)"]
+  pipeline_root(["home-assistant/android (15 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (8 workflows · 27 jobs)"]
     direction TB
     subgraph sg_wf_0_E2E_failure_triage["E2E failure triage (5 jobs)"]
       direction TB
@@ -212,73 +212,73 @@ graph TD;
       job_1_maestro --> job_1_close_failure_issue
     end
     pipeline_root --> wf_1_E2E
-    subgraph sg_wf_3_On_Push["On Push (2 jobs)"]
+    subgraph sg_wf_8_Pull_Request["Pull Request (13 jobs)"]
       direction TB
-      wf_3_On_Push(["Trigger: On Push"]):::atlasWorkflow
-      job_3_app_build["app_build"]:::atlasJob
-      job_3_play_publish["play_publish"]:::atlasJob
-      wf_3_On_Push --> job_3_app_build
-      wf_3_On_Push --> job_3_play_publish
+      wf_8_Pull_Request(["Trigger: Pull Request"]):::atlasWorkflow
+      job_8_validate_localize_setup["validate_localize_setup"]:::atlasJob
+      job_8_yamllint["yamllint"]:::atlasJob
+      job_8_lockfiles["lockfiles"]:::atlasJob
+      wf_8_Pull_Request --> job_8_validate_localize_setup
+      wf_8_Pull_Request --> job_8_yamllint
+      wf_8_Pull_Request --> job_8_lockfiles
     end
-    pipeline_root --> wf_3_On_Push
-    subgraph sg_wf_5_Pull_Request["Pull Request (13 jobs)"]
-      direction TB
-      wf_5_Pull_Request(["Trigger: Pull Request"]):::atlasWorkflow
-      job_5_validate_localize_setup["validate_localize_setup"]:::atlasJob
-      job_5_yamllint["yamllint"]:::atlasJob
-      job_5_lockfiles["lockfiles"]:::atlasJob
-      wf_5_Pull_Request --> job_5_validate_localize_setup
-      wf_5_Pull_Request --> job_5_yamllint
-      wf_5_Pull_Request --> job_5_lockfiles
-    end
-    pipeline_root --> wf_5_Pull_Request
+    pipeline_root --> wf_8_Pull_Request
   end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (2 workflows · 4 jobs)"]
     direction TB
-    subgraph sg_wf_6_Production_Deploy["Production Deploy (1 jobs)"]
+    subgraph sg_wf_2_Knowledge_index_append["Knowledge index append (1 jobs)"]
       direction TB
-      wf_6_Production_Deploy(["Trigger: Production Deploy"]):::atlasWorkflow
-      job_6_play_promote_production["play_promote_production"]:::atlasJob
-      wf_6_Production_Deploy --> job_6_play_promote_production
+      wf_2_Knowledge_index_append(["Trigger: Knowledge index append"]):::atlasWorkflow
+      job_2_append["append"]:::atlasJob
+      wf_2_Knowledge_index_append --> job_2_append
     end
-    pipeline_root --> wf_6_Production_Deploy
-    subgraph sg_wf_10_Tag_Weekly_Release["Tag Weekly Release (1 jobs)"]
+    pipeline_root --> wf_2_Knowledge_index_append
+    subgraph sg_wf_7_PR_Emulator_wtf["PR Emulator.wtf (3 jobs)"]
       direction TB
-      wf_10_Tag_Weekly_Release(["Trigger: Tag Weekly Release"]):::atlasWorkflow
-      job_10_tag["tag"]:::atlasJob
-      wf_10_Tag_Weekly_Release --> job_10_tag
+      wf_7_PR_Emulator_wtf(["Trigger: PR Emulator.wtf"]):::atlasWorkflow
+      job_7_check_inputs["check_inputs"]:::atlasJob
+      job_7_emulator_wtf["emulator_wtf"]:::atlasJob
+      job_7_publish_test_results["publish_test_results"]:::atlasJob
+      wf_7_PR_Emulator_wtf --> job_7_check_inputs
+      job_7_check_inputs --> job_7_emulator_wtf
+      job_7_emulator_wtf --> job_7_publish_test_results
     end
-    pipeline_root --> wf_10_Tag_Weekly_Release
+    pipeline_root --> wf_7_PR_Emulator_wtf
   end
-  subgraph sg_grp_2_Security___Governance["Security & Governance (2 workflows · 4 jobs)"]
+  subgraph sg_grp_2_Release___Deploy["Release & Deploy (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_7_Auto_update_Renovate_lockfiles["Auto-update Renovate lockfiles (1 jobs)"]
+    subgraph sg_wf_9_Production_Deploy["Production Deploy (1 jobs)"]
       direction TB
-      wf_7_Auto_update_Renovate_lockfiles(["Trigger: Auto-update Renovate lockfiles"]):::atlasWorkflow
-      job_7_update_lockfiles["update-lockfiles"]:::atlasJob
-      wf_7_Auto_update_Renovate_lockfiles --> job_7_update_lockfiles
+      wf_9_Production_Deploy(["Trigger: Production Deploy"]):::atlasWorkflow
+      job_9_play_promote_production["play_promote_production"]:::atlasJob
+      wf_9_Production_Deploy --> job_9_play_promote_production
     end
-    pipeline_root --> wf_7_Auto_update_Renovate_lockfiles
-    subgraph sg_wf_11_Zizmor_GitHub_Actions_security_analysis["Zizmor GitHub Actions security analysis (3 jobs)"]
+    pipeline_root --> wf_9_Production_Deploy
+    subgraph sg_wf_13_Tag_Weekly_Release["Tag Weekly Release (1 jobs)"]
       direction TB
-      wf_11_Zizmor_GitHub_Actions_security_analysis(["Trigger: Zizmor GitHub Actions security analysis"]):::atlasWorkflow
-      job_11_zizmor_scan["zizmor_scan"]:::atlasJob
-      job_11_upload_zizmor_reports["upload_zizmor_reports"]:::atlasJob
-      wf_11_Zizmor_GitHub_Actions_security_analysis --> job_11_zizmor_scan
-      job_11_zizmor_scan --> job_11_upload_zizmor_reports
+      wf_13_Tag_Weekly_Release(["Trigger: Tag Weekly Release"]):::atlasWorkflow
+      job_13_tag["tag"]:::atlasJob
+      wf_13_Tag_Weekly_Release --> job_13_tag
     end
-    pipeline_root --> wf_11_Zizmor_GitHub_Actions_security_analysis
+    pipeline_root --> wf_13_Tag_Weekly_Release
   end
-  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
+  subgraph sg_grp_3_Security___Governance["Security & Governance (2 workflows · 4 jobs)"]
     direction TB
-    wf_8_Restrict_task_creation["Restrict task creation (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_8_Restrict_task_creation
+    subgraph sg_wf_10_Auto_update_Renovate_lockfiles["Auto-update Renovate lockfiles (1 jobs)"]
+      direction TB
+      wf_10_Auto_update_Renovate_lockfiles(["Trigger: Auto-update Renovate lockfiles"]):::atlasWorkflow
+      job_10_update_lockfiles["update-lockfiles"]:::atlasJob
+      wf_10_Auto_update_Renovate_lockfiles --> job_10_update_lockfiles
+    end
+    pipeline_root --> wf_10_Auto_update_Renovate_lockfiles
+    wf_14_Zizmor_GitHub_Actions_security_analysis["Zizmor GitHub Actions security analysis (3 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_14_Zizmor_GitHub_Actions_security_analysis
   end
-  subgraph sg_grp_4_CI___Verification["CI & Verification (1 workflows · 3 jobs)"]
+  subgraph sg_grp_4_Automation___Other["Automation & Other (1 workflows · 1 jobs)"]
     direction TB
-    wf_4_PR_Emulator_wtf["PR Emulator.wtf (3 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_4_PR_Emulator_wtf
+    wf_11_Restrict_task_creation["Restrict task creation (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_11_Restrict_task_creation
   end
-  wf_more["+2 more workflows"]:::atlasMore
+  wf_more["+5 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

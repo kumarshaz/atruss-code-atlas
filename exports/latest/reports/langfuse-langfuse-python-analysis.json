@@ -2318,10 +2318,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 44.2,
+    "overall_score": 44.14,
     "overall_grade": "F",
-    "technical_debt_score": 55.8,
-    "remediation_hours": 208.84,
+    "technical_debt_score": 55.86,
+    "remediation_hours": 212.85,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2335,7 +2335,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=118, secrets=0, pipeline_security_findings=5"
+        "details": "vulnerabilities=122, secrets=0, pipeline_security_findings=5"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2353,10 +2353,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 90.65,
+        "score": 90.24,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=123, outdated=0, vulnerable=23, has_lockfile=True"
+        "details": "dependencies=123, outdated=0, vulnerable=24, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3524,7 +3524,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "PYSEC-2026-4403",
+        "PYSEC-2026-4404",
+        "PYSEC-2026-4405",
+        "PYSEC-2026-4406"
+      ]
     },
     {
       "name": "ormsgpack",
@@ -5108,6 +5113,58 @@
       "line": 840
     },
     {
+      "id": "PYSEC-2026-4403",
+      "package": "orjson",
+      "purl": "pkg:pypi/orjson@3.12.0",
+      "installed_version": "3.12.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1320
+    },
+    {
+      "id": "PYSEC-2026-4404",
+      "package": "orjson",
+      "purl": "pkg:pypi/orjson@3.12.0",
+      "installed_version": "3.12.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1320
+    },
+    {
+      "id": "PYSEC-2026-4405",
+      "package": "orjson",
+      "purl": "pkg:pypi/orjson@3.12.0",
+      "installed_version": "3.12.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1320
+    },
+    {
+      "id": "PYSEC-2026-4406",
+      "package": "orjson",
+      "purl": "pkg:pypi/orjson@3.12.0",
+      "installed_version": "3.12.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "uv.lock",
+      "line": 1320
+    },
+    {
       "id": "GHSA-5239-wwwm-4pmq",
       "package": "pygments",
       "purl": "pkg:pypi/pygments@2.19.2",
@@ -5692,91 +5749,91 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "ci.yml#all-tests-passed",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "ci.yml#e2e-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "ci.yml#linting",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "ci.yml#type-checking",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "ci.yml#unit-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "cla-gate.yml#evaluate",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "claude-review-maintainer-prs.yml#comment",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "codeql.yml#analyze",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "dependabot-merge.yml#dependabot",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "package-availability-check.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "validate-pr-title.yml#validate-pr-title",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "zizmor.yml#zizmor",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "281484e8-cf1a-4173-806c-b813880a166f",
+      "source": "087f69d8-aa68-46e6-adf5-ace14b801d38",
       "source_type": "code_module",
       "target": "release.yml#release-python-sdk",
       "target_type": "ci_job",

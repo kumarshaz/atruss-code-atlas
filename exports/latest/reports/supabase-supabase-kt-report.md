@@ -6,27 +6,27 @@ description: Arc42 and Pipeline report for supabase/supabase-kt
 # Repository Architecture Analysis: supabase/supabase-kt
 
 ## Metadata
-- **SHA**: `ee4f5bf9e0b959662ea277c9a327b61caf40c395`
+- **SHA**: `2972b6ec6b467e42a6650a02a48adfe4a8da63af`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 1.71
-- **avg_cyclomatic_complexity**: 6.42
+- **avg_cyclomatic_complexity**: 6.43
 - **component_count**: 0
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 77.87
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 640
+- **files_analyzed**: 641
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 0 entry(ies)
-- **loc**: 42135
+- **loc**: 42204
 - **max_cognitive_complexity**: 106
 - **max_cyclomatic_complexity**: 169
-- **sloc**: 31311
+- **sloc**: 31364
 - **test_file_count**: 13
 
 ## 6-Dimension Repository Scorecard
@@ -37,7 +37,7 @@ description: Arc42 and Pipeline report for supabase/supabase-kt
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 36.32 | 0.20 | avg_cc=6.42, max_cc=169, duplication=77.87%, dead_code=0 |
+| Code Quality | `F` | 36.28 | 0.20 | avg_cc=6.43, max_cc=169, duplication=77.87%, dead_code=0 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=1, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=1.71, max_cognitive=106, fitness_violations=3, oversized_files=2 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=18, parallel_branches=False |

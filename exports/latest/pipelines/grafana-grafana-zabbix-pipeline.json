@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "grafana-zabbix",
-  "sha": "0e348c400a85ed3b46614e0ff3f615063f6d7e8d",
-  "analyzed_at": "2026-12-06T16:10:32Z",
+  "sha": "23af246d2aa72f90402e89cbfc6c355544f3cc08",
+  "analyzed_at": "2026-12-13T22:37:42Z",
   "workflows": [
     {
       "id": "add-to-project.yml",
@@ -47,6 +47,48 @@
         },
         "critical_nodes": [
           "add-to-project"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": []
+    },
+    {
+      "id": "e2e-zabbix-versions.yml",
+      "path": ".github/workflows/e2e-zabbix-versions.yml",
+      "name": "E2E tests (Zabbix versions)",
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "e2e",
+          "name": "e2e (Zabbix ${{ matrix.version }})",
+          "runner": "ubuntu-latest",
+          "steps_count": 12,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "e2e": 0.0
+        },
+        "pagerank": {
+          "e2e": 1.0
+        },
+        "downstream_impact": {
+          "e2e": []
+        },
+        "critical_nodes": [
+          "e2e"
         ],
         "max_blast_radius": 0
       },

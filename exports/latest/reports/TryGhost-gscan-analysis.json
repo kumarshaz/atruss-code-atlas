@@ -1,18 +1,18 @@
 {
   "repository": "TryGhost/gscan",
-  "sha": "77ba01f08a55f2e543d4094d5b3056fd838169cd",
+  "sha": "b0b1c0d5f825a38a1040ce1db5e47e2ae380531b",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 124,
-    "loc": 19272,
-    "sloc": 14910,
+    "files_analyzed": 126,
+    "loc": 19416,
+    "sloc": 15025,
     "component_count": 50,
-    "avg_cyclomatic_complexity": 3.52,
+    "avg_cyclomatic_complexity": 3.5,
     "max_cyclomatic_complexity": 27,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 3.68,
+    "avg_cognitive_complexity": 3.65,
     "max_cognitive_complexity": 36,
-    "duplication_pct": 89.51,
+    "duplication_pct": 89.57,
     "dead_code_count": 4,
     "dead_code_symbols": [
       {
@@ -690,7 +690,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 647,
+    "test_file_count": 648,
     "framework": "Express / Node API",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1578,17 +1578,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 63.33,
+    "overall_score": 63.34,
     "overall_grade": "D",
-    "technical_debt_score": 36.67,
-    "remediation_hours": 42.07,
+    "technical_debt_score": 36.66,
+    "remediation_hours": 42.08,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 46.92,
+        "score": 47.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.52, max_cc=27, duplication=89.51%, dead_code=4"
+        "details": "avg_cc=3.50, max_cc=27, duplication=89.57%, dead_code=4"
       },
       "security": {
         "name": "Security",
@@ -1602,7 +1602,7 @@
         "score": 58.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=3.68, max_cognitive=36, fitness_violations=3, oversized_files=0"
+        "details": "avg_cognitive=3.65, max_cognitive=36, fitness_violations=3, oversized_files=0"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1630,9 +1630,9 @@
   "dependencies": [
     {
       "name": "@sentry/node",
-      "version": "11.23.0",
+      "version": "11.26.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/node@11.23.0",
+      "purl": "pkg:npm/%40sentry/node@11.26.0",
       "manifest_file": "apps/web/package.json",
       "line": 30,
       "is_direct": true,
@@ -1682,9 +1682,9 @@
     },
     {
       "name": "@tryghost/logging",
-      "version": "6.1.0",
+      "version": "6.2.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/logging@6.1.0",
+      "purl": "pkg:npm/%40tryghost/logging@6.2.0",
       "manifest_file": "apps/web/package.json",
       "line": 34,
       "is_direct": true,
@@ -1695,9 +1695,9 @@
     },
     {
       "name": "@tryghost/server",
-      "version": "3.2.2",
+      "version": "3.2.3",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/server@3.2.2",
+      "purl": "pkg:npm/%40tryghost/server@3.2.3",
       "manifest_file": "apps/web/package.json",
       "line": 35,
       "is_direct": true,
@@ -1721,9 +1721,9 @@
     },
     {
       "name": "express-handlebars",
-      "version": "9.0.6",
+      "version": "10.0.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/express-handlebars@9.0.6",
+      "purl": "pkg:npm/express-handlebars@10.0.1",
       "manifest_file": "apps/web/package.json",
       "line": 37,
       "is_direct": true,
@@ -2071,7 +2071,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (89.51) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (89.57) exceeds policy threshold (15.0).",
       "source_component": "packages/gscan/lib/read-theme.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -2116,14 +2116,14 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "8837222d-03d3-4c28-a63a-b4713b4eedd7",
+      "source": "6347eb80-6e45-4f9e-b037-8dfd41916f74",
       "source_type": "code_module",
       "target": "deploy.yml#build-and-push",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "8837222d-03d3-4c28-a63a-b4713b4eedd7",
+      "source": "6347eb80-6e45-4f9e-b037-8dfd41916f74",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

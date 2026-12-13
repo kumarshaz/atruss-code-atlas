@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for harness/mcp-server
 # Repository Architecture Analysis: harness/mcp-server
 
 ## Metadata
-- **SHA**: `890e25a36ef024d85232cde5651aeff3e1056e9d`
+- **SHA**: `0dfaa5ec0f66ce90a03b01e7879879624c787a2e`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 4.87
-- **avg_cyclomatic_complexity**: 4.94
+- **avg_cognitive_complexity**: 5.4
+- **avg_cyclomatic_complexity**: 5.14
 - **component_count**: 25
 - **dead_code_count**: 2
 - **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 96.05
+- **duplication_pct**: 95.74
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 486
+- **files_analyzed**: 529
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 545534
+- **loc**: 562152
 - **max_cognitive_complexity**: 492
-- **max_cyclomatic_complexity**: 231
-- **sloc**: 522286
-- **test_file_count**: 460
+- **max_cyclomatic_complexity**: 235
+- **sloc**: 536622
+- **test_file_count**: 478
 
 # Architecture: harness/mcp-server
 
 ## Context
 - **Repository**: `harness/mcp-server`
-- **SHA**: `890e25a36ef024d85232cde5651aeff3e1056e9d`
+- **SHA**: `0dfaa5ec0f66ce90a03b01e7879879624c787a2e`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -119,33 +119,33 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (44.38/100)
-- **Technical Debt Score**: 55.62
-- **Estimated Remediation Effort**: 105.62h
+- **Overall Grade**: `F` (43.59/100)
+- **Technical Debt Score**: 56.41
+- **Estimated Remediation Effort**: 107.75h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 38.24 | 0.20 | avg_cc=4.94, max_cc=231, duplication=96.05%, dead_code=2 |
+| Code Quality | `F` | 37.44 | 0.20 | avg_cc=5.14, max_cc=235, duplication=95.74%, dead_code=2 |
 | Dependency Health | `A` | 99.85 | 0.15 | dependencies=326, outdated=0, vulnerable=1, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.87, max_cognitive=492, fitness_violations=3, oversized_files=23 |
-| Pipeline Health | `F` | 38.00 | 0.15 | workflows=4, operational_antipatterns=10, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=0, pipeline_security_findings=14 |
+| Maintainability | `F` | 35.80 | 0.15 | avg_cognitive=5.40, max_cognitive=492, fitness_violations=3, oversized_files=23 |
+| Pipeline Health | `F` | 35.00 | 0.15 | workflows=4, operational_antipatterns=11, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=0, pipeline_security_findings=15 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (96.05) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (95.74) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (492.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (231.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (235.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
 - **Dependencies Parsed**: 326 | **Vulnerabilities**: 3 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-m6qr-m48x-3xhh`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-w3gc-668g-rf8f`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-85hq-9rm8-3w8q`** `protobufjs` `8.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-v773-3wx6-qc35`** `protobufjs` `8.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-vr58-973w-rrxh`** `protobufjs` `8.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@hono/node-server` `2.1.6` (npm, `package.json`)
@@ -190,7 +190,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2cad1b8e_6155_4d18_8651_1c3b9fb85d06["2cad1b8e-6155-4d18-8651-1c3b9fb85d06"]:::atlasCategory
+        mod_e0a52910_c039_4d14_a7ac_811781587d27["e0a52910-c039-4d14-a7ac-811781587d27"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -198,13 +198,13 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_container_build["ci.yml#container-build"]:::atlasJob
     end
-    mod_2cad1b8e_6155_4d18_8651_1c3b9fb85d06 -->|BUILT_BY| job_ci_yml_container_build
-    mod_2cad1b8e_6155_4d18_8651_1c3b9fb85d06 -->|PACKAGED_BY| art_Dockerfile
+    mod_e0a52910_c039_4d14_a7ac_811781587d27 -->|BUILT_BY| job_ci_yml_container_build
+    mod_e0a52910_c039_4d14_a7ac_811781587d27 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_ci_yml_container_build
 ```
 
-- `2cad1b8e-6155-4d18-8651-1c3b9fb85d06` (code_module) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
-- `2cad1b8e-6155-4d18-8651-1c3b9fb85d06` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `e0a52910-c039-4d14-a7ac-811781587d27` (code_module) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
+- `e0a52910-c039-4d14-a7ac-811781587d27` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `ci.yml#container-build` (ci_job)
 
 
@@ -238,17 +238,17 @@ graph TD;
     end
     pipeline_root --> wf_3_Sync_Harness_Schemas
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (1 workflows · 3 jobs)"]
+  subgraph sg_grp_1_CI___Verification["CI & Verification (1 workflows · 4 jobs)"]
     direction TB
-    subgraph sg_wf_0_CI["CI (3 jobs)"]
+    subgraph sg_wf_0_CI["CI (4 jobs)"]
       direction TB
       wf_0_CI(["Trigger: CI"]):::atlasWorkflow
       job_0_build_and_test["build-and-test"]:::atlasJob
       job_0_smoke_test["smoke-test"]:::atlasJob
-      job_0_container_build["container-build"]:::atlasJob
+      job_0_pack_smoke_test["pack-smoke-test"]:::atlasJob
       wf_0_CI --> job_0_build_and_test
       job_0_build_and_test --> job_0_smoke_test
-      wf_0_CI --> job_0_container_build
+      job_0_build_and_test --> job_0_pack_smoke_test
     end
     pipeline_root --> wf_0_CI
   end

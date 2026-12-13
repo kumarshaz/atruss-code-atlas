@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mastodon/mastodon
 # Repository Architecture Analysis: mastodon/mastodon
 
 ## Metadata
-- **SHA**: `ab887225484f536d617f6bce2fb209a550853a94`
+- **SHA**: `a86e3ea2f8f4cdaf5c6bb648703fb8b4c7fc8c9d`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for mastodon/mastodon
 - **fitness_violation_count**: 2
 - **framework**: Ruby on Rails
 - **import_edges**: 40 entry(ies)
-- **loc**: 198899
+- **loc**: 198611
 - **max_cognitive_complexity**: 287
 - **max_cyclomatic_complexity**: 110
-- **sloc**: 148939
+- **sloc**: 148707
 - **test_file_count**: 34
 
 # Architecture: mastodon/mastodon
 
 ## Context
 - **Repository**: `mastodon/mastodon`
-- **SHA**: `ab887225484f536d617f6bce2fb209a550853a94`
+- **SHA**: `a86e3ea2f8f4cdaf5c6bb648703fb8b4c7fc8c9d`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby on Rails
 
@@ -138,15 +138,15 @@ Showing top 60 representative components out of 255 across 3 module group(s):
 
 - **Overall Grade**: `F` (48.81/100)
 - **Technical Debt Score**: 51.19
-- **Estimated Remediation Effort**: 150.88h
+- **Estimated Remediation Effort**: 146.38h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `D` | 64.16 | 0.20 | avg_cc=5.55, max_cc=110, duplication=0.43%, dead_code=0 |
 | Dependency Health | `B` | 81.85 | 0.15 | dependencies=317, outdated=0, vulnerable=20, has_lockfile=False |
 | Maintainability | `F` | 33.00 | 0.15 | avg_cognitive=14.35, max_cognitive=287, fitness_violations=2, oversized_files=1 |
-| Pipeline Health | `F` | 55.00 | 0.15 | workflows=22, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=94, secrets=4, pipeline_security_findings=17 |
+| Pipeline Health | `F` | 55.00 | 0.15 | workflows=19, operational_antipatterns=11, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=94, secrets=4, pipeline_security_findings=14 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -207,7 +207,7 @@ Showing top 60 representative components out of 255 across 3 module group(s):
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.development:2` (`ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY=fkSx***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.development:3` (`ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=r0hv***REDACTED***`)
 - **[HIGH] `ATRUSS-SEC-005`** at `.env.development:4` (`ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=PhdF***REDACTED***`)
-- **[HIGH] `ATRUSS-SEC-005`** at `app/javascript/mastodon/locales/th.json:415` (`"keyboard_shortcuts.toggle_hidden": "แสดง***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `app/javascript/mastodon/locales/th.json:412` (`"keyboard_shortcuts.toggle_hidden": "แสดง***REDACTED***",`)
 
 ### Inventory Sample
 - `active_model_serializers` `0.10` (gem, `Gemfile`)
@@ -253,7 +253,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_20420515_95f8_4d12_b8bd_07692988caba["20420515-95f8-4d12-b8bd-07692988caba"]:::atlasCategory
+        mod_bd72564c_d463_4428_9faa_9b52e76740ec["bd72564c-d463-4428-9faa-9b52e76740ec"]:::atlasCategory
         mod_streaming["streaming"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -268,10 +268,10 @@ flowchart LR
         job_test_ruby_yml_test_e2e["test-ruby.yml#test-e2e"]:::atlasJob
     end
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_20420515_95f8_4d12_b8bd_07692988caba -->|BUILT_BY| job_build_container_image_yml_build_image
-    mod_20420515_95f8_4d12_b8bd_07692988caba -->|PACKAGED_BY| art_____inputs_file_to_build___
-    mod_20420515_95f8_4d12_b8bd_07692988caba -->|PACKAGED_BY| art_Dockerfile
-    mod_20420515_95f8_4d12_b8bd_07692988caba -->|PACKAGED_BY| art_docker_compose_yml
+    mod_bd72564c_d463_4428_9faa_9b52e76740ec -->|BUILT_BY| job_build_container_image_yml_build_image
+    mod_bd72564c_d463_4428_9faa_9b52e76740ec -->|PACKAGED_BY| art_____inputs_file_to_build___
+    mod_bd72564c_d463_4428_9faa_9b52e76740ec -->|PACKAGED_BY| art_Dockerfile
+    mod_bd72564c_d463_4428_9faa_9b52e76740ec -->|PACKAGED_BY| art_docker_compose_yml
     mod_streaming -->|BUILT_BY| job_test_ruby_yml_test_e2e
     mod_streaming -->|PACKAGED_BY| art_docker_compose_yml
     mod_streaming -->|PACKAGED_BY| art_streaming_Dockerfile
@@ -279,10 +279,10 @@ flowchart LR
 ```
 
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `20420515-95f8-4d12-b8bd-07692988caba` (code_module) --[BUILT_BY]--> `build-container-image.yml#build-image` (ci_job)
-- `20420515-95f8-4d12-b8bd-07692988caba` (code_module) --[PACKAGED_BY]--> `${{ inputs.file_to_build }}` (container)
-- `20420515-95f8-4d12-b8bd-07692988caba` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `20420515-95f8-4d12-b8bd-07692988caba` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `bd72564c-d463-4428-9faa-9b52e76740ec` (code_module) --[BUILT_BY]--> `build-container-image.yml#build-image` (ci_job)
+- `bd72564c-d463-4428-9faa-9b52e76740ec` (code_module) --[PACKAGED_BY]--> `${{ inputs.file_to_build }}` (container)
+- `bd72564c-d463-4428-9faa-9b52e76740ec` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `bd72564c-d463-4428-9faa-9b52e76740ec` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `streaming` (code_module) --[BUILT_BY]--> `test-ruby.yml#test-e2e` (ci_job)
 - `streaming` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `streaming` (code_module) --[PACKAGED_BY]--> `streaming/Dockerfile` (container)
@@ -301,8 +301,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["mastodon/mastodon (22 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (13 workflows · 21 jobs)"]
+  pipeline_root(["mastodon/mastodon (19 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (10 workflows · 18 jobs)"]
     direction TB
     subgraph sg_wf_2_Build_container_image_for_PR["Build container image for PR (3 jobs)"]
       direction TB
@@ -324,17 +324,17 @@ graph TD;
       job_7_pathcheck --> job_7_chromatic
     end
     pipeline_root --> wf_7_Chromatic
-    subgraph sg_wf_21_Ruby_Testing["Ruby Testing (4 jobs)"]
+    subgraph sg_wf_18_Ruby_Testing["Ruby Testing (4 jobs)"]
       direction TB
-      wf_21_Ruby_Testing(["Trigger: Ruby Testing"]):::atlasWorkflow
-      job_21_build["build"]:::atlasJob
-      job_21_test["test"]:::atlasJob
-      job_21_test_e2e["test-e2e"]:::atlasJob
-      wf_21_Ruby_Testing --> job_21_build
-      job_21_build --> job_21_test
-      job_21_build --> job_21_test_e2e
+      wf_18_Ruby_Testing(["Trigger: Ruby Testing"]):::atlasWorkflow
+      job_18_build["build"]:::atlasJob
+      job_18_test["test"]:::atlasJob
+      job_18_test_e2e["test-e2e"]:::atlasJob
+      wf_18_Ruby_Testing --> job_18_build
+      job_18_build --> job_18_test
+      job_18_build --> job_18_test_e2e
     end
-    pipeline_root --> wf_21_Ruby_Testing
+    pipeline_root --> wf_18_Ruby_Testing
   end
   subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (5 workflows · 7 jobs)"]
     direction TB
@@ -387,6 +387,6 @@ graph TD;
     wf_3_Build_container_release_images["Build container release images (3 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_3_Build_container_release_images
   end
-  wf_more["+12 more workflows"]:::atlasMore
+  wf_more["+9 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

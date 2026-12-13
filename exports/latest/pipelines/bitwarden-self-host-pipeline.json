@@ -1,8 +1,8 @@
 {
   "org": "bitwarden",
   "repository": "self-host",
-  "sha": "7332656c870cdb4bf925ae03f084ccb18a81bf0f",
-  "analyzed_at": "2026-12-06T16:10:31Z",
+  "sha": "7b1587fa2db6c3324a26b0ba24574aa2d938ac61",
+  "analyzed_at": "2026-12-13T22:37:41Z",
   "workflows": [
     {
       "id": "auto-label-pr-sdlc.yml",
@@ -131,8 +131,8 @@
           "message": "HIGH: Job 'build-docker' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 261,
-          "end_line": 468,
+          "start_line": 265,
+          "end_line": 480,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -142,8 +142,8 @@
           "message": "Job 'setup' step 3 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 164,
-          "end_line": 164,
+          "start_line": 168,
+          "end_line": 168,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -153,8 +153,8 @@
           "message": "Job 'setup' step 4 uses unpinned action 'bitwarden/gh-actions/sanitize-image-tag@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 171,
-          "end_line": 171,
+          "start_line": 175,
+          "end_line": 175,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -164,8 +164,8 @@
           "message": "Job 'build-docker' step 5 uses unpinned action 'bitwarden/gh-actions/azure-login@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 296,
-          "end_line": 296,
+          "start_line": 300,
+          "end_line": 300,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -175,8 +175,8 @@
           "message": "Job 'setup' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build-bitwarden-lite.yml",
-          "start_line": 77,
-          "end_line": 260,
+          "start_line": 81,
+          "end_line": 264,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

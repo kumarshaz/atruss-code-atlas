@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/desktop
 # Repository Architecture Analysis: mattermost/desktop
 
 ## Metadata
-- **SHA**: `5e21049ca826972a2a97a2729368811d4e7d4954`
+- **SHA**: `0de0e5e663021c4ce96c3dff9dde7064e48771bd`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.35
-- **avg_cyclomatic_complexity**: 3.42
+- **avg_cognitive_complexity**: 3.37
+- **avg_cyclomatic_complexity**: 3.43
 - **component_count**: 230
 - **dead_code_count**: 22
 - **dead_code_symbols**: 22 entry(ies)
-- **duplication_pct**: 86.39
+- **duplication_pct**: 86.46
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 549
+- **files_analyzed**: 553
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 90708
+- **loc**: 92107
 - **max_cognitive_complexity**: 108
 - **max_cyclomatic_complexity**: 107
-- **sloc**: 74413
+- **sloc**: 75600
 - **test_file_count**: 202
 
 # Architecture: mattermost/desktop
 
 ## Context
 - **Repository**: `mattermost/desktop`
-- **SHA**: `5e21049ca826972a2a97a2729368811d4e7d4954`
+- **SHA**: `0de0e5e663021c4ce96c3dff9dde7064e48771bd`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -141,28 +141,28 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.25/100)
-- **Technical Debt Score**: 63.75
-- **Estimated Remediation Effort**: 606.22h
+- **Overall Grade**: `F` (36.26/100)
+- **Technical Debt Score**: 63.74
+- **Estimated Remediation Effort**: 585.23h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 28.32 | 0.20 | avg_cc=3.42, max_cc=107, duplication=86.39%, dead_code=22 |
-| Dependency Health | `A` | 96.89 | 0.15 | dependencies=1819, outdated=0, vulnerable=113, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.35, max_cognitive=108, fitness_violations=3, oversized_files=8 |
+| Code Quality | `F` | 28.28 | 0.20 | avg_cc=3.43, max_cc=107, duplication=86.46%, dead_code=22 |
+| Dependency Health | `A` | 97.01 | 0.15 | dependencies=1792, outdated=0, vulnerable=107, has_lockfile=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=3.37, max_cognitive=108, fitness_violations=3, oversized_files=8 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=48, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=443, secrets=4, pipeline_security_findings=49 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=425, secrets=4, pipeline_security_findings=47 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.39) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.46) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (108.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (107.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1819 | **Vulnerabilities**: 443 | **Secrets**: 4
+- **Dependencies Parsed**: 1792 | **Vulnerabilities**: 425 | **Secrets**: 4
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -171,8 +171,6 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.1.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `9.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -200,6 +198,8 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `7.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v35-w6hq-6mfw`** `@xmldom/xmldom` `0.8.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37qj-frw5-hhjh`** `fast-xml-parser` `5.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37qj-frw5-hhjh`** `fast-xml-parser` `5.3.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.100.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -225,6 +225,10 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 - `@emotion/react` `11.11.4` (npm, `package.json`)
 - `@floating-ui/react` `0.26.28` (npm, `package-lock.json`)
 - `@floating-ui/react` `0.26.28` (npm, `package.json`)
+- `@formatjs/cli` `6.7.4` (npm, `package-lock.json`)
+- `@formatjs/cli` `6.7.4` (npm, `package.json`)
+- `@formatjs/icu-messageformat-parser` `2.7.6` (npm, `package-lock.json`)
+- `@formatjs/icu-messageformat-parser` `2.7.6` (npm, `package.json`)
 - `@mattermost/compass-icons` `0.1.45` (npm, `package-lock.json`)
 - `@mattermost/compass-icons` `0.1.45` (npm, `package.json`)
 - `@mattermost/desktop-api` `*` (npm, `package.json`)
@@ -239,11 +243,7 @@ Showing top 60 representative components out of 230 across 4 module group(s):
 - `@types/jest` `29.4.1` (npm, `package-lock.json`)
 - `@types/jest` `29.4.1` (npm, `package.json`)
 - `@types/react` `17.0.43` (npm, `package-lock.json`)
-- `@types/react` `17.0.43` (npm, `package.json`)
-- `@types/react-beautiful-dnd` `13.1.8` (npm, `package-lock.json`)
-- `@types/react-beautiful-dnd` `13.1.8` (npm, `package.json`)
-- `@types/react-dom` `17.0.14` (npm, `package-lock.json`)
-- ... (+1789 more dependencies)
+- ... (+1762 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

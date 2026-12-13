@@ -1,6 +1,6 @@
 {
   "repository": "nextcloud/documentation",
-  "sha": "51f8d4fde051704a0d52ed937285dd616576e254",
+  "sha": "d302ecfdc8f118c38c0623b0ec0e230c548e3db9",
   "ecosystem": "Python",
   "metrics": {
     "files_analyzed": 5,
@@ -3066,6 +3066,133 @@
       }
     },
     {
+      "id": "update-ocp-events.yml",
+      "path": ".github/workflows/update-ocp-events.yml",
+      "name": "Update OCP events",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "jobs": {
+        "update-ocp-events": {
+          "runs-on": "ubuntu-latest",
+          "if": "${{ github.repository_owner == 'nextcloud' }}",
+          "steps": [
+            {
+              "name": "Checkout",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "with": {
+                "persist-credentials": false
+              }
+            },
+            {
+              "name": "Set up php",
+              "uses": "shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962",
+              "with": {
+                "php-version": "8.5",
+                "coverage": "none"
+              },
+              "env": {
+                "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+              }
+            },
+            {
+              "name": "Install composer dependencies",
+              "uses": "ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda",
+              "with": {
+                "working-directory": "build/ocp-events"
+              }
+            },
+            {
+              "name": "Update events",
+              "run": "php build/ocp-events/update_events.php"
+            },
+            {
+              "uses": "peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1",
+              "id": "cpr",
+              "with": {
+                "token": "${{ secrets.COMMAND_BOT_PAT }}",
+                "commit-message": "chore: update list of OCP events",
+                "committer": "GitHub <noreply@github.com>",
+                "author": "nextcloud-command <nextcloud-command@users.noreply.github.com>",
+                "signoff": true,
+                "branch": "automated/noid/update-ocp-events",
+                "title": "Update list of OCP events",
+                "add-paths": "developer_manual/basics/_available_events_ocp.rst"
+              }
+            },
+            {
+              "uses": "hmarr/auto-approve-action@f0939ea97e9205ef24d872e76833fa908a770363",
+              "if": "steps.cpr.outputs.pull-request-operation == 'created'",
+              "with": {
+                "github-token": "${{ secrets.GITHUB_TOKEN }}",
+                "pull-request-number": "${{ steps.cpr.outputs.pull-request-number }}"
+              }
+            },
+            {
+              "uses": "pascalgn/automerge-action@7961b8b5eec56cc088c140b56d864285eabd3f67",
+              "if": "steps.cpr.outputs.pull-request-operation == 'created'",
+              "env": {
+                "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+                "MERGE_LABELS": "",
+                "MERGE_RETRIES": 10,
+                "MERGE_RETRY_SLEEP": 60000,
+                "PULL_REQUEST": "${{ steps.cpr.outputs.pull-request-number }}"
+              }
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "update-ocp-events",
+          "name": "update-ocp-events",
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[LOW] NO_TIMEOUT: Job 'update-ocp-events' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'update-ocp-events' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-ocp-events.yml",
+          "start_line": 15,
+          "end_line": 67,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "update-ocp-events": 0.0
+        },
+        "pagerank": {
+          "update-ocp-events": 1.0
+        },
+        "downstream_impact": {
+          "update-ocp-events": []
+        },
+        "critical_nodes": [
+          "update-ocp-events"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
       "id": "update-workflow.yml",
       "path": ".github/workflows/update-workflow.yml",
       "name": "Checkout File from Master",
@@ -3194,7 +3321,7 @@
     "overall_score": 51.55,
     "overall_grade": "F",
     "technical_debt_score": 48.45,
-    "remediation_hours": 71.73,
+    "remediation_hours": 72.23,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3236,7 +3363,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=19, operational_antipatterns=41, parallel_branches=True"
+        "details": "workflows=20, operational_antipatterns=42, parallel_branches=True"
       }
     }
   },
@@ -3256,9 +3383,9 @@
     },
     {
       "name": "Babel",
-      "version": "2.18.0",
+      "version": "2.19.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/babel@2.18.0",
+      "purl": "pkg:pypi/babel@2.19.0",
       "manifest_file": "requirements.txt",
       "line": 2,
       "is_direct": true,
@@ -3282,9 +3409,9 @@
     },
     {
       "name": "charset-normalizer",
-      "version": "3.5.2",
+      "version": "3.5.3",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/charset-normalizer@3.5.2",
+      "purl": "pkg:pypi/charset-normalizer@3.5.3",
       "manifest_file": "requirements.txt",
       "line": 4,
       "is_direct": true,
@@ -3373,9 +3500,9 @@
     },
     {
       "name": "packaging",
-      "version": "26.3",
+      "version": "26.4",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/packaging@26.3",
+      "purl": "pkg:pypi/packaging@26.4",
       "manifest_file": "requirements.txt",
       "line": 11,
       "is_direct": true,
@@ -3477,9 +3604,9 @@
     },
     {
       "name": "svglib",
-      "version": "2.4.0",
+      "version": "2.5.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/svglib@2.4.0",
+      "purl": "pkg:pypi/svglib@2.5.0",
       "manifest_file": "requirements.txt",
       "line": 19,
       "is_direct": true,
@@ -3698,9 +3825,9 @@
     },
     {
       "name": "sphinx-toolbox",
-      "version": "4.3.1",
+      "version": "4.4.0",
       "ecosystem": "PyPI",
-      "purl": "pkg:pypi/sphinx-toolbox@4.3.1",
+      "purl": "pkg:pypi/sphinx-toolbox@4.4.0",
       "manifest_file": "requirements.txt",
       "line": 36,
       "is_direct": true,

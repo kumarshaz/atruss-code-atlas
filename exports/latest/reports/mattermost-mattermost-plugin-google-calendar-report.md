@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for mattermost/mattermost-plugin-google-c
 # Repository Architecture Analysis: mattermost/mattermost-plugin-google-calendar
 
 ## Metadata
-- **SHA**: `62abd4719a293893e0482359d05f889df272f036`
+- **SHA**: `437da55ff9a9e6af154769cf298723251ef8b759`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 3.24
-- **avg_cyclomatic_complexity**: 3.58
+- **avg_cyclomatic_complexity**: 3.59
 - **component_count**: 9
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 64.28
+- **duplication_pct**: 64.26
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 88
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 10466
+- **loc**: 10482
 - **max_cognitive_complexity**: 98
 - **max_cyclomatic_complexity**: 62
-- **sloc**: 7799
+- **sloc**: 7804
 - **test_file_count**: 27
 
 # Architecture: mattermost/mattermost-plugin-google-calendar
 
 ## Context
 - **Repository**: `mattermost/mattermost-plugin-google-calendar`
-- **SHA**: `62abd4719a293893e0482359d05f889df272f036`
+- **SHA**: `437da55ff9a9e6af154769cf298723251ef8b759`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -82,38 +82,36 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (57.30/100)
-- **Technical Debt Score**: 42.70
-- **Estimated Remediation Effort**: 66.78h
+- **Overall Grade**: `F` (57.31/100)
+- **Technical Debt Score**: 42.69
+- **Estimated Remediation Effort**: 70.77h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 45.68 | 0.20 | avg_cc=3.58, max_cc=62, duplication=64.28%, dead_code=1 |
-| Dependency Health | `A` | 99.12 | 0.15 | dependencies=1313, outdated=0, vulnerable=23, has_lockfile=True |
+| Code Quality | `F` | 45.64 | 0.20 | avg_cc=3.59, max_cc=62, duplication=64.26%, dead_code=1 |
+| Dependency Health | `A` | 99.24 | 0.15 | dependencies=1313, outdated=0, vulnerable=20, has_lockfile=True |
 | Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=3.24, max_cognitive=98, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `A` | 100.00 | 0.15 | workflows=3, operational_antipatterns=0, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=37, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=41, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (64.28) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (64.26) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (98.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (62.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1313 | **Vulnerabilities**: 37 | **Secrets**: 0
+- **Dependencies Parsed**: 1313 | **Vulnerabilities**: 41 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.22.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.96.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-38r7-794h-5758`** `webpack` `5.96.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-3924-r96c-gp9w`** `minimatch` `11.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p2g-fcmc-qvqq`** `image-size` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5pm8-86m8-9m6r`** `basic-ftp` `5.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6jpm-p5cq-9q44`** `terser` `5.51.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7pqw-9j4j-h8q3`** `extract-zip` `2.0.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8fgc-7cc6-rx7x`** `webpack` `5.96.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-8fgc-7cc6-rx7x`** `webpack` `5.96.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -133,7 +131,6 @@ graph TD;
 - **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.55.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6179`** `golang.org/x/mod` `0.38.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6180`** `golang.org/x/mod` `0.38.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6278`** `github.com/gorilla/websocket` `1.5.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6354`** `golang.org/x/crypto` `0.55.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6355`** `golang.org/x/crypto` `0.55.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6603`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -141,8 +138,14 @@ graph TD;
 - **[MEDIUM] `GO-2026-6611`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6612`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6617`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6814`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6815`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6816`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6817`** `github.com/beevik/etree` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-6821`** `github.com/russellhaering/goxmldsig` `1.6.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/mattermost/mattermost-plugin-mscalendar` `1.7.0` (golang, `go.mod`)
@@ -188,9 +191,9 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__cursor[".cursor"]:::atlasCategory
+        mod_2ed60f69_f4c5_4c58_90f8_d6e3fa8ef1f3["2ed60f69-f4c5-4c58-90f8-d6e3fa8ef1f3"]:::atlasCategory
         mod_e2e_playwright["e2e/playwright"]:::atlasCategory
         mod_e2e_playwright_fake_google["e2e/playwright/fake-google"]:::atlasCategory
-        mod_ec109c6a_93c1_4b4f_804b_a53a864ca9ed["ec109c6a-93c1-4b4f-804b-a53a864ca9ed"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__cursor_Dockerfile[".cursor/Dockerfile"]:::atlasWorkflow
@@ -203,6 +206,8 @@ flowchart LR
         job_e2e_yml_visual["e2e.yml#visual"]:::atlasJob
     end
     mod__cursor -->|PACKAGED_BY| art__cursor_Dockerfile
+    mod_2ed60f69_f4c5_4c58_90f8_d6e3fa8ef1f3 -->|BUILT_BY| job_e2e_yml_fake_google
+    mod_2ed60f69_f4c5_4c58_90f8_d6e3fa8ef1f3 -->|BUILT_BY| job_e2e_yml_visual
     mod_e2e_playwright -->|BUILT_BY| job_e2e_contract_drift_yml_check
     mod_e2e_playwright -->|BUILT_BY| job_e2e_yml_fake_google
     mod_e2e_playwright -->|BUILT_BY| job_e2e_yml_visual
@@ -210,8 +215,6 @@ flowchart LR
     mod_e2e_playwright -->|PACKAGED_BY| art_e2e_playwright_docker_compose_visual_yml
     mod_e2e_playwright -->|PACKAGED_BY| art_e2e_playwright_docker_compose_yml
     mod_e2e_playwright_fake_google -->|PACKAGED_BY| art_e2e_playwright_docker_compose_yml
-    mod_ec109c6a_93c1_4b4f_804b_a53a864ca9ed -->|BUILT_BY| job_e2e_yml_fake_google
-    mod_ec109c6a_93c1_4b4f_804b_a53a864ca9ed -->|BUILT_BY| job_e2e_yml_visual
     art_e2e_playwright_docker_compose_visual_yml -->|BUILT_BY| job_e2e_contract_drift_yml_check
     art_e2e_playwright_docker_compose_visual_yml -->|BUILT_BY| job_e2e_yml_fake_google
     art_e2e_playwright_docker_compose_yml -->|BUILT_BY| job_e2e_contract_drift_yml_check
@@ -219,6 +222,8 @@ flowchart LR
 ```
 
 - `.cursor` (code_module) --[PACKAGED_BY]--> `.cursor/Dockerfile` (container)
+- `2ed60f69-f4c5-4c58-90f8-d6e3fa8ef1f3` (code_module) --[BUILT_BY]--> `e2e.yml#fake-google` (ci_job)
+- `2ed60f69-f4c5-4c58-90f8-d6e3fa8ef1f3` (code_module) --[BUILT_BY]--> `e2e.yml#visual` (ci_job)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e-contract-drift.yml#check` (ci_job)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e.yml#fake-google` (ci_job)
 - `e2e/playwright` (code_module) --[BUILT_BY]--> `e2e.yml#visual` (ci_job)
@@ -226,8 +231,6 @@ flowchart LR
 - `e2e/playwright` (code_module) --[PACKAGED_BY]--> `e2e/playwright/docker-compose.visual.yml` (container)
 - `e2e/playwright` (code_module) --[PACKAGED_BY]--> `e2e/playwright/docker-compose.yml` (container)
 - `e2e/playwright/fake-google` (code_module) --[PACKAGED_BY]--> `e2e/playwright/docker-compose.yml` (container)
-- `ec109c6a-93c1-4b4f-804b-a53a864ca9ed` (code_module) --[BUILT_BY]--> `e2e.yml#fake-google` (ci_job)
-- `ec109c6a-93c1-4b4f-804b-a53a864ca9ed` (code_module) --[BUILT_BY]--> `e2e.yml#visual` (ci_job)
 - `e2e/playwright/docker-compose.visual.yml` (container) --[BUILT_BY]--> `e2e-contract-drift.yml#check` (ci_job)
 - `e2e/playwright/docker-compose.visual.yml` (container) --[BUILT_BY]--> `e2e.yml#fake-google` (ci_job)
 - `e2e/playwright/docker-compose.yml` (container) --[BUILT_BY]--> `e2e-contract-drift.yml#check` (ci_job)

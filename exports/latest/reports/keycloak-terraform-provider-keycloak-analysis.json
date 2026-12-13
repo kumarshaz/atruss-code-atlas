@@ -1,11 +1,11 @@
 {
   "repository": "keycloak/terraform-provider-keycloak",
-  "sha": "bd0e47a6f3bf649b6b0e753cd2091c8d855dde53",
+  "sha": "494e6e6c0f9473bb2918bad0e72ea3e0bb280b5c",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 446,
-    "loc": 102418,
-    "sloc": 86560,
+    "loc": 102483,
+    "sloc": 86617,
     "component_count": 250,
     "avg_cyclomatic_complexity": 3.86,
     "max_cyclomatic_complexity": 11,
@@ -2449,10 +2449,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 68.49,
+    "overall_score": 68.36,
     "overall_grade": "D",
-    "technical_debt_score": 31.51,
-    "remediation_hours": 47.39,
+    "technical_debt_score": 31.64,
+    "remediation_hours": 49.43,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2466,7 +2466,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=0, secrets=11, pipeline_security_findings=8"
+        "details": "vulnerabilities=2, secrets=11, pipeline_security_findings=8"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2484,10 +2484,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 85.0,
+        "score": 84.12,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=57, outdated=0, vulnerable=0, has_lockfile=False"
+        "details": "dependencies=57, outdated=0, vulnerable=1, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2679,7 +2679,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-7051",
+        "GO-2026-7052"
+      ]
     },
     {
       "name": "github.com/ProtonMail/go-crypto",
@@ -3241,7 +3244,34 @@
       "vulnerability_ids": []
     }
   ],
-  "vulnerabilities": [],
+  "vulnerabilities": [
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 15
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "installed_version": "0.63.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 15
+    }
+  ],
   "secrets": [
     {
       "rule_id": "ATRUSS-SEC-004",
@@ -3368,14 +3398,14 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "389202eb-982d-4e69-b6f1-5ccb3149a175",
+      "source": "6d872f76-1df9-4132-8773-18596fb77d9a",
       "source_type": "code_module",
       "target": "docker-compose-mtls.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "389202eb-982d-4e69-b6f1-5ccb3149a175",
+      "source": "6d872f76-1df9-4132-8773-18596fb77d9a",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

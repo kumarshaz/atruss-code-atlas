@@ -1,6 +1,6 @@
 {
   "repository": "bitwarden/sm-action",
-  "sha": "5026bec09eec497aeda6b1c23dbe3e37055791cb",
+  "sha": "b7f7d3dbd23dcdb983969dc724f07c392c337ce2",
   "ecosystem": "Rust",
   "metrics": {
     "files_analyzed": 3,
@@ -668,10 +668,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 73.83,
+    "overall_score": 73.85,
     "overall_grade": "C",
-    "technical_debt_score": 26.17,
-    "remediation_hours": 49.54,
+    "technical_debt_score": 26.15,
+    "remediation_hours": 50.54,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -685,7 +685,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=28, secrets=0, pipeline_security_findings=9"
+        "details": "vulnerabilities=29, secrets=0, pipeline_security_findings=9"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -703,10 +703,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.86,
+        "score": 97.99,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=374, outdated=0, vulnerable=16, has_lockfile=True"
+        "details": "dependencies=374, outdated=0, vulnerable=15, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -785,18 +785,16 @@
     },
     {
       "name": "anyhow",
-      "version": "1.0.102",
+      "version": "1.0.105",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/anyhow@1.0.102",
+      "purl": "pkg:cargo/anyhow@1.0.105",
       "manifest_file": "Cargo.lock",
       "line": 6,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "RUSTSEC-2026-0190"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "argon2",
@@ -4065,7 +4063,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "serde_qs",
@@ -5570,18 +5572,16 @@
     },
     {
       "name": "anyhow",
-      "version": "1.0.102",
+      "version": "1.0.105",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/anyhow@1.0.102",
+      "purl": "pkg:cargo/anyhow@1.0.105",
       "manifest_file": "Cargo.toml",
       "line": 7,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "RUSTSEC-2026-0190"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "bitwarden",
@@ -5626,19 +5626,6 @@
     }
   ],
   "vulnerabilities": [
-    {
-      "id": "RUSTSEC-2026-0190",
-      "package": "anyhow",
-      "purl": "pkg:cargo/anyhow@1.0.102",
-      "installed_version": "1.0.102",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "Cargo.lock",
-      "line": 6
-    },
     {
       "id": "RUSTSEC-2026-0543",
       "package": "chrono",
@@ -5926,6 +5913,45 @@
       "line": 236
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.151",
+      "installed_version": "1.0.151",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 255
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.151",
+      "installed_version": "1.0.151",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 255
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.151",
+      "installed_version": "1.0.151",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 255
+    },
+    {
       "id": "RUSTSEC-2026-0386",
       "package": "tokio",
       "purl": "pkg:cargo/tokio@1.50.0",
@@ -5965,19 +5991,6 @@
       "line": 327
     },
     {
-      "id": "RUSTSEC-2026-0190",
-      "package": "anyhow",
-      "purl": "pkg:cargo/anyhow@1.0.102",
-      "installed_version": "1.0.102",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "Cargo.toml",
-      "line": 7
-    },
-    {
       "id": "RUSTSEC-2026-0386",
       "package": "tokio",
       "purl": "pkg:cargo/tokio@1.50.0",
@@ -5995,21 +6008,21 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "d5e69d37-dfe0-42e6-921f-edc92b237cfe",
+      "source": "6f6154a9-04e3-44f8-b1cf-bad983e7e3f2",
       "source_type": "code_module",
       "target": "build-test.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "d5e69d37-dfe0-42e6-921f-edc92b237cfe",
+      "source": "6f6154a9-04e3-44f8-b1cf-bad983e7e3f2",
       "source_type": "code_module",
       "target": "lint.yml#lint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "d5e69d37-dfe0-42e6-921f-edc92b237cfe",
+      "source": "6f6154a9-04e3-44f8-b1cf-bad983e7e3f2",
       "source_type": "code_module",
       "target": "version-bump.yml#bump_version",
       "target_type": "ci_job",

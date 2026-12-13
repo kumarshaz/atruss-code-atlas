@@ -1,11 +1,11 @@
 {
   "repository": "supabase/etl",
-  "sha": "76782a9399ee4345783a4cc60dc390ce1d1dee28",
+  "sha": "16aa5703754bc78b303d04dffd2289c7382cb9c3",
   "ecosystem": "Rust",
   "metrics": {
-    "files_analyzed": 438,
-    "loc": 215907,
-    "sloc": 163902,
+    "files_analyzed": 473,
+    "loc": 215947,
+    "sloc": 164996,
     "component_count": 270,
     "avg_cyclomatic_complexity": 3.38,
     "max_cyclomatic_complexity": 60,
@@ -669,7 +669,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 83,
+    "test_file_count": 117,
     "framework": "Axum / Actix / Rocket",
     "fitness_passed": false,
     "fitness_violation_count": 2
@@ -1317,7 +1317,7 @@
             },
             {
               "name": "Check AWS-LC integration tests",
-              "run": "cargo check --locked -p etl --test main --no-default-features \\\n  --features tls-rustls-aws-lc-rs,test-utils\n"
+              "run": "cargo check --locked -p etl --tests --no-default-features \\\n  --features tls-rustls-aws-lc-rs,test-utils\n"
             }
           ]
         },
@@ -3894,6 +3894,26 @@
               "run": "cargo --locked xtask test-snowflake --credentials required"
             }
           ]
+        },
+        "notify-slack": {
+          "name": "Notify Slack of daily Snowflake failure",
+          "needs": "test",
+          "if": "failure() && github.event_name == 'schedule'",
+          "runs-on": "ubuntu-latest",
+          "permissions": {},
+          "steps": [
+            {
+              "name": "Post failed run to Slack",
+              "shell": "bash",
+              "env": {
+                "SLACK_WEBHOOK": "${{ secrets.SLACK_NOTIFICATIONS_WEBHOOK }}",
+                "SLACK_CHANNEL": "${{ vars.SNOWFLAKE_ALERT_SLACK_CHANNEL }}",
+                "SLACK_USER_ID": "${{ vars.SNOWFLAKE_ALERT_SLACK_USER_ID }}",
+                "RUN_URL": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              },
+              "run": "payload=$(jq -n \\\n  --arg channel \"${SLACK_CHANNEL:?Missing Slack channel}\" \\\n  --arg user \"${SLACK_USER_ID:?Missing Slack member ID}\" \\\n  --arg url \"$RUN_URL\" \\\n  '{channel: $channel, text: \"<@\\($user)> Daily Snowflake tests failed. <\\($url)|View failed run>\"}')\ncurl --fail --silent --show-error --max-time 30 --output /dev/null \\\n  --json \"$payload\" \"$SLACK_WEBHOOK\"\n"
+            }
+          ]
         }
       },
       "job_nodes": [
@@ -3904,17 +3924,28 @@
           "steps_count": 6,
           "needs": [],
           "environment": null
+        },
+        {
+          "id": "notify-slack",
+          "name": "Notify Slack of daily Snowflake failure",
+          "runner": "ubuntu-latest",
+          "steps_count": 1,
+          "needs": [
+            "test"
+          ],
+          "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
+        "node_count": 2,
+        "edge_count": 1,
         "is_valid_dag": true,
-        "max_depth": 0
+        "max_depth": 1
       },
       "findings": [
         "[CRITICAL] HARDCODED_SECRET: Potential hardcoded credential in job 'test' env 'POSTGRES_PASSWORD'. Use GitHub Secrets instead.",
-        "[CRITICAL] HARDCODED_SECRET: Potential hardcoded credential in job 'test' env 'TESTS_DATABASE_PASSWORD'. Use GitHub Secrets instead."
+        "[CRITICAL] HARDCODED_SECRET: Potential hardcoded credential in job 'test' env 'TESTS_DATABASE_PASSWORD'. Use GitHub Secrets instead.",
+        "[LOW] NO_TIMEOUT: Job 'notify-slack' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -3938,23 +3969,40 @@
           "start_line": 33,
           "end_line": 33,
           "remediation": "Remove literal secret values and reference encrypted GitHub Secrets via ${{ secrets.SECRET_NAME }} or OIDC federation."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'notify-slack' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/snowflake-tests.yml",
+          "start_line": 78,
+          "end_line": 99,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "notify-slack": 0.0,
           "test": 0.0
         },
         "pagerank": {
-          "test": 1.0
+          "notify-slack": 0.649123,
+          "test": 0.350877
         },
         "downstream_impact": {
-          "test": []
+          "notify-slack": [],
+          "test": [
+            "notify-slack"
+          ]
         },
         "critical_nodes": [
+          "notify-slack",
           "test"
         ],
-        "max_blast_radius": 0
+        "max_blast_radius": 1
       }
     }
   ],
@@ -4338,12 +4386,6 @@
       "line": 1
     },
     {
-      "name": "error",
-      "type": "module",
-      "file": "crates/etl/src/replication/state/error.rs",
-      "line": 1
-    },
-    {
       "name": "lifecycle",
       "type": "module",
       "file": "crates/etl/src/replication/state/lifecycle.rs",
@@ -4596,21 +4638,9 @@
       "line": 1
     },
     {
-      "name": "notifying_store",
-      "type": "module",
-      "file": "crates/etl/src/test_utils/notifying_store.rs",
-      "line": 1
-    },
-    {
       "name": "pipeline",
       "type": "module",
       "file": "crates/etl/src/test_utils/pipeline.rs",
-      "line": 1
-    },
-    {
-      "name": "property",
-      "type": "module",
-      "file": "crates/etl/src/test_utils/property.rs",
       "line": 1
     },
     {
@@ -4632,12 +4662,6 @@
       "line": 1
     },
     {
-      "name": "store",
-      "type": "module",
-      "file": "crates/etl/src/test_utils/store.rs",
-      "line": 1
-    },
-    {
       "name": "test_destination_wrapper",
       "type": "module",
       "file": "crates/etl/src/test_utils/test_destination_wrapper.rs",
@@ -4650,141 +4674,45 @@
       "line": 1
     },
     {
-      "name": "copy_cdc_differential",
+      "name": "mod",
       "type": "module",
-      "file": "crates/etl/tests/copy_cdc_differential.rs",
+      "file": "crates/etl/src/test_utils/property/mod.rs",
       "line": 1
     },
     {
-      "name": "default_expression_property",
+      "name": "roundtrip",
       "type": "module",
-      "file": "crates/etl/tests/default_expression_property.rs",
+      "file": "crates/etl/src/test_utils/property/roundtrip.rs",
       "line": 1
     },
     {
-      "name": "hostname_connections",
+      "name": "mod",
       "type": "module",
-      "file": "crates/etl/tests/hostname_connections.rs",
+      "file": "crates/etl/src/test_utils/store/mod.rs",
       "line": 1
     },
     {
-      "name": "main",
+      "name": "test_store",
       "type": "module",
-      "file": "crates/etl/tests/main.rs",
+      "file": "crates/etl/src/test_utils/store/test_store.rs",
       "line": 1
     },
     {
-      "name": "migrations",
+      "name": "wait",
       "type": "module",
-      "file": "crates/etl/tests/migrations.rs",
+      "file": "crates/etl/src/test_utils/store/wait.rs",
       "line": 1
     },
     {
-      "name": "pipeline",
+      "name": "cluster",
       "type": "module",
-      "file": "crates/etl/tests/pipeline.rs",
+      "file": "crates/etl/tests/multigres/cluster.rs",
       "line": 1
     },
     {
-      "name": "pipeline_copy_locks",
+      "name": "failover",
       "type": "module",
-      "file": "crates/etl/tests/pipeline_copy_locks.rs",
-      "line": 1
-    },
-    {
-      "name": "pipeline_dirty_restart",
-      "type": "module",
-      "file": "crates/etl/tests/pipeline_dirty_restart.rs",
-      "line": 1
-    },
-    {
-      "name": "pipeline_failover",
-      "type": "module",
-      "file": "crates/etl/tests/pipeline_failover.rs",
-      "line": 1
-    },
-    {
-      "name": "pipeline_read_replica",
-      "type": "module",
-      "file": "crates/etl/tests/pipeline_read_replica.rs",
-      "line": 1
-    },
-    {
-      "name": "pipeline_replica_identity",
-      "type": "module",
-      "file": "crates/etl/tests/pipeline_replica_identity.rs",
-      "line": 1
-    },
-    {
-      "name": "pipeline_sync_crash",
-      "type": "module",
-      "file": "crates/etl/tests/pipeline_sync_crash.rs",
-      "line": 1
-    },
-    {
-      "name": "pipeline_temporary_slots",
-      "type": "module",
-      "file": "crates/etl/tests/pipeline_temporary_slots.rs",
-      "line": 1
-    },
-    {
-      "name": "pipeline_with_failpoints",
-      "type": "module",
-      "file": "crates/etl/tests/pipeline_with_failpoints.rs",
-      "line": 1
-    },
-    {
-      "name": "pipeline_with_faulty_destination",
-      "type": "module",
-      "file": "crates/etl/tests/pipeline_with_faulty_destination.rs",
-      "line": 1
-    },
-    {
-      "name": "pipeline_with_inherited_table",
-      "type": "module",
-      "file": "crates/etl/tests/pipeline_with_inherited_table.rs",
-      "line": 1
-    },
-    {
-      "name": "pipeline_with_partitioned_table",
-      "type": "module",
-      "file": "crates/etl/tests/pipeline_with_partitioned_table.rs",
-      "line": 1
-    },
-    {
-      "name": "pipeline_with_schema_changes",
-      "type": "module",
-      "file": "crates/etl/tests/pipeline_with_schema_changes.rs",
-      "line": 1
-    },
-    {
-      "name": "postgres_store",
-      "type": "module",
-      "file": "crates/etl/tests/postgres_store.rs",
-      "line": 1
-    },
-    {
-      "name": "replication",
-      "type": "module",
-      "file": "crates/etl/tests/replication.rs",
-      "line": 1
-    },
-    {
-      "name": "replication_copy_locks",
-      "type": "module",
-      "file": "crates/etl/tests/replication_copy_locks.rs",
-      "line": 1
-    },
-    {
-      "name": "replication_stream",
-      "type": "module",
-      "file": "crates/etl/tests/replication_stream.rs",
-      "line": 1
-    },
-    {
-      "name": "value_roundtrip",
-      "type": "module",
-      "file": "crates/etl/tests/value_roundtrip.rs",
+      "file": "crates/etl/tests/multigres/failover.rs",
       "line": 1
     },
     {
@@ -4794,15 +4722,333 @@
       "line": 1
     },
     {
-      "name": "pipeline_failover",
+      "name": "hostname_connections",
       "type": "module",
-      "file": "crates/etl/tests/multigres/pipeline_failover.rs",
+      "file": "crates/etl/tests/network/hostname_connections.rs",
+      "line": 1
+    },
+    {
+      "name": "main",
+      "type": "module",
+      "file": "crates/etl/tests/network/main.rs",
+      "line": 1
+    },
+    {
+      "name": "configuration",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/configuration.rs",
+      "line": 1
+    },
+    {
+      "name": "copy_durability",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/copy_durability.rs",
+      "line": 1
+    },
+    {
+      "name": "copy_locks",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/copy_locks.rs",
+      "line": 1
+    },
+    {
+      "name": "destination_faults",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/destination_faults.rs",
+      "line": 1
+    },
+    {
+      "name": "dirty_restart",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/dirty_restart.rs",
+      "line": 1
+    },
+    {
+      "name": "failover_slots",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/failover_slots.rs",
+      "line": 1
+    },
+    {
+      "name": "inherited_tables",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/inherited_tables.rs",
+      "line": 1
+    },
+    {
+      "name": "lifecycle",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/lifecycle.rs",
+      "line": 1
+    },
+    {
+      "name": "main",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/main.rs",
+      "line": 1
+    },
+    {
+      "name": "partitioned_tables",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/partitioned_tables.rs",
+      "line": 1
+    },
+    {
+      "name": "publication",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/publication.rs",
+      "line": 1
+    },
+    {
+      "name": "recovery",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/recovery.rs",
+      "line": 1
+    },
+    {
+      "name": "replica_identity",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/replica_identity.rs",
+      "line": 1
+    },
+    {
+      "name": "schema_changes",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/schema_changes.rs",
+      "line": 1
+    },
+    {
+      "name": "slot_invalidation",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/slot_invalidation.rs",
+      "line": 1
+    },
+    {
+      "name": "standby",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/standby.rs",
+      "line": 1
+    },
+    {
+      "name": "sync_crash",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/sync_crash.rs",
+      "line": 1
+    },
+    {
+      "name": "synced_pipeline",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/synced_pipeline.rs",
+      "line": 1
+    },
+    {
+      "name": "table_copy",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/table_copy.rs",
+      "line": 1
+    },
+    {
+      "name": "table_sync",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/table_sync.rs",
+      "line": 1
+    },
+    {
+      "name": "temporary_slots",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/temporary_slots.rs",
+      "line": 1
+    },
+    {
+      "name": "durability",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/failpoints/durability.rs",
+      "line": 1
+    },
+    {
+      "name": "feedback",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/failpoints/feedback.rs",
+      "line": 1
+    },
+    {
+      "name": "mod",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/failpoints/mod.rs",
+      "line": 1
+    },
+    {
+      "name": "schema_replay",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/failpoints/schema_replay.rs",
       "line": 1
     },
     {
       "name": "support",
       "type": "module",
-      "file": "crates/etl/tests/multigres/support.rs",
+      "file": "crates/etl/tests/pipeline/failpoints/support.rs",
+      "line": 1
+    },
+    {
+      "name": "table_sync",
+      "type": "module",
+      "file": "crates/etl/tests/pipeline/failpoints/table_sync.rs",
+      "line": 1
+    },
+    {
+      "name": "copy_locks",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/copy_locks.rs",
+      "line": 1
+    },
+    {
+      "name": "main",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/main.rs",
+      "line": 1
+    },
+    {
+      "name": "migrations",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/migrations.rs",
+      "line": 1
+    },
+    {
+      "name": "role",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/role.rs",
+      "line": 1
+    },
+    {
+      "name": "source_database",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/source_database.rs",
+      "line": 1
+    },
+    {
+      "name": "store",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/store.rs",
+      "line": 1
+    },
+    {
+      "name": "captured_defaults",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/replication/captured_defaults.rs",
+      "line": 1
+    },
+    {
+      "name": "client",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/replication/client.rs",
+      "line": 1
+    },
+    {
+      "name": "messages",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/replication/messages.rs",
+      "line": 1
+    },
+    {
+      "name": "mod",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/replication/mod.rs",
+      "line": 1
+    },
+    {
+      "name": "publication",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/replication/publication.rs",
+      "line": 1
+    },
+    {
+      "name": "replica_identity",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/replication/replica_identity.rs",
+      "line": 1
+    },
+    {
+      "name": "schema",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/replication/schema.rs",
+      "line": 1
+    },
+    {
+      "name": "schema_capture",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/replication/schema_capture.rs",
+      "line": 1
+    },
+    {
+      "name": "table_copy",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/replication/table_copy.rs",
+      "line": 1
+    },
+    {
+      "name": "mod",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/stream/mod.rs",
+      "line": 1
+    },
+    {
+      "name": "values",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/stream/values.rs",
+      "line": 1
+    },
+    {
+      "name": "mod",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/stream/ddl/mod.rs",
+      "line": 1
+    },
+    {
+      "name": "ordering",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/stream/ddl/ordering.rs",
+      "line": 1
+    },
+    {
+      "name": "publication",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/stream/ddl/publication.rs",
+      "line": 1
+    },
+    {
+      "name": "relations",
+      "type": "module",
+      "file": "crates/etl/tests/postgres/stream/ddl/relations.rs",
+      "line": 1
+    },
+    {
+      "name": "copy_cdc_differential",
+      "type": "module",
+      "file": "crates/etl/tests/properties/copy_cdc_differential.rs",
+      "line": 1
+    },
+    {
+      "name": "default_expressions",
+      "type": "module",
+      "file": "crates/etl/tests/properties/default_expressions.rs",
+      "line": 1
+    },
+    {
+      "name": "main",
+      "type": "module",
+      "file": "crates/etl/tests/properties/main.rs",
+      "line": 1
+    },
+    {
+      "name": "pg_literals",
+      "type": "module",
+      "file": "crates/etl/tests/properties/pg_literals.rs",
+      "line": 1
+    },
+    {
+      "name": "value_roundtrips",
+      "type": "module",
+      "file": "crates/etl/tests/properties/value_roundtrips.rs",
       "line": 1
     },
     {
@@ -4818,15 +5064,15 @@
       "line": 1
     },
     {
-      "name": "pg_literals",
+      "name": "schema",
       "type": "module",
-      "file": "crates/etl/tests/support/pg_literals.rs",
+      "file": "crates/etl/tests/support/schema.rs",
       "line": 1
     },
     {
-      "name": "read_replica",
+      "name": "wait",
       "type": "module",
-      "file": "crates/etl/tests/support/read_replica.rs",
+      "file": "crates/etl/tests/support/wait.rs",
       "line": 1
     },
     {
@@ -5262,204 +5508,6 @@
       "line": 1
     },
     {
-      "name": "schema",
-      "type": "module",
-      "file": "crates/etl-destinations/src/ducklake/schema.rs",
-      "line": 1
-    },
-    {
-      "name": "sql",
-      "type": "module",
-      "file": "crates/etl-destinations/src/ducklake/sql.rs",
-      "line": 1
-    },
-    {
-      "name": "backoff",
-      "type": "module",
-      "file": "crates/etl-destinations/src/retry/backoff.rs",
-      "line": 1
-    },
-    {
-      "name": "classify",
-      "type": "module",
-      "file": "crates/etl-destinations/src/retry/classify.rs",
-      "line": 1
-    },
-    {
-      "name": "mod",
-      "type": "module",
-      "file": "crates/etl-destinations/src/retry/mod.rs",
-      "line": 1
-    },
-    {
-      "name": "auth",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/auth.rs",
-      "line": 1
-    },
-    {
-      "name": "client",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/client.rs",
-      "line": 1
-    },
-    {
-      "name": "config",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/config.rs",
-      "line": 1
-    },
-    {
-      "name": "core",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/core.rs",
-      "line": 1
-    },
-    {
-      "name": "encoding",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/encoding.rs",
-      "line": 1
-    },
-    {
-      "name": "error",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/error.rs",
-      "line": 1
-    },
-    {
-      "name": "identity",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/identity.rs",
-      "line": 1
-    },
-    {
-      "name": "materialization",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/materialization.rs",
-      "line": 1
-    },
-    {
-      "name": "metrics",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/metrics.rs",
-      "line": 1
-    },
-    {
-      "name": "mod",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/mod.rs",
-      "line": 1
-    },
-    {
-      "name": "schema",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/schema.rs",
-      "line": 1
-    },
-    {
-      "name": "sql",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/sql.rs",
-      "line": 1
-    },
-    {
-      "name": "sql_client",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/sql_client.rs",
-      "line": 1
-    },
-    {
-      "name": "test_server",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/test_server.rs",
-      "line": 1
-    },
-    {
-      "name": "test_utils",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/test_utils.rs",
-      "line": 1
-    },
-    {
-      "name": "view",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/view.rs",
-      "line": 1
-    },
-    {
-      "name": "channel",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/streaming/channel.rs",
-      "line": 1
-    },
-    {
-      "name": "mod",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/streaming/mod.rs",
-      "line": 1
-    },
-    {
-      "name": "offset_token",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/streaming/offset_token.rs",
-      "line": 1
-    },
-    {
-      "name": "rest_client",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/streaming/rest_client.rs",
-      "line": 1
-    },
-    {
-      "name": "buffer",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/streaming/batch/buffer.rs",
-      "line": 1
-    },
-    {
-      "name": "frame",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/streaming/batch/frame.rs",
-      "line": 1
-    },
-    {
-      "name": "limits",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/streaming/batch/limits.rs",
-      "line": 1
-    },
-    {
-      "name": "mod",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/streaming/batch/mod.rs",
-      "line": 1
-    },
-    {
-      "name": "request",
-      "type": "module",
-      "file": "crates/etl-destinations/src/snowflake/streaming/batch/request.rs",
-      "line": 1
-    },
-    {
-      "name": "main",
-      "type": "module",
-      "file": "crates/etl-destinations/tests/main.rs",
-      "line": 1
-    },
-    {
-      "name": "crash_replay",
-      "type": "module",
-      "file": "crates/etl-destinations/tests/bigquery/crash_replay.rs",
-      "line": 1
-    },
-    {
-      "name": "destination",
-      "type": "module",
-      "file": "crates/etl-destinations/tests/bigquery/destination.rs",
-      "line": 1
-    },
-    {
       "name": "docker-compose-multigres",
       "type": "module",
       "file": "scripts/docker/docker-compose-multigres.yaml",
@@ -5597,10 +5645,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 48.22,
+    "overall_score": 48.17,
     "overall_grade": "F",
-    "technical_debt_score": 51.78,
-    "remediation_hours": 378.6,
+    "technical_debt_score": 51.83,
+    "remediation_hours": 406.11,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -5614,7 +5662,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=314, secrets=4, pipeline_security_findings=11"
+        "details": "vulnerabilities=341, secrets=4, pipeline_security_findings=11"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -5632,17 +5680,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 96.99,
+        "score": 96.69,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1675, outdated=0, vulnerable=101, has_lockfile=True"
+        "details": "dependencies=1676, outdated=0, vulnerable=111, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=17, operational_antipatterns=11, parallel_branches=True"
+        "details": "workflows=17, operational_antipatterns=12, parallel_branches=True"
       }
     }
   },
@@ -11297,9 +11345,9 @@
     },
     {
       "name": "serde_json",
-      "version": "1.0.154",
+      "version": "1.0.157",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/serde_json@1.0.154",
+      "purl": "pkg:cargo/serde_json@1.0.157",
       "manifest_file": "Cargo.lock",
       "line": 435,
       "is_direct": false,
@@ -13942,7 +13990,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "sqlx",
@@ -14061,12 +14113,25 @@
       "vulnerability_ids": []
     },
     {
+      "name": "percent-encoding",
+      "version": "",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/percent-encoding",
+      "manifest_file": "crates/etl-config/Cargo.toml",
+      "line": 20,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
       "name": "secrecy",
       "version": "",
       "ecosystem": "cargo",
       "purl": "pkg:cargo/secrecy",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 20,
+      "line": 21,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14079,7 +14144,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 21,
+      "line": 22,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14092,7 +14157,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/sqlx",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 22,
+      "line": 23,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14108,7 +14173,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 23,
+      "line": 24,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14121,7 +14186,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-postgres",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 24,
+      "line": 25,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14137,7 +14202,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/url",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 25,
+      "line": 26,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14152,12 +14217,16 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 29,
+      "line": 30,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "tempfile",
@@ -14165,7 +14234,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tempfile",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 30,
+      "line": 31,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14191,7 +14260,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/async-trait",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 105,
+      "line": 104,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14204,7 +14273,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/aws-lc-rs",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 106,
+      "line": 105,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14217,7 +14286,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/base64",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 107,
+      "line": 106,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14233,7 +14302,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/bytes",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 108,
+      "line": 107,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14249,7 +14318,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/chrono",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 109,
+      "line": 108,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14265,7 +14334,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/duckdb",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 111,
+      "line": 110,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14278,7 +14347,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/etl",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 112,
+      "line": 111,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14291,7 +14360,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/etl-config",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 113,
+      "line": 112,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14304,7 +14373,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/etl-maintenance",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 114,
+      "line": 113,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14317,7 +14386,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/futures",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 115,
+      "line": 114,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14330,7 +14399,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/gcp-bigquery-client",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 116,
+      "line": 115,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14343,7 +14412,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/hyper-rustls",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 117,
+      "line": 116,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14356,7 +14425,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/hyper-util",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 118,
+      "line": 117,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14369,7 +14438,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/jiff",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 119,
+      "line": 118,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14382,7 +14451,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/jsonwebtoken",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 120,
+      "line": 119,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14397,7 +14466,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/metrics",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 121,
+      "line": 120,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14410,7 +14479,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/parking_lot",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 122,
+      "line": 121,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14423,7 +14492,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/percent-encoding",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 123,
+      "line": 122,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14436,7 +14505,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/pg_escape",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 124,
+      "line": 123,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14449,7 +14518,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/pkcs8",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 125,
+      "line": 124,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14462,7 +14531,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/prost",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 126,
+      "line": 125,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14478,7 +14547,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/r2d2",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 127,
+      "line": 126,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14491,7 +14560,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rand",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 128,
+      "line": 127,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14507,7 +14576,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/reqwest",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 129,
+      "line": 128,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14520,7 +14589,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustls",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130,
+      "line": 129,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14548,7 +14617,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/secrecy",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 131,
+      "line": 130,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14561,7 +14630,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 132,
+      "line": 131,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14574,12 +14643,16 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/serde_json",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 133,
+      "line": 132,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "sha2",
@@ -14587,7 +14660,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/sha2",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 134,
+      "line": 133,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14604,7 +14677,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/sqlx",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 135,
+      "line": 134,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14620,7 +14693,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 136,
+      "line": 135,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14633,7 +14706,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137,
+      "line": 136,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14660,7 +14733,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-postgres",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 138,
+      "line": 137,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14676,7 +14749,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-stream",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 139,
+      "line": 138,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14689,7 +14762,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-util",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 140,
+      "line": 139,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14702,7 +14775,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tonic",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 141,
+      "line": 140,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14718,7 +14791,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tower-service",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 142,
+      "line": 141,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14731,7 +14804,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tracing",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 143,
+      "line": 142,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14747,7 +14820,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/url",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 144,
+      "line": 143,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14762,7 +14835,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/uuid",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 145,
+      "line": 144,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14775,7 +14848,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zstd",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 146,
+      "line": 145,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14792,7 +14865,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/etl-postgres",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 154,
+      "line": 153,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14805,7 +14878,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/etl-telemetry",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 155,
+      "line": 154,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14818,7 +14891,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/fail",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 156,
+      "line": 155,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14831,7 +14904,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/k8s-openapi",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 158,
+      "line": 157,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14844,7 +14917,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/proptest",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 159,
+      "line": 158,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14857,7 +14930,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rust_decimal",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 161,
+      "line": 160,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14870,7 +14943,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tempfile",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 165,
+      "line": 164,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -15217,7 +15290,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "sqlx",
@@ -15595,7 +15672,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "thiserror",
@@ -15895,7 +15976,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "sqlx",
@@ -16061,7 +16146,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "socket2",
@@ -16420,7 +16509,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "simdutf8",
@@ -16760,7 +16853,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "sqlx",
@@ -28101,6 +28198,45 @@
       "line": 65
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-benchmarks/Cargo.toml",
+      "line": 67
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-benchmarks/Cargo.toml",
+      "line": 67
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-benchmarks/Cargo.toml",
+      "line": 67
+    },
+    {
       "id": "GHSA-xmrp-424f-vfpx",
       "package": "sqlx",
       "purl": "pkg:cargo/sqlx",
@@ -28371,7 +28507,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 22
+      "line": 23
     },
     {
       "id": "RUSTSEC-2024-0363",
@@ -28384,7 +28520,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 22
+      "line": 23
     },
     {
       "id": "GHSA-3gjw-f78c-vvpw",
@@ -28397,7 +28533,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 24
+      "line": 25
     },
     {
       "id": "RUSTSEC-2026-0178",
@@ -28410,7 +28546,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 24
+      "line": 25
     },
     {
       "id": "RUSTSEC-2026-0592",
@@ -28423,7 +28559,46 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/etl-config/Cargo.toml",
-      "line": 25
+      "line": 26
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-config/Cargo.toml",
+      "line": 30
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-config/Cargo.toml",
+      "line": 30
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-config/Cargo.toml",
+      "line": 30
     },
     {
       "id": "GHSA-x67x-vg9m-65c3",
@@ -28436,7 +28611,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 107
+      "line": 106
     },
     {
       "id": "RUSTSEC-2017-0004",
@@ -28449,7 +28624,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 107
+      "line": 106
     },
     {
       "id": "GHSA-434x-w66g-qw3r",
@@ -28462,7 +28637,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 108
+      "line": 107
     },
     {
       "id": "RUSTSEC-2026-0007",
@@ -28475,7 +28650,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 108
+      "line": 107
     },
     {
       "id": "RUSTSEC-2020-0159",
@@ -28488,7 +28663,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 109
+      "line": 108
     },
     {
       "id": "RUSTSEC-2026-0543",
@@ -28501,7 +28676,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 109
+      "line": 108
     },
     {
       "id": "GHSA-h395-gr6q-cpjc",
@@ -28514,7 +28689,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 120
+      "line": 119
     },
     {
       "id": "GHSA-gv73-9mwv-fwgq",
@@ -28527,7 +28702,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 126
+      "line": 125
     },
     {
       "id": "RUSTSEC-2020-0002",
@@ -28540,7 +28715,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 126
+      "line": 125
     },
     {
       "id": "GHSA-cq8v-f236-94qc",
@@ -28553,7 +28728,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 128
+      "line": 127
     },
     {
       "id": "RUSTSEC-2026-0097",
@@ -28566,7 +28741,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 128
+      "line": 127
     },
     {
       "id": "GHSA-2mjx-qc3c-rqvc",
@@ -28579,7 +28754,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "GHSA-6g7w-8wpp-frhj",
@@ -28592,7 +28767,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "GHSA-c8m5-c952-6cm4",
@@ -28605,7 +28780,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "GHSA-h2v8-394m-p7vv",
@@ -28618,7 +28793,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "GHSA-qg5g-gv98-5ffh",
@@ -28631,7 +28806,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "GHSA-vp88-798v-h67f",
@@ -28644,7 +28819,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "GHSA-w44r-93j7-qv28",
@@ -28657,7 +28832,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "RUSTSEC-2024-0336",
@@ -28670,7 +28845,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "RUSTSEC-2024-0399",
@@ -28683,7 +28858,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "RUSTSEC-2026-0285",
@@ -28696,7 +28871,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "RUSTSEC-2026-0346",
@@ -28709,7 +28884,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "RUSTSEC-2026-0347",
@@ -28722,7 +28897,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "RUSTSEC-2026-0348",
@@ -28735,7 +28910,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
     },
     {
       "id": "RUSTSEC-2026-0349",
@@ -28748,7 +28923,46 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 130
+      "line": 129
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-destinations/Cargo.toml",
+      "line": 132
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-destinations/Cargo.toml",
+      "line": 132
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-destinations/Cargo.toml",
+      "line": 132
     },
     {
       "id": "GHSA-fc7x-2cmc-8j2g",
@@ -28761,7 +28975,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 134
+      "line": 133
     },
     {
       "id": "GHSA-xpww-g9jx-hp8r",
@@ -28774,7 +28988,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 134
+      "line": 133
     },
     {
       "id": "RUSTSEC-2021-0100",
@@ -28787,7 +29001,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 134
+      "line": 133
     },
     {
       "id": "GHSA-xmrp-424f-vfpx",
@@ -28800,7 +29014,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 135
+      "line": 134
     },
     {
       "id": "RUSTSEC-2024-0363",
@@ -28813,7 +29027,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 135
+      "line": 134
     },
     {
       "id": "GHSA-2grh-hm3w-w7hv",
@@ -28826,7 +29040,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "GHSA-4q83-7cq4-p6wg",
@@ -28839,7 +29053,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "GHSA-5wjr-9356-4wc8",
@@ -28852,7 +29066,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "GHSA-7rrj-xr53-82p7",
@@ -28865,7 +29079,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "GHSA-fg7r-2g4j-5cgr",
@@ -28878,7 +29092,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "GHSA-rr8g-9fpq-6wmg",
@@ -28891,7 +29105,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "RUSTSEC-2021-0072",
@@ -28904,7 +29118,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "RUSTSEC-2021-0124",
@@ -28917,7 +29131,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "RUSTSEC-2023-0001",
@@ -28930,7 +29144,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "RUSTSEC-2023-0005",
@@ -28943,7 +29157,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "RUSTSEC-2025-0023",
@@ -28956,7 +29170,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "RUSTSEC-2026-0384",
@@ -28969,7 +29183,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "RUSTSEC-2026-0386",
@@ -28982,7 +29196,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 137
+      "line": 136
     },
     {
       "id": "GHSA-3gjw-f78c-vvpw",
@@ -28995,7 +29209,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 138
+      "line": 137
     },
     {
       "id": "RUSTSEC-2026-0178",
@@ -29008,7 +29222,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 138
+      "line": 137
     },
     {
       "id": "GHSA-4jwc-w2hc-78qv",
@@ -29021,7 +29235,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 141
+      "line": 140
     },
     {
       "id": "RUSTSEC-2024-0376",
@@ -29034,7 +29248,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 141
+      "line": 140
     },
     {
       "id": "GHSA-8f24-6m29-wm2r",
@@ -29047,7 +29261,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 143
+      "line": 142
     },
     {
       "id": "RUSTSEC-2023-0078",
@@ -29060,7 +29274,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 143
+      "line": 142
     },
     {
       "id": "RUSTSEC-2026-0592",
@@ -29073,7 +29287,7 @@
       "summary": "",
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 144
+      "line": 143
     },
     {
       "id": "RUSTSEC-2026-0391",
@@ -29086,7 +29300,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 146
+      "line": 145
     },
     {
       "id": "RUSTSEC-2026-0392",
@@ -29099,7 +29313,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 146
+      "line": 145
     },
     {
       "id": "RUSTSEC-2026-0393",
@@ -29112,7 +29326,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-destinations/Cargo.toml",
-      "line": 146
+      "line": 145
     },
     {
       "id": "GHSA-2mjx-qc3c-rqvc",
@@ -29583,6 +29797,45 @@
       "line": 43
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-maintenance/Cargo.toml",
+      "line": 45
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-maintenance/Cargo.toml",
+      "line": 45
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-maintenance/Cargo.toml",
+      "line": 45
+    },
+    {
       "id": "GHSA-xmrp-424f-vfpx",
       "package": "sqlx",
       "purl": "pkg:cargo/sqlx",
@@ -30298,6 +30551,45 @@
       "line": 34
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-postgres/Cargo.toml",
+      "line": 35
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-postgres/Cargo.toml",
+      "line": 35
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-postgres/Cargo.toml",
+      "line": 35
+    },
+    {
       "id": "GHSA-3gjw-f78c-vvpw",
       "package": "tokio-postgres",
       "purl": "pkg:cargo/tokio-postgres",
@@ -30584,6 +30876,45 @@
       "line": 37
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-replicator/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-replicator/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-replicator/Cargo.toml",
+      "line": 41
+    },
+    {
       "id": "GHSA-xmrp-424f-vfpx",
       "package": "sqlx",
       "purl": "pkg:cargo/sqlx",
@@ -30829,6 +31160,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/etl-replicator/Cargo.toml",
       "line": 47
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-telemetry/Cargo.toml",
+      "line": 23
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-telemetry/Cargo.toml",
+      "line": 23
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl-telemetry/Cargo.toml",
+      "line": 23
     },
     {
       "id": "GHSA-458v-4hrf-g3m4",
@@ -31338,6 +31708,45 @@
       "line": 38
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl/Cargo.toml",
+      "line": 40
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl/Cargo.toml",
+      "line": 40
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/etl/Cargo.toml",
+      "line": 40
+    },
+    {
       "id": "GHSA-xmrp-424f-vfpx",
       "package": "sqlx",
       "purl": "pkg:cargo/sqlx",
@@ -31622,6 +32031,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/xtask/Cargo.toml",
       "line": 9
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/xtask/Cargo.toml",
+      "line": 20
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/xtask/Cargo.toml",
+      "line": 20
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/xtask/Cargo.toml",
+      "line": 20
     },
     {
       "id": "GHSA-xmrp-424f-vfpx",
@@ -31925,8 +32373,8 @@
       "type": "PRIVATE_KEY",
       "severity": "CRITICAL",
       "file_source": "crates/etl-destinations/src/snowflake/auth.rs",
-      "start_line": 359,
-      "end_line": 386,
+      "start_line": 352,
+      "end_line": 379,
       "redacted_snippet": "-----BEGIN ... PRIVATE KEY----- [REDACTED]",
       "entropy": 4.2577,
       "message": "Private key material header detected."

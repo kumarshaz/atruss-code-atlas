@@ -1,6 +1,6 @@
 {
   "repository": "mattermost/mattermost-plugin-demo",
-  "sha": "a427ec72a7433037b44e77417d6399c90c1664c4",
+  "sha": "327f3224dec42f40bc57fdf640d00e64f7c331c6",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 74,
@@ -686,7 +686,7 @@
       ],
       "jobs": {
         "plugin-ci": {
-          "uses": "mattermost/actions-workflows/.github/workflows/plugin-ci.yml@main",
+          "uses": "mattermost/actions-workflows/.github/workflows/plugin-ci.yml@272673760d066687d90a736efe61ed68c8644e2e",
           "secrets": "inherit"
         }
       },
@@ -766,17 +766,17 @@
           },
           "steps": [
             {
-              "uses": "actions/checkout@v4"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "actions/setup-go@v5",
+              "uses": "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "with": {
                 "go-version-file": "go.mod",
                 "cache": true
               }
             },
             {
-              "uses": "actions/setup-node@v4",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "npm",
@@ -2962,7 +2962,7 @@
     "overall_score": 65.94,
     "overall_grade": "D",
     "technical_debt_score": 34.06,
-    "remediation_hours": 90.87,
+    "remediation_hours": 91.87,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2976,7 +2976,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=61, secrets=0, pipeline_security_findings=1"
+        "details": "vulnerabilities=62, secrets=0, pipeline_security_findings=1"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2994,10 +2994,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.58,
+        "score": 98.62,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1124, outdated=0, vulnerable=32, has_lockfile=True"
+        "details": "dependencies=1124, outdated=0, vulnerable=31, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3228,9 +3228,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6278"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "github.com/hashicorp/errwrap",
@@ -3663,7 +3661,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -17717,19 +17717,6 @@
   ],
   "vulnerabilities": [
     {
-      "id": "GO-2026-6278",
-      "package": "github.com/gorilla/websocket",
-      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
-      "installed_version": "1.5.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "go.mod",
-      "line": 25
-    },
-    {
       "id": "GO-2026-5932",
       "package": "golang.org/x/crypto",
       "purl": "pkg:golang/golang.org/x/crypto@0.58.0",
@@ -17757,6 +17744,32 @@
     },
     {
       "id": "GO-2026-6866",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.61.0",
+      "installed_version": "0.61.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 58
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.61.0",
+      "installed_version": "0.61.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 58
+    },
+    {
+      "id": "GO-2026-7052",
       "package": "golang.org/x/net",
       "purl": "pkg:golang/golang.org/x/net@0.61.0",
       "installed_version": "0.61.0",

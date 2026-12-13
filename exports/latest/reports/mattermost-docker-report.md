@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for mattermost/docker
 # Repository Architecture Analysis: mattermost/docker
 
 ## Metadata
-- **SHA**: `12bbeda5009e1d8381be294a88d1cb69dc624290`
+- **SHA**: `7ead5a1af03ee3641302386b85faf2c8580b4296`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -32,7 +32,7 @@ description: Arc42 and Pipeline report for mattermost/docker
 
 ## Context
 - **Repository**: `mattermost/docker`
-- **SHA**: `12bbeda5009e1d8381be294a88d1cb69dc624290`
+- **SHA**: `7ead5a1af03ee3641302386b85faf2c8580b4296`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Docker Compose
 
@@ -70,9 +70,9 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `B` (84.55/100)
-- **Technical Debt Score**: 15.45
-- **Estimated Remediation Effort**: 10.86h
+- **Overall Grade**: `B` (86.95/100)
+- **Technical Debt Score**: 13.05
+- **Estimated Remediation Effort**: 8.76h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -80,7 +80,7 @@ graph TD;
 | Dependency Health | `A` | 90.00 | 0.15 | dependencies=0 (no manifests parsed) |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `B` | 85.00 | 0.15 | workflows=2, operational_antipatterns=4, parallel_branches=False |
-| Security | `D` | 64.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=3 |
+| Security | `C` | 76.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=False |
 
 ## Section 7: Code-to-Cloud Deployment Traceability
@@ -93,7 +93,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_f3d6344d_232c_4668_8307_b05fa4130f5d["f3d6344d-232c-4668-8307-b05fa4130f5d"]:::atlasCategory
+        mod_525fce75_0b5b_4475_817f_42f92f28a9b9["525fce75-0b5b-4475-817f-42f92f28a9b9"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_docker_compose_nginx_yml["docker-compose.nginx.yml"]:::atlasWorkflow
@@ -105,10 +105,10 @@ flowchart LR
         job_docker_test_yml_validate_compose_files["docker-test.yml#validate-compose-files"]:::atlasJob
         job_shellcheck_yml_shellcheck["shellcheck.yml#shellcheck"]:::atlasJob
     end
-    mod_f3d6344d_232c_4668_8307_b05fa4130f5d -->|BUILT_BY| job_shellcheck_yml_shellcheck
-    mod_f3d6344d_232c_4668_8307_b05fa4130f5d -->|PACKAGED_BY| art_docker_compose_nginx_yml
-    mod_f3d6344d_232c_4668_8307_b05fa4130f5d -->|PACKAGED_BY| art_docker_compose_without_nginx_yml
-    mod_f3d6344d_232c_4668_8307_b05fa4130f5d -->|PACKAGED_BY| art_docker_compose_yml
+    mod_525fce75_0b5b_4475_817f_42f92f28a9b9 -->|BUILT_BY| job_shellcheck_yml_shellcheck
+    mod_525fce75_0b5b_4475_817f_42f92f28a9b9 -->|PACKAGED_BY| art_docker_compose_nginx_yml
+    mod_525fce75_0b5b_4475_817f_42f92f28a9b9 -->|PACKAGED_BY| art_docker_compose_without_nginx_yml
+    mod_525fce75_0b5b_4475_817f_42f92f28a9b9 -->|PACKAGED_BY| art_docker_compose_yml
     art_docker_compose_nginx_yml -->|BUILT_BY| job_docker_test_yml_validate_compose_files
     art_docker_compose_without_nginx_yml -->|BUILT_BY| job_docker_test_yml_validate_compose_files
     art_docker_compose_without_nginx_yml -->|DEPLOYED_BY| job_docker_test_yml_test_docker_deployment
@@ -116,10 +116,10 @@ flowchart LR
     art_docker_compose_yml -->|DEPLOYED_BY| job_docker_test_yml_test_docker_deployment
 ```
 
-- `f3d6344d-232c-4668-8307-b05fa4130f5d` (code_module) --[BUILT_BY]--> `shellcheck.yml#shellcheck` (ci_job)
-- `f3d6344d-232c-4668-8307-b05fa4130f5d` (code_module) --[PACKAGED_BY]--> `docker-compose.nginx.yml` (container)
-- `f3d6344d-232c-4668-8307-b05fa4130f5d` (code_module) --[PACKAGED_BY]--> `docker-compose.without-nginx.yml` (container)
-- `f3d6344d-232c-4668-8307-b05fa4130f5d` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `525fce75-0b5b-4475-817f-42f92f28a9b9` (code_module) --[BUILT_BY]--> `shellcheck.yml#shellcheck` (ci_job)
+- `525fce75-0b5b-4475-817f-42f92f28a9b9` (code_module) --[PACKAGED_BY]--> `docker-compose.nginx.yml` (container)
+- `525fce75-0b5b-4475-817f-42f92f28a9b9` (code_module) --[PACKAGED_BY]--> `docker-compose.without-nginx.yml` (container)
+- `525fce75-0b5b-4475-817f-42f92f28a9b9` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `docker-compose.nginx.yml` (container) --[BUILT_BY]--> `docker-test.yml#validate-compose-files` (ci_job)
 - `docker-compose.without-nginx.yml` (container) --[BUILT_BY]--> `docker-test.yml#validate-compose-files` (ci_job)
 - `docker-compose.without-nginx.yml` (container) --[DEPLOYED_BY]--> `docker-test.yml#test-docker-deployment` (ci_job)

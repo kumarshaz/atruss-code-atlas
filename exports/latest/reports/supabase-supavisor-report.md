@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/supavisor
 # Repository Architecture Analysis: supabase/supavisor
 
 ## Metadata
-- **SHA**: `cfda85426408f8e4ce99fcd60fb9a3aa3d51e658`
+- **SHA**: `edeeeab43b658b120e37619ca30874c792513bf1`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for supabase/supavisor
 - **component_count**: 254
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 4.1
+- **duplication_pct**: 3.99
 - **file_complexities**: 4 entry(ies)
-- **files_analyzed**: 358
+- **files_analyzed**: 365
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Phoenix
 - **import_edges**: 18 entry(ies)
-- **loc**: 53749
+- **loc**: 55303
 - **max_cognitive_complexity**: 23
 - **max_cyclomatic_complexity**: 16
-- **sloc**: 41916
-- **test_file_count**: 158
+- **sloc**: 43120
+- **test_file_count**: 161
 
 # Architecture: supabase/supavisor
 
 ## Context
 - **Repository**: `supabase/supavisor`
-- **SHA**: `cfda85426408f8e4ce99fcd60fb9a3aa3d51e658`
+- **SHA**: `edeeeab43b658b120e37619ca30874c792513bf1`
 - **Ecosystem**: Elixir
 - **Framework**: Phoenix
 
@@ -50,10 +50,10 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
     repo_root(["supabase/supavisor (254 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (183)"]
+    subgraph sg_dir_0_lib["lib (186)"]
       direction TB
-      dir_0_lib["lib (183)"]:::atlasCategory
-      sub_0_0_supavisor["supavisor (152)"]:::atlasWorkflow
+      dir_0_lib["lib (186)"]:::atlasCategory
+      sub_0_0_supavisor["supavisor (155)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0_supavisor
       sub_0_1_supavisor_web["supavisor_web (26)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_supavisor_web
@@ -63,19 +63,19 @@ graph TD;
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_priv["priv (30)"]
+    subgraph sg_dir_1_priv["priv (31)"]
       direction TB
-      dir_1_priv["priv (30)"]:::atlasCategory
-      sub_1_0_repo_migrations["repo/migrations (27)"]:::atlasWorkflow
+      dir_1_priv["priv (31)"]:::atlasCategory
+      sub_1_0_repo_migrations["repo/migrations (28)"]:::atlasWorkflow
       dir_1_priv --> sub_1_0_repo_migrations
       sub_1_1_repo["repo (3)"]:::atlasWorkflow
       dir_1_priv --> sub_1_1_repo
     end
     repo_root --> dir_1_priv
-    subgraph sg_dir_2_test["test (27)"]
+    subgraph sg_dir_2_test["test (23)"]
       direction TB
-      dir_2_test["test (27)"]:::atlasCategory
-      sub_2_0_integration["integration (24)"]:::atlasWorkflow
+      dir_2_test["test (23)"]:::atlasCategory
+      sub_2_0_integration["integration (20)"]:::atlasWorkflow
       dir_2_test --> sub_2_0_integration
       sub_2_1__module_root_["(module root) (3)"]:::atlasWorkflow
       dir_2_test --> sub_2_1__module_root_
@@ -93,9 +93,9 @@ graph TD;
 
 Showing top 60 representative components out of 254 across 7 module group(s):
 
-- **Module `lib`** (183 components — module: 183)
-- **Module `priv`** (30 components — module: 30)
-- **Module `test`** (27 components — module: 26, MODULE: 1)
+- **Module `lib`** (186 components — module: 186)
+- **Module `priv`** (31 components — module: 31)
+- **Module `test`** (23 components — module: 22, MODULE: 1)
 - **Module `config`** (5 components — module: 5)
 - **Module `(root)`** (4 components — module: 4)
 - **Module `bench`** (4 components — module: 4)
@@ -132,6 +132,7 @@ Showing top 60 representative components out of 254 across 7 module group(s):
 - **20260722000001_validate_txn_mode_leak_action** (`priv/repo/migrations/20260722000001_validate_txn_mode_leak_action.exs`): module
 - **20261007150223_add_server_reset_query** (`priv/repo/migrations/20261007150223_add_server_reset_query.exs`): module
 - **20261014000000_add_tenant_log_connections** (`priv/repo/migrations/20261014000000_add_tenant_log_connections.exs`): module
+- **20261209143453_add_server_idle_timeout_to_users** (`priv/repo/migrations/20261209143453_add_server_idle_timeout_to_users.exs`): module
 - **address_not_allowed_error** (`lib/supavisor/errors/address_not_allowed_error.ex`): module
 - **alg_fixup_middleware** (`lib/supavisor/jwt/jwks/alg_fixup_middleware.ex`): module
 - **api_spec** (`lib/supavisor_web/api_spec.ex`): module
@@ -160,37 +161,39 @@ Showing top 60 representative components out of 254 across 7 module group(s):
 - **circuit_breaker_error** (`lib/supavisor/errors/circuit_breaker_error.ex`): module
 - **client** (`lib/supavisor/protocol/client.ex`): module
 - **client_authentication** (`lib/supavisor/client_authentication.ex`): module
-- **client_authentication_test** (`test/integration/client_authentication_test.exs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.61/100)
-- **Technical Debt Score**: 43.39
-- **Estimated Remediation Effort**: 82.42h
+- **Overall Grade**: `F` (56.65/100)
+- **Technical Debt Score**: 43.35
+- **Estimated Remediation Effort**: 84.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 90.35 | 0.20 | avg_cc=2.73, max_cc=16, duplication=4.10%, dead_code=1 |
-| Dependency Health | `A` | 96.45 | 0.15 | dependencies=141, outdated=0, vulnerable=10, has_lockfile=True |
+| Code Quality | `A` | 90.52 | 0.20 | avg_cc=2.73, max_cc=16, duplication=3.99%, dead_code=1 |
+| Dependency Health | `A` | 96.50 | 0.15 | dependencies=143, outdated=0, vulnerable=10, has_lockfile=True |
 | Maintainability | `A` | 90.50 | 0.15 | avg_cognitive=2.67, max_cognitive=23, fitness_violations=0, oversized_files=1 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=29, secrets=9, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=31, secrets=9, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 141 | **Vulnerabilities**: 29 | **Secrets**: 9
+- **Dependencies Parsed**: 143 | **Vulnerabilities**: 31 | **Secrets**: 9
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `EEF-CVE-2026-109823`** `tidewave` `0.9.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-121807`** `phoenix` `1.7.25` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-126334`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `EEF-CVE-2026-128361`** `phoenix` `1.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `EEF-CVE-2026-129344`** `phoenix` `1.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `EEF-CVE-2026-32688`** `plug_cowboy` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `EEF-CVE-2026-32689`** `phoenix` `1.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `EEF-CVE-2026-56811`** `phoenix` `1.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `EEF-CVE-2026-56812`** `phoenix` `1.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-134902`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-140329`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-143856`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-144442`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-144881`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-144982`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-32687`** `postgrex` `0.22.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-58225`** `postgrex` `0.22.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-64941`** `phoenix_live_view` `1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `EEF-CVE-2026-66838`** `postgrex` `0.22.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-82672`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-82728`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `EEF-CVE-2026-82729`** `mint` `1.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -203,14 +206,13 @@ Showing top 60 representative components out of 254 across 7 module group(s):
 - **[MEDIUM] `GHSA-434x-w66g-qw3r`** `bytes` `1.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-58qx-3vcg-4xpx`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-628h-q48j-jr6q`** `phoenix` `1.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-63mc-hw7g-86rr`** `phoenix` `1.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6983-jfq8-485w`** `phoenix` `1.7.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-96hv-2xvq-fx4p`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-96hv-2xvq-fx4p`** `ws` `8.18.3` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-q8x4-x7mp-5vg2`** `plug_cowboy` `2.5` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-r73h-97w8-m54h`** `postgrex` `0.22.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0007`** `bytes` `1.7.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `RUSTSEC-2026-0190`** `anyhow` `1.0.86` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0650`** `serde_json` `1.0.122` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0659`** `serde_json` `1.0.122` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `config/config.exs:29` (`secret_key_base: "ktyW***REDACTED***",`)
@@ -239,6 +241,7 @@ Showing top 60 representative components out of 254 across 7 module group(s):
 - `joken` `2.7.0` (hex, `mix.exs`)
 - `joken_jwks` `1.8` (hex, `mix.exs`)
 - `libcluster` `3.5` (hex, `mix.exs`)
+- `logger_backends` `1.0` (hex, `mix.exs`)
 - `meck` `1.0` (hex, `mix.exs`)
 - `mint` `1.9.3` (hex, `mix.exs`)
 - `mix_audit` `2.1` (hex, `mix.exs`)
@@ -246,15 +249,14 @@ Showing top 60 representative components out of 254 across 7 module group(s):
 - `open_api_spex` `3.16` (hex, `mix.exs`)
 - `peep` `4.4.0` (hex, `mix.exs`)
 - `pgo` `0.13` (hex, `mix.exs`)
-- `phoenix` `1.7.2` (hex, `mix.exs`)
+- `phoenix` `1.7.25` (hex, `mix.exs`)
 - `phoenix_ecto` `4.4` (hex, `mix.exs`)
 - `phoenix_live_dashboard` `0.7` (hex, `mix.exs`)
 - `phoenix_live_view` `1.0` (hex, `mix.exs`)
 - `phoenix_view` `2.0.2` (hex, `mix.exs`)
-- `plug_cowboy` `2.5` (hex, `mix.exs`)
+- `plug_cowboy` `2.9` (hex, `mix.exs`)
 - `poolboy` `1.5.2` (hex, `mix.exs`)
-- `prom_ex` `1.10` (hex, `mix.exs`)
-- ... (+111 more dependencies)
+- ... (+113 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -266,7 +268,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a["9a1b4471-2d35-4405-bc3c-45aeacb39f8a"]:::atlasCategory
+        mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305["3da5ef28-eeba-4ccf-81a8-5b8a188f1305"]:::atlasCategory
         mod_native["native"]:::atlasCategory
         mod_priv_jit["priv/jit"]:::atlasCategory
         mod_priv_jit_jit_api_service["priv/jit/jit_api_service"]:::atlasCategory
@@ -292,11 +294,11 @@ flowchart LR
         job_publish_docker_yml_build_image["publish_docker.yml#build_image"]:::atlasJob
         job_publish_docker_yml_settings["publish_docker.yml#settings"]:::atlasJob
     end
-    mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a -->|BUILT_BY| job_publish_docker_yml_build_image
-    mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a -->|PACKAGED_BY| art_Dockerfile
-    mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a -->|PACKAGED_BY| art_docker_compose_db_yml
-    mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a -->|PACKAGED_BY| art_docker_compose_jit_yml
-    mod_9a1b4471_2d35_4405_bc3c_45aeacb39f8a -->|PACKAGED_BY| art_docker_compose_yml
+    mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305 -->|BUILT_BY| job_publish_docker_yml_build_image
+    mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305 -->|PACKAGED_BY| art_Dockerfile
+    mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305 -->|PACKAGED_BY| art_docker_compose_db_yml
+    mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305 -->|PACKAGED_BY| art_docker_compose_jit_yml
+    mod_3da5ef28_eeba_4ccf_81a8_5b8a188f1305 -->|PACKAGED_BY| art_docker_compose_yml
     mod_native -->|PACKAGED_BY| art_Dockerfile
     mod_priv_jit -->|PACKAGED_BY| art_docker_compose_jit_yml
     mod_priv_jit -->|PACKAGED_BY| art_priv_jit_Dockerfile_builder
@@ -318,11 +320,11 @@ flowchart LR
     art_docker_compose_db_yml -->|BUILT_BY| job_elixir_yml_tests
 ```
 
-- `9a1b4471-2d35-4405-bc3c-45aeacb39f8a` (code_module) --[BUILT_BY]--> `publish_docker.yml#build_image` (ci_job)
-- `9a1b4471-2d35-4405-bc3c-45aeacb39f8a` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `9a1b4471-2d35-4405-bc3c-45aeacb39f8a` (code_module) --[PACKAGED_BY]--> `docker-compose.db.yml` (container)
-- `9a1b4471-2d35-4405-bc3c-45aeacb39f8a` (code_module) --[PACKAGED_BY]--> `docker-compose.jit.yml` (container)
-- `9a1b4471-2d35-4405-bc3c-45aeacb39f8a` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `3da5ef28-eeba-4ccf-81a8-5b8a188f1305` (code_module) --[BUILT_BY]--> `publish_docker.yml#build_image` (ci_job)
+- `3da5ef28-eeba-4ccf-81a8-5b8a188f1305` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `3da5ef28-eeba-4ccf-81a8-5b8a188f1305` (code_module) --[PACKAGED_BY]--> `docker-compose.db.yml` (container)
+- `3da5ef28-eeba-4ccf-81a8-5b8a188f1305` (code_module) --[PACKAGED_BY]--> `docker-compose.jit.yml` (container)
+- `3da5ef28-eeba-4ccf-81a8-5b8a188f1305` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `native` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `priv/jit` (code_module) --[PACKAGED_BY]--> `docker-compose.jit.yml` (container)
 - `priv/jit` (code_module) --[PACKAGED_BY]--> `priv/jit/Dockerfile.builder` (container)

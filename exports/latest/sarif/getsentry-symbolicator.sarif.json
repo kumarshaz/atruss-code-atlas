@@ -1517,6 +1517,54 @@
                   "vulnerability"
                 ]
               }
+            },
+            {
+              "id": "RUSTSEC-2026-0649",
+              "name": "VULNERABILITY_RUSTSEC-2026-0649",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0649 affecting serde_json."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0650",
+              "name": "VULNERABILITY_RUSTSEC-2026-0650",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0650 affecting serde_json."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "RUSTSEC-2026-0659",
+              "name": "VULNERABILITY_RUSTSEC-2026-0659",
+              "shortDescription": {
+                "text": "Known vulnerability RUSTSEC-2026-0659 affecting serde_json."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
             }
           ]
         }
@@ -1564,7 +1612,7 @@
                 },
                 "region": {
                   "startLine": 9,
-                  "endLine": 57
+                  "endLine": 61
                 }
               }
             }
@@ -1617,8 +1665,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 59,
-                  "endLine": 118
+                  "startLine": 63,
+                  "endLine": 124
                 }
               }
             }
@@ -1644,8 +1692,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 67,
-                  "endLine": 67
+                  "startLine": 71,
+                  "endLine": 71
                 }
               }
             }
@@ -1671,8 +1719,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 120,
-                  "endLine": 149
+                  "startLine": 126,
+                  "endLine": 155
                 }
               }
             }
@@ -1698,8 +1746,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 125,
-                  "endLine": 125
+                  "startLine": 131,
+                  "endLine": 131
                 }
               }
             }
@@ -1725,8 +1773,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 151,
-                  "endLine": 161
+                  "startLine": 157,
+                  "endLine": 167
                 }
               }
             }
@@ -1752,8 +1800,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 151,
-                  "endLine": 161
+                  "startLine": 157,
+                  "endLine": 167
                 }
               }
             }
@@ -1820,33 +1868,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'lints' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 31,
-                  "endLine": 31
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -1871,33 +1892,6 @@
             "category": "pipeline",
             "repository": "getsentry/symbolicator",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'test' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 55,
-                  "endLine": 55
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -1928,33 +1922,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'test_against_latest_sentry' step 8 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 108,
-                  "endLine": 108
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -1979,33 +1946,6 @@
             "category": "pipeline",
             "repository": "getsentry/symbolicator",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'doc-comments' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 138,
-                  "endLine": 138
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -2050,7 +1990,7 @@
                 },
                 "region": {
                   "startLine": 159,
-                  "endLine": 189
+                  "endLine": 191
                 }
               }
             }
@@ -2060,87 +2000,6 @@
             "category": "pipeline",
             "repository": "getsentry/symbolicator",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'codecov' step 4 uses unpinned action 'Swatinem/rust-cache@v2'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 175,
-                  "endLine": 175
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'codecov' step 5 uses unpinned action 'taiki-e/install-action@cargo-llvm-cov'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 177,
-                  "endLine": 177
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'codecov' step 7 uses unpinned action 'codecov/codecov-action@v7'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 187,
-                  "endLine": 187
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -2222,33 +2081,6 @@
             "category": "pipeline",
             "repository": "getsentry/symbolicator",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'docs' step 5 uses unpinned action 'peaceiris/actions-gh-pages@v4'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/docs.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 30,
-                  "endLine": 30
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -2768,33 +2600,6 @@
           "ruleId": "ATRUSS-PIPE-011",
           "level": "error",
           "message": {
-            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/update-deps.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 3,
-                  "endLine": 8
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-011",
-          "level": "error",
-          "message": {
             "text": "Job 'files-changed' omits least-privilege 'permissions:' or sets write-all."
           },
           "locations": [
@@ -2927,33 +2732,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'validate' step 2 uses unpinned action 'google-github-actions/auth@v3'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/validate-pipelines.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 44,
-                  "endLine": 44
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
@@ -2978,60 +2756,6 @@
             "category": "secret",
             "repository": "getsentry/symbolicator",
             "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'validate' step 3 uses unpinned action 'getsentry/action-gocd-jsonnet@v1'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/validate-pipelines.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 51,
-                  "endLine": 51
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'validate' step 4 uses unpinned action 'getsentry/action-validate-gocd-pipelines@v1'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/validate-pipelines.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 56,
-                  "endLine": 56
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -3113,33 +2837,6 @@
             "category": "pipeline",
             "repository": "getsentry/symbolicator",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'weekly-audit' step 2 uses unpinned action 'actions-rs/audit-check@v1'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/weekly.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 44,
-                  "endLine": 44
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "getsentry/symbolicator",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -3442,8 +3139,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 387,
-                  "endLine": 387
+                  "startLine": 386,
+                  "endLine": 386
                 }
               }
             }
@@ -3468,8 +3165,86 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 390,
-                  "endLine": 390
+                  "startLine": 389,
+                  "endLine": 389
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json 1.0.143: Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 424,
+                  "endLine": 424
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json 1.0.143: Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 424,
+                  "endLine": 424
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json 1.0.143: Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 424,
+                  "endLine": 424
                 }
               }
             }
@@ -3494,8 +3269,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 513,
-                  "endLine": 513
+                  "startLine": 512,
+                  "endLine": 512
                 }
               }
             }
@@ -3520,8 +3295,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 546,
-                  "endLine": 546
+                  "startLine": 545,
+                  "endLine": 545
                 }
               }
             }
@@ -3546,8 +3321,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 550,
-                  "endLine": 550
+                  "startLine": 549,
+                  "endLine": 549
                 }
               }
             }
@@ -3585,21 +3360,21 @@
           }
         },
         {
-          "ruleId": "GHSA-8f24-6m29-wm2r",
+          "ruleId": "RUSTSEC-2026-0649",
           "level": "warning",
           "message": {
-            "text": "[GHSA-8f24-6m29-wm2r] tracing : Vulnerable package tracing"
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "crates/symbolicator-crash/Cargo.toml",
+                  "uri": "crates/process-event/Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15,
-                  "endLine": 15
+                  "startLine": 19,
+                  "endLine": 19
                 }
               }
             }
@@ -3611,21 +3386,47 @@
           }
         },
         {
-          "ruleId": "RUSTSEC-2023-0078",
+          "ruleId": "RUSTSEC-2026-0650",
           "level": "warning",
           "message": {
-            "text": "[RUSTSEC-2023-0078] tracing : Vulnerable package tracing"
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "crates/symbolicator-crash/Cargo.toml",
+                  "uri": "crates/process-event/Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15,
-                  "endLine": 15
+                  "startLine": 19,
+                  "endLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/process-event/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "endLine": 19
                 }
               }
             }
@@ -3756,6 +3557,84 @@
                 "region": {
                   "startLine": 15,
                   "endLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-js/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-js/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-js/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 26
                 }
               }
             }
@@ -4339,6 +4218,84 @@
           }
         },
         {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-native/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-native/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-native/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
           "ruleId": "GHSA-2grh-hm3w-w7hv",
           "level": "warning",
           "message": {
@@ -4822,6 +4779,84 @@
                 "region": {
                   "startLine": 48,
                   "endLine": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-proguard/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-proguard/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-proguard/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 13
                 }
               }
             }
@@ -5472,6 +5507,84 @@
                 "region": {
                   "startLine": 33,
                   "endLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-service/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "endLine": 51
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-service/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "endLine": 51
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-service/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "endLine": 51
                 }
               }
             }
@@ -6783,6 +6896,84 @@
           }
         },
         {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-sources/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-sources/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-sources/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "endLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
           "ruleId": "RUSTSEC-2026-0190",
           "level": "warning",
           "message": {
@@ -6824,6 +7015,84 @@
                 "region": {
                   "startLine": 12,
                   "endLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-stress/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-stress/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-stress/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
                 }
               }
             }
@@ -7214,6 +7483,58 @@
                 "region": {
                   "startLine": 23,
                   "endLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "GHSA-xwfj-jgwm-7wp5",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-xwfj-jgwm-7wp5] tracing-subscriber : Vulnerable package tracing-subscriber"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-stress/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2025-0055",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2025-0055] tracing-subscriber : Vulnerable package tracing-subscriber"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-stress/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "endLine": 29
                 }
               }
             }
@@ -7656,6 +7977,84 @@
                 "region": {
                   "startLine": 14,
                   "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-test/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-test/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator-test/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
                 }
               }
             }
@@ -8551,6 +8950,84 @@
           }
         },
         {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicator/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
           "ruleId": "GHSA-2grh-hm3w-w7hv",
           "level": "warning",
           "message": {
@@ -8564,8 +9041,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8590,8 +9067,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8616,8 +9093,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8642,8 +9119,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8668,8 +9145,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8694,8 +9171,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8720,8 +9197,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8746,8 +9223,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8772,8 +9249,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8798,8 +9275,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8824,8 +9301,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8850,8 +9327,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8876,8 +9353,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 34
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -8902,8 +9379,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 40,
-                  "endLine": 40
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -8928,8 +9405,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 40,
-                  "endLine": 40
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -8954,8 +9431,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 41,
-                  "endLine": 41
+                  "startLine": 40,
+                  "endLine": 40
                 }
               }
             }
@@ -8980,8 +9457,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 41,
-                  "endLine": 41
+                  "startLine": 40,
+                  "endLine": 40
                 }
               }
             }
@@ -9424,6 +9901,84 @@
                 "region": {
                   "startLine": 15,
                   "endLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicli/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicli/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symbolicli/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "endLine": 17
                 }
               }
             }
@@ -10438,6 +10993,84 @@
                 "region": {
                   "startLine": 14,
                   "endLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0649",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0649] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symsorter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0650",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0650] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symsorter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "getsentry/symbolicator"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0659",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0659] serde_json : Vulnerable package serde_json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "crates/symsorter/Cargo.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
                 }
               }
             }

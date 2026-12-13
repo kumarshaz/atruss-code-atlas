@@ -1,18 +1,18 @@
 {
   "repository": "mattermost/mattermost-plugin-google-calendar",
-  "sha": "62abd4719a293893e0482359d05f889df272f036",
+  "sha": "437da55ff9a9e6af154769cf298723251ef8b759",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 88,
-    "loc": 10466,
-    "sloc": 7799,
+    "loc": 10482,
+    "sloc": 7804,
     "component_count": 9,
-    "avg_cyclomatic_complexity": 3.58,
+    "avg_cyclomatic_complexity": 3.59,
     "max_cyclomatic_complexity": 62,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.24,
     "max_cognitive_complexity": 98,
-    "duplication_pct": 64.28,
+    "duplication_pct": 64.26,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -692,11 +692,11 @@
       ],
       "jobs": {
         "plugin-ci": {
-          "uses": "mattermost/actions-workflows/.github/workflows/plugin-ci.yml@main",
+          "uses": "mattermost/actions-workflows/.github/workflows/plugin-ci.yml@272673760d066687d90a736efe61ed68c8644e2e",
           "secrets": "inherit"
         },
         "dist": {
-          "uses": "mattermost/actions-workflows/.github/workflows/plugin-dist-pr.yml@main",
+          "uses": "mattermost/actions-workflows/.github/workflows/plugin-dist-pr.yml@272673760d066687d90a736efe61ed68c8644e2e",
           "secrets": "inherit",
           "with": {
             "dist-target": "dist",
@@ -1130,24 +1130,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 57.3,
+    "overall_score": 57.31,
     "overall_grade": "F",
-    "technical_debt_score": 42.7,
-    "remediation_hours": 66.78,
+    "technical_debt_score": 42.69,
+    "remediation_hours": 70.77,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 45.68,
+        "score": 45.64,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.58, max_cc=62, duplication=64.28%, dead_code=1"
+        "details": "avg_cc=3.59, max_cc=62, duplication=64.26%, dead_code=1"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=37, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=41, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1165,10 +1165,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 99.12,
+        "score": 99.24,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1313, outdated=0, vulnerable=23, has_lockfile=True"
+        "details": "dependencies=1313, outdated=0, vulnerable=20, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -2899,18 +2899,16 @@
     },
     {
       "name": "minimatch",
-      "version": "11.0.8",
+      "version": "11.0.10",
       "ecosystem": "npm",
-      "purl": "pkg:npm/minimatch@11.0.8",
+      "purl": "pkg:npm/minimatch@11.0.10",
       "manifest_file": "e2e/playwright/package-lock.json",
       "line": 1855,
       "is_direct": false,
       "license": "BlueOak-1.0.0",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-3924-r96c-gp9w"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "minipass",
@@ -4060,7 +4058,12 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6814",
+        "GO-2026-6815",
+        "GO-2026-6816",
+        "GO-2026-6817"
+      ]
     },
     {
       "name": "github.com/cespare/xxhash/v2",
@@ -4281,9 +4284,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6278"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "github.com/hashicorp/errwrap",
@@ -4543,7 +4544,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GO-2026-6821"
+      ]
     },
     {
       "name": "github.com/segmentio/backo-go",
@@ -4856,7 +4859,9 @@
         "GO-2026-6612",
         "GO-2026-6617",
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -16411,18 +16416,16 @@
     },
     {
       "name": "terser",
-      "version": "5.51.2",
+      "version": "5.51.4",
       "ecosystem": "npm",
-      "purl": "pkg:npm/terser@5.51.2",
+      "purl": "pkg:npm/terser@5.51.4",
       "manifest_file": "webapp/package-lock.json",
       "line": 12313,
       "is_direct": false,
       "license": "BSD-2-Clause",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-6jpm-p5cq-9q44"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "terser-webpack-plugin",
@@ -18437,19 +18440,6 @@
       "line": 1624
     },
     {
-      "id": "GHSA-3924-r96c-gp9w",
-      "package": "minimatch",
-      "purl": "pkg:npm/minimatch@11.0.8",
-      "installed_version": "11.0.8",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "e2e/playwright/package-lock.json",
-      "line": 1855
-    },
-    {
       "id": "GHSA-c6wh-w8c3-cv3g",
       "package": "glob",
       "purl": "pkg:npm/glob@7.2.3",
@@ -18489,17 +18479,69 @@
       "line": 2681
     },
     {
-      "id": "GO-2026-6278",
-      "package": "github.com/gorilla/websocket",
-      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
-      "installed_version": "1.5.3",
+      "id": "GO-2026-6814",
+      "package": "github.com/beevik/etree",
+      "purl": "pkg:golang/github.com/beevik/etree@1.6.0",
+      "installed_version": "1.6.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "go.mod",
-      "line": 36
+      "line": 19
+    },
+    {
+      "id": "GO-2026-6815",
+      "package": "github.com/beevik/etree",
+      "purl": "pkg:golang/github.com/beevik/etree@1.6.0",
+      "installed_version": "1.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 19
+    },
+    {
+      "id": "GO-2026-6816",
+      "package": "github.com/beevik/etree",
+      "purl": "pkg:golang/github.com/beevik/etree@1.6.0",
+      "installed_version": "1.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 19
+    },
+    {
+      "id": "GO-2026-6817",
+      "package": "github.com/beevik/etree",
+      "purl": "pkg:golang/github.com/beevik/etree@1.6.0",
+      "installed_version": "1.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 19
+    },
+    {
+      "id": "GO-2026-6821",
+      "package": "github.com/russellhaering/goxmldsig",
+      "purl": "pkg:golang/github.com/russellhaering/goxmldsig@1.6.0",
+      "installed_version": "1.6.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 56
     },
     {
       "id": "GO-2026-5932",
@@ -18658,6 +18700,32 @@
       "line": 79
     },
     {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 79
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.58.0",
+      "installed_version": "0.58.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "go.mod",
+      "line": 79
+    },
+    {
       "id": "GHSA-ghv9-86vm-4v8m",
       "package": "cross-spawn",
       "purl": "pkg:npm/cross-spawn@7.0.6",
@@ -18708,19 +18776,6 @@
       "reachability": "REACHABLE_FROM_RUNTIME",
       "manifest_file": "webapp/package-lock.json",
       "line": 7178
-    },
-    {
-      "id": "GHSA-6jpm-p5cq-9q44",
-      "package": "terser",
-      "purl": "pkg:npm/terser@5.51.2",
-      "installed_version": "5.51.2",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "webapp/package-lock.json",
-      "line": 12313
     },
     {
       "id": "GHSA-38r7-794h-5758",
@@ -18794,7 +18849,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (64.28) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (64.26) exceeds policy threshold (15.0).",
       "source_component": "e2e/playwright/fake-google/server.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -18837,6 +18892,20 @@
       "target": ".cursor/Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
+    },
+    {
+      "source": "2ed60f69-f4c5-4c58-90f8-d6e3fa8ef1f3",
+      "source_type": "code_module",
+      "target": "e2e.yml#fake-google",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
+    },
+    {
+      "source": "2ed60f69-f4c5-4c58-90f8-d6e3fa8ef1f3",
+      "source_type": "code_module",
+      "target": "e2e.yml#visual",
+      "target_type": "ci_job",
+      "relationship": "BUILT_BY"
     },
     {
       "source": "e2e/playwright",
@@ -18886,20 +18955,6 @@
       "target": "e2e/playwright/docker-compose.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
-    },
-    {
-      "source": "ec109c6a-93c1-4b4f-804b-a53a864ca9ed",
-      "source_type": "code_module",
-      "target": "e2e.yml#fake-google",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
-    },
-    {
-      "source": "ec109c6a-93c1-4b4f-804b-a53a864ca9ed",
-      "source_type": "code_module",
-      "target": "e2e.yml#visual",
-      "target_type": "ci_job",
-      "relationship": "BUILT_BY"
     },
     {
       "source": "e2e/playwright/docker-compose.visual.yml",

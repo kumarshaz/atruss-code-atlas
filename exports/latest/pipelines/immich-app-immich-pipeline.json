@@ -1,8 +1,8 @@
 {
   "org": "immich-app",
   "repository": "immich",
-  "sha": "a703878dd77033f004c065951ab13622e35190bf",
-  "analyzed_at": "2026-12-06T16:10:30Z",
+  "sha": "a24ee80125fa0450527b52065fc80d4c57e82e19",
+  "analyzed_at": "2026-12-13T22:37:39Z",
   "workflows": [
     {
       "id": "auto-close.yml",
@@ -370,8 +370,15 @@
       ],
       "jobs": [
         {
-          "id": "check-openapi",
-          "name": "check-openapi",
+          "id": "check-breaking-changes",
+          "name": "check-breaking-changes",
+          "runner": "ubuntu-latest",
+          "steps_count": 2,
+          "needs": []
+        },
+        {
+          "id": "validate-openapi",
+          "name": "validate-openapi",
           "runner": "ubuntu-latest",
           "steps_count": 2,
           "needs": []
@@ -385,7 +392,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
+        "node_count": 3,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -393,20 +400,24 @@
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
+          "check-breaking-changes": 0.0,
           "check-mobile-patches": 0.0,
-          "check-openapi": 0.0
+          "validate-openapi": 0.0
         },
         "pagerank": {
-          "check-mobile-patches": 0.5,
-          "check-openapi": 0.5
+          "check-breaking-changes": 0.333333,
+          "check-mobile-patches": 0.333333,
+          "validate-openapi": 0.333333
         },
         "downstream_impact": {
+          "check-breaking-changes": [],
           "check-mobile-patches": [],
-          "check-openapi": []
+          "validate-openapi": []
         },
         "critical_nodes": [
+          "check-breaking-changes",
           "check-mobile-patches",
-          "check-openapi"
+          "validate-openapi"
         ],
         "max_blast_radius": 0
       },
@@ -415,7 +426,7 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'check-openapi' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'check-breaking-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/check-openapi.yml",
           "start_line": 20,
@@ -426,11 +437,22 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'check-mobile-patches' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'validate-openapi' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/check-openapi.yml",
           "start_line": 38,
-          "end_line": 68,
+          "end_line": 52,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'check-mobile-patches' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/check-openapi.yml",
+          "start_line": 54,
+          "end_line": 84,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

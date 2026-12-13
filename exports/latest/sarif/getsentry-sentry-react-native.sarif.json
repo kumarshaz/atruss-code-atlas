@@ -2596,8 +2596,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 273,
-                  "endLine": 273
+                  "startLine": 275,
+                  "endLine": 275
                 }
               }
             }
@@ -2639,7 +2639,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (83.2) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (83.22) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -2665,7 +2665,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (206.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (216.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -2691,7 +2691,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (96.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (97.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -2828,6 +2828,32 @@
               "physicalLocation": {
                 "artifactLocation": {
                   "uri": "packages/core/src/js/replay/mobilereplay.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "getsentry/sentry-react-native"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-004",
+          "level": "error",
+          "message": {
+            "text": "Circular dependency detected between architectural components. (SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_ID -> SENTRY_DISCARD_REASON_ATTRIBUTE)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "packages/core/src/js/tracing/onSpanEndUtils.ts",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {

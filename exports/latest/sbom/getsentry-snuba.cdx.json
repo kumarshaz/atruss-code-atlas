@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:c8ecd545-06bb-4831-be40-a8ea2906c707",
+  "serialNumber": "urn:uuid:b81264be-d7c4-4eb4-b0c0-a3dba8e652a5",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/getsentry/snuba@46e534ed7a16eb5313505253f6d47a7f866d30a1",
+      "bom-ref": "pkg:github/getsentry/snuba@279d840eb0877611469aff43b50081630401f19c",
       "name": "getsentry/snuba",
-      "version": "46e534ed7a16eb5313505253f6d47a7f866d30a1"
+      "version": "279d840eb0877611469aff43b50081630401f19c"
     }
   },
   "components": [
@@ -2070,6 +2070,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/data-encoding@2.11.1",
+      "name": "data-encoding",
+      "version": "2.11.1",
+      "purl": "pkg:cargo/data-encoding@2.11.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "rust_snuba/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/data-encoding@2.5.0",
       "name": "data-encoding",
       "version": "2.5.0",
@@ -2086,7 +2108,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "rust_snuba/Cargo.lock,rust_snuba/Cargo.toml"
+          "value": "rust_snuba/Cargo.toml"
         }
       ]
     },
@@ -2598,10 +2620,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/fancy-regex@0.13.0",
+      "bom-ref": "pkg:cargo/fancy-regex@0.16.2",
       "name": "fancy-regex",
-      "version": "0.13.0",
-      "purl": "pkg:cargo/fancy-regex@0.13.0",
+      "version": "0.16.2",
+      "purl": "pkg:cargo/fancy-regex@0.16.2",
       "scope": "optional",
       "properties": [
         {
@@ -2620,10 +2642,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/fancy-regex@0.16.2",
+      "bom-ref": "pkg:cargo/fancy-regex@0.20.2",
       "name": "fancy-regex",
-      "version": "0.16.2",
-      "purl": "pkg:cargo/fancy-regex@0.16.2",
+      "version": "0.20.2",
+      "purl": "pkg:cargo/fancy-regex@0.20.2",
       "scope": "optional",
       "properties": [
         {
@@ -2910,6 +2932,28 @@
       "name": "fraction",
       "version": "0.15.3",
       "purl": "pkg:cargo/fraction@0.15.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "rust_snuba/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/fraction@0.17.0",
+      "name": "fraction",
+      "version": "0.17.0",
+      "purl": "pkg:cargo/fraction@0.17.0",
       "scope": "optional",
       "properties": [
         {
@@ -3482,6 +3526,28 @@
       "name": "hashbrown",
       "version": "0.16.1",
       "purl": "pkg:cargo/hashbrown@0.16.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "rust_snuba/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/hashbrown@0.17.2",
+      "name": "hashbrown",
+      "version": "0.17.2",
+      "purl": "pkg:cargo/hashbrown@0.17.2",
       "scope": "optional",
       "properties": [
         {
@@ -4336,28 +4402,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/indoc@2.0.6",
-      "name": "indoc",
-      "version": "2.0.6",
-      "purl": "pkg:cargo/indoc@2.0.6",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "rust_snuba/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/insta@1.34.0",
       "name": "insta",
       "version": "1.34.0",
@@ -4556,28 +4600,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/iso8601@0.6.1",
-      "name": "iso8601",
-      "version": "0.6.1",
-      "purl": "pkg:cargo/iso8601@0.6.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "rust_snuba/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/itertools@0.10.5",
       "name": "itertools",
       "version": "0.10.5",
@@ -4710,10 +4732,32 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/jsonschema@0.18.3",
-      "name": "jsonschema",
-      "version": "0.18.3",
-      "purl": "pkg:cargo/jsonschema@0.18.3",
+      "bom-ref": "pkg:cargo/jsonschema-regex@0.62.0",
+      "name": "jsonschema-regex",
+      "version": "0.62.0",
+      "purl": "pkg:cargo/jsonschema-regex@0.62.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "rust_snuba/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/jsonschema-value@0.62.0",
+      "name": "jsonschema-value",
+      "version": "0.62.0",
+      "purl": "pkg:cargo/jsonschema-value@0.62.0",
       "scope": "optional",
       "properties": [
         {
@@ -4736,6 +4780,28 @@
       "name": "jsonschema",
       "version": "0.36.0",
       "purl": "pkg:cargo/jsonschema@0.36.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "rust_snuba/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/jsonschema@0.62.0",
+      "name": "jsonschema",
+      "version": "0.62.0",
+      "purl": "pkg:cargo/jsonschema@0.62.0",
       "scope": "optional",
       "properties": [
         {
@@ -5238,28 +5304,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/memoffset@0.9.1",
-      "name": "memoffset",
-      "version": "0.9.1",
-      "purl": "pkg:cargo/memoffset@0.9.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "rust_snuba/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/metrics-exporter-dogstatsd@0.9.6",
       "name": "metrics-exporter-dogstatsd",
       "version": "0.9.6",
@@ -5392,10 +5436,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/mime@0.3.17",
-      "name": "mime",
-      "version": "0.3.17",
-      "purl": "pkg:cargo/mime@0.3.17",
+      "bom-ref": "pkg:cargo/micromap@0.3.0",
+      "name": "micromap",
+      "version": "0.3.0",
+      "purl": "pkg:cargo/micromap@0.3.0",
       "scope": "optional",
       "properties": [
         {
@@ -5414,10 +5458,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/minimal-lexical@0.2.1",
-      "name": "minimal-lexical",
-      "version": "0.2.1",
-      "purl": "pkg:cargo/minimal-lexical@0.2.1",
+      "bom-ref": "pkg:cargo/mime@0.3.17",
+      "name": "mime",
+      "version": "0.3.17",
+      "purl": "pkg:cargo/mime@0.3.17",
       "scope": "optional",
       "properties": [
         {
@@ -5568,28 +5612,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/nom@7.1.3",
-      "name": "nom",
-      "version": "7.1.3",
-      "purl": "pkg:cargo/nom@7.1.3",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "rust_snuba/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/nu-ansi-term@0.50.3",
       "name": "nu-ansi-term",
       "version": "0.50.3",
@@ -5612,10 +5634,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/num-bigint@0.4.6",
+      "bom-ref": "pkg:cargo/num-bigint@0.4.8",
       "name": "num-bigint",
-      "version": "0.4.6",
-      "purl": "pkg:cargo/num-bigint@0.4.6",
+      "version": "0.4.8",
+      "purl": "pkg:cargo/num-bigint@0.4.8",
       "scope": "optional",
       "properties": [
         {
@@ -5898,10 +5920,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/once_cell@1.19.0",
+      "bom-ref": "pkg:cargo/once_cell@1.21.4",
       "name": "once_cell",
-      "version": "1.19.0",
-      "purl": "pkg:cargo/once_cell@1.19.0",
+      "version": "1.21.4",
+      "purl": "pkg:cargo/once_cell@1.21.4",
       "scope": "optional",
       "properties": [
         {
@@ -6975,10 +6997,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/pyo3-build-config@0.24.1",
+      "bom-ref": "pkg:cargo/pyo3-build-config@0.29.3",
       "name": "pyo3-build-config",
-      "version": "0.24.1",
-      "purl": "pkg:cargo/pyo3-build-config@0.24.1",
+      "version": "0.29.3",
+      "purl": "pkg:cargo/pyo3-build-config@0.29.3",
       "scope": "optional",
       "properties": [
         {
@@ -6997,10 +7019,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/pyo3-ffi@0.24.1",
+      "bom-ref": "pkg:cargo/pyo3-ffi@0.29.3",
       "name": "pyo3-ffi",
-      "version": "0.24.1",
-      "purl": "pkg:cargo/pyo3-ffi@0.24.1",
+      "version": "0.29.3",
+      "purl": "pkg:cargo/pyo3-ffi@0.29.3",
       "scope": "optional",
       "properties": [
         {
@@ -7019,10 +7041,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/pyo3-macros-backend@0.24.1",
+      "bom-ref": "pkg:cargo/pyo3-macros-backend@0.29.3",
       "name": "pyo3-macros-backend",
-      "version": "0.24.1",
-      "purl": "pkg:cargo/pyo3-macros-backend@0.24.1",
+      "version": "0.29.3",
+      "purl": "pkg:cargo/pyo3-macros-backend@0.29.3",
       "scope": "optional",
       "properties": [
         {
@@ -7041,10 +7063,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/pyo3-macros@0.24.1",
+      "bom-ref": "pkg:cargo/pyo3-macros@0.29.3",
       "name": "pyo3-macros",
-      "version": "0.24.1",
-      "purl": "pkg:cargo/pyo3-macros@0.24.1",
+      "version": "0.29.3",
+      "purl": "pkg:cargo/pyo3-macros@0.29.3",
       "scope": "optional",
       "properties": [
         {
@@ -7063,10 +7085,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/pyo3@0.24.1",
+      "bom-ref": "pkg:cargo/pyo3@0.29.0",
       "name": "pyo3",
-      "version": "0.24.1",
-      "purl": "pkg:cargo/pyo3@0.24.1",
+      "version": "0.29.0",
+      "purl": "pkg:cargo/pyo3@0.29.0",
       "scope": "required",
       "properties": [
         {
@@ -7079,7 +7101,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "rust_snuba/Cargo.lock,rust_snuba/Cargo.toml"
+          "value": "rust_snuba/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/pyo3@0.29.3",
+      "name": "pyo3",
+      "version": "0.29.3",
+      "purl": "pkg:cargo/pyo3@0.29.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "rust_snuba/Cargo.lock"
         }
       ]
     },
@@ -7635,10 +7679,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/regex-automata@0.4.9",
-      "name": "regex-automata",
-      "version": "0.4.9",
-      "purl": "pkg:cargo/regex-automata@0.4.9",
+      "bom-ref": "pkg:cargo/referencing@0.62.0",
+      "name": "referencing",
+      "version": "0.62.0",
+      "purl": "pkg:cargo/referencing@0.62.0",
       "scope": "optional",
       "properties": [
         {
@@ -7657,10 +7701,32 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/regex-syntax@0.8.5",
+      "bom-ref": "pkg:cargo/regex-automata@0.4.19",
+      "name": "regex-automata",
+      "version": "0.4.19",
+      "purl": "pkg:cargo/regex-automata@0.4.19",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "rust_snuba/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/regex-syntax@0.8.12",
       "name": "regex-syntax",
-      "version": "0.8.5",
-      "purl": "pkg:cargo/regex-syntax@0.8.5",
+      "version": "0.8.12",
+      "purl": "pkg:cargo/regex-syntax@0.8.12",
       "scope": "optional",
       "properties": [
         {
@@ -7695,7 +7761,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "rust_snuba/Cargo.lock,rust_snuba/Cargo.toml"
+          "value": "rust_snuba/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/regex@1.13.2",
+      "name": "regex",
+      "version": "1.13.2",
+      "purl": "pkg:cargo/regex@1.13.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "rust_snuba/Cargo.lock"
         }
       ]
     },
@@ -8515,10 +8603,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/sentry-kafka-schemas@2.1.39",
+      "bom-ref": "pkg:cargo/sentry-kafka-schemas@3.0.3",
       "name": "sentry-kafka-schemas",
-      "version": "2.1.39",
-      "purl": "pkg:cargo/sentry-kafka-schemas@2.1.39",
+      "version": "3.0.3",
+      "purl": "pkg:cargo/sentry-kafka-schemas@3.0.3",
       "scope": "required",
       "properties": [
         {
@@ -9527,6 +9615,50 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/strum@0.28.0",
+      "name": "strum",
+      "version": "0.28.0",
+      "purl": "pkg:cargo/strum@0.28.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "rust_snuba/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/strum_macros@0.28.0",
+      "name": "strum_macros",
+      "version": "0.28.0",
+      "purl": "pkg:cargo/strum_macros@0.28.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "rust_snuba/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/subtle@2.6.1",
       "name": "subtle",
       "version": "2.6.1",
@@ -9681,10 +9813,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/target-lexicon@0.13.2",
+      "bom-ref": "pkg:cargo/target-lexicon@0.13.6",
       "name": "target-lexicon",
-      "version": "0.13.2",
-      "purl": "pkg:cargo/target-lexicon@0.13.2",
+      "version": "0.13.6",
+      "purl": "pkg:cargo/target-lexicon@0.13.6",
       "scope": "optional",
       "properties": [
         {
@@ -10851,28 +10983,6 @@
       "name": "unicode-xid",
       "version": "0.2.4",
       "purl": "pkg:cargo/unicode-xid@0.2.4",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "rust_snuba/Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/unindent@0.2.4",
-      "name": "unindent",
-      "version": "0.2.4",
-      "purl": "pkg:cargo/unindent@0.2.4",
       "scope": "optional",
       "properties": [
         {
@@ -12915,10 +13025,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/zmij@1.0.21",
+      "bom-ref": "pkg:cargo/zmij@1.0.23",
       "name": "zmij",
-      "version": "1.0.21",
-      "purl": "pkg:cargo/zmij@1.0.21",
+      "version": "1.0.23",
+      "purl": "pkg:cargo/zmij@1.0.23",
       "scope": "optional",
       "properties": [
         {
@@ -16259,10 +16369,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/sentry-conventions@0.37.0",
+      "bom-ref": "pkg:pypi/sentry-conventions@0.38.0",
       "name": "sentry-conventions",
-      "version": "0.37.0",
-      "purl": "pkg:pypi/sentry-conventions@0.37.0",
+      "version": "0.38.0",
+      "purl": "pkg:pypi/sentry-conventions@0.38.0",
       "scope": "required",
       "properties": [
         {
@@ -16303,10 +16413,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/sentry-kafka-schemas@2.1.39",
+      "bom-ref": "pkg:pypi/sentry-kafka-schemas@3.0.3",
       "name": "sentry-kafka-schemas",
-      "version": "2.1.39",
-      "purl": "pkg:pypi/sentry-kafka-schemas@2.1.39",
+      "version": "3.0.3",
+      "purl": "pkg:pypi/sentry-kafka-schemas@3.0.3",
       "scope": "required",
       "properties": [
         {
@@ -17250,7 +17360,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/getsentry/snuba@46e534ed7a16eb5313505253f6d47a7f866d30a1",
+      "ref": "pkg:github/getsentry/snuba@279d840eb0877611469aff43b50081630401f19c",
       "dependsOn": [
         "pkg:cargo/adler@1.0.2",
         "pkg:cargo/anyhow@1.0.69",
@@ -17269,12 +17379,12 @@
         "pkg:cargo/parking_lot@0.12.1",
         "pkg:cargo/procspawn@1.0.0",
         "pkg:cargo/prost@0.14",
-        "pkg:cargo/pyo3@0.24.1",
+        "pkg:cargo/pyo3@0.29.0",
         "pkg:cargo/rand@0.9.3",
         "pkg:cargo/regex@1.11.1",
         "pkg:cargo/reqwest@0.13",
         "pkg:cargo/schemars@0.8.16",
-        "pkg:cargo/sentry-kafka-schemas@2.1.39",
+        "pkg:cargo/sentry-kafka-schemas@3.0.3",
         "pkg:cargo/sentry-options@1.2.1",
         "pkg:cargo/sentry@0.49.3",
         "pkg:cargo/sentry_arroyo@2.49.0",
@@ -17380,9 +17490,9 @@
         "pkg:pypi/ruff@0.14.10",
         "pkg:pypi/rust-snuba@0.0.0",
         "pkg:pypi/sentry-arroyo@2.46.0",
-        "pkg:pypi/sentry-conventions@0.37.0",
+        "pkg:pypi/sentry-conventions@0.38.0",
         "pkg:pypi/sentry-devenv@1.28.0",
-        "pkg:pypi/sentry-kafka-schemas@2.1.39",
+        "pkg:pypi/sentry-kafka-schemas@3.0.3",
         "pkg:pypi/sentry-options@1.2.1",
         "pkg:pypi/sentry-protos@0.130.0",
         "pkg:pypi/sentry-redis-tools@0.5.1",
@@ -17785,6 +17895,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/data-encoding@2.11.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/data-encoding@2.5.0",
       "dependsOn": []
     },
@@ -17881,11 +17995,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/fancy-regex@0.13.0",
+      "ref": "pkg:cargo/fancy-regex@0.16.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/fancy-regex@0.16.2",
+      "ref": "pkg:cargo/fancy-regex@0.20.2",
       "dependsOn": []
     },
     {
@@ -17938,6 +18052,10 @@
     },
     {
       "ref": "pkg:cargo/fraction@0.15.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/fraction@0.17.0",
       "dependsOn": []
     },
     {
@@ -18042,6 +18160,10 @@
     },
     {
       "ref": "pkg:cargo/hashbrown@0.16.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/hashbrown@0.17.2",
       "dependsOn": []
     },
     {
@@ -18197,10 +18319,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/indoc@2.0.6",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/insta@1.34.0",
       "dependsOn": []
     },
@@ -18237,10 +18355,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/iso8601@0.6.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/itertools@0.10.5",
       "dependsOn": []
     },
@@ -18265,11 +18379,19 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/jsonschema@0.18.3",
+      "ref": "pkg:cargo/jsonschema-regex@0.62.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/jsonschema-value@0.62.0",
       "dependsOn": []
     },
     {
       "ref": "pkg:cargo/jsonschema@0.36.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/jsonschema@0.62.0",
       "dependsOn": []
     },
     {
@@ -18361,10 +18483,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/memoffset@0.9.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/metrics-exporter-dogstatsd@0.9.6",
       "dependsOn": []
     },
@@ -18389,11 +18507,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/mime@0.3.17",
+      "ref": "pkg:cargo/micromap@0.3.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/minimal-lexical@0.2.1",
+      "ref": "pkg:cargo/mime@0.3.17",
       "dependsOn": []
     },
     {
@@ -18421,15 +18539,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/nom@7.1.3",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/nu-ansi-term@0.50.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/num-bigint@0.4.6",
+      "ref": "pkg:cargo/num-bigint@0.4.8",
       "dependsOn": []
     },
     {
@@ -18481,7 +18595,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/once_cell@1.19.0",
+      "ref": "pkg:cargo/once_cell@1.21.4",
       "dependsOn": []
     },
     {
@@ -18677,23 +18791,27 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/pyo3-build-config@0.24.1",
+      "ref": "pkg:cargo/pyo3-build-config@0.29.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/pyo3-ffi@0.24.1",
+      "ref": "pkg:cargo/pyo3-ffi@0.29.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/pyo3-macros-backend@0.24.1",
+      "ref": "pkg:cargo/pyo3-macros-backend@0.29.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/pyo3-macros@0.24.1",
+      "ref": "pkg:cargo/pyo3-macros@0.29.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/pyo3@0.24.1",
+      "ref": "pkg:cargo/pyo3@0.29.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/pyo3@0.29.3",
       "dependsOn": []
     },
     {
@@ -18797,15 +18915,23 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/regex-automata@0.4.9",
+      "ref": "pkg:cargo/referencing@0.62.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/regex-syntax@0.8.5",
+      "ref": "pkg:cargo/regex-automata@0.4.19",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/regex-syntax@0.8.12",
       "dependsOn": []
     },
     {
       "ref": "pkg:cargo/regex@1.11.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/regex@1.13.2",
       "dependsOn": []
     },
     {
@@ -18957,7 +19083,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/sentry-kafka-schemas@2.1.39",
+      "ref": "pkg:cargo/sentry-kafka-schemas@3.0.3",
       "dependsOn": []
     },
     {
@@ -19141,6 +19267,14 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/strum@0.28.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/strum_macros@0.28.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/subtle@2.6.1",
       "dependsOn": []
     },
@@ -19169,7 +19303,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/target-lexicon@0.13.2",
+      "ref": "pkg:cargo/target-lexicon@0.13.6",
       "dependsOn": []
     },
     {
@@ -19382,10 +19516,6 @@
     },
     {
       "ref": "pkg:cargo/unicode-xid@0.2.4",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/unindent@0.2.4",
       "dependsOn": []
     },
     {
@@ -19757,7 +19887,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/zmij@1.0.21",
+      "ref": "pkg:cargo/zmij@1.0.23",
       "dependsOn": []
     },
     {
@@ -20365,7 +20495,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/sentry-conventions@0.37.0",
+      "ref": "pkg:pypi/sentry-conventions@0.38.0",
       "dependsOn": []
     },
     {
@@ -20373,7 +20503,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/sentry-kafka-schemas@2.1.39",
+      "ref": "pkg:pypi/sentry-kafka-schemas@3.0.3",
       "dependsOn": []
     },
     {
@@ -20663,39 +20793,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "rust_snuba/Cargo.toml"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-36hh-v3qg-5jq4",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-36hh-v3qg-5jq4"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:cargo/pyo3@0.24.1",
-          "versions": [
-            {
-              "version": "0.24.1",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_CI"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "rust_snuba/Cargo.lock"
         }
       ]
     },
@@ -21437,39 +21534,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "rust_snuba/Cargo.toml"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-chgr-c6px-7xpp",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-chgr-c6px-7xpp"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:cargo/pyo3@0.24.1",
-          "versions": [
-            {
-              "version": "0.24.1",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_CI"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "rust_snuba/Cargo.lock"
         }
       ]
     },
@@ -23472,39 +23536,6 @@
       ]
     },
     {
-      "id": "RUSTSEC-2026-0176",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0176"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:cargo/pyo3@0.24.1",
-          "versions": [
-            {
-              "version": "0.24.1",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_CI"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "rust_snuba/Cargo.lock"
-        }
-      ]
-    },
-    {
       "id": "RUSTSEC-2026-0177",
       "source": {
         "name": "OSV",
@@ -23528,39 +23559,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "rust_snuba/Cargo.toml"
-        }
-      ]
-    },
-    {
-      "id": "RUSTSEC-2026-0177",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0177"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:cargo/pyo3@0.24.1",
-          "versions": [
-            {
-              "version": "0.24.1",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "REACHABLE_FROM_CI"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "rust_snuba/Cargo.lock"
         }
       ]
     },
@@ -24274,6 +24272,105 @@
           "versions": [
             {
               "version": "2.5.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "rust_snuba/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0649"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.149",
+          "versions": [
+            {
+              "version": "1.0.149",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "rust_snuba/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0650"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.149",
+          "versions": [
+            {
+              "version": "1.0.149",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "rust_snuba/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0659"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.149",
+          "versions": [
+            {
+              "version": "1.0.149",
               "status": "affected"
             }
           ]

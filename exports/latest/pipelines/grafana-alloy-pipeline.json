@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "alloy",
-  "sha": "ab04796b172820526916b0acd72e9eccd5c6afd3",
-  "analyzed_at": "2026-12-06T16:10:32Z",
+  "sha": "79ab8a65e2bd0bd7f0198b07b0b490ebecbe7174",
+  "analyzed_at": "2026-12-13T22:37:41Z",
   "workflows": [
     {
       "id": "agent_bump_beyla.yml",
@@ -799,7 +799,7 @@
           "id": "check-linux-build-image",
           "name": "check-linux-build-image",
           "runner": "ubuntu-latest-8-cores",
-          "steps_count": 5,
+          "steps_count": 7,
           "needs": []
         }
       ],
@@ -834,7 +834,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/check-linux-build-image.yml",
           "start_line": 13,
-          "end_line": 43,
+          "end_line": 62,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -845,7 +845,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/check-linux-build-image.yml",
           "start_line": 13,
-          "end_line": 43,
+          "end_line": 62,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

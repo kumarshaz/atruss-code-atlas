@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 # Repository Architecture Analysis: nextcloud/documentation
 
 ## Metadata
-- **SHA**: `51f8d4fde051704a0d52ed937285dd616576e254`
+- **SHA**: `d302ecfdc8f118c38c0623b0ec0e230c548e3db9`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -33,14 +33,14 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 
 - **Overall Grade**: `F` (51.55/100)
 - **Technical Debt Score**: 48.45
-- **Estimated Remediation Effort**: 71.73h
+- **Estimated Remediation Effort**: 72.23h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 71.00 | 0.20 | avg_cc=2.22, max_cc=5, duplication=58.10%, dead_code=2 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=39, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.22, max_cognitive=4, fitness_violations=1, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=41, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=20, operational_antipatterns=42, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=0, secrets=2, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
@@ -57,7 +57,7 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 - **[HIGH] `ATRUSS-SEC-005`** at `developer_manual/client_apis/LoginFlow/index.rst:158` (`"appPassword":"yKTV***REDACTED***"`)
 
 ### Inventory Sample
-- `Babel` `2.18.0` (PyPI, `requirements.txt`)
+- `Babel` `2.19.0` (PyPI, `requirements.txt`)
 - `Jinja2` `3.1.6` (PyPI, `requirements.txt`)
 - `MarkupSafe` `3.0.4` (PyPI, `requirements.txt`)
 - `Pillow` `13.0.0` (PyPI, `requirements.txt`)
@@ -66,12 +66,12 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 - `Sphinx` `9.2.0` (PyPI, `requirements.txt`)
 - `alabaster` `1.0.0` (PyPI, `requirements.txt`)
 - `certifi` `2026.11.20` (PyPI, `requirements.txt`)
-- `charset-normalizer` `3.5.2` (PyPI, `requirements.txt`)
+- `charset-normalizer` `3.5.3` (PyPI, `requirements.txt`)
 - `docutils` `0.21.2` (PyPI, `requirements.txt`)
 - `idna` `3.20` (PyPI, `requirements.txt`)
 - `imagesize` `2.0.1` (PyPI, `requirements.txt`)
 - `importlib-metadata` `10.2.0` (PyPI, `requirements.txt`)
-- `packaging` `26.3` (PyPI, `requirements.txt`)
+- `packaging` `26.4` (PyPI, `requirements.txt`)
 - `reportlab` `4.5.1` (PyPI, `requirements.txt`)
 - `requests` `2.34.2` (PyPI, `requirements.txt`)
 - `rst2pdf` `0.105` (PyPI, `requirements.txt`)
@@ -83,7 +83,7 @@ description: Arc42 and Pipeline report for nextcloud/documentation
 - `sphinx-reredirects` `1.1.0` (PyPI, `requirements.txt`)
 - `sphinx-rtd-dark-mode` `1.3.0` (PyPI, `requirements.txt`)
 - `sphinx-rtd-theme` `3.1.0` (PyPI, `requirements.txt`)
-- `sphinx-toolbox` `4.3.1` (PyPI, `requirements.txt`)
+- `sphinx-toolbox` `4.4.0` (PyPI, `requirements.txt`)
 - `sphinxcontrib-applehelp` `2.0.0` (PyPI, `requirements.txt`)
 - `sphinxcontrib-devhelp` `2.0.0` (PyPI, `requirements.txt`)
 - `sphinxcontrib-htmlhelp` `2.1.0` (PyPI, `requirements.txt`)
@@ -134,7 +134,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["nextcloud/documentation (19 workflows)"]):::atlasRoot
+  pipeline_root(["nextcloud/documentation (20 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (9 workflows · 18 jobs)"]
     direction TB
     subgraph sg_wf_1_Build_documentation__reusable_["Build documentation (reusable) (5 jobs)"]
@@ -171,7 +171,7 @@ graph TD;
     end
     pipeline_root --> wf_14_Build_documentation
   end
-  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (4 workflows · 4 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (5 workflows · 5 jobs)"]
     direction TB
     subgraph sg_wf_9_Generate_catalog_templates__POT__files_fetched_automatically_by_transifex["Generate catalog templates (POT) files fetched automatically by transifex (1 jobs)"]
       direction TB
@@ -187,13 +187,13 @@ graph TD;
       wf_12_Ask_for_feedback_on_PRs --> job_12_pr_feedback
     end
     pipeline_root --> wf_12_Ask_for_feedback_on_PRs
-    subgraph sg_wf_18_Checkout_File_from_Master["Checkout File from Master (1 jobs)"]
+    subgraph sg_wf_19_Checkout_File_from_Master["Checkout File from Master (1 jobs)"]
       direction TB
-      wf_18_Checkout_File_from_Master(["Trigger: Checkout File from Master"]):::atlasWorkflow
-      job_18_checkout["checkout"]:::atlasJob
-      wf_18_Checkout_File_from_Master --> job_18_checkout
+      wf_19_Checkout_File_from_Master(["Trigger: Checkout File from Master"]):::atlasWorkflow
+      job_19_checkout["checkout"]:::atlasJob
+      wf_19_Checkout_File_from_Master --> job_19_checkout
     end
-    pipeline_root --> wf_18_Checkout_File_from_Master
+    pipeline_root --> wf_19_Checkout_File_from_Master
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (3 workflows · 7 jobs)"]
     direction TB
@@ -223,6 +223,6 @@ graph TD;
     wf_7_Block_fixup_and_squash_commits["Block fixup and squash commits (1 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_7_Block_fixup_and_squash_commits
   end
-  wf_more["+9 more workflows"]:::atlasMore
+  wf_more["+10 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

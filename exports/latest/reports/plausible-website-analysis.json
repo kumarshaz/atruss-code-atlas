@@ -1,6 +1,6 @@
 {
   "repository": "plausible/website",
-  "sha": "112c7058fade6c28d87c931eac76a0a6b7906034",
+  "sha": "2f8c7744c677c4c462efe6fa00b97234641b62f8",
   "ecosystem": "Ruby",
   "metrics": {
     "files_analyzed": 1,
@@ -122,6 +122,40 @@
               "run": "printf 'AccessKey: %s\\n' \"$BUNNY_API_KEY\" |\n  curl -sS --fail-with-body --proto '=https' --max-time 60 -X POST -H @- \\\n    \"https://api.bunny.net/pullzone/$BUNNY_ZONE_ID/purgeCache\"\n"
             }
           ]
+        },
+        "upload": {
+          "name": "Upload to object storage",
+          "needs": "build",
+          "runs-on": "ubuntu-latest",
+          "timeout-minutes": 15,
+          "environment": "production",
+          "permissions": {},
+          "steps": [
+            {
+              "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+              "with": {
+                "name": "site",
+                "path": "_site/"
+              }
+            },
+            {
+              "name": "Install rclone",
+              "run": "sudo apt-get update -q && sudo apt-get install -y -q rclone"
+            },
+            {
+              "name": "Sync to bucket",
+              "env": {
+                "RCLONE_CONFIG_STATIC_TYPE": "s3",
+                "RCLONE_CONFIG_STATIC_PROVIDER": "Other",
+                "RCLONE_CONFIG_STATIC_ENDPOINT": "${{ secrets.STATIC_SITES_S3_ENDPOINT }}",
+                "RCLONE_CONFIG_STATIC_REGION": "europe-1",
+                "RCLONE_CONFIG_STATIC_NO_CHECK_BUCKET": "true",
+                "RCLONE_CONFIG_STATIC_ACCESS_KEY_ID": "${{ secrets.STATIC_SITES_S3_ACCESS_KEY_ID }}",
+                "RCLONE_CONFIG_STATIC_SECRET_ACCESS_KEY": "${{ secrets.STATIC_SITES_S3_SECRET_ACCESS_KEY }}"
+              },
+              "run": "rclone sync --checksum --fast-list -v _site/ static:plausible-static-sites/website/"
+            }
+          ]
         }
       },
       "job_nodes": [
@@ -142,16 +176,27 @@
             "build"
           ],
           "environment": "production"
+        },
+        {
+          "id": "upload",
+          "name": "Upload to object storage",
+          "runner": "ubuntu-latest",
+          "steps_count": 3,
+          "needs": [
+            "build"
+          ],
+          "environment": "production"
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
+        "node_count": 3,
+        "edge_count": 2,
         "is_valid_dag": true,
         "max_depth": 1
       },
       "findings": [
-        "[HIGH] NO_TEST_GATE: HIGH: Job 'deploy' performs deployment without an upstream test job in its 'needs:' chain."
+        "[HIGH] NO_TEST_GATE: HIGH: Job 'deploy' performs deployment without an upstream test job in its 'needs:' chain.",
+        "[HIGH] NO_TEST_GATE: HIGH: Job 'upload' performs deployment without an upstream test job in its 'needs:' chain."
       ],
       "anti_patterns": [
         {
@@ -162,7 +207,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/jekyll.yml",
           "start_line": 49,
-          "end_line": 89,
+          "end_line": 90,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "HIGH",
+          "message": "HIGH: Job 'upload' performs deployment without an upstream test job in its 'needs:' chain.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/jekyll.yml",
+          "start_line": 91,
+          "end_line": 116,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         }
       ],
@@ -170,23 +226,28 @@
       "blast_radius": {
         "betweenness_centrality": {
           "build": 0.0,
-          "deploy": 0.0
+          "deploy": 0.0,
+          "upload": 0.0
         },
         "pagerank": {
-          "build": 0.350877,
-          "deploy": 0.649123
+          "build": 0.259741,
+          "deploy": 0.37013,
+          "upload": 0.37013
         },
         "downstream_impact": {
           "build": [
-            "deploy"
+            "deploy",
+            "upload"
           ],
-          "deploy": []
+          "deploy": [],
+          "upload": []
         },
         "critical_nodes": [
           "deploy",
+          "upload",
           "build"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 2
       }
     }
   ],
@@ -199,10 +260,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 68.49,
+    "overall_score": 67.44,
     "overall_grade": "D",
-    "technical_debt_score": 31.51,
-    "remediation_hours": 71.38,
+    "technical_debt_score": 32.56,
+    "remediation_hours": 73.14,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -241,10 +302,10 @@
       },
       "pipeline_health": {
         "name": "Pipeline Health",
-        "score": 88.0,
+        "score": 81.0,
         "grade": "B",
         "weight": 0.15,
-        "details": "workflows=1, operational_antipatterns=1, parallel_branches=False"
+        "details": "workflows=1, operational_antipatterns=2, parallel_branches=True"
       }
     }
   },
@@ -3894,28 +3955,42 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "ec6d52aa-5f2b-4601-ad27-97594a553c40",
+      "source": "jekyll.yml#upload",
+      "source_type": "ci_job",
+      "target": "production",
+      "target_type": "environment",
+      "relationship": "DEPLOYS_TO"
+    },
+    {
+      "source": "b4b0053b-aa25-4825-869d-c0535b8ae944",
       "source_type": "code_module",
       "target": "jekyll.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "ec6d52aa-5f2b-4601-ad27-97594a553c40",
+      "source": "b4b0053b-aa25-4825-869d-c0535b8ae944",
       "source_type": "code_module",
       "target": "jekyll.yml#deploy",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "ec6d52aa-5f2b-4601-ad27-97594a553c40",
+      "source": "b4b0053b-aa25-4825-869d-c0535b8ae944",
+      "source_type": "code_module",
+      "target": "jekyll.yml#upload",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "b4b0053b-aa25-4825-869d-c0535b8ae944",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "ec6d52aa-5f2b-4601-ad27-97594a553c40",
+      "source": "b4b0053b-aa25-4825-869d-c0535b8ae944",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",
@@ -3929,9 +4004,23 @@
       "relationship": "DEPLOYED_BY"
     },
     {
+      "source": "Dockerfile",
+      "source_type": "container",
+      "target": "jekyll.yml#upload",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
       "source": "docker-compose.yml",
       "source_type": "container",
       "target": "jekyll.yml#deploy",
+      "target_type": "ci_job",
+      "relationship": "DEPLOYED_BY"
+    },
+    {
+      "source": "docker-compose.yml",
+      "source_type": "container",
+      "target": "jekyll.yml#upload",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     }

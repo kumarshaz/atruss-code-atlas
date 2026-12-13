@@ -26,25 +26,6 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-008",
-              "name": "UNPINNED_ACTION",
-              "shortDescription": {
-                "text": "Third-party GitHub Action is not pinned to a 40-character commit SHA."
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-              }
-            },
-            {
               "id": "ATRUSS-PIPE-011",
               "name": "EXCESSIVE_PERMISSIONS",
               "shortDescription": {
@@ -1335,6 +1316,22 @@
               "name": "VULNERABILITY_GHSA-fmqf-pmcm-8cx9",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-fmqf-pmcm-8cx9 affecting github.com/mattermost/mattermost/server/v8."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-fpmh-frq8-7rj8",
+              "name": "VULNERABILITY_GHSA-fpmh-frq8-7rj8",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-fpmh-frq8-7rj8 affecting github.com/klauspost/compress."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -5043,22 +5040,6 @@
               }
             },
             {
-              "id": "GO-2026-6278",
-              "name": "VULNERABILITY_GO-2026-6278",
-              "shortDescription": {
-                "text": "Known vulnerability GO-2026-6278 affecting github.com/gorilla/websocket."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GO-2026-6279",
               "name": "VULNERABILITY_GO-2026-6279",
               "shortDescription": {
@@ -5379,6 +5360,86 @@
               }
             },
             {
+              "id": "GO-2026-6814",
+              "name": "VULNERABILITY_GO-2026-6814",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6814 affecting github.com/beevik/etree."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6815",
+              "name": "VULNERABILITY_GO-2026-6815",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6815 affecting github.com/beevik/etree."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6816",
+              "name": "VULNERABILITY_GO-2026-6816",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6816 affecting github.com/beevik/etree."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6817",
+              "name": "VULNERABILITY_GO-2026-6817",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6817 affecting github.com/beevik/etree."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-6821",
+              "name": "VULNERABILITY_GO-2026-6821",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-6821 affecting github.com/russellhaering/goxmldsig."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GO-2026-6860",
               "name": "VULNERABILITY_GO-2026-6860",
               "shortDescription": {
@@ -5431,6 +5492,38 @@
               "name": "VULNERABILITY_GO-2026-6888",
               "shortDescription": {
                 "text": "Known vulnerability GO-2026-6888 affecting github.com/andybalholm/brotli."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-7051",
+              "name": "VULNERABILITY_GO-2026-7051",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-7051 affecting golang.org/x/net."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GO-2026-7052",
+              "name": "VULNERABILITY_GO-2026-7052",
+              "shortDescription": {
+                "text": "Known vulnerability GO-2026-7052 affecting golang.org/x/net."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -5498,87 +5591,6 @@
             "category": "pipeline",
             "repository": "mattermost/mattermost-plugin-wrangler",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'analyze' step 2 uses unpinned action 'github/codeql-action/init@v4'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/codeql-analysis.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 31,
-                  "endLine": 31
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "mattermost/mattermost-plugin-wrangler",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'analyze' step 3 uses unpinned action 'github/codeql-action/autobuild@v4'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/codeql-analysis.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 38,
-                  "endLine": 38
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "mattermost/mattermost-plugin-wrangler",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'analyze' step 4 uses unpinned action 'github/codeql-action/analyze@v4'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/codeql-analysis.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 41,
-                  "endLine": 41
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "mattermost/mattermost-plugin-wrangler",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -6050,10 +6062,10 @@
           }
         },
         {
-          "ruleId": "GO-2026-6278",
+          "ruleId": "GO-2026-6814",
           "level": "warning",
           "message": {
-            "text": "[GO-2026-6278] github.com/gorilla/websocket 1.5.3: Vulnerable package github.com/gorilla/websocket"
+            "text": "[GO-2026-6814] github.com/beevik/etree 1.6.0: Vulnerable package github.com/beevik/etree"
           },
           "locations": [
             {
@@ -6063,8 +6075,86 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 27,
-                  "endLine": 27
+                  "startLine": 15,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-wrangler"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6815",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6815] github.com/beevik/etree 1.6.0: Vulnerable package github.com/beevik/etree"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-wrangler"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6816",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6816] github.com/beevik/etree 1.6.0: Vulnerable package github.com/beevik/etree"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-wrangler"
+          }
+        },
+        {
+          "ruleId": "GO-2026-6817",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6817] github.com/beevik/etree 1.6.0: Vulnerable package github.com/beevik/etree"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "endLine": 15
                 }
               }
             }
@@ -6080,6 +6170,32 @@
           "level": "warning",
           "message": {
             "text": "[GHSA-259r-337f-4rfw] github.com/klauspost/compress 1.18.0: Vulnerable package github.com/klauspost/compress"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "endLine": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-wrangler"
+          }
+        },
+        {
+          "ruleId": "GHSA-fpmh-frq8-7rj8",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-fpmh-frq8-7rj8] github.com/klauspost/compress 1.18.0: Vulnerable package github.com/klauspost/compress"
           },
           "locations": [
             {
@@ -11120,6 +11236,32 @@
           }
         },
         {
+          "ruleId": "GO-2026-6821",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-6821] github.com/russellhaering/goxmldsig 1.5.0: Vulnerable package github.com/russellhaering/goxmldsig"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "endLine": 52
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-wrangler"
+          }
+        },
+        {
           "ruleId": "GHSA-45gg-vh54-h5m9",
           "level": "warning",
           "message": {
@@ -12450,6 +12592,58 @@
           "level": "warning",
           "message": {
             "text": "[GO-2026-6866] golang.org/x/net 0.46.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 63,
+                  "endLine": 63
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-wrangler"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7051",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7051] golang.org/x/net 0.46.0: Vulnerable package golang.org/x/net"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 63,
+                  "endLine": 63
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/mattermost-plugin-wrangler"
+          }
+        },
+        {
+          "ruleId": "GO-2026-7052",
+          "level": "warning",
+          "message": {
+            "text": "[GO-2026-7052] golang.org/x/net 0.46.0: Vulnerable package golang.org/x/net"
           },
           "locations": [
             {

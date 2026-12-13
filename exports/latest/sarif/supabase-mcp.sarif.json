@@ -255,6 +255,22 @@
               }
             },
             {
+              "id": "GHSA-343g-5v7x-x325",
+              "name": "VULNERABILITY_GHSA-343g-5v7x-x325",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-343g-5v7x-x325 affecting tar."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-34x7-hfp2-rc4v",
               "name": "VULNERABILITY_GHSA-34x7-hfp2-rc4v",
               "shortDescription": {
@@ -515,6 +531,22 @@
               "name": "VULNERABILITY_GHSA-5p4m-2wfm-xmqj",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-5p4m-2wfm-xmqj affecting js-yaml."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-5qxq-cgm8-6j7r",
+              "name": "VULNERABILITY_GHSA-5qxq-cgm8-6j7r",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5qxq-cgm8-6j7r affecting tar."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -3616,7 +3648,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (85.86) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (86.01) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -3642,7 +3674,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (135.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (132.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -3668,7 +3700,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (87.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (86.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -6005,10 +6037,62 @@
           }
         },
         {
+          "ruleId": "GHSA-343g-5v7x-x325",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-343g-5v7x-x325] tar 7.4.3: Vulnerable package tar"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2655,
+                  "endLine": 2655
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/mcp"
+          }
+        },
+        {
           "ruleId": "GHSA-34x7-hfp2-rc4v",
           "level": "warning",
           "message": {
             "text": "[GHSA-34x7-hfp2-rc4v] tar 7.4.3: Vulnerable package tar"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pnpm-lock.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2655,
+                  "endLine": 2655
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/mcp"
+          }
+        },
+        {
+          "ruleId": "GHSA-5qxq-cgm8-6j7r",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5qxq-cgm8-6j7r] tar 7.4.3: Vulnerable package tar"
           },
           "locations": [
             {

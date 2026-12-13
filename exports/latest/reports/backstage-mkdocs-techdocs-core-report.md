@@ -80,7 +80,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_370bfc8d_2aef_4a2b_bdb5_2914cb8aa07e["370bfc8d-2aef-4a2b-bdb5-2914cb8aa07e"]:::atlasCategory
+        mod_c683e846_7822_479c_831c_40cc05622054["c683e846-7822-479c-831c-40cc05622054"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_automate_stale_yml_stale["automate-stale.yml#stale"]:::atlasJob
@@ -90,20 +90,20 @@ flowchart LR
         job_test_yml_build["test.yml#build"]:::atlasJob
         job_validate_renovate_yml_validate["validate-renovate.yml#validate"]:::atlasJob
     end
-    mod_370bfc8d_2aef_4a2b_bdb5_2914cb8aa07e -->|BUILT_BY| job_automate_stale_yml_stale
-    mod_370bfc8d_2aef_4a2b_bdb5_2914cb8aa07e -->|BUILT_BY| job_lint_yml_lint
-    mod_370bfc8d_2aef_4a2b_bdb5_2914cb8aa07e -->|BUILT_BY| job_pypi_publish_yml_build
-    mod_370bfc8d_2aef_4a2b_bdb5_2914cb8aa07e -->|BUILT_BY| job_test_yml_build
-    mod_370bfc8d_2aef_4a2b_bdb5_2914cb8aa07e -->|BUILT_BY| job_validate_renovate_yml_validate
-    mod_370bfc8d_2aef_4a2b_bdb5_2914cb8aa07e -->|DEPLOYED_BY| job_manual_versioning_yml_release
+    mod_c683e846_7822_479c_831c_40cc05622054 -->|BUILT_BY| job_automate_stale_yml_stale
+    mod_c683e846_7822_479c_831c_40cc05622054 -->|BUILT_BY| job_lint_yml_lint
+    mod_c683e846_7822_479c_831c_40cc05622054 -->|BUILT_BY| job_pypi_publish_yml_build
+    mod_c683e846_7822_479c_831c_40cc05622054 -->|BUILT_BY| job_test_yml_build
+    mod_c683e846_7822_479c_831c_40cc05622054 -->|BUILT_BY| job_validate_renovate_yml_validate
+    mod_c683e846_7822_479c_831c_40cc05622054 -->|DEPLOYED_BY| job_manual_versioning_yml_release
 ```
 
-- `370bfc8d-2aef-4a2b-bdb5-2914cb8aa07e` (code_module) --[BUILT_BY]--> `automate-stale.yml#stale` (ci_job)
-- `370bfc8d-2aef-4a2b-bdb5-2914cb8aa07e` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
-- `370bfc8d-2aef-4a2b-bdb5-2914cb8aa07e` (code_module) --[BUILT_BY]--> `pypi-publish.yml#build` (ci_job)
-- `370bfc8d-2aef-4a2b-bdb5-2914cb8aa07e` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
-- `370bfc8d-2aef-4a2b-bdb5-2914cb8aa07e` (code_module) --[BUILT_BY]--> `validate-renovate.yml#validate` (ci_job)
-- `370bfc8d-2aef-4a2b-bdb5-2914cb8aa07e` (code_module) --[DEPLOYED_BY]--> `manual-versioning.yml#release` (ci_job)
+- `c683e846-7822-479c-831c-40cc05622054` (code_module) --[BUILT_BY]--> `automate-stale.yml#stale` (ci_job)
+- `c683e846-7822-479c-831c-40cc05622054` (code_module) --[BUILT_BY]--> `lint.yml#lint` (ci_job)
+- `c683e846-7822-479c-831c-40cc05622054` (code_module) --[BUILT_BY]--> `pypi-publish.yml#build` (ci_job)
+- `c683e846-7822-479c-831c-40cc05622054` (code_module) --[BUILT_BY]--> `test.yml#build` (ci_job)
+- `c683e846-7822-479c-831c-40cc05622054` (code_module) --[BUILT_BY]--> `validate-renovate.yml#validate` (ci_job)
+- `c683e846-7822-479c-831c-40cc05622054` (code_module) --[DEPLOYED_BY]--> `manual-versioning.yml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

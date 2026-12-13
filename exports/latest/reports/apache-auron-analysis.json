@@ -1,18 +1,18 @@
 {
   "repository": "apache/auron",
-  "sha": "5cc54d538d19246f1dc99da046db0661cc18020c",
+  "sha": "2f6c04e186d92be3ff8e640a25d13522f23d04c0",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 358,
-    "loc": 110884,
-    "sloc": 87111,
-    "component_count": 247,
+    "files_analyzed": 360,
+    "loc": 112410,
+    "sloc": 88444,
+    "component_count": 249,
     "avg_cyclomatic_complexity": 1.47,
     "max_cyclomatic_complexity": 34,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 0.59,
     "max_cognitive_complexity": 40,
-    "duplication_pct": 17.07,
+    "duplication_pct": 16.84,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -4343,6 +4343,12 @@
       "line": 1
     },
     {
+      "name": "get_json_object",
+      "type": "module",
+      "file": "native-engine/datafusion-ext-functions/benches/get_json_object.rs",
+      "line": 1
+    },
+    {
       "name": "adapters",
       "type": "module",
       "file": "native-engine/datafusion-ext-functions/src/adapters.rs",
@@ -4484,6 +4490,12 @@
       "name": "mod",
       "type": "module",
       "file": "native-engine/datafusion-ext-functions/src/brickhouse/mod.rs",
+      "line": 1
+    },
+    {
+      "name": "projection",
+      "type": "module",
+      "file": "native-engine/datafusion-ext-functions/src/spark_get_json_object/projection.rs",
       "line": 1
     },
     {
@@ -5232,24 +5244,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 48.78,
+    "overall_score": 48.76,
     "overall_grade": "F",
-    "technical_debt_score": 51.22,
-    "remediation_hours": 305.72,
+    "technical_debt_score": 51.24,
+    "remediation_hours": 309.68,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 50.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.47, max_cc=34, duplication=17.07%, dead_code=0"
+        "details": "avg_cc=1.47, max_cc=34, duplication=16.84%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=217, secrets=0, pipeline_security_findings=36"
+        "details": "vulnerabilities=221, secrets=0, pipeline_security_findings=36"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -5267,10 +5279,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 94.51,
+        "score": 94.4,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=874, outdated=0, vulnerable=96, has_lockfile=True"
+        "details": "dependencies=875, outdated=0, vulnerable=98, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -10023,7 +10035,9 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0650"
+      ]
     },
     {
       "name": "serde_urlencoded",
@@ -15243,7 +15257,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "sonic-rs",
@@ -15287,6 +15305,19 @@
       "vulnerability_ids": [
         "RUSTSEC-2026-0555"
       ]
+    },
+    {
+      "name": "criterion",
+      "version": "",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/criterion",
+      "manifest_file": "native-engine/datafusion-ext-functions/Cargo.toml",
+      "line": 47,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
     },
     {
       "name": "arrow",
@@ -17103,6 +17134,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "Cargo.lock",
       "line": 353
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.96",
+      "installed_version": "1.0.96",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 363
     },
     {
       "id": "RUSTSEC-2026-0592",
@@ -19003,6 +19047,45 @@
       "line": 39
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "native-engine/datafusion-ext-functions/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "native-engine/datafusion-ext-functions/Cargo.toml",
+      "line": 41
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "native-engine/datafusion-ext-functions/Cargo.toml",
+      "line": 41
+    },
+    {
       "id": "RUSTSEC-2026-0543",
       "package": "chrono",
       "purl": "pkg:cargo/chrono@0.4.45",
@@ -19763,7 +19846,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (17.07) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (16.84) exceeds policy threshold (15.0).",
       "source_component": "auron-flink-extension/auron-flink-runtime/src/main/java/org/apache/auron/flink/connector/kafka/AuronKafkaSourceFunction.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

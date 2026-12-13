@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/twofactor_totp
 # Repository Architecture Analysis: nextcloud/twofactor_totp
 
 ## Metadata
-- **SHA**: `fe07dfa853c2ecbabbcd80f9b618aab14ec197ea`
+- **SHA**: `974f388459076297663d8b703bbe14b20deb8a2e`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 8.92
-- **avg_cyclomatic_complexity**: 6.13
+- **avg_cognitive_complexity**: 8.91
+- **avg_cyclomatic_complexity**: 6.11
 - **component_count**: 1
-- **dead_code_count**: 142
+- **dead_code_count**: 146
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 85.7
+- **duplication_pct**: 87.42
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 112
+- **files_analyzed**: 113
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 2724
+- **loc**: 3097
 - **max_cognitive_complexity**: 812
 - **max_cyclomatic_complexity**: 421
-- **sloc**: 2304
+- **sloc**: 2637
 - **test_file_count**: 23
 
 # Architecture: nextcloud/twofactor_totp
 
 ## Context
 - **Repository**: `nextcloud/twofactor_totp`
-- **SHA**: `fe07dfa853c2ecbabbcd80f9b618aab14ec197ea`
+- **SHA**: `974f388459076297663d8b703bbe14b20deb8a2e`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Unknown
 
@@ -57,28 +57,28 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (35.73/100)
-- **Technical Debt Score**: 64.27
-- **Estimated Remediation Effort**: 113.21h
+- **Overall Grade**: `F` (35.75/100)
+- **Technical Debt Score**: 64.25
+- **Estimated Remediation Effort**: 116.55h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 17.48 | 0.20 | avg_cc=6.13, max_cc=421, duplication=85.70%, dead_code=142 |
-| Dependency Health | `A` | 99.63 | 0.15 | dependencies=1339, outdated=0, vulnerable=10, has_lockfile=True |
-| Maintainability | `F` | 45.24 | 0.15 | avg_cognitive=8.92, max_cognitive=812, fitness_violations=3, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=18, operational_antipatterns=38, parallel_branches=True |
+| Code Quality | `F` | 17.56 | 0.20 | avg_cc=6.11, max_cc=421, duplication=87.42%, dead_code=146 |
+| Dependency Health | `A` | 99.63 | 0.15 | dependencies=1344, outdated=0, vulnerable=10, has_lockfile=True |
+| Maintainability | `F` | 45.27 | 0.15 | avg_cognitive=8.91, max_cognitive=812, fitness_violations=3, oversized_files=0 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=18, operational_antipatterns=41, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=15, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.7) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (87.42) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (812.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (421.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1339 | **Vulnerabilities**: 15 | **Secrets**: 0
+- **Dependencies Parsed**: 1344 | **Vulnerabilities**: 15 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-474x-hrwr-fgx4`** `fast-xml-parser` `4.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -110,10 +110,14 @@ graph TD;
 - `@nextcloud/babel-config` `1.3.0` (npm, `package.json`)
 - `@nextcloud/browserslist-config` `3.1.2` (npm, `package-lock.json`)
 - `@nextcloud/browserslist-config` `3.1.2` (npm, `package.json`)
+- `@nextcloud/dialogs` `8.0.0` (npm, `package-lock.json`)
+- `@nextcloud/dialogs` `8.0.0` (npm, `package.json`)
 - `@nextcloud/eslint-config` `8.4.2` (npm, `package-lock.json`)
 - `@nextcloud/eslint-config` `8.4.2` (npm, `package.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package-lock.json`)
 - `@nextcloud/initial-state` `3.0.0` (npm, `package.json`)
+- `@nextcloud/l10n` `3.4.1` (npm, `package-lock.json`)
+- `@nextcloud/l10n` `3.4.1` (npm, `package.json`)
 - `@nextcloud/logger` `3.0.3` (npm, `package-lock.json`)
 - `@nextcloud/logger` `3.0.3` (npm, `package.json`)
 - `@nextcloud/password-confirmation` `6.2.1` (npm, `package-lock.json`)
@@ -122,13 +126,9 @@ graph TD;
 - `@nextcloud/router` `3.2.0` (npm, `package.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package-lock.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package.json`)
-- `@nextcloud/webpack-vue-config` `7.1.0` (npm, `package-lock.json`)
-- `@nextcloud/webpack-vue-config` `7.1.0` (npm, `package.json`)
-- `@playwright/test` `1.65.1` (npm, `package-lock.json`)
-- `@playwright/test` `1.65.1` (npm, `package.json`)
-- `@vitejs/plugin-vue` `6.0.11` (npm, `package-lock.json`)
-- `@vitejs/plugin-vue` `6.0.11` (npm, `package.json`)
-- ... (+1309 more dependencies)
+- `@nextcloud/vue` `9.14.1` (npm, `package-lock.json`)
+- `@nextcloud/vue` `9.14.1` (npm, `package.json`)
+- ... (+1314 more dependencies)
 
 
 ## CI/CD Pipeline Topology
@@ -223,15 +223,15 @@ graph TD;
     end
     pipeline_root --> wf_16_Update_workflows
   end
-  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 2 jobs)"]
+  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 4 jobs)"]
     direction TB
-    subgraph sg_wf_1_Compile_Command["Compile Command (2 jobs)"]
+    subgraph sg_wf_1_Compile_Command["Compile Command (4 jobs)"]
       direction TB
       wf_1_Compile_Command(["Trigger: Compile Command"]):::atlasWorkflow
       job_1_init["init"]:::atlasJob
-      job_1_process["process"]:::atlasJob
+      job_1_build["build"]:::atlasJob
       wf_1_Compile_Command --> job_1_init
-      job_1_init --> job_1_process
+      job_1_init --> job_1_build
     end
     pipeline_root --> wf_1_Compile_Command
   end

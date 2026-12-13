@@ -1,8 +1,8 @@
 {
   "org": "getsentry",
   "repository": "sentry-symfony",
-  "sha": "9d7ef36aef6fb75c86ecb837525580699ff74b88",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "ff3377d6938837c5623fc19c247bef3b920ad1e7",
+  "analyzed_at": "2026-12-13T22:37:43Z",
   "workflows": [
     {
       "id": "pr-classifiers.yml",
@@ -217,7 +217,14 @@
           "id": "tests",
           "name": "Tests",
           "runner": "ubuntu-latest",
-          "steps_count": 11,
+          "steps_count": 12,
+          "needs": []
+        },
+        {
+          "id": "scheduler-symfony-82-tests",
+          "name": "Scheduler tests (Symfony 8.2)",
+          "runner": "ubuntu-latest",
+          "steps_count": 9,
           "needs": []
         },
         {
@@ -243,7 +250,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
+        "node_count": 5,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -254,24 +261,28 @@
           "missing-optional-packages-tests": 0.0,
           "runtime-tests-frankenphp": 0.0,
           "runtime-tests-roadrunner": 0.0,
+          "scheduler-symfony-82-tests": 0.0,
           "tests": 0.0
         },
         "pagerank": {
-          "missing-optional-packages-tests": 0.25,
-          "runtime-tests-frankenphp": 0.25,
-          "runtime-tests-roadrunner": 0.25,
-          "tests": 0.25
+          "missing-optional-packages-tests": 0.2,
+          "runtime-tests-frankenphp": 0.2,
+          "runtime-tests-roadrunner": 0.2,
+          "scheduler-symfony-82-tests": 0.2,
+          "tests": 0.2
         },
         "downstream_impact": {
           "missing-optional-packages-tests": [],
           "runtime-tests-frankenphp": [],
           "runtime-tests-roadrunner": [],
+          "scheduler-symfony-82-tests": [],
           "tests": []
         },
         "critical_nodes": [
           "missing-optional-packages-tests",
           "runtime-tests-frankenphp",
           "runtime-tests-roadrunner",
+          "scheduler-symfony-82-tests",
           "tests"
         ],
         "max_blast_radius": 0
@@ -284,8 +295,8 @@
           "message": "Job 'runtime-tests-frankenphp' step 2 uses unpinned action 'shivammathur/setup-php@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 231,
-          "end_line": 231,
+          "start_line": 277,
+          "end_line": 277,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -295,8 +306,8 @@
           "message": "Job 'runtime-tests-roadrunner' step 2 uses unpinned action 'shivammathur/setup-php@v2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 299,
-          "end_line": 299,
+          "start_line": 345,
+          "end_line": 345,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -306,8 +317,8 @@
           "message": "Job 'runtime-tests-frankenphp' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 257,
-          "end_line": 282,
+          "start_line": 303,
+          "end_line": 328,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -317,8 +328,8 @@
           "message": "Job 'runtime-tests-roadrunner' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 325,
-          "end_line": 354,
+          "start_line": 371,
+          "end_line": 400,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -329,7 +340,18 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
           "start_line": 21,
-          "end_line": 148,
+          "end_line": 152,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'scheduler-symfony-82-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/tests.yaml",
+          "start_line": 154,
+          "end_line": 194,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -339,8 +361,8 @@
           "message": "Job 'missing-optional-packages-tests' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 150,
-          "end_line": 218,
+          "start_line": 196,
+          "end_line": 264,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -350,8 +372,8 @@
           "message": "Job 'runtime-tests-frankenphp' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 220,
-          "end_line": 286,
+          "start_line": 266,
+          "end_line": 332,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -361,8 +383,8 @@
           "message": "Job 'runtime-tests-roadrunner' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/tests.yaml",
-          "start_line": 288,
-          "end_line": 358,
+          "start_line": 334,
+          "end_line": 404,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

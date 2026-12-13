@@ -80,7 +80,7 @@ graph TD;
 ```
 
 ## Component Details
-- **84f22639-f921-4f88-ae79-304fed632216** (`package.json`): MODULE
+- **59004876-3e02-4ff4-9fda-de6c1f873d7e** (`package.json`): MODULE
 - **@ownclouders/babel-preset** (`packages/babel-preset/package.json`): MODULE
 - **@ownclouders/design-system** (`packages/design-system/package.json`): MODULE
 - **@ownclouders/eslint-config** (`packages/eslint-config/package.json`): MODULE
@@ -275,7 +275,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_84f22639_f921_4f88_ae79_304fed632216["84f22639-f921-4f88-ae79-304fed632216"]:::atlasCategory
+        mod_59004876_3e02_4ff4_9fda_de6c1f873d7e["59004876-3e02-4ff4-9fda-de6c1f873d7e"]:::atlasCategory
         mod_deployments_examples_ocis_web["deployments/examples/ocis_web"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
         mod_packages_web_app_external["packages/web-app-external"]:::atlasCategory
@@ -291,8 +291,8 @@ flowchart LR
         job__e2e_yml_e2e["_e2e.yml#e2e"]:::atlasJob
         job_release_docker_yml_docker["release-docker.yml#docker"]:::atlasJob
     end
-    mod_84f22639_f921_4f88_ae79_304fed632216 -->|BUILT_BY| job_release_docker_yml_docker
-    mod_84f22639_f921_4f88_ae79_304fed632216 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_59004876_3e02_4ff4_9fda_de6c1f873d7e -->|BUILT_BY| job_release_docker_yml_docker
+    mod_59004876_3e02_4ff4_9fda_de6c1f873d7e -->|PACKAGED_BY| art_docker_compose_yml
     mod_deployments_examples_ocis_web -->|PACKAGED_BY| art_deployments_examples_ocis_web_docker_compose_yml
     mod_deployments_examples_ocis_web -->|PACKAGED_BY| art_deployments_examples_ocis_web_monitoring_tracing_docker_compose_additions_yml
     mod_docker -->|PACKAGED_BY| art_deployments_examples_ocis_web_docker_compose_yml
@@ -303,8 +303,8 @@ flowchart LR
     art_docker_Dockerfile -->|BUILT_BY| job_release_docker_yml_docker
 ```
 
-- `84f22639-f921-4f88-ae79-304fed632216` (code_module) --[BUILT_BY]--> `release-docker.yml#docker` (ci_job)
-- `84f22639-f921-4f88-ae79-304fed632216` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `59004876-3e02-4ff4-9fda-de6c1f873d7e` (code_module) --[BUILT_BY]--> `release-docker.yml#docker` (ci_job)
+- `59004876-3e02-4ff4-9fda-de6c1f873d7e` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `deployments/examples/ocis_web` (code_module) --[PACKAGED_BY]--> `deployments/examples/ocis_web/docker-compose.yml` (container)
 - `deployments/examples/ocis_web` (code_module) --[PACKAGED_BY]--> `deployments/examples/ocis_web/monitoring_tracing/docker-compose-additions.yml` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `deployments/examples/ocis_web/docker-compose.yml` (container)

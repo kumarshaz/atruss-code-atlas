@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/mcp-server
 # Repository Architecture Analysis: bitwarden/mcp-server
 
 ## Metadata
-- **SHA**: `8ff3b8336fc9227c166e45d231daca3cc52bba90`
+- **SHA**: `51aba16ab7116fabcc91c0192a4d59415e7d4633`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for bitwarden/mcp-server
 - **component_count**: 1
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 90.89
+- **duplication_pct**: 90.82
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 35
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 15120
+- **loc**: 15122
 - **max_cognitive_complexity**: 148
 - **max_cyclomatic_complexity**: 148
-- **sloc**: 12365
+- **sloc**: 12366
 - **test_file_count**: 15
 
 # Architecture: bitwarden/mcp-server
 
 ## Context
 - **Repository**: `bitwarden/mcp-server`
-- **SHA**: `8ff3b8336fc9227c166e45d231daca3cc52bba90`
+- **SHA**: `51aba16ab7116fabcc91c0192a4d59415e7d4633`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -59,20 +59,20 @@ graph TD;
 
 - **Overall Grade**: `F` (38.56/100)
 - **Technical Debt Score**: 61.44
-- **Estimated Remediation Effort**: 181.04h
+- **Estimated Remediation Effort**: 182.52h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 39.36 | 0.20 | avg_cc=5.66, max_cc=148, duplication=90.89%, dead_code=0 |
+| Code Quality | `F` | 39.36 | 0.20 | avg_cc=5.66, max_cc=148, duplication=90.82%, dead_code=0 |
 | Dependency Health | `A` | 97.58 | 0.15 | dependencies=724, outdated=0, vulnerable=35, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=4.99, max_cognitive=148, fitness_violations=3, oversized_files=6 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=7, operational_antipatterns=12, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=114, secrets=0, pipeline_security_findings=4 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=114, secrets=0, pipeline_security_findings=5 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.89) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (90.82) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (148.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (148.0) exceeds policy threshold (20.0).
 
@@ -165,7 +165,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028["8238b9af-ad48-4be2-9bb7-3b05ec3fb028"]:::atlasCategory
+        mod_74689d0a_a87b_4865_b577_d93897448962["74689d0a-a87b-4865-b577-d93897448962"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -181,22 +181,21 @@ flowchart LR
         job_test_yml_testing["test.yml#testing"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
-        env_ghcr_publish["ghcr-publish"]:::atlasTarget
         env_mcp_server_publish["mcp-server-publish"]:::atlasTarget
         env_mcp_server_release["mcp-server-release"]:::atlasTarget
     end
-    job_build_yml_publish -->|DEPLOYS_TO| env_ghcr_publish
+    job_build_yml_publish -->|DEPLOYS_TO| env_mcp_server_publish
     job_publish_yml_trigger -->|DEPLOYS_TO| env_mcp_server_publish
     job_release_yml_trigger -->|DEPLOYS_TO| env_mcp_server_release
-    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|BUILT_BY| job_build_yml_build
-    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|BUILT_BY| job_respond_yml_respond
-    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|BUILT_BY| job_review_code_yml_review
-    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|BUILT_BY| job_test_yml_testing
-    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|DEPLOYED_BY| job_build_yml_publish
-    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|DEPLOYED_BY| job_publish_npm_yml_publish
-    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|DEPLOYED_BY| job_publish_yml_trigger
-    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|DEPLOYED_BY| job_release_yml_trigger
-    mod_8238b9af_ad48_4be2_9bb7_3b05ec3fb028 -->|PACKAGED_BY| art_Dockerfile
+    mod_74689d0a_a87b_4865_b577_d93897448962 -->|BUILT_BY| job_build_yml_build
+    mod_74689d0a_a87b_4865_b577_d93897448962 -->|BUILT_BY| job_respond_yml_respond
+    mod_74689d0a_a87b_4865_b577_d93897448962 -->|BUILT_BY| job_review_code_yml_review
+    mod_74689d0a_a87b_4865_b577_d93897448962 -->|BUILT_BY| job_test_yml_testing
+    mod_74689d0a_a87b_4865_b577_d93897448962 -->|DEPLOYED_BY| job_build_yml_publish
+    mod_74689d0a_a87b_4865_b577_d93897448962 -->|DEPLOYED_BY| job_publish_npm_yml_publish
+    mod_74689d0a_a87b_4865_b577_d93897448962 -->|DEPLOYED_BY| job_publish_yml_trigger
+    mod_74689d0a_a87b_4865_b577_d93897448962 -->|DEPLOYED_BY| job_release_yml_trigger
+    mod_74689d0a_a87b_4865_b577_d93897448962 -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_build_yml_build
     art_Dockerfile -->|BUILT_BY| job_build_yml_publish
     art_Dockerfile -->|DEPLOYED_BY| job_publish_npm_yml_publish
@@ -204,18 +203,18 @@ flowchart LR
     art_Dockerfile -->|DEPLOYED_BY| job_release_yml_trigger
 ```
 
-- `build.yml#publish` (ci_job) --[DEPLOYS_TO]--> `ghcr-publish` (environment)
+- `build.yml#publish` (ci_job) --[DEPLOYS_TO]--> `mcp-server-publish` (environment)
 - `publish.yml#trigger` (ci_job) --[DEPLOYS_TO]--> `mcp-server-publish` (environment)
 - `release.yml#trigger` (ci_job) --[DEPLOYS_TO]--> `mcp-server-release` (environment)
-- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
-- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[BUILT_BY]--> `respond.yml#respond` (ci_job)
-- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[BUILT_BY]--> `review-code.yml#review` (ci_job)
-- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[BUILT_BY]--> `test.yml#testing` (ci_job)
-- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[DEPLOYED_BY]--> `build.yml#publish` (ci_job)
-- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[DEPLOYED_BY]--> `publish-npm.yml#publish` (ci_job)
-- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[DEPLOYED_BY]--> `publish.yml#trigger` (ci_job)
-- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[DEPLOYED_BY]--> `release.yml#trigger` (ci_job)
-- `8238b9af-ad48-4be2-9bb7-3b05ec3fb028` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `74689d0a-a87b-4865-b577-d93897448962` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
+- `74689d0a-a87b-4865-b577-d93897448962` (code_module) --[BUILT_BY]--> `respond.yml#respond` (ci_job)
+- `74689d0a-a87b-4865-b577-d93897448962` (code_module) --[BUILT_BY]--> `review-code.yml#review` (ci_job)
+- `74689d0a-a87b-4865-b577-d93897448962` (code_module) --[BUILT_BY]--> `test.yml#testing` (ci_job)
+- `74689d0a-a87b-4865-b577-d93897448962` (code_module) --[DEPLOYED_BY]--> `build.yml#publish` (ci_job)
+- `74689d0a-a87b-4865-b577-d93897448962` (code_module) --[DEPLOYED_BY]--> `publish-npm.yml#publish` (ci_job)
+- `74689d0a-a87b-4865-b577-d93897448962` (code_module) --[DEPLOYED_BY]--> `publish.yml#trigger` (ci_job)
+- `74689d0a-a87b-4865-b577-d93897448962` (code_module) --[DEPLOYED_BY]--> `release.yml#trigger` (ci_job)
+- `74689d0a-a87b-4865-b577-d93897448962` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `build.yml#build` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `build.yml#publish` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `publish-npm.yml#publish` (ci_job)

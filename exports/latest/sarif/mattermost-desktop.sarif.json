@@ -64,25 +64,6 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-008",
-              "name": "UNPINNED_ACTION",
-              "shortDescription": {
-                "text": "Third-party GitHub Action is not pinned to a 40-character commit SHA."
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-              }
-            },
-            {
               "id": "ATRUSS-PIPE-009",
               "name": "TEMPLATE_INJECTION",
               "shortDescription": {
@@ -389,6 +370,38 @@
               }
             },
             {
+              "id": "GHSA-2xp8-p559-r942",
+              "name": "VULNERABILITY_GHSA-2xp8-p559-r942",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-2xp8-p559-r942 affecting css-what."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-343g-5v7x-x325",
+              "name": "VULNERABILITY_GHSA-343g-5v7x-x325",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-343g-5v7x-x325 affecting tar."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-37qj-frw5-hhjh",
               "name": "VULNERABILITY_GHSA-37qj-frw5-hhjh",
               "shortDescription": {
@@ -629,22 +642,6 @@
               }
             },
             {
-              "id": "GHSA-4p3w-j4w9-5jqw",
-              "name": "VULNERABILITY_GHSA-4p3w-j4w9-5jqw",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-4p3w-j4w9-5jqw affecting moment."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-4pf9-5fpx-xmr6",
               "name": "VULNERABILITY_GHSA-4pf9-5fpx-xmr6",
               "shortDescription": {
@@ -725,6 +722,22 @@
               }
             },
             {
+              "id": "GHSA-4x64-245j-54h4",
+              "name": "VULNERABILITY_GHSA-4x64-245j-54h4",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-4x64-245j-54h4 affecting css-what."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-52cp-r559-cp3m",
               "name": "VULNERABILITY_GHSA-52cp-r559-cp3m",
               "shortDescription": {
@@ -777,6 +790,22 @@
               "name": "VULNERABILITY_GHSA-5p4m-2wfm-xmqj",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-5p4m-2wfm-xmqj affecting js-yaml."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-5qxq-cgm8-6j7r",
+              "name": "VULNERABILITY_GHSA-5qxq-cgm8-6j7r",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-5qxq-cgm8-6j7r affecting tar."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -1209,6 +1238,22 @@
               "name": "VULNERABILITY_GHSA-9hmx-4f52-v64x",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-9hmx-4f52-v64x affecting tar."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-9j36-46c5-8qff",
+              "name": "VULNERABILITY_GHSA-9j36-46c5-8qff",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-9j36-46c5-8qff affecting css-what."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -2595,22 +2640,6 @@
                   "vulnerability"
                 ]
               }
-            },
-            {
-              "id": "MAL-2025-26534",
-              "name": "VULNERABILITY_MAL-2025-26534",
-              "shortDescription": {
-                "text": "Known vulnerability MAL-2025-26534 affecting mmjstool."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
             }
           ]
         }
@@ -3589,33 +3618,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'consolidate-triage' step 2 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-triage/consolidate@main'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/e2e-functional.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 722,
-                  "endLine": 722
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "mattermost/desktop",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -3775,33 +3777,6 @@
             "category": "pipeline",
             "repository": "mattermost/desktop",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-008",
-          "level": "error",
-          "message": {
-            "text": "Job 'rerun' step 2 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-rerun@main'. Pin to a 40-character commit SHA."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/e2e-tests-rerun.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 92,
-                  "endLine": 92
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "mattermost/desktop",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
           }
         },
         {
@@ -5785,7 +5760,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (86.39) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (86.46) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -5981,8 +5956,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 148,
-                  "endLine": 148
+                  "startLine": 149,
+                  "endLine": 149
                 }
               }
             }
@@ -6007,8 +5982,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 1273,
-                  "endLine": 1273
+                  "startLine": 1274,
+                  "endLine": 1274
                 }
               }
             }
@@ -6033,8 +6008,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2034,
-                  "endLine": 2034
+                  "startLine": 2035,
+                  "endLine": 2035
                 }
               }
             }
@@ -6059,8 +6034,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2034,
-                  "endLine": 2034
+                  "startLine": 2035,
+                  "endLine": 2035
                 }
               }
             }
@@ -6085,8 +6060,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2034,
-                  "endLine": 2034
+                  "startLine": 2035,
+                  "endLine": 2035
                 }
               }
             }
@@ -6111,8 +6086,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2034,
-                  "endLine": 2034
+                  "startLine": 2035,
+                  "endLine": 2035
                 }
               }
             }
@@ -6137,8 +6112,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2034,
-                  "endLine": 2034
+                  "startLine": 2035,
+                  "endLine": 2035
                 }
               }
             }
@@ -6163,8 +6138,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2034,
-                  "endLine": 2034
+                  "startLine": 2035,
+                  "endLine": 2035
                 }
               }
             }
@@ -6189,8 +6164,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2034,
-                  "endLine": 2034
+                  "startLine": 2035,
+                  "endLine": 2035
                 }
               }
             }
@@ -6215,8 +6190,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2045,
-                  "endLine": 2045
+                  "startLine": 2046,
+                  "endLine": 2046
                 }
               }
             }
@@ -6241,8 +6216,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2045,
-                  "endLine": 2045
+                  "startLine": 2046,
+                  "endLine": 2046
                 }
               }
             }
@@ -6267,8 +6242,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2045,
-                  "endLine": 2045
+                  "startLine": 2046,
+                  "endLine": 2046
                 }
               }
             }
@@ -6293,8 +6268,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2562,
-                  "endLine": 2562
+                  "startLine": 2563,
+                  "endLine": 2563
                 }
               }
             }
@@ -6319,8 +6294,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2562,
-                  "endLine": 2562
+                  "startLine": 2563,
+                  "endLine": 2563
                 }
               }
             }
@@ -6345,8 +6320,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2562,
-                  "endLine": 2562
+                  "startLine": 2563,
+                  "endLine": 2563
                 }
               }
             }
@@ -6371,8 +6346,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2562,
-                  "endLine": 2562
+                  "startLine": 2563,
+                  "endLine": 2563
                 }
               }
             }
@@ -6397,8 +6372,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2562,
-                  "endLine": 2562
+                  "startLine": 2563,
+                  "endLine": 2563
                 }
               }
             }
@@ -6423,8 +6398,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2562,
-                  "endLine": 2562
+                  "startLine": 2563,
+                  "endLine": 2563
                 }
               }
             }
@@ -6449,8 +6424,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2562,
-                  "endLine": 2562
+                  "startLine": 2563,
+                  "endLine": 2563
                 }
               }
             }
@@ -6475,8 +6450,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2588,
-                  "endLine": 2588
+                  "startLine": 2589,
+                  "endLine": 2589
                 }
               }
             }
@@ -6501,8 +6476,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2588,
-                  "endLine": 2588
+                  "startLine": 2589,
+                  "endLine": 2589
                 }
               }
             }
@@ -6527,8 +6502,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2588,
-                  "endLine": 2588
+                  "startLine": 2589,
+                  "endLine": 2589
                 }
               }
             }
@@ -6553,8 +6528,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2684,
-                  "endLine": 2684
+                  "startLine": 2685,
+                  "endLine": 2685
                 }
               }
             }
@@ -6579,8 +6554,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2684,
-                  "endLine": 2684
+                  "startLine": 2685,
+                  "endLine": 2685
                 }
               }
             }
@@ -6605,8 +6580,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2684,
-                  "endLine": 2684
+                  "startLine": 2685,
+                  "endLine": 2685
                 }
               }
             }
@@ -6631,8 +6606,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2684,
-                  "endLine": 2684
+                  "startLine": 2685,
+                  "endLine": 2685
                 }
               }
             }
@@ -6657,8 +6632,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2684,
-                  "endLine": 2684
+                  "startLine": 2685,
+                  "endLine": 2685
                 }
               }
             }
@@ -6683,8 +6658,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2684,
-                  "endLine": 2684
+                  "startLine": 2685,
+                  "endLine": 2685
                 }
               }
             }
@@ -6709,8 +6684,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2684,
-                  "endLine": 2684
+                  "startLine": 2685,
+                  "endLine": 2685
                 }
               }
             }
@@ -6735,8 +6710,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2714,
-                  "endLine": 2714
+                  "startLine": 2715,
+                  "endLine": 2715
                 }
               }
             }
@@ -6761,8 +6736,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 2714,
-                  "endLine": 2714
+                  "startLine": 2715,
+                  "endLine": 2715
                 }
               }
             }
@@ -6787,8 +6762,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3002,
-                  "endLine": 3002
+                  "startLine": 3050,
+                  "endLine": 3050
                 }
               }
             }
@@ -6813,8 +6788,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3002,
-                  "endLine": 3002
+                  "startLine": 3050,
+                  "endLine": 3050
                 }
               }
             }
@@ -6839,8 +6814,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3002,
-                  "endLine": 3002
+                  "startLine": 3050,
+                  "endLine": 3050
                 }
               }
             }
@@ -6865,8 +6840,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3002,
-                  "endLine": 3002
+                  "startLine": 3050,
+                  "endLine": 3050
                 }
               }
             }
@@ -6891,8 +6866,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3002,
-                  "endLine": 3002
+                  "startLine": 3050,
+                  "endLine": 3050
                 }
               }
             }
@@ -6917,8 +6892,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3002,
-                  "endLine": 3002
+                  "startLine": 3050,
+                  "endLine": 3050
                 }
               }
             }
@@ -6943,8 +6918,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3002,
-                  "endLine": 3002
+                  "startLine": 3050,
+                  "endLine": 3050
                 }
               }
             }
@@ -6969,8 +6944,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3013,
-                  "endLine": 3013
+                  "startLine": 3061,
+                  "endLine": 3061
                 }
               }
             }
@@ -6995,8 +6970,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3013,
-                  "endLine": 3013
+                  "startLine": 3061,
+                  "endLine": 3061
                 }
               }
             }
@@ -7021,8 +6996,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3013,
-                  "endLine": 3013
+                  "startLine": 3061,
+                  "endLine": 3061
                 }
               }
             }
@@ -7047,8 +7022,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3054,
-                  "endLine": 3054
+                  "startLine": 3102,
+                  "endLine": 3102
                 }
               }
             }
@@ -7073,8 +7048,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3221,
-                  "endLine": 3221
+                  "startLine": 3269,
+                  "endLine": 3269
                 }
               }
             }
@@ -7099,8 +7074,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3221,
-                  "endLine": 3221
+                  "startLine": 3269,
+                  "endLine": 3269
                 }
               }
             }
@@ -7125,8 +7100,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3221,
-                  "endLine": 3221
+                  "startLine": 3269,
+                  "endLine": 3269
                 }
               }
             }
@@ -7151,8 +7126,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3221,
-                  "endLine": 3221
+                  "startLine": 3269,
+                  "endLine": 3269
                 }
               }
             }
@@ -7177,8 +7152,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4514,
-                  "endLine": 4514
+                  "startLine": 4562,
+                  "endLine": 4562
                 }
               }
             }
@@ -7203,8 +7178,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4514,
-                  "endLine": 4514
+                  "startLine": 4562,
+                  "endLine": 4562
                 }
               }
             }
@@ -7229,8 +7204,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4514,
-                  "endLine": 4514
+                  "startLine": 4562,
+                  "endLine": 4562
                 }
               }
             }
@@ -7255,8 +7230,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4514,
-                  "endLine": 4514
+                  "startLine": 4562,
+                  "endLine": 4562
                 }
               }
             }
@@ -7281,8 +7256,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4514,
-                  "endLine": 4514
+                  "startLine": 4562,
+                  "endLine": 4562
                 }
               }
             }
@@ -7307,8 +7282,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4527,
-                  "endLine": 4527
+                  "startLine": 4575,
+                  "endLine": 4575
                 }
               }
             }
@@ -7333,8 +7308,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4527,
-                  "endLine": 4527
+                  "startLine": 4575,
+                  "endLine": 4575
                 }
               }
             }
@@ -7359,8 +7334,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4527,
-                  "endLine": 4527
+                  "startLine": 4575,
+                  "endLine": 4575
                 }
               }
             }
@@ -7385,8 +7360,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4578,
-                  "endLine": 4578
+                  "startLine": 4626,
+                  "endLine": 4626
                 }
               }
             }
@@ -7411,8 +7386,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4578,
-                  "endLine": 4578
+                  "startLine": 4626,
+                  "endLine": 4626
                 }
               }
             }
@@ -7437,8 +7412,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7463,8 +7438,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7489,8 +7464,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7515,8 +7490,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7541,8 +7516,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7567,8 +7542,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7593,8 +7568,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7619,8 +7594,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7645,8 +7620,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7671,8 +7646,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7697,8 +7672,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7723,8 +7698,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7749,8 +7724,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7775,8 +7750,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7801,8 +7776,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7827,8 +7802,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7853,8 +7828,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7879,8 +7854,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7905,8 +7880,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7931,8 +7906,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7957,8 +7932,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -7983,8 +7958,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -8009,8 +7984,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4769,
-                  "endLine": 4769
+                  "startLine": 4817,
+                  "endLine": 4817
                 }
               }
             }
@@ -8035,8 +8010,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4828,
-                  "endLine": 4828
+                  "startLine": 4876,
+                  "endLine": 4876
                 }
               }
             }
@@ -8061,8 +8036,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4990,
-                  "endLine": 4990
+                  "startLine": 5038,
+                  "endLine": 5038
                 }
               }
             }
@@ -8087,8 +8062,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5041,
-                  "endLine": 5041
+                  "startLine": 5089,
+                  "endLine": 5089
                 }
               }
             }
@@ -8113,8 +8088,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5105,
-                  "endLine": 5105
+                  "startLine": 5153,
+                  "endLine": 5153
                 }
               }
             }
@@ -8139,8 +8114,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5122,
-                  "endLine": 5122
+                  "startLine": 5170,
+                  "endLine": 5170
                 }
               }
             }
@@ -8165,8 +8140,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5139,
-                  "endLine": 5139
+                  "startLine": 5187,
+                  "endLine": 5187
                 }
               }
             }
@@ -8191,8 +8166,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5156,
-                  "endLine": 5156
+                  "startLine": 5204,
+                  "endLine": 5204
                 }
               }
             }
@@ -8217,8 +8192,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5193,
-                  "endLine": 5193
+                  "startLine": 5241,
+                  "endLine": 5241
                 }
               }
             }
@@ -8243,8 +8218,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5691,
-                  "endLine": 5691
+                  "startLine": 5739,
+                  "endLine": 5739
                 }
               }
             }
@@ -8269,8 +8244,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5691,
-                  "endLine": 5691
+                  "startLine": 5739,
+                  "endLine": 5739
                 }
               }
             }
@@ -8295,8 +8270,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5691,
-                  "endLine": 5691
+                  "startLine": 5739,
+                  "endLine": 5739
                 }
               }
             }
@@ -8321,8 +8296,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5691,
-                  "endLine": 5691
+                  "startLine": 5739,
+                  "endLine": 5739
                 }
               }
             }
@@ -8347,8 +8322,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5691,
-                  "endLine": 5691
+                  "startLine": 5739,
+                  "endLine": 5739
                 }
               }
             }
@@ -8373,8 +8348,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5726,
-                  "endLine": 5726
+                  "startLine": 5774,
+                  "endLine": 5774
                 }
               }
             }
@@ -8399,8 +8374,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5726,
-                  "endLine": 5726
+                  "startLine": 5774,
+                  "endLine": 5774
                 }
               }
             }
@@ -8425,8 +8400,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5726,
-                  "endLine": 5726
+                  "startLine": 5774,
+                  "endLine": 5774
                 }
               }
             }
@@ -8451,8 +8426,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5826,
-                  "endLine": 5826
+                  "startLine": 5874,
+                  "endLine": 5874
                 }
               }
             }
@@ -8477,8 +8452,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5826,
-                  "endLine": 5826
+                  "startLine": 5874,
+                  "endLine": 5874
                 }
               }
             }
@@ -8503,8 +8478,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6017,
-                  "endLine": 6017
+                  "startLine": 6065,
+                  "endLine": 6065
                 }
               }
             }
@@ -8529,8 +8504,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6017,
-                  "endLine": 6017
+                  "startLine": 6065,
+                  "endLine": 6065
                 }
               }
             }
@@ -8555,8 +8530,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6017,
-                  "endLine": 6017
+                  "startLine": 6065,
+                  "endLine": 6065
                 }
               }
             }
@@ -8581,8 +8556,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6017,
-                  "endLine": 6017
+                  "startLine": 6065,
+                  "endLine": 6065
                 }
               }
             }
@@ -8607,8 +8582,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6017,
-                  "endLine": 6017
+                  "startLine": 6065,
+                  "endLine": 6065
                 }
               }
             }
@@ -8633,8 +8608,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6017,
-                  "endLine": 6017
+                  "startLine": 6065,
+                  "endLine": 6065
                 }
               }
             }
@@ -8659,8 +8634,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6017,
-                  "endLine": 6017
+                  "startLine": 6065,
+                  "endLine": 6065
                 }
               }
             }
@@ -8685,8 +8660,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6028,
-                  "endLine": 6028
+                  "startLine": 6076,
+                  "endLine": 6076
                 }
               }
             }
@@ -8711,8 +8686,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6028,
-                  "endLine": 6028
+                  "startLine": 6076,
+                  "endLine": 6076
                 }
               }
             }
@@ -8737,8 +8712,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6028,
-                  "endLine": 6028
+                  "startLine": 6076,
+                  "endLine": 6076
                 }
               }
             }
@@ -8763,8 +8738,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6086,
-                  "endLine": 6086
+                  "startLine": 6134,
+                  "endLine": 6134
                 }
               }
             }
@@ -8789,8 +8764,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6086,
-                  "endLine": 6086
+                  "startLine": 6134,
+                  "endLine": 6134
                 }
               }
             }
@@ -8815,8 +8790,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6086,
-                  "endLine": 6086
+                  "startLine": 6134,
+                  "endLine": 6134
                 }
               }
             }
@@ -8841,8 +8816,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6086,
-                  "endLine": 6086
+                  "startLine": 6134,
+                  "endLine": 6134
                 }
               }
             }
@@ -8867,8 +8842,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6086,
-                  "endLine": 6086
+                  "startLine": 6134,
+                  "endLine": 6134
                 }
               }
             }
@@ -8893,8 +8868,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6099,
-                  "endLine": 6099
+                  "startLine": 6147,
+                  "endLine": 6147
                 }
               }
             }
@@ -8919,8 +8894,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6099,
-                  "endLine": 6099
+                  "startLine": 6147,
+                  "endLine": 6147
                 }
               }
             }
@@ -8945,8 +8920,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -8971,8 +8946,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -8997,8 +8972,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9023,8 +8998,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9049,8 +9024,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9075,8 +9050,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9101,8 +9076,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9127,8 +9102,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9153,8 +9128,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9179,8 +9154,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9205,8 +9180,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9231,8 +9206,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9257,8 +9232,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9283,8 +9258,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9309,8 +9284,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6904,
-                  "endLine": 6904
+                  "startLine": 6952,
+                  "endLine": 6952
                 }
               }
             }
@@ -9335,8 +9310,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6997,
-                  "endLine": 6997
+                  "startLine": 7045,
+                  "endLine": 7045
                 }
               }
             }
@@ -9361,8 +9336,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7030,
-                  "endLine": 7030
+                  "startLine": 7078,
+                  "endLine": 7078
                 }
               }
             }
@@ -9387,8 +9362,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7129,
-                  "endLine": 7129
+                  "startLine": 7177,
+                  "endLine": 7177
                 }
               }
             }
@@ -9413,8 +9388,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7289,
-                  "endLine": 7289
+                  "startLine": 7337,
+                  "endLine": 7337
                 }
               }
             }
@@ -9439,8 +9414,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7289,
-                  "endLine": 7289
+                  "startLine": 7337,
+                  "endLine": 7337
                 }
               }
             }
@@ -9465,8 +9440,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7289,
-                  "endLine": 7289
+                  "startLine": 7337,
+                  "endLine": 7337
                 }
               }
             }
@@ -9491,8 +9466,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7289,
-                  "endLine": 7289
+                  "startLine": 7337,
+                  "endLine": 7337
                 }
               }
             }
@@ -9517,8 +9492,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7289,
-                  "endLine": 7289
+                  "startLine": 7337,
+                  "endLine": 7337
                 }
               }
             }
@@ -9543,8 +9518,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8095,
-                  "endLine": 8095
+                  "startLine": 8137,
+                  "endLine": 8137
                 }
               }
             }
@@ -9569,8 +9544,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8095,
-                  "endLine": 8095
+                  "startLine": 8137,
+                  "endLine": 8137
                 }
               }
             }
@@ -9595,8 +9570,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8095,
-                  "endLine": 8095
+                  "startLine": 8137,
+                  "endLine": 8137
                 }
               }
             }
@@ -9621,8 +9596,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8095,
-                  "endLine": 8095
+                  "startLine": 8137,
+                  "endLine": 8137
                 }
               }
             }
@@ -9647,8 +9622,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8095,
-                  "endLine": 8095
+                  "startLine": 8137,
+                  "endLine": 8137
                 }
               }
             }
@@ -9673,8 +9648,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8095,
-                  "endLine": 8095
+                  "startLine": 8137,
+                  "endLine": 8137
                 }
               }
             }
@@ -9699,8 +9674,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8095,
-                  "endLine": 8095
+                  "startLine": 8137,
+                  "endLine": 8137
                 }
               }
             }
@@ -9725,8 +9700,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8117,
-                  "endLine": 8117
+                  "startLine": 8159,
+                  "endLine": 8159
                 }
               }
             }
@@ -9751,8 +9726,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8117,
-                  "endLine": 8117
+                  "startLine": 8159,
+                  "endLine": 8159
                 }
               }
             }
@@ -9777,8 +9752,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8199,
-                  "endLine": 8199
+                  "startLine": 8241,
+                  "endLine": 8241
                 }
               }
             }
@@ -9803,8 +9778,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8335,
-                  "endLine": 8335
+                  "startLine": 8377,
+                  "endLine": 8377
                 }
               }
             }
@@ -9829,8 +9804,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8335,
-                  "endLine": 8335
+                  "startLine": 8377,
+                  "endLine": 8377
                 }
               }
             }
@@ -9855,8 +9830,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8363,
-                  "endLine": 8363
+                  "startLine": 8405,
+                  "endLine": 8405
                 }
               }
             }
@@ -9881,8 +9856,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8363,
-                  "endLine": 8363
+                  "startLine": 8405,
+                  "endLine": 8405
                 }
               }
             }
@@ -9907,8 +9882,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8363,
-                  "endLine": 8363
+                  "startLine": 8405,
+                  "endLine": 8405
                 }
               }
             }
@@ -9933,8 +9908,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8363,
-                  "endLine": 8363
+                  "startLine": 8405,
+                  "endLine": 8405
                 }
               }
             }
@@ -9959,8 +9934,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8363,
-                  "endLine": 8363
+                  "startLine": 8405,
+                  "endLine": 8405
                 }
               }
             }
@@ -9985,8 +9960,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8933,
-                  "endLine": 8933
+                  "startLine": 8975,
+                  "endLine": 8975
                 }
               }
             }
@@ -10011,8 +9986,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9070,
-                  "endLine": 9070
+                  "startLine": 9112,
+                  "endLine": 9112
                 }
               }
             }
@@ -10037,8 +10012,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9070,
-                  "endLine": 9070
+                  "startLine": 9112,
+                  "endLine": 9112
                 }
               }
             }
@@ -10063,8 +10038,86 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9070,
-                  "endLine": 9070
+                  "startLine": 9112,
+                  "endLine": 9112
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/desktop"
+          }
+        },
+        {
+          "ruleId": "GHSA-2xp8-p559-r942",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2xp8-p559-r942] css-what 6.1.0: Vulnerable package css-what"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9177,
+                  "endLine": 9177
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/desktop"
+          }
+        },
+        {
+          "ruleId": "GHSA-4x64-245j-54h4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4x64-245j-54h4] css-what 6.1.0: Vulnerable package css-what"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9177,
+                  "endLine": 9177
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/desktop"
+          }
+        },
+        {
+          "ruleId": "GHSA-9j36-46c5-8qff",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-9j36-46c5-8qff] css-what 6.1.0: Vulnerable package css-what"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9177,
+                  "endLine": 9177
                 }
               }
             }
@@ -10089,8 +10142,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9441,
-                  "endLine": 9441
+                  "startLine": 9474,
+                  "endLine": 9474
                 }
               }
             }
@@ -10115,8 +10168,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9441,
-                  "endLine": 9441
+                  "startLine": 9474,
+                  "endLine": 9474
                 }
               }
             }
@@ -10141,8 +10194,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9441,
-                  "endLine": 9441
+                  "startLine": 9474,
+                  "endLine": 9474
                 }
               }
             }
@@ -10167,8 +10220,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9441,
-                  "endLine": 9441
+                  "startLine": 9474,
+                  "endLine": 9474
                 }
               }
             }
@@ -10193,8 +10246,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9441,
-                  "endLine": 9441
+                  "startLine": 9474,
+                  "endLine": 9474
                 }
               }
             }
@@ -10219,8 +10272,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9441,
-                  "endLine": 9441
+                  "startLine": 9474,
+                  "endLine": 9474
                 }
               }
             }
@@ -10245,8 +10298,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9441,
-                  "endLine": 9441
+                  "startLine": 9474,
+                  "endLine": 9474
                 }
               }
             }
@@ -10271,8 +10324,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9452,
-                  "endLine": 9452
+                  "startLine": 9485,
+                  "endLine": 9485
                 }
               }
             }
@@ -10297,8 +10350,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9452,
-                  "endLine": 9452
+                  "startLine": 9485,
+                  "endLine": 9485
                 }
               }
             }
@@ -10323,8 +10376,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9452,
-                  "endLine": 9452
+                  "startLine": 9485,
+                  "endLine": 9485
                 }
               }
             }
@@ -10349,8 +10402,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10820,
-                  "endLine": 10820
+                  "startLine": 10853,
+                  "endLine": 10853
                 }
               }
             }
@@ -10375,8 +10428,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10820,
-                  "endLine": 10820
+                  "startLine": 10853,
+                  "endLine": 10853
                 }
               }
             }
@@ -10401,8 +10454,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10820,
-                  "endLine": 10820
+                  "startLine": 10853,
+                  "endLine": 10853
                 }
               }
             }
@@ -10427,8 +10480,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10820,
-                  "endLine": 10820
+                  "startLine": 10853,
+                  "endLine": 10853
                 }
               }
             }
@@ -10453,8 +10506,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10820,
-                  "endLine": 10820
+                  "startLine": 10853,
+                  "endLine": 10853
                 }
               }
             }
@@ -10479,8 +10532,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10820,
-                  "endLine": 10820
+                  "startLine": 10853,
+                  "endLine": 10853
                 }
               }
             }
@@ -10505,8 +10558,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10820,
-                  "endLine": 10820
+                  "startLine": 10853,
+                  "endLine": 10853
                 }
               }
             }
@@ -10531,8 +10584,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10852,
-                  "endLine": 10852
+                  "startLine": 10885,
+                  "endLine": 10885
                 }
               }
             }
@@ -10557,8 +10610,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10852,
-                  "endLine": 10852
+                  "startLine": 10885,
+                  "endLine": 10885
                 }
               }
             }
@@ -10583,8 +10636,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10852,
-                  "endLine": 10852
+                  "startLine": 10885,
+                  "endLine": 10885
                 }
               }
             }
@@ -10609,8 +10662,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10903,
-                  "endLine": 10903
+                  "startLine": 10936,
+                  "endLine": 10936
                 }
               }
             }
@@ -10635,8 +10688,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10903,
-                  "endLine": 10903
+                  "startLine": 10936,
+                  "endLine": 10936
                 }
               }
             }
@@ -10661,8 +10714,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10903,
-                  "endLine": 10903
+                  "startLine": 10936,
+                  "endLine": 10936
                 }
               }
             }
@@ -10687,8 +10740,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10903,
-                  "endLine": 10903
+                  "startLine": 10936,
+                  "endLine": 10936
                 }
               }
             }
@@ -10713,8 +10766,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10903,
-                  "endLine": 10903
+                  "startLine": 10936,
+                  "endLine": 10936
                 }
               }
             }
@@ -10739,8 +10792,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10903,
-                  "endLine": 10903
+                  "startLine": 10936,
+                  "endLine": 10936
                 }
               }
             }
@@ -10765,8 +10818,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10903,
-                  "endLine": 10903
+                  "startLine": 10936,
+                  "endLine": 10936
                 }
               }
             }
@@ -10791,8 +10844,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10920,
-                  "endLine": 10920
+                  "startLine": 10953,
+                  "endLine": 10953
                 }
               }
             }
@@ -10817,8 +10870,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10920,
-                  "endLine": 10920
+                  "startLine": 10953,
+                  "endLine": 10953
                 }
               }
             }
@@ -10843,8 +10896,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10920,
-                  "endLine": 10920
+                  "startLine": 10953,
+                  "endLine": 10953
                 }
               }
             }
@@ -10869,8 +10922,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10985,
-                  "endLine": 10985
+                  "startLine": 11018,
+                  "endLine": 11018
                 }
               }
             }
@@ -10895,8 +10948,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10985,
-                  "endLine": 10985
+                  "startLine": 11018,
+                  "endLine": 11018
                 }
               }
             }
@@ -10921,8 +10974,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10985,
-                  "endLine": 10985
+                  "startLine": 11018,
+                  "endLine": 11018
                 }
               }
             }
@@ -10947,8 +11000,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10985,
-                  "endLine": 10985
+                  "startLine": 11018,
+                  "endLine": 11018
                 }
               }
             }
@@ -10973,8 +11026,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10985,
-                  "endLine": 10985
+                  "startLine": 11018,
+                  "endLine": 11018
                 }
               }
             }
@@ -10999,8 +11052,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10985,
-                  "endLine": 10985
+                  "startLine": 11018,
+                  "endLine": 11018
                 }
               }
             }
@@ -11025,8 +11078,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10985,
-                  "endLine": 10985
+                  "startLine": 11018,
+                  "endLine": 11018
                 }
               }
             }
@@ -11051,8 +11104,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11008,
-                  "endLine": 11008
+                  "startLine": 11041,
+                  "endLine": 11041
                 }
               }
             }
@@ -11077,8 +11130,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11008,
-                  "endLine": 11008
+                  "startLine": 11041,
+                  "endLine": 11041
                 }
               }
             }
@@ -11103,8 +11156,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11008,
-                  "endLine": 11008
+                  "startLine": 11041,
+                  "endLine": 11041
                 }
               }
             }
@@ -11129,8 +11182,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11089,
-                  "endLine": 11089
+                  "startLine": 11122,
+                  "endLine": 11122
                 }
               }
             }
@@ -11155,8 +11208,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11089,
-                  "endLine": 11089
+                  "startLine": 11122,
+                  "endLine": 11122
                 }
               }
             }
@@ -11181,8 +11234,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11089,
-                  "endLine": 11089
+                  "startLine": 11122,
+                  "endLine": 11122
                 }
               }
             }
@@ -11207,8 +11260,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11089,
-                  "endLine": 11089
+                  "startLine": 11122,
+                  "endLine": 11122
                 }
               }
             }
@@ -11233,8 +11286,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11089,
-                  "endLine": 11089
+                  "startLine": 11122,
+                  "endLine": 11122
                 }
               }
             }
@@ -11259,8 +11312,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11089,
-                  "endLine": 11089
+                  "startLine": 11122,
+                  "endLine": 11122
                 }
               }
             }
@@ -11285,8 +11338,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11089,
-                  "endLine": 11089
+                  "startLine": 11122,
+                  "endLine": 11122
                 }
               }
             }
@@ -11311,8 +11364,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11170,
-                  "endLine": 11170
+                  "startLine": 11203,
+                  "endLine": 11203
                 }
               }
             }
@@ -11337,8 +11390,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11170,
-                  "endLine": 11170
+                  "startLine": 11203,
+                  "endLine": 11203
                 }
               }
             }
@@ -11363,8 +11416,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11170,
-                  "endLine": 11170
+                  "startLine": 11203,
+                  "endLine": 11203
                 }
               }
             }
@@ -11389,8 +11442,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11476,
-                  "endLine": 11476
+                  "startLine": 11494,
+                  "endLine": 11494
                 }
               }
             }
@@ -11415,528 +11468,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11476,
-                  "endLine": 11476
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-3jxr-9vmj-r5cp",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-3jxr-9vmj-r5cp] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11548,
-                  "endLine": 11548
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-6j4f-fj2g-mc7p",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-6j4f-fj2g-mc7p] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11548,
-                  "endLine": 11548
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-f886-m6hf-6m8v",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-f886-m6hf-6m8v] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11548,
-                  "endLine": 11548
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-mh99-v99m-4gvg",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-mh99-v99m-4gvg] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11548,
-                  "endLine": 11548
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-q2hr-2g5m-vwhr",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-q2hr-2g5m-vwhr] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11548,
-                  "endLine": 11548
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-qhr7-859c-m2p7",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-qhr7-859c-m2p7] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11548,
-                  "endLine": 11548
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-rgw5-rvv9-x895",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-rgw5-rvv9-x895] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11548,
-                  "endLine": 11548
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-23c5-xmqv-rm74",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-23c5-xmqv-rm74] minimatch 3.1.2: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11559,
-                  "endLine": 11559
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-3ppc-4f35-3m26",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-3ppc-4f35-3m26] minimatch 3.1.2: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11559,
-                  "endLine": 11559
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-7r86-cg39-jmmj",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-7r86-cg39-jmmj] minimatch 3.1.2: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11559,
-                  "endLine": 11559
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-3jxr-9vmj-r5cp",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-3jxr-9vmj-r5cp] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11590,
-                  "endLine": 11590
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-6j4f-fj2g-mc7p",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-6j4f-fj2g-mc7p] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11590,
-                  "endLine": 11590
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-f886-m6hf-6m8v",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-f886-m6hf-6m8v] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11590,
-                  "endLine": 11590
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-mh99-v99m-4gvg",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-mh99-v99m-4gvg] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11590,
-                  "endLine": 11590
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-q2hr-2g5m-vwhr",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-q2hr-2g5m-vwhr] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11590,
-                  "endLine": 11590
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-qhr7-859c-m2p7",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-qhr7-859c-m2p7] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11590,
-                  "endLine": 11590
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-rgw5-rvv9-x895",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-rgw5-rvv9-x895] brace-expansion 1.1.12: Vulnerable package brace-expansion"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11590,
-                  "endLine": 11590
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-23c5-xmqv-rm74",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-23c5-xmqv-rm74] minimatch 3.1.2: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11601,
-                  "endLine": 11601
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-3ppc-4f35-3m26",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-3ppc-4f35-3m26] minimatch 3.1.2: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11601,
-                  "endLine": 11601
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-7r86-cg39-jmmj",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-7r86-cg39-jmmj] minimatch 3.1.2: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 11601,
-                  "endLine": 11601
+                  "startLine": 11494,
+                  "endLine": 11494
                 }
               }
             }
@@ -11961,8 +11494,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11623,
-                  "endLine": 11623
+                  "startLine": 11570,
+                  "endLine": 11570
                 }
               }
             }
@@ -11987,8 +11520,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11623,
-                  "endLine": 11623
+                  "startLine": 11570,
+                  "endLine": 11570
                 }
               }
             }
@@ -12013,8 +11546,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11623,
-                  "endLine": 11623
+                  "startLine": 11570,
+                  "endLine": 11570
                 }
               }
             }
@@ -12039,8 +11572,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11723,
-                  "endLine": 11723
+                  "startLine": 11670,
+                  "endLine": 11670
                 }
               }
             }
@@ -12065,8 +11598,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11723,
-                  "endLine": 11723
+                  "startLine": 11670,
+                  "endLine": 11670
                 }
               }
             }
@@ -12091,8 +11624,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 11768,
-                  "endLine": 11768
+                  "startLine": 11715,
+                  "endLine": 11715
                 }
               }
             }
@@ -12117,8 +11650,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12058,
-                  "endLine": 12058
+                  "startLine": 12005,
+                  "endLine": 12005
                 }
               }
             }
@@ -12143,8 +11676,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12096,
-                  "endLine": 12096
+                  "startLine": 12043,
+                  "endLine": 12043
                 }
               }
             }
@@ -12169,8 +11702,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12096,
-                  "endLine": 12096
+                  "startLine": 12043,
+                  "endLine": 12043
                 }
               }
             }
@@ -12195,8 +11728,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12096,
-                  "endLine": 12096
+                  "startLine": 12043,
+                  "endLine": 12043
                 }
               }
             }
@@ -12221,8 +11754,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12096,
-                  "endLine": 12096
+                  "startLine": 12043,
+                  "endLine": 12043
                 }
               }
             }
@@ -12247,8 +11780,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12096,
-                  "endLine": 12096
+                  "startLine": 12043,
+                  "endLine": 12043
                 }
               }
             }
@@ -12273,8 +11806,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12096,
-                  "endLine": 12096
+                  "startLine": 12043,
+                  "endLine": 12043
                 }
               }
             }
@@ -12299,8 +11832,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12096,
-                  "endLine": 12096
+                  "startLine": 12043,
+                  "endLine": 12043
                 }
               }
             }
@@ -12325,8 +11858,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12107,
-                  "endLine": 12107
+                  "startLine": 12054,
+                  "endLine": 12054
                 }
               }
             }
@@ -12351,8 +11884,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12107,
-                  "endLine": 12107
+                  "startLine": 12054,
+                  "endLine": 12054
                 }
               }
             }
@@ -12377,8 +11910,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12107,
-                  "endLine": 12107
+                  "startLine": 12054,
+                  "endLine": 12054
                 }
               }
             }
@@ -12403,8 +11936,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12610,
-                  "endLine": 12610
+                  "startLine": 12557,
+                  "endLine": 12557
                 }
               }
             }
@@ -12429,8 +11962,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12610,
-                  "endLine": 12610
+                  "startLine": 12557,
+                  "endLine": 12557
                 }
               }
             }
@@ -12455,8 +11988,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12610,
-                  "endLine": 12610
+                  "startLine": 12557,
+                  "endLine": 12557
                 }
               }
             }
@@ -12481,8 +12014,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12610,
-                  "endLine": 12610
+                  "startLine": 12557,
+                  "endLine": 12557
                 }
               }
             }
@@ -12507,8 +12040,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12610,
-                  "endLine": 12610
+                  "startLine": 12557,
+                  "endLine": 12557
                 }
               }
             }
@@ -12533,8 +12066,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12623,
-                  "endLine": 12623
+                  "startLine": 12570,
+                  "endLine": 12570
                 }
               }
             }
@@ -12559,8 +12092,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12623,
-                  "endLine": 12623
+                  "startLine": 12570,
+                  "endLine": 12570
                 }
               }
             }
@@ -12585,8 +12118,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12644,
-                  "endLine": 12644
+                  "startLine": 12591,
+                  "endLine": 12591
                 }
               }
             }
@@ -12611,8 +12144,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12644,
-                  "endLine": 12644
+                  "startLine": 12591,
+                  "endLine": 12591
                 }
               }
             }
@@ -12637,8 +12170,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12644,
-                  "endLine": 12644
+                  "startLine": 12591,
+                  "endLine": 12591
                 }
               }
             }
@@ -12663,8 +12196,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12833,
-                  "endLine": 12833
+                  "startLine": 12780,
+                  "endLine": 12780
                 }
               }
             }
@@ -12689,8 +12222,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12833,
-                  "endLine": 12833
+                  "startLine": 12780,
+                  "endLine": 12780
                 }
               }
             }
@@ -12715,8 +12248,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12833,
-                  "endLine": 12833
+                  "startLine": 12780,
+                  "endLine": 12780
                 }
               }
             }
@@ -12741,8 +12274,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12833,
-                  "endLine": 12833
+                  "startLine": 12780,
+                  "endLine": 12780
                 }
               }
             }
@@ -12767,8 +12300,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12833,
-                  "endLine": 12833
+                  "startLine": 12780,
+                  "endLine": 12780
                 }
               }
             }
@@ -12793,8 +12326,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12833,
-                  "endLine": 12833
+                  "startLine": 12780,
+                  "endLine": 12780
                 }
               }
             }
@@ -12819,8 +12352,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 14105,
-                  "endLine": 14105
+                  "startLine": 14052,
+                  "endLine": 14052
                 }
               }
             }
@@ -12845,8 +12378,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15085,
-                  "endLine": 15085
+                  "startLine": 15032,
+                  "endLine": 15032
                 }
               }
             }
@@ -12871,8 +12404,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15085,
-                  "endLine": 15085
+                  "startLine": 15032,
+                  "endLine": 15032
                 }
               }
             }
@@ -12897,8 +12430,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15085,
-                  "endLine": 15085
+                  "startLine": 15032,
+                  "endLine": 15032
                 }
               }
             }
@@ -12923,8 +12456,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15085,
-                  "endLine": 15085
+                  "startLine": 15032,
+                  "endLine": 15032
                 }
               }
             }
@@ -12949,8 +12482,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15085,
-                  "endLine": 15085
+                  "startLine": 15032,
+                  "endLine": 15032
                 }
               }
             }
@@ -12975,8 +12508,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15085,
-                  "endLine": 15085
+                  "startLine": 15032,
+                  "endLine": 15032
                 }
               }
             }
@@ -13001,8 +12534,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15102,
-                  "endLine": 15102
+                  "startLine": 15049,
+                  "endLine": 15049
                 }
               }
             }
@@ -13027,8 +12560,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15102,
-                  "endLine": 15102
+                  "startLine": 15049,
+                  "endLine": 15049
                 }
               }
             }
@@ -13053,8 +12586,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15102,
-                  "endLine": 15102
+                  "startLine": 15049,
+                  "endLine": 15049
                 }
               }
             }
@@ -13079,8 +12612,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15102,
-                  "endLine": 15102
+                  "startLine": 15049,
+                  "endLine": 15049
                 }
               }
             }
@@ -13105,8 +12638,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15479,
-                  "endLine": 15479
+                  "startLine": 15426,
+                  "endLine": 15426
                 }
               }
             }
@@ -13131,8 +12664,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15479,
-                  "endLine": 15479
+                  "startLine": 15426,
+                  "endLine": 15426
                 }
               }
             }
@@ -13157,8 +12690,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15858,
-                  "endLine": 15858
+                  "startLine": 15805,
+                  "endLine": 15805
                 }
               }
             }
@@ -13183,8 +12716,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15858,
-                  "endLine": 15858
+                  "startLine": 15805,
+                  "endLine": 15805
                 }
               }
             }
@@ -13209,8 +12742,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15858,
-                  "endLine": 15858
+                  "startLine": 15805,
+                  "endLine": 15805
                 }
               }
             }
@@ -13235,8 +12768,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15858,
-                  "endLine": 15858
+                  "startLine": 15805,
+                  "endLine": 15805
                 }
               }
             }
@@ -13261,60 +12794,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15858,
-                  "endLine": 15858
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "MAL-2025-26534",
-          "level": "warning",
-          "message": {
-            "text": "[MAL-2025-26534] mmjstool 1.0.0: Vulnerable package mmjstool"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 16051,
-                  "endLine": 16051
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "GHSA-4p3w-j4w9-5jqw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-4p3w-j4w9-5jqw] moment 2.30.1: Vulnerable package moment"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 16230,
-                  "endLine": 16230
+                  "startLine": 15805,
+                  "endLine": 15805
                 }
               }
             }
@@ -13339,8 +12820,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16245,
-                  "endLine": 16245
+                  "startLine": 16010,
+                  "endLine": 16010
                 }
               }
             }
@@ -13365,8 +12846,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16245,
-                  "endLine": 16245
+                  "startLine": 16010,
+                  "endLine": 16010
                 }
               }
             }
@@ -13391,8 +12872,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16245,
-                  "endLine": 16245
+                  "startLine": 16010,
+                  "endLine": 16010
                 }
               }
             }
@@ -13417,8 +12898,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16604,
-                  "endLine": 16604
+                  "startLine": 16369,
+                  "endLine": 16369
                 }
               }
             }
@@ -13443,8 +12924,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16604,
-                  "endLine": 16604
+                  "startLine": 16369,
+                  "endLine": 16369
                 }
               }
             }
@@ -13469,8 +12950,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16604,
-                  "endLine": 16604
+                  "startLine": 16369,
+                  "endLine": 16369
                 }
               }
             }
@@ -13495,8 +12976,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16604,
-                  "endLine": 16604
+                  "startLine": 16369,
+                  "endLine": 16369
                 }
               }
             }
@@ -13521,8 +13002,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16604,
-                  "endLine": 16604
+                  "startLine": 16369,
+                  "endLine": 16369
                 }
               }
             }
@@ -13547,8 +13028,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16617,
-                  "endLine": 16617
+                  "startLine": 16382,
+                  "endLine": 16382
                 }
               }
             }
@@ -13573,8 +13054,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16617,
-                  "endLine": 16617
+                  "startLine": 16382,
+                  "endLine": 16382
                 }
               }
             }
@@ -13599,8 +13080,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16617,
-                  "endLine": 16617
+                  "startLine": 16382,
+                  "endLine": 16382
                 }
               }
             }
@@ -13625,8 +13106,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16645,
-                  "endLine": 16645
+                  "startLine": 16410,
+                  "endLine": 16410
                 }
               }
             }
@@ -13651,8 +13132,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16645,
-                  "endLine": 16645
+                  "startLine": 16410,
+                  "endLine": 16410
                 }
               }
             }
@@ -13677,8 +13158,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16774,
-                  "endLine": 16774
+                  "startLine": 16539,
+                  "endLine": 16539
                 }
               }
             }
@@ -13703,8 +13184,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16774,
-                  "endLine": 16774
+                  "startLine": 16539,
+                  "endLine": 16539
                 }
               }
             }
@@ -13729,8 +13210,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16774,
-                  "endLine": 16774
+                  "startLine": 16539,
+                  "endLine": 16539
                 }
               }
             }
@@ -13755,8 +13236,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16774,
-                  "endLine": 16774
+                  "startLine": 16539,
+                  "endLine": 16539
                 }
               }
             }
@@ -13781,8 +13262,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16774,
-                  "endLine": 16774
+                  "startLine": 16539,
+                  "endLine": 16539
                 }
               }
             }
@@ -13807,8 +13288,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16809,
-                  "endLine": 16809
+                  "startLine": 16574,
+                  "endLine": 16574
                 }
               }
             }
@@ -13833,8 +13314,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16809,
-                  "endLine": 16809
+                  "startLine": 16574,
+                  "endLine": 16574
                 }
               }
             }
@@ -13859,8 +13340,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16809,
-                  "endLine": 16809
+                  "startLine": 16574,
+                  "endLine": 16574
                 }
               }
             }
@@ -13885,8 +13366,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16909,
-                  "endLine": 16909
+                  "startLine": 16674,
+                  "endLine": 16674
                 }
               }
             }
@@ -13911,8 +13392,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16909,
-                  "endLine": 16909
+                  "startLine": 16674,
+                  "endLine": 16674
                 }
               }
             }
@@ -13937,8 +13418,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17036,
-                  "endLine": 17036
+                  "startLine": 16801,
+                  "endLine": 16801
                 }
               }
             }
@@ -13963,8 +13444,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17036,
-                  "endLine": 17036
+                  "startLine": 16801,
+                  "endLine": 16801
                 }
               }
             }
@@ -13989,8 +13470,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17036,
-                  "endLine": 17036
+                  "startLine": 16801,
+                  "endLine": 16801
                 }
               }
             }
@@ -14015,8 +13496,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17036,
-                  "endLine": 17036
+                  "startLine": 16801,
+                  "endLine": 16801
                 }
               }
             }
@@ -14041,8 +13522,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17036,
-                  "endLine": 17036
+                  "startLine": 16801,
+                  "endLine": 16801
                 }
               }
             }
@@ -14067,8 +13548,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17036,
-                  "endLine": 17036
+                  "startLine": 16801,
+                  "endLine": 16801
                 }
               }
             }
@@ -14093,8 +13574,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17036,
-                  "endLine": 17036
+                  "startLine": 16801,
+                  "endLine": 16801
                 }
               }
             }
@@ -14119,8 +13600,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17047,
-                  "endLine": 17047
+                  "startLine": 16812,
+                  "endLine": 16812
                 }
               }
             }
@@ -14145,8 +13626,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17047,
-                  "endLine": 17047
+                  "startLine": 16812,
+                  "endLine": 16812
                 }
               }
             }
@@ -14171,8 +13652,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17047,
-                  "endLine": 17047
+                  "startLine": 16812,
+                  "endLine": 16812
                 }
               }
             }
@@ -14197,8 +13678,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17064,
-                  "endLine": 17064
+                  "startLine": 16829,
+                  "endLine": 16829
                 }
               }
             }
@@ -14223,8 +13704,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17064,
-                  "endLine": 17064
+                  "startLine": 16829,
+                  "endLine": 16829
                 }
               }
             }
@@ -14249,8 +13730,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17064,
-                  "endLine": 17064
+                  "startLine": 16829,
+                  "endLine": 16829
                 }
               }
             }
@@ -14275,8 +13756,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17576,
-                  "endLine": 17576
+                  "startLine": 17341,
+                  "endLine": 17341
                 }
               }
             }
@@ -14301,8 +13782,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17576,
-                  "endLine": 17576
+                  "startLine": 17341,
+                  "endLine": 17341
                 }
               }
             }
@@ -14327,8 +13808,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17576,
-                  "endLine": 17576
+                  "startLine": 17341,
+                  "endLine": 17341
                 }
               }
             }
@@ -14353,8 +13834,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17576,
-                  "endLine": 17576
+                  "startLine": 17341,
+                  "endLine": 17341
                 }
               }
             }
@@ -14379,8 +13860,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17576,
-                  "endLine": 17576
+                  "startLine": 17341,
+                  "endLine": 17341
                 }
               }
             }
@@ -14405,8 +13886,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17611,
-                  "endLine": 17611
+                  "startLine": 17376,
+                  "endLine": 17376
                 }
               }
             }
@@ -14431,8 +13912,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17611,
-                  "endLine": 17611
+                  "startLine": 17376,
+                  "endLine": 17376
                 }
               }
             }
@@ -14457,8 +13938,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17611,
-                  "endLine": 17611
+                  "startLine": 17376,
+                  "endLine": 17376
                 }
               }
             }
@@ -14483,8 +13964,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17639,
-                  "endLine": 17639
+                  "startLine": 17404,
+                  "endLine": 17404
                 }
               }
             }
@@ -14509,8 +13990,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17639,
-                  "endLine": 17639
+                  "startLine": 17404,
+                  "endLine": 17404
                 }
               }
             }
@@ -14535,8 +14016,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 18008,
-                  "endLine": 18008
+                  "startLine": 17773,
+                  "endLine": 17773
                 }
               }
             }
@@ -14561,8 +14042,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 18008,
-                  "endLine": 18008
+                  "startLine": 17773,
+                  "endLine": 17773
                 }
               }
             }
@@ -14587,8 +14068,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 18171,
-                  "endLine": 18171
+                  "startLine": 17936,
+                  "endLine": 17936
                 }
               }
             }
@@ -14613,8 +14094,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 18171,
-                  "endLine": 18171
+                  "startLine": 17936,
+                  "endLine": 17936
                 }
               }
             }
@@ -14639,8 +14120,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 18171,
-                  "endLine": 18171
+                  "startLine": 17936,
+                  "endLine": 17936
                 }
               }
             }
@@ -14665,8 +14146,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 18171,
-                  "endLine": 18171
+                  "startLine": 17936,
+                  "endLine": 17936
                 }
               }
             }
@@ -14691,8 +14172,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 18258,
-                  "endLine": 18258
+                  "startLine": 18023,
+                  "endLine": 18023
                 }
               }
             }
@@ -14717,8 +14198,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19406,
-                  "endLine": 19406
+                  "startLine": 19144,
+                  "endLine": 19144
                 }
               }
             }
@@ -14743,8 +14224,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19509,
-                  "endLine": 19509
+                  "startLine": 19247,
+                  "endLine": 19247
                 }
               }
             }
@@ -14769,8 +14250,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19509,
-                  "endLine": 19509
+                  "startLine": 19247,
+                  "endLine": 19247
                 }
               }
             }
@@ -14795,8 +14276,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19509,
-                  "endLine": 19509
+                  "startLine": 19247,
+                  "endLine": 19247
                 }
               }
             }
@@ -14821,8 +14302,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19594,
-                  "endLine": 19594
+                  "startLine": 19332,
+                  "endLine": 19332
                 }
               }
             }
@@ -14847,8 +14328,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19594,
-                  "endLine": 19594
+                  "startLine": 19332,
+                  "endLine": 19332
                 }
               }
             }
@@ -14873,8 +14354,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19878,
-                  "endLine": 19878
+                  "startLine": 19593,
+                  "endLine": 19593
                 }
               }
             }
@@ -14899,8 +14380,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/desktop"
+          }
+        },
+        {
+          "ruleId": "GHSA-343g-5v7x-x325",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-343g-5v7x-x325] tar 7.5.7: Vulnerable package tar"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -14925,8 +14432,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -14951,8 +14458,34 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "mattermost/desktop"
+          }
+        },
+        {
+          "ruleId": "GHSA-5qxq-cgm8-6j7r",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-5qxq-cgm8-6j7r] tar 7.5.7: Vulnerable package tar"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -14977,8 +14510,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15003,8 +14536,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15029,8 +14562,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15055,8 +14588,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15081,8 +14614,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15107,8 +14640,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15133,8 +14666,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15159,8 +14692,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15185,8 +14718,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15211,8 +14744,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15237,8 +14770,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15263,8 +14796,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15289,8 +14822,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15315,8 +14848,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15341,8 +14874,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15367,8 +14900,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15393,8 +14926,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15419,8 +14952,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15445,8 +14978,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15471,8 +15004,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15497,8 +15030,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15523,8 +15056,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15549,8 +15082,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20276,
-                  "endLine": 20276
+                  "startLine": 19991,
+                  "endLine": 19991
                 }
               }
             }
@@ -15575,8 +15108,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20377,
-                  "endLine": 20377
+                  "startLine": 20092,
+                  "endLine": 20092
                 }
               }
             }
@@ -15601,8 +15134,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20492,
-                  "endLine": 20492
+                  "startLine": 20207,
+                  "endLine": 20207
                 }
               }
             }
@@ -15627,8 +15160,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20492,
-                  "endLine": 20492
+                  "startLine": 20207,
+                  "endLine": 20207
                 }
               }
             }
@@ -15653,8 +15186,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20492,
-                  "endLine": 20492
+                  "startLine": 20207,
+                  "endLine": 20207
                 }
               }
             }
@@ -15679,8 +15212,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20492,
-                  "endLine": 20492
+                  "startLine": 20207,
+                  "endLine": 20207
                 }
               }
             }
@@ -15705,8 +15238,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20492,
-                  "endLine": 20492
+                  "startLine": 20207,
+                  "endLine": 20207
                 }
               }
             }
@@ -15731,8 +15264,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20492,
-                  "endLine": 20492
+                  "startLine": 20207,
+                  "endLine": 20207
                 }
               }
             }
@@ -15757,8 +15290,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20492,
-                  "endLine": 20492
+                  "startLine": 20207,
+                  "endLine": 20207
                 }
               }
             }
@@ -15783,8 +15316,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20503,
-                  "endLine": 20503
+                  "startLine": 20218,
+                  "endLine": 20218
                 }
               }
             }
@@ -15809,8 +15342,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20503,
-                  "endLine": 20503
+                  "startLine": 20218,
+                  "endLine": 20218
                 }
               }
             }
@@ -15835,8 +15368,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20503,
-                  "endLine": 20503
+                  "startLine": 20218,
+                  "endLine": 20218
                 }
               }
             }
@@ -15861,8 +15394,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20581,
-                  "endLine": 20581
+                  "startLine": 20296,
+                  "endLine": 20296
                 }
               }
             }
@@ -15887,8 +15420,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20581,
-                  "endLine": 20581
+                  "startLine": 20296,
+                  "endLine": 20296
                 }
               }
             }
@@ -15913,8 +15446,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20594,
-                  "endLine": 20594
+                  "startLine": 20309,
+                  "endLine": 20309
                 }
               }
             }
@@ -15939,8 +15472,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -15965,8 +15498,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -15991,8 +15524,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16017,8 +15550,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16043,8 +15576,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16069,8 +15602,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16095,8 +15628,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16121,8 +15654,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16147,8 +15680,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16173,8 +15706,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16199,8 +15732,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16225,8 +15758,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16251,8 +15784,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16277,8 +15810,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16303,8 +15836,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16329,8 +15862,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16355,8 +15888,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16381,8 +15914,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16407,8 +15940,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16433,8 +15966,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16459,8 +15992,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16485,8 +16018,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16511,8 +16044,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 20919,
-                  "endLine": 20919
+                  "startLine": 20613,
+                  "endLine": 20613
                 }
               }
             }
@@ -16537,8 +16070,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 21163,
-                  "endLine": 21163
+                  "startLine": 20848,
+                  "endLine": 20848
                 }
               }
             }
@@ -16563,8 +16096,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 21262,
-                  "endLine": 21262
+                  "startLine": 20947,
+                  "endLine": 20947
                 }
               }
             }
@@ -16589,8 +16122,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 21262,
-                  "endLine": 21262
+                  "startLine": 20947,
+                  "endLine": 20947
                 }
               }
             }
@@ -16615,8 +16148,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 21757,
-                  "endLine": 21757
+                  "startLine": 21442,
+                  "endLine": 21442
                 }
               }
             }
@@ -16641,8 +16174,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 142,
-                  "endLine": 142
+                  "startLine": 146,
+                  "endLine": 146
                 }
               }
             }
@@ -16667,34 +16200,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 142,
-                  "endLine": 142
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "mattermost/desktop"
-          }
-        },
-        {
-          "ruleId": "MAL-2025-26534",
-          "level": "warning",
-          "message": {
-            "text": "[MAL-2025-26534] mmjstool : Vulnerable package mmjstool"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 147,
-                  "endLine": 147
+                  "startLine": 146,
+                  "endLine": 146
                 }
               }
             }
@@ -16719,8 +16226,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 158,
-                  "endLine": 158
+                  "startLine": 161,
+                  "endLine": 161
                 }
               }
             }
@@ -16745,8 +16252,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 158,
-                  "endLine": 158
+                  "startLine": 161,
+                  "endLine": 161
                 }
               }
             }
@@ -16771,8 +16278,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 174,
-                  "endLine": 174
+                  "startLine": 177,
+                  "endLine": 177
                 }
               }
             }
@@ -16797,8 +16304,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 174,
-                  "endLine": 174
+                  "startLine": 177,
+                  "endLine": 177
                 }
               }
             }
@@ -16823,8 +16330,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 174,
-                  "endLine": 174
+                  "startLine": 177,
+                  "endLine": 177
                 }
               }
             }
@@ -16849,8 +16356,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 174,
-                  "endLine": 174
+                  "startLine": 177,
+                  "endLine": 177
                 }
               }
             }
@@ -16875,8 +16382,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 174,
-                  "endLine": 174
+                  "startLine": 177,
+                  "endLine": 177
                 }
               }
             }
@@ -16901,8 +16408,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 174,
-                  "endLine": 174
+                  "startLine": 177,
+                  "endLine": 177
                 }
               }
             }
@@ -16927,8 +16434,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 184,
-                  "endLine": 184
+                  "startLine": 187,
+                  "endLine": 187
                 }
               }
             }

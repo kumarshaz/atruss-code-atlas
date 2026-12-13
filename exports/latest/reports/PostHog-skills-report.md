@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for PostHog/skills
 # Repository Architecture Analysis: PostHog/skills
 
 ## Metadata
-- **SHA**: `a80f5e937ace812731674bc5be1ffc3d6e080db6`
+- **SHA**: `cc3d8ef689ea17760c55344b3d1bca278d9be3b2`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics

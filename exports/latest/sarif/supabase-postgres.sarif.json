@@ -324,6 +324,33 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-005",
+          "level": "note",
+          "message": {
+            "text": "Workflow executes 3 jobs strictly sequentially with zero parallel branches."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "endLine": 342
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -338,7 +365,7 @@
                 },
                 "region": {
                   "startLine": 21,
-                  "endLine": 37
+                  "endLine": 56
                 }
               }
             }
@@ -391,8 +418,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 309
+                  "startLine": 57,
+                  "endLine": 314
                 }
               }
             }
@@ -418,8 +445,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 38,
-                  "endLine": 309
+                  "startLine": 57,
+                  "endLine": 314
                 }
               }
             }
@@ -435,7 +462,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -445,8 +472,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 66,
-                  "endLine": 66
+                  "startLine": 81,
+                  "endLine": 81
                 }
               }
             }
@@ -472,8 +499,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 73,
-                  "endLine": 73
+                  "startLine": 88,
+                  "endLine": 88
                 }
               }
             }
@@ -499,8 +526,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 81,
-                  "endLine": 81
+                  "startLine": 96,
+                  "endLine": 96
                 }
               }
             }
@@ -526,8 +553,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 88,
-                  "endLine": 92
+                  "startLine": 103,
+                  "endLine": 107
                 }
               }
             }
@@ -543,7 +570,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 10 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 10 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -553,8 +580,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 142,
-                  "endLine": 142
+                  "startLine": 151,
+                  "endLine": 151
                 }
               }
             }
@@ -570,7 +597,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -580,8 +607,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 153,
-                  "endLine": 153
+                  "startLine": 162,
+                  "endLine": 162
                 }
               }
             }
@@ -597,7 +624,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 14 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 14 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -607,8 +634,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 164,
-                  "endLine": 164
+                  "startLine": 173,
+                  "endLine": 173
                 }
               }
             }
@@ -624,7 +651,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 15 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 15 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -634,8 +661,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 170,
-                  "endLine": 170
+                  "startLine": 179,
+                  "endLine": 179
                 }
               }
             }
@@ -648,10 +675,10 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-008",
+          "ruleId": "ATRUSS-PIPE-009",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 18 uses unpinned action 'softprops/action-gh-release@v3.0.4'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 18 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
           },
           "locations": [
             {
@@ -661,17 +688,17 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 219,
-                  "endLine": 219
+                  "startLine": 231,
+                  "endLine": 248
                 }
               }
             }
           ],
           "properties": {
-            "severity": "HIGH",
+            "severity": "CRITICAL",
             "category": "pipeline",
             "repository": "supabase/postgres",
-            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
           }
         },
         {
@@ -688,35 +715,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 229,
-                  "endLine": 244
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "supabase/postgres",
-            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-009",
-          "level": "error",
-          "message": {
-            "text": "Job 'build' step 20 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ami-release-nix.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 249,
-                  "endLine": 264
+                  "startLine": 253,
+                  "endLine": 269
                 }
               }
             }
@@ -732,7 +732,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 22 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 21 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -742,8 +742,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 284,
-                  "endLine": 284
+                  "startLine": 289,
+                  "endLine": 289
                 }
               }
             }
@@ -759,7 +759,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 23 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 22 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -769,8 +769,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 301,
-                  "endLine": 301
+                  "startLine": 306,
+                  "endLine": 306
                 }
               }
             }
@@ -780,6 +780,33 @@
             "category": "pipeline",
             "repository": "supabase/postgres",
             "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'tag' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ami-release-nix.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 316,
+                  "endLine": 342
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -948,7 +975,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'cleanup' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'cleanup' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -2433,7 +2460,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'mirror' step 1 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'mirror' step 1 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -3294,6 +3321,87 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'notify' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/pg-minor-release-coming.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 57
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/pg-minor-release-coming.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "endLine": 57
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'notify' step 2 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/pg-minor-release-coming.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "endLine": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "supabase/postgres",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -3351,7 +3459,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 4 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 4 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -3405,7 +3513,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'release-migrations-staging' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'release-migrations-staging' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -3594,7 +3702,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -3729,7 +3837,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -3945,7 +4053,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -4080,7 +4188,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -4188,7 +4296,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'build' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'build' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -4377,7 +4485,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'publish' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'publish' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -4431,7 +4539,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'publish' step 8 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'publish' step 8 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -4549,8 +4657,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 39,
-                  "endLine": 99
+                  "startLine": 38,
+                  "endLine": 98
                 }
               }
             }
@@ -4576,8 +4684,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 56,
-                  "endLine": 56
+                  "startLine": 55,
+                  "endLine": 55
                 }
               }
             }
@@ -4604,7 +4712,7 @@
                 },
                 "region": {
                   "startLine": 26,
-                  "endLine": 239
+                  "endLine": 237
                 }
               }
             }
@@ -4631,7 +4739,7 @@
                 },
                 "region": {
                   "startLine": 30,
-                  "endLine": 90
+                  "endLine": 88
                 }
               }
             }
@@ -4711,8 +4819,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 103,
-                  "endLine": 103
+                  "startLine": 101,
+                  "endLine": 101
                 }
               }
             }
@@ -4728,7 +4836,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'ami' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'ami' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -4738,8 +4846,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 115,
-                  "endLine": 115
+                  "startLine": 113,
+                  "endLine": 113
                 }
               }
             }
@@ -4765,8 +4873,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 122,
-                  "endLine": 122
+                  "startLine": 120,
+                  "endLine": 120
                 }
               }
             }
@@ -4792,8 +4900,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 130,
-                  "endLine": 130
+                  "startLine": 128,
+                  "endLine": 128
                 }
               }
             }
@@ -4819,8 +4927,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 137,
-                  "endLine": 141
+                  "startLine": 135,
+                  "endLine": 139
                 }
               }
             }
@@ -4836,7 +4944,7 @@
           "ruleId": "ATRUSS-PIPE-008",
           "level": "error",
           "message": {
-            "text": "Job 'ami' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+            "text": "Job 'ami' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
           },
           "locations": [
             {
@@ -4846,8 +4954,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 207,
-                  "endLine": 207
+                  "startLine": 205,
+                  "endLine": 205
                 }
               }
             }
@@ -4873,8 +4981,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 217,
-                  "endLine": 239
+                  "startLine": 215,
+                  "endLine": 237
                 }
               }
             }

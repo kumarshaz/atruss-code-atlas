@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:a7bb9e8a-3cc8-4fe9-82ea-69d31f99f093",
+  "serialNumber": "urn:uuid:aaacfd24-a902-4d43-b163-79bc1cf67687",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/mattermost/desktop@5e21049ca826972a2a97a2729368811d4e7d4954",
+      "bom-ref": "pkg:github/mattermost/desktop@0de0e5e663021c4ce96c3dff9dde7064e48771bd",
       "name": "mattermost/desktop",
-      "version": "5e21049ca826972a2a97a2729368811d4e7d4954"
+      "version": "0de0e5e663021c4ce96c3dff9dde7064e48771bd"
     }
   },
   "components": [
@@ -4313,6 +4313,35 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/%40formatjs/cli@6.7.4",
+      "name": "@formatjs/cli",
+      "version": "6.7.4",
+      "purl": "pkg:npm/%40formatjs/cli@6.7.4",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package-lock.json,package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/%40formatjs/ecma402-abstract@1.18.2",
       "name": "@formatjs/ecma402-abstract",
       "version": "1.18.2",
@@ -4361,7 +4390,14 @@
       "name": "@formatjs/icu-messageformat-parser",
       "version": "2.7.6",
       "purl": "pkg:npm/%40formatjs/icu-messageformat-parser@2.7.6",
-      "scope": "optional",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -4369,11 +4405,11 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "false"
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
-          "value": "package-lock.json"
+          "value": "package-lock.json,package.json"
         }
       ]
     },
@@ -5786,10 +5822,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40mattermost/desktop-api@6.3.0-2",
+      "bom-ref": "pkg:npm/%40mattermost/desktop-api@6.3.0-3",
       "name": "@mattermost/desktop-api",
-      "version": "6.3.0-2",
-      "purl": "pkg:npm/%40mattermost/desktop-api@6.3.0-2",
+      "version": "6.3.0-3",
+      "purl": "pkg:npm/%40mattermost/desktop-api@6.3.0-3",
       "scope": "optional",
       "licenses": [
         {
@@ -9367,28 +9403,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40typescript-eslint/types@5.8.1",
-      "name": "@typescript-eslint/types",
-      "version": "5.8.1",
-      "purl": "pkg:npm/%40typescript-eslint/types@5.8.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/%40typescript-eslint/types@6.21.0",
       "name": "@typescript-eslint/types",
       "version": "6.21.0",
@@ -9415,28 +9429,6 @@
       "name": "@typescript-eslint/types",
       "version": "7.4.0",
       "purl": "pkg:npm/%40typescript-eslint/types@7.4.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40typescript-eslint/typescript-estree@5.8.1",
-      "name": "@typescript-eslint/typescript-estree",
-      "version": "5.8.1",
-      "purl": "pkg:npm/%40typescript-eslint/typescript-estree@5.8.1",
       "scope": "optional",
       "properties": [
         {
@@ -9525,28 +9517,6 @@
       "name": "@typescript-eslint/utils",
       "version": "7.4.0",
       "purl": "pkg:npm/%40typescript-eslint/utils@7.4.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/%40typescript-eslint/visitor-keys@5.8.1",
-      "name": "@typescript-eslint/visitor-keys",
-      "version": "5.8.1",
-      "purl": "pkg:npm/%40typescript-eslint/visitor-keys@5.8.1",
       "scope": "optional",
       "properties": [
         {
@@ -12044,28 +12014,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/bluebird@3.7.2",
-      "name": "bluebird",
-      "version": "3.7.2",
-      "purl": "pkg:npm/bluebird@3.7.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/boolbase@1.0.0",
       "name": "boolbase",
       "version": "1.0.0",
@@ -13178,28 +13126,6 @@
           }
         }
       ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/cliui@7.0.4",
-      "name": "cliui",
-      "version": "7.0.4",
-      "purl": "pkg:npm/cliui@7.0.4",
-      "scope": "optional",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -14743,28 +14669,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/detect-indent@5.0.0",
-      "name": "detect-indent",
-      "version": "5.0.0",
-      "purl": "pkg:npm/detect-indent@5.0.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/detect-libc@1.0.3",
       "name": "detect-libc",
       "version": "1.0.3",
@@ -14806,28 +14710,6 @@
           }
         }
       ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/detect-newline@2.1.0",
-      "name": "detect-newline",
-      "version": "2.1.0",
-      "purl": "pkg:npm/detect-newline@2.1.0",
-      "scope": "optional",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -16004,28 +15886,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/err-code@1.1.2",
-      "name": "err-code",
-      "version": "1.1.2",
-      "purl": "pkg:npm/err-code@1.1.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/err-code@2.0.3",
       "name": "err-code",
       "version": "2.0.3",
@@ -16940,28 +16800,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/estree-walk@2.2.0",
-      "name": "estree-walk",
-      "version": "2.2.0",
-      "purl": "pkg:npm/estree-walk@2.2.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/esutils@2.0.3",
       "name": "esutils",
       "version": "2.0.3",
@@ -17171,28 +17009,6 @@
           }
         }
       ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/extend@3.0.2",
-      "name": "extend",
-      "version": "3.0.2",
-      "purl": "pkg:npm/extend@3.0.2",
-      "scope": "optional",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -17517,54 +17333,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/file-js@0.3.0",
-      "name": "file-js",
-      "version": "0.3.0",
-      "purl": "pkg:npm/file-js@0.3.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/file-uri-to-path@1.0.0",
       "name": "file-uri-to-path",
       "version": "1.0.0",
       "purl": "pkg:npm/file-uri-to-path@1.0.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/filehound@1.17.5",
-      "name": "filehound",
-      "version": "1.17.5",
-      "purl": "pkg:npm/filehound@1.17.5",
       "scope": "optional",
       "properties": [
         {
@@ -24382,49 +24154,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/mmjstool",
-      "name": "mmjstool",
-      "purl": "pkg:npm/mmjstool",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/mmjstool@1.0.0",
-      "name": "mmjstool",
-      "version": "1.0.0",
-      "purl": "pkg:npm/mmjstool@1.0.0",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/module-details-from-path@1.0.4",
       "name": "module-details-from-path",
       "version": "1.0.4",
@@ -24437,28 +24166,6 @@
           }
         }
       ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/moment@2.30.1",
-      "name": "moment",
-      "version": "2.30.1",
-      "purl": "pkg:npm/moment@2.30.1",
-      "scope": "optional",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -27488,28 +27195,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/proper-lockfile@1.2.0",
-      "name": "proper-lockfile",
-      "version": "1.2.0",
-      "purl": "pkg:npm/proper-lockfile@1.2.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/proper-lockfile@4.1.2",
       "name": "proper-lockfile",
       "version": "4.1.2",
@@ -28736,28 +28421,6 @@
           }
         }
       ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/retry@0.10.1",
-      "name": "retry",
-      "version": "0.10.1",
-      "purl": "pkg:npm/retry@0.10.1",
-      "scope": "optional",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -30070,28 +29733,6 @@
           }
         }
       ],
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/sort-json@2.0.0",
-      "name": "sort-json",
-      "version": "2.0.0",
-      "purl": "pkg:npm/sort-json@2.0.0",
-      "scope": "optional",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -32020,54 +31661,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/tslib@1.14.1",
-      "name": "tslib",
-      "version": "1.14.1",
-      "purl": "pkg:npm/tslib@1.14.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/tslib@2.6.2",
       "name": "tslib",
       "version": "2.6.2",
       "purl": "pkg:npm/tslib@2.6.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/tsutils@3.21.0",
-      "name": "tsutils",
-      "version": "3.21.0",
-      "purl": "pkg:npm/tsutils@3.21.0",
       "scope": "optional",
       "properties": [
         {
@@ -32663,28 +32260,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/unit-compare@1.0.1",
-      "name": "unit-compare",
-      "version": "1.0.1",
-      "purl": "pkg:npm/unit-compare@1.0.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/universalify@0.1.2",
       "name": "universalify",
       "version": "0.1.2",
@@ -33242,28 +32817,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "package-lock.json,package.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/webpack-cli@4.9.1",
-      "name": "webpack-cli",
-      "version": "4.9.1",
-      "purl": "pkg:npm/webpack-cli@4.9.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
         }
       ]
     },
@@ -34093,28 +33646,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/yargs@17.3.1",
-      "name": "yargs",
-      "version": "17.3.1",
-      "purl": "pkg:npm/yargs@17.3.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/yargs@17.7.2",
       "name": "yargs",
       "version": "17.7.2",
@@ -34182,7 +33713,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/mattermost/desktop@5e21049ca826972a2a97a2729368811d4e7d4954",
+      "ref": "pkg:github/mattermost/desktop@0de0e5e663021c4ce96c3dff9dde7064e48771bd",
       "dependsOn": [
         "pkg:npm/%40babel/preset-env@7.24.0",
         "pkg:npm/%40babel/preset-react@7.23.3",
@@ -34190,6 +33721,8 @@
         "pkg:npm/%40electron/fuses@1.8.0",
         "pkg:npm/%40emotion/react@11.11.4",
         "pkg:npm/%40floating-ui/react@0.26.28",
+        "pkg:npm/%40formatjs/cli@6.7.4",
+        "pkg:npm/%40formatjs/icu-messageformat-parser@2.7.6",
         "pkg:npm/%40mattermost/compass-icons@0.1.45",
         "pkg:npm/%40mattermost/desktop-api",
         "pkg:npm/%40mattermost/eslint-plugin@1.1.0-0",
@@ -34232,8 +33765,6 @@
         "pkg:npm/koffi@3.1.1",
         "pkg:npm/macos-notification-state@3.0.0",
         "pkg:npm/mini-css-extract-plugin@2.6.0",
-        "pkg:npm/mmjstool",
-        "pkg:npm/mmjstool@1.0.0",
         "pkg:npm/node-loader@2.0.0",
         "pkg:npm/npm-run-all@4.1.5",
         "pkg:npm/pacote@22.0.0",
@@ -34984,6 +34515,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/%40formatjs/cli@6.7.4",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/%40formatjs/ecma402-abstract@1.18.2",
       "dependsOn": []
     },
@@ -35224,7 +34759,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40mattermost/desktop-api@6.3.0-2",
+      "ref": "pkg:npm/%40mattermost/desktop-api@6.3.0-3",
       "dependsOn": []
     },
     {
@@ -35772,19 +35307,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40typescript-eslint/types@5.8.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/%40typescript-eslint/types@6.21.0",
       "dependsOn": []
     },
     {
       "ref": "pkg:npm/%40typescript-eslint/types@7.4.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40typescript-eslint/typescript-estree@5.8.1",
       "dependsOn": []
     },
     {
@@ -35801,10 +35328,6 @@
     },
     {
       "ref": "pkg:npm/%40typescript-eslint/utils@7.4.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40typescript-eslint/visitor-keys@5.8.1",
       "dependsOn": []
     },
     {
@@ -36204,10 +35727,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/bluebird@3.7.2",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/boolbase@1.0.0",
       "dependsOn": []
     },
@@ -36381,10 +35900,6 @@
     },
     {
       "ref": "pkg:npm/cli-truncate@6.2.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/cliui@7.0.4",
       "dependsOn": []
     },
     {
@@ -36640,19 +36155,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/detect-indent@5.0.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/detect-libc@1.0.3",
       "dependsOn": []
     },
     {
       "ref": "pkg:npm/detect-libc@2.1.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/detect-newline@2.1.0",
       "dependsOn": []
     },
     {
@@ -36840,10 +36347,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/err-code@1.1.2",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/err-code@2.0.3",
       "dependsOn": []
     },
@@ -37000,10 +36503,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/estree-walk@2.2.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/esutils@2.0.3",
       "dependsOn": []
     },
@@ -37037,10 +36536,6 @@
     },
     {
       "ref": "pkg:npm/ext-name@5.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/extend@3.0.2",
       "dependsOn": []
     },
     {
@@ -37096,15 +36591,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/file-js@0.3.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/file-uri-to-path@1.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/filehound@1.17.5",
       "dependsOn": []
     },
     {
@@ -38236,19 +37723,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/mmjstool",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/mmjstool@1.0.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/module-details-from-path@1.0.4",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/moment@2.30.1",
       "dependsOn": []
     },
     {
@@ -38736,10 +38211,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/proper-lockfile@1.2.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/proper-lockfile@4.1.2",
       "dependsOn": []
     },
@@ -38952,10 +38423,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/retry@0.10.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/retry@0.12.0",
       "dependsOn": []
     },
@@ -39161,10 +38628,6 @@
     },
     {
       "ref": "pkg:npm/socks@2.8.7",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/sort-json@2.0.0",
       "dependsOn": []
     },
     {
@@ -39476,15 +38939,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/tslib@1.14.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/tslib@2.6.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/tsutils@3.21.0",
       "dependsOn": []
     },
     {
@@ -39584,10 +39039,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/unit-compare@1.0.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:npm/universalify@0.1.2",
       "dependsOn": []
     },
@@ -39677,10 +39128,6 @@
     },
     {
       "ref": "pkg:npm/webpack-cli@4.10.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/webpack-cli@4.9.1",
       "dependsOn": []
     },
     {
@@ -39813,10 +39260,6 @@
     },
     {
       "ref": "pkg:npm/yargs-parser@21.1.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/yargs@17.3.1",
       "dependsOn": []
     },
     {
@@ -40510,6 +39953,72 @@
           "versions": [
             {
               "version": "3.3.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2xp8-p559-r942",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2xp8-p559-r942"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/css-what@6.1.0",
+          "versions": [
+            {
+              "version": "6.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-343g-5v7x-x325",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-343g-5v7x-x325"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/tar@7.5.7",
+          "versions": [
+            {
+              "version": "7.5.7",
               "status": "affected"
             }
           ]
@@ -41451,39 +40960,6 @@
       ]
     },
     {
-      "id": "GHSA-4p3w-j4w9-5jqw",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-4p3w-j4w9-5jqw"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/moment@2.30.1",
-          "versions": [
-            {
-              "version": "2.30.1",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
       "id": "GHSA-4pf9-5fpx-xmr6",
       "source": {
         "name": "OSV",
@@ -41715,6 +41191,39 @@
       ]
     },
     {
+      "id": "GHSA-4x64-245j-54h4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4x64-245j-54h4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/css-what@6.1.0",
+          "versions": [
+            {
+              "version": "6.1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-52cp-r559-cp3m",
       "source": {
         "name": "OSV",
@@ -41929,6 +41438,39 @@
           "versions": [
             {
               "version": "4.1.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5qxq-cgm8-6j7r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/tar@7.5.7",
+          "versions": [
+            {
+              "version": "7.5.7",
               "status": "affected"
             }
           ]
@@ -43183,6 +42725,39 @@
           "versions": [
             {
               "version": "7.5.7",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9j36-46c5-8qff"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/css-what@6.1.0",
+          "versions": [
+            {
+              "version": "6.1.0",
               "status": "affected"
             }
           ]
@@ -47440,66 +47015,6 @@
           "versions": [
             {
               "version": "3.3.11",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "package-lock.json"
-        }
-      ]
-    },
-    {
-      "id": "MAL-2025-26534",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/MAL-2025-26534"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/mmjstool"
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "package.json"
-        }
-      ]
-    },
-    {
-      "id": "MAL-2025-26534",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/MAL-2025-26534"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:npm/mmjstool@1.0.0",
-          "versions": [
-            {
-              "version": "1.0.0",
               "status": "affected"
             }
           ]

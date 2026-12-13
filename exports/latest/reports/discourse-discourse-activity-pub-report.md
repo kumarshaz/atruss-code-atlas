@@ -273,18 +273,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_672324aa_0ae7_4c63_8669_33d61ed07470["672324aa-0ae7-4c63-8669-33d61ed07470"]:::atlasCategory
+        mod_3ac918eb_ca92_4662_86e4_847189fedb60["3ac918eb-ca92-4662-86e4-847189fedb60"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_d_compat_branch_yml_ci["d-compat-branch.yml#ci"]:::atlasJob
         job_discourse_plugin_yml_ci["discourse-plugin.yml#ci"]:::atlasJob
     end
-    mod_672324aa_0ae7_4c63_8669_33d61ed07470 -->|BUILT_BY| job_d_compat_branch_yml_ci
-    mod_672324aa_0ae7_4c63_8669_33d61ed07470 -->|BUILT_BY| job_discourse_plugin_yml_ci
+    mod_3ac918eb_ca92_4662_86e4_847189fedb60 -->|BUILT_BY| job_d_compat_branch_yml_ci
+    mod_3ac918eb_ca92_4662_86e4_847189fedb60 -->|BUILT_BY| job_discourse_plugin_yml_ci
 ```
 
-- `672324aa-0ae7-4c63-8669-33d61ed07470` (code_module) --[BUILT_BY]--> `d-compat-branch.yml#ci` (ci_job)
-- `672324aa-0ae7-4c63-8669-33d61ed07470` (code_module) --[BUILT_BY]--> `discourse-plugin.yml#ci` (ci_job)
+- `3ac918eb-ca92-4662-86e4-847189fedb60` (code_module) --[BUILT_BY]--> `d-compat-branch.yml#ci` (ci_job)
+- `3ac918eb-ca92-4662-86e4-847189fedb60` (code_module) --[BUILT_BY]--> `discourse-plugin.yml#ci` (ci_job)
 
 
 ## CI/CD Pipeline Topology

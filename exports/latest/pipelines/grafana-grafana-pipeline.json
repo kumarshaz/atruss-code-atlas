@@ -1,8 +1,8 @@
 {
   "org": "grafana",
   "repository": "grafana",
-  "sha": "d28dadec16db3223ea21912dd65f43d297653d5d",
-  "analyzed_at": "2026-12-06T16:10:30Z",
+  "sha": "bf03b55810bff19ddecbf38e6c0d7f663395cc60",
+  "analyzed_at": "2026-12-13T22:37:39Z",
   "workflows": [
     {
       "id": "actionlint.yml",
@@ -278,18 +278,18 @@
       ]
     },
     {
-      "id": "auto-milestone.yml",
-      "path": ".github/workflows/auto-milestone.yml",
-      "name": "Auto-milestone",
+      "id": "auto-milestone-trigger.yml",
+      "path": ".github/workflows/auto-milestone-trigger.yml",
+      "name": "Auto-milestone trigger",
       "triggers": [
-        "pull_request_target"
+        "pull_request"
       ],
       "jobs": [
         {
-          "id": "main",
-          "name": "main",
-          "runner": "ubuntu-x64-small",
-          "steps_count": 1,
+          "id": "capture",
+          "name": "Capture PR number for auto-milestone",
+          "runner": "ubuntu-arm64-small",
+          "steps_count": 2,
           "needs": []
         }
       ],
@@ -300,6 +300,65 @@
         "max_depth": 0
       },
       "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "capture": 0.0
+        },
+        "pagerank": {
+          "capture": 1.0
+        },
+        "downstream_impact": {
+          "capture": []
+        },
+        "critical_nodes": [
+          "capture"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'capture' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/auto-milestone-trigger.yml",
+          "start_line": 17,
+          "end_line": 33,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "auto-milestone.yml",
+      "path": ".github/workflows/auto-milestone.yml",
+      "name": "Auto-milestone",
+      "triggers": [
+        "workflow_run"
+      ],
+      "jobs": [
+        {
+          "id": "main",
+          "name": "main",
+          "runner": "ubuntu-x64-small",
+          "steps_count": 4,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/auto-milestone-trigger.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/auto-milestone.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
           "main": 0.0
@@ -323,8 +382,8 @@
           "message": "Job 'main' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/auto-milestone.yml",
-          "start_line": 15,
-          "end_line": 29,
+          "start_line": 13,
+          "end_line": 50,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2436,7 +2495,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/detect-breaking-changes-levitate.yml",
           "start_line": 21,
-          "end_line": 59,
+          "end_line": 61,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2446,8 +2505,8 @@
           "message": "Job 'buildBase' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/detect-breaking-changes-levitate.yml",
-          "start_line": 61,
-          "end_line": 106,
+          "start_line": 63,
+          "end_line": 110,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2457,8 +2516,8 @@
           "message": "Job 'Detect' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/detect-breaking-changes-levitate.yml",
-          "start_line": 108,
-          "end_line": 181,
+          "start_line": 112,
+          "end_line": 185,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2468,8 +2527,8 @@
           "message": "Job 'Report' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/detect-breaking-changes-levitate.yml",
-          "start_line": 184,
-          "end_line": 393,
+          "start_line": 188,
+          "end_line": 397,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2988,11 +3047,20 @@
       ],
       "jobs": [
         {
+          "id": "resolve",
+          "name": "Resolve the PR from the triggering run",
+          "runner": "ubuntu-arm64-small",
+          "steps_count": 4,
+          "needs": []
+        },
+        {
           "id": "triage",
           "name": "Triage external PR",
           "runner": "ubuntu-latest",
           "steps_count": 13,
-          "needs": []
+          "needs": [
+            "resolve"
+          ]
         },
         {
           "id": "review",
@@ -3015,10 +3083,10 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 3,
+        "node_count": 4,
+        "edge_count": 4,
         "is_valid_dag": true,
-        "max_depth": 2
+        "max_depth": 3
       },
       "cross_workflow_edges": [
         {
@@ -3031,16 +3099,23 @@
       "blast_radius": {
         "betweenness_centrality": {
           "notify": 0.0,
+          "resolve": 0.0,
           "review": 0.0,
-          "triage": 0.0
+          "triage": 0.333333
         },
         "pagerank": {
-          "notify": 0.520869,
-          "review": 0.281551,
-          "triage": 0.19758
+          "notify": 0.416149,
+          "resolve": 0.125931,
+          "review": 0.224945,
+          "triage": 0.232974
         },
         "downstream_impact": {
           "notify": [],
+          "resolve": [
+            "notify",
+            "review",
+            "triage"
+          ],
           "review": [
             "notify"
           ],
@@ -3050,13 +3125,25 @@
           ]
         },
         "critical_nodes": [
+          "triage",
           "notify",
           "review",
-          "triage"
+          "resolve"
         ],
-        "max_blast_radius": 2
+        "max_blast_radius": 3
       },
       "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'resolve' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/external-pr-notify-handler.yml",
+          "start_line": 31,
+          "end_line": 84,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -3064,8 +3151,8 @@
           "message": "Job 'triage' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/external-pr-notify-handler.yml",
-          "start_line": 31,
-          "end_line": 175,
+          "start_line": 85,
+          "end_line": 250,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3075,8 +3162,8 @@
           "message": "Job 'review' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/external-pr-notify-handler.yml",
-          "start_line": 177,
-          "end_line": 424,
+          "start_line": 252,
+          "end_line": 499,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3086,8 +3173,8 @@
           "message": "Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/external-pr-notify-handler.yml",
-          "start_line": 426,
-          "end_line": 521,
+          "start_line": 501,
+          "end_line": 596,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -3097,130 +3184,7 @@
       "path": ".github/workflows/external-pr-notify-trigger.yml",
       "name": "External PR Notify Trigger",
       "triggers": [
-        "pull_request_target"
-      ],
-      "jobs": [
-        {
-          "id": "capture",
-          "name": "Capture PR metadata for handler",
-          "runner": "ubuntu-arm64-small",
-          "steps_count": 4,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "capture": 0.0
-        },
-        "pagerank": {
-          "capture": 1.0
-        },
-        "downstream_impact": {
-          "capture": []
-        },
-        "critical_nodes": [
-          "capture"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'capture' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/external-pr-notify-trigger.yml",
-          "start_line": 62,
-          "end_line": 65,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'capture' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/external-pr-notify-trigger.yml",
-          "start_line": 16,
-          "end_line": 71,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "external-pr-status-handler.yml",
-      "path": ".github/workflows/external-pr-status-handler.yml",
-      "name": "External PR Status Handler",
-      "triggers": [
-        "workflow_run"
-      ],
-      "jobs": [
-        {
-          "id": "status",
-          "name": "Update the PR card's reactions",
-          "runner": "ubuntu-latest",
-          "steps_count": 8,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/external-pr-status-trigger.yml",
-          "source_job": "",
-          "target_workflow": ".github/workflows/external-pr-status-handler.yml",
-          "edge_type": "workflow_run"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "status": 0.0
-        },
-        "pagerank": {
-          "status": 1.0
-        },
-        "downstream_impact": {
-          "status": []
-        },
-        "critical_nodes": [
-          "status"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'status' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/external-pr-status-handler.yml",
-          "start_line": 25,
-          "end_line": 113,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        }
-      ]
-    },
-    {
-      "id": "external-pr-status-trigger.yml",
-      "path": ".github/workflows/external-pr-status-trigger.yml",
-      "name": "External PR Status Trigger",
-      "triggers": [
-        "pull_request_target",
-        "pull_request_review"
+        "pull_request"
       ],
       "jobs": [
         {
@@ -3260,9 +3224,147 @@
           "severity": "LOW",
           "message": "Job 'capture' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/external-pr-status-trigger.yml",
+          "file_source": ".github/workflows/external-pr-notify-trigger.yml",
           "start_line": 19,
-          "end_line": 45,
+          "end_line": 40,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "external-pr-status-handler.yml",
+      "path": ".github/workflows/external-pr-status-handler.yml",
+      "name": "External PR Status Handler",
+      "triggers": [
+        "workflow_run"
+      ],
+      "jobs": [
+        {
+          "id": "resolve",
+          "name": "Resolve the PR from the triggering run",
+          "runner": "ubuntu-arm64-small",
+          "steps_count": 4,
+          "needs": []
+        },
+        {
+          "id": "status",
+          "name": "Update the PR card's reactions",
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
+          "needs": [
+            "resolve"
+          ]
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 2,
+        "edge_count": 1,
+        "is_valid_dag": true,
+        "max_depth": 1
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/external-pr-status-trigger.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/external-pr-status-handler.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "resolve": 0.0,
+          "status": 0.0
+        },
+        "pagerank": {
+          "resolve": 0.350877,
+          "status": 0.649123
+        },
+        "downstream_impact": {
+          "resolve": [
+            "status"
+          ],
+          "status": []
+        },
+        "critical_nodes": [
+          "status",
+          "resolve"
+        ],
+        "max_blast_radius": 1
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'resolve' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/external-pr-status-handler.yml",
+          "start_line": 25,
+          "end_line": 107,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'status' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/external-pr-status-handler.yml",
+          "start_line": 108,
+          "end_line": 175,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "external-pr-status-trigger.yml",
+      "path": ".github/workflows/external-pr-status-trigger.yml",
+      "name": "External PR Status Trigger",
+      "triggers": [
+        "pull_request",
+        "pull_request_review"
+      ],
+      "jobs": [
+        {
+          "id": "capture",
+          "name": "Capture PR event for handler",
+          "runner": "ubuntu-arm64-small",
+          "steps_count": 2,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "capture": 0.0
+        },
+        "pagerank": {
+          "capture": 1.0
+        },
+        "downstream_impact": {
+          "capture": []
+        },
+        "critical_nodes": [
+          "capture"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'capture' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/external-pr-status-trigger.yml",
+          "start_line": 22,
+          "end_line": 47,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -5270,8 +5372,8 @@
           "message": "Job 'title-check' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-check-conventional-commits-title.yml",
-          "start_line": 23,
-          "end_line": 51,
+          "start_line": 24,
+          "end_line": 52,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -5340,18 +5442,18 @@
       ]
     },
     {
-      "id": "pr-commands.yml",
-      "path": ".github/workflows/pr-commands.yml",
-      "name": "PR automation",
+      "id": "pr-commands-trigger.yml",
+      "path": ".github/workflows/pr-commands-trigger.yml",
+      "name": "PR automation trigger",
       "triggers": [
-        "pull_request_target"
+        "pull_request"
       ],
       "jobs": [
         {
-          "id": "main",
-          "name": "main",
+          "id": "capture",
+          "name": "Capture PR event for pr-commands",
           "runner": "ubuntu-arm64-small",
-          "steps_count": 1,
+          "steps_count": 2,
           "needs": []
         }
       ],
@@ -5362,6 +5464,65 @@
         "max_depth": 0
       },
       "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "capture": 0.0
+        },
+        "pagerank": {
+          "capture": 1.0
+        },
+        "downstream_impact": {
+          "capture": []
+        },
+        "critical_nodes": [
+          "capture"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'capture' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pr-commands-trigger.yml",
+          "start_line": 19,
+          "end_line": 42,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "pr-commands.yml",
+      "path": ".github/workflows/pr-commands.yml",
+      "name": "PR automation",
+      "triggers": [
+        "workflow_run"
+      ],
+      "jobs": [
+        {
+          "id": "main",
+          "name": "main",
+          "runner": "ubuntu-arm64-small",
+          "steps_count": 5,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [
+        {
+          "source_workflow": ".github/workflows/pr-commands-trigger.yml",
+          "source_job": "",
+          "target_workflow": ".github/workflows/pr-commands.yml",
+          "edge_type": "workflow_run"
+        }
+      ],
       "blast_radius": {
         "betweenness_centrality": {
           "main": 0.0
@@ -5382,11 +5543,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'main' step 1 uses unpinned action 'grafana/grafana-github-actions/commands@main'. Pin to a 40-character commit SHA.",
+          "message": "Job 'main' step 5 uses unpinned action 'grafana/grafana-github-actions/commands@main'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-commands.yml",
-          "start_line": 23,
-          "end_line": 23,
+          "start_line": 63,
+          "end_line": 63,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -5396,8 +5557,8 @@
           "message": "Job 'main' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-commands.yml",
-          "start_line": 15,
-          "end_line": 26,
+          "start_line": 16,
+          "end_line": 69,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -6578,8 +6739,8 @@
           "message": "Job 'pgvector' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pr-test-integration-pgvector.yml",
-          "start_line": 45,
-          "end_line": 85,
+          "start_line": 47,
+          "end_line": 87,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -8325,7 +8486,7 @@
           "id": "release",
           "name": "Prepare the next version pull request",
           "runner": "ubuntu-x64",
-          "steps_count": 10,
+          "steps_count": 11,
           "needs": [
             "plan",
             "tag"
@@ -8398,8 +8559,8 @@
           "message": "CRITICAL: Job 'plan' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-npm-independent-packages.yml",
-          "start_line": 32,
-          "end_line": 73,
+          "start_line": 33,
+          "end_line": 74,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -8409,8 +8570,8 @@
           "message": "HIGH: Job 'release' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-npm-independent-packages.yml",
-          "start_line": 91,
-          "end_line": 197,
+          "start_line": 92,
+          "end_line": 202,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -8420,8 +8581,8 @@
           "message": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-npm-independent-packages.yml",
-          "start_line": 199,
-          "end_line": 257,
+          "start_line": 204,
+          "end_line": 262,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -8431,8 +8592,8 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-npm-independent-packages.yml",
-          "start_line": 32,
-          "end_line": 73,
+          "start_line": 33,
+          "end_line": 74,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -8442,8 +8603,8 @@
           "message": "Job 'plan' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-npm-independent-packages.yml",
-          "start_line": 32,
-          "end_line": 73,
+          "start_line": 33,
+          "end_line": 74,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -8453,8 +8614,8 @@
           "message": "Job 'release' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-npm-independent-packages.yml",
-          "start_line": 91,
-          "end_line": 197,
+          "start_line": 92,
+          "end_line": 202,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -8464,8 +8625,8 @@
           "message": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-npm-independent-packages.yml",
-          "start_line": 199,
-          "end_line": 257,
+          "start_line": 204,
+          "end_line": 262,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -8625,7 +8786,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-pr.yml",
           "start_line": 95,
-          "end_line": 343,
+          "end_line": 344,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -8635,8 +8796,8 @@
           "message": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-pr.yml",
-          "start_line": 241,
-          "end_line": 243,
+          "start_line": 242,
+          "end_line": 244,
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
@@ -8669,7 +8830,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release-pr.yml",
           "start_line": 95,
-          "end_line": 343,
+          "end_line": 344,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -9142,11 +9303,11 @@
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'compat' step 2 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'compat' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/run-compat-tests.yml",
-          "start_line": 56,
-          "end_line": 101,
+          "start_line": 67,
+          "end_line": 134,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {

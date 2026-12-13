@@ -92,7 +92,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_46ed6d56_a573_48f7_909c_6236cbf5b212["46ed6d56-a573-48f7-909c-6236cbf5b212"]:::atlasCategory
+        mod_b4e5bcbd_33d7_4b2a_b09b_93bf7b9394ec["b4e5bcbd-33d7-4b2a-b09b-93bf7b9394ec"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_auto_approve_dependabot_yml_dependabot["auto-approve-dependabot.yml#dependabot"]:::atlasJob
@@ -102,20 +102,20 @@ flowchart LR
         job_pr_labeler_yml_triage["pr-labeler.yml#triage"]:::atlasJob
         job_stale_branches_yml_stale_branches["stale-branches.yml#stale_branches"]:::atlasJob
     end
-    mod_46ed6d56_a573_48f7_909c_6236cbf5b212 -->|BUILT_BY| job_auto_approve_dependabot_yml_dependabot
-    mod_46ed6d56_a573_48f7_909c_6236cbf5b212 -->|BUILT_BY| job_auto_merge_yml_automerge
-    mod_46ed6d56_a573_48f7_909c_6236cbf5b212 -->|BUILT_BY| job_auto_tag_yml_build
-    mod_46ed6d56_a573_48f7_909c_6236cbf5b212 -->|BUILT_BY| job_issue_labeler_yml_triage
-    mod_46ed6d56_a573_48f7_909c_6236cbf5b212 -->|BUILT_BY| job_pr_labeler_yml_triage
-    mod_46ed6d56_a573_48f7_909c_6236cbf5b212 -->|BUILT_BY| job_stale_branches_yml_stale_branches
+    mod_b4e5bcbd_33d7_4b2a_b09b_93bf7b9394ec -->|BUILT_BY| job_auto_approve_dependabot_yml_dependabot
+    mod_b4e5bcbd_33d7_4b2a_b09b_93bf7b9394ec -->|BUILT_BY| job_auto_merge_yml_automerge
+    mod_b4e5bcbd_33d7_4b2a_b09b_93bf7b9394ec -->|BUILT_BY| job_auto_tag_yml_build
+    mod_b4e5bcbd_33d7_4b2a_b09b_93bf7b9394ec -->|BUILT_BY| job_issue_labeler_yml_triage
+    mod_b4e5bcbd_33d7_4b2a_b09b_93bf7b9394ec -->|BUILT_BY| job_pr_labeler_yml_triage
+    mod_b4e5bcbd_33d7_4b2a_b09b_93bf7b9394ec -->|BUILT_BY| job_stale_branches_yml_stale_branches
 ```
 
-- `46ed6d56-a573-48f7-909c-6236cbf5b212` (code_module) --[BUILT_BY]--> `auto-approve-dependabot.yml#dependabot` (ci_job)
-- `46ed6d56-a573-48f7-909c-6236cbf5b212` (code_module) --[BUILT_BY]--> `auto-merge.yml#automerge` (ci_job)
-- `46ed6d56-a573-48f7-909c-6236cbf5b212` (code_module) --[BUILT_BY]--> `auto-tag.yml#build` (ci_job)
-- `46ed6d56-a573-48f7-909c-6236cbf5b212` (code_module) --[BUILT_BY]--> `issue-labeler.yml#triage` (ci_job)
-- `46ed6d56-a573-48f7-909c-6236cbf5b212` (code_module) --[BUILT_BY]--> `pr-labeler.yml#triage` (ci_job)
-- `46ed6d56-a573-48f7-909c-6236cbf5b212` (code_module) --[BUILT_BY]--> `stale-branches.yml#stale_branches` (ci_job)
+- `b4e5bcbd-33d7-4b2a-b09b-93bf7b9394ec` (code_module) --[BUILT_BY]--> `auto-approve-dependabot.yml#dependabot` (ci_job)
+- `b4e5bcbd-33d7-4b2a-b09b-93bf7b9394ec` (code_module) --[BUILT_BY]--> `auto-merge.yml#automerge` (ci_job)
+- `b4e5bcbd-33d7-4b2a-b09b-93bf7b9394ec` (code_module) --[BUILT_BY]--> `auto-tag.yml#build` (ci_job)
+- `b4e5bcbd-33d7-4b2a-b09b-93bf7b9394ec` (code_module) --[BUILT_BY]--> `issue-labeler.yml#triage` (ci_job)
+- `b4e5bcbd-33d7-4b2a-b09b-93bf7b9394ec` (code_module) --[BUILT_BY]--> `pr-labeler.yml#triage` (ci_job)
+- `b4e5bcbd-33d7-4b2a-b09b-93bf7b9394ec` (code_module) --[BUILT_BY]--> `stale-branches.yml#stale_branches` (ci_job)
 
 
 ## CI/CD Pipeline Topology

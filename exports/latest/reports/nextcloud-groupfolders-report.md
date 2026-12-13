@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/groupfolders
 # Repository Architecture Analysis: nextcloud/groupfolders
 
 ## Metadata
-- **SHA**: `2a23ad33d0c3f90955f15febc37cbb3e82b2c318`
+- **SHA**: `b7b8878c0e32a65e3f3d6754af1cfbc33356efa5`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.52
 - **avg_cyclomatic_complexity**: 1.48
-- **component_count**: 243
+- **component_count**: 249
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
-- **duplication_pct**: 4.17
+- **duplication_pct**: 4.13
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 270
+- **files_analyzed**: 276
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 100 entry(ies)
-- **loc**: 37886
+- **loc**: 38200
 - **max_cognitive_complexity**: 6
 - **max_cyclomatic_complexity**: 6
-- **sloc**: 20234
-- **test_file_count**: 160
+- **sloc**: 20445
+- **test_file_count**: 166
 
 # Architecture: nextcloud/groupfolders
 
 ## Context
 - **Repository**: `nextcloud/groupfolders`
-- **SHA**: `2a23ad33d0c3f90955f15febc37cbb3e82b2c318`
+- **SHA**: `b7b8878c0e32a65e3f3d6754af1cfbc33356efa5`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/groupfolders (243 components)"]):::atlasRoot
-    subgraph sg_dir_0_tests["tests (130)"]
+    repo_root(["nextcloud/groupfolders (249 components)"]):::atlasRoot
+    subgraph sg_dir_0_tests["tests (136)"]
       direction TB
-      dir_0_tests["tests (130)"]:::atlasCategory
-      sub_0_0_stubs["stubs (114)"]:::atlasWorkflow
+      dir_0_tests["tests (136)"]:::atlasCategory
+      sub_0_0_stubs["stubs (120)"]:::atlasWorkflow
       dir_0_tests --> sub_0_0_stubs
       sub_0_1_ACL["ACL (7)"]:::atlasWorkflow
       dir_0_tests --> sub_0_1_ACL
@@ -84,9 +84,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 243 across 4 module group(s):
+Showing top 60 representative components out of 249 across 4 module group(s):
 
-- **Module `tests`** (130 components — module: 130)
+- **Module `tests`** (136 components — module: 136)
 - **Module `lib`** (109 components — module: 109)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `templates`** (2 components — module: 2)
@@ -154,13 +154,13 @@ Showing top 60 representative components out of 243 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (59.19/100)
-- **Technical Debt Score**: 40.81
-- **Estimated Remediation Effort**: 72.04h
+- **Overall Grade**: `F` (59.20/100)
+- **Technical Debt Score**: 40.80
+- **Estimated Remediation Effort**: 72.03h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `A` | 93.75 | 0.20 | avg_cc=1.48, max_cc=6, duplication=4.17%, dead_code=0 |
+| Code Quality | `A` | 93.81 | 0.20 | avg_cc=1.48, max_cc=6, duplication=4.13%, dead_code=0 |
 | Dependency Health | `A` | 99.60 | 0.15 | dependencies=1000, outdated=0, vulnerable=8, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.52, max_cognitive=6, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=54, parallel_branches=True |

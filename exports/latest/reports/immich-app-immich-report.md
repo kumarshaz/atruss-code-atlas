@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for immich-app/immich
 # Repository Architecture Analysis: immich-app/immich
 
 ## Metadata
-- **SHA**: `a703878dd77033f004c065951ab13622e35190bf`
+- **SHA**: `a24ee80125fa0450527b52065fc80d4c57e82e19`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 6.7
 - **avg_cyclomatic_complexity**: 7.19
-- **component_count**: 257
-- **dead_code_count**: 237
+- **component_count**: 261
+- **dead_code_count**: 238
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 86.35
+- **duplication_pct**: 86.39
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1392
+- **files_analyzed**: 1405
 - **fitness_passed**: False
 - **fitness_violation_count**: 6
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 216313
+- **loc**: 219261
 - **max_cognitive_complexity**: 142
 - **max_cyclomatic_complexity**: 101
-- **sloc**: 183462
-- **test_file_count**: 652
+- **sloc**: 186020
+- **test_file_count**: 657
 
 # Architecture: immich-app/immich
 
 ## Context
 - **Repository**: `immich-app/immich`
-- **SHA**: `a703878dd77033f004c065951ab13622e35190bf`
+- **SHA**: `a24ee80125fa0450527b52065fc80d4c57e82e19`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["immich-app/immich (257 components)"]):::atlasRoot
-    subgraph sg_dir_0_server["server (181)"]
+    repo_root(["immich-app/immich (261 components)"]):::atlasRoot
+    subgraph sg_dir_0_server["server (185)"]
       direction TB
-      dir_0_server["server (181)"]:::atlasCategory
-      sub_0_0_src["src (180)"]:::atlasWorkflow
+      dir_0_server["server (185)"]:::atlasCategory
+      sub_0_0_src["src (184)"]:::atlasWorkflow
       dir_0_server --> sub_0_0_src
       sub_0_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_0_server --> sub_0_1__module_root_
@@ -102,9 +102,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 257 across 11 module group(s):
+Showing top 60 representative components out of 261 across 11 module group(s):
 
-- **Module `server`** (181 components — DATA_ACCESS_LAYER: 64, SERVICE: 57, API_ROUTE: 50)
+- **Module `server`** (185 components — DATA_ACCESS_LAYER: 66, SERVICE: 58, API_ROUTE: 51)
 - **Module `native`** (38 components — module: 37, MODULE: 1)
 - **Module `machine-learning`** (10 components — DATA_ACCESS_LAYER: 7, API_ROUTE: 3)
 - **Module `packages`** (9 components — MODULE: 6, SERVICE: 3)
@@ -154,6 +154,9 @@ Showing top 60 representative components out of 257 across 11 module group(s):
 - **AssetMediaService** (`server/src/services/asset-media.service.ts`): SERVICE
 - **AssetRepository** (`server/src/repositories/asset.repository.ts`): DATA_ACCESS_LAYER
 - **AssetService** (`server/src/services/asset.service.ts`): SERVICE
+- **AssetUploadController** (`server/src/controllers/asset-upload.controller.ts`): API_ROUTE
+- **AssetUploadRepository** (`server/src/repositories/asset-upload.repository.ts`): DATA_ACCESS_LAYER
+- **AssetUploadService** (`server/src/services/asset-upload.service.ts`): SERVICE
 - **AuthAdminController** (`server/src/controllers/auth-admin.controller.ts`): API_ROUTE
 - **AuthAdminService** (`server/src/services/auth-admin.service.ts`): SERVICE
 - **AuthChallengeRepository** (`server/src/repositories/auth-challenge.repository.ts`): DATA_ACCESS_LAYER
@@ -173,23 +176,20 @@ Showing top 60 representative components out of 257 across 11 module group(s):
 - **CryptoRepository** (`server/src/repositories/crypto.repository.ts`): DATA_ACCESS_LAYER
 - **DatabaseBackupController** (`server/src/controllers/database-backup.controller.ts`): API_ROUTE
 - **DatabaseBackupService** (`server/src/services/database-backup.service.ts`): SERVICE
-- **DatabaseRepository** (`server/src/repositories/database.repository.ts`): DATA_ACCESS_LAYER
-- **DatabaseService** (`server/src/services/database.service.ts`): SERVICE
-- **DownloadController** (`server/src/controllers/download.controller.ts`): API_ROUTE
 
 ## 6-Dimension Repository Scorecard
 
 - **Overall Grade**: `F` (27.72/100)
 - **Technical Debt Score**: 72.28
-- **Estimated Remediation Effort**: 467.09h
+- **Estimated Remediation Effort**: 446.85h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 13.24 | 0.20 | avg_cc=7.19, max_cc=101, duplication=86.35%, dead_code=237 |
-| Dependency Health | `A` | 97.13 | 0.15 | dependencies=748, outdated=0, vulnerable=43, has_lockfile=True |
+| Code Quality | `F` | 13.24 | 0.20 | avg_cc=7.19, max_cc=101, duplication=86.39%, dead_code=238 |
+| Dependency Health | `A` | 97.13 | 0.15 | dependencies=749, outdated=0, vulnerable=43, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=6.70, max_cognitive=142, fitness_violations=6, oversized_files=21 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=82, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=172, secrets=51, pipeline_security_findings=1 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=27, operational_antipatterns=83, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=151, secrets=51, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -197,7 +197,7 @@ Showing top 60 representative components out of 257 across 11 module group(s):
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (ping -> PreloadModelData)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (predict -> PreloadModelData)
 - **[HIGH] `ATRUSS-ARCH-001` (LAYER_VIOLATION)**: API_ROUTE cannot directly import DATA_ACCESS_LAYER when SERVICE components exist. (root -> PreloadModelData)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.35) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (86.39) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (142.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (101.0) exceeds policy threshold (20.0).
 
@@ -216,16 +216,14 @@ Showing top 60 representative components out of 257 across 11 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 748 | **Vulnerabilities**: 172 | **Secrets**: 51
+- **Dependencies Parsed**: 749 | **Vulnerabilities**: 151 | **Secrets**: 51
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-22wc-j8c9-7gxg`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-27r3-jxmh-p828`** `body-parser` `2.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-27x4-j476-jp5f`** `setuptools` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2jv5-9r88-3w3p`** `python-multipart` `0.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2qvq-rjwj-gvw9`** `handlebars` `4.7.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2w6w-674q-4c4q`** `handlebars` `4.7.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-386w-3w6q-9c53`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-39m8-27wv-hr27`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3mfm-83xf-c92r`** `handlebars` `4.7.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3p4h-7m6x-2hcm`** `multer` `2.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -237,28 +235,30 @@ Showing top 60 representative components out of 257 across 11 module group(s):
 - **[MEDIUM] `GHSA-4w7w-66w2-5vf9`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-535w-7cp7-47q4`** `multer` `2.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5528-5vmv-3xc2`** `multer` `2.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-57mc-wxv7-332q`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.0.16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `8.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-59g5-xgcq-4qw3`** `python-multipart` `0.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-5qxg-3g64-7g62`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5rjg-fvgr-3xxf`** `setuptools` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5rvq-cxj2-64vf`** `python-multipart` `0.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.0.16` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `8.0.12` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-69rv-9gxw-r2jh`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6cf5-gc4q-fm3x`** `@sveltejs/kit` `3.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.4.25` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-6hxh-7x44-pwfg`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6jv3-5f52-599m`** `python-multipart` `0.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6vj9-mwq6-2f5v`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6w46-j5rx-g56g`** `pytest` `7.3.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-6w8w-m5rc-xhvp`** `filelock` `4.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-724g-mxrg-4qvm`** `js-yaml` `5.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-72gw-mp4g-v24j`** `multer` `2.0.2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `8.4.25` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-7rx3-28cr-v5wh`** `handlebars` `4.7.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-85x2-q946-cp5h`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8c8m-p3m8-cjg8`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8r5x-fm3f-whwj`** `handlebars` `4.7.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-8rrh-rw8j-w5fx`** `wheel` `` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-8rrh-rw8j-w5fx`** `wheel` `0.45.1` (fixed: `none`, REACHABLE_FROM_CI)
+- **[MEDIUM] `GHSA-8vvx-rff5-p5rq`** `nodemailer` `10.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `docs/docs/administration/oauth.md:161` (`client_secret: '$pbk***REDACTED***'`)
@@ -308,13 +308,13 @@ Showing top 60 representative components out of 257 across 11 module group(s):
 - `gunicorn` `21.1.0` (PyPI, `machine-learning/pyproject.toml`)
 - `gunicorn` `27.0.1` (PyPI, `machine-learning/uv.lock`)
 - `httpx` `0.24.1` (PyPI, `machine-learning/pyproject.toml`)
-- `httpx` `0.28.1` (PyPI, `machine-learning/uv.lock`)
+- `httpx` `0.29.0` (PyPI, `machine-learning/uv.lock`)
 - `huggingface-hub` `1.0` (PyPI, `machine-learning/pyproject.toml`)
 - `huggingface-hub` `1.33.0` (PyPI, `machine-learning/uv.lock`)
 - `immich-model` `*` (PyPI, `machine-learning/pyproject.toml`)
 - `immich-model` `0.2.0` (PyPI, `machine-learning/uv.lock`)
 - `locust` `2.15.1` (PyPI, `machine-learning/pyproject.toml`)
-- `locust` `2.47.0` (PyPI, `machine-learning/uv.lock`)
+- `locust` `2.48.0` (PyPI, `machine-learning/uv.lock`)
 - `mypy` `1.3.0` (PyPI, `machine-learning/pyproject.toml`)
 - `mypy` `2.4.1` (PyPI, `machine-learning/uv.lock`)
 - `numpy` `2.4.0` (PyPI, `machine-learning/pyproject.toml`)
@@ -333,7 +333,7 @@ Showing top 60 representative components out of 257 across 11 module group(s):
 - `nvidia-curand-cu12` `10.3.3.141` (PyPI, `machine-learning/uv.lock`)
 - `onnx` `1.22.0` (PyPI, `machine-learning/pyproject.toml`)
 - `onnx` `1.23.2` (PyPI, `machine-learning/uv.lock`)
-- ... (+718 more dependencies)
+- ... (+719 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -722,9 +722,9 @@ graph TD;
     end
     pipeline_root --> wf_12_Draft_new_release
   end
-  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (4 workflows · 27 jobs)"]
+  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (4 workflows · 28 jobs)"]
     direction TB
-    wf_4_Check_OpenAPI["Check OpenAPI (2 jobs)"]:::atlasWorkflow
+    wf_4_Check_OpenAPI["Check OpenAPI (3 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_4_Check_OpenAPI
     wf_25_Test["Test (22 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_25_Test

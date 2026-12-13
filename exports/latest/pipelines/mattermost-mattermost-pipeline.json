@@ -1,8 +1,8 @@
 {
   "org": "mattermost",
   "repository": "mattermost",
-  "sha": "54d229fba8c6f4d4688bc9102ad3f8b5aeb15740",
-  "analyzed_at": "2026-12-06T16:10:30Z",
+  "sha": "dc8079d73f0f642fffa1c03934dcc54f9700448a",
+  "analyzed_at": "2026-12-13T22:37:40Z",
   "workflows": [
     {
       "id": "api.yml",
@@ -1441,28 +1441,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'autofix' step 1 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-watch@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-autofix-on-merge.yml",
-          "start_line": 50,
-          "end_line": 50,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'autofix' step 3 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-watch/record@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-autofix-on-merge.yml",
-          "start_line": 136,
-          "end_line": 136,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -1779,7 +1757,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-tests-ci.yml",
           "start_line": 140,
-          "end_line": 269,
+          "end_line": 273,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1932,17 +1910,6 @@
           "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
         },
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'prepare-run' step 6 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-cypress-template.yml",
-          "start_line": 226,
-          "end_line": 226,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -2053,17 +2020,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'skip' step 4 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-cypress.yml",
-          "start_line": 204,
-          "end_line": 204,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -2125,52 +2081,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lane-result' step 3 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-lane-result.yml",
-          "start_line": 119,
-          "end_line": 119,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lane-result' step 5 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-lane-result.yml",
-          "start_line": 166,
-          "end_line": 166,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lane-result' step 8 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-triage@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-lane-result.yml",
-          "start_line": 221,
-          "end_line": 221,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lane-result' step 10 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-lane-result.yml",
-          "start_line": 272,
-          "end_line": 272,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "e2e-tests-on-merge.yml",
@@ -2389,7 +2300,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-tests-on-merge.yml",
           "start_line": 22,
-          "end_line": 88,
+          "end_line": 89,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -2399,8 +2310,8 @@
           "message": "Job 'check-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/e2e-tests-on-merge.yml",
-          "start_line": 89,
-          "end_line": 131,
+          "start_line": 90,
+          "end_line": 132,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -2666,17 +2577,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'override-status' step 4 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-override-status.yml",
-          "start_line": 137,
-          "end_line": 137,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -2835,17 +2735,6 @@
         "max_blast_radius": 4
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'prepare-run' step 6 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-playwright-rolling-upgrades-template.yml",
-          "start_line": 195,
-          "end_line": 195,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -3120,17 +3009,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'prepare-run' step 6 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-playwright-template.yml",
-          "start_line": 196,
-          "end_line": 196,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -3261,17 +3139,6 @@
       },
       "anti_patterns": [
         {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'skip' step 4 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-playwright.yml",
-          "start_line": 214,
-          "end_line": 214,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
@@ -3358,19 +3225,7 @@
         ],
         "max_blast_radius": 0
       },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'rerun' step 1 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-rerun@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-rerun.yml",
-          "start_line": 29,
-          "end_line": 29,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        }
-      ]
+      "anti_patterns": []
     },
     {
       "id": "e2e-tests-status-wiring.yml",
@@ -3474,17 +3329,6 @@
         "max_blast_radius": 0
       },
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'approve-e2e' step 5 uses unpinned action 'mattermost/mattermost-test-automation-toolkit/actions/e2e-test-status@main'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/e2e-tests-verified-label.yml",
-          "start_line": 145,
-          "end_line": 145,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
@@ -3662,13 +3506,6 @@
           "needs": []
         },
         {
-          "id": "check-files",
-          "name": "Report non-English translation file changes",
-          "runner": "ubuntu-22.04",
-          "steps_count": 3,
-          "needs": []
-        },
-        {
           "id": "verify",
           "name": "Verify translations",
           "runner": "ubuntu-24.04",
@@ -3686,7 +3523,7 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 4,
+        "node_count": 3,
         "edge_count": 1,
         "is_valid_dag": true,
         "max_depth": 1
@@ -3696,28 +3533,24 @@
         "betweenness_centrality": {
           "buildenv": 0.0,
           "check-changes": 0.0,
-          "check-files": 0.0,
           "verify": 0.0
         },
         "pagerank": {
-          "buildenv": 0.206186,
-          "check-changes": 0.206186,
-          "check-files": 0.206186,
-          "verify": 0.381443
+          "buildenv": 0.25974,
+          "check-changes": 0.25974,
+          "verify": 0.48052
         },
         "downstream_impact": {
           "buildenv": [
             "verify"
           ],
           "check-changes": [],
-          "check-files": [],
           "verify": []
         },
         "critical_nodes": [
           "verify",
           "buildenv",
-          "check-changes",
-          "check-files"
+          "check-changes"
         ],
         "max_blast_radius": 1
       },
@@ -3729,19 +3562,8 @@
           "message": "Job 'buildenv' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/i18n-ci-template.yml",
-          "start_line": 28,
-          "end_line": 56,
-          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-012",
-          "type": "NO_TIMEOUT",
-          "severity": "LOW",
-          "message": "Job 'check-files' omits 'timeout-minutes', risking 360-minute hung runners.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/i18n-ci-template.yml",
-          "start_line": 58,
-          "end_line": 81,
+          "start_line": 33,
+          "end_line": 61,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3751,8 +3573,8 @@
           "message": "Job 'verify' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/i18n-ci-template.yml",
-          "start_line": 82,
-          "end_line": 104,
+          "start_line": 63,
+          "end_line": 85,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -3762,8 +3584,8 @@
           "message": "Job 'check-changes' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/i18n-ci-template.yml",
-          "start_line": 106,
-          "end_line": 132,
+          "start_line": 87,
+          "end_line": 113,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

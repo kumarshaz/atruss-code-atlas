@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for apache/cayenne
 # Repository Architecture Analysis: apache/cayenne
 
 ## Metadata
-- **SHA**: `0773985cfb7ff39b8de22cea829159a0680e9635`
+- **SHA**: `0d7043e07146edff96a69983d09de23cc4f99668`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.42
+- **avg_cognitive_complexity**: 1.41
 - **avg_cyclomatic_complexity**: 1.91
 - **component_count**: 25
-- **dead_code_count**: 162
+- **dead_code_count**: 159
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 93.66
+- **duplication_pct**: 93.59
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 3500
+- **files_analyzed**: 3501
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 421536
+- **loc**: 421079
 - **max_cognitive_complexity**: 1691
 - **max_cyclomatic_complexity**: 516
-- **sloc**: 260559
-- **test_file_count**: 2137
+- **sloc**: 260497
+- **test_file_count**: 2063
 
 # Architecture: apache/cayenne
 
 ## Context
 - **Repository**: `apache/cayenne`
-- **SHA**: `0773985cfb7ff39b8de22cea829159a0680e9635`
+- **SHA**: `0d7043e07146edff96a69983d09de23cc4f99668`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -133,20 +133,20 @@ graph TD;
 
 - **Overall Grade**: `F` (41.69/100)
 - **Technical Debt Score**: 58.31
-- **Estimated Remediation Effort**: 134.31h
+- **Estimated Remediation Effort**: 133.55h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.91, max_cc=516, duplication=93.66%, dead_code=162 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.91, max_cc=516, duplication=93.59%, dead_code=159 |
 | Dependency Health | `B` | 82.95 | 0.15 | dependencies=146, outdated=0, vulnerable=6, has_lockfile=False |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.42, max_cognitive=1691, fitness_violations=3, oversized_files=23 |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=1.41, max_cognitive=1691, fitness_violations=3, oversized_files=23 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=4, operational_antipatterns=8, parallel_branches=True |
 | Security | `F` | 6.00 | 0.20 | vulnerabilities=10, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.66) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.59) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (1691.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (516.0) exceeds policy threshold (20.0).
 

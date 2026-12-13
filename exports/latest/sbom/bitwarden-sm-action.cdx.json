@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:f9f7681a-b43b-4396-990a-afac09198c8e",
+  "serialNumber": "urn:uuid:670721a6-f3b1-44a6-8ba9-0529ba4be759",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/bitwarden/sm-action@5026bec09eec497aeda6b1c23dbe3e37055791cb",
+      "bom-ref": "pkg:github/bitwarden/sm-action@b7f7d3dbd23dcdb983969dc724f07c392c337ce2",
       "name": "bitwarden/sm-action",
-      "version": "5026bec09eec497aeda6b1c23dbe3e37055791cb"
+      "version": "b7f7d3dbd23dcdb983969dc724f07c392c337ce2"
     }
   },
   "components": [
@@ -134,10 +134,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/anyhow@1.0.102",
+      "bom-ref": "pkg:cargo/anyhow@1.0.105",
       "name": "anyhow",
-      "version": "1.0.102",
-      "purl": "pkg:cargo/anyhow@1.0.102",
+      "version": "1.0.105",
+      "purl": "pkg:cargo/anyhow@1.0.105",
       "scope": "required",
       "properties": [
         {
@@ -8165,9 +8165,9 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/bitwarden/sm-action@5026bec09eec497aeda6b1c23dbe3e37055791cb",
+      "ref": "pkg:github/bitwarden/sm-action@b7f7d3dbd23dcdb983969dc724f07c392c337ce2",
       "dependsOn": [
-        "pkg:cargo/anyhow@1.0.102",
+        "pkg:cargo/anyhow@1.0.105",
         "pkg:cargo/bitwarden@2.1.0",
         "pkg:cargo/tokio@1.50.0",
         "pkg:cargo/uuid@1.24.1"
@@ -8194,7 +8194,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/anyhow@1.0.102",
+      "ref": "pkg:cargo/anyhow@1.0.105",
       "dependsOn": []
     },
     {
@@ -9854,39 +9854,6 @@
       ]
     },
     {
-      "id": "RUSTSEC-2026-0190",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0190"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:cargo/anyhow@1.0.102",
-          "versions": [
-            {
-              "version": "1.0.102",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
       "id": "RUSTSEC-2026-0285",
       "source": {
         "name": "OSV",
@@ -10497,6 +10464,105 @@
           "versions": [
             {
               "version": "5.0.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0649"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.151",
+          "versions": [
+            {
+              "version": "1.0.151",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0650"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.151",
+          "versions": [
+            {
+              "version": "1.0.151",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0659"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.151",
+          "versions": [
+            {
+              "version": "1.0.151",
               "status": "affected"
             }
           ]

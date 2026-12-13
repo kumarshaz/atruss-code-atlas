@@ -1,8 +1,8 @@
 {
   "org": "bitwarden",
   "repository": "android",
-  "sha": "1862658f0766728c3ff9fae66ab022beb80b764d",
-  "analyzed_at": "2026-12-06T16:10:32Z",
+  "sha": "de421f91faa241fb729447485f7612a4a7366284",
+  "analyzed_at": "2026-12-13T22:37:41Z",
   "workflows": [
     {
       "id": "_version.yml",
@@ -640,6 +640,59 @@
           "file_source": ".github/workflows/cron-sync-google-priviledged-browsers.yml",
           "start_line": 15,
           "end_line": 99,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "cron-update-public-suffix-list.yml",
+      "path": ".github/workflows/cron-update-public-suffix-list.yml",
+      "name": "Cron / Update public suffix list",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "jobs": [
+        {
+          "id": "update-psl",
+          "name": "Update Public Suffix List",
+          "runner": "ubuntu-24.04",
+          "steps_count": 7,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "update-psl": 0.0
+        },
+        "pagerank": {
+          "update-psl": 1.0
+        },
+        "downstream_impact": {
+          "update-psl": []
+        },
+        "critical_nodes": [
+          "update-psl"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'update-psl' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/cron-update-public-suffix-list.yml",
+          "start_line": 14,
+          "end_line": 102,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -1576,7 +1629,7 @@
           "id": "test",
           "name": "Test Device",
           "runner": "ubuntu-24.04",
-          "steps_count": 11,
+          "steps_count": 12,
           "needs": []
         }
       ],

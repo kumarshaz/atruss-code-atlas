@@ -141,7 +141,7 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 
 - **Overall Grade**: `F` (54.03/100)
 - **Technical Debt Score**: 45.97
-- **Estimated Remediation Effort**: 299.43h
+- **Estimated Remediation Effort**: 301.43h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -149,7 +149,7 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 | Dependency Health | `A` | 96.97 | 0.15 | dependencies=1302, outdated=0, vulnerable=79, has_lockfile=True |
 | Maintainability | `F` | 47.00 | 0.15 | avg_cognitive=3.43, max_cognitive=103, fitness_violations=3, oversized_files=2 |
 | Pipeline Health | `A` | 91.00 | 0.15 | workflows=1, operational_antipatterns=2, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=262, secrets=0, pipeline_security_findings=2 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=264, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -160,7 +160,7 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1302 | **Vulnerabilities**: 262 | **Secrets**: 0
+- **Dependencies Parsed**: 1302 | **Vulnerabilities**: 264 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2328-f5f3-gj25`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -181,6 +181,7 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `6.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-35p6-xmwp-9g52`** `undici` `5.9.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-36p8-mvp6-cv38`** `wrangler` `2.4.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -202,7 +203,6 @@ Showing top 60 representative components out of 147 across 2 module group(s):
 - **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `6.0.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3xgq-45jj-v275`** `cross-spawn` `7.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4487-j8r4-4g2f`** `node-forge` `1.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@apihero/fetch` `0.1.0` (npm, `package-lock.json`)
@@ -247,7 +247,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_d74101f1_59e4_4621_80cd_6ad8d60f8ce4["d74101f1-59e4-4621-80cd-6ad8d60f8ce4"]:::atlasCategory
+        mod_799ea592_f7a3_4d9b_8ee5_1762843b2d3b["799ea592-f7a3-4d9b-8ee5-1762843b2d3b"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
@@ -255,12 +255,12 @@ flowchart LR
     subgraph ci_jobs["CI/CD Jobs"]
         job_main_yml_build["main.yml#build"]:::atlasJob
     end
-    mod_d74101f1_59e4_4621_80cd_6ad8d60f8ce4 -->|BUILT_BY| job_main_yml_build
-    mod_d74101f1_59e4_4621_80cd_6ad8d60f8ce4 -->|PACKAGED_BY| art_Dockerfile
+    mod_799ea592_f7a3_4d9b_8ee5_1762843b2d3b -->|BUILT_BY| job_main_yml_build
+    mod_799ea592_f7a3_4d9b_8ee5_1762843b2d3b -->|PACKAGED_BY| art_Dockerfile
 ```
 
-- `d74101f1-59e4-4621-80cd-6ad8d60f8ce4` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
-- `d74101f1-59e4-4621-80cd-6ad8d60f8ce4` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `799ea592-f7a3-4d9b-8ee5-1762843b2d3b` (code_module) --[BUILT_BY]--> `main.yml#build` (ci_job)
+- `799ea592-f7a3-4d9b-8ee5-1762843b2d3b` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology

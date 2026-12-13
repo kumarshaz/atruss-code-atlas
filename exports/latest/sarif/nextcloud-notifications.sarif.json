@@ -172,42 +172,10 @@
               }
             },
             {
-              "id": "GHSA-cf2h-pxjq-68xw",
-              "name": "VULNERABILITY_GHSA-cf2h-pxjq-68xw",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-cf2h-pxjq-68xw affecting minimatch."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-g3hv-75wg-m249",
               "name": "VULNERABILITY_GHSA-g3hv-75wg-m249",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-g3hv-75wg-m249 affecting minimatch."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-hqmv-qgp3-jx75",
-              "name": "VULNERABILITY_GHSA-hqmv-qgp3-jx75",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-hqmv-qgp3-jx75 affecting minimatch."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -319,7 +287,7 @@
                 },
                 "region": {
                   "startLine": 18,
-                  "endLine": 92
+                  "endLine": 88
                 }
               }
             }
@@ -335,7 +303,7 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'process' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -345,8 +313,89 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 94,
-                  "endLine": 232
+                  "startLine": 91,
+                  "endLine": 193
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/notifications",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-002",
+          "level": "warning",
+          "message": {
+            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/command-compile.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 176,
+                  "endLine": 179
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "nextcloud/notifications",
+            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'push' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/command-compile.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 196,
+                  "endLine": 335
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/notifications",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'failure' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/command-compile.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 336,
+                  "endLine": 348
                 }
               }
             }
@@ -1264,7 +1313,7 @@
                 },
                 "region": {
                   "startLine": 61,
-                  "endLine": 203
+                  "endLine": 215
                 }
               }
             }
@@ -1290,8 +1339,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 98,
-                  "endLine": 101
+                  "startLine": 93,
+                  "endLine": 96
                 }
               }
             }
@@ -1317,8 +1366,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 204,
-                  "endLine": 216
+                  "startLine": 216,
+                  "endLine": 228
                 }
               }
             }
@@ -1722,8 +1771,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 71
+                  "startLine": 22,
+                  "endLine": 77
                 }
               }
             }
@@ -1733,58 +1782,6 @@
             "category": "pipeline",
             "repository": "nextcloud/notifications",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "GHSA-c859-jr93-m5j4",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c859-jr93-m5j4] minimatch 10.2.3: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1275,
-                  "endLine": 1275
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/notifications"
-          }
-        },
-        {
-          "ruleId": "GHSA-g3hv-75wg-m249",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-g3hv-75wg-m249] minimatch 10.2.3: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1275,
-                  "endLine": 1275
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/notifications"
           }
         },
         {
@@ -1801,8 +1798,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5147,
-                  "endLine": 5147
+                  "startLine": 5148,
+                  "endLine": 5148
                 }
               }
             }
@@ -1827,8 +1824,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 6244,
-                  "endLine": 6244
+                  "startLine": 6245,
+                  "endLine": 6245
                 }
               }
             }
@@ -1853,8 +1850,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8216,
-                  "endLine": 8216
+                  "startLine": 8217,
+                  "endLine": 8217
                 }
               }
             }
@@ -1879,86 +1876,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8216,
-                  "endLine": 8216
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/notifications"
-          }
-        },
-        {
-          "ruleId": "GHSA-c859-jr93-m5j4",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-c859-jr93-m5j4] minimatch 11.0.3: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12331,
-                  "endLine": 12331
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/notifications"
-          }
-        },
-        {
-          "ruleId": "GHSA-cf2h-pxjq-68xw",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-cf2h-pxjq-68xw] minimatch 11.0.3: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12331,
-                  "endLine": 12331
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/notifications"
-          }
-        },
-        {
-          "ruleId": "GHSA-hqmv-qgp3-jx75",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-hqmv-qgp3-jx75] minimatch 11.0.3: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 12331,
-                  "endLine": 12331
+                  "startLine": 8217,
+                  "endLine": 8217
                 }
               }
             }

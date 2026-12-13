@@ -1,26 +1,26 @@
 {
   "repository": "langfuse/langfuse-cli",
-  "sha": "dcff1fa3bf32d4de9813a3632b82e8330f33c71a",
+  "sha": "c19b795e8c6dff792d9d9c8020e8603006f6ce5c",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 60,
     "loc": 11147,
-    "sloc": 10223,
+    "sloc": 10222,
     "component_count": 1,
     "avg_cyclomatic_complexity": 6.05,
     "max_cyclomatic_complexity": 72,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 6.59,
+    "avg_cognitive_complexity": 6.57,
     "max_cognitive_complexity": 128,
-    "duplication_pct": 65.7,
+    "duplication_pct": 65.59,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
       {
         "file": "src/cli.ts",
-        "loc": 1313,
-        "cyclomatic": 341,
-        "cognitive": 485
+        "loc": 1314,
+        "cyclomatic": 342,
+        "cognitive": 486
       },
       {
         "file": "src/contracts/compiler.ts",
@@ -71,12 +71,6 @@
         "cognitive": 62
       },
       {
-        "file": "conformance/src/runner.ts",
-        "loc": 164,
-        "cyclomatic": 29,
-        "cognitive": 56
-      },
-      {
         "file": "conformance/src/schema.ts",
         "loc": 164,
         "cyclomatic": 57,
@@ -87,6 +81,12 @@
         "loc": 207,
         "cyclomatic": 42,
         "cognitive": 51
+      },
+      {
+        "file": "conformance/src/runner.ts",
+        "loc": 156,
+        "cyclomatic": 27,
+        "cognitive": 50
       },
       {
         "file": "src/skills/options.ts",
@@ -1521,17 +1521,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 40.81,
+    "overall_score": 40.82,
     "overall_grade": "F",
-    "technical_debt_score": 59.19,
-    "remediation_hours": 62.44,
+    "technical_debt_score": 59.18,
+    "remediation_hours": 62.41,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 37.8,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=6.05, max_cc=72, duplication=65.70%, dead_code=0"
+        "details": "avg_cc=6.05, max_cc=72, duplication=65.59%, dead_code=0"
       },
       "security": {
         "name": "Security",
@@ -1542,10 +1542,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 37.23,
+        "score": 37.29,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=6.59, max_cognitive=128, fitness_violations=3, oversized_files=3"
+        "details": "avg_cognitive=6.57, max_cognitive=128, fitness_violations=3, oversized_files=3"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1712,7 +1712,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (65.7) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (65.59) exceeds policy threshold (15.0).",
       "source_component": "src/cli.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -1764,42 +1764,42 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "79580bea-d4de-4d42-bd86-bcdd9dde4dd9",
+      "source": "ae092018-0d17-40b8-94c6-a7646e03db1a",
       "source_type": "code_module",
       "target": "beta-release.yml#beta-version",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "79580bea-d4de-4d42-bd86-bcdd9dde4dd9",
+      "source": "ae092018-0d17-40b8-94c6-a7646e03db1a",
       "source_type": "code_module",
       "target": "ci.yml#conformance",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "79580bea-d4de-4d42-bd86-bcdd9dde4dd9",
+      "source": "ae092018-0d17-40b8-94c6-a7646e03db1a",
       "source_type": "code_module",
       "target": "zizmor.yml#zizmor",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "79580bea-d4de-4d42-bd86-bcdd9dde4dd9",
+      "source": "ae092018-0d17-40b8-94c6-a7646e03db1a",
       "source_type": "code_module",
       "target": "beta-release.yml#preparation",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "79580bea-d4de-4d42-bd86-bcdd9dde4dd9",
+      "source": "ae092018-0d17-40b8-94c6-a7646e03db1a",
       "source_type": "code_module",
       "target": "beta-release.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "79580bea-d4de-4d42-bd86-bcdd9dde4dd9",
+      "source": "ae092018-0d17-40b8-94c6-a7646e03db1a",
       "source_type": "code_module",
       "target": "release.yml#publish",
       "target_type": "ci_job",

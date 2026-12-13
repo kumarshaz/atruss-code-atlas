@@ -1,18 +1,18 @@
 {
   "repository": "getsentry/skills",
-  "sha": "a582c51ee29d0f35e6ac321340796f77d43da733",
+  "sha": "c6bfe453920f579a497019f3b03e8adbf182c32d",
   "ecosystem": "Python",
   "metrics": {
-    "files_analyzed": 9,
-    "loc": 2699,
-    "sloc": 2113,
+    "files_analyzed": 10,
+    "loc": 2822,
+    "sloc": 2218,
     "component_count": 0,
-    "avg_cyclomatic_complexity": 5.41,
+    "avg_cyclomatic_complexity": 5.5,
     "max_cyclomatic_complexity": 29,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 5.91,
+    "avg_cognitive_complexity": 6.03,
     "max_cognitive_complexity": 55,
-    "duplication_pct": 59.12,
+    "duplication_pct": 57.21,
     "dead_code_count": 2,
     "dead_code_symbols": [
       {
@@ -50,6 +50,12 @@
         "loc": 305,
         "cyclomatic": 52,
         "cognitive": 57
+      },
+      {
+        "file": "skills/review-loop/scripts/chat_transcript.py",
+        "loc": 123,
+        "cyclomatic": 46,
+        "cognitive": 48
       },
       {
         "file": "skills/iterate-pr/scripts/monitor_pr_checks.py",
@@ -389,6 +395,26 @@
         "confidence": 0.5
       },
       {
+        "source_file": "skills/review-loop/scripts/chat_transcript.py",
+        "target_symbol": "json",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "skills/review-loop/scripts/chat_transcript.py",
+        "target_symbol": "list",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "skills/review-loop/scripts/chat_transcript.py",
+        "target_symbol": "re",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "skills/review-loop/scripts/chat_transcript.py",
+        "target_symbol": "sys",
+        "confidence": 0.5
+      },
+      {
         "source_file": "skills/security-model/scripts/resolve_security_model.py",
         "target_symbol": "Path",
         "confidence": 0.5
@@ -562,26 +588,6 @@
         "source_file": "skills/skill-scanner/scripts/scan_skill.py",
         "target_symbol": "yaml",
         "confidence": 0.5
-      },
-      {
-        "source_file": "skills/skill-writer/scripts/quick_validate.py",
-        "target_symbol": "Path",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "skills/skill-writer/scripts/quick_validate.py",
-        "target_symbol": "argparse",
-        "confidence": 0.5
-      },
-      {
-        "source_file": "skills/skill-writer/scripts/quick_validate.py",
-        "target_symbol": "is_dir",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "skills/skill-writer/scripts/quick_validate.py",
-        "target_symbol": "json",
-        "confidence": 0.5
       }
     ],
     "framework": "Unknown",
@@ -591,17 +597,17 @@
   "pipelines": [],
   "architecture_components": [],
   "scorecard": {
-    "overall_score": 60.96,
+    "overall_score": 60.84,
     "overall_grade": "D",
-    "technical_debt_score": 39.04,
-    "remediation_hours": 28.08,
+    "technical_debt_score": 39.16,
+    "remediation_hours": 27.73,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 40.36,
+        "score": 40.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=5.41, max_cc=29, duplication=59.12%, dead_code=2"
+        "details": "avg_cc=5.50, max_cc=29, duplication=57.21%, dead_code=2"
       },
       "security": {
         "name": "Security",
@@ -612,10 +618,10 @@
       },
       "maintainability": {
         "name": "Maintainability",
-        "score": 49.27,
+        "score": 48.91,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=5.91, max_cognitive=55, fitness_violations=3, oversized_files=1"
+        "details": "avg_cognitive=6.03, max_cognitive=55, fitness_violations=3, oversized_files=1"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -648,7 +654,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (59.12) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (57.21) exceeds policy threshold (15.0).",
       "source_component": "skills/security-model/scripts/resolve_security_model.py",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

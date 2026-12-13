@@ -1,8 +1,8 @@
 {
   "org": "apache",
   "repository": "fluss",
-  "sha": "0258782e93be861f95b1c06031f8459fa7b6118d",
-  "analyzed_at": "2026-12-06T16:10:32Z",
+  "sha": "dd248463db64278c618b658442c997deac992858",
+  "analyzed_at": "2026-12-13T22:37:42Z",
   "workflows": [
     {
       "id": "ci-spark.yaml",
@@ -19,10 +19,17 @@
           "runner": "unspecified",
           "steps_count": 0,
           "needs": []
+        },
+        {
+          "id": "build-on-jdk17",
+          "name": "Java 17",
+          "runner": "unspecified",
+          "steps_count": 0,
+          "needs": []
         }
       ],
       "dag_metrics": {
-        "node_count": 1,
+        "node_count": 2,
         "edge_count": 0,
         "is_valid_dag": true,
         "max_depth": 0
@@ -33,20 +40,30 @@
           "source_job": "build-on-jdk11",
           "target_workflow": ".github/workflows/ci-template.yaml",
           "edge_type": "workflow_call"
+        },
+        {
+          "source_workflow": ".github/workflows/ci-spark.yaml",
+          "source_job": "build-on-jdk17",
+          "target_workflow": ".github/workflows/ci-template.yaml",
+          "edge_type": "workflow_call"
         }
       ],
       "blast_radius": {
         "betweenness_centrality": {
-          "build-on-jdk11": 0.0
+          "build-on-jdk11": 0.0,
+          "build-on-jdk17": 0.0
         },
         "pagerank": {
-          "build-on-jdk11": 1.0
+          "build-on-jdk11": 0.5,
+          "build-on-jdk17": 0.5
         },
         "downstream_impact": {
-          "build-on-jdk11": []
+          "build-on-jdk11": [],
+          "build-on-jdk17": []
         },
         "critical_nodes": [
-          "build-on-jdk11"
+          "build-on-jdk11",
+          "build-on-jdk17"
         ],
         "max_blast_radius": 0
       },
@@ -64,7 +81,7 @@
           "id": "build",
           "name": "${{ matrix.module }}",
           "runner": "self-hosted",
-          "steps_count": 8,
+          "steps_count": 9,
           "needs": []
         }
       ],
@@ -143,7 +160,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci-template.yaml",
           "start_line": 44,
-          "end_line": 112,
+          "end_line": 119,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -903,7 +920,7 @@
           "id": "build",
           "name": "build",
           "runner": "${{ startsWith(github.ref, 'refs/heads/release-') && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}",
-          "steps_count": 5,
+          "steps_count": 6,
           "needs": []
         }
       ],
@@ -938,7 +955,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/license-check.yml",
           "start_line": 40,
-          "end_line": 78,
+          "end_line": 89,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

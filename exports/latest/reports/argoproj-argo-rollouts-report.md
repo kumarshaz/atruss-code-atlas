@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for argoproj/argo-rollouts
 # Repository Architecture Analysis: argoproj/argo-rollouts
 
 ## Metadata
-- **SHA**: `cd933957e7e44f991acb7c1be92d24d6f2e1c39d`
+- **SHA**: `6ed0041767fd22d9e3e12dd1848a5d4915c5dadc`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for argoproj/argo-rollouts
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 248277
+- **loc**: 249790
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 221061
-- **test_file_count**: 285
+- **sloc**: 222210
+- **test_file_count**: 286
 
 # Architecture: argoproj/argo-rollouts
 
 ## Context
 - **Repository**: `argoproj/argo-rollouts`
-- **SHA**: `cd933957e7e44f991acb7c1be92d24d6f2e1c39d`
+- **SHA**: `6ed0041767fd22d9e3e12dd1848a5d4915c5dadc`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -195,20 +195,20 @@ Showing top 60 representative components out of 300 across 13 module group(s):
 
 - **Overall Grade**: `D` (60.14/100)
 - **Technical Debt Score**: 39.86
-- **Estimated Remediation Effort**: 324.46h
+- **Estimated Remediation Effort**: 330.46h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 97.58 | 0.15 | dependencies=2000, outdated=0, vulnerable=97, has_lockfile=True |
+| Dependency Health | `A` | 97.58 | 0.15 | dependencies=2001, outdated=0, vulnerable=97, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=13, operational_antipatterns=31, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=255, secrets=6, pipeline_security_findings=17 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=261, secrets=6, pipeline_security_findings=17 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2000 | **Vulnerabilities**: 255 | **Secrets**: 6
+- **Dependencies Parsed**: 2001 | **Vulnerabilities**: 261 | **Secrets**: 6
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -224,7 +224,10 @@ Showing top 60 representative components out of 300 across 13 module group(s):
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2vgq-wchc-25w7`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2wm5-q62r-hmrv`** `colord` `2.9.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `3.4.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `6.1.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-34x7-hfp2-rc4v`** `tar` `6.1.0` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.4.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.10` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -248,9 +251,6 @@ Showing top 60 representative components out of 300 across 13 module group(s):
 - **[MEDIUM] `GHSA-4p3w-j4w9-5jqw`** `moment` `2.29.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4v9v-hfq4-rm2v`** `webpack-dev-server` `4.7.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4v9v-hfq4-rm2v`** `webpack-dev-server` `4.15.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4vpr-x523-8j87`** `svgo` `1.3.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4vpr-x523-8j87`** `svgo` `2.8.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.23.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `docs/generated/notification-services/github.md:48` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -291,7 +291,7 @@ Showing top 60 representative components out of 300 across 13 module group(s):
 - `github.com/mitchellh/mapstructure` `1.5.0` (golang, `go.mod`)
 - `github.com/newrelic/newrelic-client-go/v2` `2.97.5` (golang, `go.mod`)
 - `github.com/prometheus/client_golang` `1.24.0` (golang, `go.mod`)
-- ... (+1970 more dependencies)
+- ... (+1971 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -303,7 +303,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_fcf9b878_40f6_4447_816e_b836938e8b1e["fcf9b878-40f6-4447-816e-b836938e8b1e"]:::atlasCategory
+        mod_e86fc339_f42d_49e6_b36c_deaf92ac7b81["e86fc339-f42d-49e6-b36c-deaf92ac7b81"]:::atlasCategory
         mod_manifests_crds["manifests/crds"]:::atlasCategory
         mod_manifests_role["manifests/role"]:::atlasCategory
         mod_test_kustomize_rollout["test/kustomize/rollout"]:::atlasCategory
@@ -324,9 +324,9 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_testing_yaml_test_e2e -->|DEPLOYS_TO| env_kubernetes
-    mod_fcf9b878_40f6_4447_816e_b836938e8b1e -->|DEPLOYED_BY| job_image_reuse_yaml_publish
-    mod_fcf9b878_40f6_4447_816e_b836938e8b1e -->|PACKAGED_BY| art_Dockerfile
-    mod_fcf9b878_40f6_4447_816e_b836938e8b1e -->|PACKAGED_BY| art_Dockerfile_dev
+    mod_e86fc339_f42d_49e6_b36c_deaf92ac7b81 -->|DEPLOYED_BY| job_image_reuse_yaml_publish
+    mod_e86fc339_f42d_49e6_b36c_deaf92ac7b81 -->|PACKAGED_BY| art_Dockerfile
+    mod_e86fc339_f42d_49e6_b36c_deaf92ac7b81 -->|PACKAGED_BY| art_Dockerfile_dev
     mod_manifests_crds -->|DEPLOYED_BY| job_testing_yaml_test_e2e
     mod_manifests_role -->|PACKAGED_BY| art_Dockerfile
     mod_manifests_role -->|PACKAGED_BY| art_Dockerfile_dev
@@ -342,9 +342,9 @@ flowchart LR
 ```
 
 - `testing.yaml#test-e2e` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `fcf9b878-40f6-4447-816e-b836938e8b1e` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
-- `fcf9b878-40f6-4447-816e-b836938e8b1e` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `fcf9b878-40f6-4447-816e-b836938e8b1e` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
+- `e86fc339-f42d-49e6-b36c-deaf92ac7b81` (code_module) --[DEPLOYED_BY]--> `image-reuse.yaml#publish` (ci_job)
+- `e86fc339-f42d-49e6-b36c-deaf92ac7b81` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `e86fc339-f42d-49e6-b36c-deaf92ac7b81` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)
 - `manifests/crds` (code_module) --[DEPLOYED_BY]--> `testing.yaml#test-e2e` (ci_job)
 - `manifests/role` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `manifests/role` (code_module) --[PACKAGED_BY]--> `Dockerfile.dev` (container)

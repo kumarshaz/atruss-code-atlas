@@ -1,18 +1,18 @@
 {
   "repository": "directus/directus",
-  "sha": "2395bac505d13257280d40bc449787e83d3f29cc",
+  "sha": "d104ddba0400fdc4302f28071a8870dbb25a1ce6",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 3504,
-    "loc": 427792,
-    "sloc": 338194,
+    "files_analyzed": 3520,
+    "loc": 429114,
+    "sloc": 339232,
     "component_count": 437,
     "avg_cyclomatic_complexity": 4.23,
     "max_cyclomatic_complexity": 81,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 5.1,
     "max_cognitive_complexity": 348,
-    "duplication_pct": 87.77,
+    "duplication_pct": 87.79,
     "dead_code_count": 65,
     "dead_code_symbols": [
       {
@@ -920,7 +920,7 @@
         "confidence": 0.8
       }
     ],
-    "test_file_count": 1392,
+    "test_file_count": 1403,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -2502,71 +2502,6 @@
         },
         "critical_nodes": [
           "prepare-release"
-        ],
-        "max_blast_radius": 0
-      }
-    },
-    {
-      "id": "preview-webhook.yml",
-      "path": ".github/workflows/preview-webhook.yml",
-      "name": "Preview Deployment",
-      "triggers": [
-        "pull_request"
-      ],
-      "jobs": {
-        "preview-labeled": {
-          "if": "github.event.pull_request.head.repo.full_name == github.repository && (\n  (github.event.action == 'labeled' && github.event.label.name == 'Preview') ||\n  (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'Preview'))\n)\n",
-          "runs-on": "ubuntu-latest",
-          "timeout-minutes": 5,
-          "concurrency": {
-            "group": "preview-label-${{ github.event.pull_request.number }}",
-            "cancel-in-progress": false
-          },
-          "steps": [
-            {
-              "name": "Call NF deploy webhook",
-              "env": {
-                "NEXT_BRANCH": "${{ github.event.pull_request.head.ref }}",
-                "PREVIEW_TOKEN": "${{ secrets.NORTHFLANK_PREVIEW_TOKEN }}",
-                "PULL_REQUEST_ID": "${{ github.event.pull_request.number }}",
-                "REPO_URL": "${{ github.event.pull_request.head.repo.clone_url }}"
-              },
-              "run": "curl -G \"https://webhooks.northflank.com/previews/${PREVIEW_TOKEN}\" \\\n--data-urlencode \"preview-source.pullRequestId=${PULL_REQUEST_ID}\" \\\n--data-urlencode \"preview-source.repoUrl=${REPO_URL}\" \\\n--data-urlencode \"next.branch=${NEXT_BRANCH}\"\n"
-            }
-          ]
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "preview-labeled",
-          "name": "preview-labeled",
-          "runner": "ubuntu-latest",
-          "steps_count": 1,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [],
-      "anti_patterns": [],
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "preview-labeled": 0.0
-        },
-        "pagerank": {
-          "preview-labeled": 1.0
-        },
-        "downstream_impact": {
-          "preview-labeled": []
-        },
-        "critical_nodes": [
-          "preview-labeled"
         ],
         "max_blast_radius": 0
       }
@@ -6781,21 +6716,21 @@
     "overall_score": 34.39,
     "overall_grade": "F",
     "technical_debt_score": 65.61,
-    "remediation_hours": 1302.71,
+    "remediation_hours": 1304.71,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 25.08,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=4.23, max_cc=81, duplication=87.77%, dead_code=65"
+        "details": "avg_cc=4.23, max_cc=81, duplication=87.79%, dead_code=65"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=1156, secrets=0, pipeline_security_findings=36"
+        "details": "vulnerabilities=1158, secrets=0, pipeline_security_findings=36"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -6823,7 +6758,7 @@
         "score": 16.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=18, operational_antipatterns=24, parallel_branches=True"
+        "details": "workflows=17, operational_antipatterns=24, parallel_branches=True"
       }
     }
   },
@@ -8730,11 +8665,13 @@
         "GHSA-23hp-3jrh-7fpw",
         "GHSA-25mm-r35j-6hgm",
         "GHSA-29xp-372q-xqph",
+        "GHSA-343g-5v7x-x325",
         "GHSA-34x7-hfp2-rc4v",
         "GHSA-3jfq-g458-7qm9",
         "GHSA-3wwj-8j6r-q339",
         "GHSA-4pf9-5fpx-xmr6",
         "GHSA-5955-9wpr-37jh",
+        "GHSA-5qxq-cgm8-6j7r",
         "GHSA-6wwr-g865-f46r",
         "GHSA-72fp-85cc-g945",
         "GHSA-7c32-79xj-j3jp",
@@ -21803,6 +21740,19 @@
       "line": 189
     },
     {
+      "id": "GHSA-343g-5v7x-x325",
+      "package": "tar",
+      "purl": "pkg:npm/tar",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "api/package.json",
+      "line": 189
+    },
+    {
       "id": "GHSA-34x7-hfp2-rc4v",
       "package": "tar",
       "purl": "pkg:npm/tar",
@@ -21856,6 +21806,19 @@
     },
     {
       "id": "GHSA-5955-9wpr-37jh",
+      "package": "tar",
+      "purl": "pkg:npm/tar",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "REACHABLE_FROM_RUNTIME",
+      "manifest_file": "api/package.json",
+      "line": 189
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
       "package": "tar",
       "purl": "pkg:npm/tar",
       "installed_version": "",
@@ -32989,7 +32952,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (87.77) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (87.79) exceeds policy threshold (15.0).",
       "source_component": "api/src/services/payload.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -33083,42 +33046,42 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16",
+      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
       "source_type": "code_module",
       "target": "release.yml#build-images",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16",
+      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
       "source_type": "code_module",
       "target": "release.yml#generate-sbom",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16",
+      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
       "source_type": "code_module",
       "target": "${{ matrix.variant.file }}",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16",
+      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16",
+      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
       "source_type": "code_module",
       "target": "Dockerfile.dhi",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "f7ad0ae7-ffb5-4c72-a3a1-5c5beaa01c16",
+      "source": "e8775b37-0139-4977-8bb7-a2e936fee674",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

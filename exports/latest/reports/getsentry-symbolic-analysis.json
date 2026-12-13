@@ -1,12 +1,12 @@
 {
   "repository": "getsentry/symbolic",
-  "sha": "845218e4772063835db66ee1f5a28e23321eaf94",
+  "sha": "1e532548dc7a04f32ac3633511f3068e8c23c371",
   "ecosystem": "Rust",
   "metrics": {
-    "files_analyzed": 153,
-    "loc": 52222,
-    "sloc": 35775,
-    "component_count": 134,
+    "files_analyzed": 154,
+    "loc": 52368,
+    "sloc": 35862,
+    "component_count": 135,
     "avg_cyclomatic_complexity": 1.52,
     "max_cyclomatic_complexity": 8,
     "ast_engine": "tree-sitter",
@@ -2169,12 +2169,6 @@
       "line": 1
     },
     {
-      "name": "elf",
-      "type": "module",
-      "file": "symbolic-debuginfo/src/elf.rs",
-      "line": 1
-    },
-    {
       "name": "function_builder",
       "type": "module",
       "file": "symbolic-debuginfo/src/function_builder.rs",
@@ -2238,6 +2232,18 @@
       "name": "types",
       "type": "module",
       "file": "symbolic-debuginfo/src/dwarf/types.rs",
+      "line": 1
+    },
+    {
+      "name": "mod",
+      "type": "module",
+      "file": "symbolic-debuginfo/src/elf/mod.rs",
+      "line": 1
+    },
+    {
+      "name": "parse",
+      "type": "module",
+      "file": "symbolic-debuginfo/src/elf/parse.rs",
       "line": 1
     },
     {
@@ -2778,10 +2784,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 57.66,
+    "overall_score": 57.61,
     "overall_grade": "F",
-    "technical_debt_score": 42.34,
-    "remediation_hours": 130.73,
+    "technical_debt_score": 42.39,
+    "remediation_hours": 142.75,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -2795,7 +2801,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=91, secrets=0, pipeline_security_findings=9"
+        "details": "vulnerabilities=103, secrets=0, pipeline_security_findings=9"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2813,10 +2819,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 96.22,
+        "score": 95.86,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=543, outdated=0, vulnerable=41, has_lockfile=True"
+        "details": "dependencies=543, outdated=0, vulnerable=45, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5843,7 +5849,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "sharded-slab",
@@ -8624,7 +8634,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "smallvec",
@@ -9033,7 +9047,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "symbolic-common",
@@ -9137,7 +9155,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "symbolic-common",
@@ -10117,6 +10139,45 @@
       "line": 199
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.149",
+      "installed_version": "1.0.149",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 231
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.149",
+      "installed_version": "1.0.149",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 231
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.149",
+      "installed_version": "1.0.149",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 231
+    },
+    {
       "id": "GHSA-r6v5-fh4h-64xc",
       "package": "time",
       "purl": "pkg:cargo/time@0.3.37",
@@ -10585,6 +10646,45 @@
       "line": 102
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "symbolic-debuginfo/Cargo.toml",
+      "line": 105
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "symbolic-debuginfo/Cargo.toml",
+      "line": 105
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "symbolic-debuginfo/Cargo.toml",
+      "line": 105
+    },
+    {
       "id": "GHSA-43w2-9j62-hq99",
       "package": "smallvec",
       "purl": "pkg:cargo/smallvec",
@@ -10960,6 +11060,84 @@
       "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "symbolic-debuginfo/Cargo.toml",
       "line": 114
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "symbolic-il2cpp/Cargo.toml",
+      "line": 16
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "symbolic-il2cpp/Cargo.toml",
+      "line": 16
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "symbolic-il2cpp/Cargo.toml",
+      "line": 16
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "symbolic-ppdb/Cargo.toml",
+      "line": 23
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "symbolic-ppdb/Cargo.toml",
+      "line": 23
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "symbolic-ppdb/Cargo.toml",
+      "line": 23
     },
     {
       "id": "GHSA-8f24-6m29-wm2r",

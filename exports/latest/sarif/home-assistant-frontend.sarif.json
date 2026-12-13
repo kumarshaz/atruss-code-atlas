@@ -746,6 +746,141 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
+            "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/components_storybook.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "endLine": 65
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'build' step 2 uses unpinned action '$/.github/actions/setup'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/components_storybook.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "endLine": 54
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "HIGH: Job 'deploy' performs deployment without an upstream test job in its 'needs:' chain."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/components_storybook.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "endLine": 119
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'deploy' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/components_storybook.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "endLine": 119
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-008",
+          "level": "error",
+          "message": {
+            "text": "Job 'deploy' step 4 uses unpinned action '$/.github/actions/netlify-deploy'. Pin to a 40-character commit SHA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/components_storybook.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 106,
+                  "endLine": 106
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "home-assistant/frontend",
+            "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
             "text": "Job 'copilot-setup-steps' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
@@ -2581,6 +2716,32 @@
           "ruleId": "ATRUSS-ARCH-002",
           "level": "error",
           "message": {
+            "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> DialogToolsStateEntity)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/common/entity/get_states.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "home-assistant/frontend"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-002",
+          "level": "error",
+          "message": {
             "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DOMAIN_OPTIONS_ATTRIBUTES -> HaCardConditionNumericStateNoEntity)"
           },
           "locations": [
@@ -3180,6 +3341,32 @@
           "level": "error",
           "message": {
             "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> DialogExposeEntity)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/common/entity/get_states.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "home-assistant/frontend"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-002",
+          "level": "error",
+          "message": {
+            "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (FIXED_DOMAIN_STATES -> DialogToolsStateEntity)"
           },
           "locations": [
             {
@@ -3829,6 +4016,32 @@
           "ruleId": "ATRUSS-ARCH-002",
           "level": "error",
           "message": {
+            "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (MAP_CARD_MARKER_LABEL_MODES -> DialogToolsStateEntity)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/components/map/ha-map.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "home-assistant/frontend"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-002",
+          "level": "error",
+          "message": {
             "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (MAP_CARD_MARKER_LABEL_MODES -> HaCardConditionNumericStateNoEntity)"
           },
           "locations": [
@@ -4427,7 +4640,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (80.09) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (80.06) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -4453,7 +4666,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cognitive_complexity (348.0) exceeds policy threshold (25.0)."
+            "text": "Repository max_cognitive_complexity (350.0) exceeds policy threshold (25.0)."
           },
           "locations": [
             {
@@ -4479,7 +4692,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (160.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (163.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {
@@ -4506,6 +4719,32 @@
           "level": "error",
           "message": {
             "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> DialogExposeEntity)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/panels/lovelace/cards/hui-area-card.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "home-assistant/frontend"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-002",
+          "level": "error",
+          "message": {
+            "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEFAULT_ASPECT_RATIO -> DialogToolsStateEntity)"
           },
           "locations": [
             {
@@ -5155,6 +5394,32 @@
           "ruleId": "ATRUSS-ARCH-002",
           "level": "error",
           "message": {
+            "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> DialogToolsStateEntity)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/panels/lovelace/cards/hui-area-card.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "home-assistant/frontend"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-002",
+          "level": "error",
+          "message": {
             "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (DEVICE_CLASSES -> HaCardConditionNumericStateNoEntity)"
           },
           "locations": [
@@ -5779,6 +6044,32 @@
           "ruleId": "ATRUSS-ARCH-002",
           "level": "error",
           "message": {
+            "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (SENSOR_ATTRIBUTE_SOURCES -> DialogToolsStateEntity)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/panels/lovelace/cards/hui-area-card.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "home-assistant/frontend"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-002",
+          "level": "error",
+          "message": {
             "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (SENSOR_ATTRIBUTE_SOURCES -> HaCardConditionNumericStateNoEntity)"
           },
           "locations": [
@@ -6378,6 +6669,32 @@
           "level": "error",
           "message": {
             "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (SUM_DEVICE_CLASSES -> DialogExposeEntity)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/panels/lovelace/cards/hui-area-card.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "architecture",
+            "repository": "home-assistant/frontend"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-ARCH-002",
+          "level": "error",
+          "message": {
+            "text": "UI_COMPONENT cannot directly import DATA_ACCESS_LAYER. (SUM_DEVICE_CLASSES -> DialogToolsStateEntity)"
           },
           "locations": [
             {

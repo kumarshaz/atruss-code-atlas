@@ -1453,7 +1453,7 @@
     "overall_score": 56.05,
     "overall_grade": "F",
     "technical_debt_score": 43.95,
-    "remediation_hours": 319.48,
+    "remediation_hours": 323.48,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1467,7 +1467,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=272, secrets=0, pipeline_security_findings=6"
+        "details": "vulnerabilities=276, secrets=0, pipeline_security_findings=6"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -2519,7 +2519,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-23hp-3jrh-7fpw",
+        "GHSA-343g-5v7x-x325",
         "GHSA-34x7-hfp2-rc4v",
+        "GHSA-5qxq-cgm8-6j7r",
         "GHSA-7c32-79xj-j3jp",
         "GHSA-83g3-92jg-28cx",
         "GHSA-8qq5-rm4j-mr97",
@@ -16170,7 +16172,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-23hp-3jrh-7fpw",
+        "GHSA-343g-5v7x-x325",
         "GHSA-34x7-hfp2-rc4v",
+        "GHSA-5qxq-cgm8-6j7r",
         "GHSA-7c32-79xj-j3jp",
         "GHSA-83g3-92jg-28cx",
         "GHSA-8qq5-rm4j-mr97",
@@ -17913,7 +17917,33 @@
       "line": 116
     },
     {
+      "id": "GHSA-343g-5v7x-x325",
+      "package": "tar",
+      "purl": "pkg:npm/tar@6.2.0",
+      "installed_version": "6.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 116
+    },
+    {
       "id": "GHSA-34x7-hfp2-rc4v",
+      "package": "tar",
+      "purl": "pkg:npm/tar@6.2.0",
+      "installed_version": "6.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "package.json",
+      "line": 116
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
       "package": "tar",
       "purl": "pkg:npm/tar@6.2.0",
       "installed_version": "6.2.0",
@@ -20435,7 +20465,33 @@
       "line": 4506
     },
     {
+      "id": "GHSA-343g-5v7x-x325",
+      "package": "tar",
+      "purl": "pkg:npm/tar@6.2.0",
+      "installed_version": "6.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4506
+    },
+    {
       "id": "GHSA-34x7-hfp2-rc4v",
+      "package": "tar",
+      "purl": "pkg:npm/tar@6.2.0",
+      "installed_version": "6.2.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 4506
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
       "package": "tar",
       "purl": "pkg:npm/tar@6.2.0",
       "installed_version": "6.2.0",
@@ -21298,49 +21354,49 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "d01afc4a-b845-4a9a-a7cb-e2ee9a65d1bc",
+      "source": "88ba49e4-ee0d-4263-b979-80c203160cfb",
       "source_type": "code_module",
       "target": "clear-staging-cloud.yml#run-functional-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "d01afc4a-b845-4a9a-a7cb-e2ee9a65d1bc",
+      "source": "88ba49e4-ee0d-4263-b979-80c203160cfb",
       "source_type": "code_module",
       "target": "pr.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "d01afc4a-b845-4a9a-a7cb-e2ee9a65d1bc",
+      "source": "88ba49e4-ee0d-4263-b979-80c203160cfb",
       "source_type": "code_module",
       "target": "pr.yml#lint",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "d01afc4a-b845-4a9a-a7cb-e2ee9a65d1bc",
+      "source": "88ba49e4-ee0d-4263-b979-80c203160cfb",
       "source_type": "code_module",
       "target": "pr.yml#test",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "d01afc4a-b845-4a9a-a7cb-e2ee9a65d1bc",
+      "source": "88ba49e4-ee0d-4263-b979-80c203160cfb",
       "source_type": "code_module",
       "target": "tests-nightly.yml#run-functional-tests",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "d01afc4a-b845-4a9a-a7cb-e2ee9a65d1bc",
+      "source": "88ba49e4-ee0d-4263-b979-80c203160cfb",
       "source_type": "code_module",
       "target": "prepare-release.yml#publish",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "d01afc4a-b845-4a9a-a7cb-e2ee9a65d1bc",
+      "source": "88ba49e4-ee0d-4263-b979-80c203160cfb",
       "source_type": "code_module",
       "target": "release.yml#publish",
       "target_type": "ci_job",

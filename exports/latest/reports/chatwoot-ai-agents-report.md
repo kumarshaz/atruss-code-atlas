@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for chatwoot/ai-agents
 # Repository Architecture Analysis: chatwoot/ai-agents
 
 ## Metadata
-- **SHA**: `aaf549cf6c1b04521e2e51dfd7f5b5d77287fd39`
+- **SHA**: `9c863e9673b8aa15e4af8dda97f6f295f8376a93`
 - **Primary Ecosystem**: Ruby
 
 ## Quality Metrics
@@ -23,16 +23,16 @@ description: Arc42 and Pipeline report for chatwoot/ai-agents
 - **fitness_violation_count**: 0
 - **framework**: Ruby
 - **import_edges**: 0 entry(ies)
-- **loc**: 12381
+- **loc**: 12622
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 8947
+- **sloc**: 9137
 
 # Architecture: chatwoot/ai-agents
 
 ## Context
 - **Repository**: `chatwoot/ai-agents`
-- **SHA**: `aaf549cf6c1b04521e2e51dfd7f5b5d77287fd39`
+- **SHA**: `9c863e9673b8aa15e4af8dda97f6f295f8376a93`
 - **Ecosystem**: Ruby
 - **Framework**: Ruby
 

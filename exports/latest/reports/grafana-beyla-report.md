@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for grafana/beyla
 # Repository Architecture Analysis: grafana/beyla
 
 ## Metadata
-- **SHA**: `e5c951a06971972d70101644bdcda22b8401eb54`
+- **SHA**: `0d6b50e9c947ab60d8e686f122d9b0f5ab8c98ab`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 1.0
-- **component_count**: 247
+- **component_count**: 248
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.15
 - **file_complexities**: 2 entry(ies)
-- **files_analyzed**: 241
+- **files_analyzed**: 243
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 6 entry(ies)
-- **loc**: 36806
+- **loc**: 37035
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 1
-- **sloc**: 30367
-- **test_file_count**: 216
+- **sloc**: 30568
+- **test_file_count**: 211
 
 # Architecture: grafana/beyla
 
 ## Context
 - **Repository**: `grafana/beyla`
-- **SHA**: `e5c951a06971972d70101644bdcda22b8401eb54`
+- **SHA**: `0d6b50e9c947ab60d8e686f122d9b0f5ab8c98ab`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["grafana/beyla (247 components)"]):::atlasRoot
+    repo_root(["grafana/beyla (248 components)"]):::atlasRoot
     subgraph sg_dir_0_pkg["pkg (167)"]
       direction TB
       dir_0_pkg["pkg (167)"]:::atlasCategory
@@ -63,15 +63,15 @@ graph TD;
       dir_0_pkg --> sub_0_more
     end
     repo_root --> dir_0_pkg
-    subgraph sg_dir_1_internal["internal (33)"]
+    subgraph sg_dir_1_internal["internal (35)"]
       direction TB
-      dir_1_internal["internal (33)"]:::atlasCategory
-      sub_1_0_test_integration["test/integration (15)"]:::atlasWorkflow
-      dir_1_internal --> sub_1_0_test_integration
-      sub_1_1_test_beyla_extensions["test/beyla_extensions (11)"]:::atlasWorkflow
-      dir_1_internal --> sub_1_1_test_beyla_extensions
-      sub_1_2_test_tools["test/tools (7)"]:::atlasWorkflow
-      dir_1_internal --> sub_1_2_test_tools
+      dir_1_internal["internal (35)"]:::atlasCategory
+      sub_1_0_test["test (33)"]:::atlasWorkflow
+      dir_1_internal --> sub_1_0_test
+      sub_1_1_testgenerated["testgenerated (1)"]:::atlasWorkflow
+      dir_1_internal --> sub_1_1_testgenerated
+      sub_1_2_tools["tools (1)"]:::atlasWorkflow
+      dir_1_internal --> sub_1_2_tools
     end
     repo_root --> dir_1_internal
     subgraph sg_dir_2_charts["charts (21)"]
@@ -109,21 +109,20 @@ graph TD;
       dir_4_examples --> sub_4_more
     end
     repo_root --> dir_4_examples
-    dir_other_modules["+2 more modules (3)"]:::atlasMore
+    dir_other_modules["+1 more modules (2)"]:::atlasMore
     repo_root --> dir_other_modules
 ```
 
 ## Component Details
 
-Showing top 60 representative components out of 247 across 7 module group(s):
+Showing top 60 representative components out of 248 across 6 module group(s):
 
 - **Module `pkg`** (167 components — module: 167)
-- **Module `internal`** (33 components — module: 27, API_ROUTE: 6)
+- **Module `internal`** (35 components — module: 29, API_ROUTE: 6)
 - **Module `charts`** (21 components — module: 21)
 - **Module `cmd`** (14 components — module: 14)
 - **Module `examples`** (9 components — module: 8, MODULE: 1)
 - **Module `scripts`** (2 components — module: 2)
-- **Module `.mise`** (1 components — MODULE: 1)
 
 - **Chart** (`charts/beyla/Chart.yaml`): module
 - **amd** (`pkg/internal/infraolly/gpu/amd.go`): module
@@ -188,22 +187,22 @@ Showing top 60 representative components out of 247 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.37/100)
-- **Technical Debt Score**: 39.63
-- **Estimated Remediation Effort**: 94.94h
+- **Overall Grade**: `D` (60.41/100)
+- **Technical Debt Score**: 39.59
+- **Estimated Remediation Effort**: 98.43h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 99.78 | 0.20 | avg_cc=1.00, max_cc=1, duplication=0.15%, dead_code=0 |
-| Dependency Health | `A` | 99.40 | 0.15 | dependencies=414, outdated=0, vulnerable=5, has_lockfile=True |
+| Dependency Health | `A` | 99.69 | 0.15 | dependencies=654, outdated=0, vulnerable=4, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=37, operational_antipatterns=62, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=14, secrets=3, pipeline_security_findings=3 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=38, operational_antipatterns=64, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=13, secrets=3, pipeline_security_findings=4 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 414 | **Vulnerabilities**: 14 | **Secrets**: 3
+- **Dependencies Parsed**: 654 | **Vulnerabilities**: 13 | **Secrets**: 3
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.1.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -219,7 +218,6 @@ Showing top 60 representative components out of 247 across 7 module group(s):
 - **[MEDIUM] `GHSA-qhr7-859c-m2p7`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-rgw5-rvv9-x895`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-v6h2-p8h4-qcjw`** `brace-expansion` `1.1.11` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.58.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-002`** at `scripts/release-reconciliation/tests/test_obi_adoption_repair.py:166` (`b"2026-11-19T12:00:02Z token=ghp_***REDACTED***\n"`)
@@ -230,34 +228,34 @@ Showing top 60 representative components out of 247 across 7 module group(s):
 - `annotated-doc` `0.0.7` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `annotated-types` `0.8.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `anyio` `4.16.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
-- `certifi` `2026.10.19` (PyPI, `pkg/webhook/image/python/requirements.extra.txt`)
+- `certifi` `2026.10.19` (PyPI, `sdk/python/requirements.extra.txt`)
 - `certifi` `2026.11.20` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `charset-normalizer` `3.5.3` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `click` `8.5.1` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `codespell` `2.4.3` (PyPI, `vendor/go.opentelemetry.io/otel/requirements.txt`)
-- `fastapi` `0.141.1` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
+- `fastapi` `0.166.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `h11` `0.16.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
-- `idna` `3.15` (PyPI, `pkg/webhook/image/python/requirements.extra.txt`)
-- `idna` `3.20` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
+- `idna` `3.15` (PyPI, `sdk/python/requirements.extra.txt`)
+- `idna` `3.21` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
+- `opentelemetry-api` `1.46.1` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `pydantic` `2.14.4` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `pydantic-core` `2.50.5` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `requests` `2.33.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
-- `requests` `2.33.0` (PyPI, `pkg/webhook/image/python/requirements.extra.txt`)
+- `requests` `2.33.0` (PyPI, `sdk/python/requirements.extra.txt`)
 - `starlette` `1.10.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `typing-extensions` `4.16.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `typing-inspection` `0.4.5` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
 - `urllib3` `2.8.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
-- `uvicorn` `0.55.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
-- `opentelemetry-auto-instrumentation` `*` (gem, `pkg/webhook/image/ruby/Gemfile`)
-- `github.com/aws/aws-sdk-go-v2` `1.48.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.3` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/service/route53` `1.73.0` (golang, `go.mod`)
+- `uvicorn` `0.56.0` (PyPI, `internal/test/integration/components/openai/requirements.txt`)
+- `opentelemetry-auto-instrumentation` `*` (gem, `sdk/ruby/Gemfile`)
+- `github.com/aws/aws-sdk-go-v2` `1.49.0` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.7` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/service/route53` `1.73.3` (golang, `go.mod`)
 - `github.com/caarlos0/env/v11` `11.4.2` (golang, `go.mod`)
 - `github.com/cilium/ebpf` `0.22.0` (golang, `go.mod`)
 - `github.com/ebitengine/purego` `0.11.3` (golang, `go.mod`)
 - `github.com/goccy/go-json` `0.12.0` (golang, `go.mod`)
-- `github.com/google/uuid` `1.6.0` (golang, `go.mod`)
-- ... (+384 more dependencies)
+- ... (+624 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -270,7 +268,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_aa8e00cf_bd8b_4559_9ad2_e56d0209ea39["aa8e00cf-bd8b-4559-9ad2-e56d0209ea39"]:::atlasCategory
+        mod_77e4b57b_e368_40a4_af0a_afd60753fa7d["77e4b57b-e368-40a4-af0a-afd60753fa7d"]:::atlasCategory
         mod_charts_beyla["charts/beyla"]:::atlasCategory
         mod_examples_greeting_apps["examples/greeting-apps"]:::atlasCategory
         mod_examples_quickstart_nodejs["examples/quickstart/nodejs"]:::atlasCategory
@@ -282,10 +280,12 @@ flowchart LR
         mod_internal_test_integration_components_openai["internal/test/integration/components/openai"]:::atlasCategory
         mod_internal_test_integration_components_openai_mock_server["internal/test/integration/components/openai/mock-server"]:::atlasCategory
         mod_internal_test_integration_components_survey["internal/test/integration/components/survey"]:::atlasCategory
-        mod_pkg_webhook_image["pkg/webhook/image"]:::atlasCategory
-        mod_pkg_webhook_image_node_js["pkg/webhook/image/node.js"]:::atlasCategory
-        mod_pkg_webhook_image_ruby["pkg/webhook/image/ruby"]:::atlasCategory
+        mod_internal_tools["internal/tools"]:::atlasCategory
         mod_scripts_obi_configbridge["scripts/obi-configbridge"]:::atlasCategory
+        mod_sdk["sdk"]:::atlasCategory
+        mod_sdk_node_js["sdk/node.js"]:::atlasCategory
+        mod_sdk_python["sdk/python"]:::atlasCategory
+        mod_sdk_ruby["sdk/ruby"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_____matrix_file___["${{ matrix.file }}"]:::atlasWorkflow
@@ -312,7 +312,10 @@ flowchart LR
         art_internal_test_integration_compose_docker_compose_sigil_yml["internal/test/integration/compose/docker-compose-sigil.yml"]:::atlasWorkflow
         art_internal_test_integration_compose_docker_compose_survey_options_yml["internal/test/integration/compose/docker-compose-survey-options.yml"]:::atlasWorkflow
         art_internal_test_integration_compose_docker_compose_webhook_yml["internal/test/integration/compose/docker-compose-webhook.yml"]:::atlasWorkflow
-        art_pkg_webhook_image_Dockerfile["pkg/webhook/image/Dockerfile"]:::atlasWorkflow
+        art_sdk_Dockerfile["sdk/Dockerfile"]:::atlasWorkflow
+        art_sdk_node_js_Dockerfile["sdk/node.js/Dockerfile"]:::atlasWorkflow
+        art_sdk_python_Dockerfile["sdk/python/Dockerfile"]:::atlasWorkflow
+        art_sdk_ruby_Dockerfile["sdk/ruby/Dockerfile"]:::atlasWorkflow
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_build_alloy_beyla_image_yml_build["build-alloy-beyla-image.yml#build"]:::atlasJob
@@ -321,13 +324,16 @@ flowchart LR
         job_helm_chart_bump_yml_bump_chart["helm-chart-bump.yml#bump-chart"]:::atlasJob
         job_helm_test_yml_lint_helm_chart["helm-test.yml#lint-helm-chart"]:::atlasJob
         job_helm_test_yml_run_integration_tests["helm-test.yml#run-integration-tests"]:::atlasJob
+        job_helm_test_yml_run_pod_label_upgrade_test["helm-test.yml#run-pod-label-upgrade-test"]:::atlasJob
         job_promote_patch_to_stable_yml_promote["promote-patch-to-stable.yml#promote"]:::atlasJob
         job_publish_gar_main_yml_build["publish_gar_main.yml#build"]:::atlasJob
         job_publish_gar_pre_release_yml_build["publish_gar_pre_release.yml#build"]:::atlasJob
         job_publish_gar_release_yml_build["publish_gar_release.yml#build"]:::atlasJob
         job_publish_inject_sdk_image_yml_build["publish_inject_sdk_image.yml#build"]:::atlasJob
+        job_publish_inject_sdk_image_yml_create_manifest["publish_inject_sdk_image.yml#create-manifest"]:::atlasJob
         job_pull_request_beyla_integration_tests_yml_test["pull_request_beyla_integration_tests.yml#test"]:::atlasJob
         job_pull_request_integration_tests_yml_test["pull_request_integration_tests.yml#test"]:::atlasJob
+        job_pull_request_sdk_artifacts_yml_build["pull_request_sdk_artifacts.yml#build"]:::atlasJob
         job_pull_request_test_docker_build_yml_build["pull_request_test_docker_build.yml#build"]:::atlasJob
         job_workflow_integration_tests_vm_yml_prep["workflow_integration_tests_vm.yml#prep"]:::atlasJob
     end
@@ -340,19 +346,21 @@ flowchart LR
     job_helm_chart_bump_yml_bump_chart -->|DEPLOYS_TO| env_kubernetes
     job_helm_test_yml_lint_helm_chart -->|DEPLOYS_TO| env_kubernetes
     job_helm_test_yml_run_integration_tests -->|DEPLOYS_TO| env_azure
+    job_helm_test_yml_run_pod_label_upgrade_test -->|DEPLOYS_TO| env_azure
     job_promote_patch_to_stable_yml_promote -->|DEPLOYS_TO| env_kubernetes
     mod__devcontainer -->|BUILT_BY| job_devcontainer_smoke_yml_smoke
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_aa8e00cf_bd8b_4559_9ad2_e56d0209ea39 -->|BUILT_BY| job_build_alloy_beyla_image_yml_build
-    mod_aa8e00cf_bd8b_4559_9ad2_e56d0209ea39 -->|BUILT_BY| job_publish_gar_main_yml_build
-    mod_aa8e00cf_bd8b_4559_9ad2_e56d0209ea39 -->|BUILT_BY| job_publish_gar_pre_release_yml_build
-    mod_aa8e00cf_bd8b_4559_9ad2_e56d0209ea39 -->|BUILT_BY| job_publish_gar_release_yml_build
-    mod_aa8e00cf_bd8b_4559_9ad2_e56d0209ea39 -->|BUILT_BY| job_pull_request_beyla_integration_tests_yml_test
-    mod_aa8e00cf_bd8b_4559_9ad2_e56d0209ea39 -->|BUILT_BY| job_pull_request_integration_tests_yml_test
-    mod_aa8e00cf_bd8b_4559_9ad2_e56d0209ea39 -->|BUILT_BY| job_pull_request_test_docker_build_yml_build
-    mod_aa8e00cf_bd8b_4559_9ad2_e56d0209ea39 -->|PACKAGED_BY| art_____matrix_file___
-    mod_aa8e00cf_bd8b_4559_9ad2_e56d0209ea39 -->|PACKAGED_BY| art_Dockerfile
+    mod_77e4b57b_e368_40a4_af0a_afd60753fa7d -->|BUILT_BY| job_build_alloy_beyla_image_yml_build
+    mod_77e4b57b_e368_40a4_af0a_afd60753fa7d -->|BUILT_BY| job_publish_gar_main_yml_build
+    mod_77e4b57b_e368_40a4_af0a_afd60753fa7d -->|BUILT_BY| job_publish_gar_pre_release_yml_build
+    mod_77e4b57b_e368_40a4_af0a_afd60753fa7d -->|BUILT_BY| job_publish_gar_release_yml_build
+    mod_77e4b57b_e368_40a4_af0a_afd60753fa7d -->|BUILT_BY| job_pull_request_beyla_integration_tests_yml_test
+    mod_77e4b57b_e368_40a4_af0a_afd60753fa7d -->|BUILT_BY| job_pull_request_integration_tests_yml_test
+    mod_77e4b57b_e368_40a4_af0a_afd60753fa7d -->|BUILT_BY| job_pull_request_test_docker_build_yml_build
+    mod_77e4b57b_e368_40a4_af0a_afd60753fa7d -->|PACKAGED_BY| art_____matrix_file___
+    mod_77e4b57b_e368_40a4_af0a_afd60753fa7d -->|PACKAGED_BY| art_Dockerfile
     mod_charts_beyla -->|BUILT_BY| job_helm_chart_bump_yml_bump_chart
+    mod_charts_beyla -->|DEPLOYED_BY| job_helm_test_yml_run_pod_label_upgrade_test
     mod_charts_beyla -->|PACKAGED_BY| art_Dockerfile
     mod_charts_beyla -->|PACKAGED_BY| art_examples_greeting_apps_docker_compose_yaml
     mod_charts_beyla -->|PACKAGED_BY| art_internal_test_beyla_extensions_components_beyla_k8s_cache_Dockerfile
@@ -366,12 +374,15 @@ flowchart LR
     mod_charts_beyla -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_sigil_yml
     mod_charts_beyla -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_survey_options_yml
     mod_charts_beyla -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_webhook_yml
-    mod_charts_beyla -->|PACKAGED_BY| art_pkg_webhook_image_Dockerfile
+    mod_charts_beyla -->|PACKAGED_BY| art_sdk_Dockerfile
+    mod_charts_beyla -->|PACKAGED_BY| art_sdk_node_js_Dockerfile
+    mod_charts_beyla -->|PACKAGED_BY| art_sdk_python_Dockerfile
+    mod_charts_beyla -->|PACKAGED_BY| art_sdk_ruby_Dockerfile
     mod_charts_beyla -->|PACKAGED_BY| art_examples_k8s_unprivileged_yaml
     mod_charts_beyla -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_all_processes_yml
     mod_charts_beyla -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_daemonset_topology_extern_yml
     mod_examples_greeting_apps -->|PACKAGED_BY| art_examples_greeting_apps_docker_compose_yaml
-    mod_examples_quickstart_nodejs -->|PACKAGED_BY| art_pkg_webhook_image_Dockerfile
+    mod_examples_quickstart_nodejs -->|PACKAGED_BY| art_sdk_node_js_Dockerfile
     mod_internal_test_beyla_extensions_components_beyla -->|BUILT_BY| job_pull_request_integration_tests_yml_test
     mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_Dockerfile
     mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_examples_greeting_apps_docker_compose_yaml
@@ -387,7 +398,10 @@ flowchart LR
     mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_sigil_yml
     mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_survey_options_yml
     mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_webhook_yml
-    mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_pkg_webhook_image_Dockerfile
+    mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_sdk_Dockerfile
+    mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_sdk_node_js_Dockerfile
+    mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_sdk_python_Dockerfile
+    mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_sdk_ruby_Dockerfile
     mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_examples_k8s_unprivileged_yaml
     mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_all_processes_yml
     mod_internal_test_beyla_extensions_components_beyla -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_daemonset_topology_extern_yml
@@ -413,7 +427,10 @@ flowchart LR
     mod_internal_test_integration_components_beyla -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_sigil_yml
     mod_internal_test_integration_components_beyla -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_survey_options_yml
     mod_internal_test_integration_components_beyla -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_webhook_yml
-    mod_internal_test_integration_components_beyla -->|PACKAGED_BY| art_pkg_webhook_image_Dockerfile
+    mod_internal_test_integration_components_beyla -->|PACKAGED_BY| art_sdk_Dockerfile
+    mod_internal_test_integration_components_beyla -->|PACKAGED_BY| art_sdk_node_js_Dockerfile
+    mod_internal_test_integration_components_beyla -->|PACKAGED_BY| art_sdk_python_Dockerfile
+    mod_internal_test_integration_components_beyla -->|PACKAGED_BY| art_sdk_ruby_Dockerfile
     mod_internal_test_integration_components_beyla -->|PACKAGED_BY| art_examples_k8s_unprivileged_yaml
     mod_internal_test_integration_components_beyla -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_all_processes_yml
     mod_internal_test_integration_components_beyla -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_daemonset_topology_extern_yml
@@ -426,28 +443,25 @@ flowchart LR
     mod_internal_test_integration_components_openai_mock_server -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_sigil_yml
     mod_internal_test_integration_components_survey -->|PACKAGED_BY| art_internal_test_integration_components_survey_Dockerfile
     mod_internal_test_integration_components_survey -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_survey_options_yml
-    mod_pkg_webhook_image -->|BUILT_BY| job_publish_inject_sdk_image_yml_build
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_Dockerfile
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_examples_greeting_apps_docker_compose_yaml
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_beyla_extensions_components_beyla_k8s_cache_Dockerfile
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_beyla_extensions_components_beyla_Dockerfile
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_beyla_extensions_docker_compose_client_promscrape_yml
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_beyla_extensions_docker_compose_python_sql_yml
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_integration_components_beyla_Dockerfile
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_integration_components_openai_mock_server_Dockerfile
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_instrument_all_local_yml
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_multiple_configs_yml
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_process_yml
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_sigil_yml
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_survey_options_yml
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_webhook_yml
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_pkg_webhook_image_Dockerfile
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_examples_k8s_unprivileged_yaml
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_all_processes_yml
-    mod_pkg_webhook_image -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_daemonset_topology_extern_yml
-    mod_pkg_webhook_image_node_js -->|PACKAGED_BY| art_pkg_webhook_image_Dockerfile
-    mod_pkg_webhook_image_ruby -->|PACKAGED_BY| art_pkg_webhook_image_Dockerfile
+    mod_internal_tools -->|PACKAGED_BY| art_Dockerfile
     mod_scripts_obi_configbridge -->|PACKAGED_BY| art_Dockerfile
+    mod_sdk -->|BUILT_BY| job_publish_inject_sdk_image_yml_build
+    mod_sdk -->|BUILT_BY| job_publish_inject_sdk_image_yml_create_manifest
+    mod_sdk -->|BUILT_BY| job_pull_request_sdk_artifacts_yml_build
+    mod_sdk -->|PACKAGED_BY| art_sdk_Dockerfile
+    mod_sdk -->|PACKAGED_BY| art_sdk_node_js_Dockerfile
+    mod_sdk_node_js -->|PACKAGED_BY| art_sdk_Dockerfile
+    mod_sdk_node_js -->|PACKAGED_BY| art_sdk_node_js_Dockerfile
+    mod_sdk_python -->|PACKAGED_BY| art_internal_test_beyla_extensions_docker_compose_python_sql_yml
+    mod_sdk_python -->|PACKAGED_BY| art_internal_test_integration_components_local_process_Dockerfile
+    mod_sdk_python -->|PACKAGED_BY| art_internal_test_integration_components_openai_Dockerfile
+    mod_sdk_python -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_instrument_all_local_yml
+    mod_sdk_python -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_multiple_configs_yml
+    mod_sdk_python -->|PACKAGED_BY| art_internal_test_integration_compose_docker_compose_process_yml
+    mod_sdk_python -->|PACKAGED_BY| art_sdk_Dockerfile
+    mod_sdk_python -->|PACKAGED_BY| art_sdk_python_Dockerfile
+    mod_sdk_ruby -->|PACKAGED_BY| art_sdk_Dockerfile
+    mod_sdk_ruby -->|PACKAGED_BY| art_sdk_ruby_Dockerfile
     art__devcontainer_Dockerfile -->|BUILT_BY| job_devcontainer_smoke_yml_smoke
     art_Dockerfile -->|BUILT_BY| job_build_alloy_beyla_image_yml_build
     art_Dockerfile -->|BUILT_BY| job_devcontainer_smoke_yml_smoke
@@ -469,29 +483,28 @@ flowchart LR
     art_internal_test_integration_components_beyla_Dockerfile -->|PACKAGED_BY| art_examples_k8s_unprivileged_yaml
     art_internal_test_integration_components_beyla_Dockerfile -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_all_processes_yml
     art_internal_test_integration_components_beyla_Dockerfile -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_daemonset_topology_extern_yml
-    art_pkg_webhook_image_Dockerfile -->|BUILT_BY| job_publish_inject_sdk_image_yml_build
-    art_pkg_webhook_image_Dockerfile -->|PACKAGED_BY| art_examples_k8s_unprivileged_yaml
-    art_pkg_webhook_image_Dockerfile -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_all_processes_yml
-    art_pkg_webhook_image_Dockerfile -->|PACKAGED_BY| art_internal_test_beyla_extensions_k8s_manifests_06_beyla_daemonset_topology_extern_yml
+    art_sdk_Dockerfile -->|BUILT_BY| job_publish_inject_sdk_image_yml_build
 ```
 
 - `grot-handoff-approval-test.yml#approval` (ci_job) --[DEPLOYS_TO]--> `grot-handoff-test` (environment)
 - `helm-chart-bump.yml#bump-chart` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `helm-test.yml#lint-helm-chart` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `helm-test.yml#run-integration-tests` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
+- `helm-test.yml#run-pod-label-upgrade-test` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `promote-patch-to-stable.yml#promote` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `.devcontainer` (code_module) --[BUILT_BY]--> `devcontainer-smoke.yml#smoke` (ci_job)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `aa8e00cf-bd8b-4559-9ad2-e56d0209ea39` (code_module) --[BUILT_BY]--> `build-alloy-beyla-image.yml#build` (ci_job)
-- `aa8e00cf-bd8b-4559-9ad2-e56d0209ea39` (code_module) --[BUILT_BY]--> `publish_gar_main.yml#build` (ci_job)
-- `aa8e00cf-bd8b-4559-9ad2-e56d0209ea39` (code_module) --[BUILT_BY]--> `publish_gar_pre_release.yml#build` (ci_job)
-- `aa8e00cf-bd8b-4559-9ad2-e56d0209ea39` (code_module) --[BUILT_BY]--> `publish_gar_release.yml#build` (ci_job)
-- `aa8e00cf-bd8b-4559-9ad2-e56d0209ea39` (code_module) --[BUILT_BY]--> `pull_request_beyla_integration_tests.yml#test` (ci_job)
-- `aa8e00cf-bd8b-4559-9ad2-e56d0209ea39` (code_module) --[BUILT_BY]--> `pull_request_integration_tests.yml#test` (ci_job)
-- `aa8e00cf-bd8b-4559-9ad2-e56d0209ea39` (code_module) --[BUILT_BY]--> `pull_request_test_docker_build.yml#build` (ci_job)
-- `aa8e00cf-bd8b-4559-9ad2-e56d0209ea39` (code_module) --[PACKAGED_BY]--> `${{ matrix.file }}` (container)
-- `aa8e00cf-bd8b-4559-9ad2-e56d0209ea39` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `77e4b57b-e368-40a4-af0a-afd60753fa7d` (code_module) --[BUILT_BY]--> `build-alloy-beyla-image.yml#build` (ci_job)
+- `77e4b57b-e368-40a4-af0a-afd60753fa7d` (code_module) --[BUILT_BY]--> `publish_gar_main.yml#build` (ci_job)
+- `77e4b57b-e368-40a4-af0a-afd60753fa7d` (code_module) --[BUILT_BY]--> `publish_gar_pre_release.yml#build` (ci_job)
+- `77e4b57b-e368-40a4-af0a-afd60753fa7d` (code_module) --[BUILT_BY]--> `publish_gar_release.yml#build` (ci_job)
+- `77e4b57b-e368-40a4-af0a-afd60753fa7d` (code_module) --[BUILT_BY]--> `pull_request_beyla_integration_tests.yml#test` (ci_job)
+- `77e4b57b-e368-40a4-af0a-afd60753fa7d` (code_module) --[BUILT_BY]--> `pull_request_integration_tests.yml#test` (ci_job)
+- `77e4b57b-e368-40a4-af0a-afd60753fa7d` (code_module) --[BUILT_BY]--> `pull_request_test_docker_build.yml#build` (ci_job)
+- `77e4b57b-e368-40a4-af0a-afd60753fa7d` (code_module) --[PACKAGED_BY]--> `${{ matrix.file }}` (container)
+- `77e4b57b-e368-40a4-af0a-afd60753fa7d` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `charts/beyla` (code_module) --[BUILT_BY]--> `helm-chart-bump.yml#bump-chart` (ci_job)
+- `charts/beyla` (code_module) --[DEPLOYED_BY]--> `helm-test.yml#run-pod-label-upgrade-test` (ci_job)
 - `charts/beyla` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `charts/beyla` (code_module) --[PACKAGED_BY]--> `examples/greeting-apps/docker-compose.yaml` (container)
 - `charts/beyla` (code_module) --[PACKAGED_BY]--> `internal/test/beyla_extensions/components/beyla-k8s-cache/Dockerfile` (container)
@@ -505,16 +518,14 @@ flowchart LR
 - `charts/beyla` (code_module) --[PACKAGED_BY]--> `internal/test/integration/compose/docker-compose-sigil.yml` (container)
 - `charts/beyla` (code_module) --[PACKAGED_BY]--> `internal/test/integration/compose/docker-compose-survey-options.yml` (container)
 - `charts/beyla` (code_module) --[PACKAGED_BY]--> `internal/test/integration/compose/docker-compose-webhook.yml` (container)
-- `charts/beyla` (code_module) --[PACKAGED_BY]--> `pkg/webhook/image/Dockerfile` (container)
+- `charts/beyla` (code_module) --[PACKAGED_BY]--> `sdk/Dockerfile` (container)
+- `charts/beyla` (code_module) --[PACKAGED_BY]--> `sdk/node.js/Dockerfile` (container)
+- `charts/beyla` (code_module) --[PACKAGED_BY]--> `sdk/python/Dockerfile` (container)
+- `charts/beyla` (code_module) --[PACKAGED_BY]--> `sdk/ruby/Dockerfile` (container)
 - `charts/beyla` (code_module) --[PACKAGED_BY]--> `examples/k8s/unprivileged.yaml` (iac)
 - `charts/beyla` (code_module) --[PACKAGED_BY]--> `internal/test/beyla_extensions/k8s/manifests/06-beyla-all-processes.yml` (iac)
 - `charts/beyla` (code_module) --[PACKAGED_BY]--> `internal/test/beyla_extensions/k8s/manifests/06-beyla-daemonset-topology-extern.yml` (iac)
 - `examples/greeting-apps` (code_module) --[PACKAGED_BY]--> `examples/greeting-apps/docker-compose.yaml` (container)
-- `examples/quickstart/nodejs` (code_module) --[PACKAGED_BY]--> `pkg/webhook/image/Dockerfile` (container)
-- `internal/test/beyla_extensions/components/beyla` (code_module) --[BUILT_BY]--> `pull_request_integration_tests.yml#test` (ci_job)
-- `internal/test/beyla_extensions/components/beyla` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `internal/test/beyla_extensions/components/beyla` (code_module) --[PACKAGED_BY]--> `examples/greeting-apps/docker-compose.yaml` (container)
-- `internal/test/beyla_extensions/components/beyla` (code_module) --[PACKAGED_BY]--> `internal/test/beyla_extensions/components/beyla-k8s-cache/Dockerfile` (container)
 
 
 ## CI/CD Pipeline Topology
@@ -529,8 +540,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/beyla (37 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (16 workflows · 57 jobs)"]
+  pipeline_root(["grafana/beyla (38 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (16 workflows · 55 jobs)"]
     direction TB
     subgraph sg_wf_1_Fix_OBI_submodule_CI["Fix OBI submodule CI (5 jobs)"]
       direction TB
@@ -554,20 +565,20 @@ graph TD;
       wf_19_Pull_request_checks --> job_19_generate
     end
     pipeline_root --> wf_19_Pull_request_checks
-    subgraph sg_wf_34_CI_Supervisor__Rerun_flaky_failures["CI Supervisor: Rerun flaky failures (6 jobs)"]
+    subgraph sg_wf_35_CI_Supervisor__Rerun_flaky_failures["CI Supervisor: Rerun flaky failures (6 jobs)"]
       direction TB
-      wf_34_CI_Supervisor__Rerun_flaky_failures(["Trigger: CI Supervisor: Rerun flaky failures"]):::atlasWorkflow
-      job_34_evaluate_and_rerun["evaluate-and-rerun"]:::atlasJob
-      job_34_add_agent_label["add-agent-label"]:::atlasJob
-      job_34_handle_ci_completion["handle-ci-completion"]:::atlasJob
-      wf_34_CI_Supervisor__Rerun_flaky_failures --> job_34_evaluate_and_rerun
-      job_34_evaluate_and_rerun --> job_34_add_agent_label
-      job_34_handle_ci_completion --> job_34_add_agent_label
-      wf_34_CI_Supervisor__Rerun_flaky_failures --> job_34_handle_ci_completion
+      wf_35_CI_Supervisor__Rerun_flaky_failures(["Trigger: CI Supervisor: Rerun flaky failures"]):::atlasWorkflow
+      job_35_evaluate_and_rerun["evaluate-and-rerun"]:::atlasJob
+      job_35_add_agent_label["add-agent-label"]:::atlasJob
+      job_35_handle_ci_completion["handle-ci-completion"]:::atlasJob
+      wf_35_CI_Supervisor__Rerun_flaky_failures --> job_35_evaluate_and_rerun
+      job_35_evaluate_and_rerun --> job_35_add_agent_label
+      job_35_handle_ci_completion --> job_35_add_agent_label
+      wf_35_CI_Supervisor__Rerun_flaky_failures --> job_35_handle_ci_completion
     end
-    pipeline_root --> wf_34_CI_Supervisor__Rerun_flaky_failures
+    pipeline_root --> wf_35_CI_Supervisor__Rerun_flaky_failures
   end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (13 workflows · 24 jobs)"]
+  subgraph sg_grp_1_Release___Deploy["Release & Deploy (14 workflows · 24 jobs)"]
     direction TB
     subgraph sg_wf_14_Promote_patch_to_stable_release["Promote patch to stable release (4 jobs)"]
       direction TB
@@ -593,7 +604,7 @@ graph TD;
       job_18_build --> job_18_create_manifest
     end
     pipeline_root --> wf_18_Publish_inject_sdk_image
-    subgraph sg_wf_29_Release_binaries["Release binaries (5 jobs)"]
+    subgraph sg_wf_29_Release_binaries["Release binaries (4 jobs)"]
       direction TB
       wf_29_Release_binaries(["Trigger: Release binaries"]):::atlasWorkflow
       job_29_release_amd64["release-amd64"]:::atlasJob
@@ -601,20 +612,20 @@ graph TD;
     end
     pipeline_root --> wf_29_Release_binaries
   end
-  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (7 workflows · 18 jobs)"]
+  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (7 workflows · 19 jobs)"]
     direction TB
     wf_2_Update_OBI_submodule["Update OBI submodule (5 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_2_Update_OBI_submodule
-    wf_11_Helm_Test["Helm Test (5 jobs)"]:::atlasWorkflow
+    wf_11_Helm_Test["Helm Test (6 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_11_Helm_Test
-    wf_35_Documentation_CI["Documentation CI (3 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_35_Documentation_CI
+    wf_36_Documentation_CI["Documentation CI (3 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_36_Documentation_CI
   end
   subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 5 jobs)"]
     direction TB
     wf_13_OBI_adoption_repair_worker["OBI adoption repair worker (5 jobs)"]:::atlasWorkflow
     pipeline_root --> wf_13_OBI_adoption_repair_worker
   end
-  wf_more["+27 more workflows"]:::atlasMore
+  wf_more["+28 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

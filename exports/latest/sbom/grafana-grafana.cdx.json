@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:a8a40240-e0bd-440f-9716-852cdc5504ef",
+  "serialNumber": "urn:uuid:4c5bb8b3-458e-49b2-a036-efef7d32baab",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/grafana/grafana@d28dadec16db3223ea21912dd65f43d297653d5d",
+      "bom-ref": "pkg:github/grafana/grafana@bf03b55810bff19ddecbf38e6c0d7f663395cc60",
       "name": "grafana/grafana",
-      "version": "d28dadec16db3223ea21912dd65f43d297653d5d"
+      "version": "bf03b55810bff19ddecbf38e6c0d7f663395cc60"
     }
   },
   "components": [
@@ -3082,10 +3082,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/bep/golibsass@1.2.0",
-      "name": "github.com/bep/golibsass",
-      "version": "1.2.0",
-      "purl": "pkg:golang/github.com/bep/golibsass@1.2.0",
+      "bom-ref": "pkg:golang/github.com/bep/helpers@0.12.0",
+      "name": "github.com/bep/helpers",
+      "version": "0.12.0",
+      "purl": "pkg:golang/github.com/bep/helpers@0.12.0",
       "scope": "optional",
       "properties": [
         {
@@ -3126,10 +3126,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/bits-and-blooms/bitset@1.24.5",
+      "bom-ref": "pkg:golang/github.com/bits-and-blooms/bitset@1.29.0",
       "name": "github.com/bits-and-blooms/bitset",
-      "version": "1.24.5",
-      "purl": "pkg:golang/github.com/bits-and-blooms/bitset@1.24.5",
+      "version": "1.29.0",
+      "purl": "pkg:golang/github.com/bits-and-blooms/bitset@1.29.0",
       "scope": "optional",
       "properties": [
         {
@@ -3186,7 +3186,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,go.mod,pkg/apiserver/go.mod,pkg/infra/metrics/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,go.mod,pkg/apiserver/go.mod,pkg/infra/metrics/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -3956,7 +3956,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/quotas/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apiserver/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/quotas/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apiserver/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/cenkalti/backoff/v7@7.0.3",
+      "name": "github.com/cenkalti/backoff/v7",
+      "version": "7.0.3",
+      "purl": "pkg:golang/github.com/cenkalti/backoff/v7@7.0.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/quotas/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apiserver/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -4506,7 +4528,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/golangci-lint/go.mod,apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": ".citools/src/golangci-lint/go.mod,go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
         }
       ]
     },
@@ -4528,7 +4550,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/golangci-lint/go.mod,apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": ".citools/src/golangci-lint/go.mod,go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
         }
       ]
     },
@@ -4748,7 +4770,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -4770,7 +4792,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -5364,7 +5386,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/resource/kv/go.mod,pkg/util/sqlite/go.mod"
+          "value": "apps/advisor/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/resource/kv/go.mod,pkg/util/sqlite/go.mod"
         }
       ]
     },
@@ -5436,10 +5458,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/elazarl/goproxy@1.9.4",
+      "bom-ref": "pkg:golang/github.com/elazarl/goproxy@1.9.5",
       "name": "github.com/elazarl/goproxy",
-      "version": "1.9.4",
-      "purl": "pkg:golang/github.com/elazarl/goproxy@1.9.4",
+      "version": "1.9.5",
+      "purl": "pkg:golang/github.com/elazarl/goproxy@1.9.5",
       "scope": "optional",
       "properties": [
         {
@@ -5826,7 +5848,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/swagger/go.mod,apps/advisor/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,go.mod,pkg/apiserver/go.mod"
+          "value": ".citools/src/air/go.mod,.citools/src/swagger/go.mod,apps/advisor/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,go.mod,pkg/apiserver/go.mod"
         }
       ]
     },
@@ -5870,7 +5892,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/air/go.mod,.citools/src/golangci-lint/go.mod"
+          "value": ".citools/src/golangci-lint/go.mod"
         }
       ]
     },
@@ -6404,10 +6426,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.3",
       "name": "github.com/go-openapi/jsonpointer",
-      "version": "1.0.2",
-      "purl": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.2",
+      "version": "1.0.3",
+      "purl": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.3",
       "scope": "optional",
       "properties": [
         {
@@ -6624,10 +6646,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/spec@1.0.1",
+      "bom-ref": "pkg:golang/github.com/go-openapi/spec@1.0.2",
       "name": "github.com/go-openapi/spec",
-      "version": "1.0.1",
-      "purl": "pkg:golang/github.com/go-openapi/spec@1.0.1",
+      "version": "1.0.2",
+      "purl": "pkg:golang/github.com/go-openapi/spec@1.0.2",
       "scope": "optional",
       "properties": [
         {
@@ -6668,10 +6690,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/strfmt@0.27.4",
+      "bom-ref": "pkg:golang/github.com/go-openapi/strfmt@0.27.5",
       "name": "github.com/go-openapi/strfmt",
-      "version": "0.27.4",
-      "purl": "pkg:golang/github.com/go-openapi/strfmt@0.27.4",
+      "version": "0.27.5",
+      "purl": "pkg:golang/github.com/go-openapi/strfmt@0.27.5",
       "scope": "required",
       "properties": [
         {
@@ -6734,10 +6756,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/conv@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/conv@0.29.3",
       "name": "github.com/go-openapi/swag/conv",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/conv@0.29.2",
+      "version": "0.29.3",
+      "purl": "pkg:golang/github.com/go-openapi/swag/conv@0.29.3",
       "scope": "optional",
       "properties": [
         {
@@ -6822,10 +6844,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.29.3",
       "name": "github.com/go-openapi/swag/jsonutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.29.2",
+      "version": "0.29.3",
+      "purl": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.29.3",
       "scope": "optional",
       "properties": [
         {
@@ -6866,10 +6888,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/loading@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/loading@0.29.3",
       "name": "github.com/go-openapi/swag/loading",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/loading@0.29.2",
+      "version": "0.29.3",
+      "purl": "pkg:golang/github.com/go-openapi/swag/loading@0.29.3",
       "scope": "optional",
       "properties": [
         {
@@ -6998,10 +7020,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/pools@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/pools@0.29.3",
       "name": "github.com/go-openapi/swag/pools",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/pools@0.29.2",
+      "version": "0.29.3",
+      "purl": "pkg:golang/github.com/go-openapi/swag/pools@0.29.3",
       "scope": "optional",
       "properties": [
         {
@@ -7086,10 +7108,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.3",
       "name": "github.com/go-openapi/swag/typeutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.2",
+      "version": "0.29.3",
+      "purl": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.3",
       "scope": "optional",
       "properties": [
         {
@@ -7130,10 +7152,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.2",
+      "bom-ref": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.3",
       "name": "github.com/go-openapi/swag/yamlutils",
-      "version": "0.29.2",
-      "purl": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.2",
+      "version": "0.29.3",
+      "purl": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.3",
       "scope": "optional",
       "properties": [
         {
@@ -7169,50 +7191,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "apps/advisor/go.mod,apps/alerting/alertenrichment/go.mod,apps/alerting/alertrulequality/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/folder/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/scope/go.mod,apps/secret/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/testify/enable/yaml/v2@2.8.1",
-      "name": "github.com/go-openapi/testify/enable/yaml/v2",
-      "version": "2.8.1",
-      "purl": "pkg:golang/github.com/go-openapi/testify/enable/yaml/v2@2.8.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "apps/alerting/alertenrichment/go.mod,apps/alerting/alertrulequality/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/example/go.mod,apps/folder/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/scope/go.mod,apps/secret/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-openapi/testify/v2@2.8.1",
-      "name": "github.com/go-openapi/testify/v2",
-      "version": "2.8.1",
-      "purl": "pkg:golang/github.com/go-openapi/testify/v2@2.8.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "apps/alerting/alertenrichment/go.mod,apps/alerting/alertrulequality/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/example/go.mod,apps/folder/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/scope/go.mod,apps/secret/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/codegen/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -7306,10 +7284,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/go-sql-driver/mysql@1.10.1",
+      "bom-ref": "pkg:golang/github.com/go-sql-driver/mysql@1.11.0",
       "name": "github.com/go-sql-driver/mysql",
-      "version": "1.10.1",
-      "purl": "pkg:golang/github.com/go-sql-driver/mysql@1.10.1",
+      "version": "1.11.0",
+      "purl": "pkg:golang/github.com/go-sql-driver/mysql@1.11.0",
       "scope": "required",
       "properties": [
         {
@@ -7608,7 +7586,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/air/go.mod,.citools/src/golangci-lint/go.mod,.citools/src/lefthook/go.mod,apps/advisor/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/plugins/go.mod"
+          "value": ".citools/src/golangci-lint/go.mod,.citools/src/lefthook/go.mod,apps/advisor/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/plugins/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/gobwas/glob@1.1.0",
+      "name": "github.com/gobwas/glob",
+      "version": "1.1.0",
+      "purl": "pkg:golang/github.com/gobwas/glob@1.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": ".citools/src/air/go.mod"
         }
       ]
     },
@@ -7812,10 +7812,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/gohugoio/hashstructure@0.6.0",
+      "bom-ref": "pkg:golang/github.com/gohugoio/hashstructure@1.0.0",
       "name": "github.com/gohugoio/hashstructure",
-      "version": "0.6.0",
-      "purl": "pkg:golang/github.com/gohugoio/hashstructure@0.6.0",
+      "version": "1.0.0",
+      "purl": "pkg:golang/github.com/gohugoio/hashstructure@1.0.0",
       "scope": "optional",
       "properties": [
         {
@@ -7834,10 +7834,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/gohugoio/hugo@0.163.3",
+      "bom-ref": "pkg:golang/github.com/gohugoio/hugo@0.170.0",
       "name": "github.com/gohugoio/hugo",
-      "version": "0.163.3",
-      "purl": "pkg:golang/github.com/gohugoio/hugo@0.163.3",
+      "version": "0.170.0",
+      "purl": "pkg:golang/github.com/gohugoio/hugo@0.170.0",
       "scope": "optional",
       "properties": [
         {
@@ -7960,7 +7960,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/codegen/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/codegen/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -8334,7 +8334,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/example/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,apps/shorturl/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/example/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,apps/shorturl/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -8846,10 +8846,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grafana/alerting@0.0.0-20261127163509-742fb7f49c95",
+      "bom-ref": "pkg:golang/github.com/grafana/alerting@0.0.0-20261211175303-39c729eaf8b7",
       "name": "github.com/grafana/alerting",
-      "version": "0.0.0-20261127163509-742fb7f49c95",
-      "purl": "pkg:golang/github.com/grafana/alerting@0.0.0-20261127163509-742fb7f49c95",
+      "version": "0.0.0-20261211175303-39c729eaf8b7",
+      "purl": "pkg:golang/github.com/grafana/alerting@0.0.0-20261211175303-39c729eaf8b7",
       "scope": "required",
       "properties": [
         {
@@ -8868,10 +8868,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grafana/authlib/types@0.0.0-20261123164828-55facb65d32c",
+      "bom-ref": "pkg:golang/github.com/grafana/authlib/types@0.0.0-20261207032310-3013ee7e3f94",
       "name": "github.com/grafana/authlib/types",
-      "version": "0.0.0-20261123164828-55facb65d32c",
-      "purl": "pkg:golang/github.com/grafana/authlib/types@0.0.0-20261123164828-55facb65d32c",
+      "version": "0.0.0-20261207032310-3013ee7e3f94",
+      "purl": "pkg:golang/github.com/grafana/authlib/types@0.0.0-20261207032310-3013ee7e3f94",
       "scope": "required",
       "properties": [
         {
@@ -8890,10 +8890,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grafana/authlib@0.0.0-20261123164828-55facb65d32c",
+      "bom-ref": "pkg:golang/github.com/grafana/authlib@0.0.0-20261207032310-3013ee7e3f94",
       "name": "github.com/grafana/authlib",
-      "version": "0.0.0-20261123164828-55facb65d32c",
-      "purl": "pkg:golang/github.com/grafana/authlib@0.0.0-20261123164828-55facb65d32c",
+      "version": "0.0.0-20261207032310-3013ee7e3f94",
+      "purl": "pkg:golang/github.com/grafana/authlib@0.0.0-20261207032310-3013ee7e3f94",
       "scope": "required",
       "properties": [
         {
@@ -9132,10 +9132,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.64.0",
+      "bom-ref": "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.65.0",
       "name": "github.com/grafana/grafana-app-sdk/logging",
-      "version": "0.64.0",
-      "purl": "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.64.0",
+      "version": "0.65.0",
+      "purl": "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.65.0",
       "scope": "required",
       "properties": [
         {
@@ -9154,10 +9154,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grafana/grafana-app-sdk@0.64.0",
+      "bom-ref": "pkg:golang/github.com/grafana/grafana-app-sdk@0.65.0",
       "name": "github.com/grafana/grafana-app-sdk",
-      "version": "0.64.0",
-      "purl": "pkg:golang/github.com/grafana/grafana-app-sdk@0.64.0",
+      "version": "0.65.0",
+      "purl": "pkg:golang/github.com/grafana/grafana-app-sdk@0.65.0",
       "scope": "required",
       "properties": [
         {
@@ -9308,10 +9308,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.1",
+      "bom-ref": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.3",
       "name": "github.com/grafana/grafana-plugin-sdk-go",
-      "version": "0.303.1",
-      "purl": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.1",
+      "version": "0.303.3",
+      "purl": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.3",
       "scope": "required",
       "properties": [
         {
@@ -10952,7 +10952,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -10996,7 +10996,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -12426,7 +12426,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resourceclient/go.mod"
+          "value": "apps/advisor/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resourceclient/go.mod"
         }
       ]
     },
@@ -13174,7 +13174,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/air/go.mod,.citools/src/golangci-lint/go.mod"
+          "value": ".citools/src/golangci-lint/go.mod"
         }
       ]
     },
@@ -13196,7 +13196,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/swagger/go.mod,apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/codegen/go.mod,pkg/infra/features/go.mod,pkg/infra/log/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resource/kv/go.mod,pkg/util/sqlite/go.mod"
+          "value": ".citools/src/air/go.mod,.citools/src/swagger/go.mod,apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/codegen/go.mod,pkg/infra/features/go.mod,pkg/infra/log/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resource/kv/go.mod,pkg/util/sqlite/go.mod"
         }
       ]
     },
@@ -13306,7 +13306,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "go.mod"
         }
       ]
     },
@@ -14020,7 +14020,7 @@
       "name": "github.com/modern-go/reflect2",
       "version": "1.0.3-0.20250322232337-35a7c28c31ee",
       "purl": "pkg:golang/github.com/modern-go/reflect2@1.0.3-0.20250322232337-35a7c28c31ee",
-      "scope": "required",
+      "scope": "optional",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -14028,7 +14028,7 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "atruss:manifest_files",
@@ -14604,7 +14604,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
         }
       ]
     },
@@ -14626,7 +14626,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
         }
       ]
     },
@@ -14670,7 +14670,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "go.mod"
         }
       ]
     },
@@ -14714,7 +14714,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "go.mod"
         }
       ]
     },
@@ -15204,28 +15204,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/pelletier/go-toml/v2@2.3.1",
-      "name": "github.com/pelletier/go-toml/v2",
-      "version": "2.3.1",
-      "purl": "pkg:golang/github.com/pelletier/go-toml/v2@2.3.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": ".citools/src/air/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:golang/github.com/pelletier/go-toml/v2@2.4.3",
       "name": "github.com/pelletier/go-toml/v2",
       "version": "2.4.3",
@@ -15242,7 +15220,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/golangci-lint/go.mod,.citools/src/swagger/go.mod,apps/dashboard/go.mod,apps/provisioning/go.mod,go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": ".citools/src/air/go.mod,.citools/src/golangci-lint/go.mod,.citools/src/swagger/go.mod,apps/dashboard/go.mod,apps/provisioning/go.mod,go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -16980,7 +16958,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/golangci-lint/go.mod,apps/advisor/go.mod,apps/alerting/notifications/go.mod,go.mod,pkg/apiserver/go.mod"
+          "value": ".citools/src/golangci-lint/go.mod,apps/advisor/go.mod,go.mod,pkg/apiserver/go.mod"
         }
       ]
     },
@@ -17580,32 +17558,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/tdewolff/parse/v2@2.8.12",
+      "bom-ref": "pkg:golang/github.com/tdewolff/parse/v2@2.8.20",
       "name": "github.com/tdewolff/parse/v2",
-      "version": "2.8.12",
-      "purl": "pkg:golang/github.com/tdewolff/parse/v2@2.8.12",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "golang"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": ".citools/src/air/go.mod"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:golang/github.com/tdewolff/test@1.0.12",
-      "name": "github.com/tdewolff/test",
-      "version": "1.0.12",
-      "purl": "pkg:golang/github.com/tdewolff/test@1.0.12",
+      "version": "2.8.20",
+      "purl": "pkg:golang/github.com/tdewolff/parse/v2@2.8.20",
       "scope": "optional",
       "properties": [
         {
@@ -18872,7 +18828,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -18894,7 +18850,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -18916,7 +18872,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -18938,7 +18894,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/infra/features/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod,pkg/storage/dbproxy/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resource/kv/go.mod,pkg/storage/unified/resourceclient/go.mod"
+          "value": "pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.2",
+      "name": "go.opentelemetry.io/auto/sdk",
+      "version": "1.2.2",
+      "purl": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/infra/features/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/dbproxy/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resource/kv/go.mod,pkg/storage/unified/resourceclient/go.mod"
         }
       ]
     },
@@ -19114,7 +19092,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/dashboard/go.mod,apps/live/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -19406,10 +19384,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.47.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.48.0",
       "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
-      "version": "1.47.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.47.0",
+      "version": "1.48.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.48.0",
       "scope": "required",
       "properties": [
         {
@@ -19472,10 +19450,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.47.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.48.0",
       "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
-      "version": "1.47.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.47.0",
+      "version": "1.48.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.48.0",
       "scope": "required",
       "properties": [
         {
@@ -19582,10 +19560,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/log@1.48.0",
       "name": "go.opentelemetry.io/otel/log",
-      "version": "1.47.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
+      "version": "1.48.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/log@1.48.0",
       "scope": "optional",
       "properties": [
         {
@@ -19626,10 +19604,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/metric@1.48.0",
       "name": "go.opentelemetry.io/otel/metric",
-      "version": "1.47.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
+      "version": "1.48.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/metric@1.48.0",
       "scope": "optional",
       "properties": [
         {
@@ -19670,10 +19648,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@1.47.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@1.48.0",
       "name": "go.opentelemetry.io/otel/sdk/metric",
-      "version": "1.47.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@1.47.0",
+      "version": "1.48.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@1.48.0",
       "scope": "optional",
       "properties": [
         {
@@ -19686,7 +19664,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod"
+          "value": "go.mod,pkg/infra/features/go.mod"
         }
       ]
     },
@@ -19714,10 +19692,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.48.0",
       "name": "go.opentelemetry.io/otel/sdk",
-      "version": "1.47.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
+      "version": "1.48.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@1.48.0",
       "scope": "required",
       "properties": [
         {
@@ -19758,10 +19736,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.48.0",
       "name": "go.opentelemetry.io/otel/trace",
-      "version": "1.47.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
+      "version": "1.48.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel/trace@1.48.0",
       "scope": "required",
       "properties": [
         {
@@ -19802,10 +19780,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
+      "bom-ref": "pkg:golang/go.opentelemetry.io/otel@1.48.0",
       "name": "go.opentelemetry.io/otel",
-      "version": "1.47.0",
-      "purl": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
+      "version": "1.48.0",
+      "purl": "pkg:golang/go.opentelemetry.io/otel@1.48.0",
       "scope": "required",
       "properties": [
         {
@@ -19950,7 +19928,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/golangci-lint/go.mod,.citools/src/lefthook/go.mod,apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/infra/tracing/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": ".citools/src/golangci-lint/go.mod,.citools/src/lefthook/go.mod,apps/advisor/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/infra/tracing/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -19994,7 +19972,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -20176,10 +20154,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/crypto@0.59.0",
+      "bom-ref": "pkg:golang/golang.org/x/crypto@0.60.0",
       "name": "golang.org/x/crypto",
-      "version": "0.59.0",
-      "purl": "pkg:golang/golang.org/x/crypto@0.59.0",
+      "version": "0.60.0",
+      "purl": "pkg:golang/golang.org/x/crypto@0.60.0",
       "scope": "optional",
       "properties": [
         {
@@ -20324,7 +20302,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/cue/go.mod,.citools/src/golangci-lint/go.mod,hack/go.mod,scripts/go-workspace/go.mod,scripts/modowners/go.mod"
+          "value": "hack/go.mod,scripts/go-workspace/go.mod,scripts/modowners/go.mod"
         }
       ]
     },
@@ -20346,7 +20324,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/swagger/go.mod"
+          "value": ".citools/src/cue/go.mod,.citools/src/golangci-lint/go.mod,.citools/src/swagger/go.mod"
         }
       ]
     },
@@ -20390,16 +20368,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/air/go.mod,.citools/src/cue/go.mod,.citools/src/golangci-lint/go.mod,.citools/src/swagger/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
+          "value": "pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/golang.org/x/net@0.63.0",
+      "bom-ref": "pkg:golang/golang.org/x/net@0.64.0",
       "name": "golang.org/x/net",
-      "version": "0.63.0",
-      "purl": "pkg:golang/golang.org/x/net@0.63.0",
+      "version": "0.64.0",
+      "purl": "pkg:golang/golang.org/x/net@0.64.0",
       "scope": "required",
       "properties": [
         {
@@ -20412,7 +20390,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/alertenrichment/go.mod,apps/alerting/alertrulequality/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/folder/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/scope/go.mod,apps/secret/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/codegen/go.mod,pkg/infra/features/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/storage/dbproxy/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resourceclient/go.mod,pkg/storage/unified/resourcepb/go.mod"
+          "value": ".citools/src/cue/go.mod,.citools/src/golangci-lint/go.mod,.citools/src/swagger/go.mod,apps/advisor/go.mod,apps/alerting/alertenrichment/go.mod,apps/alerting/alertrulequality/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/folder/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/scope/go.mod,apps/secret/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/codegen/go.mod,pkg/infra/features/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/storage/dbproxy/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resourceclient/go.mod,pkg/storage/unified/resourcepb/go.mod"
         }
       ]
     },
@@ -20522,7 +20500,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/cue/go.mod,.citools/src/golangci-lint/go.mod,hack/go.mod"
+          "value": "hack/go.mod"
         }
       ]
     },
@@ -20544,7 +20522,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/swagger/go.mod,apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/codegen/go.mod,pkg/infra/features/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/storage/dbproxy/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resourceclient/go.mod"
+          "value": ".citools/src/cue/go.mod,.citools/src/golangci-lint/go.mod,.citools/src/swagger/go.mod,apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/codegen/go.mod,pkg/infra/features/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/storage/dbproxy/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resourceclient/go.mod"
         }
       ]
     },
@@ -20566,7 +20544,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/air/go.mod,.citools/src/golangci-lint/go.mod,.citools/src/govulncheck/go.mod,.citools/src/lefthook/go.mod,devenv/docker/blocks/prometheus_high_card/go.mod,devenv/docker/blocks/prometheus_utf8/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
+          "value": ".citools/src/govulncheck/go.mod,.citools/src/lefthook/go.mod,devenv/docker/blocks/prometheus_high_card/go.mod,devenv/docker/blocks/prometheus_utf8/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
         }
       ]
     },
@@ -20588,7 +20566,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/swagger/go.mod,apps/advisor/go.mod,apps/alerting/alertenrichment/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/folder/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/secret/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/codegen/go.mod,pkg/infra/features/go.mod,pkg/infra/log/go.mod,pkg/infra/metrics/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/storage/dbproxy/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resource/kv/go.mod,pkg/storage/unified/resourceclient/go.mod,pkg/storage/unified/resourcepb/go.mod,pkg/util/sqlite/go.mod"
+          "value": ".citools/src/air/go.mod,.citools/src/golangci-lint/go.mod,.citools/src/swagger/go.mod,apps/advisor/go.mod,apps/alerting/alertenrichment/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/folder/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/secret/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/codegen/go.mod,pkg/infra/features/go.mod,pkg/infra/log/go.mod,pkg/infra/metrics/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/storage/dbproxy/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resource/kv/go.mod,pkg/storage/unified/resourceclient/go.mod,pkg/storage/unified/resourcepb/go.mod,pkg/util/sqlite/go.mod"
         }
       ]
     },
@@ -20698,7 +20676,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/air/go.mod,.citools/src/cue/go.mod,.citools/src/golangci-lint/go.mod,.citools/src/lefthook/go.mod,hack/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
+          "value": ".citools/src/lefthook/go.mod,hack/go.mod,pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
         }
       ]
     },
@@ -20720,7 +20698,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/swagger/go.mod,apps/advisor/go.mod,apps/alerting/alertenrichment/go.mod,apps/alerting/alertrulequality/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/folder/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/scope/go.mod,apps/secret/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/codegen/go.mod,pkg/infra/features/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/storage/dbproxy/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resource/kv/go.mod,pkg/storage/unified/resourceclient/go.mod,pkg/storage/unified/resourcepb/go.mod"
+          "value": ".citools/src/air/go.mod,.citools/src/cue/go.mod,.citools/src/golangci-lint/go.mod,.citools/src/swagger/go.mod,apps/advisor/go.mod,apps/alerting/alertenrichment/go.mod,apps/alerting/alertrulequality/go.mod,apps/alerting/notifications/go.mod,apps/alerting/rules/go.mod,apps/annotation/go.mod,apps/collections/go.mod,apps/correlations/go.mod,apps/custom/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/folder/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/logsdrilldown/go.mod,apps/playlist/go.mod,apps/plugins/go.mod,apps/preferences/go.mod,apps/provisioning/go.mod,apps/quotas/go.mod,apps/scope/go.mod,apps/secret/go.mod,apps/shorturl/go.mod,apps/userstorage/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/codegen/go.mod,pkg/infra/features/go.mod,pkg/infra/tracing/go.mod,pkg/legacyapi/go.mod,pkg/plugins/codegen/go.mod,pkg/plugins/go.mod,pkg/storage/dbproxy/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resource/kv/go.mod,pkg/storage/unified/resourceclient/go.mod,pkg/storage/unified/resourcepb/go.mod"
         }
       ]
     },
@@ -20786,7 +20764,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/cue/go.mod,.citools/src/golangci-lint/go.mod,hack/go.mod"
+          "value": "hack/go.mod"
         }
       ]
     },
@@ -20808,7 +20786,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": ".citools/src/swagger/go.mod"
+          "value": ".citools/src/cue/go.mod,.citools/src/golangci-lint/go.mod,.citools/src/swagger/go.mod"
         }
       ]
     },
@@ -20990,10 +20968,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261118221215-c8830f628b3f",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261202194610-22e8acf14972",
       "name": "google.golang.org/genproto/googleapis/api",
-      "version": "0.0.0-20261118221215-c8830f628b3f",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261118221215-c8830f628b3f",
+      "version": "0.0.0-20261202194610-22e8acf14972",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261202194610-22e8acf14972",
       "scope": "required",
       "properties": [
         {
@@ -21034,10 +21012,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261118221215-c8830f628b3f",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
       "name": "google.golang.org/genproto/googleapis/rpc",
-      "version": "0.0.0-20261118221215-c8830f628b3f",
-      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261118221215-c8830f628b3f",
+      "version": "0.0.0-20261202194610-22e8acf14972",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
       "scope": "required",
       "properties": [
         {
@@ -21270,7 +21248,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -21622,7 +21600,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,apps/shorturl/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resourceclient/go.mod"
+          "value": "apps/advisor/go.mod,apps/dashboard/go.mod,apps/dashvalidator/go.mod,apps/example/go.mod,apps/iam/go.mod,apps/live/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,apps/shorturl/go.mod,go.mod,pkg/apimachinery/go.mod,pkg/apiserver/go.mod,pkg/legacyapi/go.mod,pkg/plugins/go.mod,pkg/storage/unified/apistore/go.mod,pkg/storage/unified/resourceclient/go.mod"
         }
       ]
     },
@@ -21688,7 +21666,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,go.mod,pkg/apiserver/go.mod,pkg/infra/metrics/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/plugins/go.mod,apps/provisioning/go.mod,go.mod,pkg/apiserver/go.mod,pkg/infra/metrics/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -22018,7 +21996,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "apps/advisor/go.mod,apps/alerting/notifications/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
+          "value": "apps/advisor/go.mod,apps/plugins/go.mod,go.mod,pkg/apiserver/go.mod,pkg/storage/unified/apistore/go.mod"
         }
       ]
     },
@@ -22156,10 +22134,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40alwaysmeticulous/sdk-bundles-api@2.341.0",
+      "bom-ref": "pkg:npm/%40alwaysmeticulous/sdk-bundles-api@3.18.0",
       "name": "@alwaysmeticulous/sdk-bundles-api",
-      "version": "2.341.0",
-      "purl": "pkg:npm/%40alwaysmeticulous/sdk-bundles-api@2.341.0",
+      "version": "3.18.0",
+      "purl": "pkg:npm/%40alwaysmeticulous/sdk-bundles-api@3.18.0",
       "scope": "required",
       "properties": [
         {
@@ -23120,10 +23098,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/eslint-config@10.0.2",
+      "bom-ref": "pkg:npm/%40grafana/eslint-config@10.0.3",
       "name": "@grafana/eslint-config",
-      "version": "10.0.2",
-      "purl": "pkg:npm/%40grafana/eslint-config@10.0.2",
+      "version": "10.0.3",
+      "purl": "pkg:npm/%40grafana/eslint-config@10.0.3",
       "scope": "required",
       "properties": [
         {
@@ -23422,10 +23400,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/plugin-e2e@3.12.0",
+      "bom-ref": "pkg:npm/%40grafana/plugin-e2e@4.0.0",
       "name": "@grafana/plugin-e2e",
-      "version": "3.12.0",
-      "purl": "pkg:npm/%40grafana/plugin-e2e@3.12.0",
+      "version": "4.0.0",
+      "purl": "pkg:npm/%40grafana/plugin-e2e@4.0.0",
       "scope": "required",
       "properties": [
         {
@@ -23444,10 +23422,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/plugin-ui@0.18.0",
+      "bom-ref": "pkg:npm/%40grafana/plugin-ui@0.18.1",
       "name": "@grafana/plugin-ui",
-      "version": "0.18.0",
-      "purl": "pkg:npm/%40grafana/plugin-ui@0.18.0",
+      "version": "0.18.1",
+      "purl": "pkg:npm/%40grafana/plugin-ui@0.18.1",
       "scope": "required",
       "properties": [
         {
@@ -23466,10 +23444,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/prometheus@13.2.5",
+      "bom-ref": "pkg:npm/%40grafana/prometheus@13.2.6",
       "name": "@grafana/prometheus",
-      "version": "13.2.5",
-      "purl": "pkg:npm/%40grafana/prometheus@13.2.5",
+      "version": "13.2.6",
+      "purl": "pkg:npm/%40grafana/prometheus@13.2.6",
       "scope": "required",
       "properties": [
         {
@@ -23531,10 +23509,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/scenes-react@9.3.0",
+      "bom-ref": "pkg:npm/%40grafana/scenes-react@9.3.2",
       "name": "@grafana/scenes-react",
-      "version": "9.3.0",
-      "purl": "pkg:npm/%40grafana/scenes-react@9.3.0",
+      "version": "9.3.2",
+      "purl": "pkg:npm/%40grafana/scenes-react@9.3.2",
       "scope": "required",
       "properties": [
         {
@@ -23553,10 +23531,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40grafana/scenes@9.3.0",
+      "bom-ref": "pkg:npm/%40grafana/scenes@9.3.2",
       "name": "@grafana/scenes",
-      "version": "9.3.0",
-      "purl": "pkg:npm/%40grafana/scenes@9.3.0",
+      "version": "9.3.2",
+      "purl": "pkg:npm/%40grafana/scenes@9.3.2",
       "scope": "required",
       "properties": [
         {
@@ -23967,10 +23945,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40nx/devkit@24.1.0",
+      "bom-ref": "pkg:npm/%40nx/devkit@24.1.1",
       "name": "@nx/devkit",
-      "version": "24.1.0",
-      "purl": "pkg:npm/%40nx/devkit@24.1.0",
+      "version": "24.1.1",
+      "purl": "pkg:npm/%40nx/devkit@24.1.1",
       "scope": "required",
       "properties": [
         {
@@ -24143,10 +24121,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40playwright/test@1.64.1",
+      "bom-ref": "pkg:npm/%40playwright/test@1.65.2",
       "name": "@playwright/test",
-      "version": "1.64.1",
-      "purl": "pkg:npm/%40playwright/test@1.64.1",
+      "version": "1.65.2",
+      "purl": "pkg:npm/%40playwright/test@1.65.2",
       "scope": "required",
       "properties": [
         {
@@ -24495,10 +24473,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40react-types/shared@3.37.0",
+      "bom-ref": "pkg:npm/%40react-types/shared@3.37.1",
       "name": "@react-types/shared",
-      "version": "3.37.0",
-      "purl": "pkg:npm/%40react-types/shared@3.37.0",
+      "version": "3.37.1",
+      "purl": "pkg:npm/%40react-types/shared@3.37.1",
       "scope": "required",
       "properties": [
         {
@@ -24627,10 +24605,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/cli@2",
+      "bom-ref": "pkg:npm/%40rspack/cli@2.3.6",
       "name": "@rspack/cli",
-      "version": "2",
-      "purl": "pkg:npm/%40rspack/cli@2",
+      "version": "2.3.6",
+      "purl": "pkg:npm/%40rspack/cli@2.3.6",
       "scope": "required",
       "properties": [
         {
@@ -24649,10 +24627,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/core@2.1.7",
+      "bom-ref": "pkg:npm/%40rspack/core@2.2.4",
       "name": "@rspack/core",
-      "version": "2.1.7",
-      "purl": "pkg:npm/%40rspack/core@2.1.7",
+      "version": "2.2.4",
+      "purl": "pkg:npm/%40rspack/core@2.2.4",
       "scope": "required",
       "properties": [
         {
@@ -24693,10 +24671,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40rspack/plugin-react-refresh@2.0.3",
+      "bom-ref": "pkg:npm/%40rspack/plugin-react-refresh@2.0.4",
       "name": "@rspack/plugin-react-refresh",
-      "version": "2.0.3",
-      "purl": "pkg:npm/%40rspack/plugin-react-refresh@2.0.3",
+      "version": "2.0.4",
+      "purl": "pkg:npm/%40rspack/plugin-react-refresh@2.0.4",
       "scope": "required",
       "properties": [
         {
@@ -24825,10 +24803,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40stylistic/eslint-plugin@5.10.0",
+      "bom-ref": "pkg:npm/%40stylistic/eslint-plugin@6.1.0",
       "name": "@stylistic/eslint-plugin",
-      "version": "5.10.0",
-      "purl": "pkg:npm/%40stylistic/eslint-plugin@5.10.0",
+      "version": "6.1.0",
+      "purl": "pkg:npm/%40stylistic/eslint-plugin@6.1.0",
       "scope": "required",
       "properties": [
         {
@@ -24847,10 +24825,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40swc/core@1.13.3",
+      "bom-ref": "pkg:npm/%40swc/core@1.16.30",
       "name": "@swc/core",
-      "version": "1.13.3",
-      "purl": "pkg:npm/%40swc/core@1.13.3",
+      "version": "1.16.30",
+      "purl": "pkg:npm/%40swc/core@1.16.30",
       "scope": "required",
       "properties": [
         {
@@ -24869,10 +24847,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40swc/helpers@0.5.0",
+      "bom-ref": "pkg:npm/%40swc/helpers@0.5.17",
       "name": "@swc/helpers",
-      "version": "0.5.0",
-      "purl": "pkg:npm/%40swc/helpers@0.5.0",
+      "version": "0.5.17",
+      "purl": "pkg:npm/%40swc/helpers@0.5.17",
       "scope": "required",
       "properties": [
         {
@@ -24891,10 +24869,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40swc/helpers@0.5.17",
+      "bom-ref": "pkg:npm/%40swc/helpers@0.5.24",
       "name": "@swc/helpers",
-      "version": "0.5.17",
-      "purl": "pkg:npm/%40swc/helpers@0.5.17",
+      "version": "0.5.24",
+      "purl": "pkg:npm/%40swc/helpers@0.5.24",
       "scope": "required",
       "properties": [
         {
@@ -25831,7 +25809,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "e2e-playwright/test-plugins/grafana-extensionstest-app/package.json,e2e-playwright/test-plugins/grafana-test-app/package.json,e2e-playwright/test-plugins/grafana-test-datasource/package.json,e2e-playwright/test-plugins/grafana-test-panel/package.json,package.json,packages/grafana-alerting/package.json,packages/grafana-data/package.json,packages/grafana-runtime/package.json,packages/grafana-sql/package.json,packages/grafana-ui/package.json,public/app/plugins/datasource/grafana-testdata-datasource/package.json,public/app/plugins/datasource/graphite/package.json"
+          "value": "e2e-playwright/test-plugins/grafana-extensionstest-app/package.json,e2e-playwright/test-plugins/grafana-test-app/package.json,e2e-playwright/test-plugins/grafana-test-datasource/package.json,e2e-playwright/test-plugins/grafana-test-panel/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40types/react-dom@19.3.0",
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "purl": "pkg:npm/%40types/react-dom@19.3.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package.json,packages/grafana-alerting/package.json,packages/grafana-data/package.json,packages/grafana-runtime/package.json,packages/grafana-sql/package.json,packages/grafana-ui/package.json,public/app/plugins/datasource/grafana-testdata-datasource/package.json,public/app/plugins/datasource/graphite/package.json"
         }
       ]
     },
@@ -26007,7 +26007,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "e2e-playwright/test-plugins/grafana-extensionstest-app/package.json,e2e-playwright/test-plugins/grafana-test-app/package.json,e2e-playwright/test-plugins/grafana-test-datasource/package.json,e2e-playwright/test-plugins/grafana-test-panel/package.json,package.json,packages/grafana-alerting/package.json,packages/grafana-data/package.json,packages/grafana-flamegraph/package.json,packages/grafana-i18n/package.json,packages/grafana-o11y-ds-frontend/package.json,packages/grafana-plugin-compat/package.json,packages/grafana-plugin-configs/package.json,packages/grafana-runtime/package.json,packages/grafana-sql/package.json,packages/grafana-ui/package.json,public/app/plugins/datasource/grafana-testdata-datasource/package.json,public/app/plugins/datasource/graphite/package.json"
+          "value": "e2e-playwright/test-plugins/grafana-extensionstest-app/package.json,e2e-playwright/test-plugins/grafana-test-app/package.json,e2e-playwright/test-plugins/grafana-test-datasource/package.json,e2e-playwright/test-plugins/grafana-test-panel/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40types/react@19.3.3",
+      "name": "@types/react",
+      "version": "19.3.3",
+      "purl": "pkg:npm/%40types/react@19.3.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package.json,packages/grafana-alerting/package.json,packages/grafana-data/package.json,packages/grafana-flamegraph/package.json,packages/grafana-i18n/package.json,packages/grafana-o11y-ds-frontend/package.json,packages/grafana-plugin-compat/package.json,packages/grafana-plugin-configs/package.json,packages/grafana-runtime/package.json,packages/grafana-sql/package.json,packages/grafana-ui/package.json,public/app/plugins/datasource/grafana-testdata-datasource/package.json,public/app/plugins/datasource/graphite/package.json"
         }
       ]
     },
@@ -26321,10 +26343,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40typescript-eslint/eslint-plugin@8.56.0",
+      "bom-ref": "pkg:npm/%40typescript-eslint/eslint-plugin@8.75.0",
       "name": "@typescript-eslint/eslint-plugin",
-      "version": "8.56.0",
-      "purl": "pkg:npm/%40typescript-eslint/eslint-plugin@8.56.0",
+      "version": "8.75.0",
+      "purl": "pkg:npm/%40typescript-eslint/eslint-plugin@8.75.0",
       "scope": "required",
       "properties": [
         {
@@ -26343,10 +26365,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40typescript-eslint/parser@8.56.0",
+      "bom-ref": "pkg:npm/%40typescript-eslint/parser@8.75.0",
       "name": "@typescript-eslint/parser",
-      "version": "8.56.0",
-      "purl": "pkg:npm/%40typescript-eslint/parser@8.56.0",
+      "version": "8.75.0",
+      "purl": "pkg:npm/%40typescript-eslint/parser@8.75.0",
       "scope": "required",
       "properties": [
         {
@@ -27355,10 +27377,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/eslint-config-prettier@10.1.9",
+      "bom-ref": "pkg:npm/eslint-config-prettier@10.2.0",
       "name": "eslint-config-prettier",
-      "version": "10.1.9",
-      "purl": "pkg:npm/eslint-config-prettier@10.1.9",
+      "version": "10.2.0",
+      "purl": "pkg:npm/eslint-config-prettier@10.2.0",
       "scope": "required",
       "properties": [
         {
@@ -27927,10 +27949,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/fork-ts-checker-webpack-plugin@9.2.3",
+      "bom-ref": "pkg:npm/fork-ts-checker-webpack-plugin@9.2.4",
       "name": "fork-ts-checker-webpack-plugin",
-      "version": "9.2.3",
-      "purl": "pkg:npm/fork-ts-checker-webpack-plugin@9.2.3",
+      "version": "9.2.4",
+      "purl": "pkg:npm/fork-ts-checker-webpack-plugin@9.2.4",
       "scope": "required",
       "properties": [
         {
@@ -29005,10 +29027,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/kbar@1.0.0",
+      "bom-ref": "pkg:npm/kbar@1.1.0",
       "name": "kbar",
-      "version": "1.0.0",
-      "purl": "pkg:npm/kbar@1.0.0",
+      "version": "1.1.0",
+      "purl": "pkg:npm/kbar@1.1.0",
       "scope": "required",
       "properties": [
         {
@@ -29291,10 +29313,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/marked@18.4.0",
+      "bom-ref": "pkg:npm/marked@18.4.1",
       "name": "marked",
-      "version": "18.4.0",
-      "purl": "pkg:npm/marked@18.4.0",
+      "version": "18.4.1",
+      "purl": "pkg:npm/marked@18.4.1",
       "scope": "required",
       "properties": [
         {
@@ -29357,10 +29379,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/mermaid@12.4.0",
+      "bom-ref": "pkg:npm/mermaid@12.4.1",
       "name": "mermaid",
-      "version": "12.4.0",
-      "purl": "pkg:npm/mermaid@12.4.0",
+      "version": "12.4.1",
+      "purl": "pkg:npm/mermaid@12.4.1",
       "scope": "required",
       "properties": [
         {
@@ -29687,10 +29709,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/nx@24.1.0",
+      "bom-ref": "pkg:npm/nx@24.1.1",
       "name": "nx",
-      "version": "24.1.0",
-      "purl": "pkg:npm/nx@24.1.0",
+      "version": "24.1.1",
+      "purl": "pkg:npm/nx@24.1.1",
       "scope": "required",
       "properties": [
         {
@@ -29841,6 +29863,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/oxfmt@0.81.0",
+      "name": "oxfmt",
+      "version": "0.81.0",
+      "purl": "pkg:npm/oxfmt@0.81.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package.json,packages/grafana-openapi/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/papaparse@5.5.3",
       "name": "papaparse",
       "version": "5.5.3",
@@ -29907,10 +29951,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/playwright@1.64.1",
+      "bom-ref": "pkg:npm/playwright@1.65.2",
       "name": "playwright",
-      "version": "1.64.1",
-      "purl": "pkg:npm/playwright@1.64.1",
+      "version": "1.65.2",
+      "purl": "pkg:npm/playwright@1.65.2",
       "scope": "required",
       "properties": [
         {
@@ -29968,28 +30012,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "package.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/prettier@3.10.1",
-      "name": "prettier",
-      "version": "3.10.1",
-      "purl": "pkg:npm/prettier@3.10.1",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "package.json,packages/grafana-openapi/package.json"
         }
       ]
     },
@@ -30061,10 +30083,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/re-resizable@6.11.2",
+      "bom-ref": "pkg:npm/re-resizable@6.11.3",
       "name": "re-resizable",
-      "version": "6.11.2",
-      "purl": "pkg:npm/re-resizable@6.11.2",
+      "version": "6.11.3",
+      "purl": "pkg:npm/re-resizable@6.11.3",
       "scope": "required",
       "properties": [
         {
@@ -30187,7 +30209,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "e2e-playwright/test-plugins/grafana-extensionstest-app/package.json,e2e-playwright/test-plugins/grafana-test-app/package.json,e2e-playwright/test-plugins/grafana-test-datasource/package.json,e2e-playwright/test-plugins/grafana-test-panel/package.json,package.json,packages/grafana-alerting/package.json,packages/grafana-data/package.json,packages/grafana-plugin-compat/package.json,packages/grafana-runtime/package.json,packages/grafana-ui/package.json,public/app/plugins/datasource/grafana-testdata-datasource/package.json,public/app/plugins/datasource/graphite/package.json"
+          "value": "e2e-playwright/test-plugins/grafana-extensionstest-app/package.json,e2e-playwright/test-plugins/grafana-test-app/package.json,e2e-playwright/test-plugins/grafana-test-datasource/package.json,e2e-playwright/test-plugins/grafana-test-panel/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/react-dom@19.3.1",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "purl": "pkg:npm/react-dom@19.3.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package.json,packages/grafana-alerting/package.json,packages/grafana-data/package.json,packages/grafana-plugin-compat/package.json,packages/grafana-runtime/package.json,packages/grafana-ui/package.json,public/app/plugins/datasource/grafana-testdata-datasource/package.json,public/app/plugins/datasource/graphite/package.json"
         }
       ]
     },
@@ -30435,10 +30479,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/react-refresh@0.18.0",
+      "bom-ref": "pkg:npm/react-refresh@0.19.0",
       "name": "react-refresh",
-      "version": "0.18.0",
-      "purl": "pkg:npm/react-refresh@0.18.0",
+      "version": "0.19.0",
+      "purl": "pkg:npm/react-refresh@0.19.0",
       "scope": "required",
       "properties": [
         {
@@ -30825,7 +30869,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "e2e-playwright/test-plugins/grafana-extensionstest-app/package.json,e2e-playwright/test-plugins/grafana-test-app/package.json,e2e-playwright/test-plugins/grafana-test-datasource/package.json,e2e-playwright/test-plugins/grafana-test-panel/package.json,package.json,packages/grafana-alerting/package.json,packages/grafana-data/package.json,packages/grafana-flamegraph/package.json,packages/grafana-o11y-ds-frontend/package.json,packages/grafana-plugin-compat/package.json,packages/grafana-plugin-configs/package.json,packages/grafana-runtime/package.json,packages/grafana-ui/package.json,public/app/plugins/datasource/grafana-testdata-datasource/package.json,public/app/plugins/datasource/graphite/package.json"
+          "value": "e2e-playwright/test-plugins/grafana-extensionstest-app/package.json,e2e-playwright/test-plugins/grafana-test-app/package.json,e2e-playwright/test-plugins/grafana-test-datasource/package.json,e2e-playwright/test-plugins/grafana-test-panel/package.json,packages/grafana-flamegraph/package.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/react@19.3.1",
+      "name": "react",
+      "version": "19.3.1",
+      "purl": "pkg:npm/react@19.3.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "npm"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "package.json,packages/grafana-alerting/package.json,packages/grafana-data/package.json,packages/grafana-o11y-ds-frontend/package.json,packages/grafana-plugin-compat/package.json,packages/grafana-plugin-configs/package.json,packages/grafana-runtime/package.json,packages/grafana-ui/package.json,public/app/plugins/datasource/grafana-testdata-datasource/package.json,public/app/plugins/datasource/graphite/package.json"
         }
       ]
     },
@@ -31029,10 +31095,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/rolldown@1.3.4",
+      "bom-ref": "pkg:npm/rolldown@1.4.0",
       "name": "rolldown",
-      "version": "1.3.4",
-      "purl": "pkg:npm/rolldown@1.3.4",
+      "version": "1.4.0",
+      "purl": "pkg:npm/rolldown@1.4.0",
       "scope": "required",
       "properties": [
         {
@@ -31139,10 +31205,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/sass@1.89.2",
+      "bom-ref": "pkg:npm/sass@1.108.2",
       "name": "sass",
-      "version": "1.89.2",
-      "purl": "pkg:npm/sass@1.89.2",
+      "version": "1.108.2",
+      "purl": "pkg:npm/sass@1.108.2",
       "scope": "required",
       "properties": [
         {
@@ -31447,10 +31513,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/swc-loader@0.2.6",
+      "bom-ref": "pkg:npm/swc-loader@0.2.7",
       "name": "swc-loader",
-      "version": "0.2.6",
-      "purl": "pkg:npm/swc-loader@0.2.6",
+      "version": "0.2.7",
+      "purl": "pkg:npm/swc-loader@0.2.7",
       "scope": "required",
       "properties": [
         {
@@ -31557,28 +31623,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/ts-checker-rspack-plugin@1.5.1",
-      "name": "ts-checker-rspack-plugin",
-      "version": "1.5.1",
-      "purl": "pkg:npm/ts-checker-rspack-plugin@1.5.1",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "npm"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "packages/grafana-plugin-configs/package.json"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/ts-checker-rspack-plugin@1.6.1",
       "name": "ts-checker-rspack-plugin",
       "version": "1.6.1",
@@ -31595,7 +31639,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "package.json"
+          "value": "package.json,packages/grafana-plugin-configs/package.json"
         }
       ]
     },
@@ -32174,7 +32218,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/grafana/grafana@d28dadec16db3223ea21912dd65f43d297653d5d",
+      "ref": "pkg:github/grafana/grafana@bf03b55810bff19ddecbf38e6c0d7f663395cc60",
       "dependsOn": [
         "pkg:golang/cloud.google.com/go/aiplatform@1.126.0",
         "pkg:golang/cloud.google.com/go/discoveryengine@1.33.0",
@@ -32248,10 +32292,10 @@
         "pkg:golang/github.com/go-logr/logr@1.4.4",
         "pkg:golang/github.com/go-openapi/loads@0.25.4",
         "pkg:golang/github.com/go-openapi/runtime@0.33.3",
-        "pkg:golang/github.com/go-openapi/strfmt@0.27.4",
+        "pkg:golang/github.com/go-openapi/strfmt@0.27.5",
         "pkg:golang/github.com/go-sourcemap/sourcemap@2.1.4+incompatible",
         "pkg:golang/github.com/go-sql-driver/mysql@1.10.0",
-        "pkg:golang/github.com/go-sql-driver/mysql@1.10.1",
+        "pkg:golang/github.com/go-sql-driver/mysql@1.11.0",
         "pkg:golang/github.com/go-stack/stack@1.8.1",
         "pkg:golang/github.com/gobwas/glob@0.2.3",
         "pkg:golang/github.com/gogo/protobuf@1.3.2",
@@ -32267,9 +32311,9 @@
         "pkg:golang/github.com/gorilla/mux@1.8.1",
         "pkg:golang/github.com/gorilla/websocket@1.5.4-0.20250319132907-e064f32e3674",
         "pkg:golang/github.com/grafana/alerting/apps/historian@0.0.0-20261124162315-60774c99f9aa",
-        "pkg:golang/github.com/grafana/alerting@0.0.0-20261127163509-742fb7f49c95",
-        "pkg:golang/github.com/grafana/authlib/types@0.0.0-20261123164828-55facb65d32c",
-        "pkg:golang/github.com/grafana/authlib@0.0.0-20261123164828-55facb65d32c",
+        "pkg:golang/github.com/grafana/alerting@0.0.0-20261211175303-39c729eaf8b7",
+        "pkg:golang/github.com/grafana/authlib/types@0.0.0-20261207032310-3013ee7e3f94",
+        "pkg:golang/github.com/grafana/authlib@0.0.0-20261207032310-3013ee7e3f94",
         "pkg:golang/github.com/grafana/codejen@0.0.4",
         "pkg:golang/github.com/grafana/cog@0.2.4",
         "pkg:golang/github.com/grafana/cuetsy@0.1.11",
@@ -32280,15 +32324,15 @@
         "pkg:golang/github.com/grafana/gofpdf@0.0.0-20250307124105-3b9c5d35577f",
         "pkg:golang/github.com/grafana/gomemcache@0.0.0-20260728143316-9448343bd654",
         "pkg:golang/github.com/grafana/grafana-api-golang-client@0.27.0",
-        "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.64.0",
-        "pkg:golang/github.com/grafana/grafana-app-sdk@0.64.0",
+        "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.65.0",
+        "pkg:golang/github.com/grafana/grafana-app-sdk@0.65.0",
         "pkg:golang/github.com/grafana/grafana-aws-sdk@1.5.5",
         "pkg:golang/github.com/grafana/grafana-azure-sdk-go/v2@2.4.1",
         "pkg:golang/github.com/grafana/grafana-cloud-migration-snapshot@1.11.0",
         "pkg:golang/github.com/grafana/grafana-google-sdk-go@0.4.2",
         "pkg:golang/github.com/grafana/grafana-openapi-client-go@0.0.0-20231213163343-bd475d63fb79",
         "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.296.2",
-        "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.1",
+        "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.3",
         "pkg:golang/github.com/grafana/grafana/apps/advisor@0.0.0",
         "pkg:golang/github.com/grafana/grafana/apps/alerting/alertenrichment@0.0.0",
         "pkg:golang/github.com/grafana/grafana/apps/alerting/alertrulequality@0.0.0",
@@ -32385,7 +32429,6 @@
         "pkg:golang/github.com/migueleliasweb/go-github-mock@1.5.0",
         "pkg:golang/github.com/mitchellh/mapstructure@1.5.1-0.20231216201459-8508981c8b6c",
         "pkg:golang/github.com/mocktools/go-smtp-mock/v2@2.5.4",
-        "pkg:golang/github.com/modern-go/reflect2@1.0.3-0.20250322232337-35a7c28c31ee",
         "pkg:golang/github.com/mostynb/go-grpc-compression@1.2.3",
         "pkg:golang/github.com/mwitkow/go-conntrack@0.0.0-20190716064945-2f068394615f",
         "pkg:golang/github.com/nats-io/nats-server/v2@2.14.6",
@@ -32441,11 +32484,11 @@
         "pkg:golang/go.opentelemetry.io/contrib/propagators/jaeger@1.47.0",
         "pkg:golang/go.opentelemetry.io/contrib/samplers/jaegerremote@0.38.0",
         "pkg:golang/go.opentelemetry.io/otel/exporters/jaeger@1.17.0",
-        "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.47.0",
-        "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.47.0",
-        "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
-        "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
-        "pkg:golang/go.opentelemetry.io/otel@1.47.0",
+        "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.48.0",
+        "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.48.0",
+        "pkg:golang/go.opentelemetry.io/otel/sdk@1.48.0",
+        "pkg:golang/go.opentelemetry.io/otel/trace@1.48.0",
+        "pkg:golang/go.opentelemetry.io/otel@1.48.0",
         "pkg:golang/go.opentelemetry.io/proto/otlp@1.11.1",
         "pkg:golang/go.uber.org/atomic@1.11.0",
         "pkg:golang/go.uber.org/goleak@1.3.0",
@@ -32456,7 +32499,7 @@
         "pkg:golang/gocloud.dev@0.46.0",
         "pkg:golang/golang.org/x/mod@0.41.0",
         "pkg:golang/golang.org/x/mod@0.43.0",
-        "pkg:golang/golang.org/x/net@0.63.0",
+        "pkg:golang/golang.org/x/net@0.64.0",
         "pkg:golang/golang.org/x/oauth2@0.38.0",
         "pkg:golang/golang.org/x/sync@0.25.0",
         "pkg:golang/golang.org/x/text@0.44.0",
@@ -32464,8 +32507,8 @@
         "pkg:golang/golang.org/x/tools@0.53.0",
         "pkg:golang/gonum.org/v1/gonum@0.17.0",
         "pkg:golang/google.golang.org/api@0.297.0",
-        "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261118221215-c8830f628b3f",
-        "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261118221215-c8830f628b3f",
+        "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261202194610-22e8acf14972",
+        "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
         "pkg:golang/google.golang.org/grpc@1.85.0",
         "pkg:golang/google.golang.org/protobuf@1.36.12",
         "pkg:golang/gopkg.in/evanphx/json-patch.v4@4.13.0",
@@ -32488,7 +32531,7 @@
         "pkg:golang/sigs.k8s.io/randfill@1.0.0",
         "pkg:golang/sigs.k8s.io/structured-merge-diff/v6@6.4.2",
         "pkg:golang/xorm.io/builder@0.3.13",
-        "pkg:npm/%40alwaysmeticulous/sdk-bundles-api@2.341.0",
+        "pkg:npm/%40alwaysmeticulous/sdk-bundles-api@3.18.0",
         "pkg:npm/%40arethetypeswrong/cli@0.18.5",
         "pkg:npm/%40axe-core/playwright@4.11.1",
         "pkg:npm/%40braintree/sanitize-url@7.0.1",
@@ -32532,7 +32575,7 @@
         "pkg:npm/%40grafana/aws-sdk@0.13.0",
         "pkg:npm/%40grafana/data",
         "pkg:npm/%40grafana/e2e-selectors",
-        "pkg:npm/%40grafana/eslint-config@10.0.2",
+        "pkg:npm/%40grafana/eslint-config@10.0.3",
         "pkg:npm/%40grafana/eslint-plugin",
         "pkg:npm/%40grafana/faro-core@2.15.0-alpha.0",
         "pkg:npm/%40grafana/faro-instrumentation-replay@2.15.0-alpha.0",
@@ -32546,13 +32589,13 @@
         "pkg:npm/%40grafana/o11y-ds-frontend",
         "pkg:npm/%40grafana/plugin-compat",
         "pkg:npm/%40grafana/plugin-configs",
-        "pkg:npm/%40grafana/plugin-e2e@3.12.0",
-        "pkg:npm/%40grafana/plugin-ui@0.18.0",
-        "pkg:npm/%40grafana/prometheus@13.2.5",
+        "pkg:npm/%40grafana/plugin-e2e@4.0.0",
+        "pkg:npm/%40grafana/plugin-ui@0.18.1",
+        "pkg:npm/%40grafana/prometheus@13.2.6",
         "pkg:npm/%40grafana/react-data-grid@7.0.0-beta.60",
         "pkg:npm/%40grafana/runtime",
-        "pkg:npm/%40grafana/scenes-react@9.3.0",
-        "pkg:npm/%40grafana/scenes@9.3.0",
+        "pkg:npm/%40grafana/scenes-react@9.3.2",
+        "pkg:npm/%40grafana/scenes@9.3.2",
         "pkg:npm/%40grafana/schema",
         "pkg:npm/%40grafana/sql",
         "pkg:npm/%40grafana/test-utils",
@@ -32571,7 +32614,7 @@
         "pkg:npm/%40monaco-editor/react@4.7.0",
         "pkg:npm/%40msagl/core@1.1.19",
         "pkg:npm/%40msagl/parser@1.1.19",
-        "pkg:npm/%40nx/devkit@24.1.0",
+        "pkg:npm/%40nx/devkit@24.1.1",
         "pkg:npm/%40openfeature/core@1.12.0",
         "pkg:npm/%40openfeature/localstorage-provider@0.1.2",
         "pkg:npm/%40openfeature/ofrep-web-provider@0.4.1",
@@ -32579,7 +32622,7 @@
         "pkg:npm/%40openfeature/web-sdk@1.10.0",
         "pkg:npm/%40opentelemetry/api@1.10.0",
         "pkg:npm/%40opentelemetry/exporter-collector@0.25.0",
-        "pkg:npm/%40playwright/test@1.64.1",
+        "pkg:npm/%40playwright/test@1.65.2",
         "pkg:npm/%40popperjs/core@2.11.8",
         "pkg:npm/%40rc-component/cascader@1.9.0",
         "pkg:npm/%40rc-component/drawer@1.3.0",
@@ -32595,25 +32638,25 @@
         "pkg:npm/%40react-aria/utils@3.34.1",
         "pkg:npm/%40react-awesome-query-builder/ui@6.6.15",
         "pkg:npm/%40react-hookz/web@26.0.0",
-        "pkg:npm/%40react-types/shared@3.37.0",
+        "pkg:npm/%40react-types/shared@3.37.1",
         "pkg:npm/%40reduxjs/toolkit@2.10.1",
         "pkg:npm/%40reduxjs/toolkit@2.16.0",
         "pkg:npm/%40rsbuild/core@2.2.5",
         "pkg:npm/%40rsbuild/plugin-react@2.1.0",
         "pkg:npm/%40rsdoctor/rspack-plugin@1.6.3",
-        "pkg:npm/%40rspack/cli@2",
-        "pkg:npm/%40rspack/core@2.1.7",
+        "pkg:npm/%40rspack/cli@2.3.6",
+        "pkg:npm/%40rspack/core@2.2.4",
         "pkg:npm/%40rspack/dev-server@2.2.3",
-        "pkg:npm/%40rspack/plugin-react-refresh@2.0.3",
+        "pkg:npm/%40rspack/plugin-react-refresh@2.0.4",
         "pkg:npm/%40rtk-query/codegen-openapi@2.0.0",
         "pkg:npm/%40storybook/addon-a11y@10.6.9",
         "pkg:npm/%40storybook/addon-docs@10.6.9",
         "pkg:npm/%40storybook/react@10.6.9",
         "pkg:npm/%40storybook/test-runner@0.26.0",
-        "pkg:npm/%40stylistic/eslint-plugin@5.10.0",
-        "pkg:npm/%40swc/core@1.13.3",
-        "pkg:npm/%40swc/helpers@0.5.0",
+        "pkg:npm/%40stylistic/eslint-plugin@6.1.0",
+        "pkg:npm/%40swc/core@1.16.30",
         "pkg:npm/%40swc/helpers@0.5.17",
+        "pkg:npm/%40swc/helpers@0.5.24",
         "pkg:npm/%40swc/jest@0.2.26",
         "pkg:npm/%40swc/jest@0.2.39",
         "pkg:npm/%40tanstack/react-virtual@3.5.1",
@@ -32656,6 +32699,7 @@
         "pkg:npm/%40types/pluralize@0.0.33",
         "pkg:npm/%40types/prismjs@1.26.6",
         "pkg:npm/%40types/react-dom@19.2.4",
+        "pkg:npm/%40types/react-dom@19.3.0",
         "pkg:npm/%40types/react-refresh@0",
         "pkg:npm/%40types/react-router-dom@5.3.3",
         "pkg:npm/%40types/react-router@5.1.20",
@@ -32664,6 +32708,7 @@
         "pkg:npm/%40types/react-window-infinite-loader@1",
         "pkg:npm/%40types/react-window@1.8.8",
         "pkg:npm/%40types/react@19.2.18",
+        "pkg:npm/%40types/react@19.3.3",
         "pkg:npm/%40types/redux-mock-store@1.5.0",
         "pkg:npm/%40types/semver@7.8.0",
         "pkg:npm/%40types/slate-plain-serializer@0.7.5",
@@ -32678,8 +32723,8 @@
         "pkg:npm/%40types/webpack-bundle-analyzer@4.7.0",
         "pkg:npm/%40types/webpack-env@1.18.4",
         "pkg:npm/%40types/yargs@17.0.35",
-        "pkg:npm/%40typescript-eslint/eslint-plugin@8.56.0",
-        "pkg:npm/%40typescript-eslint/parser@8.56.0",
+        "pkg:npm/%40typescript-eslint/eslint-plugin@8.75.0",
+        "pkg:npm/%40typescript-eslint/parser@8.75.0",
         "pkg:npm/%40typescript-eslint/utils@8.33.1",
         "pkg:npm/%40typescript-eslint/utils@8.9.0",
         "pkg:npm/%40typescript/native@7.0.2",
@@ -32725,7 +32770,7 @@
         "pkg:npm/downshift@9.0.6",
         "pkg:npm/enquirer@2.4.1",
         "pkg:npm/esbuild@0.28.2",
-        "pkg:npm/eslint-config-prettier@10.1.9",
+        "pkg:npm/eslint-config-prettier@10.2.0",
         "pkg:npm/eslint-no-restricted@0.1.1",
         "pkg:npm/eslint-plugin-import@2.31.0",
         "pkg:npm/eslint-plugin-jest-dom@5.5.0",
@@ -32751,7 +32796,7 @@
         "pkg:npm/file-saver@2.0.5",
         "pkg:npm/fishery@2.2.2",
         "pkg:npm/fishery@2.3.1",
-        "pkg:npm/fork-ts-checker-webpack-plugin@9.2.3",
+        "pkg:npm/fork-ts-checker-webpack-plugin@9.2.4",
         "pkg:npm/fs-extra@11.4.0",
         "pkg:npm/github-codeowners@0.2.1",
         "pkg:npm/grunt-assemble@0.6.3",
@@ -32800,7 +32845,7 @@
         "pkg:npm/json-schema-library@9.3.5",
         "pkg:npm/json-schema-to-typescript@15.0.4",
         "pkg:npm/json-source-map@0.6.1",
-        "pkg:npm/kbar@1.0.0",
+        "pkg:npm/kbar@1.1.0",
         "pkg:npm/knip@6.49.0",
         "pkg:npm/known-css-properties@0.37.0",
         "pkg:npm/load-grunt-config@3.0.1",
@@ -32813,10 +32858,10 @@
         "pkg:npm/madge@8.0.0",
         "pkg:npm/marked-mangle@1.1.12",
         "pkg:npm/marked@18.0.0",
-        "pkg:npm/marked@18.4.0",
+        "pkg:npm/marked@18.4.1",
         "pkg:npm/memfs@3.5.3",
         "pkg:npm/memoize-one@7.0.0",
-        "pkg:npm/mermaid@12.4.0",
+        "pkg:npm/mermaid@12.4.1",
         "pkg:npm/micro-memoize@5.0.0",
         "pkg:npm/mjml@4.13.0",
         "pkg:npm/ml-regression-polynomial@4.0.0",
@@ -32831,29 +32876,30 @@
         "pkg:npm/mutationobserver-shim@0.3.7",
         "pkg:npm/nanoid@6.0.0",
         "pkg:npm/node-forge@1.4.0",
-        "pkg:npm/nx@24.1.0",
+        "pkg:npm/nx@24.1.1",
         "pkg:npm/ol-ext@4.0.39",
         "pkg:npm/ol-mapbox-style@13.0.1",
         "pkg:npm/ol@10.10.0",
         "pkg:npm/open@10.2.0",
         "pkg:npm/openapi-types@12.1.3",
         "pkg:npm/ora@9.0.0",
+        "pkg:npm/oxfmt@0.81.0",
         "pkg:npm/papaparse@5.5.3",
         "pkg:npm/papaparse@5.7.1",
         "pkg:npm/pdf-parse@1.1.1",
-        "pkg:npm/playwright@1.64.1",
+        "pkg:npm/playwright@1.65.2",
         "pkg:npm/pluralize@8.0.0",
         "pkg:npm/pmtiles@4.5.0",
-        "pkg:npm/prettier@3.10.1",
         "pkg:npm/prismjs@1.30.0",
         "pkg:npm/prom-client@15.1.3",
         "pkg:npm/publint@0.3.12",
-        "pkg:npm/re-resizable@6.11.2",
+        "pkg:npm/re-resizable@6.11.3",
         "pkg:npm/react-calendar@6.0.0",
         "pkg:npm/react-codemirror-merge@4.25.12",
         "pkg:npm/react-colorful@5.6.1",
         "pkg:npm/react-custom-scrollbars-2@4.5.0",
         "pkg:npm/react-dom@19.2.8",
+        "pkg:npm/react-dom@19.3.1",
         "pkg:npm/react-draggable@4.7.2",
         "pkg:npm/react-dropzone@20.0.0",
         "pkg:npm/react-element-to-jsx-string@17.0.1",
@@ -32865,7 +32911,7 @@
         "pkg:npm/react-moveable@0.56.0",
         "pkg:npm/react-redux@9.3.0",
         "pkg:npm/react-redux@9.3.1",
-        "pkg:npm/react-refresh@0.18.0",
+        "pkg:npm/react-refresh@0.19.0",
         "pkg:npm/react-resizable@4.0.2",
         "pkg:npm/react-router-dom-v5-compat@6.26.1",
         "pkg:npm/react-router-dom@5.3.4",
@@ -32883,6 +32929,7 @@
         "pkg:npm/react-window-infinite-loader@1.0.10",
         "pkg:npm/react-window@1.8.11",
         "pkg:npm/react@19.2.8",
+        "pkg:npm/react@19.3.1",
         "pkg:npm/reduce-reducers@1.0.4",
         "pkg:npm/redux-mock-store@1.5.5",
         "pkg:npm/redux-thunk@3.1.0",
@@ -32892,12 +32939,12 @@
         "pkg:npm/rimraf@6.0.1",
         "pkg:npm/rimraf@6.1.4",
         "pkg:npm/rolldown-plugin-dts@0.28.6",
-        "pkg:npm/rolldown@1.3.4",
+        "pkg:npm/rolldown@1.4.0",
         "pkg:npm/rollup-plugin-copy@3.5.0",
         "pkg:npm/rspack-manifest-plugin@5.2.2",
         "pkg:npm/rxjs@7.8.1",
         "pkg:npm/rxjs@7.8.2",
-        "pkg:npm/sass@1.89.2",
+        "pkg:npm/sass@1.108.2",
         "pkg:npm/selecto@1.26.3",
         "pkg:npm/semver@7.7.0",
         "pkg:npm/semver@7.8.6",
@@ -32911,12 +32958,11 @@
         "pkg:npm/style-loader@4.0.0",
         "pkg:npm/supports-color@7.2.0",
         "pkg:npm/swagger-ui-react@5.36.0",
-        "pkg:npm/swc-loader@0.2.6",
+        "pkg:npm/swc-loader@0.2.7",
         "pkg:npm/systemjs@6.15.1",
         "pkg:npm/terser-webpack-plugin@5.4.0",
         "pkg:npm/testing-library-selector@0.3.1",
         "pkg:npm/tinycolor2@1.6.0",
-        "pkg:npm/ts-checker-rspack-plugin@1.5.1",
         "pkg:npm/ts-checker-rspack-plugin@1.6.1",
         "pkg:npm/ts-morph@28.0.0",
         "pkg:npm/ts-node@10.9.2",
@@ -33503,7 +33549,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/bep/golibsass@1.2.0",
+      "ref": "pkg:golang/github.com/bep/helpers@0.12.0",
       "dependsOn": []
     },
     {
@@ -33511,7 +33557,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/bits-and-blooms/bitset@1.24.5",
+      "ref": "pkg:golang/github.com/bits-and-blooms/bitset@1.29.0",
       "dependsOn": []
     },
     {
@@ -33660,6 +33706,10 @@
     },
     {
       "ref": "pkg:golang/github.com/cenkalti/backoff/v5@5.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/cenkalti/backoff/v7@7.0.3",
       "dependsOn": []
     },
     {
@@ -33931,7 +33981,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/elazarl/goproxy@1.9.4",
+      "ref": "pkg:golang/github.com/elazarl/goproxy@1.9.5",
       "dependsOn": []
     },
     {
@@ -34107,7 +34157,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.2",
+      "ref": "pkg:golang/github.com/go-openapi/jsonpointer@1.0.3",
       "dependsOn": []
     },
     {
@@ -34147,7 +34197,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/spec@1.0.1",
+      "ref": "pkg:golang/github.com/go-openapi/spec@1.0.2",
       "dependsOn": []
     },
     {
@@ -34155,7 +34205,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/strfmt@0.27.4",
+      "ref": "pkg:golang/github.com/go-openapi/strfmt@0.27.5",
       "dependsOn": []
     },
     {
@@ -34167,7 +34217,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/conv@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/conv@0.29.3",
       "dependsOn": []
     },
     {
@@ -34183,7 +34233,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/jsonutils@0.29.3",
       "dependsOn": []
     },
     {
@@ -34191,7 +34241,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/loading@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/loading@0.29.3",
       "dependsOn": []
     },
     {
@@ -34215,7 +34265,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/pools@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/pools@0.29.3",
       "dependsOn": []
     },
     {
@@ -34231,7 +34281,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/typeutils@0.29.3",
       "dependsOn": []
     },
     {
@@ -34239,19 +34289,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.2",
+      "ref": "pkg:golang/github.com/go-openapi/swag/yamlutils@0.29.3",
       "dependsOn": []
     },
     {
       "ref": "pkg:golang/github.com/go-openapi/swag@0.29.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/go-openapi/testify/enable/yaml/v2@2.8.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/go-openapi/testify/v2@2.8.1",
       "dependsOn": []
     },
     {
@@ -34271,7 +34313,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/go-sql-driver/mysql@1.10.1",
+      "ref": "pkg:golang/github.com/go-sql-driver/mysql@1.11.0",
       "dependsOn": []
     },
     {
@@ -34327,6 +34369,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:golang/github.com/gobwas/glob@1.1.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/github.com/goccy/go-json@0.10.6",
       "dependsOn": []
     },
@@ -34363,11 +34409,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/gohugoio/hashstructure@0.6.0",
+      "ref": "pkg:golang/github.com/gohugoio/hashstructure@1.0.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/gohugoio/hugo@0.163.3",
+      "ref": "pkg:golang/github.com/gohugoio/hugo@0.170.0",
       "dependsOn": []
     },
     {
@@ -34551,15 +34597,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grafana/alerting@0.0.0-20261127163509-742fb7f49c95",
+      "ref": "pkg:golang/github.com/grafana/alerting@0.0.0-20261211175303-39c729eaf8b7",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grafana/authlib/types@0.0.0-20261123164828-55facb65d32c",
+      "ref": "pkg:golang/github.com/grafana/authlib/types@0.0.0-20261207032310-3013ee7e3f94",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grafana/authlib@0.0.0-20261123164828-55facb65d32c",
+      "ref": "pkg:golang/github.com/grafana/authlib@0.0.0-20261207032310-3013ee7e3f94",
       "dependsOn": []
     },
     {
@@ -34603,11 +34649,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.64.0",
+      "ref": "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.65.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grafana/grafana-app-sdk@0.64.0",
+      "ref": "pkg:golang/github.com/grafana/grafana-app-sdk@0.65.0",
       "dependsOn": []
     },
     {
@@ -34635,7 +34681,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.1",
+      "ref": "pkg:golang/github.com/grafana/grafana-plugin-sdk-go@0.303.3",
       "dependsOn": []
     },
     {
@@ -35707,10 +35753,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/pelletier/go-toml/v2@2.3.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:golang/github.com/pelletier/go-toml/v2@2.4.3",
       "dependsOn": []
     },
@@ -36139,11 +36181,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/tdewolff/parse/v2@2.8.12",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:golang/github.com/tdewolff/test@1.0.12",
+      "ref": "pkg:golang/github.com/tdewolff/parse/v2@2.8.20",
       "dependsOn": []
     },
     {
@@ -36387,6 +36425,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:golang/go.opentelemetry.io/auto/sdk@1.2.2",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/go.opentelemetry.io/collector/featuregate@1.66.0",
       "dependsOn": []
     },
@@ -36471,7 +36513,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.47.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@1.48.0",
       "dependsOn": []
     },
     {
@@ -36483,7 +36525,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.47.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/exporters/otlp/otlptrace@1.48.0",
       "dependsOn": []
     },
     {
@@ -36503,7 +36545,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/log@1.47.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/log@1.48.0",
       "dependsOn": []
     },
     {
@@ -36511,7 +36553,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/metric@1.47.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/metric@1.48.0",
       "dependsOn": []
     },
     {
@@ -36519,7 +36561,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@1.47.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/sdk/metric@1.48.0",
       "dependsOn": []
     },
     {
@@ -36527,7 +36569,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.47.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/sdk@1.48.0",
       "dependsOn": []
     },
     {
@@ -36535,7 +36577,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.47.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel/trace@1.48.0",
       "dependsOn": []
     },
     {
@@ -36543,7 +36585,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/go.opentelemetry.io/otel@1.47.0",
+      "ref": "pkg:golang/go.opentelemetry.io/otel@1.48.0",
       "dependsOn": []
     },
     {
@@ -36611,7 +36653,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/crypto@0.59.0",
+      "ref": "pkg:golang/golang.org/x/crypto@0.60.0",
       "dependsOn": []
     },
     {
@@ -36651,7 +36693,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/golang.org/x/net@0.63.0",
+      "ref": "pkg:golang/golang.org/x/net@0.64.0",
       "dependsOn": []
     },
     {
@@ -36759,7 +36801,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261118221215-c8830f628b3f",
+      "ref": "pkg:golang/google.golang.org/genproto/googleapis/api@0.0.0-20261202194610-22e8acf14972",
       "dependsOn": []
     },
     {
@@ -36767,7 +36809,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261118221215-c8830f628b3f",
+      "ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20261202194610-22e8acf14972",
       "dependsOn": []
     },
     {
@@ -36971,7 +37013,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40alwaysmeticulous/sdk-bundles-api@2.341.0",
+      "ref": "pkg:npm/%40alwaysmeticulous/sdk-bundles-api@3.18.0",
       "dependsOn": []
     },
     {
@@ -37147,7 +37189,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/eslint-config@10.0.2",
+      "ref": "pkg:npm/%40grafana/eslint-config@10.0.3",
       "dependsOn": []
     },
     {
@@ -37203,15 +37245,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/plugin-e2e@3.12.0",
+      "ref": "pkg:npm/%40grafana/plugin-e2e@4.0.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/plugin-ui@0.18.0",
+      "ref": "pkg:npm/%40grafana/plugin-ui@0.18.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/prometheus@13.2.5",
+      "ref": "pkg:npm/%40grafana/prometheus@13.2.6",
       "dependsOn": []
     },
     {
@@ -37223,11 +37265,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/scenes-react@9.3.0",
+      "ref": "pkg:npm/%40grafana/scenes-react@9.3.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40grafana/scenes@9.3.0",
+      "ref": "pkg:npm/%40grafana/scenes@9.3.2",
       "dependsOn": []
     },
     {
@@ -37303,7 +37345,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40nx/devkit@24.1.0",
+      "ref": "pkg:npm/%40nx/devkit@24.1.1",
       "dependsOn": []
     },
     {
@@ -37335,7 +37377,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40playwright/test@1.64.1",
+      "ref": "pkg:npm/%40playwright/test@1.65.2",
       "dependsOn": []
     },
     {
@@ -37399,7 +37441,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40react-types/shared@3.37.0",
+      "ref": "pkg:npm/%40react-types/shared@3.37.1",
       "dependsOn": []
     },
     {
@@ -37423,11 +37465,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/cli@2",
+      "ref": "pkg:npm/%40rspack/cli@2.3.6",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/core@2.1.7",
+      "ref": "pkg:npm/%40rspack/core@2.2.4",
       "dependsOn": []
     },
     {
@@ -37435,7 +37477,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40rspack/plugin-react-refresh@2.0.3",
+      "ref": "pkg:npm/%40rspack/plugin-react-refresh@2.0.4",
       "dependsOn": []
     },
     {
@@ -37459,19 +37501,19 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40stylistic/eslint-plugin@5.10.0",
+      "ref": "pkg:npm/%40stylistic/eslint-plugin@6.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40swc/core@1.13.3",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/%40swc/helpers@0.5.0",
+      "ref": "pkg:npm/%40swc/core@1.16.30",
       "dependsOn": []
     },
     {
       "ref": "pkg:npm/%40swc/helpers@0.5.17",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40swc/helpers@0.5.24",
       "dependsOn": []
     },
     {
@@ -37643,6 +37685,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/%40types/react-dom@19.3.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/%40types/react-refresh@0",
       "dependsOn": []
     },
@@ -37672,6 +37718,10 @@
     },
     {
       "ref": "pkg:npm/%40types/react@19.2.18",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40types/react@19.3.3",
       "dependsOn": []
     },
     {
@@ -37731,11 +37781,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40typescript-eslint/eslint-plugin@8.56.0",
+      "ref": "pkg:npm/%40typescript-eslint/eslint-plugin@8.75.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40typescript-eslint/parser@8.56.0",
+      "ref": "pkg:npm/%40typescript-eslint/parser@8.75.0",
       "dependsOn": []
     },
     {
@@ -37919,7 +37969,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/eslint-config-prettier@10.1.9",
+      "ref": "pkg:npm/eslint-config-prettier@10.2.0",
       "dependsOn": []
     },
     {
@@ -38023,7 +38073,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/fork-ts-checker-webpack-plugin@9.2.3",
+      "ref": "pkg:npm/fork-ts-checker-webpack-plugin@9.2.4",
       "dependsOn": []
     },
     {
@@ -38219,7 +38269,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/kbar@1.0.0",
+      "ref": "pkg:npm/kbar@1.1.0",
       "dependsOn": []
     },
     {
@@ -38271,7 +38321,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/marked@18.4.0",
+      "ref": "pkg:npm/marked@18.4.1",
       "dependsOn": []
     },
     {
@@ -38283,7 +38333,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/mermaid@12.4.0",
+      "ref": "pkg:npm/mermaid@12.4.1",
       "dependsOn": []
     },
     {
@@ -38343,7 +38393,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/nx@24.1.0",
+      "ref": "pkg:npm/nx@24.1.1",
       "dependsOn": []
     },
     {
@@ -38371,6 +38421,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/oxfmt@0.81.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/papaparse@5.5.3",
       "dependsOn": []
     },
@@ -38383,7 +38437,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/playwright@1.64.1",
+      "ref": "pkg:npm/playwright@1.65.2",
       "dependsOn": []
     },
     {
@@ -38392,10 +38446,6 @@
     },
     {
       "ref": "pkg:npm/pmtiles@4.5.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/prettier@3.10.1",
       "dependsOn": []
     },
     {
@@ -38411,7 +38461,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/re-resizable@6.11.2",
+      "ref": "pkg:npm/re-resizable@6.11.3",
       "dependsOn": []
     },
     {
@@ -38432,6 +38482,10 @@
     },
     {
       "ref": "pkg:npm/react-dom@19.2.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/react-dom@19.3.1",
       "dependsOn": []
     },
     {
@@ -38479,7 +38533,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/react-refresh@0.18.0",
+      "ref": "pkg:npm/react-refresh@0.19.0",
       "dependsOn": []
     },
     {
@@ -38551,6 +38605,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/react@19.3.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/reduce-reducers@1.0.4",
       "dependsOn": []
     },
@@ -38587,7 +38645,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/rolldown@1.3.4",
+      "ref": "pkg:npm/rolldown@1.4.0",
       "dependsOn": []
     },
     {
@@ -38607,7 +38665,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/sass@1.89.2",
+      "ref": "pkg:npm/sass@1.108.2",
       "dependsOn": []
     },
     {
@@ -38663,7 +38721,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/swc-loader@0.2.6",
+      "ref": "pkg:npm/swc-loader@0.2.7",
       "dependsOn": []
     },
     {
@@ -38680,10 +38738,6 @@
     },
     {
       "ref": "pkg:npm/tinycolor2@1.6.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/ts-checker-rspack-plugin@1.5.1",
       "dependsOn": []
     },
     {
@@ -39216,39 +39270,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "apps/advisor/go.mod"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-4whp-jx7j-xvrm",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-4whp-jx7j-xvrm"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/github.com/gohugoio/hugo@0.163.3",
-          "versions": [
-            {
-              "version": "0.163.3",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": ".citools/src/air/go.mod"
         }
       ]
     },
@@ -41464,39 +41485,6 @@
       ]
     },
     {
-      "id": "GHSA-r48v-r4vw-h9v8",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-r48v-r4vw-h9v8"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/github.com/gohugoio/hugo@0.163.3",
-          "versions": [
-            {
-              "version": "0.163.3",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": ".citools/src/air/go.mod"
-        }
-      ]
-    },
-    {
       "id": "GHSA-r5fr-rjxr-66jc",
       "source": {
         "name": "OSV",
@@ -41559,39 +41547,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "package.json"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-r73q-gwx2-fpxm",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-r73q-gwx2-fpxm"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:golang/github.com/gohugoio/hugo@0.163.3",
-          "versions": [
-            {
-              "version": "0.163.3",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": ".citools/src/air/go.mod"
         }
       ]
     },
@@ -43922,6 +43877,72 @@
           "versions": [
             {
               "version": "1.46.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7051",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-7051"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.62.0",
+          "versions": [
+            {
+              "version": "0.62.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "pkg/plugins/manager/testdata/test-app-with-backend/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7052",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-7052"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.62.0",
+          "versions": [
+            {
+              "version": "0.62.0",
               "status": "affected"
             }
           ]

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for supabase/etl
 # Repository Architecture Analysis: supabase/etl
 
 ## Metadata
-- **SHA**: `76782a9399ee4345783a4cc60dc390ce1d1dee28`
+- **SHA**: `16aa5703754bc78b303d04dffd2289c7382cb9c3`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for supabase/etl
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.76
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 438
+- **files_analyzed**: 473
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Axum / Actix / Rocket
 - **import_edges**: 100 entry(ies)
-- **loc**: 215907
+- **loc**: 215947
 - **max_cognitive_complexity**: 44
 - **max_cyclomatic_complexity**: 60
-- **sloc**: 163902
-- **test_file_count**: 83
+- **sloc**: 164996
+- **test_file_count**: 117
 
 # Architecture: supabase/etl
 
 ## Context
 - **Repository**: `supabase/etl`
-- **SHA**: `76782a9399ee4345783a4cc60dc390ce1d1dee28`
+- **SHA**: `16aa5703754bc78b303d04dffd2289c7382cb9c3`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -53,9 +53,9 @@ graph TD;
     subgraph sg_dir_0_crates["crates (250)"]
       direction TB
       dir_0_crates["crates (250)"]:::atlasCategory
-      sub_0_0_etl["etl (145)"]:::atlasWorkflow
+      sub_0_0_etl["etl (178)"]:::atlasWorkflow
       dir_0_crates --> sub_0_0_etl
-      sub_0_1_etl_destinations["etl-destinations (71)"]:::atlasWorkflow
+      sub_0_1_etl_destinations["etl-destinations (38)"]:::atlasWorkflow
       dir_0_crates --> sub_0_1_etl_destinations
       sub_0_2_etl_config["etl-config (18)"]:::atlasWorkflow
       dir_0_crates --> sub_0_2_etl_config
@@ -103,8 +103,6 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - **activity** (`crates/etl/src/activity.rs`): module
 - **allocator** (`crates/etl-benchmarks/src/allocator.rs`): module
 - **async_result** (`crates/etl/src/destination/async_result.rs`): module
-- **auth** (`crates/etl-destinations/src/snowflake/auth.rs`): module
-- **backoff** (`crates/etl-destinations/src/retry/backoff.rs`): module
 - **base** (`crates/etl-config/src/shared/base.rs`): module
 - **base** (`crates/etl/src/destination/base.rs`): module
 - **base** (`crates/etl/src/store/schema/base.rs`): module
@@ -116,48 +114,50 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - **benchmarking** (`crates/etl/src/benchmarking.rs`): module
 - **bigquery** (`crates/etl-benchmarks/src/hot_paths/bigquery.rs`): module
 - **bool** (`crates/etl/src/postgres/codec/bool.rs`): module
-- **buffer** (`crates/etl-destinations/src/snowflake/streaming/batch/buffer.rs`): module
 - **cache** (`crates/etl/src/store/cache.rs`): module
 - **capabilities** (`crates/etl/src/destination/capabilities.rs`): module
 - **capabilities** (`crates/etl/src/store/capabilities.rs`): module
+- **captured_defaults** (`crates/etl/tests/postgres/replication/captured_defaults.rs`): module
 - **cdc_workload** (`crates/etl/src/test_utils/cdc_workload.rs`): module
 - **cell** (`crates/etl/src/data/cell.rs`): module
-- **channel** (`crates/etl-destinations/src/snowflake/streaming/channel.rs`): module
 - **child** (`crates/etl/src/postgres/client/child.rs`): module
-- **classify** (`crates/etl-destinations/src/retry/classify.rs`): module
 - **clickhouse** (`crates/etl-benchmarks/src/hot_paths/clickhouse.rs`): module
 - **clickhouse** (`crates/etl-config/src/clickhouse.rs`): module
 - **client** (`crates/etl-destinations/src/bigquery/client.rs`): module
 - **client** (`crates/etl-destinations/src/clickhouse/client.rs`): module
 - **client** (`crates/etl-destinations/src/ducklake/client.rs`): module
-- **client** (`crates/etl-destinations/src/snowflake/client.rs`): module
+- **client** (`crates/etl/tests/postgres/replication/client.rs`): module
+- **cluster** (`crates/etl/tests/multigres/cluster.rs`): module
 - **codec** (`crates/etl-benchmarks/src/hot_paths/codec.rs`): module
 - **common** (`crates/etl-benchmarks/src/common.rs`): module
 - **compose** (`scripts/network-tests/compose.yaml`): module
 - **config** (`crates/etl-destinations/src/ducklake/config.rs`): module
-- **config** (`crates/etl-destinations/src/snowflake/config.rs`): module
 - **config** (`crates/etl/src/config.rs`): module
+- **configuration** (`crates/etl/tests/pipeline/configuration.rs`): module
 - **connect_error** (`crates/etl/src/postgres/connect_error.rs`): module
 - **connection** (`crates/etl-config/src/shared/connection.rs`): module
 - **constants** (`crates/etl/src/constants.rs`): module
 - **copy** (`crates/etl/src/replication/table_sync/copy.rs`): module
-- **copy_cdc_differential** (`crates/etl/tests/copy_cdc_differential.rs`): module
+- **copy_cdc_differential** (`crates/etl/tests/properties/copy_cdc_differential.rs`): module
+- **copy_durability** (`crates/etl/tests/pipeline/copy_durability.rs`): module
+- **copy_locks** (`crates/etl/tests/pipeline/copy_locks.rs`): module
+- **copy_locks** (`crates/etl/tests/postgres/copy_locks.rs`): module
 - **core** (`crates/etl-destinations/src/bigquery/core.rs`): module
 - **core** (`crates/etl-destinations/src/clickhouse/core.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (48.22/100)
-- **Technical Debt Score**: 51.78
-- **Estimated Remediation Effort**: 378.60h
+- **Overall Grade**: `F` (48.17/100)
+- **Technical Debt Score**: 51.83
+- **Estimated Remediation Effort**: 406.11h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `C` | 72.34 | 0.20 | avg_cc=3.38, max_cc=60, duplication=0.76%, dead_code=0 |
-| Dependency Health | `A` | 96.99 | 0.15 | dependencies=1675, outdated=0, vulnerable=101, has_lockfile=True |
+| Dependency Health | `A` | 96.69 | 0.15 | dependencies=1676, outdated=0, vulnerable=111, has_lockfile=True |
 | Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=2.58, max_cognitive=44, fitness_violations=2, oversized_files=1 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=314, secrets=4, pipeline_security_findings=11 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=17, operational_antipatterns=12, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=341, secrets=4, pipeline_security_findings=11 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -179,7 +179,7 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1675 | **Vulnerabilities**: 314 | **Secrets**: 4
+- **Dependencies Parsed**: 1676 | **Vulnerabilities**: 341 | **Secrets**: 4
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -226,7 +226,7 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/README.md:186` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/README.md:200` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/auth.rs:359` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
+- **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl-destinations/src/snowflake/auth.rs:352` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `crates/etl/src/postgres/client/raw.rs:1021` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 
 ### Inventory Sample
@@ -260,7 +260,7 @@ Showing top 60 representative components out of 270 across 3 module group(s):
 - `const-oid` `*` (cargo, `crates/etl-postgres/Cargo.toml`)
 - `duckdb` `*` (cargo, `crates/etl-destinations/Cargo.toml`)
 - `duckdb` `*` (cargo, `crates/etl-maintenance/Cargo.toml`)
-- ... (+1645 more dependencies)
+- ... (+1646 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -380,7 +380,7 @@ graph TD;
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
   pipeline_root(["supabase/etl (17 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (10 workflows · 25 jobs)"]
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (10 workflows · 26 jobs)"]
     direction TB
     subgraph sg_wf_0_Benchmark["Benchmark (2 jobs)"]
       direction TB

@@ -349,22 +349,6 @@
                   "vulnerability"
                 ]
               }
-            },
-            {
-              "id": "GO-2026-5932",
-              "name": "VULNERABILITY_GO-2026-5932",
-              "shortDescription": {
-                "text": "Known vulnerability GO-2026-5932 affecting golang.org/x/crypto."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
             }
           ]
         }
@@ -385,7 +369,7 @@
                 },
                 "region": {
                   "startLine": 13,
-                  "endLine": 417
+                  "endLine": 424
                 }
               }
             }
@@ -411,8 +395,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 175,
-                  "endLine": 184
+                  "startLine": 176,
+                  "endLine": 185
                 }
               }
             }
@@ -438,8 +422,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 261,
-                  "endLine": 270
+                  "startLine": 265,
+                  "endLine": 274
                 }
               }
             }
@@ -465,8 +449,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 352,
-                  "endLine": 361
+                  "startLine": 359,
+                  "endLine": 368
                 }
               }
             }
@@ -520,7 +504,7 @@
                 },
                 "region": {
                   "startLine": 72,
-                  "endLine": 233
+                  "endLine": 234
                 }
               }
             }
@@ -546,8 +530,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 235,
-                  "endLine": 368
+                  "startLine": 236,
+                  "endLine": 369
                 }
               }
             }
@@ -573,8 +557,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 235,
-                  "endLine": 368
+                  "startLine": 236,
+                  "endLine": 369
                 }
               }
             }
@@ -600,8 +584,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 369,
-                  "endLine": 403
+                  "startLine": 370,
+                  "endLine": 404
                 }
               }
             }
@@ -627,8 +611,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 404,
-                  "endLine": 417
+                  "startLine": 405,
+                  "endLine": 418
                 }
               }
             }
@@ -898,7 +882,7 @@
                 },
                 "region": {
                   "startLine": 25,
-                  "endLine": 206
+                  "endLine": 200
                 }
               }
             }
@@ -952,7 +936,7 @@
                 },
                 "region": {
                   "startLine": 28,
-                  "endLine": 43
+                  "endLine": 38
                 }
               }
             }
@@ -978,8 +962,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 45,
-                  "endLine": 79
+                  "startLine": 40,
+                  "endLine": 74
                 }
               }
             }
@@ -1005,8 +989,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 81,
-                  "endLine": 101
+                  "startLine": 76,
+                  "endLine": 96
                 }
               }
             }
@@ -1032,8 +1016,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 102,
-                  "endLine": 145
+                  "startLine": 97,
+                  "endLine": 140
                 }
               }
             }
@@ -1059,8 +1043,62 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 102,
-                  "endLine": 145
+                  "startLine": 97,
+                  "endLine": 140
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "grafana/beyla",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'run-pod-label-upgrade-test' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/helm-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 142,
+                  "endLine": 160
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "grafana/beyla",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'run-pod-label-upgrade-test' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/helm-test.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 142,
+                  "endLine": 160
                 }
               }
             }
@@ -1519,7 +1557,7 @@
                 },
                 "region": {
                   "startLine": 87,
-                  "endLine": 141
+                  "endLine": 148
                 }
               }
             }
@@ -1546,7 +1584,7 @@
                 },
                 "region": {
                   "startLine": 87,
-                  "endLine": 141
+                  "endLine": 148
                 }
               }
             }
@@ -1572,8 +1610,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 143,
-                  "endLine": 196
+                  "startLine": 150,
+                  "endLine": 203
                 }
               }
             }
@@ -1583,6 +1621,33 @@
             "category": "pipeline",
             "repository": "grafana/beyla",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'vendor-obi-macos' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/pull_request.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "endLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "grafana/beyla",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
           }
         },
         {
@@ -1599,8 +1664,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 39,
-                  "endLine": 53
+                  "startLine": 44,
+                  "endLine": 58
                 }
               }
             }
@@ -1627,7 +1692,7 @@
                 },
                 "region": {
                   "startLine": 38,
-                  "endLine": 63
+                  "endLine": 58
                 }
               }
             }
@@ -1654,7 +1719,7 @@
                 },
                 "region": {
                   "startLine": 14,
-                  "endLine": 27
+                  "endLine": 28
                 }
               }
             }
@@ -1670,18 +1735,18 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'package-tests' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/pull_request_deb_package.yml",
+                  "uri": ".github/workflows/pull_request_sdk_artifacts.yml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 31,
-                  "endLine": 42
+                  "startLine": 19,
+                  "endLine": 46
                 }
               }
             }
@@ -1762,7 +1827,7 @@
                 },
                 "region": {
                   "startLine": 16,
-                  "endLine": 43
+                  "endLine": 54
                 }
               }
             }
@@ -1789,7 +1854,7 @@
                 },
                 "region": {
                   "startLine": 16,
-                  "endLine": 43
+                  "endLine": 54
                 }
               }
             }
@@ -1886,60 +1951,6 @@
           "ruleId": "ATRUSS-PIPE-001",
           "level": "error",
           "message": {
-            "text": "CRITICAL: Job 'release-deb-amd64' performs deployment without upstream test gates ('needs:' block is empty)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/release-binaries.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 48
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "grafana/beyla",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'release-deb-amd64' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/release-binaries.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 27,
-                  "endLine": 48
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "grafana/beyla",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
             "text": "HIGH: Job 'deploy-alloy-beyla-dev' performs deployment without an upstream test job in its 'needs:' chain."
           },
           "locations": [
@@ -1950,8 +1961,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 59,
-                  "endLine": 66
+                  "startLine": 36,
+                  "endLine": 43
                 }
               }
             }
@@ -2032,7 +2043,7 @@
                 },
                 "region": {
                   "startLine": 12,
-                  "endLine": 32
+                  "endLine": 26
                 }
               }
             }
@@ -2059,7 +2070,7 @@
                 },
                 "region": {
                   "startLine": 37,
-                  "endLine": 110
+                  "endLine": 111
                 }
               }
             }
@@ -2099,6 +2110,60 @@
           }
         },
         {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "CRITICAL: Job 'export-sbom' performs deployment without upstream test gates ('needs:' block is empty)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/sbom-on-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 68
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "grafana/beyla",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'export-sbom' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/sbom-on-release.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "endLine": 68
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "grafana/beyla",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -2123,32 +2188,6 @@
             "category": "pipeline",
             "repository": "grafana/beyla",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "GO-2026-5932",
-          "level": "warning",
-          "message": {
-            "text": "[GO-2026-5932] golang.org/x/crypto 0.58.0: Vulnerable package golang.org/x/crypto"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "go.mod",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 255,
-                  "endLine": 255
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "grafana/beyla"
           }
         },
         {

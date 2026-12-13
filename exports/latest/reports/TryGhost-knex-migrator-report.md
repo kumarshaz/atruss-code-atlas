@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for TryGhost/knex-migrator
 # Repository Architecture Analysis: TryGhost/knex-migrator
 
 ## Metadata
-- **SHA**: `e498bef12378fbcda178529203c9b856bbac9322`
+- **SHA**: `f26ef03532d5c3f89bfb2977b0561e49168b74b0`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 1.75
-- **avg_cyclomatic_complexity**: 2.41
+- **avg_cognitive_complexity**: 1.6
+- **avg_cyclomatic_complexity**: 2.3
 - **component_count**: 1
 - **dead_code_count**: 11
 - **dead_code_symbols**: 11 entry(ies)
-- **duplication_pct**: 85.03
+- **duplication_pct**: 85.54
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 80
+- **files_analyzed**: 84
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: TypeScript
 - **import_edges**: 100 entry(ies)
-- **loc**: 8107
+- **loc**: 9097
 - **max_cognitive_complexity**: 39
 - **max_cyclomatic_complexity**: 33
-- **sloc**: 6376
-- **test_file_count**: 81
+- **sloc**: 7143
+- **test_file_count**: 85
 
 # Architecture: TryGhost/knex-migrator
 
 ## Context
 - **Repository**: `TryGhost/knex-migrator`
-- **SHA**: `e498bef12378fbcda178529203c9b856bbac9322`
+- **SHA**: `f26ef03532d5c3f89bfb2977b0561e49168b74b0`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -59,20 +59,20 @@ graph TD;
 
 - **Overall Grade**: `D` (60.25/100)
 - **Technical Debt Score**: 39.75
-- **Estimated Remediation Effort**: 47.19h
+- **Estimated Remediation Effort**: 47.30h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.41, max_cc=33, duplication=85.03%, dead_code=11 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.30, max_cc=33, duplication=85.54%, dead_code=11 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=19, outdated=0, vulnerable=0, has_lockfile=False |
-| Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=1.75, max_cognitive=39, fitness_violations=3, oversized_files=3 |
+| Maintainability | `F` | 42.00 | 0.15 | avg_cognitive=1.60, max_cognitive=39, fitness_violations=3, oversized_files=3 |
 | Pipeline Health | `F` | 58.00 | 0.15 | workflows=2, operational_antipatterns=8, parallel_branches=True |
 | Security | `B` | 80.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.03) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.54) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (39.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (33.0) exceeds policy threshold (20.0).
 
@@ -83,18 +83,18 @@ graph TD;
 ### Inventory Sample
 - `@tryghost/database-info` `2.4.0` (npm, `package.json`)
 - `@tryghost/errors` `3.4.8` (npm, `package.json`)
-- `@tryghost/logging` `6.1.0` (npm, `package.json`)
-- `@tryghost/pro-ship` `2.0.4` (npm, `package.json`)
-- `@types/node` `26.6.11` (npm, `package.json`)
+- `@tryghost/logging` `6.2.0` (npm, `package.json`)
+- `@tryghost/pro-ship` `2.0.5` (npm, `package.json`)
+- `@types/node` `26.6.12` (npm, `package.json`)
 - `@vitest/coverage-v8` `5.1.2` (npm, `package.json`)
 - `commander` `15.1.0` (npm, `package.json`)
 - `debug` `4.4.3` (npm, `package.json`)
 - `knex` `3.3.0` (npm, `package.json`)
 - `knex2` `2.4.2` (npm, `package.json`)
-- `mysql2` `3.26.1` (npm, `package.json`)
+- `mysql2` `3.26.5` (npm, `package.json`)
 - `nconf` `0.13.0` (npm, `package.json`)
-- `oxfmt` `0.81.0` (npm, `package.json`)
-- `oxlint` `1.96.0` (npm, `package.json`)
+- `oxfmt` `0.82.0` (npm, `package.json`)
+- `oxlint` `1.97.0` (npm, `package.json`)
 - `rimraf` `6.1.4` (npm, `package.json`)
 - `semver` `7.8.6` (npm, `package.json`)
 - `sinon` `22.1.0` (npm, `package.json`)

@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for TryGhost/gscan
 # Repository Architecture Analysis: TryGhost/gscan
 
 ## Metadata
-- **SHA**: `77ba01f08a55f2e543d4094d5b3056fd838169cd`
+- **SHA**: `b0b1c0d5f825a38a1040ce1db5e47e2ae380531b`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 3.68
-- **avg_cyclomatic_complexity**: 3.52
+- **avg_cognitive_complexity**: 3.65
+- **avg_cyclomatic_complexity**: 3.5
 - **component_count**: 50
 - **dead_code_count**: 4
 - **dead_code_symbols**: 4 entry(ies)
-- **duplication_pct**: 89.51
+- **duplication_pct**: 89.57
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 124
+- **files_analyzed**: 126
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Express / Node API
 - **import_edges**: 100 entry(ies)
-- **loc**: 19272
+- **loc**: 19416
 - **max_cognitive_complexity**: 36
 - **max_cyclomatic_complexity**: 27
-- **sloc**: 14910
-- **test_file_count**: 647
+- **sloc**: 15025
+- **test_file_count**: 648
 
 # Architecture: TryGhost/gscan
 
 ## Context
 - **Repository**: `TryGhost/gscan`
-- **SHA**: `77ba01f08a55f2e543d4094d5b3056fd838169cd`
+- **SHA**: `b0b1c0d5f825a38a1040ce1db5e47e2ae380531b`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Express / Node API
 
@@ -128,22 +128,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (63.33/100)
-- **Technical Debt Score**: 36.67
-- **Estimated Remediation Effort**: 42.07h
+- **Overall Grade**: `D` (63.34/100)
+- **Technical Debt Score**: 36.66
+- **Estimated Remediation Effort**: 42.08h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 46.92 | 0.20 | avg_cc=3.52, max_cc=27, duplication=89.51%, dead_code=4 |
+| Code Quality | `F` | 47.00 | 0.20 | avg_cc=3.50, max_cc=27, duplication=89.57%, dead_code=4 |
 | Dependency Health | `B` | 83.28 | 0.15 | dependencies=29, outdated=0, vulnerable=1, has_lockfile=False |
-| Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=3.68, max_cognitive=36, fitness_violations=3, oversized_files=0 |
+| Maintainability | `F` | 58.00 | 0.15 | avg_cognitive=3.65, max_cognitive=36, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `C` | 79.00 | 0.15 | workflows=4, operational_antipatterns=6, parallel_branches=False |
 | Security | `F` | 52.00 | 0.20 | vulnerabilities=4, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.51) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (89.57) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (36.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (27.0) exceeds policy threshold (20.0).
 
@@ -165,24 +165,24 @@ graph TD;
 - `@eslint/compat` `2.1.1` (npm, `package.json`)
 - `@eslint/eslintrc` `3.3.7` (npm, `package.json`)
 - `@eslint/js` `10.0.1` (npm, `package.json`)
-- `@sentry/node` `11.23.0` (npm, `apps/web/package.json`)
+- `@sentry/node` `11.26.0` (npm, `apps/web/package.json`)
 - `@tryghost/config` `2.4.0` (npm, `apps/web/package.json`)
 - `@tryghost/debug` `2.3.19` (npm, `packages/gscan/package.json`)
 - `@tryghost/debug` `2.3.23` (npm, `apps/web/package.json`)
 - `@tryghost/errors` `3.4.5` (npm, `packages/gscan/package.json`)
 - `@tryghost/errors` `3.4.8` (npm, `apps/web/package.json`)
-- `@tryghost/logging` `6.1.0` (npm, `apps/web/package.json`)
+- `@tryghost/logging` `6.2.0` (npm, `apps/web/package.json`)
 - `@tryghost/nql` `0.14.0` (npm, `packages/gscan/package.json`)
 - `@tryghost/pretty-cli` `3.4.1` (npm, `packages/gscan/package.json`)
 - `@tryghost/pro-ship` `2.0.0` (npm, `packages/gscan/package.json`)
-- `@tryghost/server` `3.2.2` (npm, `apps/web/package.json`)
+- `@tryghost/server` `3.2.3` (npm, `apps/web/package.json`)
 - `@tryghost/zip` `4.0.0` (npm, `packages/gscan/package.json`)
 - `@vitest/coverage-v8` `5.1.2` (npm, `package.json`)
 - `chalk` `6.0.1` (npm, `packages/gscan/package.json`)
 - `eslint` `10.16.0` (npm, `package.json`)
 - `eslint-plugin-ghost` `4.0.1` (npm, `package.json`)
 - `express` `5.3.0` (npm, `apps/web/package.json`)
-- `express-handlebars` `9.0.6` (npm, `apps/web/package.json`)
+- `express-handlebars` `10.0.1` (npm, `apps/web/package.json`)
 - `gscan` `*` (npm, `apps/web/package.json`)
 - `handlebars` `4.7.10` (npm, `packages/gscan/package.json`)
 - `lodash` `4.18.1` (npm, `packages/gscan/package.json`)
@@ -202,7 +202,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8837222d_03d3_4c28_a63a_b4713b4eedd7["8837222d-03d3-4c28-a63a-b4713b4eedd7"]:::atlasCategory
+        mod_6347eb80_6e45_4f9e_b037_8dfd41916f74["6347eb80-6e45-4f9e-b037-8dfd41916f74"]:::atlasCategory
         mod_apps_web["apps/web"]:::atlasCategory
         mod_k8s_base["k8s/base"]:::atlasCategory
         mod_k8s_overlays_development["k8s/overlays/development"]:::atlasCategory
@@ -230,8 +230,8 @@ flowchart LR
         env_kubernetes["kubernetes"]:::atlasTarget
     end
     job_deploy_yml_build_and_push -->|DEPLOYS_TO| env_kubernetes
-    mod_8837222d_03d3_4c28_a63a_b4713b4eedd7 -->|BUILT_BY| job_deploy_yml_build_and_push
-    mod_8837222d_03d3_4c28_a63a_b4713b4eedd7 -->|PACKAGED_BY| art_Dockerfile
+    mod_6347eb80_6e45_4f9e_b037_8dfd41916f74 -->|BUILT_BY| job_deploy_yml_build_and_push
+    mod_6347eb80_6e45_4f9e_b037_8dfd41916f74 -->|PACKAGED_BY| art_Dockerfile
     mod_apps_web -->|PACKAGED_BY| art_Dockerfile
     mod_k8s_base -->|PACKAGED_BY| art_Dockerfile
     mod_k8s_base -->|PACKAGED_BY| art_k8s_base_deployment_yml
@@ -260,8 +260,8 @@ flowchart LR
 ```
 
 - `deploy.yml#build-and-push` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `8837222d-03d3-4c28-a63a-b4713b4eedd7` (code_module) --[BUILT_BY]--> `deploy.yml#build-and-push` (ci_job)
-- `8837222d-03d3-4c28-a63a-b4713b4eedd7` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `6347eb80-6e45-4f9e-b037-8dfd41916f74` (code_module) --[BUILT_BY]--> `deploy.yml#build-and-push` (ci_job)
+- `6347eb80-6e45-4f9e-b037-8dfd41916f74` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `apps/web` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `k8s/base` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `k8s/base` (code_module) --[PACKAGED_BY]--> `k8s/base/deployment.yml` (iac)

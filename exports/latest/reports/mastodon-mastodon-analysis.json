@@ -1,11 +1,11 @@
 {
   "repository": "mastodon/mastodon",
-  "sha": "ab887225484f536d617f6bce2fb209a550853a94",
+  "sha": "a86e3ea2f8f4cdaf5c6bb648703fb8b4c7fc8c9d",
   "ecosystem": "Ruby",
   "metrics": {
     "files_analyzed": 3380,
-    "loc": 198899,
-    "sloc": 148939,
+    "loc": 198611,
+    "sloc": 148707,
     "component_count": 255,
     "avg_cyclomatic_complexity": 5.55,
     "max_cyclomatic_complexity": 110,
@@ -1202,7 +1202,7 @@
             },
             {
               "name": "Set up Ruby",
-              "uses": "ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4",
+              "uses": "ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7",
               "with": {
                 "bundler-cache": true
               }
@@ -1413,7 +1413,7 @@
             },
             {
               "name": "Run Chromatic",
-              "uses": "chromaui/action@0a7067e5ffc663a631b14db505d8a94b26e1bf2f",
+              "uses": "chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601",
               "with": {
                 "projectToken": "${{ secrets.CHROMATIC_PROJECT_TOKEN }}",
                 "zip": true,
@@ -1886,246 +1886,6 @@
       }
     },
     {
-      "id": "format-check.yml",
-      "path": ".github/workflows/format-check.yml",
-      "name": "Check formatting",
-      "triggers": [
-        "merge_group",
-        "push",
-        "pull_request"
-      ],
-      "jobs": {
-        "lint": {
-          "runs-on": "ubuntu-26.04",
-          "timeout-minutes": 15,
-          "steps": [
-            {
-              "name": "Clone repository",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
-            },
-            {
-              "name": "Set up Javascript environment",
-              "uses": "./.github/actions/setup-javascript"
-            },
-            {
-              "name": "Check formatting",
-              "run": "yarn format:check"
-            }
-          ]
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "lint",
-          "name": "lint",
-          "runner": "ubuntu-26.04",
-          "steps_count": 3,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/format-check.yml",
-          "start_line": 2,
-          "end_line": 8,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        }
-      ],
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "lint": 0.0
-        },
-        "pagerank": {
-          "lint": 1.0
-        },
-        "downstream_impact": {
-          "lint": []
-        },
-        "critical_nodes": [
-          "lint"
-        ],
-        "max_blast_radius": 0
-      }
-    },
-    {
-      "id": "lint-css.yml",
-      "path": ".github/workflows/lint-css.yml",
-      "name": "CSS Linting",
-      "triggers": [
-        "merge_group",
-        "push",
-        "pull_request"
-      ],
-      "jobs": {
-        "lint": {
-          "runs-on": "ubuntu-26.04",
-          "timeout-minutes": 15,
-          "steps": [
-            {
-              "name": "Clone repository",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
-            },
-            {
-              "name": "Set up Javascript environment",
-              "uses": "./.github/actions/setup-javascript"
-            },
-            {
-              "name": "Stylelint",
-              "run": "yarn lint:css --custom-formatter @csstools/stylelint-formatter-github"
-            }
-          ]
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "lint",
-          "name": "lint",
-          "runner": "ubuntu-26.04",
-          "steps_count": 3,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/lint-css.yml",
-          "start_line": 2,
-          "end_line": 18,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        }
-      ],
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "lint": 0.0
-        },
-        "pagerank": {
-          "lint": 1.0
-        },
-        "downstream_impact": {
-          "lint": []
-        },
-        "critical_nodes": [
-          "lint"
-        ],
-        "max_blast_radius": 0
-      }
-    },
-    {
-      "id": "lint-haml.yml",
-      "path": ".github/workflows/lint-haml.yml",
-      "name": "Haml Linting",
-      "triggers": [
-        "merge_group",
-        "push",
-        "pull_request"
-      ],
-      "jobs": {
-        "lint": {
-          "runs-on": "ubuntu-26.04",
-          "timeout-minutes": 15,
-          "env": {
-            "BUNDLE_ONLY": "development"
-          },
-          "steps": [
-            {
-              "name": "Clone repository",
-              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
-            },
-            {
-              "name": "Set up Ruby",
-              "uses": "ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4",
-              "with": {
-                "bundler-cache": true
-              }
-            },
-            {
-              "name": "Run haml-lint",
-              "run": "bin/haml-lint --reporter github\n"
-            }
-          ]
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "lint",
-          "name": "lint",
-          "runner": "ubuntu-26.04",
-          "steps_count": 3,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/lint-haml.yml",
-          "start_line": 2,
-          "end_line": 17,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        }
-      ],
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "lint": 0.0
-        },
-        "pagerank": {
-          "lint": 1.0
-        },
-        "downstream_impact": {
-          "lint": []
-        },
-        "critical_nodes": [
-          "lint"
-        ],
-        "max_blast_radius": 0
-      }
-    },
-    {
       "id": "lint-js.yml",
       "path": ".github/workflows/lint-js.yml",
       "name": "JavaScript Linting",
@@ -2156,6 +1916,14 @@
                 {
                   "name": "Typecheck",
                   "run": "yarn typecheck"
+                },
+                {
+                  "name": "Stylelint",
+                  "run": "yarn lint:css --custom-formatter @csstools/stylelint-formatter-github"
+                },
+                {
+                  "name": "Check formatting",
+                  "run": "yarn format:check"
                 }
               ]
             }
@@ -2190,7 +1958,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-js.yml",
           "start_line": 2,
-          "end_line": 21,
+          "end_line": 8,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         }
       ],
@@ -2234,7 +2002,7 @@
             },
             {
               "name": "Set up Ruby",
-              "uses": "ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4",
+              "uses": "ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7",
               "with": {
                 "bundler-cache": true
               }
@@ -2248,6 +2016,10 @@
                 {
                   "name": "Run brakeman",
                   "run": "bin/brakeman"
+                },
+                {
+                  "name": "Run haml-lint",
+                  "run": "bin/haml-lint --reporter github"
                 }
               ]
             }
@@ -2282,7 +2054,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-ruby.yml",
           "start_line": 2,
-          "end_line": 18,
+          "end_line": 22,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         }
       ],
@@ -2935,6 +2707,10 @@
               "run": "bin/rspec spec/system --tag streaming --tag js"
             },
             {
+              "name": "Storybook testing",
+              "run": "yarn test:storybook"
+            },
+            {
               "name": "Archive logs",
               "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
               "if": "failure()",
@@ -3089,7 +2865,7 @@
           "id": "test-e2e",
           "name": "End to End testing (.ruby-version)",
           "runner": "ubuntu-26.04",
-          "steps_count": 12,
+          "steps_count": 13,
           "needs": [
             "build"
           ],
@@ -3159,8 +2935,8 @@
           "message": "Job 'test-search' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-ruby.yml",
-          "start_line": 344,
-          "end_line": 344,
+          "start_line": 347,
+          "end_line": 347,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -4738,7 +4514,7 @@
     "overall_score": 48.81,
     "overall_grade": "F",
     "technical_debt_score": 51.19,
-    "remediation_hours": 150.88,
+    "remediation_hours": 146.38,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -4752,7 +4528,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=94, secrets=4, pipeline_security_findings=17"
+        "details": "vulnerabilities=94, secrets=4, pipeline_security_findings=14"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4780,7 +4556,7 @@
         "score": 55.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=22, operational_antipatterns=11, parallel_branches=True"
+        "details": "workflows=19, operational_antipatterns=11, parallel_branches=True"
       }
     }
   },
@@ -6834,9 +6610,9 @@
     },
     {
       "name": "net-http",
-      "version": "0.9.0",
+      "version": "",
       "ecosystem": "gem",
-      "purl": "pkg:gem/net-http@0.9.0",
+      "purl": "pkg:gem/net-http",
       "manifest_file": "Gemfile",
       "line": 228,
       "is_direct": true,
@@ -7020,9 +6796,9 @@
     },
     {
       "name": "@formatjs/intl-pluralrules",
-      "version": "7.1.2",
+      "version": "7.2.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40formatjs/intl-pluralrules@7.1.2",
+      "purl": "pkg:npm/%40formatjs/intl-pluralrules@7.2.1",
       "manifest_file": "package.json",
       "line": 50,
       "is_direct": true,
@@ -7124,9 +6900,9 @@
     },
     {
       "name": "@reduxjs/toolkit",
-      "version": "2.15.0",
+      "version": "2.16.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40reduxjs/toolkit@2.15.0",
+      "purl": "pkg:npm/%40reduxjs/toolkit@2.16.0",
       "manifest_file": "package.json",
       "line": 58,
       "is_direct": true,
@@ -7189,9 +6965,9 @@
     },
     {
       "name": "@vitejs/plugin-react",
-      "version": "6.3.0",
+      "version": "6.3.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40vitejs/plugin-react@6.3.0",
+      "purl": "pkg:npm/%40vitejs/plugin-react@6.3.1",
       "manifest_file": "package.json",
       "line": 63,
       "is_direct": true,
@@ -7228,9 +7004,9 @@
     },
     {
       "name": "axios",
-      "version": "1.21.1",
+      "version": "1.22.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/axios@1.21.1",
+      "purl": "pkg:npm/axios@1.22.0",
       "manifest_file": "package.json",
       "line": 66,
       "is_direct": true,
@@ -7488,9 +7264,9 @@
     },
     {
       "name": "http-link-header",
-      "version": "1.1.4",
+      "version": "2.0.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/http-link-header@1.1.4",
+      "purl": "pkg:npm/http-link-header@2.0.0",
       "manifest_file": "package.json",
       "line": 86,
       "is_direct": true,
@@ -7540,9 +7316,9 @@
     },
     {
       "name": "js-yaml",
-      "version": "5.5.0",
+      "version": "5.5.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/js-yaml@5.5.0",
+      "purl": "pkg:npm/js-yaml@5.5.1",
       "manifest_file": "package.json",
       "line": 90,
       "is_direct": true,
@@ -7956,9 +7732,9 @@
     },
     {
       "name": "vite",
-      "version": "8.4.0",
+      "version": "8.4.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/vite@8.4.0",
+      "purl": "pkg:npm/vite@8.4.1",
       "manifest_file": "package.json",
       "line": 122,
       "is_direct": true,
@@ -8411,9 +8187,9 @@
     },
     {
       "name": "chromatic",
-      "version": "18.15.5",
+      "version": "18.17.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/chromatic@18.15.5",
+      "purl": "pkg:npm/chromatic@18.17.0",
       "manifest_file": "package.json",
       "line": 159,
       "is_direct": true,
@@ -8593,9 +8369,9 @@
     },
     {
       "name": "lint-staged",
-      "version": "17.5.1",
+      "version": "17.7.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/lint-staged@17.5.1",
+      "purl": "pkg:npm/lint-staged@17.7.0",
       "manifest_file": "package.json",
       "line": 173,
       "is_direct": true,
@@ -8606,9 +8382,9 @@
     },
     {
       "name": "msw",
-      "version": "3.0.8",
+      "version": "3.0.9",
       "ecosystem": "npm",
-      "purl": "pkg:npm/msw@3.0.8",
+      "purl": "pkg:npm/msw@3.0.9",
       "manifest_file": "package.json",
       "line": 174,
       "is_direct": true,
@@ -8632,9 +8408,9 @@
     },
     {
       "name": "oxfmt",
-      "version": "0.70.0",
+      "version": "0.82.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxfmt@0.70.0",
+      "purl": "pkg:npm/oxfmt@0.82.0",
       "manifest_file": "package.json",
       "line": 176,
       "is_direct": true,
@@ -8645,9 +8421,9 @@
     },
     {
       "name": "playwright",
-      "version": "1.65.1",
+      "version": "1.65.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/playwright@1.65.1",
+      "purl": "pkg:npm/playwright@1.65.2",
       "manifest_file": "package.json",
       "line": 177,
       "is_direct": true,
@@ -8801,9 +8577,9 @@
     },
     {
       "name": "ioredis",
-      "version": "6.0.0",
+      "version": "6.1.1",
       "ecosystem": "npm",
-      "purl": "pkg:npm/ioredis@6.0.0",
+      "purl": "pkg:npm/ioredis@6.1.1",
       "manifest_file": "streaming/package.json",
       "line": 24,
       "is_direct": true,
@@ -10284,8 +10060,8 @@
       "type": "HIGH_ENTROPY_SECRET",
       "severity": "HIGH",
       "file_source": "app/javascript/mastodon/locales/th.json",
-      "start_line": 415,
-      "end_line": 415,
+      "start_line": 412,
+      "end_line": 412,
       "redacted_snippet": "\"keyboard_shortcuts.toggle_hidden\": \"แสดง***REDACTED***\",",
       "entropy": 4.501,
       "message": "High-entropy credential candidate (H=4.50 > 4.5) detected."
@@ -10328,28 +10104,28 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "20420515-95f8-4d12-b8bd-07692988caba",
+      "source": "bd72564c-d463-4428-9faa-9b52e76740ec",
       "source_type": "code_module",
       "target": "build-container-image.yml#build-image",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "20420515-95f8-4d12-b8bd-07692988caba",
+      "source": "bd72564c-d463-4428-9faa-9b52e76740ec",
       "source_type": "code_module",
       "target": "${{ inputs.file_to_build }}",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "20420515-95f8-4d12-b8bd-07692988caba",
+      "source": "bd72564c-d463-4428-9faa-9b52e76740ec",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "20420515-95f8-4d12-b8bd-07692988caba",
+      "source": "bd72564c-d463-4428-9faa-9b52e76740ec",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

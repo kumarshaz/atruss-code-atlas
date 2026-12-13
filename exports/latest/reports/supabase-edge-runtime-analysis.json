@@ -3053,10 +3053,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 35.59,
+    "overall_score": 35.57,
     "overall_grade": "F",
-    "technical_debt_score": 64.41,
-    "remediation_hours": 1429.79,
+    "technical_debt_score": 64.43,
+    "remediation_hours": 1438.8,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3070,7 +3070,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=1289, secrets=5, pipeline_security_findings=0"
+        "details": "vulnerabilities=1298, secrets=5, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3088,10 +3088,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 91.97,
+        "score": 91.87,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1643, outdated=0, vulnerable=264, has_lockfile=True"
+        "details": "dependencies=1643, outdated=0, vulnerable=267, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3790,7 +3790,8 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": [
-        "GHSA-8ffr-xgwf-xj56"
+        "GHSA-8ffr-xgwf-xj56",
+        "RUSTSEC-2026-0661"
       ]
     },
     {
@@ -11213,7 +11214,10 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "serde_urlencoded",
@@ -18317,7 +18321,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "tar",
@@ -24668,7 +24676,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "thiserror",
@@ -26060,6 +26072,19 @@
     },
     {
       "id": "GHSA-8ffr-xgwf-xj56",
+      "package": "aws-smithy-json",
+      "purl": "pkg:cargo/aws-smithy-json@0.60.7",
+      "installed_version": "0.60.7",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 52
+    },
+    {
+      "id": "RUSTSEC-2026-0661",
       "package": "aws-smithy-json",
       "purl": "pkg:cargo/aws-smithy-json@0.60.7",
       "installed_version": "0.60.7",
@@ -27799,6 +27824,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "Cargo.lock",
       "line": 585
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.117",
+      "installed_version": "1.0.117",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 610
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.117",
+      "installed_version": "1.0.117",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 610
     },
     {
       "id": "GHSA-3pv8-6f4r-ffg2",
@@ -34353,6 +34404,45 @@
       "line": 1
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "deno/Cargo.toml",
+      "line": 1
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "deno/Cargo.toml",
+      "line": 1
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "deno/Cargo.toml",
+      "line": 1
+    },
+    {
       "id": "GHSA-2367-c296-3mp2",
       "package": "tar",
       "purl": "pkg:cargo/tar",
@@ -40749,6 +40839,45 @@
       "line": 1
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor/deno_fetch/Cargo.toml",
+      "line": 1
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor/deno_fetch/Cargo.toml",
+      "line": 1
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "vendor/deno_fetch/Cargo.toml",
+      "line": 1
+    },
+    {
       "id": "GHSA-2grh-hm3w-w7hv",
       "package": "tokio",
       "purl": "pkg:cargo/tokio",
@@ -42845,14 +42974,14 @@
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "b74fd156-18ae-465f-beb6-b7130e612e2d",
+      "source": "627447d6-2d21-46df-a7a0-5799ae76fcbb",
       "source_type": "code_module",
       "target": "release.yml#publish_arm",
       "target_type": "ci_job",
       "relationship": "DEPLOYED_BY"
     },
     {
-      "source": "b74fd156-18ae-465f-beb6-b7130e612e2d",
+      "source": "627447d6-2d21-46df-a7a0-5799ae76fcbb",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",

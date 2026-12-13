@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for getsentry/sentry-go
 # Repository Architecture Analysis: getsentry/sentry-go
 
 ## Metadata
-- **SHA**: `3d9041a1acaf43ce5a4cabd958811e21ee52d4bb`
+- **SHA**: `a50ca0c304f6fc1c5fe772f81742410e188ead28`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 234
+- **component_count**: 232
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 234
+- **files_analyzed**: 232
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Gin / Echo / Fiber
 - **import_edges**: 0 entry(ies)
-- **loc**: 49176
+- **loc**: 49267
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 40527
+- **sloc**: 40599
 - **test_file_count**: 91
 
 # Architecture: getsentry/sentry-go
 
 ## Context
 - **Repository**: `getsentry/sentry-go`
-- **SHA**: `3d9041a1acaf43ce5a4cabd958811e21ee52d4bb`
+- **SHA**: `a50ca0c304f6fc1c5fe772f81742410e188ead28`
 - **Ecosystem**: Go
 - **Framework**: Go Gin / Echo / Fiber
 
@@ -49,17 +49,17 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["getsentry/sentry-go (234 components)"]):::atlasRoot
+    repo_root(["getsentry/sentry-go (232 components)"]):::atlasRoot
     dir_0__root_["(root) (63)"]:::atlasCategory
     repo_root --> dir_0__root_
-    subgraph sg_dir_1_internal["internal (55)"]
+    subgraph sg_dir_1_internal["internal (53)"]
       direction TB
-      dir_1_internal["internal (55)"]:::atlasCategory
+      dir_1_internal["internal (53)"]:::atlasCategory
       sub_1_0_telemetry["telemetry (17)"]:::atlasWorkflow
       dir_1_internal --> sub_1_0_telemetry
       sub_1_1_ratelimit["ratelimit (10)"]:::atlasWorkflow
       dir_1_internal --> sub_1_1_ratelimit
-      sub_1_2_testutils["testutils (8)"]:::atlasWorkflow
+      sub_1_2_testutils["testutils (6)"]:::atlasWorkflow
       dir_1_internal --> sub_1_2_testutils
       sub_1_more["+8 more submodules (20)"]:::atlasMore
       dir_1_internal --> sub_1_more
@@ -95,10 +95,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 234 across 24 module group(s):
+Showing top 60 representative components out of 232 across 24 module group(s):
 
 - **Module `(root)`** (63 components — module: 63)
-- **Module `internal`** (55 components — module: 55)
+- **Module `internal`** (53 components — module: 53)
 - **Module `_examples`** (30 components — module: 30)
 - **Module `sql`** (18 components — module: 18)
 - **Module `protocol`** (7 components — module: 7)
@@ -173,17 +173,17 @@ Showing top 60 representative components out of 234 across 24 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (68.58/100)
-- **Technical Debt Score**: 31.42
-- **Estimated Remediation Effort**: 32.36h
+- **Overall Grade**: `D` (68.60/100)
+- **Technical Debt Score**: 31.40
+- **Estimated Remediation Effort**: 45.35h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 82.87 | 0.15 | dependencies=328, outdated=0, vulnerable=14, has_lockfile=False |
+| Dependency Health | `B` | 83.02 | 0.15 | dependencies=328, outdated=0, vulnerable=13, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `C` | 71.00 | 0.15 | workflows=6, operational_antipatterns=4, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=21, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=34, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -210,7 +210,7 @@ Showing top 60 representative components out of 234 across 24 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 328 | **Vulnerabilities**: 21 | **Secrets**: 0
+- **Dependencies Parsed**: 328 | **Vulnerabilities**: 34 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GO-2026-5912`** `github.com/gofiber/fiber/v3` `3.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -219,7 +219,6 @@ Showing top 60 representative components out of 234 across 24 module group(s):
 - **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-5932`** `golang.org/x/crypto` `0.57.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GO-2026-6278`** `github.com/gorilla/websocket` `1.5.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6860`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -234,6 +233,20 @@ Showing top 60 representative components out of 234 across 24 module group(s):
 - **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GO-2026-6866`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.60.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `github.com/DataDog/go-sqllexer` `0.2.1` (golang, `sql/go.mod`)

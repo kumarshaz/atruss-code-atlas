@@ -1,12 +1,12 @@
 {
   "repository": "getsentry/symbolicator",
-  "sha": "5fe02aa13122f9b07721872a536834e93005df78",
+  "sha": "de0938ca8d7b8fc888ec9b6de380eac13711a89b",
   "ecosystem": "Rust",
   "metrics": {
-    "files_analyzed": 154,
-    "loc": 43123,
-    "sloc": 31316,
-    "component_count": 154,
+    "files_analyzed": 156,
+    "loc": 43413,
+    "sloc": 31535,
+    "component_count": 156,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -51,7 +51,7 @@
           "steps": [
             {
               "name": "Checkout sources",
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Install rust stable toolchain",
@@ -63,10 +63,10 @@
             },
             {
               "name": "Split and archive debug info",
-              "run": "mkdir -p build\n\n# Split only symbolicator's debug information\nobjcopy --only-keep-debug target/release/symbolicator{,.debug}\nobjcopy --strip-debug --strip-unneeded target/release/symbolicator\nobjcopy --add-gnu-debuglink target/release/symbolicator{.debug,}\nzip -j build/symbolicator-Linux-${{ matrix.arch }}-debug.zip target/release/symbolicator.debug\n\n# Strip debug info for tools\nobjcopy --strip-debug --strip-unneeded target/release/wasm-split\nobjcopy --strip-debug --strip-unneeded target/release/symsorter\nobjcopy --strip-debug --strip-unneeded target/release/symbolicli\n\n# Move all binaries\nmv target/release/symbolicator build/symbolicator-Linux-${{ matrix.arch }}\nmv target/release/wasm-split build/wasm-split-Linux-${{ matrix.arch }}\nmv target/release/symsorter build/symsorter-Linux-${{ matrix.arch }}\nmv target/release/symbolicli build/symbolicli-Linux-${{ matrix.arch }}\n"
+              "run": "mkdir -p build\n\n# Split only symbolicator's debug information\nobjcopy --only-keep-debug target/release/symbolicator{,.debug}\nobjcopy --strip-debug --strip-unneeded target/release/symbolicator\nobjcopy --add-gnu-debuglink target/release/symbolicator{.debug,}\nzip -j build/symbolicator-Linux-${{ matrix.arch }}-debug.zip target/release/symbolicator.debug\n\n# Strip debug info for tools\nobjcopy --strip-debug --strip-unneeded target/release/wasm-split\nobjcopy --strip-debug --strip-unneeded target/release/symsorter\nobjcopy --strip-debug --strip-unneeded target/release/symbolicli\n\n# Move all binaries\nmv target/release/symbolicator build/symbolicator-Linux-${{ matrix.arch }}\nmv target/release/wasm-split build/wasm-split-Linux-${{ matrix.arch }}\nmv target/release/symsorter build/symsorter-Linux-${{ matrix.arch }}\nmv target/release/symbolicli build/symbolicli-Linux-${{ matrix.arch }}\n\n# A compressed copy of the server binary, for faster downloads\ncommand -v zstd >/dev/null || { sudo apt-get update -q && sudo apt-get install -y --no-install-recommends zstd; }\nzstd -19 -T0 -q build/symbolicator-Linux-${{ matrix.arch }} -o build/symbolicator-Linux-${{ matrix.arch }}.zst\n"
             },
             {
-              "uses": "actions/upload-artifact@v4",
+              "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
               "with": {
                 "name": "artifact-linux-${{ matrix.arch }}-${{ github.sha }}",
                 "path": "build/*",
@@ -82,7 +82,7 @@
           "steps": [
             {
               "name": "Checkout sources",
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Install rust stable toolchain",
@@ -104,10 +104,10 @@
             },
             {
               "name": "Archive debug info and create universal binary",
-              "run": "mkdir -p build\n\nlipo -create -output build/symbolicator-Darwin-universal \\\n    target/x86_64-apple-darwin/release/symbolicator      \\\n    target/aarch64-apple-darwin/release/symbolicator\n\nlipo -create -output build/wasm-split-Darwin-universal \\\n    target/x86_64-apple-darwin/release/wasm-split      \\\n    target/aarch64-apple-darwin/release/wasm-split\n\nlipo -create -output build/symsorter-Darwin-universal \\\n    target/x86_64-apple-darwin/release/symsorter      \\\n    target/aarch64-apple-darwin/release/symsorter\n\nlipo -create -output build/symbolicli-Darwin-universal \\\n    target/x86_64-apple-darwin/release/symbolicli      \\\n    target/aarch64-apple-darwin/release/symbolicli\n\ncd target/x86_64-apple-darwin/release\n# Recursive zip the debug symbol folder and place the output in the output directory\nzip -r ../../../build/symbolicator-x86_64-apple-darwin-debug.zip symbolicator.dSYM\ncd ../../../\n\ncd target/x86_64-apple-darwin/release\nzip -r ../../../build/symbolicator-aarch64-apple-darwin-debug.zip symbolicator.dSYM\n"
+              "run": "mkdir -p build\n\nlipo -create -output build/symbolicator-Darwin-universal \\\n    target/x86_64-apple-darwin/release/symbolicator      \\\n    target/aarch64-apple-darwin/release/symbolicator\n# A compressed copy of the server binary, for faster downloads\nzstd -19 -T0 -q build/symbolicator-Darwin-universal -o build/symbolicator-Darwin-universal.zst\n\nlipo -create -output build/wasm-split-Darwin-universal \\\n    target/x86_64-apple-darwin/release/wasm-split      \\\n    target/aarch64-apple-darwin/release/wasm-split\n\nlipo -create -output build/symsorter-Darwin-universal \\\n    target/x86_64-apple-darwin/release/symsorter      \\\n    target/aarch64-apple-darwin/release/symsorter\n\nlipo -create -output build/symbolicli-Darwin-universal \\\n    target/x86_64-apple-darwin/release/symbolicli      \\\n    target/aarch64-apple-darwin/release/symbolicli\n\ncd target/x86_64-apple-darwin/release\n# Recursive zip the debug symbol folder and place the output in the output directory\nzip -r ../../../build/symbolicator-x86_64-apple-darwin-debug.zip symbolicator.dSYM\ncd ../../../\n\ncd target/x86_64-apple-darwin/release\nzip -r ../../../build/symbolicator-aarch64-apple-darwin-debug.zip symbolicator.dSYM\n"
             },
             {
-              "uses": "actions/upload-artifact@v4",
+              "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
               "with": {
                 "name": "artifact-mac-${{ github.sha }}",
                 "path": "build/*",
@@ -122,7 +122,7 @@
           "runs-on": "windows-2022",
           "steps": [
             {
-              "uses": "actions/checkout@v7.0.1",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "submodules": "recursive"
               }
@@ -140,7 +140,7 @@
               "run": "cd target/release\nmv symbolicator.exe symbolicator-Windows-x86_64.exe\nmv symsorter.exe symsorter-Windows-x86_64.exe\nmv symbolicli.exe symbolicli-Windows-x86_64.exe\nmv wasm-split.exe wasm-split-Windows-x86_64.exe\n"
             },
             {
-              "uses": "actions/upload-artifact@v4",
+              "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
               "with": {
                 "name": "artifact-windows-${{ github.sha }}",
                 "path": "target/release/*-Windows-x86_64.exe",
@@ -160,7 +160,7 @@
           ],
           "steps": [
             {
-              "uses": "actions/upload-artifact/merge@v4",
+              "uses": "actions/upload-artifact/merge@ea165f8d65b6e75b540449e92b4886f43607fa02",
               "with": {
                 "name": "${{ github.sha }}",
                 "pattern": "artifact-*",
@@ -233,8 +233,8 @@
           "message": "HIGH: Job 'merge' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 151,
-          "end_line": 161,
+          "start_line": 157,
+          "end_line": 167,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -256,7 +256,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
           "start_line": 9,
-          "end_line": 57,
+          "end_line": 61,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -266,8 +266,8 @@
           "message": "Job 'mac' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 59,
-          "end_line": 118,
+          "start_line": 63,
+          "end_line": 124,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -277,8 +277,8 @@
           "message": "Job 'windows' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 120,
-          "end_line": 149,
+          "start_line": 126,
+          "end_line": 155,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -288,8 +288,8 @@
           "message": "Job 'merge' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 151,
-          "end_line": 161,
+          "start_line": 157,
+          "end_line": 167,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -310,8 +310,8 @@
           "message": "Job 'mac' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 67,
-          "end_line": 67,
+          "start_line": 71,
+          "end_line": 71,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         },
         {
@@ -321,8 +321,8 @@
           "message": "Job 'windows' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/build.yml",
-          "start_line": 125,
-          "end_line": 125,
+          "start_line": 131,
+          "end_line": 131,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -380,7 +380,7 @@
             },
             {
               "name": "Checkout sources",
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Install rust stable toolchain",
@@ -388,7 +388,7 @@
             },
             {
               "name": "Cache rust cargo artifacts",
-              "uses": "swatinem/rust-cache@v2"
+              "uses": "swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0"
             },
             {
               "name": "Run cargo fmt",
@@ -410,7 +410,7 @@
             },
             {
               "name": "Checkout sources",
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Install rust stable toolchain",
@@ -418,7 +418,7 @@
             },
             {
               "name": "Cache rust cargo artifacts",
-              "uses": "swatinem/rust-cache@v2"
+              "uses": "swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0"
             },
             {
               "name": "Run cargo test",
@@ -446,11 +446,11 @@
             },
             {
               "name": "Checkout Symbolicator",
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Checkout sentry",
-              "uses": "actions/checkout@v7.0.1",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "repository": "getsentry/sentry",
                 "path": "sentry"
@@ -479,7 +479,7 @@
             },
             {
               "name": "Cache rust cargo artifacts",
-              "uses": "swatinem/rust-cache@v2"
+              "uses": "swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0"
             },
             {
               "name": "Build Symbolicator",
@@ -509,7 +509,7 @@
             },
             {
               "name": "Checkout sources",
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Install rust stable toolchain",
@@ -517,7 +517,7 @@
             },
             {
               "name": "Cache rust cargo artifacts",
-              "uses": "swatinem/rust-cache@v2"
+              "uses": "swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0"
             },
             {
               "run": "cargo doc --workspace --all-features --document-private-items --no-deps"
@@ -530,10 +530,10 @@
           "steps": [
             {
               "name": "Checkout sources",
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "uses": "getsentry/action-setup-venv@5a80476d175edf56cb205b08bc58986fa99d1725",
@@ -558,17 +558,20 @@
               "run": "sudo apt update\nsudo apt-get install -y libcurl4-openssl-dev\n"
             },
             {
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Install rust stable toolchain",
               "run": "rustup toolchain install stable --profile minimal --component llvm-tools-preview --no-self-update"
             },
             {
-              "uses": "Swatinem/rust-cache@v2"
+              "uses": "Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0"
             },
             {
-              "uses": "taiki-e/install-action@cargo-llvm-cov"
+              "uses": "taiki-e/install-action@ddbdb3c12fbe943b2930a6348dda5ca57d70454f",
+              "with": {
+                "tool": "cargo-llvm-cov"
+              }
             },
             {
               "run": "cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info",
@@ -581,7 +584,7 @@
               }
             },
             {
-              "uses": "codecov/codecov-action@v7",
+              "uses": "codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5",
               "with": {
                 "files": "lcov.info"
               }
@@ -646,13 +649,6 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'lints' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'test' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'test_against_latest_sentry' step 8 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'doc-comments' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'codecov' step 4 uses unpinned action 'Swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'codecov' step 5 uses unpinned action 'taiki-e/install-action@cargo-llvm-cov'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'codecov' step 7 uses unpinned action 'codecov/codecov-action@v7'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'lints' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'test' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -662,83 +658,6 @@
         "[LOW] NO_TIMEOUT: Job 'codecov' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'lints' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 31,
-          "end_line": 31,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'test' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 55,
-          "end_line": 55,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'test_against_latest_sentry' step 8 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 108,
-          "end_line": 108,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'doc-comments' step 4 uses unpinned action 'swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 138,
-          "end_line": 138,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'codecov' step 4 uses unpinned action 'Swatinem/rust-cache@v2'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 175,
-          "end_line": 175,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'codecov' step 5 uses unpinned action 'taiki-e/install-action@cargo-llvm-cov'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 177,
-          "end_line": 177,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'codecov' step 7 uses unpinned action 'codecov/codecov-action@v7'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ci.yml",
-          "start_line": 187,
-          "end_line": 187,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -813,7 +732,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 159,
-          "end_line": 189,
+          "end_line": 191,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -868,10 +787,10 @@
           "steps": [
             {
               "name": "Checkout sources",
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d"
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
             },
             {
               "uses": "getsentry/action-setup-venv@5a80476d175edf56cb205b08bc58986fa99d1725",
@@ -886,7 +805,7 @@
             },
             {
               "name": "Publish",
-              "uses": "peaceiris/actions-gh-pages@v4",
+              "uses": "peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453",
               "with": {
                 "github_token": "${{ secrets.GITHUB_TOKEN }}",
                 "publish_dir": "./site"
@@ -913,7 +832,6 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'docs' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] UNPINNED_ACTION: Job 'docs' step 5 uses unpinned action 'peaceiris/actions-gh-pages@v4'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'docs' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
@@ -928,17 +846,6 @@
           "start_line": 9,
           "end_line": 33,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'docs' step 5 uses unpinned action 'peaceiris/actions-gh-pages@v4'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/docs.yml",
-          "start_line": 30,
-          "end_line": 30,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-011",
@@ -1116,7 +1023,7 @@
           },
           "steps": [
             {
-              "uses": "actions/checkout@v7.0.1",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "submodules": "recursive"
               }
@@ -1182,7 +1089,7 @@
           },
           "steps": [
             {
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Download Binaries",
@@ -1269,7 +1176,7 @@
           "timeout-minutes": 30,
           "steps": [
             {
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Download amd64 binary",
@@ -1621,7 +1528,7 @@
           "runs-on": "ubuntu-24.04",
           "steps": [
             {
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Get changed files",
@@ -1633,7 +1540,7 @@
               }
             },
             {
-              "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+              "uses": "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
               "with": {
                 "version": "0.13.7",
                 "enable-cache": false
@@ -1748,7 +1655,7 @@
               }
             },
             {
-              "uses": "actions/checkout@v7.0.1",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "token": "${{ steps.token.outputs.token }}",
                 "fetch-depth": 0
@@ -1756,7 +1663,7 @@
             },
             {
               "name": "Prepare release",
-              "uses": "getsentry/craft@8a44f9201773f8c162ba046c9ac1b068de2a5386",
+              "uses": "getsentry/craft@e5409592f80c355d192d13124cf2f4359d8fe27f",
               "env": {
                 "GITHUB_TOKEN": "${{ steps.token.outputs.token }}"
               },
@@ -1831,82 +1738,6 @@
       }
     },
     {
-      "id": "update-deps.yml",
-      "path": ".github/workflows/update-deps.yml",
-      "name": "Update Dependencies",
-      "triggers": [
-        "schedule",
-        "workflow_dispatch"
-      ],
-      "jobs": {
-        "native": {
-          "uses": "getsentry/github-workflows/.github/workflows/updater.yml@v3",
-          "with": {
-            "path": "crates/symbolicator-crash/sentry-native",
-            "name": "Native SDK"
-          },
-          "secrets": {
-            "api-token": "${{ secrets.CI_DEPLOY_KEY }}"
-          }
-        }
-      },
-      "job_nodes": [
-        {
-          "id": "native",
-          "name": "native",
-          "runner": "unspecified",
-          "steps_count": 0,
-          "needs": [],
-          "environment": null
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "findings": [
-        "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-      ],
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/update-deps.yml",
-          "start_line": 3,
-          "end_line": 8,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        }
-      ],
-      "cross_workflow_edges": [
-        {
-          "source_workflow": ".github/workflows/update-deps.yml",
-          "source_job": "native",
-          "target_workflow": "getsentry/github-workflows/.github/workflows/updater.yml",
-          "edge_type": "workflow_call"
-        }
-      ],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "native": 0.0
-        },
-        "pagerank": {
-          "native": 1.0
-        },
-        "downstream_impact": {
-          "native": []
-        },
-        "critical_nodes": [
-          "native"
-        ],
-        "max_blast_radius": 0
-      }
-    },
-    {
       "id": "validate-pipelines.yml",
       "path": ".github/workflows/validate-pipelines.yml",
       "name": "Validate Deployment Pipelines",
@@ -1923,7 +1754,7 @@
           },
           "steps": [
             {
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "name": "Check for relevant file changes",
@@ -1946,11 +1777,11 @@
           },
           "steps": [
             {
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
               "id": "auth",
-              "uses": "google-github-actions/auth@v3",
+              "uses": "google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093",
               "with": {
                 "workload_identity_provider": "projects/868781662168/locations/global/workloadIdentityPools/prod-github/providers/github-oidc-pool",
                 "service_account": "gha-gocd-api@sac-prod-sa.iam.gserviceaccount.com",
@@ -1960,7 +1791,7 @@
               }
             },
             {
-              "uses": "getsentry/action-gocd-jsonnet@v1",
+              "uses": "getsentry/action-gocd-jsonnet@2a32414fa9e58a46d1afea9cbfa7b77a928678e2",
               "with": {
                 "jb-install": true,
                 "jsonnet-dir": "gocd/templates",
@@ -1968,7 +1799,7 @@
               }
             },
             {
-              "uses": "getsentry/action-validate-gocd-pipelines@v1",
+              "uses": "getsentry/action-validate-gocd-pipelines@5662a2b631d4e2aa1bfc21e878f9e131c31c40c1",
               "with": {
                 "configrepo": "symbolicator__master",
                 "gocd_access_token": "${{ secrets.GOCD_ACCESS_TOKEN }}",
@@ -2007,9 +1838,6 @@
       "findings": [
         "[HIGH] NO_TEST_GATE: HIGH: Job 'validate' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
-        "[HIGH] UNPINNED_ACTION: Job 'validate' step 2 uses unpinned action 'google-github-actions/auth@v3'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'validate' step 3 uses unpinned action 'getsentry/action-gocd-jsonnet@v1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'validate' step 4 uses unpinned action 'getsentry/action-validate-gocd-pipelines@v1'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Job 'files-changed' omits least-privilege 'permissions:' or sets write-all.",
         "[LOW] NO_TIMEOUT: Job 'files-changed' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'validate' omits 'timeout-minutes', risking 360-minute hung runners."
@@ -2036,39 +1864,6 @@
           "start_line": 30,
           "end_line": 60,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'validate' step 2 uses unpinned action 'google-github-actions/auth@v3'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pipelines.yml",
-          "start_line": 44,
-          "end_line": 44,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'validate' step 3 uses unpinned action 'getsentry/action-gocd-jsonnet@v1'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pipelines.yml",
-          "start_line": 51,
-          "end_line": 51,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'validate' step 4 uses unpinned action 'getsentry/action-validate-gocd-pipelines@v1'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/validate-pipelines.yml",
-          "start_line": 56,
-          "end_line": 56,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-011",
@@ -2153,7 +1948,7 @@
               "run": "sudo apt update\nsudo apt-get install -y libcurl4-openssl-dev\n"
             },
             {
-              "uses": "actions/checkout@v7.0.1",
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "with": {
                 "submodules": "recursive"
               }
@@ -2175,10 +1970,10 @@
           "runs-on": "ubuntu-latest",
           "steps": [
             {
-              "uses": "actions/checkout@v7.0.1"
+              "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
             },
             {
-              "uses": "actions-rs/audit-check@v1",
+              "uses": "actions-rs/audit-check@35b7b53b1e25b55642157ac01b4adceb5b9ebef3",
               "with": {
                 "token": "${{ secrets.GITHUB_TOKEN }}"
               }
@@ -2211,23 +2006,11 @@
         "max_depth": 0
       },
       "findings": [
-        "[HIGH] UNPINNED_ACTION: Job 'weekly-audit' step 2 uses unpinned action 'actions-rs/audit-check@v1'. Pin to a 40-character commit SHA.",
         "[HIGH] EXCESSIVE_PERMISSIONS: Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
         "[LOW] NO_TIMEOUT: Job 'weekly-ci' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'weekly-audit' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'weekly-audit' step 2 uses unpinned action 'actions-rs/audit-check@v1'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/weekly.yml",
-          "start_line": 44,
-          "end_line": 44,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
         {
           "rule_id": "ATRUSS-PIPE-011",
           "type": "EXCESSIVE_PERMISSIONS",
@@ -2346,6 +2129,12 @@
       "line": 1
     },
     {
+      "name": "invoke_tool",
+      "type": "module",
+      "file": "crates/symbolicator/src/endpoints/invoke_tool.rs",
+      "line": 1
+    },
+    {
       "name": "metrics",
       "type": "module",
       "file": "crates/symbolicator/src/endpoints/metrics.rs",
@@ -2406,9 +2195,15 @@
       "line": 1
     },
     {
-      "name": "lib",
+      "name": "get_metadata",
       "type": "module",
-      "file": "crates/symbolicator-crash/src/lib.rs",
+      "file": "crates/symbolicator/src/endpoints/tools/get_metadata.rs",
+      "line": 1
+    },
+    {
+      "name": "mod",
+      "type": "module",
+      "file": "crates/symbolicator/src/endpoints/tools/mod.rs",
       "line": 1
     },
     {
@@ -3211,10 +3006,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 59.68,
+    "overall_score": 59.58,
     "overall_grade": "F",
-    "technical_debt_score": 40.32,
-    "remediation_hours": 382.58,
+    "technical_debt_score": 40.42,
+    "remediation_hours": 399.11,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3228,7 +3023,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=302, secrets=3, pipeline_security_findings=31"
+        "details": "vulnerabilities=338, secrets=3, pipeline_security_findings=18"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -3246,17 +3041,17 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 94.55,
+        "score": 93.87,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=917, outdated=0, vulnerable=100, has_lockfile=True"
+        "details": "dependencies=913, outdated=0, vulnerable=112, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=10, operational_antipatterns=28, parallel_branches=True"
+        "details": "workflows=9, operational_antipatterns=28, parallel_branches=True"
       }
     }
   },
@@ -6824,9 +6619,9 @@
     },
     {
       "name": "minidumper-child",
-      "version": "0.5.0",
+      "version": "0.7.1",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/minidumper-child@0.5.0",
+      "purl": "pkg:cargo/minidumper-child@0.7.1",
       "manifest_file": "Cargo.lock",
       "line": 274,
       "is_direct": false,
@@ -8210,24 +8005,11 @@
     },
     {
       "name": "reqwest",
-      "version": "0.12.28",
-      "ecosystem": "cargo",
-      "purl": "pkg:cargo/reqwest@0.12.28",
-      "manifest_file": "Cargo.lock",
-      "line": 380,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "reqwest",
       "version": "0.13.5",
       "ecosystem": "cargo",
       "purl": "pkg:cargo/reqwest@0.13.5",
       "manifest_file": "Cargo.lock",
-      "line": 381,
+      "line": 380,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8240,7 +8022,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/resolv-conf@0.7.6",
       "manifest_file": "Cargo.lock",
-      "line": 382,
+      "line": 381,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8253,7 +8035,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/ring@0.17.14",
       "manifest_file": "Cargo.lock",
-      "line": 383,
+      "line": 382,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8266,7 +8048,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustc-demangle@0.1.26",
       "manifest_file": "Cargo.lock",
-      "line": 384,
+      "line": 383,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8279,7 +8061,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustc-hash@2.1.1",
       "manifest_file": "Cargo.lock",
-      "line": 385,
+      "line": 384,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8292,7 +8074,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustc_version@0.4.1",
       "manifest_file": "Cargo.lock",
-      "line": 386,
+      "line": 385,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8305,7 +8087,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustix@1.1.2",
       "manifest_file": "Cargo.lock",
-      "line": 387,
+      "line": 386,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8320,7 +8102,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustls@0.23.46",
       "manifest_file": "Cargo.lock",
-      "line": 388,
+      "line": 387,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8333,7 +8115,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustls-native-certs@0.8.1",
       "manifest_file": "Cargo.lock",
-      "line": 389,
+      "line": 388,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8346,7 +8128,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustls-pemfile@2.2.0",
       "manifest_file": "Cargo.lock",
-      "line": 390,
+      "line": 389,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8361,7 +8143,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustls-pki-types@1.12.0",
       "manifest_file": "Cargo.lock",
-      "line": 391,
+      "line": 390,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8374,7 +8156,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustls-platform-verifier@0.7.1",
       "manifest_file": "Cargo.lock",
-      "line": 392,
+      "line": 391,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8387,7 +8169,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustls-platform-verifier-android@0.2.0",
       "manifest_file": "Cargo.lock",
-      "line": 393,
+      "line": 392,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8400,7 +8182,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustls-webpki@0.103.16",
       "manifest_file": "Cargo.lock",
-      "line": 394,
+      "line": 393,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8413,7 +8195,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/rustversion@1.0.22",
       "manifest_file": "Cargo.lock",
-      "line": 395,
+      "line": 394,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8426,7 +8208,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/ryu@1.0.23",
       "manifest_file": "Cargo.lock",
-      "line": 396,
+      "line": 395,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8439,7 +8221,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/same-file@1.0.6",
       "manifest_file": "Cargo.lock",
-      "line": 397,
+      "line": 396,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8452,7 +8234,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/schannel@0.1.28",
       "manifest_file": "Cargo.lock",
-      "line": 398,
+      "line": 397,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8465,7 +8247,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/scoped-tls@1.0.1",
       "manifest_file": "Cargo.lock",
-      "line": 399,
+      "line": 398,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8478,7 +8260,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/scopeguard@1.2.0",
       "manifest_file": "Cargo.lock",
-      "line": 400,
+      "line": 399,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8491,7 +8273,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/scroll@0.12.0",
       "manifest_file": "Cargo.lock",
-      "line": 401,
+      "line": 400,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8504,7 +8286,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/scroll@0.13.0",
       "manifest_file": "Cargo.lock",
-      "line": 402,
+      "line": 401,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8517,7 +8299,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/scroll_derive@0.12.1",
       "manifest_file": "Cargo.lock",
-      "line": 403,
+      "line": 402,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8530,7 +8312,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/scroll_derive@0.13.1",
       "manifest_file": "Cargo.lock",
-      "line": 404,
+      "line": 403,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8543,7 +8325,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/security-framework@3.7.0",
       "manifest_file": "Cargo.lock",
-      "line": 405,
+      "line": 404,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8556,7 +8338,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/security-framework-sys@2.17.0",
       "manifest_file": "Cargo.lock",
-      "line": 406,
+      "line": 405,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8569,7 +8351,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/semver@1.0.26",
       "manifest_file": "Cargo.lock",
-      "line": 407,
+      "line": 406,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -8578,9 +8360,22 @@
     },
     {
       "name": "sentry",
-      "version": "0.42.0",
+      "version": "0.49.6",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry@0.42.0",
+      "purl": "pkg:cargo/sentry@0.49.6",
+      "manifest_file": "Cargo.lock",
+      "line": 407,
+      "is_direct": false,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": []
+    },
+    {
+      "name": "sentry-anyhow",
+      "version": "0.49.6",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/sentry-anyhow@0.49.6",
       "manifest_file": "Cargo.lock",
       "line": 408,
       "is_direct": false,
@@ -8590,10 +8385,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "sentry-anyhow",
-      "version": "0.42.0",
+      "name": "sentry-backtrace",
+      "version": "0.49.6",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry-anyhow@0.42.0",
+      "purl": "pkg:cargo/sentry-backtrace@0.49.6",
       "manifest_file": "Cargo.lock",
       "line": 409,
       "is_direct": false,
@@ -8603,10 +8398,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "sentry-backtrace",
-      "version": "0.42.0",
+      "name": "sentry-contexts",
+      "version": "0.49.6",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry-backtrace@0.42.0",
+      "purl": "pkg:cargo/sentry-contexts@0.49.6",
       "manifest_file": "Cargo.lock",
       "line": 410,
       "is_direct": false,
@@ -8616,10 +8411,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "sentry-contexts",
-      "version": "0.42.0",
+      "name": "sentry-core",
+      "version": "0.49.6",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry-contexts@0.42.0",
+      "purl": "pkg:cargo/sentry-core@0.49.6",
       "manifest_file": "Cargo.lock",
       "line": 411,
       "is_direct": false,
@@ -8629,10 +8424,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "sentry-core",
-      "version": "0.42.0",
+      "name": "sentry-debug-images",
+      "version": "0.49.6",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry-core@0.42.0",
+      "purl": "pkg:cargo/sentry-debug-images@0.49.6",
       "manifest_file": "Cargo.lock",
       "line": 412,
       "is_direct": false,
@@ -8642,10 +8437,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "sentry-debug-images",
-      "version": "0.42.0",
+      "name": "sentry-log",
+      "version": "0.49.6",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry-debug-images@0.42.0",
+      "purl": "pkg:cargo/sentry-log@0.49.6",
       "manifest_file": "Cargo.lock",
       "line": 413,
       "is_direct": false,
@@ -8655,10 +8450,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "sentry-log",
-      "version": "0.42.0",
+      "name": "sentry-minidump",
+      "version": "0.49.6",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry-log@0.42.0",
+      "purl": "pkg:cargo/sentry-minidump@0.49.6",
       "manifest_file": "Cargo.lock",
       "line": 414,
       "is_direct": false,
@@ -8669,9 +8464,9 @@
     },
     {
       "name": "sentry-panic",
-      "version": "0.42.0",
+      "version": "0.49.6",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry-panic@0.42.0",
+      "purl": "pkg:cargo/sentry-panic@0.49.6",
       "manifest_file": "Cargo.lock",
       "line": 415,
       "is_direct": false,
@@ -8682,9 +8477,9 @@
     },
     {
       "name": "sentry-tower",
-      "version": "0.42.0",
+      "version": "0.49.6",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry-tower@0.42.0",
+      "purl": "pkg:cargo/sentry-tower@0.49.6",
       "manifest_file": "Cargo.lock",
       "line": 416,
       "is_direct": false,
@@ -8695,9 +8490,9 @@
     },
     {
       "name": "sentry-tracing",
-      "version": "0.42.0",
+      "version": "0.49.6",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry-tracing@0.42.0",
+      "purl": "pkg:cargo/sentry-tracing@0.49.6",
       "manifest_file": "Cargo.lock",
       "line": 417,
       "is_direct": false,
@@ -8708,9 +8503,9 @@
     },
     {
       "name": "sentry-types",
-      "version": "0.42.0",
+      "version": "0.49.6",
       "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry-types@0.42.0",
+      "purl": "pkg:cargo/sentry-types@0.49.6",
       "manifest_file": "Cargo.lock",
       "line": 418,
       "is_direct": false,
@@ -8795,7 +8590,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "serde_path_to_error",
@@ -9513,25 +9312,12 @@
       "vulnerability_ids": []
     },
     {
-      "name": "symbolicator-crash",
-      "version": "26.11.0",
-      "ecosystem": "cargo",
-      "purl": "pkg:cargo/symbolicator-crash@26.11.0",
-      "manifest_file": "Cargo.lock",
-      "line": 480,
-      "is_direct": false,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
       "name": "symbolicator-js",
       "version": "26.11.0",
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-js@26.11.0",
       "manifest_file": "Cargo.lock",
-      "line": 481,
+      "line": 480,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9544,7 +9330,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-native@26.11.0",
       "manifest_file": "Cargo.lock",
-      "line": 482,
+      "line": 481,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9557,7 +9343,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-proguard@26.11.0",
       "manifest_file": "Cargo.lock",
-      "line": 483,
+      "line": 482,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9570,7 +9356,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-service@26.11.0",
       "manifest_file": "Cargo.lock",
-      "line": 484,
+      "line": 483,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9583,7 +9369,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-sources@26.11.0",
       "manifest_file": "Cargo.lock",
-      "line": 485,
+      "line": 484,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9596,7 +9382,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-stress@26.11.0",
       "manifest_file": "Cargo.lock",
-      "line": 486,
+      "line": 485,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9609,7 +9395,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-test@26.11.0",
       "manifest_file": "Cargo.lock",
-      "line": 487,
+      "line": 486,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9622,7 +9408,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicli@26.11.0",
       "manifest_file": "Cargo.lock",
-      "line": 488,
+      "line": 487,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9635,7 +9421,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symsorter@26.11.0",
       "manifest_file": "Cargo.lock",
-      "line": 489,
+      "line": 488,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9648,7 +9434,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/syn@2.0.119",
       "manifest_file": "Cargo.lock",
-      "line": 490,
+      "line": 489,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9661,7 +9447,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/syn@3.0.3",
       "manifest_file": "Cargo.lock",
-      "line": 491,
+      "line": 490,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9674,7 +9460,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/sync_wrapper@1.0.2",
       "manifest_file": "Cargo.lock",
-      "line": 492,
+      "line": 491,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9687,7 +9473,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/synstructure@0.13.2",
       "manifest_file": "Cargo.lock",
-      "line": 493,
+      "line": 492,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9700,7 +9486,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/system-configuration@0.6.1",
       "manifest_file": "Cargo.lock",
-      "line": 494,
+      "line": 493,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9713,7 +9499,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/system-configuration@0.7.0",
       "manifest_file": "Cargo.lock",
-      "line": 495,
+      "line": 494,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9726,7 +9512,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/system-configuration-sys@0.6.0",
       "manifest_file": "Cargo.lock",
-      "line": 496,
+      "line": 495,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9739,7 +9525,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tagptr@0.2.0",
       "manifest_file": "Cargo.lock",
-      "line": 497,
+      "line": 496,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9752,7 +9538,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tap@1.0.1",
       "manifest_file": "Cargo.lock",
-      "line": 498,
+      "line": 497,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9765,7 +9551,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tempfile@3.22.0",
       "manifest_file": "Cargo.lock",
-      "line": 499,
+      "line": 498,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9778,7 +9564,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/term@0.7.0",
       "manifest_file": "Cargo.lock",
-      "line": 500,
+      "line": 499,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9791,7 +9577,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/test-assembler@0.1.6",
       "manifest_file": "Cargo.lock",
-      "line": 501,
+      "line": 500,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9804,7 +9590,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror@1.0.69",
       "manifest_file": "Cargo.lock",
-      "line": 502,
+      "line": 501,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9817,7 +9603,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror@2.0.17",
       "manifest_file": "Cargo.lock",
-      "line": 503,
+      "line": 502,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9830,7 +9616,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror-impl@1.0.69",
       "manifest_file": "Cargo.lock",
-      "line": 504,
+      "line": 503,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9843,7 +9629,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror-impl@2.0.17",
       "manifest_file": "Cargo.lock",
-      "line": 505,
+      "line": 504,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9856,7 +9642,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thread_local@1.1.9",
       "manifest_file": "Cargo.lock",
-      "line": 506,
+      "line": 505,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9869,7 +9655,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/time@0.3.47",
       "manifest_file": "Cargo.lock",
-      "line": 507,
+      "line": 506,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9882,7 +9668,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/time-core@0.1.8",
       "manifest_file": "Cargo.lock",
-      "line": 508,
+      "line": 507,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9895,7 +9681,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/time-macros@0.2.27",
       "manifest_file": "Cargo.lock",
-      "line": 509,
+      "line": 508,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9908,7 +9694,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tinystr@0.8.1",
       "manifest_file": "Cargo.lock",
-      "line": 510,
+      "line": 509,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9921,7 +9707,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tinyvec@1.10.0",
       "manifest_file": "Cargo.lock",
-      "line": 511,
+      "line": 510,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9934,7 +9720,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tinyvec_macros@0.1.1",
       "manifest_file": "Cargo.lock",
-      "line": 512,
+      "line": 511,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9947,7 +9733,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio@1.53.1",
       "manifest_file": "Cargo.lock",
-      "line": 513,
+      "line": 512,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9962,7 +9748,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-macros@2.7.2",
       "manifest_file": "Cargo.lock",
-      "line": 514,
+      "line": 513,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9975,7 +9761,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-metrics@0.5.1",
       "manifest_file": "Cargo.lock",
-      "line": 515,
+      "line": 514,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -9988,7 +9774,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-native-tls@0.3.1",
       "manifest_file": "Cargo.lock",
-      "line": 516,
+      "line": 515,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10001,7 +9787,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-rustls@0.26.2",
       "manifest_file": "Cargo.lock",
-      "line": 517,
+      "line": 516,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10014,7 +9800,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-stream@0.1.17",
       "manifest_file": "Cargo.lock",
-      "line": 518,
+      "line": 517,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10027,7 +9813,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-util@0.7.19",
       "manifest_file": "Cargo.lock",
-      "line": 519,
+      "line": 518,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10040,7 +9826,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/toml@0.9.5",
       "manifest_file": "Cargo.lock",
-      "line": 520,
+      "line": 519,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10053,7 +9839,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/toml_datetime@0.7.0",
       "manifest_file": "Cargo.lock",
-      "line": 521,
+      "line": 520,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10066,7 +9852,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/toml_parser@1.0.2",
       "manifest_file": "Cargo.lock",
-      "line": 522,
+      "line": 521,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10079,7 +9865,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/toml_writer@1.0.2",
       "manifest_file": "Cargo.lock",
-      "line": 523,
+      "line": 522,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10092,7 +9878,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tower@0.5.2",
       "manifest_file": "Cargo.lock",
-      "line": 524,
+      "line": 523,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10105,7 +9891,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tower-http@0.6.11",
       "manifest_file": "Cargo.lock",
-      "line": 525,
+      "line": 524,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10118,7 +9904,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tower-layer@0.3.3",
       "manifest_file": "Cargo.lock",
-      "line": 526,
+      "line": 525,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10131,7 +9917,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tower-service@0.3.3",
       "manifest_file": "Cargo.lock",
-      "line": 527,
+      "line": 526,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10144,7 +9930,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tracing@0.1.44",
       "manifest_file": "Cargo.lock",
-      "line": 528,
+      "line": 527,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10157,7 +9943,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tracing-attributes@0.1.31",
       "manifest_file": "Cargo.lock",
-      "line": 529,
+      "line": 528,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10170,7 +9956,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tracing-core@0.1.36",
       "manifest_file": "Cargo.lock",
-      "line": 530,
+      "line": 529,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10183,7 +9969,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tracing-log@0.2.0",
       "manifest_file": "Cargo.lock",
-      "line": 531,
+      "line": 530,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10196,7 +9982,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tracing-serde@0.2.0",
       "manifest_file": "Cargo.lock",
-      "line": 532,
+      "line": 531,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10209,7 +9995,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tracing-subscriber@0.3.20",
       "manifest_file": "Cargo.lock",
-      "line": 533,
+      "line": 532,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10222,7 +10008,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/triomphe@0.1.14",
       "manifest_file": "Cargo.lock",
-      "line": 534,
+      "line": 533,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10235,7 +10021,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/try-lock@0.2.5",
       "manifest_file": "Cargo.lock",
-      "line": 535,
+      "line": 534,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10248,7 +10034,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/typed-path@0.13.0",
       "manifest_file": "Cargo.lock",
-      "line": 536,
+      "line": 535,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10261,7 +10047,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/typenum@1.18.0",
       "manifest_file": "Cargo.lock",
-      "line": 537,
+      "line": 536,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10274,7 +10060,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/ucd-trie@0.1.7",
       "manifest_file": "Cargo.lock",
-      "line": 538,
+      "line": 537,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10287,7 +10073,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/uds@0.4.2",
       "manifest_file": "Cargo.lock",
-      "line": 539,
+      "line": 538,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10300,7 +10086,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/uname@0.1.1",
       "manifest_file": "Cargo.lock",
-      "line": 540,
+      "line": 539,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10313,7 +10099,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/unicase@2.8.1",
       "manifest_file": "Cargo.lock",
-      "line": 541,
+      "line": 540,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10326,7 +10112,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/unicode-id-start@1.4.0",
       "manifest_file": "Cargo.lock",
-      "line": 542,
+      "line": 541,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10339,7 +10125,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/unicode-ident@1.0.19",
       "manifest_file": "Cargo.lock",
-      "line": 543,
+      "line": 542,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10352,7 +10138,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/unicode-width@0.1.14",
       "manifest_file": "Cargo.lock",
-      "line": 544,
+      "line": 543,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10365,7 +10151,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/unicode-width@0.2.1",
       "manifest_file": "Cargo.lock",
-      "line": 545,
+      "line": 544,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10378,7 +10164,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/unsafe-libyaml@0.2.11",
       "manifest_file": "Cargo.lock",
-      "line": 546,
+      "line": 545,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10393,7 +10179,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/untrusted@0.9.0",
       "manifest_file": "Cargo.lock",
-      "line": 547,
+      "line": 546,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10406,7 +10192,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/ureq@3.1.2",
       "manifest_file": "Cargo.lock",
-      "line": 548,
+      "line": 547,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10419,7 +10205,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/ureq-proto@0.5.2",
       "manifest_file": "Cargo.lock",
-      "line": 549,
+      "line": 548,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10432,7 +10218,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/url@2.5.7",
       "manifest_file": "Cargo.lock",
-      "line": 550,
+      "line": 549,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10447,7 +10233,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/urlencoding@2.1.3",
       "manifest_file": "Cargo.lock",
-      "line": 551,
+      "line": 550,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10460,7 +10246,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/utf-8@0.7.6",
       "manifest_file": "Cargo.lock",
-      "line": 552,
+      "line": 551,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10473,7 +10259,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/utf8_iter@1.0.4",
       "manifest_file": "Cargo.lock",
-      "line": 553,
+      "line": 552,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10486,7 +10272,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/utf8parse@0.2.2",
       "manifest_file": "Cargo.lock",
-      "line": 554,
+      "line": 553,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10499,7 +10285,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/uuid@1.18.1",
       "manifest_file": "Cargo.lock",
-      "line": 555,
+      "line": 554,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10512,7 +10298,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/valuable@0.1.1",
       "manifest_file": "Cargo.lock",
-      "line": 556,
+      "line": 555,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10525,7 +10311,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/vcpkg@0.2.15",
       "manifest_file": "Cargo.lock",
-      "line": 557,
+      "line": 556,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10538,7 +10324,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/version_check@0.9.5",
       "manifest_file": "Cargo.lock",
-      "line": 558,
+      "line": 557,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10551,7 +10337,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/vsimd@0.8.0",
       "manifest_file": "Cargo.lock",
-      "line": 559,
+      "line": 558,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10564,7 +10350,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/walkdir@2.5.0",
       "manifest_file": "Cargo.lock",
-      "line": 560,
+      "line": 559,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10577,7 +10363,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/want@0.3.1",
       "manifest_file": "Cargo.lock",
-      "line": 561,
+      "line": 560,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10590,7 +10376,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasi@0.11.1+wasi-snapshot-preview1",
       "manifest_file": "Cargo.lock",
-      "line": 562,
+      "line": 561,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10603,7 +10389,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasi@0.14.5+wasi-0.2.4",
       "manifest_file": "Cargo.lock",
-      "line": 563,
+      "line": 562,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10616,7 +10402,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasip2@1.0.0+wasi-0.2.4",
       "manifest_file": "Cargo.lock",
-      "line": 564,
+      "line": 563,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10629,7 +10415,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasm-bindgen@0.2.130",
       "manifest_file": "Cargo.lock",
-      "line": 565,
+      "line": 564,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10642,7 +10428,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasm-bindgen-futures@0.4.80",
       "manifest_file": "Cargo.lock",
-      "line": 566,
+      "line": 565,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10655,7 +10441,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasm-bindgen-macro@0.2.130",
       "manifest_file": "Cargo.lock",
-      "line": 567,
+      "line": 566,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10668,7 +10454,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasm-bindgen-macro-support@0.2.130",
       "manifest_file": "Cargo.lock",
-      "line": 568,
+      "line": 567,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10681,7 +10467,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasm-bindgen-shared@0.2.130",
       "manifest_file": "Cargo.lock",
-      "line": 569,
+      "line": 568,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10694,7 +10480,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasm-split@26.11.0",
       "manifest_file": "Cargo.lock",
-      "line": 570,
+      "line": 569,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10707,7 +10493,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasm-streams@0.5.0",
       "manifest_file": "Cargo.lock",
-      "line": 571,
+      "line": 570,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10720,7 +10506,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasmbin@0.8.1",
       "manifest_file": "Cargo.lock",
-      "line": 572,
+      "line": 571,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10733,7 +10519,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasmbin-derive@0.2.3",
       "manifest_file": "Cargo.lock",
-      "line": 573,
+      "line": 572,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10746,7 +10532,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wasmparser@0.262.0",
       "manifest_file": "Cargo.lock",
-      "line": 574,
+      "line": 573,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10759,7 +10545,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/watto@0.2.0",
       "manifest_file": "Cargo.lock",
-      "line": 575,
+      "line": 574,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10772,7 +10558,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/web-sys@0.3.107",
       "manifest_file": "Cargo.lock",
-      "line": 576,
+      "line": 575,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10785,7 +10571,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/web-time@1.1.0",
       "manifest_file": "Cargo.lock",
-      "line": 577,
+      "line": 576,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10798,7 +10584,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/webpki-root-certs@1.0.10",
       "manifest_file": "Cargo.lock",
-      "line": 578,
+      "line": 577,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10811,7 +10597,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/widestring@1.2.0",
       "manifest_file": "Cargo.lock",
-      "line": 579,
+      "line": 578,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10824,7 +10610,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/winapi@0.3.9",
       "manifest_file": "Cargo.lock",
-      "line": 580,
+      "line": 579,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10837,7 +10623,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/winapi-i686-pc-windows-gnu@0.4.0",
       "manifest_file": "Cargo.lock",
-      "line": 581,
+      "line": 580,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10850,7 +10636,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/winapi-util@0.1.11",
       "manifest_file": "Cargo.lock",
-      "line": 582,
+      "line": 581,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10863,7 +10649,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/winapi-x86_64-pc-windows-gnu@0.4.0",
       "manifest_file": "Cargo.lock",
-      "line": 583,
+      "line": 582,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10876,7 +10662,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-link@0.1.3",
       "manifest_file": "Cargo.lock",
-      "line": 584,
+      "line": 583,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10889,7 +10675,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-link@0.2.1",
       "manifest_file": "Cargo.lock",
-      "line": 585,
+      "line": 584,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10902,7 +10688,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-registry@0.5.3",
       "manifest_file": "Cargo.lock",
-      "line": 586,
+      "line": 585,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10915,7 +10701,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-result@0.3.4",
       "manifest_file": "Cargo.lock",
-      "line": 587,
+      "line": 586,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10928,7 +10714,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-strings@0.4.2",
       "manifest_file": "Cargo.lock",
-      "line": 588,
+      "line": 587,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10941,7 +10727,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-sys@0.48.0",
       "manifest_file": "Cargo.lock",
-      "line": 589,
+      "line": 588,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10954,7 +10740,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-sys@0.52.0",
       "manifest_file": "Cargo.lock",
-      "line": 590,
+      "line": 589,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10967,7 +10753,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-sys@0.59.0",
       "manifest_file": "Cargo.lock",
-      "line": 591,
+      "line": 590,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10980,7 +10766,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-sys@0.60.2",
       "manifest_file": "Cargo.lock",
-      "line": 592,
+      "line": 591,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -10993,7 +10779,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-sys@0.61.0",
       "manifest_file": "Cargo.lock",
-      "line": 593,
+      "line": 592,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11006,7 +10792,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-targets@0.48.5",
       "manifest_file": "Cargo.lock",
-      "line": 594,
+      "line": 593,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11019,7 +10805,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-targets@0.52.6",
       "manifest_file": "Cargo.lock",
-      "line": 595,
+      "line": 594,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11032,7 +10818,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows-targets@0.53.3",
       "manifest_file": "Cargo.lock",
-      "line": 596,
+      "line": 595,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11045,7 +10831,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_aarch64_gnullvm@0.48.5",
       "manifest_file": "Cargo.lock",
-      "line": 597,
+      "line": 596,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11058,7 +10844,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_aarch64_gnullvm@0.52.6",
       "manifest_file": "Cargo.lock",
-      "line": 598,
+      "line": 597,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11071,7 +10857,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_aarch64_gnullvm@0.53.0",
       "manifest_file": "Cargo.lock",
-      "line": 599,
+      "line": 598,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11084,7 +10870,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_aarch64_msvc@0.48.5",
       "manifest_file": "Cargo.lock",
-      "line": 600,
+      "line": 599,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11097,7 +10883,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_aarch64_msvc@0.52.6",
       "manifest_file": "Cargo.lock",
-      "line": 601,
+      "line": 600,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11110,7 +10896,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_aarch64_msvc@0.53.0",
       "manifest_file": "Cargo.lock",
-      "line": 602,
+      "line": 601,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11123,7 +10909,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_i686_gnu@0.48.5",
       "manifest_file": "Cargo.lock",
-      "line": 603,
+      "line": 602,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11136,7 +10922,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_i686_gnu@0.52.6",
       "manifest_file": "Cargo.lock",
-      "line": 604,
+      "line": 603,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11149,7 +10935,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_i686_gnu@0.53.0",
       "manifest_file": "Cargo.lock",
-      "line": 605,
+      "line": 604,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11162,7 +10948,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_i686_gnullvm@0.52.6",
       "manifest_file": "Cargo.lock",
-      "line": 606,
+      "line": 605,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11175,7 +10961,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_i686_gnullvm@0.53.0",
       "manifest_file": "Cargo.lock",
-      "line": 607,
+      "line": 606,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11188,7 +10974,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_i686_msvc@0.48.5",
       "manifest_file": "Cargo.lock",
-      "line": 608,
+      "line": 607,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11201,7 +10987,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_i686_msvc@0.52.6",
       "manifest_file": "Cargo.lock",
-      "line": 609,
+      "line": 608,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11214,7 +11000,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_i686_msvc@0.53.0",
       "manifest_file": "Cargo.lock",
-      "line": 610,
+      "line": 609,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11227,7 +11013,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_x86_64_gnu@0.48.5",
       "manifest_file": "Cargo.lock",
-      "line": 611,
+      "line": 610,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11240,7 +11026,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_x86_64_gnu@0.52.6",
       "manifest_file": "Cargo.lock",
-      "line": 612,
+      "line": 611,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11253,7 +11039,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_x86_64_gnu@0.53.0",
       "manifest_file": "Cargo.lock",
-      "line": 613,
+      "line": 612,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11266,7 +11052,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_x86_64_gnullvm@0.48.5",
       "manifest_file": "Cargo.lock",
-      "line": 614,
+      "line": 613,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11279,7 +11065,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_x86_64_gnullvm@0.52.6",
       "manifest_file": "Cargo.lock",
-      "line": 615,
+      "line": 614,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11292,7 +11078,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_x86_64_gnullvm@0.53.0",
       "manifest_file": "Cargo.lock",
-      "line": 616,
+      "line": 615,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11305,7 +11091,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_x86_64_msvc@0.48.5",
       "manifest_file": "Cargo.lock",
-      "line": 617,
+      "line": 616,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11318,7 +11104,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_x86_64_msvc@0.52.6",
       "manifest_file": "Cargo.lock",
-      "line": 618,
+      "line": 617,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11331,7 +11117,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/windows_x86_64_msvc@0.53.0",
       "manifest_file": "Cargo.lock",
-      "line": 619,
+      "line": 618,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11344,7 +11130,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/winnow@0.7.13",
       "manifest_file": "Cargo.lock",
-      "line": 620,
+      "line": 619,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11357,7 +11143,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/winreg@0.50.0",
       "manifest_file": "Cargo.lock",
-      "line": 621,
+      "line": 620,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11370,7 +11156,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wit-bindgen@0.45.1",
       "manifest_file": "Cargo.lock",
-      "line": 622,
+      "line": 621,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11383,7 +11169,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/writeable@0.6.1",
       "manifest_file": "Cargo.lock",
-      "line": 623,
+      "line": 622,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11396,7 +11182,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/wyz@0.5.1",
       "manifest_file": "Cargo.lock",
-      "line": 624,
+      "line": 623,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11409,7 +11195,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/xmlparser@0.13.6",
       "manifest_file": "Cargo.lock",
-      "line": 625,
+      "line": 624,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11422,7 +11208,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/yaxpeax-arch@0.3.2",
       "manifest_file": "Cargo.lock",
-      "line": 626,
+      "line": 625,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11435,7 +11221,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/yaxpeax-x86@2.0.0",
       "manifest_file": "Cargo.lock",
-      "line": 627,
+      "line": 626,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11448,7 +11234,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/yoke@0.8.0",
       "manifest_file": "Cargo.lock",
-      "line": 628,
+      "line": 627,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11461,7 +11247,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/yoke-derive@0.8.0",
       "manifest_file": "Cargo.lock",
-      "line": 629,
+      "line": 628,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11474,7 +11260,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zerocopy@0.8.27",
       "manifest_file": "Cargo.lock",
-      "line": 630,
+      "line": 629,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11487,7 +11273,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zerocopy-derive@0.8.27",
       "manifest_file": "Cargo.lock",
-      "line": 631,
+      "line": 630,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11500,7 +11286,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zerofrom@0.1.6",
       "manifest_file": "Cargo.lock",
-      "line": 632,
+      "line": 631,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11513,7 +11299,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zerofrom-derive@0.1.6",
       "manifest_file": "Cargo.lock",
-      "line": 633,
+      "line": 632,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11526,7 +11312,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zeroize@1.9.2",
       "manifest_file": "Cargo.lock",
-      "line": 634,
+      "line": 633,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11539,7 +11325,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zeroize_derive@1.5.0",
       "manifest_file": "Cargo.lock",
-      "line": 635,
+      "line": 634,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11552,7 +11338,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zerotrie@0.2.2",
       "manifest_file": "Cargo.lock",
-      "line": 636,
+      "line": 635,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11565,7 +11351,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zerovec@0.11.4",
       "manifest_file": "Cargo.lock",
-      "line": 637,
+      "line": 636,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11578,7 +11364,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zerovec-derive@0.11.1",
       "manifest_file": "Cargo.lock",
-      "line": 638,
+      "line": 637,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11591,7 +11377,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zip@9.8.2",
       "manifest_file": "Cargo.lock",
-      "line": 639,
+      "line": 638,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11604,7 +11390,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zlib-rs@0.6.3",
       "manifest_file": "Cargo.lock",
-      "line": 640,
+      "line": 639,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11617,7 +11403,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zopfli@0.8.3",
       "manifest_file": "Cargo.lock",
-      "line": 641,
+      "line": 640,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11630,7 +11416,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zstd@0.14.3",
       "manifest_file": "Cargo.lock",
-      "line": 642,
+      "line": 641,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11643,7 +11429,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zstd-safe@8.2.0",
       "manifest_file": "Cargo.lock",
-      "line": 643,
+      "line": 642,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11656,7 +11442,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/zstd-sys@2.1.2+zstd.1.5.7",
       "manifest_file": "Cargo.lock",
-      "line": 644,
+      "line": 643,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -11728,7 +11514,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "symbolic",
@@ -11742,48 +11532,6 @@
       "is_outdated": false,
       "latest_version": null,
       "vulnerability_ids": []
-    },
-    {
-      "name": "minidumper-child",
-      "version": "",
-      "ecosystem": "cargo",
-      "purl": "pkg:cargo/minidumper-child",
-      "manifest_file": "crates/symbolicator-crash/Cargo.toml",
-      "line": 13,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "sentry",
-      "version": "",
-      "ecosystem": "cargo",
-      "purl": "pkg:cargo/sentry",
-      "manifest_file": "crates/symbolicator-crash/Cargo.toml",
-      "line": 14,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
-    },
-    {
-      "name": "tracing",
-      "version": "",
-      "ecosystem": "cargo",
-      "purl": "pkg:cargo/tracing",
-      "manifest_file": "crates/symbolicator-crash/Cargo.toml",
-      "line": 15,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-8f24-6m29-wm2r",
-        "RUSTSEC-2023-0078"
-      ]
     },
     {
       "name": "data-url",
@@ -11921,7 +11669,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "sha2",
@@ -12261,7 +12013,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "symbolic",
@@ -12518,7 +12274,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "symbolic",
@@ -13059,7 +12819,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "serde_yaml",
@@ -13499,7 +13263,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "anyhow",
@@ -13607,7 +13375,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "serde_yaml",
@@ -13728,6 +13500,22 @@
         "RUSTSEC-2025-0023",
         "RUSTSEC-2026-0384",
         "RUSTSEC-2026-0386"
+      ]
+    },
+    {
+      "name": "tracing-subscriber",
+      "version": "",
+      "ecosystem": "cargo",
+      "purl": "pkg:cargo/tracing-subscriber",
+      "manifest_file": "crates/symbolicator-stress/Cargo.toml",
+      "line": 29,
+      "is_direct": true,
+      "license": null,
+      "is_outdated": false,
+      "latest_version": null,
+      "vulnerability_ids": [
+        "GHSA-xwfj-jgwm-7wp5",
+        "RUSTSEC-2025-0055"
       ]
     },
     {
@@ -13852,7 +13640,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "symbolicator-sources",
@@ -13939,19 +13731,6 @@
         "GHSA-xwfj-jgwm-7wp5",
         "RUSTSEC-2025-0055"
       ]
-    },
-    {
-      "name": "symbolicator-crash",
-      "version": "",
-      "ecosystem": "cargo",
-      "purl": "pkg:cargo/symbolicator-crash",
-      "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 11,
-      "is_direct": true,
-      "license": null,
-      "is_outdated": false,
-      "latest_version": null,
-      "vulnerability_ids": []
     },
     {
       "name": "anyhow",
@@ -14126,7 +13905,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "symbolic",
@@ -14147,7 +13930,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-js",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 28,
+      "line": 27,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14160,7 +13943,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-native",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 29,
+      "line": 28,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14173,7 +13956,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-proguard",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 30,
+      "line": 29,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14186,7 +13969,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-service",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 31,
+      "line": 30,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14199,7 +13982,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-sources",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 32,
+      "line": 31,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14212,7 +13995,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/thiserror",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 33,
+      "line": 32,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14225,7 +14008,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34,
+      "line": 33,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14252,7 +14035,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-metrics",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 35,
+      "line": 34,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14265,7 +14048,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tokio-util",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 36,
+      "line": 35,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14278,7 +14061,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tower",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 37,
+      "line": 36,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14291,7 +14074,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tower-layer",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 38,
+      "line": 37,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14304,7 +14087,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tower-service",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 39,
+      "line": 38,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14317,7 +14100,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tracing",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 40,
+      "line": 39,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14333,7 +14116,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/tracing-subscriber",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 41,
+      "line": 40,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14349,7 +14132,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/uuid",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 42,
+      "line": 41,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14362,7 +14145,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/reqwest",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 43,
+      "line": 42,
       "is_direct": true,
       "license": null,
       "is_outdated": false,
@@ -14375,7 +14158,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/insta",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 46,
+      "line": 45,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14388,7 +14171,7 @@
       "ecosystem": "cargo",
       "purl": "pkg:cargo/symbolicator-test",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 48,
+      "line": 47,
       "is_direct": false,
       "license": null,
       "is_outdated": false,
@@ -14530,7 +14313,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "symbolic",
@@ -14876,7 +14663,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650",
+        "RUSTSEC-2026-0659"
+      ]
     },
     {
       "name": "symbolic",
@@ -15722,7 +15513,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "Cargo.lock",
-      "line": 387
+      "line": 386
     },
     {
       "id": "RUSTSEC-2025-0134",
@@ -15735,7 +15526,46 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "Cargo.lock",
-      "line": 390
+      "line": 389
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.143",
+      "installed_version": "1.0.143",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 424
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.143",
+      "installed_version": "1.0.143",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 424
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json@1.0.143",
+      "installed_version": "1.0.143",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "Cargo.lock",
+      "line": 424
     },
     {
       "id": "RUSTSEC-2026-0386",
@@ -15748,7 +15578,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "Cargo.lock",
-      "line": 513
+      "line": 512
     },
     {
       "id": "RUSTSEC-2024-0449",
@@ -15761,7 +15591,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "Cargo.lock",
-      "line": 546
+      "line": 545
     },
     {
       "id": "RUSTSEC-2026-0592",
@@ -15774,7 +15604,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "Cargo.lock",
-      "line": 550
+      "line": 549
     },
     {
       "id": "RUSTSEC-2026-0190",
@@ -15790,30 +15620,43 @@
       "line": 10
     },
     {
-      "id": "GHSA-8f24-6m29-wm2r",
-      "package": "tracing",
-      "purl": "pkg:cargo/tracing",
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
       "installed_version": "",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "crates/symbolicator-crash/Cargo.toml",
-      "line": 15
+      "manifest_file": "crates/process-event/Cargo.toml",
+      "line": 19
     },
     {
-      "id": "RUSTSEC-2023-0078",
-      "package": "tracing",
-      "purl": "pkg:cargo/tracing",
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
       "installed_version": "",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "crates/symbolicator-crash/Cargo.toml",
-      "line": 15
+      "manifest_file": "crates/process-event/Cargo.toml",
+      "line": 19
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/process-event/Cargo.toml",
+      "line": 19
     },
     {
       "id": "RUSTSEC-2026-0542",
@@ -15879,6 +15722,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator-js/Cargo.toml",
       "line": 15
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-js/Cargo.toml",
+      "line": 26
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-js/Cargo.toml",
+      "line": 26
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-js/Cargo.toml",
+      "line": 26
     },
     {
       "id": "GHSA-fc7x-2cmc-8j2g",
@@ -16167,6 +16049,45 @@
       "line": 19
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-native/Cargo.toml",
+      "line": 23
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-native/Cargo.toml",
+      "line": 23
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-native/Cargo.toml",
+      "line": 23
+    },
+    {
       "id": "GHSA-2grh-hm3w-w7hv",
       "package": "tokio",
       "purl": "pkg:cargo/tokio",
@@ -16383,7 +16304,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
+      "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/symbolicator-native/Cargo.toml",
       "line": 48
     },
@@ -16396,7 +16317,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
+      "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/symbolicator-native/Cargo.toml",
       "line": 48
     },
@@ -16409,9 +16330,48 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
+      "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/symbolicator-native/Cargo.toml",
       "line": 48
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-proguard/Cargo.toml",
+      "line": 13
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-proguard/Cargo.toml",
+      "line": 13
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-proguard/Cargo.toml",
+      "line": 13
     },
     {
       "id": "GHSA-8f24-6m29-wm2r",
@@ -16737,6 +16697,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator-service/Cargo.toml",
       "line": 33
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-service/Cargo.toml",
+      "line": 51
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-service/Cargo.toml",
+      "line": 51
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-service/Cargo.toml",
+      "line": 51
     },
     {
       "id": "GHSA-39vw-qp34-rmwf",
@@ -17241,7 +17240,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
+      "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/symbolicator-service/Cargo.toml",
       "line": 70
     },
@@ -17254,7 +17253,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
+      "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/symbolicator-service/Cargo.toml",
       "line": 70
     },
@@ -17267,7 +17266,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
+      "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/symbolicator-service/Cargo.toml",
       "line": 70
     },
@@ -17389,6 +17388,45 @@
       "line": 20
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-sources/Cargo.toml",
+      "line": 21
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-sources/Cargo.toml",
+      "line": 21
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-sources/Cargo.toml",
+      "line": 21
+    },
+    {
       "id": "RUSTSEC-2026-0190",
       "package": "anyhow",
       "purl": "pkg:cargo/anyhow",
@@ -17413,6 +17451,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator-stress/Cargo.toml",
       "line": 12
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-stress/Cargo.toml",
+      "line": 15
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-stress/Cargo.toml",
+      "line": 15
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-stress/Cargo.toml",
+      "line": 15
     },
     {
       "id": "GHSA-39vw-qp34-rmwf",
@@ -17608,6 +17685,32 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator-stress/Cargo.toml",
       "line": 23
+    },
+    {
+      "id": "GHSA-xwfj-jgwm-7wp5",
+      "package": "tracing-subscriber",
+      "purl": "pkg:cargo/tracing-subscriber",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-stress/Cargo.toml",
+      "line": 29
+    },
+    {
+      "id": "RUSTSEC-2025-0055",
+      "package": "tracing-subscriber",
+      "purl": "pkg:cargo/tracing-subscriber",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-stress/Cargo.toml",
+      "line": 29
     },
     {
       "id": "RUSTSEC-2026-0542",
@@ -17829,6 +17932,45 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator-test/Cargo.toml",
       "line": 14
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-test/Cargo.toml",
+      "line": 16
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-test/Cargo.toml",
+      "line": 16
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator-test/Cargo.toml",
+      "line": 16
     },
     {
       "id": "GHSA-2grh-hm3w-w7hv",
@@ -18273,6 +18415,45 @@
       "line": 22
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator/Cargo.toml",
+      "line": 25
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator/Cargo.toml",
+      "line": 25
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicator/Cargo.toml",
+      "line": 25
+    },
+    {
       "id": "GHSA-2grh-hm3w-w7hv",
       "package": "tokio",
       "purl": "pkg:cargo/tokio",
@@ -18283,7 +18464,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "GHSA-4q83-7cq4-p6wg",
@@ -18296,7 +18477,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "GHSA-5wjr-9356-4wc8",
@@ -18309,7 +18490,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "GHSA-7rrj-xr53-82p7",
@@ -18322,7 +18503,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "GHSA-fg7r-2g4j-5cgr",
@@ -18335,7 +18516,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "GHSA-rr8g-9fpq-6wmg",
@@ -18348,7 +18529,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "RUSTSEC-2021-0072",
@@ -18361,7 +18542,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "RUSTSEC-2021-0124",
@@ -18374,7 +18555,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "RUSTSEC-2023-0001",
@@ -18387,7 +18568,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "RUSTSEC-2023-0005",
@@ -18400,7 +18581,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "RUSTSEC-2025-0023",
@@ -18413,7 +18594,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "RUSTSEC-2026-0384",
@@ -18426,7 +18607,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "RUSTSEC-2026-0386",
@@ -18439,7 +18620,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 34
+      "line": 33
     },
     {
       "id": "GHSA-8f24-6m29-wm2r",
@@ -18452,7 +18633,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 40
+      "line": 39
     },
     {
       "id": "RUSTSEC-2023-0078",
@@ -18465,7 +18646,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 40
+      "line": 39
     },
     {
       "id": "GHSA-xwfj-jgwm-7wp5",
@@ -18478,7 +18659,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 41
+      "line": 40
     },
     {
       "id": "RUSTSEC-2025-0055",
@@ -18491,7 +18672,7 @@
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "crates/symbolicator/Cargo.toml",
-      "line": 41
+      "line": 40
     },
     {
       "id": "RUSTSEC-2026-0190",
@@ -18715,6 +18896,45 @@
       "line": 15
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicli/Cargo.toml",
+      "line": 17
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicli/Cargo.toml",
+      "line": 17
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symbolicli/Cargo.toml",
+      "line": 17
+    },
+    {
       "id": "GHSA-2grh-hm3w-w7hv",
       "package": "tokio",
       "purl": "pkg:cargo/tokio",
@@ -19222,6 +19442,45 @@
       "line": 14
     },
     {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symsorter/Cargo.toml",
+      "line": 16
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symsorter/Cargo.toml",
+      "line": 16
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "purl": "pkg:cargo/serde_json",
+      "installed_version": "",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crates/symsorter/Cargo.toml",
+      "line": 16
+    },
+    {
       "id": "GHSA-8hxf-qr8p-62x4",
       "package": "zip",
       "purl": "pkg:cargo/zip",
@@ -19425,7 +19684,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
+      "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/symsorter/Cargo.toml",
       "line": 20
     },
@@ -19438,7 +19697,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
+      "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/symsorter/Cargo.toml",
       "line": 20
     },
@@ -19451,7 +19710,7 @@
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
+      "reachability": "REACHABLE_FROM_CI",
       "manifest_file": "crates/symsorter/Cargo.toml",
       "line": 20
     },
@@ -19533,14 +19792,14 @@
   "fitness_violations": [],
   "code_to_cloud_edges": [
     {
-      "source": "crates/symbolicator",
+      "source": "154008d3-28ba-4355-9a2c-2a494afd0bfb",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "ef42d1f5-b30b-4cb4-82b4-25096bf01c37",
+      "source": "crates/symbolicator",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
@@ -19575,7 +19834,6 @@
       "ecosystem": "rust",
       "manager": "cargo",
       "internal_dependencies": [
-        "symbolicator-crash",
         "symbolicator-js",
         "symbolicator-native",
         "symbolicator-proguard",
@@ -19583,13 +19841,6 @@
         "symbolicator-sources",
         "symbolicator-test"
       ]
-    },
-    {
-      "name": "symbolicator-crash",
-      "path": "crates/symbolicator-crash",
-      "ecosystem": "rust",
-      "manager": "cargo",
-      "internal_dependencies": []
     },
     {
       "name": "symbolicator-js",

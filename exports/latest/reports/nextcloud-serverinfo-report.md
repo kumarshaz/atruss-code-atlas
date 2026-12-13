@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/serverinfo
 # Repository Architecture Analysis: nextcloud/serverinfo
 
 ## Metadata
-- **SHA**: `f2f57d63c192eb5c1bf7afca39fd0fa3e3f21c16`
+- **SHA**: `f4bece34a1c81a2253990025cd21bf7e37ec8df8`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 167
+- **component_count**: 174
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 167
+- **files_analyzed**: 174
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 24736
+- **loc**: 25643
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 16650
-- **test_file_count**: 126
+- **sloc**: 17350
+- **test_file_count**: 131
 
 # Architecture: nextcloud/serverinfo
 
 ## Context
 - **Repository**: `nextcloud/serverinfo`
-- **SHA**: `f2f57d63c192eb5c1bf7afca39fd0fa3e3f21c16`
+- **SHA**: `f4bece34a1c81a2253990025cd21bf7e37ec8df8`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,24 +49,24 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/serverinfo (167 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (115)"]
+    repo_root(["nextcloud/serverinfo (174 components)"]):::atlasRoot
+    subgraph sg_dir_0_lib["lib (117)"]
       direction TB
-      dir_0_lib["lib (115)"]:::atlasCategory
+      dir_0_lib["lib (117)"]:::atlasCategory
       sub_0_0_OsStatus["OsStatus (52)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0_OsStatus
-      sub_0_1__module_root_["(module root) (14)"]:::atlasWorkflow
+      sub_0_1__module_root_["(module root) (15)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1__module_root_
       sub_0_2_Database["Database (14)"]:::atlasWorkflow
       dir_0_lib --> sub_0_2_Database
-      sub_0_more["+11 more submodules (35)"]:::atlasMore
+      sub_0_more["+12 more submodules (36)"]:::atlasMore
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (49)"]
+    subgraph sg_dir_1_tests["tests (54)"]
       direction TB
-      dir_1_tests["tests (49)"]:::atlasCategory
-      sub_1_0_lib["lib (48)"]:::atlasWorkflow
+      dir_1_tests["tests (54)"]:::atlasCategory
+      sub_1_0_lib["lib (53)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_lib
       sub_1_1__module_root_["(module root) (1)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1__module_root_
@@ -82,10 +82,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 167 across 5 module group(s):
+Showing top 60 representative components out of 174 across 5 module group(s):
 
-- **Module `lib`** (115 components — module: 115)
-- **Module `tests`** (49 components — module: 49)
+- **Module `lib`** (117 components — module: 117)
+- **Module `tests`** (54 components — module: 54)
 - **Module `(root)`** (1 components — module: 1)
 - **Module `appinfo`** (1 components — module: 1)
 - **Module `templates`** (1 components — module: 1)
@@ -103,8 +103,11 @@ Showing top 60 representative components out of 167 across 5 module group(s):
 - **ApplyDescriptor** (`lib/Database/ApplyDescriptor.php`): module
 - **Apt** (`lib/OsStatus/Packages/Apt.php`): module
 - **AptTest** (`tests/lib/OsStatus/AptTest.php`): module
+- **AuditLogger** (`lib/AuditLog/AuditLogger.php`): module
+- **AuditLoggerTest** (`tests/lib/AuditLog/AuditLoggerTest.php`): module
 - **AutomaticUpdates** (`lib/OsStatus/Packages/AutomaticUpdates.php`): module
 - **BackgroundJobs** (`lib/Collector/BackgroundJobs.php`): module
+- **BackgroundJobsDatabaseTest** (`tests/lib/Collector/BackgroundJobsDatabaseTest.php`): module
 - **BackgroundJobsTest** (`tests/lib/Collector/BackgroundJobsTest.php`): module
 - **CPU** (`lib/Resources/CPU.php`): module
 - **CheckSummary** (`lib/Database/CheckSummary.php`): module
@@ -123,6 +126,7 @@ Showing top 60 representative components out of 167 across 5 module group(s):
 - **DatabaseChecksTest** (`tests/lib/SetupChecks/DatabaseChecksTest.php`): module
 - **DatabaseController** (`lib/Controller/DatabaseController.php`): module
 - **DatabaseControllerLiveTest** (`tests/lib/Database/DatabaseControllerLiveTest.php`): module
+- **DatabaseControllerSettingsTest** (`tests/lib/Database/DatabaseControllerSettingsTest.php`): module
 - **DatabaseProbe** (`lib/Database/DatabaseProbe.php`): module
 - **DatabaseStatistics** (`lib/DatabaseStatistics.php`): module
 - **Disk** (`lib/Resources/Disk.php`): module
@@ -146,48 +150,36 @@ Showing top 60 representative components out of 167 across 5 module group(s):
 - **HelperReportReader** (`lib/OsStatus/Helper/HelperReportReader.php`): module
 - **HelperReportReaderTest** (`tests/lib/OsStatus/HelperReportReaderTest.php`): module
 - **HelperScriptTest** (`tests/lib/OsStatus/HelperScriptTest.php`): module
-- **HelperState** (`lib/OsStatus/Helper/HelperState.php`): module
-- **IHost** (`lib/OsStatus/Host/IHost.php`): module
-- **IOperatingSystem** (`lib/OperatingSystems/IOperatingSystem.php`): module
-- **IPackageManager** (`lib/OsStatus/Packages/IPackageManager.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.36/100)
-- **Technical Debt Score**: 39.64
-- **Estimated Remediation Effort**: 65.91h
+- **Overall Grade**: `D` (60.42/100)
+- **Technical Debt Score**: 39.58
+- **Estimated Remediation Effort**: 59.89h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.07 | 0.15 | dependencies=804, outdated=0, vulnerable=15, has_lockfile=True |
+| Dependency Health | `A` | 99.44 | 0.15 | dependencies=800, outdated=0, vulnerable=9, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=43, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=0, pipeline_security_findings=8 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=46, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=9, secrets=0, pipeline_security_findings=8 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 804 | **Vulnerabilities**: 17 | **Secrets**: 0
+- **Dependencies Parsed**: 800 | **Vulnerabilities**: 9 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.12.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-3ppc-4f35-3m26`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `3.0.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-f23m-r3pf-42rh`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-qxr8-q827-836c`** `glob` `13.0.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-r5fr-rjxr-66jc`** `lodash` `4.17.23` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@nextcloud/axios` `2.6.0` (npm, `package-lock.json`)
@@ -206,21 +198,21 @@ Showing top 60 representative components out of 167 across 5 module group(s):
 - `@nextcloud/vite-config` `2.5.4` (npm, `package-lock.json`)
 - `@nextcloud/vue` `9.13.1` (npm, `package.json`)
 - `@nextcloud/vue` `9.14.1` (npm, `package-lock.json`)
-- `@vitejs/plugin-vue` `6.0.10` (npm, `package-lock.json`)
-- `@vitejs/plugin-vue` `6.0.10` (npm, `package.json`)
+- `@vitejs/plugin-vue` `6.1.0` (npm, `package-lock.json`)
+- `@vitejs/plugin-vue` `6.1.0` (npm, `package.json`)
 - `@vue/test-utils` `2.5.1` (npm, `package.json`)
 - `@vue/test-utils` `2.6.0` (npm, `package-lock.json`)
-- `chart.js` `4.6.1` (npm, `package-lock.json`)
-- `chart.js` `4.6.1` (npm, `package.json`)
+- `chart.js` `4.6.3` (npm, `package-lock.json`)
+- `chart.js` `4.6.3` (npm, `package.json`)
 - `happy-dom` `21.0.4` (npm, `package-lock.json`)
 - `happy-dom` `21.0.4` (npm, `package.json`)
-- `vitest` `5.1.0` (npm, `package-lock.json`)
-- `vitest` `5.1.0` (npm, `package.json`)
-- `vue` `3.5.44` (npm, `package-lock.json`)
-- `vue` `3.5.44` (npm, `package.json`)
-- `vue-chartjs` `5.3.4` (npm, `package-lock.json`)
-- `vue-chartjs` `5.3.4` (npm, `package.json`)
-- ... (+774 more dependencies)
+- `vitest` `5.1.2` (npm, `package-lock.json`)
+- `vitest` `5.1.2` (npm, `package.json`)
+- `vue` `3.5.46` (npm, `package-lock.json`)
+- `vue` `3.5.46` (npm, `package.json`)
+- `vue-chartjs` `5.3.7` (npm, `package-lock.json`)
+- `vue-chartjs` `5.3.7` (npm, `package.json`)
+- ... (+770 more dependencies)
 
 
 ## CI/CD Pipeline Topology
@@ -322,9 +314,9 @@ graph TD;
     end
     pipeline_root --> wf_21_Update_nextcloud_ocp
   end
-  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 2 jobs)"]
+  subgraph sg_grp_3_Automation___Other["Automation & Other (1 workflows · 4 jobs)"]
     direction TB
-    subgraph sg_wf_3_Compile_Command["Compile Command (2 jobs)"]
+    subgraph sg_wf_3_Compile_Command["Compile Command (4 jobs)"]
       direction TB
       wf_3_Compile_Command(["Trigger: Compile Command"]):::atlasWorkflow
       job_3_init["init"]:::atlasJob

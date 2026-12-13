@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for woodpecker-ci/woodpecker
 # Repository Architecture Analysis: woodpecker-ci/woodpecker
 
 ## Metadata
-- **SHA**: `7326d070fe79255351418fef2914199c7892c68b`
+- **SHA**: `5fdb6372a6c976e1c31e25a34a0d0b7a803bcb40`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for woodpecker-ci/woodpecker
 - **component_count**: 266
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 2.96
+- **duplication_pct**: 3.05
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 928
+- **files_analyzed**: 935
 - **fitness_passed**: False
 - **fitness_violation_count**: 1
 - **framework**: Go Gin / Echo / Fiber
 - **import_edges**: 100 entry(ies)
-- **loc**: 164667
+- **loc**: 165769
 - **max_cognitive_complexity**: 22
 - **max_cyclomatic_complexity**: 28
-- **sloc**: 124128
-- **test_file_count**: 292
+- **sloc**: 124976
+- **test_file_count**: 298
 
 # Architecture: woodpecker-ci/woodpecker
 
 ## Context
 - **Repository**: `woodpecker-ci/woodpecker`
-- **SHA**: `7326d070fe79255351418fef2914199c7892c68b`
+- **SHA**: `5fdb6372a6c976e1c31e25a34a0d0b7a803bcb40`
 - **Ecosystem**: Go
 - **Framework**: Go Gin / Echo / Fiber
 
@@ -184,14 +184,14 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (55.54/100)
-- **Technical Debt Score**: 44.46
-- **Estimated Remediation Effort**: 77.71h
+- **Overall Grade**: `F` (55.51/100)
+- **Technical Debt Score**: 44.49
+- **Estimated Remediation Effort**: 77.73h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `D` | 64.06 | 0.20 | avg_cc=2.01, max_cc=28, duplication=2.96%, dead_code=6 |
-| Dependency Health | `B` | 83.84 | 0.15 | dependencies=301, outdated=0, vulnerable=7, has_lockfile=False |
+| Code Quality | `D` | 63.92 | 0.20 | avg_cc=2.01, max_cc=28, duplication=3.05%, dead_code=6 |
+| Dependency Health | `B` | 83.84 | 0.15 | dependencies=302, outdated=0, vulnerable=7, has_lockfile=False |
 | Maintainability | `A` | 91.00 | 0.15 | avg_cognitive=1.33, max_cognitive=22, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `F` | 40.00 | 0.15 | workflows=0 |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=59, secrets=2, pipeline_security_findings=0 |
@@ -203,7 +203,7 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 301 | **Vulnerabilities**: 59 | **Secrets**: 2
+- **Dependencies Parsed**: 302 | **Vulnerabilities**: 59 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-35jp-ww65-95wh`** `axios` `1.13.4` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -264,13 +264,13 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 - `github.com/cenkalti/backoff/v7` `7.0.3` (golang, `go.mod`)
 - `github.com/containerd/errdefs` `1.0.0` (golang, `go.mod`)
 - `github.com/distribution/reference` `0.6.0` (golang, `go.mod`)
-- `github.com/docker/cli` `29.10.1+incompatible` (golang, `go.mod`)
+- `github.com/docker/cli` `29.10.2+incompatible` (golang, `go.mod`)
 - `github.com/docker/go-connections` `0.8.2` (golang, `go.mod`)
 - `github.com/docker/go-units` `0.5.0` (golang, `go.mod`)
 - `github.com/drone/envsubst` `1.0.3` (golang, `go.mod`)
-- `github.com/expr-lang/expr` `1.18.1` (golang, `go.mod`)
+- `github.com/expr-lang/expr` `1.18.2` (golang, `go.mod`)
 - `github.com/gdgvda/cron` `0.8.0` (golang, `go.mod`)
-- `github.com/getkin/kin-openapi` `0.153.0` (golang, `go.mod`)
+- `github.com/getkin/kin-openapi` `0.154.0` (golang, `go.mod`)
 - `github.com/gin-gonic/gin` `1.12.0` (golang, `go.mod`)
 - `github.com/gitsight/go-vcsurl` `1.0.1` (golang, `go.mod`)
 - `github.com/go-sql-driver/mysql` `1.11.0` (golang, `go.mod`)
@@ -282,7 +282,7 @@ Showing top 60 representative components out of 266 across 7 module group(s):
 - `github.com/jellydator/ttlcache/v3` `3.4.1` (golang, `go.mod`)
 - `github.com/joho/godotenv` `1.5.1` (golang, `go.mod`)
 - `github.com/kinbiko/jsonassert` `1.2.0` (golang, `go.mod`)
-- ... (+271 more dependencies)
+- ... (+272 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -294,7 +294,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_ae0538a5_1561_428c_abf0_c42a9f779bb1["ae0538a5-1561-428c-abf0-c42a9f779bb1"]:::atlasCategory
+        mod_837cf706_675f_4fd8_afb3_ad664cbe644b["837cf706-675f-4fd8-afb3-ad664cbe644b"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
@@ -307,7 +307,7 @@ flowchart LR
         art_docker_Dockerfile_server_alpine_multiarch_rootless["docker/Dockerfile.server.alpine.multiarch.rootless"]:::atlasWorkflow
         art_docker_Dockerfile_server_multiarch_rootless["docker/Dockerfile.server.multiarch.rootless"]:::atlasWorkflow
     end
-    mod_ae0538a5_1561_428c_abf0_c42a9f779bb1 -->|PACKAGED_BY| art_docker_compose_example_yaml
+    mod_837cf706_675f_4fd8_afb3_ad664cbe644b -->|PACKAGED_BY| art_docker_compose_example_yaml
     mod_docker -->|PACKAGED_BY| art_docker_compose_example_yaml
     mod_docker -->|PACKAGED_BY| art_docker_Dockerfile_agent_alpine_multiarch
     mod_docker -->|PACKAGED_BY| art_docker_Dockerfile_agent_multiarch
@@ -318,7 +318,7 @@ flowchart LR
     mod_docker -->|PACKAGED_BY| art_docker_Dockerfile_server_multiarch_rootless
 ```
 
-- `ae0538a5-1561-428c-abf0-c42a9f779bb1` (code_module) --[PACKAGED_BY]--> `docker-compose.example.yaml` (container)
+- `837cf706-675f-4fd8-afb3-ad664cbe644b` (code_module) --[PACKAGED_BY]--> `docker-compose.example.yaml` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker-compose.example.yaml` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile.agent.alpine.multiarch` (container)
 - `docker` (code_module) --[PACKAGED_BY]--> `docker/Dockerfile.agent.multiarch` (container)

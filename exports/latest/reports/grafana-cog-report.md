@@ -168,22 +168,28 @@ Showing top 60 representative components out of 250 across 5 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `C` (73.15/100)
-- **Technical Debt Score**: 26.85
-- **Estimated Remediation Effort**: 20.71h
+- **Overall Grade**: `D` (67.34/100)
+- **Technical Debt Score**: 32.66
+- **Estimated Remediation Effort**: 26.16h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 85.00 | 0.15 | dependencies=71, outdated=0, vulnerable=0, has_lockfile=False |
+| Dependency Health | `B` | 83.59 | 0.15 | dependencies=71, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 46.00 | 0.15 | workflows=4, operational_antipatterns=11, parallel_branches=True |
-| Security | `F` | 40.00 | 0.20 | vulnerabilities=0, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 12.00 | 0.20 | vulnerabilities=4, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 71 | **Vulnerabilities**: 0 | **Secrets**: 0
+- **Dependencies Parsed**: 71 | **Vulnerabilities**: 4 | **Secrets**: 0
+
+### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7051`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.62.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GO-2026-7052`** `golang.org/x/net` `0.63.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `mypy` `2.4.1` (PyPI, `requirements.txt`)

@@ -1,6 +1,6 @@
 {
   "repository": "supabase/postgres",
-  "sha": "698d3386dbb7f7c47944511c0f560857aafbee61",
+  "sha": "f401c5198dbb5cf12188fe274af78d5ea40394ac",
   "ecosystem": "Go",
   "metrics": {
     "files_analyzed": 54,
@@ -17,7 +17,7 @@
     "dead_code_symbols": [],
     "file_complexities": [],
     "import_edges": [],
-    "test_file_count": 365,
+    "test_file_count": 367,
     "framework": "Go Service",
     "fitness_passed": true,
     "fitness_violation_count": 0
@@ -50,6 +50,14 @@
               "name": "Set PostgreSQL versions",
               "id": "set-versions",
               "run": "VERSIONS=$(nix run --inputs-from . nixpkgs#yq-go -- -o=json -I=0 '.postgres_major' ansible/vars.yml)\necho \"postgres_versions=$VERSIONS\" >> \"$GITHUB_OUTPUT\"\n"
+            },
+            {
+              "name": "Check release tags",
+              "if": "github.ref == 'refs/heads/develop'",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}"
+              },
+              "run": "set -euo pipefail\nrc=0\nwhile read -r version; do\n  existing=$(gh api \"repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$version\" \\\n    --jq \".[] | select(.ref == \\\"refs/tags/$version\\\") | .object.sha\")\n  if [[ -n \"$existing\" && \"$existing\" != \"$GITHUB_SHA\" ]]; then\n    echo \"::error::tag $version already points at $existing, not $GITHUB_SHA\"\n    rc=1\n  fi\ndone < <(awk '/^  postgres/ {gsub(/\"/, \"\", $2); print $2}' ansible/postgres_release.yml)\nexit \"$rc\"\n"
             }
           ]
         },
@@ -59,19 +67,13 @@
             "fail-fast": false,
             "matrix": {
               "postgres_version": "${{ fromJson(needs.prepare.outputs.postgres_versions) }}",
-              "target": [
-                {
-                  "arch": "amd64",
-                  "runner": "blacksmith-2vcpu-ubuntu-2404"
-                },
-                {
-                  "arch": "arm64",
-                  "runner": "blacksmith-2vcpu-ubuntu-2404-arm"
-                }
+              "arch": [
+                "amd64",
+                "arm64"
               ]
             }
           },
-          "runs-on": "${{ matrix.target.runner }}",
+          "runs-on": "blacksmith-2vcpu-ubuntu-2404${{ matrix.arch == 'arm64' && '-arm' || '' }}",
           "timeout-minutes": 150,
           "steps": [
             {
@@ -84,7 +86,7 @@
             },
             {
               "name": "Configure AWS credentials",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.DEV_AWS_ROLE }}",
                 "output-credentials": true,
@@ -111,7 +113,7 @@
             {
               "name": "Presign supa-tripwire archive",
               "env": {
-                "ARCH": "${{ matrix.target.arch }}"
+                "ARCH": "${{ matrix.arch }}"
               },
               "run": "url=$(ci/presign-supa-tripwire.sh \"$ARCH\")\necho \"::add-mask::$url\"\necho \"SUPA_TRIPWIRE_URL=$url\" >>\"$GITHUB_ENV\"\n"
             },
@@ -122,7 +124,7 @@
                 "AWS_MAX_ATTEMPTS": 10,
                 "AWS_RETRY_MODE": "adaptive",
                 "AMI_RELEASE": "true",
-                "arch": "${{ matrix.target.arch }}",
+                "arch": "${{ matrix.arch }}",
                 "git_sha": "${{ github.sha }}",
                 "packages_git_sha": "${{ steps.resolve-git-sha.outputs.sha }}",
                 "postgres_major_version": "${{ matrix.postgres_version }}"
@@ -131,7 +133,7 @@
             },
             {
               "name": "Setup post build env vars",
-              "run": "POSTGRES_SUPABASE_VERSION=${{ steps.build-ami.outputs.postgres_release_version }}\necho \"::notice title=AMI Published::Postgres AMI version: $POSTGRES_SUPABASE_VERSION\"\n{\n  echo \"PACKER_EXECUTION_ID=${{ steps.build-ami.outputs.execution_id }}\"\n  echo \"POSTGRES_MAJOR_VERSION=${{ matrix.postgres_version }}\"\n  echo \"POSTGRES_SUPABASE_VERSION=$POSTGRES_SUPABASE_VERSION\"\n} >>\"$GITHUB_ENV\"\n\nif [ \"${{ matrix.target.arch }}\" = \"amd64\" ]; then\n  {\n    echo \"ARCH_SUFFIX=-x86\"\n    echo \"RELEASE_TAG=${POSTGRES_SUPABASE_VERSION}-x86\"\n  } >>\"$GITHUB_ENV\"\nelse\n  {\n    echo \"ARCH_SUFFIX=\"\n    echo \"RELEASE_TAG=${POSTGRES_SUPABASE_VERSION}\"\n  } >>\"$GITHUB_ENV\"\nfi\n"
+              "run": "POSTGRES_SUPABASE_VERSION=${{ steps.build-ami.outputs.postgres_release_version }}\necho \"::notice title=AMI Published::Postgres AMI version: $POSTGRES_SUPABASE_VERSION\"\n{\n  echo \"PACKER_EXECUTION_ID=${{ steps.build-ami.outputs.execution_id }}\"\n  echo \"POSTGRES_MAJOR_VERSION=${{ matrix.postgres_version }}\"\n  echo \"POSTGRES_SUPABASE_VERSION=$POSTGRES_SUPABASE_VERSION\"\n} >>\"$GITHUB_ENV\"\n\nif [ \"${{ matrix.arch }}\" = \"amd64\" ]; then\n  echo \"ARCH_SUFFIX=-x86\" >>\"$GITHUB_ENV\"\nelse\n  echo \"ARCH_SUFFIX=\" >>\"$GITHUB_ENV\"\nfi\n"
             },
             {
               "name": "Create nix flake revision tarball",
@@ -139,7 +141,7 @@
             },
             {
               "name": "configure aws credentials - staging",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.DEV_AWS_ROLE }}"
               }
@@ -150,7 +152,7 @@
             },
             {
               "name": "configure aws credentials - prod",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.PROD_AWS_ROLE }}"
               }
@@ -161,7 +163,7 @@
             },
             {
               "name": "GitHub OIDC Auth",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "arn:aws:iam::279559813984:role/supabase-github-oidc-role",
                 "role-session-name": "shared-services-jump"
@@ -169,7 +171,7 @@
             },
             {
               "name": "Assume destination role",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "arn:aws:iam::279559813984:role/supabase-nix-catalog-artifacts-role-6387512",
                 "role-skip-session-tagging": true,
@@ -186,33 +188,24 @@
               "run": "GIT_SHA=\"${{ steps.resolve-git-sha.outputs.sha }}\"\nSYSTEM=$(nix eval --impure --raw --expr 'builtins.currentSystem')\nSITE_ENV_NAME=\"site-env-${POSTGRES_MAJOR_VERSION}\"\nSITE_ENV_PATH=$(nix eval --raw \".#${SITE_ENV_NAME}.outPath\")\n\naws s3 cp - \"s3://${{ secrets.SHARED_AWS_ARTIFACTS_BUCKET }}/nix-catalog/${GIT_SHA}/${SYSTEM}/${SITE_ENV_NAME}\" <<< \"$SITE_ENV_PATH\"\n\nif [[ \"$GITHUB_REF\" == refs/heads/release/* ]]; then\n  aws s3 cp - \"s3://${{ secrets.SHARED_AWS_ARTIFACTS_BUCKET }}/nix-catalog/latest/${SYSTEM}/${SITE_ENV_NAME}\" <<< \"$GIT_SHA\"\nfi\n"
             },
             {
-              "name": "Create release",
-              "uses": "softprops/action-gh-release@v3.0.4",
-              "with": {
-                "name": "${{ env.RELEASE_TAG }}",
-                "tag_name": "${{ env.RELEASE_TAG }}",
-                "target_commitish": "${{ github.sha }}"
-              }
-            },
-            {
               "name": "Trigger pg_upgrade_scripts workflow",
-              "if": "matrix.target.arch == 'arm64'",
+              "if": "matrix.arch == 'arm64'",
               "env": {
                 "GH_TOKEN": "${{ github.token }}"
               },
-              "run": "set -euo pipefail\nout=$(\n  gh workflow run publish-nix-pgupgrade-scripts.yml \\\n    --ref \"${{ github.ref_name }}\" \\\n    -f postgresVersion=\"$POSTGRES_SUPABASE_VERSION\" \\\n    ;\n)\necho \"$out\"\nrun_id=$(grep -oE 'actions/runs/[0-9]+' <<<\"$out\" | tail -n1 | cut -d/ -f3 || true)\nif [[ -z \"$run_id\" ]]; then\n  echo \"::error::could not determine run id of dispatched pg_upgrade_scripts workflow\"\n  exit 1\nfi\necho \"PG_UPGRADE_SCRIPTS_RUN_ID=$run_id\" >>\"$GITHUB_ENV\"\n"
+              "run": "set -euo pipefail\n# The publish workflows read the release versions from postgresVersion as a git rev.\n# Pass this commit rather than the version, because branch builds have no release tag.\nout=$(\n  gh workflow run publish-nix-pgupgrade-scripts.yml \\\n    --ref \"${{ github.ref_name }}\" \\\n    -f postgresVersion=\"${{ github.sha }}\" \\\n    ;\n)\necho \"$out\"\nrun_id=$(grep -oE 'actions/runs/[0-9]+' <<<\"$out\" | tail -n1 | cut -d/ -f3 || true)\nif [[ -z \"$run_id\" ]]; then\n  echo \"::error::could not determine run id of dispatched pg_upgrade_scripts workflow\"\n  exit 1\nfi\necho \"PG_UPGRADE_SCRIPTS_RUN_ID=$run_id\" >>\"$GITHUB_ENV\"\n"
             },
             {
               "name": "Trigger pg_upgrade_bin flake version workflow",
-              "if": "matrix.target.arch == 'arm64'",
+              "if": "matrix.arch == 'arm64'",
               "env": {
                 "GH_TOKEN": "${{ github.token }}"
               },
-              "run": "set -euo pipefail\nout=$(\n  gh workflow run publish-nix-pgupgrade-bin-flake-version.yml \\\n    --ref \"${{ github.ref_name }}\" \\\n    -f postgresVersion=\"$POSTGRES_SUPABASE_VERSION\" \\\n    ;\n)\necho \"$out\"\nrun_id=$(grep -oE 'actions/runs/[0-9]+' <<<\"$out\" | tail -n1 | cut -d/ -f3 || true)\nif [[ -z \"$run_id\" ]]; then\n  echo \"::error::could not determine run id of dispatched pg_upgrade_bin flake version workflow\"\n  exit 1\nfi\necho \"PG_UPGRADE_BIN_RUN_ID=$run_id\" >>\"$GITHUB_ENV\"\n"
+              "run": "set -euo pipefail\n# Pass this commit for the same reason as the pg_upgrade_scripts dispatch above.\nout=$(\n  gh workflow run publish-nix-pgupgrade-bin-flake-version.yml \\\n    --ref \"${{ github.ref_name }}\" \\\n    -f postgresVersion=\"${{ github.sha }}\" \\\n    ;\n)\necho \"$out\"\nrun_id=$(grep -oE 'actions/runs/[0-9]+' <<<\"$out\" | tail -n1 | cut -d/ -f3 || true)\nif [[ -z \"$run_id\" ]]; then\n  echo \"::error::could not determine run id of dispatched pg_upgrade_bin flake version workflow\"\n  exit 1\nfi\necho \"PG_UPGRADE_BIN_RUN_ID=$run_id\" >>\"$GITHUB_ENV\"\n"
             },
             {
               "name": "Wait for pg_upgrade publish workflows",
-              "if": "matrix.target.arch == 'arm64'",
+              "if": "matrix.arch == 'arm64'",
               "timeout-minutes": 30,
               "env": {
                 "GH_TOKEN": "${{ github.token }}"
@@ -232,7 +225,7 @@
             {
               "name": "Configure AWS credentials for cleanup",
               "if": "always()",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.DEV_AWS_ROLE }}"
               }
@@ -243,7 +236,25 @@
               "env": {
                 "OK_TO_DESTROY": "false"
               },
-              "run": "ci/cleanup-ami-build-resources.sh \"${{ matrix.postgres_version }}-${{ matrix.target.arch }}-${{ github.run_id }}\""
+              "run": "ci/cleanup-ami-build-resources.sh \"${{ matrix.postgres_version }}-${{ matrix.arch }}-${{ github.run_id }}\""
+            }
+          ]
+        },
+        "tag": {
+          "needs": "build",
+          "if": "github.ref == 'refs/heads/develop'",
+          "runs-on": "blacksmith-2vcpu-ubuntu-2404",
+          "steps": [
+            {
+              "name": "Checkout Repo",
+              "uses": "actions/checkout@v7.0.1"
+            },
+            {
+              "name": "Create release tags",
+              "env": {
+                "GH_TOKEN": "${{ github.token }}"
+              },
+              "run": "set -euo pipefail\nrc=0\nwhile read -r version; do\n  existing=$(gh api \"repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$version\" \\\n    --jq \".[] | select(.ref == \\\"refs/tags/$version\\\") | .object.sha\")\n  if [[ -z \"$existing\" ]]; then\n    gh api -X POST \"repos/$GITHUB_REPOSITORY/git/refs\" -f ref=\"refs/tags/$version\" -f sha=\"$GITHUB_SHA\" >/dev/null\n    echo \"Created tag $version at $GITHUB_SHA\"\n  elif [[ \"$existing\" != \"$GITHUB_SHA\" ]]; then\n    # The prepare job checked this, but someone may have created the tag during the build.\n    echo \"::error::tag $version already points at $existing, not $GITHUB_SHA\"\n    rc=1\n  fi\ndone < <(awk '/^  postgres/ {gsub(/\"/, \"\", $2); print $2}' ansible/postgres_release.yml)\nexit \"$rc\"\n"
             }
           ]
         }
@@ -253,45 +264,56 @@
           "id": "prepare",
           "name": "prepare",
           "runner": "blacksmith-4vcpu-ubuntu-2404",
-          "steps_count": 3,
+          "steps_count": 4,
           "needs": [],
           "environment": null
         },
         {
           "id": "build",
           "name": "build",
-          "runner": "${{ matrix.target.runner }}",
-          "steps_count": 24,
+          "runner": "blacksmith-2vcpu-ubuntu-2404${{ matrix.arch == 'arm64' && '-arm' || '' }}",
+          "steps_count": 23,
           "needs": [
             "prepare"
+          ],
+          "environment": null
+        },
+        {
+          "id": "tag",
+          "name": "tag",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
+          "steps_count": 2,
+          "needs": [
+            "build"
           ],
           "environment": null
         }
       ],
       "dag_metrics": {
-        "node_count": 2,
-        "edge_count": 1,
+        "node_count": 3,
+        "edge_count": 2,
         "is_valid_dag": true,
-        "max_depth": 1
+        "max_depth": 2
       },
       "findings": [
         "[HIGH] NO_TEST_GATE: HIGH: Job 'build' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
+        "[LOW] SEQUENTIAL_ONLY: Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
         "[HIGH] UNPINNED_ACTION: Job 'prepare' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'build' step 4 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'build' step 5 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 10 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 14 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 15 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 18 uses unpinned action 'softprops/action-gh-release@v3.0.4'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 22 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 23 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 10 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 14 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 15 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 21 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 22 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+        "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 18 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 19 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 20 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[LOW] NO_TIMEOUT: Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners."
+        "[LOW] NO_TIMEOUT: Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
+        "[LOW] NO_TIMEOUT: Job 'tag' omits 'timeout-minutes', risking 360-minute hung runners."
       ],
       "anti_patterns": [
         {
@@ -301,8 +323,8 @@
           "message": "HIGH: Job 'build' performs deployment without an upstream test job in its 'needs:' chain.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 38,
-          "end_line": 309,
+          "start_line": 57,
+          "end_line": 314,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -312,9 +334,20 @@
           "message": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 38,
-          "end_line": 309,
+          "start_line": 57,
+          "end_line": 314,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-005",
+          "type": "SEQUENTIAL_ONLY",
+          "severity": "LOW",
+          "message": "Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 20,
+          "end_line": 342,
+          "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
@@ -331,29 +364,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 66,
-          "end_line": 66,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 4 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 73,
-          "end_line": 73,
-          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-008",
-          "type": "UNPINNED_ACTION",
-          "severity": "HIGH",
-          "message": "Job 'build' step 5 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
           "start_line": 81,
@@ -364,77 +375,88 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 10 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 4 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 142,
-          "end_line": 142,
+          "start_line": 88,
+          "end_line": 88,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 5 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 153,
-          "end_line": 153,
+          "start_line": 96,
+          "end_line": 96,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 14 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 10 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 164,
-          "end_line": 164,
+          "start_line": 151,
+          "end_line": 151,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 15 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 170,
-          "end_line": 170,
+          "start_line": 162,
+          "end_line": 162,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 18 uses unpinned action 'softprops/action-gh-release@v3.0.4'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 14 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 219,
-          "end_line": 219,
+          "start_line": 173,
+          "end_line": 173,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 22 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 15 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 284,
-          "end_line": 284,
+          "start_line": 179,
+          "end_line": 179,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 23 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 21 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 301,
-          "end_line": 301,
+          "start_line": 289,
+          "end_line": 289,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'build' step 22 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 306,
+          "end_line": 306,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -444,8 +466,19 @@
           "message": "Job 'build' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 88,
-          "end_line": 92,
+          "start_line": 103,
+          "end_line": 107,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'build' step 18 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 231,
+          "end_line": 248,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -455,19 +488,8 @@
           "message": "Job 'build' step 19 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 229,
-          "end_line": 244,
-          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
-        },
-        {
-          "rule_id": "ATRUSS-PIPE-009",
-          "type": "TEMPLATE_INJECTION",
-          "severity": "CRITICAL",
-          "message": "Job 'build' step 20 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/ami-release-nix.yml",
-          "start_line": 249,
-          "end_line": 264,
+          "start_line": 253,
+          "end_line": 269,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -478,31 +500,49 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ami-release-nix.yml",
           "start_line": 21,
-          "end_line": 37,
+          "end_line": 56,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'tag' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ami-release-nix.yml",
+          "start_line": 316,
+          "end_line": 342,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
       "cross_workflow_edges": [],
       "blast_radius": {
         "betweenness_centrality": {
-          "build": 0.0,
-          "prepare": 0.0
+          "build": 0.5,
+          "prepare": 0.0,
+          "tag": 0.0
         },
         "pagerank": {
-          "build": 0.649123,
-          "prepare": 0.350877
+          "build": 0.341172,
+          "prepare": 0.184417,
+          "tag": 0.474412
         },
         "downstream_impact": {
-          "build": [],
+          "build": [
+            "tag"
+          ],
           "prepare": [
-            "build"
-          ]
+            "build",
+            "tag"
+          ],
+          "tag": []
         },
         "critical_nodes": [
           "build",
+          "tag",
           "prepare"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 2
       }
     },
     {
@@ -657,7 +697,7 @@
             },
             {
               "name": "Configure AWS credentials",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.DEV_AWS_ROLE }}",
                 "aws-region": "${{ matrix.region }}"
@@ -773,7 +813,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'cleanup' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] UNPINNED_ACTION: Job 'cleanup' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'cleanup' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'notify' step 5 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'cleanup' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -795,7 +835,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'cleanup' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'cleanup' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/cleanup-stale-ec2.yml",
           "start_line": 28,
@@ -1426,7 +1466,7 @@
               ]
             }
           },
-          "runs-on": "${{ matrix.arch == 'amd64' && 'blacksmith-8vcpu-ubuntu-2404' || 'blacksmith-8vcpu-ubuntu-2404-arm' }}",
+          "runs-on": "blacksmith-8vcpu-ubuntu-2404${{ matrix.arch == 'arm64' && '-arm' || '' }}",
           "timeout-minutes": 180,
           "steps": [
             {
@@ -1616,7 +1656,7 @@
         {
           "id": "build_release_image",
           "name": "build_release_image",
-          "runner": "${{ matrix.arch == 'amd64' && 'blacksmith-8vcpu-ubuntu-2404' || 'blacksmith-8vcpu-ubuntu-2404-arm' }}",
+          "runner": "blacksmith-8vcpu-ubuntu-2404${{ matrix.arch == 'arm64' && '-arm' || '' }}",
           "steps_count": 7,
           "needs": [
             "prepare",
@@ -2083,7 +2123,7 @@
               ]
             }
           },
-          "runs-on": "${{ matrix.arch == 'amd64' && 'blacksmith-8vcpu-ubuntu-2404' || 'blacksmith-8vcpu-ubuntu-2404-arm' }}",
+          "runs-on": "blacksmith-8vcpu-ubuntu-2404${{ matrix.arch == 'arm64' && '-arm' || '' }}",
           "timeout-minutes": 180,
           "steps": [
             {
@@ -2273,7 +2313,7 @@
         {
           "id": "build_release_image",
           "name": "build_release_image",
-          "runner": "${{ matrix.arch == 'amd64' && 'blacksmith-8vcpu-ubuntu-2404' || 'blacksmith-8vcpu-ubuntu-2404-arm' }}",
+          "runner": "blacksmith-8vcpu-ubuntu-2404${{ matrix.arch == 'arm64' && '-arm' || '' }}",
           "steps_count": 7,
           "needs": [
             "prepare",
@@ -2641,7 +2681,7 @@
             "packages": "write",
             "id-token": "write"
           },
-          "uses": "supabase/cli/.github/workflows/mirror-image.yml@ac6b3b6b68d76e1a70d5f9b0073fea7524b80374",
+          "uses": "supabase/cli/.github/workflows/mirror-image.yml@be741fb82674055cf10862c5dc8d2e4dc335354e",
           "with": {
             "image": "supabase/postgrest:v${{ needs.version.outputs.postgrest_release }}-middleware"
           },
@@ -2751,7 +2791,7 @@
           "steps": [
             {
               "name": "configure aws credentials",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.PROD_AWS_ROLE }}",
                 "aws-region": "us-east-1"
@@ -2799,7 +2839,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'mirror' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] UNPINNED_ACTION: Job 'mirror' step 1 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'mirror' step 1 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'mirror' step 2 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'mirror' step 3 uses unpinned action 'docker/login-action@v4.8.0'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'mirror' step 4 uses unpinned action 'akhilerm/tag-push-action@v2.3.0'. Pin to a 40-character commit SHA.",
@@ -2821,7 +2861,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'mirror' step 1 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'mirror' step 1 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/mirror.yml",
           "start_line": 28,
@@ -3238,7 +3278,7 @@
         "leaf-builds": {
           "name": "❄️🔨${{ matrix.name }}${{ matrix.postgresql_version && format(' {0}', matrix.postgresql_version) || '' }} ${{ inputs.system == 'aarch64-darwin' && '🍎arm' || inputs.system == 'aarch64-linux' && '🐧arm' || '🐧x86' }}",
           "needs": "eval",
-          "runs-on": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
+          "runs-on": "${{ matrix.runs_on }}",
           "strategy": {
             "fail-fast": false,
             "max-parallel": 25,
@@ -3276,7 +3316,7 @@
             "eval",
             "leaf-builds"
           ],
-          "runs-on": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
+          "runs-on": "${{ matrix.runs_on }}",
           "strategy": {
             "fail-fast": false,
             "max-parallel": 25,
@@ -3314,7 +3354,7 @@
             "eval",
             "builds"
           ],
-          "runs-on": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
+          "runs-on": "${{ matrix.runs_on }}",
           "strategy": {
             "fail-fast": false,
             "max-parallel": 25,
@@ -3384,7 +3424,7 @@
             "builds"
           ],
           "continue-on-error": true,
-          "runs-on": "${{ inputs.system == 'aarch64-linux' && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'blacksmith-32vcpu-ubuntu-2404' }}",
+          "runs-on": "blacksmith-4vcpu-ubuntu-2404${{ inputs.system == 'aarch64-linux' && '-arm' || '' }}",
           "steps": [
             {
               "name": "Checkout PR head",
@@ -3446,7 +3486,7 @@
         {
           "id": "leaf-builds",
           "name": "❄️🔨${{ matrix.name }}${{ matrix.postgresql_version && format(' {0}', matrix.postgresql_version) || '' }} ${{ inputs.system == 'aarch64-darwin' && '🍎arm' || inputs.system == 'aarch64-linux' && '🐧arm' || '🐧x86' }}",
-          "runner": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
+          "runner": "${{ matrix.runs_on }}",
           "steps_count": 3,
           "needs": [
             "eval"
@@ -3456,7 +3496,7 @@
         {
           "id": "builds",
           "name": "❄️🔨${{ matrix.name }}${{ matrix.postgresql_version && format(' {0}', matrix.postgresql_version) || '' }} ${{ inputs.system == 'aarch64-darwin' && '🍎arm' || inputs.system == 'aarch64-linux' && '🐧arm' || '🐧x86' }}",
-          "runner": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
+          "runner": "${{ matrix.runs_on }}",
           "steps_count": 3,
           "needs": [
             "eval",
@@ -3467,7 +3507,7 @@
         {
           "id": "checks",
           "name": "❄️🧪${{ matrix.name }}${{ matrix.postgresql_version && format(' {0}', matrix.postgresql_version) || '' }} ${{ inputs.system == 'aarch64-darwin' && '🍎arm' || inputs.system == 'aarch64-linux' && '🐧arm' || '🐧x86' }}",
-          "runner": "${{ matrix.attr != '' && matrix.runs_on.group && matrix.runs_on || matrix.runs_on.labels }}",
+          "runner": "${{ matrix.runs_on }}",
           "steps_count": 3,
           "needs": [
             "eval",
@@ -3508,7 +3548,7 @@
         {
           "id": "version-diff",
           "name": "📦Version diff",
-          "runner": "${{ inputs.system == 'aarch64-linux' && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'blacksmith-32vcpu-ubuntu-2404' }}",
+          "runner": "blacksmith-4vcpu-ubuntu-2404${{ inputs.system == 'aarch64-linux' && '-arm' || '' }}",
           "steps_count": 6,
           "needs": [
             "eval",
@@ -4062,6 +4102,113 @@
       }
     },
     {
+      "id": "pg-minor-release-coming.yml",
+      "path": ".github/workflows/pg-minor-release-coming.yml",
+      "name": "PG Release Reminder",
+      "triggers": [
+        "schedule"
+      ],
+      "jobs": {
+        "notify": {
+          "permissions": {
+            "contents": "read"
+          },
+          "name": "PG Release Reminder",
+          "runs-on": "blacksmith-2vcpu-ubuntu-2404",
+          "steps": [
+            {
+              "name": "Check if a release is today or within 7 days",
+              "id": "check",
+              "shell": "python",
+              "run": "import calendar\nimport datetime\nimport os\n\ntoday = datetime.date.today()\nweeks = calendar.monthcalendar(today.year, today.month) # monthcalendar() lists the month's weeks, with 0 for days that belong to other months\nthursdays = [week[calendar.THURSDAY] for week in weeks if week[calendar.THURSDAY]]\nrelease = datetime.date(today.year, today.month, thursdays[1])\ndays = (release - today).days\n\nsend = today.month in (calendar.FEBRUARY, calendar.MAY, calendar.AUGUST, calendar.NOVEMBER) and 0 <= days <= 7\nparty = \":party-postgres:\"\nif days == 0:\n    message = f\"{party * 4} It's Release Day!!!! {party * 4}\"\nelse:\n    when = \"tomorrow\" if days == 1 else f\"in {days} days\"\n    message = f\"{party}Next PG revision is coming!{party}\\n{party}Next PG revision is coming!{party}\\nIt ships {when}, on Thursday {release.isoformat()}.\"\n\nwith open(os.environ[\"GITHUB_OUTPUT\"], \"a\") as f:\n    f.write(f\"send={str(send).lower()}\\n\")\n    # An output with more than one line needs the name<<DELIMITER form.\n    f.write(f\"message<<EOF\\n{message}\\nEOF\\n\")\n"
+            },
+            {
+              "name": "Post to Slack",
+              "if": "steps.check.outputs.send == 'true'",
+              "uses": "slackapi/slack-github-action@v4.1.0",
+              "with": {
+                "webhook": "${{ secrets.SLACK_NOTIFICATIONS_WEBHOOK }}",
+                "webhook-type": "incoming-webhook",
+                "payload": "username: PG Revere\nicon_emoji: ':horsey:'\nchannel: C0C16MJ8WHX\n# toJSON() quotes the message and escapes its line breaks, so it stays valid YAML.\ntext: ${{ toJSON(steps.check.outputs.message) }}\n"
+              }
+            }
+          ]
+        }
+      },
+      "job_nodes": [
+        {
+          "id": "notify",
+          "name": "PG Release Reminder",
+          "runner": "blacksmith-2vcpu-ubuntu-2404",
+          "steps_count": 2,
+          "needs": [],
+          "environment": null
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "findings": [
+        "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'notify' performs deployment without upstream test gates ('needs:' block is empty).",
+        "[HIGH] UNPINNED_ACTION: Job 'notify' step 2 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
+        "[LOW] NO_TIMEOUT: Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners."
+      ],
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-001",
+          "type": "NO_TEST_GATE",
+          "severity": "CRITICAL",
+          "message": "CRITICAL: Job 'notify' performs deployment without upstream test gates ('needs:' block is empty).",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pg-minor-release-coming.yml",
+          "start_line": 13,
+          "end_line": 57,
+          "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
+          "message": "Job 'notify' step 2 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pg-minor-release-coming.yml",
+          "start_line": 48,
+          "end_line": 48,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pg-minor-release-coming.yml",
+          "start_line": 13,
+          "end_line": 57,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ],
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "notify": 0.0
+        },
+        "pagerank": {
+          "notify": 1.0
+        },
+        "downstream_impact": {
+          "notify": []
+        },
+        "critical_nodes": [
+          "notify"
+        ],
+        "max_blast_radius": 0
+      }
+    },
+    {
       "id": "public-integration-doorbell.yml",
       "path": ".github/workflows/public-integration-doorbell.yml",
       "name": "public-integration-doorbell",
@@ -4184,7 +4331,7 @@
             },
             {
               "name": "configure aws credentials - prod",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.PROD_AWS_ROLE }}",
                 "aws-region": "us-east-1"
@@ -4219,7 +4366,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'build' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 4 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 4 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
       ],
       "anti_patterns": [
         {
@@ -4237,7 +4384,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 4 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 4 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-migrations-prod.yml",
           "start_line": 32,
@@ -4290,7 +4437,7 @@
             },
             {
               "name": "configure aws credentials - staging",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.DEV_AWS_ROLE }}",
                 "aws-region": "us-east-1"
@@ -4325,7 +4472,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'release-migrations-staging' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] UNPINNED_ACTION: Job 'release-migrations-staging' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA."
+        "[HIGH] UNPINNED_ACTION: Job 'release-migrations-staging' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA."
       ],
       "anti_patterns": [
         {
@@ -4343,7 +4490,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'release-migrations-staging' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'release-migrations-staging' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-migrations-staging.yml",
           "start_line": 25,
@@ -4438,7 +4585,7 @@
             },
             {
               "name": "configure aws credentials - staging",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.DEV_AWS_ROLE }}",
                 "aws-region": "us-east-1"
@@ -4496,7 +4643,7 @@
             },
             {
               "name": "configure aws credentials - prod",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.PROD_AWS_ROLE }}",
                 "aws-region": "us-east-1"
@@ -4561,10 +4708,10 @@
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
         "[HIGH] UNPINNED_ACTION: Job 'prepare' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish-staging' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish-staging' step 7 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish-prod' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish-prod' step 7 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'publish-staging' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -4630,7 +4777,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
           "start_line": 85,
@@ -4663,7 +4810,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-bin-flake-version.yml",
           "start_line": 161,
@@ -4813,7 +4960,7 @@
             },
             {
               "name": "configure aws credentials - staging",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.DEV_AWS_ROLE }}",
                 "aws-region": "us-east-1"
@@ -4870,7 +5017,7 @@
             },
             {
               "name": "configure aws credentials - prod",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.PROD_AWS_ROLE }}",
                 "aws-region": "us-east-1"
@@ -4935,10 +5082,10 @@
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
         "[HIGH] UNPINNED_ACTION: Job 'prepare' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish-staging' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish-staging' step 7 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish-prod' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish-prod' step 7 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'prepare' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'publish-staging' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -5004,7 +5151,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish-staging' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
           "start_line": 90,
@@ -5037,7 +5184,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish-prod' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/publish-nix-pgupgrade-scripts.yml",
           "start_line": 161,
@@ -5149,7 +5296,7 @@
             },
             {
               "name": "Configure AWS credentials",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.DEV_AWS_ROLE }}",
                 "aws-region": "us-east-1"
@@ -5176,7 +5323,7 @@
               "name": "Check for a passing stamp",
               "id": "stamp",
               "env": {
-                "CACHE_URL": "https://nix-postgres-artifacts.s3.amazonaws.com",
+                "CACHE_URL": "https://nix-postgres-artifacts.s3.dualstack.us-east-1.amazonaws.com",
                 "GIT_SHA": "${{ github.sha }}",
                 "PACKAGES_GIT_SHA": "${{ steps.resolve-git-sha.outputs.sha }}",
                 "PUBLISH": "${{ inputs.publish }}"
@@ -5271,7 +5418,7 @@
       },
       "findings": [
         "[CRITICAL] NO_TEST_GATE: CRITICAL: Job 'build' performs deployment without upstream test gates ('needs:' block is empty).",
-        "[HIGH] UNPINNED_ACTION: Job 'build' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'build' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'build' step 3 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'build' step 4 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA.",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
@@ -5293,7 +5440,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'build' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'build' step 2 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/qemu-image-build.yml",
           "start_line": 63,
@@ -5421,7 +5568,7 @@
             },
             {
               "name": "configure aws credentials - staging",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.CONTROL_PLANE_DEV_ROLE }}",
                 "aws-region": "us-east-1"
@@ -5443,7 +5590,7 @@
             {
               "name": "configure aws credentials - prod",
               "if": "env.TARGET_ARCH == 'arm64'",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.CONTROL_PLANE_PROD_ROLE }}",
                 "aws-region": "us-east-1"
@@ -5527,9 +5674,9 @@
         "[HIGH] NO_TEST_GATE: HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain.",
         "[MEDIUM] NO_ARTIFACT_HANDOFF: Workflow has build and deploy stages without artifact handoff (upload-artifact / container push).",
         "[HIGH] UNPINNED_ACTION: Job 'publish' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'publish' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'publish' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish' step 6 uses unpinned action 'aws-actions/amazon-ecr-login@v2.2.0'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'publish' step 8 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'publish' step 8 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'publish' step 9 uses unpinned action 'aws-actions/amazon-ecr-login@v2.2.0'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'notify' step 1 uses unpinned action 'slackapi/slack-github-action@v4.1.0'. Pin to a 40-character commit SHA.",
         "[LOW] NO_TIMEOUT: Job 'notify' omits 'timeout-minutes', risking 360-minute hung runners."
@@ -5572,7 +5719,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish' step 5 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/qemu-image-release.yml",
           "start_line": 67,
@@ -5594,7 +5741,7 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'publish' step 8 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'publish' step 8 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/qemu-image-release.yml",
           "start_line": 87,
@@ -5760,8 +5907,8 @@
           "message": "Job 'rehash' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/renovate-rehash.yml",
-          "start_line": 56,
-          "end_line": 56,
+          "start_line": 55,
+          "end_line": 55,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -5771,8 +5918,8 @@
           "message": "Job 'rehash' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/renovate-rehash.yml",
-          "start_line": 39,
-          "end_line": 99,
+          "start_line": 38,
+          "end_line": 98,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
@@ -5829,24 +5976,24 @@
               "name": "Generate matrix",
               "id": "gen-matrix",
               "env": {
-                "CACHE_URL": "https://nix-postgres-artifacts.s3.amazonaws.com",
+                "CACHE_URL": "https://nix-postgres-artifacts.s3.dualstack.us-east-1.amazonaws.com",
                 "GIT_SHA": "${{ github.sha }}",
                 "ONLY_SYSTEM": "${{ inputs.system }}",
                 "PACKAGES_GIT_SHA": "${{ steps.resolve-git-sha.outputs.sha }}"
               },
-              "run": "set -euo pipefail\n\n# stamps describe this checkout's packages, so they can't vouch for AMIs built from another sha\ncheck_cache=true\nif [[ $PACKAGES_GIT_SHA != \"$GIT_SHA\" ]]; then\n  echo \"::notice::packages come from $PACKAGES_GIT_SHA, not $GIT_SHA: building all AMIs\"\n  check_cache=false\nfi\n\n# plain assignments so set -e catches a failing substitution; an empty should_run would skip every AMI\nversions=$(nix run --inputs-from . nixpkgs#yq-go -- '.postgres_major[]' ansible/vars.yml)\ninclude='[]'\nfor version in $versions; do\n  for target in amd64:x86_64-linux:blacksmith-2vcpu-ubuntu-2404 arm64:aarch64-linux:blacksmith-2vcpu-ubuntu-2404-arm; do\n    IFS=: read -r arch system runner <<<\"$target\"\n    if [[ -n $ONLY_SYSTEM && $system != \"$ONLY_SYSTEM\" ]]; then\n      continue\n    fi\n    stamp=$(nix eval --raw \".#packages.$system.ami-test-stamp-$version\")\n    if [[ $check_cache == true ]] && nix path-info --store \"$CACHE_URL\" \"$stamp\" &>/dev/null; then\n      echo \"::notice::$version-$arch: already passed testinfra ($stamp), skipping\"\n      continue\n    fi\n    echo \"$version-$arch: building ($stamp)\"\n    include=$(jq -c --arg version \"$version\" --arg arch \"$arch\" --arg system \"$system\" --arg runner \"$runner\" \\\n      '. + [{postgres_version: $version, arch: $arch, system: $system, runner: $runner}]' <<<\"$include\")\n  done\ndone\n\nmatrix=$(jq -c '{include: .}' <<<\"$include\")\nshould_run=$(jq 'length > 0' <<<\"$include\")\necho \"matrix=$matrix\" >>\"$GITHUB_OUTPUT\"\necho \"should_run=$should_run\" >>\"$GITHUB_OUTPUT\"\n"
+              "run": "set -euo pipefail\nshopt -s inherit_errexit\n\n# stamps describe this checkout's packages, so they can't vouch for AMIs built from another sha\ncheck_cache=true\nif [[ $PACKAGES_GIT_SHA != \"$GIT_SHA\" ]]; then\n  echo \"::notice::packages come from $PACKAGES_GIT_SHA, not $GIT_SHA: building all AMIs\"\n  check_cache=false\nfi\n\nversions=$(nix run --inputs-from . nixpkgs#yq-go -- '.postgres_major[]' ansible/vars.yml)\ndeclare -A arch2system=([amd64]=x86_64 [arm64]=aarch64)\nmatrix=$(\n  for version in $versions; do\n    for arch in amd64 arm64; do\n      system=${arch2system[$arch]}-linux\n      if [[ -n $ONLY_SYSTEM && $system != \"$ONLY_SYSTEM\" ]]; then\n        continue\n      fi\n      stamp=$(nix eval --raw \".#packages.$system.ami-test-stamp-$version\")\n      if [[ $check_cache == true ]] && nix path-info --store \"$CACHE_URL\" \"$stamp\" &>/dev/null; then\n        continue\n      fi\n\n      jq -nc --arg arch \"$arch\" --arg system \"$system\" --arg postgres_version \"$version\" '{$arch, $system, $postgres_version}'\n    done\n  done | jq --slurp -c '{include: .}')\n\nshould_run=$(jq '.include | length > 0' <<<\"$matrix\")\necho \"matrix=$matrix\" >>\"$GITHUB_OUTPUT\"\necho \"should_run=$should_run\" >>\"$GITHUB_OUTPUT\"\n"
             }
           ]
         },
         "ami": {
-          "name": "☁️${{ matrix.postgres_version }} ${{ matrix.system == 'aarch64-linux' && '🐧arm' || '🐧x86' }}",
+          "name": "☁️${{ matrix.postgres_version }} 🐧${{ matrix.system == 'aarch64-linux' && 'arm' || 'x86' }}",
           "needs": "gen-matrix",
           "if": "needs.gen-matrix.outputs.should_run == 'true'",
           "strategy": {
             "fail-fast": false,
             "matrix": "${{ fromJson(needs.gen-matrix.outputs.matrix) }}"
           },
-          "runs-on": "${{ matrix.runner }}",
+          "runs-on": "blacksmith-2vcpu-ubuntu-2404${{ matrix.arch == 'arm64' && '-arm' || '' }}",
           "timeout-minutes": 150,
           "steps": [
             {
@@ -5859,7 +6006,7 @@
             },
             {
               "name": "Configure AWS credentials",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.DEV_AWS_ROLE }}",
                 "output-credentials": true,
@@ -5944,7 +6091,7 @@
             {
               "name": "Configure AWS credentials for cleanup",
               "if": "always()",
-              "uses": "aws-actions/configure-aws-credentials@v6.3.1",
+              "uses": "aws-actions/configure-aws-credentials@v6.3.2",
               "with": {
                 "role-to-assume": "${{ secrets.DEV_AWS_ROLE }}"
               }
@@ -5991,8 +6138,8 @@
         },
         {
           "id": "ami",
-          "name": "☁️${{ matrix.postgres_version }} ${{ matrix.system == 'aarch64-linux' && '🐧arm' || '🐧x86' }}",
-          "runner": "${{ matrix.runner }}",
+          "name": "☁️${{ matrix.postgres_version }} 🐧${{ matrix.system == 'aarch64-linux' && 'arm' || 'x86' }}",
+          "runner": "blacksmith-2vcpu-ubuntu-2404${{ matrix.arch == 'arm64' && '-arm' || '' }}",
           "steps_count": 13,
           "needs": [
             "gen-matrix"
@@ -6020,10 +6167,10 @@
         "[LOW] SEQUENTIAL_ONLY: Workflow executes 3 jobs strictly sequentially with zero parallel branches.",
         "[HIGH] UNPINNED_ACTION: Job 'gen-matrix' step 2 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'gen-matrix' step 3 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'ami' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'ami' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'ami' step 4 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
         "[HIGH] UNPINNED_ACTION: Job 'ami' step 5 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA.",
-        "[HIGH] UNPINNED_ACTION: Job 'ami' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+        "[HIGH] UNPINNED_ACTION: Job 'ami' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'ami' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[LOW] NO_TIMEOUT: Job 'gen-matrix' omits 'timeout-minutes', risking 360-minute hung runners.",
         "[LOW] NO_TIMEOUT: Job 'report-disk-usage' omits 'timeout-minutes', risking 360-minute hung runners.",
@@ -6038,7 +6185,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
           "start_line": 26,
-          "end_line": 239,
+          "end_line": 237,
           "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
         },
         {
@@ -6067,11 +6214,11 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'ami' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'ami' step 3 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
-          "start_line": 115,
-          "end_line": 115,
+          "start_line": 113,
+          "end_line": 113,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -6081,8 +6228,8 @@
           "message": "Job 'ami' step 4 uses unpinned action '$/.github/actions/install-nix'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
-          "start_line": 122,
-          "end_line": 122,
+          "start_line": 120,
+          "end_line": 120,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -6092,19 +6239,19 @@
           "message": "Job 'ami' step 5 uses unpinned action '$/.github/actions/resolve-git-sha'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
-          "start_line": 130,
-          "end_line": 130,
+          "start_line": 128,
+          "end_line": 128,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
-          "message": "Job 'ami' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.1'. Pin to a 40-character commit SHA.",
+          "message": "Job 'ami' step 12 uses unpinned action 'aws-actions/configure-aws-credentials@v6.3.2'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
-          "start_line": 207,
-          "end_line": 207,
+          "start_line": 205,
+          "end_line": 205,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -6114,8 +6261,8 @@
           "message": "Job 'ami' step 6 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
-          "start_line": 137,
-          "end_line": 141,
+          "start_line": 135,
+          "end_line": 139,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -6126,7 +6273,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
           "start_line": 30,
-          "end_line": 90,
+          "end_line": 88,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6136,8 +6283,8 @@
           "message": "Job 'report-disk-usage' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
-          "start_line": 217,
-          "end_line": 239,
+          "start_line": 215,
+          "end_line": 237,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -6147,8 +6294,8 @@
           "message": "Job 'ami' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/testinfra-ami-build.yml",
-          "start_line": 103,
-          "end_line": 103,
+          "start_line": 101,
+          "end_line": 101,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ],
@@ -6753,7 +6900,7 @@
     "overall_score": 57.71,
     "overall_grade": "F",
     "technical_debt_score": 42.29,
-    "remediation_hours": 262.57,
+    "remediation_hours": 266.07,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -6795,7 +6942,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "workflows=24, operational_antipatterns=60, parallel_branches=True"
+        "details": "workflows=25, operational_antipatterns=64, parallel_branches=True"
       }
     }
   },

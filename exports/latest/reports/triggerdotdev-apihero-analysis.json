@@ -3840,7 +3840,7 @@
     "overall_score": 40.73,
     "overall_grade": "F",
     "technical_debt_score": 59.27,
-    "remediation_hours": 960.34,
+    "remediation_hours": 962.34,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -3854,7 +3854,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=851, secrets=2, pipeline_security_findings=34"
+        "details": "vulnerabilities=853, secrets=2, pipeline_security_findings=34"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -34568,7 +34568,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GHSA-23hp-3jrh-7fpw",
+        "GHSA-343g-5v7x-x325",
         "GHSA-34x7-hfp2-rc4v",
+        "GHSA-5qxq-cgm8-6j7r",
         "GHSA-7c32-79xj-j3jp",
         "GHSA-83g3-92jg-28cx",
         "GHSA-8qq5-rm4j-mr97",
@@ -46115,7 +46117,33 @@
       "line": 16272
     },
     {
+      "id": "GHSA-343g-5v7x-x325",
+      "package": "tar",
+      "purl": "pkg:npm/tar@6.1.11",
+      "installed_version": "6.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 16272
+    },
+    {
       "id": "GHSA-34x7-hfp2-rc4v",
+      "package": "tar",
+      "purl": "pkg:npm/tar@6.1.11",
+      "installed_version": "6.1.11",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 16272
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
       "package": "tar",
       "purl": "pkg:npm/tar@6.1.11",
       "installed_version": "6.1.11",
@@ -48639,28 +48667,28 @@
   ],
   "code_to_cloud_edges": [
     {
-      "source": "492d77cd-c01e-41b8-afad-9a1315ee6de2",
+      "source": "10bc3516-c894-41a9-853a-8c43b2667919",
       "source_type": "code_module",
       "target": "logs.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "492d77cd-c01e-41b8-afad-9a1315ee6de2",
+      "source": "10bc3516-c894-41a9-853a-8c43b2667919",
       "source_type": "code_module",
       "target": "webapp.yml#build",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "492d77cd-c01e-41b8-afad-9a1315ee6de2",
+      "source": "10bc3516-c894-41a9-853a-8c43b2667919",
       "source_type": "code_module",
       "target": "docker-compose-ci.yml",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "492d77cd-c01e-41b8-afad-9a1315ee6de2",
+      "source": "10bc3516-c894-41a9-853a-8c43b2667919",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

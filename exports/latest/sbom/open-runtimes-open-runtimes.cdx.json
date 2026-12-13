@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:3de8edab-4502-4a73-9408-7d120727d450",
+  "serialNumber": "urn:uuid:f7a841f6-4f5e-437b-9189-180e9a4e9631",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/open-runtimes/open-runtimes@456def570b9346d58d5357f352470d2011891759",
+      "bom-ref": "pkg:github/open-runtimes/open-runtimes@fe29778d8a2397820e82829a242cc0b251cbd30c",
       "name": "open-runtimes/open-runtimes",
-      "version": "456def570b9346d58d5357f352470d2011891759"
+      "version": "fe29778d8a2397820e82829a242cc0b251cbd30c"
     }
   },
   "components": [
@@ -2899,7 +2899,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "runtimes/rust/versions/latest/Cargo.lock,tests/resources/functions/rust/latest/Cargo.lock"
+          "value": "tests/resources/functions/rust/latest/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/serde_json@1.0.157",
+      "name": "serde_json",
+      "version": "1.0.157",
+      "purl": "pkg:cargo/serde_json@1.0.157",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "runtimes/rust/versions/latest/Cargo.lock"
         }
       ]
     },
@@ -5187,10 +5209,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/github.com/open-runtimes/types-for-go/v4@4.0.11",
+      "bom-ref": "pkg:golang/github.com/open-runtimes/types-for-go/v4@4.1.1",
       "name": "github.com/open-runtimes/types-for-go/v4",
-      "version": "4.0.11",
-      "purl": "pkg:golang/github.com/open-runtimes/types-for-go/v4@4.0.11",
+      "version": "4.1.1",
+      "purl": "pkg:golang/github.com/open-runtimes/types-for-go/v4@4.1.1",
       "scope": "required",
       "properties": [
         {
@@ -80669,7 +80691,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "tests/resources/functions/dotnet/10/Function.csproj,tests/resources/functions/dotnet/7.0/Function.csproj,tests/resources/functions/dotnet/8.0/Function.csproj"
+          "value": "tests/resources/functions/dotnet/10/Function.csproj,tests/resources/functions/dotnet/11/Function.csproj,tests/resources/functions/dotnet/7.0/Function.csproj,tests/resources/functions/dotnet/8.0/Function.csproj"
         }
       ]
     },
@@ -80873,7 +80895,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/open-runtimes/open-runtimes@456def570b9346d58d5357f352470d2011891759",
+      "ref": "pkg:github/open-runtimes/open-runtimes@fe29778d8a2397820e82829a242cc0b251cbd30c",
       "dependsOn": [
         "pkg:cargo/base64@0.22",
         "pkg:cargo/handler",
@@ -80906,7 +80928,7 @@
         "pkg:gem/sinatra@4.0",
         "pkg:gem/sinatra@4.2",
         "pkg:golang/github.com/go-resty/resty/v2@2.11.0",
-        "pkg:golang/github.com/open-runtimes/types-for-go/v4@4.0.11",
+        "pkg:golang/github.com/open-runtimes/types-for-go/v4@4.1.1",
         "pkg:golang/openruntimes/handler@0.0.0",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.11",
         "pkg:maven/com.google.code.gson/gson@2.9.0",
@@ -81678,6 +81700,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/serde_json@1.0.157",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/serde_urlencoded@0.7.1",
       "dependsOn": []
     },
@@ -82094,7 +82120,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/github.com/open-runtimes/types-for-go/v4@4.0.11",
+      "ref": "pkg:golang/github.com/open-runtimes/types-for-go/v4@4.1.1",
       "dependsOn": []
     },
     {
@@ -94775,6 +94801,39 @@
       ]
     },
     {
+      "id": "GHSA-2q44-jvmf-fqjp",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2q44-jvmf-fqjp"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@6.1.3",
+          "versions": [
+            {
+              "version": "6.1.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/django/requirements.txt"
+        }
+      ]
+    },
+    {
       "id": "GHSA-2r2f-g8mw-9gvr",
       "source": {
         "name": "OSV",
@@ -95141,6 +95200,39 @@
       ]
     },
     {
+      "id": "GHSA-2xp8-p559-r942",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-2xp8-p559-r942"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/css-what@6.2.2",
+          "versions": [
+            {
+              "version": "6.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/analog/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-2xp9-vwfh-vxw4",
       "source": {
         "name": "OSV",
@@ -95302,6 +95394,105 @@
         {
           "name": "atruss:manifest_file",
           "value": "tests/resources/functions/sveltekit/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-343g-5v7x-x325",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-343g-5v7x-x325"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/tar@6.2.1",
+          "versions": [
+            {
+              "version": "6.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/analog/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-343g-5v7x-x325",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-343g-5v7x-x325"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/tar@7.5.1",
+          "versions": [
+            {
+              "version": "7.5.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/analog/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-343g-5v7x-x325",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-343g-5v7x-x325"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/tar@7.5.11",
+          "versions": [
+            {
+              "version": "7.5.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "runtimes/node/versions/latest/package-lock.json"
         }
       ]
     },
@@ -100034,6 +100225,39 @@
       ]
     },
     {
+      "id": "GHSA-4x64-245j-54h4",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-4x64-245j-54h4"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/css-what@6.2.2",
+          "versions": [
+            {
+              "version": "6.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/analog/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-4xfp-4pfp-89wg",
       "source": {
         "name": "OSV",
@@ -101683,6 +101907,105 @@
         {
           "name": "atruss:manifest_file",
           "value": "tests/resources/functions/python/ml-3.14/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5qxq-cgm8-6j7r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/tar@6.2.1",
+          "versions": [
+            {
+              "version": "6.2.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/analog/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5qxq-cgm8-6j7r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/tar@7.5.1",
+          "versions": [
+            {
+              "version": "7.5.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/analog/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-5qxq-cgm8-6j7r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/tar@7.5.11",
+          "versions": [
+            {
+              "version": "7.5.11",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "runtimes/node/versions/latest/package-lock.json"
         }
       ]
     },
@@ -104513,6 +104836,39 @@
       ]
     },
     {
+      "id": "GHSA-6v66-qxmf-99r3",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-6v66-qxmf-99r3"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@6.1.3",
+          "versions": [
+            {
+              "version": "6.1.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/django/requirements.txt"
+        }
+      ]
+    },
+    {
       "id": "GHSA-6wfh-89q8-44jq",
       "source": {
         "name": "OSV",
@@ -106696,6 +107052,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "tests/resources/functions/analog/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-863v-qwvv-xg3r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-863v-qwvv-xg3r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@6.1.3",
+          "versions": [
+            {
+              "version": "6.1.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/django/requirements.txt"
         }
       ]
     },
@@ -109769,6 +110158,39 @@
       ]
     },
     {
+      "id": "GHSA-9j36-46c5-8qff",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-9j36-46c5-8qff"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/css-what@6.2.2",
+          "versions": [
+            {
+              "version": "6.2.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/analog/package-lock.json"
+        }
+      ]
+    },
+    {
       "id": "GHSA-9j4v-pp28-mxv7",
       "source": {
         "name": "OSV",
@@ -111736,6 +112158,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "tests/resources/functions/angular/package-lock.json"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c7wh-8726-4mmj",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-c7wh-8726-4mmj"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@6.1.3",
+          "versions": [
+            {
+              "version": "6.1.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/django/requirements.txt"
         }
       ]
     },
@@ -114400,6 +114855,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "runtimes/rust/versions/latest/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fh3p-824r-m74q",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-fh3p-824r-m74q"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@6.1.3",
+          "versions": [
+            {
+              "version": "6.1.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/django/requirements.txt"
         }
       ]
     },
@@ -118957,6 +119445,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "tests/resources/functions/python/ml-3.14/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-hp5x-9rj6-742r",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-hp5x-9rj6-742r"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@6.1.3",
+          "versions": [
+            {
+              "version": "6.1.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/django/requirements.txt"
         }
       ]
     },
@@ -126856,6 +127377,39 @@
         {
           "name": "atruss:manifest_file",
           "value": "tests/resources/functions/python/ml-3.14/requirements.txt"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-q4vj-h54x-h77f",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GHSA-q4vj-h54x-h77f"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/django@6.1.3",
+          "versions": [
+            {
+              "version": "6.1.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "REACHABLE_FROM_RUNTIME"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/django/requirements.txt"
         }
       ]
     },
@@ -139350,6 +139904,72 @@
       "source": {
         "name": "OSV",
         "url": "https://osv.dev/vulnerability/GO-2026-6866"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.17.0",
+          "versions": [
+            {
+              "version": "0.17.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/go/latest/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7051",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-7051"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.17.0",
+          "versions": [
+            {
+              "version": "0.17.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/go/latest/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7052",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-7052"
       },
       "ratings": [
         {
@@ -154330,6 +154950,105 @@
         {
           "name": "atruss:manifest_file",
           "value": "runtimes/rust/versions/latest/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0649"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.149",
+          "versions": [
+            {
+              "version": "1.0.149",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/rust/latest/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0650"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.149",
+          "versions": [
+            {
+              "version": "1.0.149",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/rust/latest/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0659"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.149",
+          "versions": [
+            {
+              "version": "1.0.149",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "tests/resources/functions/rust/latest/Cargo.lock"
         }
       ]
     }

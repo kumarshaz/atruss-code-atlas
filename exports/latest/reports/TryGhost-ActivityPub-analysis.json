@@ -1,18 +1,18 @@
 {
   "repository": "TryGhost/ActivityPub",
-  "sha": "52ef2fdaf164b3b50c95cb41ec192f3a12a14b2d",
+  "sha": "ecb29f4e4d77af622810855690ea0c1e7e70f526",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 310,
-    "loc": 83045,
-    "sloc": 67417,
-    "component_count": 69,
+    "files_analyzed": 314,
+    "loc": 84655,
+    "sloc": 68719,
+    "component_count": 74,
     "avg_cyclomatic_complexity": 3.18,
     "max_cyclomatic_complexity": 45,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 2.43,
     "max_cognitive_complexity": 90,
-    "duplication_pct": 90.87,
+    "duplication_pct": 90.61,
     "dead_code_count": 1,
     "dead_code_symbols": [
       {
@@ -30,9 +30,9 @@
       },
       {
         "file": "src/http/api/views/account.posts.view.ts",
-        "loc": 1055,
-        "cyclomatic": 121,
-        "cognitive": 150
+        "loc": 1056,
+        "cyclomatic": 124,
+        "cognitive": 148
       },
       {
         "file": "src/account/account.service.ts",
@@ -48,9 +48,9 @@
       },
       {
         "file": "src/post/post.service.ts",
-        "loc": 581,
-        "cyclomatic": 72,
-        "cognitive": 86
+        "loc": 600,
+        "cyclomatic": 73,
+        "cognitive": 88
       },
       {
         "file": "src/integration/bluesky.service.ts",
@@ -72,9 +72,9 @@
       },
       {
         "file": "src/http/middleware/role-guard.ts",
-        "loc": 436,
-        "cyclomatic": 43,
-        "cognitive": 63
+        "loc": 441,
+        "cyclomatic": 46,
+        "cognitive": 65
       },
       {
         "file": "src/mq/gcloud-pubsub-push/mq.ts",
@@ -90,13 +90,13 @@
       },
       {
         "file": "src/post/post.entity.ts",
-        "loc": 753,
-        "cyclomatic": 58,
-        "cognitive": 48
+        "loc": 749,
+        "cyclomatic": 59,
+        "cognitive": 46
       },
       {
         "file": "src/http/api/post.controller.ts",
-        "loc": 760,
+        "loc": 759,
         "cyclomatic": 60,
         "cognitive": 44
       },
@@ -108,19 +108,19 @@
       },
       {
         "file": "src/instrumentation.ts",
-        "loc": 226,
-        "cyclomatic": 26,
+        "loc": 230,
+        "cyclomatic": 27,
         "cognitive": 38
       },
       {
         "file": "src/lookup-helpers.ts",
-        "loc": 331,
+        "loc": 332,
         "cyclomatic": 40,
         "cognitive": 37
       },
       {
         "file": "src/account/utils.ts",
-        "loc": 210,
+        "loc": 213,
         "cyclomatic": 57,
         "cognitive": 35
       },
@@ -591,6 +591,11 @@
       },
       {
         "source_file": "features/step_definitions/index.js",
+        "target_symbol": "text",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "features/step_definitions/index.js",
         "target_symbol": "title",
         "confidence": 0.8
       },
@@ -668,14 +673,9 @@
         "source_file": "features/step_definitions/internal_account_steps.js",
         "target_symbol": "waitForAPObjectInFeed",
         "confidence": 1.0
-      },
-      {
-        "source_file": "features/step_definitions/internal_account_steps.js",
-        "target_symbol": "waitForItemInFeed",
-        "confidence": 1.0
       }
     ],
-    "test_file_count": 131,
+    "test_file_count": 133,
     "framework": "TypeScript",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -721,7 +721,7 @@
             },
             {
               "name": "Set up Node.js",
-              "uses": "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+              "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
               "with": {
                 "node-version-file": ".nvmrc",
                 "cache": "pnpm"
@@ -1272,7 +1272,7 @@
           "if": "always()",
           "steps": [
             {
-              "uses": "tryghost/actions/actions/slack-build@092d770ffc99d32483573e667d95bbd4e51ca04a",
+              "uses": "tryghost/actions/actions/slack-build@7175649ed4bc01320b1352fda84fbd3dcb263f8a",
               "if": "contains(needs.*.result, 'failure') && github.event_name == 'push' && github.ref == 'refs/heads/main'",
               "with": {
                 "status": "failure"
@@ -2436,7 +2436,7 @@
             },
             {
               "name": "Self-hosted Renovate",
-              "uses": "renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5",
+              "uses": "renovatebot/github-action@0f8f1d776438c9c3eac685549bef128e74fc332d",
               "with": {
                 "token": "${{ steps.app-token.outputs.token }}"
               },
@@ -2892,6 +2892,34 @@
       "dependencies": []
     },
     {
+      "name": "POST_actions_block_:id",
+      "type": "API_ROUTE",
+      "file": "src/http/api/block.controller.unit.test.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "POST_actions_unblock_:id",
+      "type": "API_ROUTE",
+      "file": "src/http/api/block.controller.unit.test.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "POST_actions_block_domain_:domain",
+      "type": "API_ROUTE",
+      "file": "src/http/api/block.controller.unit.test.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "POST_actions_unblock_domain_:domain",
+      "type": "API_ROUTE",
+      "file": "src/http/api/block.controller.unit.test.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "BlueskyController",
       "type": "API_ROUTE",
       "file": "src/http/api/bluesky.controller.ts",
@@ -3032,6 +3060,13 @@
       "dependencies": []
     },
     {
+      "name": "POST_push",
+      "type": "API_ROUTE",
+      "file": "src/http/middleware/pubsub-push-auth.unit.test.ts",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
       "name": "GET_test",
       "type": "API_ROUTE",
       "file": "src/http/middleware/role-guard.unit.test.ts",
@@ -3161,14 +3196,14 @@
     "overall_score": 38.26,
     "overall_grade": "F",
     "technical_debt_score": 61.74,
-    "remediation_hours": 99.86,
+    "remediation_hours": 99.81,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 47.28,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.18, max_cc=45, duplication=90.87%, dead_code=1"
+        "details": "avg_cc=3.18, max_cc=45, duplication=90.61%, dead_code=1"
       },
       "security": {
         "name": "Security",
@@ -3249,9 +3284,9 @@
     },
     {
       "name": "@biomejs/biome",
-      "version": "2.6.9",
+      "version": "2.6.10",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40biomejs/biome@2.6.9",
+      "purl": "pkg:npm/%40biomejs/biome@2.6.10",
       "manifest_file": "package.json",
       "line": 51,
       "is_direct": true,
@@ -3366,9 +3401,9 @@
     },
     {
       "name": "concurrently",
-      "version": "10.0.7",
+      "version": "10.1.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/concurrently@10.0.7",
+      "purl": "pkg:npm/concurrently@10.1.0",
       "manifest_file": "package.json",
       "line": 60,
       "is_direct": true,
@@ -3613,9 +3648,9 @@
     },
     {
       "name": "@opentelemetry/core",
-      "version": "3.1.1",
+      "version": "3.1.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40opentelemetry/core@3.1.1",
+      "purl": "pkg:npm/%40opentelemetry/core@3.1.2",
       "manifest_file": "package.json",
       "line": 81,
       "is_direct": true,
@@ -3626,9 +3661,9 @@
     },
     {
       "name": "@sentry/node",
-      "version": "11.21.0",
+      "version": "11.23.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40sentry/node@11.21.0",
+      "purl": "pkg:npm/%40sentry/node@11.23.0",
       "manifest_file": "package.json",
       "line": 82,
       "is_direct": true,
@@ -3795,9 +3830,9 @@
     },
     {
       "name": "node-html-parser",
-      "version": "9.0.7",
+      "version": "9.0.15",
       "ecosystem": "npm",
-      "purl": "pkg:npm/node-html-parser@9.0.7",
+      "purl": "pkg:npm/node-html-parser@9.0.15",
       "manifest_file": "package.json",
       "line": 95,
       "is_direct": true,
@@ -3904,7 +3939,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (90.87) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (90.61) exceeds policy threshold (15.0).",
       "source_component": "src/dispatchers.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -3991,21 +4026,21 @@
       "relationship": "DEPLOYS_TO"
     },
     {
-      "source": "5af88873-a3d3-4f9e-aa4c-77048fc825df",
+      "source": "2cbe3d06-20e3-4df6-b1e7-a3d5c5f90754",
       "source_type": "code_module",
       "target": "build.yml#build-main-images",
       "target_type": "ci_job",
       "relationship": "BUILT_BY"
     },
     {
-      "source": "5af88873-a3d3-4f9e-aa4c-77048fc825df",
+      "source": "2cbe3d06-20e3-4df6-b1e7-a3d5c5f90754",
       "source_type": "code_module",
       "target": "Dockerfile",
       "target_type": "container",
       "relationship": "PACKAGED_BY"
     },
     {
-      "source": "5af88873-a3d3-4f9e-aa4c-77048fc825df",
+      "source": "2cbe3d06-20e3-4df6-b1e7-a3d5c5f90754",
       "source_type": "code_module",
       "target": "docker-compose.yml",
       "target_type": "container",

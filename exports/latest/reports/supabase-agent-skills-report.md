@@ -59,7 +59,7 @@ graph TD;
 
 - **Overall Grade**: `D` (63.21/100)
 - **Technical Debt Score**: 36.79
-- **Estimated Remediation Effort**: 97.64h
+- **Estimated Remediation Effort**: 101.64h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -67,7 +67,7 @@ graph TD;
 | Dependency Health | `A` | 95.38 | 0.15 | dependencies=119, outdated=0, vulnerable=11, has_lockfile=True |
 | Maintainability | `A` | 94.00 | 0.15 | avg_cognitive=1.43, max_cognitive=6, fitness_violations=1, oversized_files=0 |
 | Pipeline Health | `D` | 62.00 | 0.15 | workflows=2, operational_antipatterns=5, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=73, secrets=0, pipeline_security_findings=3 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=77, secrets=0, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -76,7 +76,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 119 | **Vulnerabilities**: 73 | **Secrets**: 0
+- **Dependencies Parsed**: 119 | **Vulnerabilities**: 77 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23hp-3jrh-7fpw`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -84,6 +84,8 @@ graph TD;
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-28wg-ghj8-5hjv`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v37-7h3g-55p8`** `nanoid` `3.3.11` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4pf9-5fpx-xmr6`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -92,6 +94,8 @@ graph TD;
 - **[MEDIUM] `GHSA-52cp-r559-cp3m`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5qxq-cgm8-6j7r`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5qxq-cgm8-6j7r`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `vite` `7.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.5.8` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -115,10 +119,6 @@ graph TD;
 - **[MEDIUM] `GHSA-gvrf-jx37-rjv5`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-gvrf-jx37-rjv5`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-gvwx-54wh-qm9j`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-gvwx-54wh-qm9j`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-h67p-54hq-rp68`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hqgx-p3r3-2cfg`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-hqgx-p3r3-2cfg`** `tar` `7.5.15` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `@types/node` `22.0.0` (npm, `package.json`)
@@ -163,18 +163,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_15cf0388_c155_49e4_93ce_0dbdb04381f4["15cf0388-c155-49e4-93ce-0dbdb04381f4"]:::atlasCategory
+        mod_93c7810d_047a_4008_a237_ffc1e5f27ede["93c7810d-047a-4008-a237-ffc1e5f27ede"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_test["ci.yml#test"]:::atlasJob
         job_release_yml_release["release.yml#release"]:::atlasJob
     end
-    mod_15cf0388_c155_49e4_93ce_0dbdb04381f4 -->|BUILT_BY| job_ci_yml_test
-    mod_15cf0388_c155_49e4_93ce_0dbdb04381f4 -->|DEPLOYED_BY| job_release_yml_release
+    mod_93c7810d_047a_4008_a237_ffc1e5f27ede -->|BUILT_BY| job_ci_yml_test
+    mod_93c7810d_047a_4008_a237_ffc1e5f27ede -->|DEPLOYED_BY| job_release_yml_release
 ```
 
-- `15cf0388-c155-49e4-93ce-0dbdb04381f4` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
-- `15cf0388-c155-49e4-93ce-0dbdb04381f4` (code_module) --[DEPLOYED_BY]--> `release.yml#release` (ci_job)
+- `93c7810d-047a-4008-a237-ffc1e5f27ede` (code_module) --[BUILT_BY]--> `ci.yml#test` (ci_job)
+- `93c7810d-047a-4008-a237-ffc1e5f27ede` (code_module) --[DEPLOYED_BY]--> `release.yml#release` (ci_job)
 
 
 ## CI/CD Pipeline Topology

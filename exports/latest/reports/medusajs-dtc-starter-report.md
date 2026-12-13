@@ -6,33 +6,33 @@ description: Arc42 and Pipeline report for medusajs/dtc-starter
 # Repository Architecture Analysis: medusajs/dtc-starter
 
 ## Metadata
-- **SHA**: `e28c34a1707b413d3af5cf808a683a22c750f729`
+- **SHA**: `a7f4c9c8b5af171dcd87b89e4bd6d5f5a1cb357e`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.6
+- **avg_cognitive_complexity**: 2.61
 - **avg_cyclomatic_complexity**: 3.3
 - **component_count**: 48
 - **dead_code_count**: 1
 - **dead_code_symbols**: 1 entry(ies)
-- **duplication_pct**: 71.7
+- **duplication_pct**: 71.64
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 290
+- **files_analyzed**: 291
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Next.js
 - **import_edges**: 100 entry(ies)
-- **loc**: 20696
+- **loc**: 20724
 - **max_cognitive_complexity**: 46
 - **max_cyclomatic_complexity**: 35
-- **sloc**: 18116
+- **sloc**: 18137
 
 # Architecture: medusajs/dtc-starter
 
 ## Context
 - **Repository**: `medusajs/dtc-starter`
-- **SHA**: `e28c34a1707b413d3af5cf808a683a22c750f729`
+- **SHA**: `a7f4c9c8b5af171dcd87b89e4bd6d5f5a1cb357e`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: Next.js
 
@@ -114,22 +114,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (52.55/100)
-- **Technical Debt Score**: 47.45
-- **Estimated Remediation Effort**: 115.45h
+- **Overall Grade**: `F` (52.56/100)
+- **Technical Debt Score**: 47.44
+- **Estimated Remediation Effort**: 101.44h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 46.80 | 0.20 | avg_cc=3.30, max_cc=35, duplication=71.70%, dead_code=1 |
-| Dependency Health | `A` | 98.95 | 0.15 | dependencies=1770, outdated=0, vulnerable=37, has_lockfile=True |
-| Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=2.60, max_cognitive=46, fitness_violations=3, oversized_files=1 |
+| Code Quality | `F` | 46.80 | 0.20 | avg_cc=3.30, max_cc=35, duplication=71.64%, dead_code=1 |
+| Dependency Health | `A` | 98.99 | 0.15 | dependencies=1779, outdated=0, vulnerable=36, has_lockfile=True |
+| Maintainability | `F` | 52.00 | 0.15 | avg_cognitive=2.61, max_cognitive=46, fitness_violations=3, oversized_files=1 |
 | Pipeline Health | `A` | 97.00 | 0.15 | workflows=1, operational_antipatterns=1, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=81, secrets=0, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=67, secrets=0, pipeline_security_findings=1 |
 | Test Coverage | `F` | 40.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=False |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (71.7) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (71.64) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (46.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (35.0) exceeds policy threshold (20.0).
 
@@ -139,23 +139,21 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 1770 | **Vulnerabilities**: 81 | **Secrets**: 0
+- **Dependencies Parsed**: 1779 | **Vulnerabilities**: 67 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2464-fhr4-w9xw`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-25mm-r35j-6hgm`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.15.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `4.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2g4f-4pwh-qvx6`** `ajv` `8.13.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3qcw-2rhx-2726`** `turbo` `2.0.14` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3wwj-8j6r-q339`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.12.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4mjr-xmp4-gh2g`** `qs` `6.15.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4pf9-5fpx-xmr6`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4x5r-pxfx-6jf8`** `@babel/core` `7.17.5` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-673q-mjm6-r5xr`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-673q-mjm6-r5xr`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5qxq-cgm8-6j7r`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-68fv-2mgg-jv7q`** `source-map-js` `1.2.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6g55-p6wh-862q`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `1.1.18` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -167,8 +165,7 @@ graph TD;
 - **[MEDIUM] `GHSA-72fp-85cc-g945`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7c32-79xj-j3jp`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7fh5-64p2-3v2j`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7qx7-33qx-rqx2`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-7qx7-33qx-rqx2`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-85hq-9rm8-3w8q`** `protobufjs` `7.6.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-8r9p-f939-6h3c`** `follow-redirects` `1.16.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-9239-v992-p74f`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-98v3-7xjr-fg83`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -178,10 +175,13 @@ graph TD;
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.4` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-f3mh-rxg3-f5g2`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-f3mh-rxg3-f5g2`** `next` `16.3.8` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-ffhw-4r4q-5cwv`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-fxqj-rqcc-2cmp`** `postcss` `8.4.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-ghv9-86vm-4v8m`** `cross-spawn` `7.0.6` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-gvrf-jx37-rjv5`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hcf7-66rw-9f5r`** `turbo` `2.0.14` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-hqgx-p3r3-2cfg`** `tar` `7.5.24` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `@adyen/adyen-web` `6.46.0` (npm, `apps/storefront/package.json`)
@@ -214,7 +214,7 @@ graph TD;
 - `@medusajs/js-sdk` `2.23.2` (npm, `apps/storefront/package.json`)
 - `@medusajs/js-sdk` `2.23.2` (npm, `pnpm-lock.yaml`)
 - `@medusajs/medusa` `2.23.2` (npm, `apps/backend/package.json`)
-- ... (+1740 more dependencies)
+- ... (+1749 more dependencies)
 
 
 ## CI/CD Pipeline Topology

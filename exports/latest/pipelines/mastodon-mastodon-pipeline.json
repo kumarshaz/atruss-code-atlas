@@ -1,8 +1,8 @@
 {
   "org": "mastodon",
   "repository": "mastodon",
-  "sha": "ab887225484f536d617f6bce2fb209a550853a94",
-  "analyzed_at": "2026-12-06T16:10:30Z",
+  "sha": "a86e3ea2f8f4cdaf5c6bb648703fb8b4c7fc8c9d",
+  "analyzed_at": "2026-12-13T22:37:39Z",
   "workflows": [
     {
       "id": "build-container-image.yml",
@@ -878,168 +878,6 @@
       ]
     },
     {
-      "id": "format-check.yml",
-      "path": ".github/workflows/format-check.yml",
-      "name": "Check formatting",
-      "triggers": [
-        "merge_group",
-        "push",
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "lint",
-          "name": "lint",
-          "runner": "ubuntu-26.04",
-          "steps_count": 3,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "lint": 0.0
-        },
-        "pagerank": {
-          "lint": 1.0
-        },
-        "downstream_impact": {
-          "lint": []
-        },
-        "critical_nodes": [
-          "lint"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/format-check.yml",
-          "start_line": 2,
-          "end_line": 8,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        }
-      ]
-    },
-    {
-      "id": "lint-css.yml",
-      "path": ".github/workflows/lint-css.yml",
-      "name": "CSS Linting",
-      "triggers": [
-        "merge_group",
-        "push",
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "lint",
-          "name": "lint",
-          "runner": "ubuntu-26.04",
-          "steps_count": 3,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "lint": 0.0
-        },
-        "pagerank": {
-          "lint": 1.0
-        },
-        "downstream_impact": {
-          "lint": []
-        },
-        "critical_nodes": [
-          "lint"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/lint-css.yml",
-          "start_line": 2,
-          "end_line": 18,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        }
-      ]
-    },
-    {
-      "id": "lint-haml.yml",
-      "path": ".github/workflows/lint-haml.yml",
-      "name": "Haml Linting",
-      "triggers": [
-        "merge_group",
-        "push",
-        "pull_request"
-      ],
-      "jobs": [
-        {
-          "id": "lint",
-          "name": "lint",
-          "runner": "ubuntu-26.04",
-          "steps_count": 3,
-          "needs": []
-        }
-      ],
-      "dag_metrics": {
-        "node_count": 1,
-        "edge_count": 0,
-        "is_valid_dag": true,
-        "max_depth": 0
-      },
-      "cross_workflow_edges": [],
-      "blast_radius": {
-        "betweenness_centrality": {
-          "lint": 0.0
-        },
-        "pagerank": {
-          "lint": 1.0
-        },
-        "downstream_impact": {
-          "lint": []
-        },
-        "critical_nodes": [
-          "lint"
-        ],
-        "max_blast_radius": 0
-      },
-      "anti_patterns": [
-        {
-          "rule_id": "ATRUSS-PIPE-011",
-          "type": "EXCESSIVE_PERMISSIONS",
-          "severity": "HIGH",
-          "message": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions.",
-          "entity_type": "PIPELINE",
-          "file_source": ".github/workflows/lint-haml.yml",
-          "start_line": 2,
-          "end_line": 17,
-          "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-        }
-      ]
-    },
-    {
       "id": "lint-js.yml",
       "path": ".github/workflows/lint-js.yml",
       "name": "JavaScript Linting",
@@ -1088,7 +926,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-js.yml",
           "start_line": 2,
-          "end_line": 21,
+          "end_line": 8,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         }
       ]
@@ -1142,7 +980,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/lint-ruby.yml",
           "start_line": 2,
-          "end_line": 18,
+          "end_line": 22,
           "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
         }
       ]
@@ -1401,7 +1239,7 @@
           "id": "test-e2e",
           "name": "End to End testing (.ruby-version)",
           "runner": "ubuntu-26.04",
-          "steps_count": 12,
+          "steps_count": 13,
           "needs": [
             "build"
           ]
@@ -1495,8 +1333,8 @@
           "message": "Job 'test-search' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/test-ruby.yml",
-          "start_line": 344,
-          "end_line": 344,
+          "start_line": 347,
+          "end_line": 347,
           "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
         }
       ]

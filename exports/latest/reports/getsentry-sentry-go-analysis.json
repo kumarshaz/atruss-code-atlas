@@ -1,12 +1,12 @@
 {
   "repository": "getsentry/sentry-go",
-  "sha": "3d9041a1acaf43ce5a4cabd958811e21ee52d4bb",
+  "sha": "a50ca0c304f6fc1c5fe772f81742410e188ead28",
   "ecosystem": "Go",
   "metrics": {
-    "files_analyzed": 234,
-    "loc": 49176,
-    "sloc": 40527,
-    "component_count": 234,
+    "files_analyzed": 232,
+    "loc": 49267,
+    "sloc": 40599,
+    "component_count": 232,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
     "ast_engine": "fallback",
@@ -1595,18 +1595,6 @@
       "line": 1
     },
     {
-      "name": "notrace",
-      "type": "module",
-      "file": "internal/testutils/notrace.go",
-      "line": 1
-    },
-    {
-      "name": "race",
-      "type": "module",
-      "file": "internal/testutils/race.go",
-      "line": 1
-    },
-    {
       "name": "outgoing",
       "type": "module",
       "file": "internal/traceutils/outgoing.go",
@@ -1962,10 +1950,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 68.58,
+    "overall_score": 68.6,
     "overall_grade": "D",
-    "technical_debt_score": 31.42,
-    "remediation_hours": 32.36,
+    "technical_debt_score": 31.4,
+    "remediation_hours": 45.35,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -1979,7 +1967,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=21, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=34, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -1997,10 +1985,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 82.87,
+        "score": 83.02,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=328, outdated=0, vulnerable=14, has_lockfile=False"
+        "details": "dependencies=328, outdated=0, vulnerable=13, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -3238,7 +3226,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -3384,7 +3374,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -3898,7 +3890,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -4254,7 +4248,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -4517,7 +4513,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -4843,9 +4841,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GO-2026-6278"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "github.com/imkira/go-interpol",
@@ -5382,7 +5378,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -5918,7 +5916,9 @@
       "latest_version": null,
       "vulnerability_ids": [
         "GO-2026-6860",
-        "GO-2026-6866"
+        "GO-2026-6866",
+        "GO-2026-7051",
+        "GO-2026-7052"
       ]
     },
     {
@@ -6366,6 +6366,32 @@
       "line": 113
     },
     {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crosstest/go.mod",
+      "line": 113
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "crosstest/go.mod",
+      "line": 113
+    },
+    {
       "id": "GO-2026-6860",
       "package": "golang.org/x/net",
       "purl": "pkg:golang/golang.org/x/net@0.60.0",
@@ -6380,6 +6406,32 @@
     },
     {
       "id": "GO-2026-6866",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "echo/go.mod",
+      "line": 13
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "echo/go.mod",
+      "line": 13
+    },
+    {
+      "id": "GO-2026-7052",
       "package": "golang.org/x/net",
       "purl": "pkg:golang/golang.org/x/net@0.60.0",
       "installed_version": "0.60.0",
@@ -6444,6 +6496,32 @@
       "line": 26
     },
     {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fiberv3/go.mod",
+      "line": 26
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "fiberv3/go.mod",
+      "line": 26
+    },
+    {
       "id": "GO-2026-5932",
       "package": "golang.org/x/crypto",
       "purl": "pkg:golang/golang.org/x/crypto@0.57.0",
@@ -6483,6 +6561,32 @@
       "line": 35
     },
     {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "gin/go.mod",
+      "line": 35
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "gin/go.mod",
+      "line": 35
+    },
+    {
       "id": "GO-2026-6860",
       "package": "golang.org/x/net",
       "purl": "pkg:golang/golang.org/x/net@0.60.0",
@@ -6509,17 +6613,30 @@
       "line": 18
     },
     {
-      "id": "GO-2026-6278",
-      "package": "github.com/gorilla/websocket",
-      "purl": "pkg:golang/github.com/gorilla/websocket@1.5.3",
-      "installed_version": "1.5.3",
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
       "fixed_version": null,
       "severity": "MEDIUM",
       "cvss_score": null,
       "summary": "",
       "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "iris/go.mod",
-      "line": 31
+      "manifest_file": "grpc/go.mod",
+      "line": 18
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "grpc/go.mod",
+      "line": 18
     },
     {
       "id": "GO-2026-5932",
@@ -6561,6 +6678,32 @@
       "line": 72
     },
     {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "iris/go.mod",
+      "line": 72
+    },
+    {
+      "id": "GO-2026-7052",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "iris/go.mod",
+      "line": 72
+    },
+    {
       "id": "GO-2026-6860",
       "package": "golang.org/x/net",
       "purl": "pkg:golang/golang.org/x/net@0.60.0",
@@ -6575,6 +6718,32 @@
     },
     {
       "id": "GO-2026-6866",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/otlp/go.mod",
+      "line": 27
+    },
+    {
+      "id": "GO-2026-7051",
+      "package": "golang.org/x/net",
+      "purl": "pkg:golang/golang.org/x/net@0.60.0",
+      "installed_version": "0.60.0",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "otel/otlp/go.mod",
+      "line": 27
+    },
+    {
+      "id": "GO-2026-7052",
       "package": "golang.org/x/net",
       "purl": "pkg:golang/golang.org/x/net@0.60.0",
       "installed_version": "0.60.0",

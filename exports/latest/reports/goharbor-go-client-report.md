@@ -139,7 +139,7 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 
 - **Overall Grade**: `D` (65.31/100)
 - **Technical Debt Score**: 34.69
-- **Estimated Remediation Effort**: 58.67h
+- **Estimated Remediation Effort**: 60.67h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -147,12 +147,12 @@ Showing top 60 representative components out of 250 across 2 module group(s):
 | Dependency Health | `C` | 78.10 | 0.15 | dependencies=29, outdated=0, vulnerable=4, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
 | Pipeline Health | `F` | 54.00 | 0.15 | workflows=2, operational_antipatterns=4, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=45, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=47, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=False, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 29 | **Vulnerabilities**: 45 | **Secrets**: 0
+- **Dependencies Parsed**: 29 | **Vulnerabilities**: 47 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-2wrh-6pvc-2jm9`** `golang.org/x/net` `0.0.0-20210902165921-8d991716f632` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -237,18 +237,18 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_e355c91b_7d7b_4050_a247_8efed9e5721b["e355c91b-7d7b-4050-a247-8efed9e5721b"]:::atlasCategory
+        mod_391a14d7_fd11_4bfb_a97e_3befea2e2e9e["391a14d7-fd11-4bfb-a97e-3befea2e2e9e"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_prepare_new_version_yml_prepare_new_release["prepare-new-version.yml#prepare_new_release"]:::atlasJob
         job_tag_release_yml_release_version["tag-release.yml#release_version"]:::atlasJob
     end
-    mod_e355c91b_7d7b_4050_a247_8efed9e5721b -->|DEPLOYED_BY| job_prepare_new_version_yml_prepare_new_release
-    mod_e355c91b_7d7b_4050_a247_8efed9e5721b -->|DEPLOYED_BY| job_tag_release_yml_release_version
+    mod_391a14d7_fd11_4bfb_a97e_3befea2e2e9e -->|DEPLOYED_BY| job_prepare_new_version_yml_prepare_new_release
+    mod_391a14d7_fd11_4bfb_a97e_3befea2e2e9e -->|DEPLOYED_BY| job_tag_release_yml_release_version
 ```
 
-- `e355c91b-7d7b-4050-a247-8efed9e5721b` (code_module) --[DEPLOYED_BY]--> `prepare-new-version.yml#prepare_new_release` (ci_job)
-- `e355c91b-7d7b-4050-a247-8efed9e5721b` (code_module) --[DEPLOYED_BY]--> `tag-release.yml#release_version` (ci_job)
+- `391a14d7-fd11-4bfb-a97e-3befea2e2e9e` (code_module) --[DEPLOYED_BY]--> `prepare-new-version.yml#prepare_new_release` (ci_job)
+- `391a14d7-fd11-4bfb-a97e-3befea2e2e9e` (code_module) --[DEPLOYED_BY]--> `tag-release.yml#release_version` (ci_job)
 
 
 ## CI/CD Pipeline Topology

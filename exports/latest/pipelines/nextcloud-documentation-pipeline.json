@@ -1,8 +1,8 @@
 {
   "org": "nextcloud",
   "repository": "documentation",
-  "sha": "51f8d4fde051704a0d52ed937285dd616576e254",
-  "analyzed_at": "2026-12-06T16:10:33Z",
+  "sha": "d302ecfdc8f118c38c0623b0ec0e230c548e3db9",
+  "analyzed_at": "2026-12-13T22:37:43Z",
   "workflows": [
     {
       "id": "block-merge-eol.yml",
@@ -1479,6 +1479,59 @@
           "file_source": ".github/workflows/transifex.yml",
           "start_line": 9,
           "end_line": 32,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        }
+      ]
+    },
+    {
+      "id": "update-ocp-events.yml",
+      "path": ".github/workflows/update-ocp-events.yml",
+      "name": "Update OCP events",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "jobs": [
+        {
+          "id": "update-ocp-events",
+          "name": "update-ocp-events",
+          "runner": "ubuntu-latest",
+          "steps_count": 7,
+          "needs": []
+        }
+      ],
+      "dag_metrics": {
+        "node_count": 1,
+        "edge_count": 0,
+        "is_valid_dag": true,
+        "max_depth": 0
+      },
+      "cross_workflow_edges": [],
+      "blast_radius": {
+        "betweenness_centrality": {
+          "update-ocp-events": 0.0
+        },
+        "pagerank": {
+          "update-ocp-events": 1.0
+        },
+        "downstream_impact": {
+          "update-ocp-events": []
+        },
+        "critical_nodes": [
+          "update-ocp-events"
+        ],
+        "max_blast_radius": 0
+      },
+      "anti_patterns": [
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'update-ocp-events' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/update-ocp-events.yml",
+          "start_line": 15,
+          "end_line": 67,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

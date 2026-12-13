@@ -1,18 +1,18 @@
 {
   "repository": "RocketChat/Rocket.Chat.Electron",
-  "sha": "230a125b72b2eda4a356f72369406639b1ccf920",
+  "sha": "f1eafd5094fd9bea6078602a0c120c0a17802930",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 768,
-    "loc": 128177,
-    "sloc": 106579,
+    "files_analyzed": 769,
+    "loc": 128389,
+    "sloc": 106747,
     "component_count": 179,
     "avg_cyclomatic_complexity": 3.5,
     "max_cyclomatic_complexity": 126,
     "ast_engine": "tree-sitter",
     "avg_cognitive_complexity": 3.42,
     "max_cognitive_complexity": 199,
-    "duplication_pct": 85.93,
+    "duplication_pct": 85.9,
     "dead_code_count": 28,
     "dead_code_symbols": [
       {
@@ -183,9 +183,9 @@
       },
       {
         "file": "src/ui/main/rootWindow.ts",
-        "loc": 798,
-        "cyclomatic": 105,
-        "cognitive": 197
+        "loc": 793,
+        "cyclomatic": 104,
+        "cognitive": 196
       },
       {
         "file": "src/servers/supportedVersions/main.ts",
@@ -195,9 +195,9 @@
       },
       {
         "file": "src/ui/main/serverView/index.ts",
-        "loc": 1063,
-        "cyclomatic": 93,
-        "cognitive": 168
+        "loc": 1058,
+        "cyclomatic": 92,
+        "cognitive": 166
       },
       {
         "file": "skills/dev-app-verify/scripts/cdp.mjs",
@@ -213,9 +213,9 @@
       },
       {
         "file": "src/updates/main.ts",
-        "loc": 1062,
-        "cyclomatic": 97,
-        "cognitive": 140
+        "loc": 1115,
+        "cyclomatic": 107,
+        "cognitive": 154
       },
       {
         "file": "src/logViewerWindow/ipc.ts",
@@ -810,7 +810,7 @@
         "confidence": 0.5
       }
     ],
-    "test_file_count": 295,
+    "test_file_count": 296,
     "framework": "React (Vite)",
     "fitness_passed": false,
     "fitness_violation_count": 4
@@ -1281,6 +1281,14 @@
               "run": "yarn install"
             },
             {
+              "name": "Give the build its own version and update feed",
+              "shell": "bash",
+              "run": "base=$(node -p \"require('./package.json').version\")\ncase \"$base\" in *-*) sep=. ;; *) sep=- ;; esac\nversion=\"${base}${sep}pr.${{ github.event.pull_request.number }}.${{ github.run_number }}\"\nnode -e \"const fs = require('fs'); const p = JSON.parse(fs.readFileSync('package.json', 'utf8')); p.version = process.argv[1]; fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\\\\n');\" \"$version\"\nnode -e \"const fs = require('fs'); const c = JSON.parse(fs.readFileSync('electron-builder.json', 'utf8')); c.publish = [{ provider: 'generic', url: process.env.FEED_URL, channel: 'latest' }]; fs.writeFileSync('electron-builder.pr.json', JSON.stringify(c, null, 2));\"\necho \"APP_VERSION=$version\" >> \"$GITHUB_ENV\"\n",
+              "env": {
+                "FEED_URL": "https://s3.us-east-1.wasabisys.com/${{ secrets.WASABI_BUCKET_NAME }}/pr-${{ github.event.pull_request.number }}/${{ matrix.os }}/"
+              }
+            },
+            {
               "name": "Build app/",
               "run": "yarn build",
               "env": {
@@ -1371,7 +1379,7 @@
               "name": "Build Windows Package (Windows native)",
               "if": "${{ matrix.build-target == 'windows' }}",
               "shell": "pwsh",
-              "run": "Write-Host \"=== Building Windows Package Natively ===\" -ForegroundColor Cyan\n\n# Ensure jsign is accessible\n$jsignPath = \"C:\\ProgramData\\chocolatey\\lib\\jsign\\tools\"\nif (Test-Path \"$jsignPath\\jsign.cmd\") {\n  Write-Host \"✅ jsign.cmd found at $jsignPath\\jsign.cmd\" -ForegroundColor Green\n  $env:PATH = \"$jsignPath;$env:PATH\"\n  echo \"$jsignPath\" >> $env:GITHUB_PATH\n} else {\n  Write-Error \"❌ jsign.cmd not found at $jsignPath\\jsign.cmd\"\n  exit 1\n}\n\n# Resolve gcloud from PATH (setup-gcloud added it)\n$gcloudCmd = (Get-Command gcloud -ErrorAction SilentlyContinue)?.Source\nif ($gcloudCmd) {\n  Write-Host \"✅ gcloud resolved to: $gcloudCmd\" -ForegroundColor Green\n} else {\n  Write-Error \"❌ gcloud not found on PATH. Ensure setup-gcloud@v2 ran successfully.\"\n  exit 1\n}\n\nWrite-Host \"PATH includes: $env:PATH\" -ForegroundColor Cyan\n\n# Find Python installation for gcloud\nWrite-Host \"Locating Python installation...\" -ForegroundColor Yellow\n$pythonPaths = @(\n  \"C:\\hostedtoolcache\\windows\\Python\\*\\x64\\python.exe\",\n  \"C:\\Python*\\python.exe\",\n  \"C:\\Program Files\\Python*\\python.exe\",\n  \"$env:LOCALAPPDATA\\Programs\\Python\\Python*\\python.exe\"\n)\n\n$pythonExe = $null\nforeach ($path in $pythonPaths) {\n  $found = Get-ChildItem $path -ErrorAction SilentlyContinue | Select-Object -First 1\n  if ($found) {\n    $pythonExe = $found.FullName\n    break\n  }\n}\n\nif (-not $pythonExe) {\n  Write-Error \"Python not found in expected locations\"\n  exit 1\n}\n\nWrite-Host \"Found Python at: $pythonExe\" -ForegroundColor Green\n$env:CLOUDSDK_PYTHON = $pythonExe\n\n# Authenticate gcloud with service account\nWrite-Host \"Authenticating gcloud with service account...\" -ForegroundColor Yellow\n$gcpCredentials = \"$env:RUNNER_TEMP\\gcp-sa.json\"\nWrite-Host \"Service account credentials at: $gcpCredentials\" -ForegroundColor Cyan\n\n& $gcloudCmd auth activate-service-account --key-file=\"$gcpCredentials\"\nif ($LASTEXITCODE -ne 0) {\n  Write-Error \"Failed to activate service account\"\n  exit 1\n}\n\n# Set project from service account file\n$projectData = Get-Content $gcpCredentials | ConvertFrom-Json\n$projectId = $projectData.project_id\nWrite-Host \"Setting project to: $projectId\" -ForegroundColor Cyan\n& $gcloudCmd config set project $projectId\nif ($LASTEXITCODE -ne 0) {\n  Write-Error \"Failed to set project\"\n  exit 1\n}\n\n# Verify authentication is working\nWrite-Host \"Verifying gcloud authentication...\" -ForegroundColor Yellow\n# Never echo $tokenOutput: with 2>&1 it holds the access token on\n# success, and Actions cannot mask a value minted at runtime.\n$tokenOutput = & $gcloudCmd auth print-access-token 2>&1\nif ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($tokenOutput)) {\n  Write-Host \"✅ Google Cloud authentication successful\" -ForegroundColor Green\n} else {\n  Write-Host \"❌ Google Cloud authentication failed (exit code $LASTEXITCODE)\" -ForegroundColor Red\n  exit 1\n}\n\n# PR artifacts: nsis only (msi is a release-only target)\nyarn electron-builder --publish never --x64 --ia32 --arm64 --win nsis\n",
+              "run": "Write-Host \"=== Building Windows Package Natively ===\" -ForegroundColor Cyan\n\n# Ensure jsign is accessible\n$jsignPath = \"C:\\ProgramData\\chocolatey\\lib\\jsign\\tools\"\nif (Test-Path \"$jsignPath\\jsign.cmd\") {\n  Write-Host \"✅ jsign.cmd found at $jsignPath\\jsign.cmd\" -ForegroundColor Green\n  $env:PATH = \"$jsignPath;$env:PATH\"\n  echo \"$jsignPath\" >> $env:GITHUB_PATH\n} else {\n  Write-Error \"❌ jsign.cmd not found at $jsignPath\\jsign.cmd\"\n  exit 1\n}\n\n# Resolve gcloud from PATH (setup-gcloud added it)\n$gcloudCmd = (Get-Command gcloud -ErrorAction SilentlyContinue)?.Source\nif ($gcloudCmd) {\n  Write-Host \"✅ gcloud resolved to: $gcloudCmd\" -ForegroundColor Green\n} else {\n  Write-Error \"❌ gcloud not found on PATH. Ensure setup-gcloud@v2 ran successfully.\"\n  exit 1\n}\n\nWrite-Host \"PATH includes: $env:PATH\" -ForegroundColor Cyan\n\n# Find Python installation for gcloud\nWrite-Host \"Locating Python installation...\" -ForegroundColor Yellow\n$pythonPaths = @(\n  \"C:\\hostedtoolcache\\windows\\Python\\*\\x64\\python.exe\",\n  \"C:\\Python*\\python.exe\",\n  \"C:\\Program Files\\Python*\\python.exe\",\n  \"$env:LOCALAPPDATA\\Programs\\Python\\Python*\\python.exe\"\n)\n\n$pythonExe = $null\nforeach ($path in $pythonPaths) {\n  $found = Get-ChildItem $path -ErrorAction SilentlyContinue | Select-Object -First 1\n  if ($found) {\n    $pythonExe = $found.FullName\n    break\n  }\n}\n\nif (-not $pythonExe) {\n  Write-Error \"Python not found in expected locations\"\n  exit 1\n}\n\nWrite-Host \"Found Python at: $pythonExe\" -ForegroundColor Green\n$env:CLOUDSDK_PYTHON = $pythonExe\n\n# Authenticate gcloud with service account\nWrite-Host \"Authenticating gcloud with service account...\" -ForegroundColor Yellow\n$gcpCredentials = \"$env:RUNNER_TEMP\\gcp-sa.json\"\nWrite-Host \"Service account credentials at: $gcpCredentials\" -ForegroundColor Cyan\n\n& $gcloudCmd auth activate-service-account --key-file=\"$gcpCredentials\"\nif ($LASTEXITCODE -ne 0) {\n  Write-Error \"Failed to activate service account\"\n  exit 1\n}\n\n# Set project from service account file\n$projectData = Get-Content $gcpCredentials | ConvertFrom-Json\n$projectId = $projectData.project_id\nWrite-Host \"Setting project to: $projectId\" -ForegroundColor Cyan\n& $gcloudCmd config set project $projectId\nif ($LASTEXITCODE -ne 0) {\n  Write-Error \"Failed to set project\"\n  exit 1\n}\n\n# Verify authentication is working\nWrite-Host \"Verifying gcloud authentication...\" -ForegroundColor Yellow\n# Never echo $tokenOutput: with 2>&1 it holds the access token on\n# success, and Actions cannot mask a value minted at runtime.\n$tokenOutput = & $gcloudCmd auth print-access-token 2>&1\nif ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($tokenOutput)) {\n  Write-Host \"✅ Google Cloud authentication successful\" -ForegroundColor Green\n} else {\n  Write-Host \"❌ Google Cloud authentication failed (exit code $LASTEXITCODE)\" -ForegroundColor Red\n  exit 1\n}\n\n# PR artifacts: nsis only (msi is a release-only target)\nyarn electron-builder --config electron-builder.pr.json --publish never --x64 --ia32 --arm64 --win nsis\n",
               "env": {
                 "WIN_KMS_KEY_RESOURCE": "${{ secrets.WIN_KMS_KEY_RESOURCE }}",
                 "WIN_CERT_FILE": "${{ runner.temp }}\\codesigning\\user.crt",
@@ -1381,7 +1389,7 @@
             {
               "name": "Build MacOS Package",
               "if": "${{ matrix.build-target == 'mac' }}",
-              "run": "sudo mdutil -a -i off\n# PR artifacts: dmg only (pkg/zip/mas are release-only targets)\nyarn electron-builder --publish never --mac dmg --universal\n",
+              "run": "sudo mdutil -a -i off\n# PR artifacts: dmg, plus the zip that the updater installs (pkg/mas\n# are release-only targets).\nyarn electron-builder --config electron-builder.pr.json --publish never --mac dmg zip --universal\n",
               "env": {
                 "CSC_LINK": "${{ secrets.MAC_CSC_LINK }}",
                 "CSC_KEY_PASSWORD": "${{ secrets.MAC_CSC_KEY_PASSWORD }}",
@@ -1395,12 +1403,13 @@
             {
               "name": "Build Ubuntu Package",
               "if": "${{ matrix.build-target == 'linux' }}",
-              "run": "yarn electron-builder --publish never --linux snap deb appimage"
+              "run": "yarn electron-builder --config electron-builder.pr.json --publish never --linux snap deb appimage"
             },
             {
               "name": "Upload Artifacts to Wasabi (Windows)",
               "if": "${{ matrix.build-target == 'windows' }}",
-              "run": "aws s3 cp dist/ s3://${{ secrets.WASABI_BUCKET_NAME }}/pr-${{ github.event.pull_request.number }}/${{ matrix.os }}/ --recursive `\n  --acl public-read `\n  --endpoint-url=https://s3.us-east-1.wasabisys.com `\n  --exclude \"*\" `\n  --include \"rocketchat-*.exe\"\n",
+              "shell": "pwsh",
+              "run": "$dest = \"s3://${{ secrets.WASABI_BUCKET_NAME }}/pr-${{ github.event.pull_request.number }}/${{ matrix.os }}/\"\n# The build that the feed names now stays until the next build. An\n# app that the feed offered it can still download it. Without a\n# readable feed, the cleanup waits for the next build.\n$feed = aws s3 cp \"${dest}latest.yml\" - --endpoint-url=https://s3.us-east-1.wasabisys.com 2>$null\n$previous = $feed | Select-String -Pattern '^version: (.+)$' | ForEach-Object { $_.Matches[0].Groups[1].Value }\naws s3 cp dist/ $dest --recursive `\n  --acl public-read `\n  --endpoint-url=https://s3.us-east-1.wasabisys.com `\n  --exclude \"*\" `\n  --include \"rocketchat-*.exe\" `\n  --include \"rocketchat-*.blockmap\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n# The feed goes last, so it never names a file that is not uploaded yet.\naws s3 cp dist/latest.yml \"${dest}latest.yml\" `\n  --acl public-read `\n  --endpoint-url=https://s3.us-east-1.wasabisys.com\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n# Each build has new file names, so remove the files of older builds.\nif ($previous) {\n  aws s3 rm $dest --recursive `\n    --endpoint-url=https://s3.us-east-1.wasabisys.com `\n    --exclude \"*\" `\n    --include \"rocketchat-*\" `\n    --exclude \"rocketchat-$env:APP_VERSION-*\" `\n    --exclude \"rocketchat-$previous-*\"\n}\n",
               "env": {
                 "AWS_ACCESS_KEY_ID": "${{ secrets.WASABI_ACCESS_KEY_ID }}",
                 "AWS_SECRET_ACCESS_KEY": "${{ secrets.WASABI_SECRET_ACCESS_KEY }}"
@@ -1409,7 +1418,7 @@
             {
               "name": "Upload Artifacts to Wasabi (macOS)",
               "if": "${{ matrix.build-target == 'mac' }}",
-              "run": "aws s3 cp dist/ s3://${{ secrets.WASABI_BUCKET_NAME }}/pr-${{ github.event.pull_request.number }}/${{ matrix.os }}/ --recursive \\\n  --acl public-read \\\n  --endpoint-url=https://s3.us-east-1.wasabisys.com \\\n  --exclude \"*\" \\\n  --include \"rocketchat-*.dmg\"\n",
+              "run": "dest=\"s3://${{ secrets.WASABI_BUCKET_NAME }}/pr-${{ github.event.pull_request.number }}/${{ matrix.os }}/\"\n# The build that the feed names now stays until the next build. An\n# app that the feed offered it can still download it. Without a\n# readable feed, the cleanup waits for the next build.\nprevious=$(aws s3 cp \"${dest}latest-mac.yml\" - --endpoint-url=https://s3.us-east-1.wasabisys.com 2>/dev/null | sed -n 's/^version: //p' || true)\naws s3 cp dist/ \"$dest\" --recursive \\\n  --acl public-read \\\n  --endpoint-url=https://s3.us-east-1.wasabisys.com \\\n  --exclude \"*\" \\\n  --include \"rocketchat-*.dmg\" \\\n  --include \"rocketchat-*.zip\" \\\n  --include \"rocketchat-*.blockmap\"\n# The feed goes last, so it never names a file that is not uploaded yet.\naws s3 cp dist/latest-mac.yml \"${dest}latest-mac.yml\" \\\n  --acl public-read \\\n  --endpoint-url=https://s3.us-east-1.wasabisys.com\n# Each build has new file names, so remove the files of older builds.\nif [ -n \"$previous\" ]; then\n  aws s3 rm \"$dest\" --recursive \\\n    --endpoint-url=https://s3.us-east-1.wasabisys.com \\\n    --exclude \"*\" \\\n    --include \"rocketchat-*\" \\\n    --exclude \"rocketchat-${APP_VERSION}-*\" \\\n    --exclude \"rocketchat-${previous}-*\"\nfi\n",
               "env": {
                 "AWS_ACCESS_KEY_ID": "${{ secrets.WASABI_ACCESS_KEY_ID }}",
                 "AWS_SECRET_ACCESS_KEY": "${{ secrets.WASABI_SECRET_ACCESS_KEY }}",
@@ -1420,7 +1429,7 @@
             {
               "name": "Upload Artifacts to Wasabi (Ubuntu)",
               "if": "${{ matrix.build-target == 'linux' }}",
-              "run": "aws s3 cp dist/ s3://${{ secrets.WASABI_BUCKET_NAME }}/pr-${{ github.event.pull_request.number }}/${{ matrix.os }}/ --recursive \\\n  --acl public-read \\\n  --endpoint-url=https://s3.us-east-1.wasabisys.com \\\n  --exclude \"*\" \\\n  --include \"rocketchat-*.snap\" \\\n  --include \"rocketchat-*.AppImage\" \\\n  --include \"rocketchat-*.deb\"\n",
+              "run": "dest=\"s3://${{ secrets.WASABI_BUCKET_NAME }}/pr-${{ github.event.pull_request.number }}/${{ matrix.os }}/\"\n# The build that the feed names now stays until the next build. An\n# app that the feed offered it can still download it. Without a\n# readable feed, the cleanup waits for the next build.\nprevious=$(aws s3 cp \"${dest}latest-linux.yml\" - --endpoint-url=https://s3.us-east-1.wasabisys.com 2>/dev/null | sed -n 's/^version: //p' || true)\naws s3 cp dist/ \"$dest\" --recursive \\\n  --acl public-read \\\n  --endpoint-url=https://s3.us-east-1.wasabisys.com \\\n  --exclude \"*\" \\\n  --include \"rocketchat-*.snap\" \\\n  --include \"rocketchat-*.AppImage\" \\\n  --include \"rocketchat-*.deb\" \\\n  --include \"rocketchat-*.blockmap\"\n# The feed goes last, so it never names a file that is not uploaded\n# yet. Only an AppImage install reads it.\naws s3 cp dist/latest-linux.yml \"${dest}latest-linux.yml\" \\\n  --acl public-read \\\n  --endpoint-url=https://s3.us-east-1.wasabisys.com\n# Each build has new file names, so remove the files of older builds.\nif [ -n \"$previous\" ]; then\n  aws s3 rm \"$dest\" --recursive \\\n    --endpoint-url=https://s3.us-east-1.wasabisys.com \\\n    --exclude \"*\" \\\n    --include \"rocketchat-*\" \\\n    --exclude \"rocketchat-${APP_VERSION}-*\" \\\n    --exclude \"rocketchat-${previous}-*\"\nfi\n",
               "env": {
                 "AWS_ACCESS_KEY_ID": "${{ secrets.WASABI_ACCESS_KEY_ID }}",
                 "AWS_SECRET_ACCESS_KEY": "${{ secrets.WASABI_SECRET_ACCESS_KEY }}"
@@ -1452,7 +1461,7 @@
           "id": "build",
           "name": "build",
           "runner": "${{ matrix.os }}",
-          "steps_count": 25,
+          "steps_count": 26,
           "needs": [],
           "environment": null
         }
@@ -1464,33 +1473,34 @@
         "max_depth": 0
       },
       "findings": [
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 16 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 21 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+        "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+        "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 17 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 22 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
         "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 23 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
-        "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'build' step 14 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys."
+        "[CRITICAL] TEMPLATE_INJECTION: Job 'build' step 24 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+        "[HIGH] STATIC_CLOUD_CREDENTIALS: Job 'build' step 15 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys."
       ],
       "anti_patterns": [
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'build' step 16 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'build' step 7 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-request-build.yml",
-          "start_line": 299,
-          "end_line": 303,
+          "start_line": 90,
+          "end_line": 96,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-009",
           "type": "TEMPLATE_INJECTION",
           "severity": "CRITICAL",
-          "message": "Job 'build' step 21 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "message": "Job 'build' step 17 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-request-build.yml",
-          "start_line": 571,
-          "end_line": 576,
+          "start_line": 315,
+          "end_line": 319,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1500,8 +1510,8 @@
           "message": "Job 'build' step 22 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-request-build.yml",
-          "start_line": 587,
-          "end_line": 592,
+          "start_line": 591,
+          "end_line": 618,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -1511,19 +1521,30 @@
           "message": "Job 'build' step 23 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-request-build.yml",
-          "start_line": 602,
-          "end_line": 609,
+          "start_line": 629,
+          "end_line": 654,
+          "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-009",
+          "type": "TEMPLATE_INJECTION",
+          "severity": "CRITICAL",
+          "message": "Job 'build' step 24 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/pull-request-build.yml",
+          "start_line": 664,
+          "end_line": 691,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
           "rule_id": "ATRUSS-PIPE-014",
           "type": "STATIC_CLOUD_CREDENTIALS",
           "severity": "HIGH",
-          "message": "Job 'build' step 14 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
+          "message": "Job 'build' step 15 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/pull-request-build.yml",
-          "start_line": 284,
-          "end_line": 284,
+          "start_line": 300,
+          "end_line": 300,
           "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
         }
       ],
@@ -4570,24 +4591,24 @@
     }
   ],
   "scorecard": {
-    "overall_score": 46.91,
+    "overall_score": 47.15,
     "overall_grade": "F",
-    "technical_debt_score": 53.09,
-    "remediation_hours": 144.46,
+    "technical_debt_score": 52.85,
+    "remediation_hours": 91.39,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 28.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.50, max_cc=126, duplication=85.93%, dead_code=28"
+        "details": "avg_cc=3.50, max_cc=126, duplication=85.90%, dead_code=28"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=65, secrets=0, pipeline_security_findings=8"
+        "details": "vulnerabilities=10, secrets=0, pipeline_security_findings=9"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -4605,10 +4626,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 81.37,
+        "score": 82.98,
         "grade": "B",
         "weight": 0.15,
-        "details": "dependencies=124, outdated=0, vulnerable=9, has_lockfile=False"
+        "details": "dependencies=124, outdated=0, vulnerable=5, has_lockfile=False"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -4787,42 +4808,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-35jp-ww65-95wh",
-        "GHSA-3g43-6gmg-66jw",
-        "GHSA-3p68-rc4w-qgx5",
-        "GHSA-3pq3-5fj3-cg6v",
-        "GHSA-3w6x-2g7m-8v23",
-        "GHSA-42h9-826w-cgv3",
-        "GHSA-445q-vr5w-6q77",
-        "GHSA-4hqw-qxg8-jxx2",
-        "GHSA-542g-h47m-68v8",
-        "GHSA-5c9x-8gcm-mpgx",
-        "GHSA-62hf-57xw-28j9",
-        "GHSA-6chq-wfr3-2hj9",
-        "GHSA-777c-7fjr-54vf",
-        "GHSA-7q8q-rj6j-mhjq",
-        "GHSA-898c-q2cr-xwhg",
-        "GHSA-9fr6-4gfg-395g",
-        "GHSA-fvcv-3m26-pcqx",
-        "GHSA-hfxv-24rg-xrqf",
-        "GHSA-j5f8-grm9-p9fc",
-        "GHSA-j8rh-479h-cp32",
-        "GHSA-jqh4-m9w3-8hp9",
-        "GHSA-m7pr-hjqh-92cm",
-        "GHSA-mmx7-hfxf-jppx",
-        "GHSA-mwf2-3pr3-8698",
-        "GHSA-p92q-9vqr-4j8v",
-        "GHSA-pf86-5x62-jrwf",
-        "GHSA-pmv8-rq9r-6j72",
-        "GHSA-pmwg-cvhr-8vh7",
-        "GHSA-q8qp-cvcw-x6jj",
-        "GHSA-vf2m-468p-8v99",
-        "GHSA-vh66-26gq-q6x8",
-        "GHSA-w9j2-pvgh-6h63",
-        "GHSA-xhjh-pmcv-23jw",
-        "GHSA-xx6v-rp6x-q39c"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "detect-browsers",
@@ -4848,27 +4834,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-39q2-94rc-95cp",
-        "GHSA-55q2-fjhq-7xh7",
-        "GHSA-6688-9rhm-gjv2",
-        "GHSA-76mc-f452-cxcm",
-        "GHSA-c2j3-45gr-mqc4",
-        "GHSA-c6gr-qvv4-5v3f",
-        "GHSA-cmwh-pvxp-8882",
-        "GHSA-crv5-9vww-q3g8",
-        "GHSA-gvmj-g25r-r7wr",
-        "GHSA-h7mw-gpvr-xq4m",
-        "GHSA-hpcv-96wg-7vj8",
-        "GHSA-hrxw-jjj6-2g2j",
-        "GHSA-mrv2-3pqr-j5jr",
-        "GHSA-qm7q-q8h9-jg8q",
-        "GHSA-r47g-fvhr-h676",
-        "GHSA-rp9w-3fw7-7cwq",
-        "GHSA-v9jr-rg53-9pgp",
-        "GHSA-vxr8-fq34-vvx9",
-        "GHSA-x4vx-rjvf-j5p4"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "electron-dl",
@@ -4972,9 +4938,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-6jcc-5g8w-32mx"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "jsonwebtoken",
@@ -5645,9 +5609,9 @@
     },
     {
       "name": "electron",
-      "version": "43.8.1",
+      "version": "43.9.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/electron@43.8.1",
+      "purl": "pkg:npm/electron@43.9.2",
       "manifest_file": "package.json",
       "line": 137,
       "is_direct": true,
@@ -5901,9 +5865,7 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": [
-        "GHSA-mw96-cpmx-2vgc"
-      ]
+      "vulnerability_ids": []
     },
     {
       "name": "rollup-plugin-copy",
@@ -6309,708 +6271,6 @@
   ],
   "vulnerabilities": [
     {
-      "id": "GHSA-35jp-ww65-95wh",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-3g43-6gmg-66jw",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-3p68-rc4w-qgx5",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-3pq3-5fj3-cg6v",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-3w6x-2g7m-8v23",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-42h9-826w-cgv3",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-445q-vr5w-6q77",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-4hqw-qxg8-jxx2",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-542g-h47m-68v8",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-5c9x-8gcm-mpgx",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-62hf-57xw-28j9",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-6chq-wfr3-2hj9",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-777c-7fjr-54vf",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-7q8q-rj6j-mhjq",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-898c-q2cr-xwhg",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-9fr6-4gfg-395g",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-fvcv-3m26-pcqx",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-hfxv-24rg-xrqf",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-j5f8-grm9-p9fc",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-j8rh-479h-cp32",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-jqh4-m9w3-8hp9",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-m7pr-hjqh-92cm",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-mmx7-hfxf-jppx",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-mwf2-3pr3-8698",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-p92q-9vqr-4j8v",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-pf86-5x62-jrwf",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-pmv8-rq9r-6j72",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-pmwg-cvhr-8vh7",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-q8qp-cvcw-x6jj",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-vf2m-468p-8v99",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-vh66-26gq-q6x8",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-w9j2-pvgh-6h63",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-xhjh-pmcv-23jw",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-xx6v-rp6x-q39c",
-      "package": "axios",
-      "purl": "pkg:npm/axios@1.13.6",
-      "installed_version": "1.13.6",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 73
-    },
-    {
-      "id": "GHSA-39q2-94rc-95cp",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-55q2-fjhq-7xh7",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-6688-9rhm-gjv2",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-76mc-f452-cxcm",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-c2j3-45gr-mqc4",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-c6gr-qvv4-5v3f",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-cmwh-pvxp-8882",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-crv5-9vww-q3g8",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-gvmj-g25r-r7wr",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-h7mw-gpvr-xq4m",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-hpcv-96wg-7vj8",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-hrxw-jjj6-2g2j",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-mrv2-3pqr-j5jr",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-qm7q-q8h9-jg8q",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-r47g-fvhr-h676",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-rp9w-3fw7-7cwq",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-v9jr-rg53-9pgp",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-vxr8-fq34-vvx9",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-x4vx-rjvf-j5p4",
-      "package": "dompurify",
-      "purl": "pkg:npm/dompurify@3.3.3",
-      "installed_version": "3.3.3",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 75
-    },
-    {
-      "id": "GHSA-6jcc-5g8w-32mx",
-      "package": "i18next",
-      "purl": "pkg:npm/i18next@23.7.16",
-      "installed_version": "23.7.16",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "REACHABLE_FROM_RUNTIME",
-      "manifest_file": "package.json",
-      "line": 83
-    },
-    {
       "id": "GHSA-4p3w-j4w9-5jqw",
       "package": "moment",
       "purl": "pkg:npm/moment@2.30.1",
@@ -7035,19 +6295,6 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "package.json",
       "line": 101
-    },
-    {
-      "id": "GHSA-mw96-cpmx-2vgc",
-      "package": "rollup",
-      "purl": "pkg:npm/rollup@4.32.0",
-      "installed_version": "4.32.0",
-      "fixed_version": null,
-      "severity": "MEDIUM",
-      "cvss_score": null,
-      "summary": "",
-      "reachability": "UNREACHABLE_DORMANT",
-      "manifest_file": "package.json",
-      "line": 156
     },
     {
       "id": "GHSA-48c2-rrv3-qjmp",
@@ -7173,7 +6420,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (85.93) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (85.9) exceeds policy threshold (15.0).",
       "source_component": "src/videoCallWindow/ipc.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

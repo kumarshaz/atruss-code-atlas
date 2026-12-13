@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/grafana
 # Repository Architecture Analysis: grafana/grafana
 
 ## Metadata
-- **SHA**: `d28dadec16db3223ea21912dd65f43d297653d5d`
+- **SHA**: `bf03b55810bff19ddecbf38e6c0d7f663395cc60`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/grafana
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.01
 - **file_complexities**: 3 entry(ies)
-- **files_analyzed**: 7571
+- **files_analyzed**: 7655
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 10 entry(ies)
-- **loc**: 1894476
+- **loc**: 1917847
 - **max_cognitive_complexity**: 25
 - **max_cyclomatic_complexity**: 12
-- **sloc**: 1550649
-- **test_file_count**: 6679
+- **sloc**: 1570697
+- **test_file_count**: 6771
 
 # Architecture: grafana/grafana
 
 ## Context
 - **Repository**: `grafana/grafana`
-- **SHA**: `d28dadec16db3223ea21912dd65f43d297653d5d`
+- **SHA**: `bf03b55810bff19ddecbf38e6c0d7f663395cc60`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -146,17 +146,17 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.49/100)
-- **Technical Debt Score**: 43.51
-- **Estimated Remediation Effort**: 628.38h
+- **Overall Grade**: `F` (56.44/100)
+- **Technical Debt Score**: 43.56
+- **Estimated Remediation Effort**: 627.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 97.98 | 0.20 | avg_cc=3.50, max_cc=12, duplication=0.01%, dead_code=0 |
-| Dependency Health | `B` | 83.49 | 0.15 | dependencies=5732, outdated=0, vulnerable=173, has_lockfile=False |
+| Dependency Health | `B` | 83.10 | 0.15 | dependencies=5633, outdated=0, vulnerable=214, has_lockfile=False |
 | Maintainability | `A` | 92.50 | 0.15 | avg_cognitive=4.88, max_cognitive=25, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=105, operational_antipatterns=222, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=345, secrets=5, pipeline_security_findings=69 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=107, operational_antipatterns=226, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=344, secrets=5, pipeline_security_findings=68 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -205,7 +205,7 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 5732 | **Vulnerabilities**: 345 | **Secrets**: 5
+- **Dependencies Parsed**: 5633 | **Vulnerabilities**: 344 | **Secrets**: 5
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23vg-4cjm-66q5`** `github.com/getkin/kin-openapi` `0.146.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -245,9 +245,9 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 - **[MEDIUM] `GHSA-4pwp-cx67-5cpx`** `github.com/grafana/grafana` `0.0.0-00010101000000-000000000000` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4pwp-cx67-5cpx`** `github.com/grafana/grafana` `0.0.0-00010101000000-000000000000` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4pwp-cx67-5cpx`** `github.com/grafana/grafana` `0.0.0-00010101000000-000000000000` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-4whp-jx7j-xvrm`** `github.com/gohugoio/hugo` `0.163.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-525v-9gp9-w22h`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-55q2-fjhq-7xh7`** `dompurify` `3.4.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-5cwg-6vw7-rj6p`** `node-forge` `1.4.0` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `.github/workflows/community-release.yml:41` (`GRAFANABOT_FORUM_KEY=comm***REDACTED***`)
@@ -287,7 +287,7 @@ Showing top 60 representative components out of 261 across 4 module group(s):
 - `github.com/Masterminds/semver/v3` `3.5.0` (golang, `go.mod`)
 - `github.com/Masterminds/semver/v3` `3.5.0` (golang, `pkg/plugins/go.mod`)
 - `github.com/Masterminds/sprig/v3` `3.3.0` (golang, `go.mod`)
-- ... (+5702 more dependencies)
+- ... (+5603 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -874,92 +874,92 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/grafana (105 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (50 workflows · 101 jobs)"]
+  pipeline_root(["grafana/grafana (107 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (51 workflows · 104 jobs)"]
     direction TB
-    subgraph sg_wf_47_Lint_Frontend["Lint Frontend (12 jobs)"]
+    subgraph sg_wf_48_Lint_Frontend["Lint Frontend (12 jobs)"]
       direction TB
-      wf_47_Lint_Frontend(["Trigger: Lint Frontend"]):::atlasWorkflow
-      job_47_detect_changes["detect-changes"]:::atlasJob
-      job_47_lint_frontend_prettier["lint-frontend-prettier"]:::atlasJob
-      job_47_lint_frontend_prettier_enterprise["lint-frontend-prettier-enterprise"]:::atlasJob
-      wf_47_Lint_Frontend --> job_47_detect_changes
-      job_47_detect_changes --> job_47_lint_frontend_prettier
-      job_47_detect_changes --> job_47_lint_frontend_prettier_enterprise
+      wf_48_Lint_Frontend(["Trigger: Lint Frontend"]):::atlasWorkflow
+      job_48_detect_changes["detect-changes"]:::atlasJob
+      job_48_lint_frontend_prettier["lint-frontend-prettier"]:::atlasJob
+      job_48_lint_frontend_prettier_enterprise["lint-frontend-prettier-enterprise"]:::atlasJob
+      wf_48_Lint_Frontend --> job_48_detect_changes
+      job_48_detect_changes --> job_48_lint_frontend_prettier
+      job_48_detect_changes --> job_48_lint_frontend_prettier_enterprise
     end
-    pipeline_root --> wf_47_Lint_Frontend
-    subgraph sg_wf_68_End_to_end_tests["End-to-end tests (9 jobs)"]
+    pipeline_root --> wf_48_Lint_Frontend
+    subgraph sg_wf_70_End_to_end_tests["End-to-end tests (9 jobs)"]
       direction TB
-      wf_68_End_to_end_tests(["Trigger: End-to-end tests"]):::atlasWorkflow
-      job_68_detect_changes["detect-changes"]:::atlasJob
-      job_68_build_backend["build-backend"]:::atlasJob
-      job_68_build_frontend["build-frontend"]:::atlasJob
-      wf_68_End_to_end_tests --> job_68_detect_changes
-      job_68_detect_changes --> job_68_build_backend
-      job_68_detect_changes --> job_68_build_frontend
+      wf_70_End_to_end_tests(["Trigger: End-to-end tests"]):::atlasWorkflow
+      job_70_detect_changes["detect-changes"]:::atlasJob
+      job_70_build_backend["build-backend"]:::atlasJob
+      job_70_build_frontend["build-frontend"]:::atlasJob
+      wf_70_End_to_end_tests --> job_70_detect_changes
+      job_70_detect_changes --> job_70_build_backend
+      job_70_detect_changes --> job_70_build_frontend
     end
-    pipeline_root --> wf_68_End_to_end_tests
+    pipeline_root --> wf_70_End_to_end_tests
   end
   subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (25 workflows · 40 jobs)"]
     direction TB
-    subgraph sg_wf_56_Run_commands_when_issues_are_opened["Run commands when issues are opened (5 jobs)"]
+    subgraph sg_wf_57_Run_commands_when_issues_are_opened["Run commands when issues are opened (5 jobs)"]
       direction TB
-      wf_56_Run_commands_when_issues_are_opened(["Trigger: Run commands when issues are opened"]):::atlasWorkflow
-      job_56_main["main"]:::atlasJob
-      job_56_auto_triage["auto-triage"]:::atlasJob
-      job_56_auto_label_internal_issues["auto-label-internal-issues"]:::atlasJob
-      wf_56_Run_commands_when_issues_are_opened --> job_56_main
-      job_56_main --> job_56_auto_triage
-      job_56_main --> job_56_auto_label_internal_issues
+      wf_57_Run_commands_when_issues_are_opened(["Trigger: Run commands when issues are opened"]):::atlasWorkflow
+      job_57_main["main"]:::atlasJob
+      job_57_auto_triage["auto-triage"]:::atlasJob
+      job_57_auto_label_internal_issues["auto-label-internal-issues"]:::atlasJob
+      wf_57_Run_commands_when_issues_are_opened --> job_57_main
+      job_57_main --> job_57_auto_triage
+      job_57_main --> job_57_auto_label_internal_issues
     end
-    pipeline_root --> wf_56_Run_commands_when_issues_are_opened
-    subgraph sg_wf_62_PR_build_Docker_image["PR build Docker image (7 jobs)"]
+    pipeline_root --> wf_57_Run_commands_when_issues_are_opened
+    subgraph sg_wf_63_PR_build_Docker_image["PR build Docker image (7 jobs)"]
       direction TB
-      wf_62_PR_build_Docker_image(["Trigger: PR build Docker image"]):::atlasWorkflow
-      job_62_detect_changes["detect-changes"]:::atlasJob
-      job_62_build_frontend["build-frontend"]:::atlasJob
-      job_62_build_backend["build-backend"]:::atlasJob
-      wf_62_PR_build_Docker_image --> job_62_detect_changes
-      job_62_detect_changes --> job_62_build_frontend
-      job_62_detect_changes --> job_62_build_backend
+      wf_63_PR_build_Docker_image(["Trigger: PR build Docker image"]):::atlasWorkflow
+      job_63_detect_changes["detect-changes"]:::atlasJob
+      job_63_build_frontend["build-frontend"]:::atlasJob
+      job_63_build_backend["build-backend"]:::atlasJob
+      wf_63_PR_build_Docker_image --> job_63_detect_changes
+      job_63_detect_changes --> job_63_build_frontend
+      job_63_detect_changes --> job_63_build_backend
     end
-    pipeline_root --> wf_62_PR_build_Docker_image
+    pipeline_root --> wf_63_PR_build_Docker_image
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (19 workflows · 75 jobs)"]
     direction TB
-    subgraph sg_wf_85_Build_Release_Packages["Build Release Packages (26 jobs)"]
+    subgraph sg_wf_87_Build_Release_Packages["Build Release Packages (26 jobs)"]
       direction TB
-      wf_85_Build_Release_Packages(["Trigger: Build Release Packages"]):::atlasWorkflow
-      job_85_setup["setup"]:::atlasJob
-      job_85_downstream["downstream"]:::atlasJob
-      job_85_build_frontend["build-frontend"]:::atlasJob
-      wf_85_Build_Release_Packages --> job_85_setup
-      job_85_setup --> job_85_downstream
-      job_85_setup --> job_85_build_frontend
+      wf_87_Build_Release_Packages(["Trigger: Build Release Packages"]):::atlasWorkflow
+      job_87_setup["setup"]:::atlasJob
+      job_87_downstream["downstream"]:::atlasJob
+      job_87_build_frontend["build-frontend"]:::atlasJob
+      wf_87_Build_Release_Packages --> job_87_setup
+      job_87_setup --> job_87_downstream
+      job_87_setup --> job_87_build_frontend
     end
-    pipeline_root --> wf_85_Build_Release_Packages
-    subgraph sg_wf_86_Post_release["Post-release (11 jobs)"]
+    pipeline_root --> wf_87_Build_Release_Packages
+    subgraph sg_wf_88_Post_release["Post-release (11 jobs)"]
       direction TB
-      wf_86_Post_release(["Trigger: Post-release"]):::atlasWorkflow
-      job_86_setup["setup"]:::atlasJob
-      wf_86_Post_release --> job_86_setup
+      wf_88_Post_release(["Trigger: Post-release"]):::atlasWorkflow
+      job_88_setup["setup"]:::atlasJob
+      wf_88_Post_release --> job_88_setup
     end
-    pipeline_root --> wf_86_Post_release
+    pipeline_root --> wf_88_Post_release
   end
-  subgraph sg_grp_3_Automation___Other["Automation & Other (7 workflows · 8 jobs)"]
+  subgraph sg_grp_3_Automation___Other["Automation & Other (8 workflows · 9 jobs)"]
     direction TB
-    wf_9_Backport__workflow_["Backport (workflow) (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_9_Backport__workflow_
-    wf_17_Run_commands_when_issues_are_labeled_or_comments_added["Run commands when issues are labeled or comments added (2 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_17_Run_commands_when_issues_are_labeled_or_comments_added
+    wf_6_Auto_milestone["Auto-milestone (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_6_Auto_milestone
+    wf_18_Run_commands_when_issues_are_labeled_or_comments_added["Run commands when issues are labeled or comments added (2 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_18_Run_commands_when_issues_are_labeled_or_comments_added
   end
   subgraph sg_grp_4_Security___Governance["Security & Governance (4 workflows · 4 jobs)"]
     direction TB
-    wf_22_Create_security_branch["Create security branch (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_22_Create_security_branch
-    wf_99_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_99_Close_stale_issues_and_PRs
+    wf_23_Create_security_branch["Create security branch (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_23_Create_security_branch
+    wf_101_Close_stale_issues_and_PRs["Close stale issues and PRs (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_101_Close_stale_issues_and_PRs
   end
-  wf_more["+95 more workflows"]:::atlasMore
+  wf_more["+97 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

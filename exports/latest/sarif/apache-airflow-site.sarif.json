@@ -83,10 +83,10 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-013",
-              "name": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+              "id": "GHSA-27r3-jxmh-p828",
+              "name": "VULNERABILITY_GHSA-27r3-jxmh-p828",
               "shortDescription": {
-                "text": "actions/checkout persists git credentials in job that uploads artifacts."
+                "text": "Known vulnerability GHSA-27r3-jxmh-p828 affecting body-parser."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -94,37 +94,15 @@
               "properties": {
                 "tags": [
                   "atruss",
-                  "pipeline"
+                  "vulnerability"
                 ]
-              },
-              "help": {
-                "text": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
               }
             },
             {
-              "id": "ATRUSS-PIPE-014",
-              "name": "STATIC_CLOUD_CREDENTIALS",
+              "id": "GHSA-2xp8-p559-r942",
+              "name": "VULNERABILITY_GHSA-2xp8-p559-r942",
               "shortDescription": {
-                "text": "Cloud authentication uses static keys instead of OIDC id-token federation."
-              },
-              "defaultConfiguration": {
-                "level": "error"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "pipeline"
-                ]
-              },
-              "help": {
-                "text": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
-              }
-            },
-            {
-              "id": "GHSA-27r3-jxmh-p828",
-              "name": "VULNERABILITY_GHSA-27r3-jxmh-p828",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-27r3-jxmh-p828 affecting body-parser."
+                "text": "Known vulnerability GHSA-2xp8-p559-r942 affecting css-what."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -185,10 +163,42 @@
               }
             },
             {
+              "id": "GHSA-4x64-245j-54h4",
+              "name": "VULNERABILITY_GHSA-4x64-245j-54h4",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-4x64-245j-54h4 affecting css-what."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-8988-9cw3-xx77",
               "name": "VULNERABILITY_GHSA-8988-9cw3-xx77",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-8988-9cw3-xx77 affecting urllib3."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-9j36-46c5-8qff",
+              "name": "VULNERABILITY_GHSA-9j36-46c5-8qff",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-9j36-46c5-8qff affecting css-what."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -504,33 +514,6 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
-          "message": {
-            "text": "CRITICAL: Job 'build' performs deployment without upstream test gates ('needs:' block is empty)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 31,
-                  "endLine": 326
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "CRITICAL",
-            "category": "pipeline",
-            "repository": "apache/airflow-site",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
@@ -544,8 +527,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 31,
-                  "endLine": 326
+                  "startLine": 33,
+                  "endLine": 277
                 }
               }
             }
@@ -555,60 +538,6 @@
             "category": "pipeline",
             "repository": "apache/airflow-site",
             "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-013",
-          "level": "warning",
-          "message": {
-            "text": "Job 'build' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 129,
-                  "endLine": 129
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "apache/airflow-site",
-            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-014",
-          "level": "error",
-          "message": {
-            "text": "Job 'build' step 22 uses cloud authentication without OIDC 'id-token: write' or relies on static cloud keys."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/build.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 167,
-                  "endLine": 167
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "apache/airflow-site",
-            "remediation": "Configure short-lived OIDC federation with 'permissions: id-token: write' and replace long-lived static cloud keys."
           }
         },
         {
@@ -625,8 +554,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 267,
-                  "endLine": 270
+                  "startLine": 243,
+                  "endLine": 246
                 }
               }
             }
@@ -636,6 +565,60 @@
             "category": "pipeline",
             "repository": "apache/airflow-site",
             "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 278,
+                  "endLine": 351
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "apache/airflow-site",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'publish' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/build.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 278,
+                  "endLine": 351
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "apache/airflow-site",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
           }
         },
         {
@@ -679,8 +662,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3448,
-                  "endLine": 3448
+                  "startLine": 3435,
+                  "endLine": 3435
                 }
               }
             }
@@ -705,8 +688,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5620,
-                  "endLine": 5620
+                  "startLine": 5607,
+                  "endLine": 5607
                 }
               }
             }
@@ -731,8 +714,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5803,
-                  "endLine": 5803
+                  "startLine": 5790,
+                  "endLine": 5790
                 }
               }
             }
@@ -757,8 +740,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5803,
-                  "endLine": 5803
+                  "startLine": 5790,
+                  "endLine": 5790
                 }
               }
             }
@@ -783,8 +766,86 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5803,
-                  "endLine": 5803
+                  "startLine": 5790,
+                  "endLine": 5790
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/airflow-site"
+          }
+        },
+        {
+          "ruleId": "GHSA-2xp8-p559-r942",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-2xp8-p559-r942] css-what 7.0.0: Vulnerable package css-what"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "landing-pages/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6555,
+                  "endLine": 6555
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/airflow-site"
+          }
+        },
+        {
+          "ruleId": "GHSA-4x64-245j-54h4",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4x64-245j-54h4] css-what 7.0.0: Vulnerable package css-what"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "landing-pages/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6555,
+                  "endLine": 6555
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "apache/airflow-site"
+          }
+        },
+        {
+          "ruleId": "GHSA-9j36-46c5-8qff",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-9j36-46c5-8qff] css-what 7.0.0: Vulnerable package css-what"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "landing-pages/package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6555,
+                  "endLine": 6555
                 }
               }
             }
@@ -809,8 +870,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7665,
-                  "endLine": 7665
+                  "startLine": 7652,
+                  "endLine": 7652
                 }
               }
             }
@@ -835,8 +896,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8335,
-                  "endLine": 8335
+                  "startLine": 8322,
+                  "endLine": 8322
                 }
               }
             }
@@ -861,8 +922,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9938,
-                  "endLine": 9938
+                  "startLine": 9925,
+                  "endLine": 9925
                 }
               }
             }
@@ -887,8 +948,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 9938,
-                  "endLine": 9938
+                  "startLine": 9925,
+                  "endLine": 9925
                 }
               }
             }
@@ -913,8 +974,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12918,
-                  "endLine": 12918
+                  "startLine": 12905,
+                  "endLine": 12905
                 }
               }
             }
@@ -939,8 +1000,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12918,
-                  "endLine": 12918
+                  "startLine": 12905,
+                  "endLine": 12905
                 }
               }
             }
@@ -965,8 +1026,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12936,
-                  "endLine": 12936
+                  "startLine": 12923,
+                  "endLine": 12923
                 }
               }
             }
@@ -991,8 +1052,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12936,
-                  "endLine": 12936
+                  "startLine": 12923,
+                  "endLine": 12923
                 }
               }
             }
@@ -1017,8 +1078,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12936,
-                  "endLine": 12936
+                  "startLine": 12923,
+                  "endLine": 12923
                 }
               }
             }
@@ -1043,8 +1104,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 15276,
-                  "endLine": 15276
+                  "startLine": 15263,
+                  "endLine": 15263
                 }
               }
             }

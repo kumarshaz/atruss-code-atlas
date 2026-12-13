@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/helm-charts
 # Repository Architecture Analysis: bitwarden/helm-charts
 
 ## Metadata
-- **SHA**: `767a7ffae522243f609551d55330f6a2ce7d1185`
+- **SHA**: `4ca932a701adf71edf4923c6f9d7964986de9d46`
 - **Primary Ecosystem**: Container / Helm / IaC
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for bitwarden/helm-charts
 
 ## Context
 - **Repository**: `bitwarden/helm-charts`
-- **SHA**: `767a7ffae522243f609551d55330f6a2ce7d1185`
+- **SHA**: `4ca932a701adf71edf4923c6f9d7964986de9d46`
 - **Ecosystem**: Container / Helm / IaC
 - **Framework**: Helm Chart
 

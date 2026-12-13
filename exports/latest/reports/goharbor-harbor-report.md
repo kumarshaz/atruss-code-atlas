@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for goharbor/harbor
 # Repository Architecture Analysis: goharbor/harbor
 
 ## Metadata
-- **SHA**: `6e7c5c23587c67914e0619f6f6c9861cc31a90ff`
+- **SHA**: `356a844fa5530c9fc5af33f41a41f6fd46a2e9ab`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for goharbor/harbor
 
 ## Context
 - **Repository**: `goharbor/harbor`
-- **SHA**: `6e7c5c23587c67914e0619f6f6c9861cc31a90ff`
+- **SHA**: `356a844fa5530c9fc5af33f41a41f6fd46a2e9ab`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -71,17 +71,17 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (41.31/100)
-- **Technical Debt Score**: 58.69
-- **Estimated Remediation Effort**: 298.78h
+- **Overall Grade**: `F` (41.30/100)
+- **Technical Debt Score**: 58.70
+- **Estimated Remediation Effort**: 313.79h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 37.60 | 0.20 | avg_cc=3.60, max_cc=77, duplication=69.30%, dead_code=5 |
-| Dependency Health | `A` | 98.24 | 0.15 | dependencies=2193, outdated=0, vulnerable=77, has_lockfile=True |
+| Dependency Health | `A` | 98.20 | 0.15 | dependencies=2193, outdated=0, vulnerable=79, has_lockfile=True |
 | Maintainability | `F` | 57.00 | 0.15 | avg_cognitive=3.26, max_cognitive=91, fitness_violations=3, oversized_files=0 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=11, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=184, secrets=15, pipeline_security_findings=20 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=199, secrets=15, pipeline_security_findings=20 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -92,7 +92,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 2193 | **Vulnerabilities**: 184 | **Secrets**: 15
+- **Dependencies Parsed**: 2193 | **Vulnerabilities**: 199 | **Secrets**: 15
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22jm-h49p-29qw`** `@modelcontextprotocol/sdk` `1.26.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -106,8 +106,11 @@ graph TD;
 - **[MEDIUM] `GHSA-2jfj-6hjv-fm6j`** `undici` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `6.28.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2m5v-pch6-74hx`** `undici` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-2xp8-p559-r942`** `css-what` `7.0.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-333x-w4r6-6crp`** `fast-uri` `3.1.8` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `7.5.22` (fixed: `none`, REACHABLE_FROM_CI)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `7.5.13` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-37g9-w4hg-h9qr`** `ws` `8.21.3` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -131,10 +134,7 @@ graph TD;
 - **[MEDIUM] `GHSA-4vjg-vx72-qq4g`** `systeminformation` `5.33.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4w3g-jfj2-cw2q`** `github.com/go-jose/go-jose/v4` `4.1.4` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-4w7w-5xrc-9h26`** `undici` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-55wc-3pg8-jfw6`** `undici` `7.29.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-57xq-rjx2-v5xh`** `@angular/router` `21.2.20` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-57xq-rjx2-v5xh`** `@angular/router` `21.2.20` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `launch-editor` `2.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4x64-245j-54h4`** `css-what` `6.2.2` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `src/common/http/transport_test.go:78` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)

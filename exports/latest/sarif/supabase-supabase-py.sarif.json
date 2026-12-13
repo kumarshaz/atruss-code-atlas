@@ -99,10 +99,42 @@
               }
             },
             {
+              "id": "GHSA-mf5v-w3w3-f6cg",
+              "name": "VULNERABILITY_GHSA-mf5v-w3w3-f6cg",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-mf5v-w3w3-f6cg affecting opentelemetry-api."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
               "id": "GHSA-mr82-8j83-vxmv",
               "name": "VULNERABILITY_GHSA-mr82-8j83-vxmv",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-mr82-8j83-vxmv affecting pydantic."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "vulnerability"
+                ]
+              }
+            },
+            {
+              "id": "GHSA-xcq7-p3pf-p88h",
+              "name": "VULNERABILITY_GHSA-xcq7-p3pf-p88h",
+              "shortDescription": {
+                "text": "Known vulnerability GHSA-xcq7-p3pf-p88h affecting opentelemetry-api."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -283,8 +315,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 288,
-                  "endLine": 302
+                  "startLine": 269,
+                  "endLine": 283
                 }
               }
             }
@@ -310,8 +342,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 304,
-                  "endLine": 325
+                  "startLine": 285,
+                  "endLine": 306
                 }
               }
             }
@@ -337,8 +369,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 326,
-                  "endLine": 350
+                  "startLine": 307,
+                  "endLine": 331
                 }
               }
             }
@@ -364,8 +396,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 326,
-                  "endLine": 350
+                  "startLine": 307,
+                  "endLine": 331
                 }
               }
             }
@@ -391,8 +423,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 351,
-                  "endLine": 373
+                  "startLine": 332,
+                  "endLine": 354
                 }
               }
             }
@@ -418,8 +450,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 28
+                  "startLine": 15,
+                  "endLine": 27
                 }
               }
             }
@@ -2415,6 +2447,60 @@
           "ruleId": "ATRUSS-SEC-005",
           "level": "error",
           "message": {
+            "text": "High-entropy credential candidate (H=5.46 > 4.5) detected. Snippet: SERVICE_ROLE_KEY = \"eyJh***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/functions/tests/integration.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "endLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "supabase/supabase-py",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=5.49 > 4.5) detected. Snippet: ANON_KEY = \"eyJh***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/functions/tests/integration.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "endLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "supabase/supabase-py",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
             "text": "High-entropy credential candidate (H=5.46 > 4.5) detected. Snippet: SUPABASE_TEST_KEY=\"eyJh***REDACTED***\""
           },
           "locations": [
@@ -2427,6 +2513,85 @@
                 "region": {
                   "startLine": 2,
                   "endLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "secret",
+            "repository": "supabase/supabase-py",
+            "remediation": "Remove hardcoded credential and use secret management."
+          }
+        },
+        {
+          "ruleId": "GHSA-mf5v-w3w3-f6cg",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-mf5v-w3w3-f6cg] opentelemetry-api 1.27.0: Vulnerable package opentelemetry-api"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/supabase/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "endLine": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "GHSA-xcq7-p3pf-p88h",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-xcq7-p3pf-p88h] opentelemetry-api 1.27.0: Vulnerable package opentelemetry-api"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/supabase/pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "endLine": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "supabase/supabase-py"
+          }
+        },
+        {
+          "ruleId": "ATRUSS-SEC-005",
+          "level": "error",
+          "message": {
+            "text": "High-entropy credential candidate (H=4.63 > 4.5) detected. Snippet: PUBLISHABLE_KEY = \"sb_p***REDACTED***\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/supabase/tests/live_stack.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "endLine": 16
                 }
               }
             }
@@ -2469,7 +2634,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository duplication_pct (87.46) exceeds policy threshold (15.0)."
+            "text": "Repository duplication_pct (88.02) exceeds policy threshold (15.0)."
           },
           "locations": [
             {
@@ -2521,7 +2686,7 @@
           "ruleId": "ATRUSS-ARCH-005",
           "level": "warning",
           "message": {
-            "text": "Repository max_cyclomatic_complexity (23.0) exceeds policy threshold (20.0)."
+            "text": "Repository max_cyclomatic_complexity (25.0) exceeds policy threshold (20.0)."
           },
           "locations": [
             {

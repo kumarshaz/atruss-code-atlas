@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:0ebd8e0e-fa9f-4546-8860-d999f90a1d5d",
+  "serialNumber": "urn:uuid:d3031be0-d64d-444f-8f78-da3eefa30344",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/grafana/gcx@e1ce3bca134687ea14b1a6d5c8c267872a8aef51",
+      "bom-ref": "pkg:github/grafana/gcx@3c3563b0f2216b7157f14761d68daf8fe9a48a67",
       "name": "grafana/gcx",
-      "version": "e1ce3bca134687ea14b1a6d5c8c267872a8aef51"
+      "version": "3c3563b0f2216b7157f14761d68daf8fe9a48a67"
     }
   },
   "components": [
@@ -838,6 +838,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:golang/github.com/fatih/color@1.13.0",
+      "name": "github.com/fatih/color",
+      "version": "1.13.0",
+      "purl": "pkg:golang/github.com/fatih/color@1.13.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,internal/extensions/testdata/testext/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:golang/github.com/fatih/color@1.19.0",
       "name": "github.com/fatih/color",
       "version": "1.19.0",
@@ -1432,6 +1454,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:golang/github.com/golang/protobuf@1.5.4",
+      "name": "github.com/golang/protobuf",
+      "version": "1.5.4",
+      "purl": "pkg:golang/github.com/golang/protobuf@1.5.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,go.mod,internal/extensions/testdata/testext/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:golang/github.com/google/gnostic-models@0.7.1",
       "name": "github.com/google/gnostic-models",
       "version": "0.7.1",
@@ -1559,6 +1603,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/grafana/gcx/extsdk@0.0.0",
+      "name": "github.com/grafana/gcx/extsdk",
+      "version": "0.0.0",
+      "purl": "pkg:golang/github.com/grafana/gcx/extsdk@0.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "internal/extensions/testdata/testext/go.mod"
         }
       ]
     },
@@ -1713,6 +1779,72 @@
         {
           "name": "atruss:manifest_files",
           "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/hashicorp/go-hclog@1.6.3",
+      "name": "github.com/hashicorp/go-hclog",
+      "version": "1.6.3",
+      "purl": "pkg:golang/github.com/hashicorp/go-hclog@1.6.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,go.mod,internal/extensions/testdata/testext/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/hashicorp/go-plugin@1.8.0",
+      "name": "github.com/hashicorp/go-plugin",
+      "version": "1.8.0",
+      "purl": "pkg:golang/github.com/hashicorp/go-plugin@1.8.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,go.mod,internal/extensions/testdata/testext/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/hashicorp/yamux@0.1.2",
+      "name": "github.com/hashicorp/yamux",
+      "version": "0.1.2",
+      "purl": "pkg:golang/github.com/hashicorp/yamux@0.1.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,go.mod,internal/extensions/testdata/testext/go.mod"
         }
       ]
     },
@@ -2048,6 +2180,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:golang/github.com/mattn/go-colorable@0.1.12",
+      "name": "github.com/mattn/go-colorable",
+      "version": "0.1.12",
+      "purl": "pkg:golang/github.com/mattn/go-colorable@0.1.12",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,internal/extensions/testdata/testext/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:golang/github.com/mattn/go-colorable@0.1.16",
       "name": "github.com/mattn/go-colorable",
       "version": "0.1.16",
@@ -2065,6 +2219,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/mattn/go-isatty@0.0.17",
+      "name": "github.com/mattn/go-isatty",
+      "version": "0.0.17",
+      "purl": "pkg:golang/github.com/mattn/go-isatty@0.0.17",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,internal/extensions/testdata/testext/go.mod"
         }
       ]
     },
@@ -2250,6 +2426,50 @@
       "name": "github.com/munnerz/goautoneg",
       "version": "0.0.0-20191010083416-a7dc8b61c822",
       "purl": "pkg:golang/github.com/munnerz/goautoneg@0.0.0-20191010083416-a7dc8b61c822",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/oklog/run@1.1.0",
+      "name": "github.com/oklog/run",
+      "version": "1.1.0",
+      "purl": "pkg:golang/github.com/oklog/run@1.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,internal/extensions/testdata/testext/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/github.com/oklog/run@1.2.0",
+      "name": "github.com/oklog/run",
+      "version": "1.2.0",
+      "purl": "pkg:golang/github.com/oklog/run@1.2.0",
       "scope": "optional",
       "properties": [
         {
@@ -3170,6 +3390,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/net@0.57.0",
+      "name": "golang.org/x/net",
+      "version": "0.57.0",
+      "purl": "pkg:golang/golang.org/x/net@0.57.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,internal/extensions/testdata/testext/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:golang/golang.org/x/net@0.62.0",
       "name": "golang.org/x/net",
       "version": "0.62.0",
@@ -3236,6 +3478,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/sys@0.47.0",
+      "name": "golang.org/x/sys",
+      "version": "0.47.0",
+      "purl": "pkg:golang/golang.org/x/sys@0.47.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,internal/extensions/testdata/testext/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:golang/golang.org/x/sys@0.49.0",
       "name": "golang.org/x/sys",
       "version": "0.49.0",
@@ -3275,6 +3539,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/golang.org/x/text@0.40.0",
+      "name": "golang.org/x/text",
+      "version": "0.40.0",
+      "purl": "pkg:golang/golang.org/x/text@0.40.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,internal/extensions/testdata/testext/go.mod"
         }
       ]
     },
@@ -3346,6 +3632,72 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260706201446-f0a921348800",
+      "name": "google.golang.org/genproto/googleapis/rpc",
+      "version": "0.0.0-20260706201446-f0a921348800",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260706201446-f0a921348800",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,internal/extensions/testdata/testext/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260825221802-da73d73af1c5",
+      "name": "google.golang.org/genproto/googleapis/rpc",
+      "version": "0.0.0-20260825221802-da73d73af1c5",
+      "purl": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260825221802-da73d73af1c5",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:golang/google.golang.org/grpc@1.84.0",
+      "name": "google.golang.org/grpc",
+      "version": "1.84.0",
+      "purl": "pkg:golang/google.golang.org/grpc@1.84.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "golang"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "extsdk/go.mod,go.mod,internal/extensions/testdata/testext/go.mod"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:golang/google.golang.org/protobuf@1.36.12",
       "name": "google.golang.org/protobuf",
       "version": "1.36.12",
@@ -3362,7 +3714,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "go.mod"
+          "value": "extsdk/go.mod,go.mod,internal/extensions/testdata/testext/go.mod"
         }
       ]
     },
@@ -3434,10 +3786,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/api@0.37.1",
+      "bom-ref": "pkg:golang/k8s.io/api@0.37.3",
       "name": "k8s.io/api",
-      "version": "0.37.1",
-      "purl": "pkg:golang/k8s.io/api@0.37.1",
+      "version": "0.37.3",
+      "purl": "pkg:golang/k8s.io/api@0.37.3",
       "scope": "required",
       "properties": [
         {
@@ -3456,10 +3808,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/apimachinery@0.37.1",
+      "bom-ref": "pkg:golang/k8s.io/apimachinery@0.37.3",
       "name": "k8s.io/apimachinery",
-      "version": "0.37.1",
-      "purl": "pkg:golang/k8s.io/apimachinery@0.37.1",
+      "version": "0.37.3",
+      "purl": "pkg:golang/k8s.io/apimachinery@0.37.3",
       "scope": "required",
       "properties": [
         {
@@ -3478,10 +3830,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/cli-runtime@0.37.1",
+      "bom-ref": "pkg:golang/k8s.io/cli-runtime@0.37.3",
       "name": "k8s.io/cli-runtime",
-      "version": "0.37.1",
-      "purl": "pkg:golang/k8s.io/cli-runtime@0.37.1",
+      "version": "0.37.3",
+      "purl": "pkg:golang/k8s.io/cli-runtime@0.37.3",
       "scope": "required",
       "properties": [
         {
@@ -3500,10 +3852,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:golang/k8s.io/client-go@0.37.1",
+      "bom-ref": "pkg:golang/k8s.io/client-go@0.37.3",
       "name": "k8s.io/client-go",
-      "version": "0.37.1",
-      "purl": "pkg:golang/k8s.io/client-go@0.37.1",
+      "version": "0.37.3",
+      "purl": "pkg:golang/k8s.io/client-go@0.37.3",
       "scope": "required",
       "properties": [
         {
@@ -3677,7 +4029,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/grafana/gcx@e1ce3bca134687ea14b1a6d5c8c267872a8aef51",
+      "ref": "pkg:github/grafana/gcx@3c3563b0f2216b7157f14761d68daf8fe9a48a67",
       "dependsOn": [
         "pkg:golang/charm.land/glamour/v2@2.0.1",
         "pkg:golang/charm.land/huh/v2@2.0.3",
@@ -3698,12 +4050,15 @@
         "pkg:golang/github.com/google/uuid@1.6.0",
         "pkg:golang/github.com/gorilla/websocket@1.5.4-0.20250319132907-e064f32e3674",
         "pkg:golang/github.com/grafana/authlib/types@0.0.0-20260427145542-9c256e2dbcb2",
+        "pkg:golang/github.com/grafana/gcx/extsdk@0.0.0",
         "pkg:golang/github.com/grafana/grafana-app-sdk/logging@0.61.1",
         "pkg:golang/github.com/grafana/grafana-foundation-sdk/go@0.0.22",
         "pkg:golang/github.com/grafana/mcp-doc-server@1.0.0",
         "pkg:golang/github.com/grafana/mcp-grafana/lokiguard@0.1.0",
         "pkg:golang/github.com/grafana/otel-checker@0.4.0",
         "pkg:golang/github.com/grafana/promql-builder/go@0.0.6",
+        "pkg:golang/github.com/hashicorp/go-hclog@1.6.3",
+        "pkg:golang/github.com/hashicorp/go-plugin@1.8.0",
         "pkg:golang/github.com/invopop/jsonschema@0.14.0",
         "pkg:golang/github.com/itchyny/gojq@0.12.20",
         "pkg:golang/github.com/olekukonko/tablewriter@1.1.5",
@@ -3723,12 +4078,13 @@
         "pkg:golang/golang.org/x/sys@0.49.0",
         "pkg:golang/golang.org/x/term@0.47.0",
         "pkg:golang/golang.org/x/tools@0.52.0",
+        "pkg:golang/google.golang.org/grpc@1.84.0",
         "pkg:golang/google.golang.org/protobuf@1.36.12",
         "pkg:golang/gopkg.in/yaml.v3@3.0.1",
-        "pkg:golang/k8s.io/api@0.37.1",
-        "pkg:golang/k8s.io/apimachinery@0.37.1",
-        "pkg:golang/k8s.io/cli-runtime@0.37.1",
-        "pkg:golang/k8s.io/client-go@0.37.1",
+        "pkg:golang/k8s.io/api@0.37.3",
+        "pkg:golang/k8s.io/apimachinery@0.37.3",
+        "pkg:golang/k8s.io/cli-runtime@0.37.3",
+        "pkg:golang/k8s.io/client-go@0.37.3",
         "pkg:golang/k8s.io/klog/v2@2.140.0",
         "pkg:golang/sigs.k8s.io/yaml@1.6.0"
       ]
@@ -3882,6 +4238,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:golang/github.com/fatih/color@1.13.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/github.com/fatih/color@1.19.0",
       "dependsOn": []
     },
@@ -3990,6 +4350,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:golang/github.com/golang/protobuf@1.5.4",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/github.com/google/gnostic-models@0.7.1",
       "dependsOn": []
     },
@@ -4011,6 +4375,10 @@
     },
     {
       "ref": "pkg:golang/github.com/grafana/authlib/types@0.0.0-20260427145542-9c256e2dbcb2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/grafana/gcx/extsdk@0.0.0",
       "dependsOn": []
     },
     {
@@ -4039,6 +4407,18 @@
     },
     {
       "ref": "pkg:golang/github.com/grafana/regexp@0.0.0-20250905093917-f7b3be9d1853",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/hashicorp/go-hclog@1.6.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/hashicorp/go-plugin@1.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/hashicorp/yamux@0.1.2",
       "dependsOn": []
     },
     {
@@ -4102,7 +4482,15 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:golang/github.com/mattn/go-colorable@0.1.12",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/github.com/mattn/go-colorable@0.1.16",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/mattn/go-isatty@0.0.17",
       "dependsOn": []
     },
     {
@@ -4139,6 +4527,14 @@
     },
     {
       "ref": "pkg:golang/github.com/munnerz/goautoneg@0.0.0-20191010083416-a7dc8b61c822",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/oklog/run@1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/github.com/oklog/run@1.2.0",
       "dependsOn": []
     },
     {
@@ -4306,6 +4702,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:golang/golang.org/x/net@0.57.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/golang.org/x/net@0.62.0",
       "dependsOn": []
     },
@@ -4318,11 +4718,19 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:golang/golang.org/x/sys@0.47.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:golang/golang.org/x/sys@0.49.0",
       "dependsOn": []
     },
     {
       "ref": "pkg:golang/golang.org/x/term@0.47.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/golang.org/x/text@0.40.0",
       "dependsOn": []
     },
     {
@@ -4335,6 +4743,18 @@
     },
     {
       "ref": "pkg:golang/golang.org/x/tools@0.52.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260706201446-f0a921348800",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/google.golang.org/genproto/googleapis/rpc@0.0.0-20260825221802-da73d73af1c5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:golang/google.golang.org/grpc@1.84.0",
       "dependsOn": []
     },
     {
@@ -4354,19 +4774,19 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/api@0.37.1",
+      "ref": "pkg:golang/k8s.io/api@0.37.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/apimachinery@0.37.1",
+      "ref": "pkg:golang/k8s.io/apimachinery@0.37.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/cli-runtime@0.37.1",
+      "ref": "pkg:golang/k8s.io/cli-runtime@0.37.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:golang/k8s.io/client-go@0.37.1",
+      "ref": "pkg:golang/k8s.io/client-go@0.37.3",
       "dependsOn": []
     },
     {
@@ -4398,5 +4818,402 @@
       "dependsOn": []
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GO-2026-6603",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6603"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.57.0",
+          "versions": [
+            {
+              "version": "0.57.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "extsdk/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6610",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6610"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.57.0",
+          "versions": [
+            {
+              "version": "0.57.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "extsdk/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6611",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6611"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.57.0",
+          "versions": [
+            {
+              "version": "0.57.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "extsdk/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6612",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6612"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.57.0",
+          "versions": [
+            {
+              "version": "0.57.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "extsdk/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6617",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6617"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.57.0",
+          "versions": [
+            {
+              "version": "0.57.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "extsdk/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6629",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6629"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/text@0.40.0",
+          "versions": [
+            {
+              "version": "0.40.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "extsdk/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6860",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6860"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.57.0",
+          "versions": [
+            {
+              "version": "0.57.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "extsdk/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-6866",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-6866"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.57.0",
+          "versions": [
+            {
+              "version": "0.57.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "extsdk/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7051",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-7051"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.57.0",
+          "versions": [
+            {
+              "version": "0.57.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "extsdk/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7051",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-7051"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.62.0",
+          "versions": [
+            {
+              "version": "0.62.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7052",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-7052"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.57.0",
+          "versions": [
+            {
+              "version": "0.57.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "extsdk/go.mod"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7052",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/GO-2026-7052"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:golang/golang.org/x/net@0.62.0",
+          "versions": [
+            {
+              "version": "0.62.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "go.mod"
+        }
+      ]
+    }
+  ]
 }

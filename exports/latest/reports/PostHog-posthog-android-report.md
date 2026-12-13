@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for PostHog/posthog-android
 # Repository Architecture Analysis: PostHog/posthog-android
 
 ## Metadata
-- **SHA**: `1e5456b1e3bbd255fa3695a563b4582a743247bd`
+- **SHA**: `63499fb9aedcfc8d0f30195bae4020904e1bbfcf`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 14.28
-- **avg_cyclomatic_complexity**: 23.95
+- **avg_cognitive_complexity**: 11.97
+- **avg_cyclomatic_complexity**: 19.67
 - **component_count**: 3
-- **dead_code_count**: 2
-- **dead_code_symbols**: 2 entry(ies)
-- **duplication_pct**: 82.38
+- **dead_code_count**: 6
+- **dead_code_symbols**: 6 entry(ies)
+- **duplication_pct**: 82.06
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 515
+- **files_analyzed**: 535
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 140483
-- **max_cognitive_complexity**: 1004
-- **max_cyclomatic_complexity**: 1096
-- **sloc**: 110315
-- **test_file_count**: 264
+- **loc**: 150723
+- **max_cognitive_complexity**: 1090
+- **max_cyclomatic_complexity**: 1124
+- **sloc**: 118398
+- **test_file_count**: 272
 
 # Architecture: PostHog/posthog-android
 
 ## Context
 - **Repository**: `PostHog/posthog-android`
-- **SHA**: `1e5456b1e3bbd255fa3695a563b4582a743247bd`
+- **SHA**: `63499fb9aedcfc8d0f30195bae4020904e1bbfcf`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -61,36 +61,37 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (36.05/100)
-- **Technical Debt Score**: 63.95
-- **Estimated Remediation Effort**: 133.96h
+- **Overall Grade**: `F` (35.16/100)
+- **Technical Debt Score**: 64.84
+- **Estimated Remediation Effort**: 133.12h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 16.00 | 0.20 | avg_cc=23.95, max_cc=1096, duplication=82.38%, dead_code=2 |
-| Dependency Health | `A` | 93.98 | 0.15 | dependencies=133, outdated=0, vulnerable=16, has_lockfile=True |
-| Maintainability | `F` | 12.00 | 0.15 | avg_cognitive=14.28, max_cognitive=1004, fitness_violations=3, oversized_files=17 |
+| Code Quality | `F` | 8.00 | 0.20 | avg_cc=19.67, max_cc=1124, duplication=82.06%, dead_code=6 |
+| Dependency Health | `A` | 94.64 | 0.15 | dependencies=140, outdated=0, vulnerable=15, has_lockfile=True |
+| Maintainability | `F` | 16.09 | 0.15 | avg_cognitive=11.97, max_cognitive=1090, fitness_violations=3, oversized_files=17 |
 | Pipeline Health | `F` | 43.00 | 0.15 | workflows=10, operational_antipatterns=13, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=23, secrets=19, pipeline_security_findings=1 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=19, secrets=20, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.38) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (1004.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (1096.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (82.06) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (1090.0) exceeds policy threshold (25.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (1124.0) exceeds policy threshold (20.0).
 
 ### Workspace Packages
 - **posthog** (`posthog`, react_ts_js, pnpm)
 - **posthog-android** (`posthog-android`, react_ts_js, pnpm)
 - **posthog-android-gradle-plugin** (`posthog-android-gradle-plugin`, react_ts_js, pnpm)
 - **posthog-android-surveys-compose** (`posthog-android-surveys-compose`, react_ts_js, pnpm)
+- **posthog-maven-plugin** (`posthog-maven-plugin`, react_ts_js, pnpm)
 - **posthog-server** (`posthog-server`, react_ts_js, pnpm)
 - **posthog-server-openfeature** (`posthog-server-openfeature`, react_ts_js, pnpm)
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 133 | **Vulnerabilities**: 23 | **Secrets**: 19
+- **Dependencies Parsed**: 140 | **Vulnerabilities**: 19 | **Secrets**: 20
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-269g-pwp5-87pp`** `junit:junit` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -110,10 +111,6 @@ graph TD;
 - **[MEDIUM] `GHSA-4jrv-ppp4-jm57`** `com.google.code.gson:gson` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4jrv-ppp4-jm57`** `com.google.code.gson:gson` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-4jrv-ppp4-jm57`** `com.google.code.gson:gson` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-587h-7wmj-h5pm`** `launch-editor` `2.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-698v-4r3x-3vcv`** `launch-editor` `2.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-pqg4-j6r4-53mv`** `shell-quote` `1.10.0` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-r825-w8mm-5pxw`** `launch-editor` `2.14.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-r937-wjx7-w2jp`** `org.jetbrains.kotlin:kotlin-gradle-plugin` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-w33c-445m-f8w7`** `com.squareup.okio:okio` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
@@ -136,6 +133,7 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/basic-remote-config.json:2` (`"token": "phc_***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/batch-request.json:2` (`"api_key": "_6SG***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/flags-request.json:2` (`"api_key": "_6SG***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/remote-config-v2-trigger-groups-flag-leg.json:2` (`"token": "phc_***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `posthog/src/test/resources/json/remote-config-v2-trigger-groups.json:2` (`"token": "phc_***REDACTED***",`)
 
 ### Inventory Sample
@@ -169,7 +167,7 @@ graph TD;
 - `androidx.test:core` `*` (Maven, `posthog-android/build.gradle.kts`)
 - `androidx.test:core-ktx` `*` (Maven, `posthog-android/build.gradle.kts`)
 - `androidx.test:rules` `*` (Maven, `posthog-android/build.gradle.kts`)
-- ... (+103 more dependencies)
+- ... (+110 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -185,6 +183,7 @@ flowchart LR
         mod_posthog_android["posthog-android"]:::atlasCategory
         mod_posthog_android_gradle_plugin["posthog-android-gradle-plugin"]:::atlasCategory
         mod_posthog_android_surveys_compose["posthog-android-surveys-compose"]:::atlasCategory
+        mod_posthog_maven_plugin["posthog-maven-plugin"]:::atlasCategory
         mod_posthog_server["posthog-server"]:::atlasCategory
         mod_posthog_server_openfeature["posthog-server-openfeature"]:::atlasCategory
         mod_sdk_compliance_adapter["sdk_compliance_adapter"]:::atlasCategory
@@ -208,6 +207,7 @@ flowchart LR
     mod_posthog_android -->|PACKAGED_BY| art_sdk_compliance_adapter_docker_compose_yml
     mod_posthog_android_gradle_plugin -->|DEPLOYED_BY| job_release_yml_version_bump
     mod_posthog_android_surveys_compose -->|DEPLOYED_BY| job_release_yml_version_bump
+    mod_posthog_maven_plugin -->|DEPLOYED_BY| job_release_yml_version_bump
     mod_posthog_server -->|DEPLOYED_BY| job_release_yml_version_bump
     mod_posthog_server_openfeature -->|DEPLOYED_BY| job_release_yml_version_bump
     mod_sdk_compliance_adapter -->|PACKAGED_BY| art_sdk_compliance_adapter_Dockerfile
@@ -222,6 +222,7 @@ flowchart LR
 - `posthog-android` (code_module) --[PACKAGED_BY]--> `sdk_compliance_adapter/docker-compose.yml` (container)
 - `posthog-android-gradle-plugin` (code_module) --[DEPLOYED_BY]--> `release.yml#version-bump` (ci_job)
 - `posthog-android-surveys-compose` (code_module) --[DEPLOYED_BY]--> `release.yml#version-bump` (ci_job)
+- `posthog-maven-plugin` (code_module) --[DEPLOYED_BY]--> `release.yml#version-bump` (ci_job)
 - `posthog-server` (code_module) --[DEPLOYED_BY]--> `release.yml#version-bump` (ci_job)
 - `posthog-server-openfeature` (code_module) --[DEPLOYED_BY]--> `release.yml#version-bump` (ci_job)
 - `sdk_compliance_adapter` (code_module) --[PACKAGED_BY]--> `sdk_compliance_adapter/Dockerfile` (container)

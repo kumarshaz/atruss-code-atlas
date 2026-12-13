@@ -1,18 +1,18 @@
 {
   "repository": "umami-software/zen",
-  "sha": "2fa2d543e228c458e547dc5de9d713e7db609069",
+  "sha": "f7883a0b972c862f3a466c488ce0c9b9da643c8d",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 189,
-    "loc": 21324,
-    "sloc": 19112,
-    "component_count": 155,
-    "avg_cyclomatic_complexity": 2.61,
-    "max_cyclomatic_complexity": 50,
+    "files_analyzed": 190,
+    "loc": 21787,
+    "sloc": 19504,
+    "component_count": 156,
+    "avg_cyclomatic_complexity": 2.65,
+    "max_cyclomatic_complexity": 54,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 2.03,
-    "max_cognitive_complexity": 88,
-    "duplication_pct": 76.1,
+    "avg_cognitive_complexity": 2.13,
+    "max_cognitive_complexity": 91,
+    "duplication_pct": 74.82,
     "dead_code_count": 0,
     "dead_code_symbols": [],
     "file_complexities": [
@@ -23,16 +23,22 @@
         "cognitive": 373
       },
       {
+        "file": "packages/react-zen/src/components/DataTable.tsx",
+        "loc": 680,
+        "cyclomatic": 64,
+        "cognitive": 103
+      },
+      {
         "file": "packages/react-zen/src/components/lib/tailwind.ts",
         "loc": 2236,
         "cyclomatic": 59,
         "cognitive": 103
       },
       {
-        "file": "packages/react-zen/src/components/DataTable.tsx",
-        "loc": 661,
-        "cyclomatic": 60,
-        "cognitive": 100
+        "file": "apps/docs/app/components/BrushStrokeBackground.tsx",
+        "loc": 426,
+        "cyclomatic": 52,
+        "cognitive": 90
       },
       {
         "file": "packages/react-zen/src/components/SearchSelect.tsx",
@@ -159,15 +165,24 @@
         "loc": 93,
         "cyclomatic": 10,
         "cognitive": 9
-      },
-      {
-        "file": "packages/react-zen/src/components/ui/calendar.tsx",
-        "loc": 219,
-        "cyclomatic": 9,
-        "cognitive": 9
       }
     ],
     "import_edges": [
+      {
+        "source_file": "apps/docs/app/components/BrushStrokeBackground.tsx",
+        "target_symbol": "count",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "apps/docs/app/components/BrushStrokeBackground.tsx",
+        "target_symbol": "useEffect",
+        "confidence": 0.5
+      },
+      {
+        "source_file": "apps/docs/app/components/BrushStrokeBackground.tsx",
+        "target_symbol": "useRef",
+        "confidence": 0.5
+      },
       {
         "source_file": "apps/docs/app/components/ExampleCode.tsx",
         "target_symbol": "Box",
@@ -652,21 +667,6 @@
         "source_file": "apps/docs/app/examples/CommandExample.tsx",
         "target_symbol": "Calculator",
         "confidence": 0.8
-      },
-      {
-        "source_file": "apps/docs/app/examples/CommandExample.tsx",
-        "target_symbol": "Calendar",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "apps/docs/app/examples/CommandExample.tsx",
-        "target_symbol": "Command",
-        "confidence": 1.0
-      },
-      {
-        "source_file": "apps/docs/app/examples/CommandExample.tsx",
-        "target_symbol": "CommandDialog",
-        "confidence": 1.0
       }
     ],
     "framework": "React (Vite)",
@@ -693,6 +693,13 @@
       "name": "@umami/react-zen",
       "type": "MODULE",
       "file": "packages/react-zen/package.json",
+      "ecosystem": "react_ts_js",
+      "dependencies": []
+    },
+    {
+      "name": "BrushStrokeBackground",
+      "type": "UI_COMPONENT",
+      "file": "apps/docs/app/components/BrushStrokeBackground.tsx",
       "ecosystem": "react_ts_js",
       "dependencies": []
     },
@@ -1123,7 +1130,9 @@
       "type": "UI_COMPONENT",
       "file": "apps/docs/content/pages/home.tsx",
       "ecosystem": "react_ts_js",
-      "dependencies": []
+      "dependencies": [
+        "BrushStrokeBackground"
+      ]
     },
     {
       "name": "PlaygroundPage",
@@ -1793,31 +1802,31 @@
     }
   ],
   "scorecard": {
-    "overall_score": 42.26,
+    "overall_score": 42.25,
     "overall_grade": "F",
-    "technical_debt_score": 57.74,
-    "remediation_hours": 123.66,
+    "technical_debt_score": 57.75,
+    "remediation_hours": 126.4,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 50.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.61, max_cc=50, duplication=76.10%, dead_code=0"
+        "details": "avg_cc=2.65, max_cc=54, duplication=74.82%, dead_code=0"
       },
       "security": {
         "name": "Security",
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=82, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=85, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=2.03, max_cognitive=88, fitness_violations=3, oversized_files=5"
+        "details": "avg_cognitive=2.13, max_cognitive=91, fitness_violations=3, oversized_files=5"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1828,10 +1837,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 98.07,
+        "score": 98.02,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=1009, outdated=0, vulnerable=39, has_lockfile=True"
+        "details": "dependencies=1009, outdated=0, vulnerable=40, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -7677,7 +7686,11 @@
       "license": null,
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-2xp8-p559-r942",
+        "GHSA-4x64-245j-54h4",
+        "GHSA-9j36-46c5-8qff"
+      ]
     },
     {
       "name": "cssesc",
@@ -15453,6 +15466,45 @@
       "line": 2167
     },
     {
+      "id": "GHSA-2xp8-p559-r942",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2182
+    },
+    {
+      "id": "GHSA-4x64-245j-54h4",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2182
+    },
+    {
+      "id": "GHSA-9j36-46c5-8qff",
+      "package": "css-what",
+      "purl": "pkg:npm/css-what@6.2.2",
+      "installed_version": "6.2.2",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "pnpm-lock.yaml",
+      "line": 2182
+    },
+    {
       "id": "GHSA-3g3m-2fjr-6pw4",
       "package": "glob",
       "purl": "pkg:npm/glob@13.0.1",
@@ -16148,7 +16200,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (76.1) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (74.82) exceeds policy threshold (15.0).",
       "source_component": "packages/react-zen/codemods/zen-1.0.ts",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
@@ -16161,7 +16213,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cognitive_complexity (88.0) exceeds policy threshold (25.0).",
+      "message": "Repository max_cognitive_complexity (91.0) exceeds policy threshold (25.0).",
       "source_component": "packages/react-zen/codemods/zen-1.0.ts",
       "target_component": "max_cognitive_complexity",
       "source_layer": "REPOSITORY",
@@ -16174,7 +16226,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository max_cyclomatic_complexity (50.0) exceeds policy threshold (20.0).",
+      "message": "Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).",
       "source_component": "packages/react-zen/codemods/zen-1.0.ts",
       "target_component": "max_cyclomatic_complexity",
       "source_layer": "REPOSITORY",

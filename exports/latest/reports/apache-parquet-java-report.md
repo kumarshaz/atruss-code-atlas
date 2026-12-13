@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for apache/parquet-java
 # Repository Architecture Analysis: apache/parquet-java
 
 ## Metadata
-- **SHA**: `388c7f6d3987343b941295c61d1be61eb9cb7e2b`
+- **SHA**: `4c21cb6e1c23e2ad31999d5a45053ad044f8427a`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -14,26 +14,26 @@ description: Arc42 and Pipeline report for apache/parquet-java
 - **avg_cognitive_complexity**: 0.96
 - **avg_cyclomatic_complexity**: 1.7
 - **component_count**: 18
-- **dead_code_count**: 89
+- **dead_code_count**: 90
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 93.5
+- **duplication_pct**: 93.51
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 974
+- **files_analyzed**: 978
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Java Maven/Gradle
 - **import_edges**: 100 entry(ies)
-- **loc**: 233139
+- **loc**: 234703
 - **max_cognitive_complexity**: 77
 - **max_cyclomatic_complexity**: 56
-- **sloc**: 164728
-- **test_file_count**: 391
+- **sloc**: 165899
+- **test_file_count**: 404
 
 # Architecture: apache/parquet-java
 
 ## Context
 - **Repository**: `apache/parquet-java`
-- **SHA**: `388c7f6d3987343b941295c61d1be61eb9cb7e2b`
+- **SHA**: `4c21cb6e1c23e2ad31999d5a45053ad044f8427a`
 - **Ecosystem**: Java
 - **Framework**: Java Maven/Gradle
 
@@ -110,28 +110,28 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (33.50/100)
-- **Technical Debt Score**: 66.50
-- **Estimated Remediation Effort**: 349.07h
+- **Overall Grade**: `F` (33.48/100)
+- **Technical Debt Score**: 66.52
+- **Estimated Remediation Effort**: 364.33h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=56, duplication=93.50%, dead_code=89 |
-| Dependency Health | `C` | 76.32 | 0.15 | dependencies=167, outdated=0, vulnerable=29, has_lockfile=False |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.70, max_cc=56, duplication=93.51%, dead_code=90 |
+| Dependency Health | `C` | 76.23 | 0.15 | dependencies=171, outdated=0, vulnerable=30, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.96, max_cognitive=77, fitness_violations=3, oversized_files=22 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=12, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=242, secrets=0, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=257, secrets=0, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.5) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (93.51) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (77.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (56.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 167 | **Vulnerabilities**: 242 | **Secrets**: 0
+- **Dependencies Parsed**: 171 | **Vulnerabilities**: 257 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-27xj-rqx5-2255`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -163,6 +163,9 @@ graph TD;
 - **[MEDIUM] `GHSA-645p-88qh-w398`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-65fg-84f6-3jq3`** `log4j:log4j` `1.2.17` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6fpp-rgj9-8rwc`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6h9h-5c4r-fqgf`** `org.apache.thrift:libthrift` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6h9h-5c4r-fqgf`** `org.apache.thrift:libthrift` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-6h9h-5c4r-fqgf`** `org.apache.thrift:libthrift` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-6wqp-v4v6-c87c`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-72hv-8253-57qq`** `com.fasterxml.jackson.core:jackson-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-758m-v56v-grj4`** `com.fasterxml.jackson.core:jackson-databind` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -171,9 +174,6 @@ graph TD;
 - **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7g45-4rm6-3mm3`** `com.google.guava:guava` `` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-7hhh-6rmp-j9qf`** `com.fasterxml.jackson.core:jackson-core` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-7pwc-h2j2-rjgj`** `org.apache.thrift:libthrift` `` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Inventory Sample
 - `${jackson.datatype.groupId}:jackson-datatype-jsr310` `*` (Maven, `parquet-cli/pom.xml`)
@@ -206,7 +206,7 @@ graph TD;
 - `com.google.protobuf:protobuf-java` `4.36.2` (Maven, `parquet-cli/pom.xml`)
 - `com.google.protobuf:protobuf-java` `4.36.2` (Maven, `parquet-protobuf/pom.xml`)
 - `com.google.protobuf:protobuf-java-util` `4.36.2` (Maven, `parquet-protobuf/pom.xml`)
-- ... (+137 more dependencies)
+- ... (+141 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

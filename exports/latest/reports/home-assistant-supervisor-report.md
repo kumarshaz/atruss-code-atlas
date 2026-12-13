@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/supervisor
 # Repository Architecture Analysis: home-assistant/supervisor
 
 ## Metadata
-- **SHA**: `0097bc7b2f85e953202f4274b3e033706cc08f64`
+- **SHA**: `fdf6e2b0cdc0dcf30803a728899495cff892306c`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for home-assistant/supervisor
 - **component_count**: 27
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 88.98
+- **duplication_pct**: 88.99
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 619
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Django
 - **import_edges**: 100 entry(ies)
-- **loc**: 144929
+- **loc**: 146182
 - **max_cognitive_complexity**: 55
-- **max_cyclomatic_complexity**: 40
-- **sloc**: 116331
+- **max_cyclomatic_complexity**: 39
+- **sloc**: 117384
 - **test_file_count**: 362
 
 # Architecture: home-assistant/supervisor
 
 ## Context
 - **Repository**: `home-assistant/supervisor`
-- **SHA**: `0097bc7b2f85e953202f4274b3e033706cc08f64`
+- **SHA**: `fdf6e2b0cdc0dcf30803a728899495cff892306c`
 - **Ecosystem**: Python
 - **Framework**: Django
 
@@ -116,7 +116,7 @@ graph TD;
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 38.00 | 0.20 | avg_cc=1.75, max_cc=40, duplication=88.98%, dead_code=6 |
+| Code Quality | `F` | 38.00 | 0.20 | avg_cc=1.75, max_cc=39, duplication=88.99%, dead_code=6 |
 | Dependency Health | `B` | 85.00 | 0.15 | dependencies=42, outdated=0, vulnerable=0, has_lockfile=False |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.96, max_cognitive=55, fitness_violations=3, oversized_files=19 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=9, operational_antipatterns=29, parallel_branches=True |
@@ -125,9 +125,9 @@ graph TD;
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.98) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.99) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (55.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (40.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (39.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
@@ -148,15 +148,15 @@ graph TD;
 - `colorlog` `6.12.0` (PyPI, `requirements.txt`)
 - `coverage` `7.18.0` (PyPI, `requirements_tests.txt`)
 - `cpe` `1.3.1` (PyPI, `requirements.txt`)
-- `cryptography` `50.0.2` (PyPI, `requirements.txt`)
+- `cryptography` `51.0.1` (PyPI, `requirements.txt`)
 - `dbus-fast` `5.2.0` (PyPI, `requirements.txt`)
 - `debugpy` `1.8.22` (PyPI, `requirements.txt`)
 - `deepmerge` `4.0.1` (PyPI, `requirements.txt`)
 - `gitpython` `3.2.1` (PyPI, `requirements.txt`)
 - `jinja2` `3.1.6` (PyPI, `requirements.txt`)
 - `log-rate-limit` `1.4.2` (PyPI, `requirements.txt`)
+- `meteorjson` `3.13.0` (PyPI, `requirements.txt`)
 - `mypy` `2.4.1` (PyPI, `requirements_tests.txt`)
-- `orjson` `3.13.0` (PyPI, `requirements.txt`)
 - `pre-commit` `4.7.0` (PyPI, `requirements_tests.txt`)
 - `pulsectl` `24.12.0` (PyPI, `requirements.txt`)
 - `pyjournalexport` `0.1.2` (PyPI, `requirements.txt`)
@@ -176,7 +176,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_28d9108d_cde0_4167_baff_855051c728c5["28d9108d-cde0-4167-baff-855051c728c5"]:::atlasCategory
+        mod_d438e603_296d_4e63_9f87_1e64a699e4ea["d438e603-296d-4e63-9f87-1e64a699e4ea"]:::atlasCategory
         mod_tests_fixtures_apps_local_example["tests/fixtures/apps/local/example"]:::atlasCategory
         mod_tests_fixtures_apps_local_example_image["tests/fixtures/apps/local/example_image"]:::atlasCategory
         mod_tests_fixtures_apps_local_ssh["tests/fixtures/apps/local/ssh"]:::atlasCategory
@@ -187,13 +187,13 @@ flowchart LR
         art_tests_fixtures_apps_local_example_image_Dockerfile_aarch64["tests/fixtures/apps/local/example_image/Dockerfile.aarch64"]:::atlasWorkflow
         art_tests_fixtures_apps_local_ssh_Dockerfile_aarch64["tests/fixtures/apps/local/ssh/Dockerfile.aarch64"]:::atlasWorkflow
     end
-    mod_28d9108d_cde0_4167_baff_855051c728c5 -->|PACKAGED_BY| art_Dockerfile
+    mod_d438e603_296d_4e63_9f87_1e64a699e4ea -->|PACKAGED_BY| art_Dockerfile
     mod_tests_fixtures_apps_local_example -->|PACKAGED_BY| art_tests_fixtures_apps_local_example_Dockerfile_aarch64
     mod_tests_fixtures_apps_local_example_image -->|PACKAGED_BY| art_tests_fixtures_apps_local_example_image_Dockerfile_aarch64
     mod_tests_fixtures_apps_local_ssh -->|PACKAGED_BY| art_tests_fixtures_apps_local_ssh_Dockerfile_aarch64
 ```
 
-- `28d9108d-cde0-4167-baff-855051c728c5` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `d438e603-296d-4e63-9f87-1e64a699e4ea` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `tests/fixtures/apps/local/example` (code_module) --[PACKAGED_BY]--> `tests/fixtures/apps/local/example/Dockerfile.aarch64` (container)
 - `tests/fixtures/apps/local/example_image` (code_module) --[PACKAGED_BY]--> `tests/fixtures/apps/local/example_image/Dockerfile.aarch64` (container)
 - `tests/fixtures/apps/local/ssh` (code_module) --[PACKAGED_BY]--> `tests/fixtures/apps/local/ssh/Dockerfile.aarch64` (container)

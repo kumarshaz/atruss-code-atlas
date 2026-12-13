@@ -49,6 +49,41 @@ activity,Update workflows,ci,ci-runner
 activity,Auto approve nextcloud/ocp,ci,ci-runner
 activity,Update nextcloud/ocp,ci,ci-runner
 activity,Update Node dist,update-node-dist,ci-runner
+desktop,Auto-label bug reports,ci,ci-runner
+desktop,Clang Format,ci,ci-runner
+desktop,Commits,ci,ci-runner
+desktop,Linux Appimage Comment,ci,ci-runner
+desktop,Linux Appimage Package,ci,ci-runner
+desktop,Linux Clang compilation and tests,ci,ci-runner
+desktop,Linux Flatpak Comment,ci,ci-runner
+desktop,Linux Flatpak Package,ci,ci-runner
+desktop,Linux GCC compilation and tests,ci,ci-runner
+desktop,Mac Crafter,ci,ci-runner
+desktop,macOS Build and Test,ci,ci-runner
+desktop,macOS,ci,ci-runner
+desktop,Remove needsinfo labels,ci,ci-runner
+desktop,nextcloudcmd,ci,ci-runner
+desktop,Nextcloud File Provider Kit,ci,ci-runner
+desktop,Ask for feedback on PRs,ci,ci-runner
+desktop,QML,ci,ci-runner
+desktop,REUSE,ci,ci-runner
+desktop,SonarCloud,ci,ci-runner
+desktop,Close stale issues,ci,ci-runner
+desktop,Translations,ci,ci-runner
+desktop,Windows Build and Test,ci,ci-runner
+atruss-code-atlas,Add to Master Project,ci,ci-runner
+atruss-code-atlas,Manual Full Corpus Benchmark,ci,ci-runner
+atruss-code-atlas,Scheduled Repo Exports & Portal Refresh (Daily + Weekly),ci,ci-runner
+atruss-code-atlas,Deploy Material UI to GitHub Pages,github-pages,github-pages
+atruss-code-atlas,CI Suite,ci,ci-runner
+eShop,Markdownlint,ci,ci-runner
+eShop,Playwright Tests for eShop,ci,ci-runner
+eShop,eShop Pull Request Validation - .NET MAUI,ci,ci-runner
+eShop,eShop Pull Request Validation,ci,ci-runner
+eShop,Verify,ci,ci-runner
+eShopOnWeb,eShopOnWeb Build and Test,ci,ci-runner
+eShopOnWeb,eShopOnWeb - Code Index,ci,ci-runner
+todo-nodejs-mongo-terraform,azure-dev.yml,ci,azure-cloud
 example-github-action-typescript,Debug workflow,ci,ci-runner
 example-github-action-typescript,Thanks workflow,ci,ci-runner
 github-action-benchmark,Benchmark.Net Example,ci,ci-runner
@@ -67,6 +102,9 @@ github-action-benchmark,Python Example with pytest,ci,ci-runner
 github-action-benchmark,Criterion.rs Example,ci,ci-runner
 github-action-benchmark,Rust Example,ci,ci-runner
 github-action-benchmark,Validate action typings,ci,ci-runner
+spring-petclinic,Deploy and Test Cluster,ci,kubernetes-cluster
+spring-petclinic,Java CI with Gradle,ci,ci-runner
+spring-petclinic,Java CI with Maven,ci,ci-runner
 immich,Auto-close PRs,ci,ci-runner
 immich,Backport,ci,ci-runner
 immich,Build Mobile,ci,ci-runner
@@ -99,6 +137,7 @@ grafana,Add comment about adding a What's new note for either what's new or brea
 grafana,alerting-swagger-gen.yml,ci,ci-runner
 grafana,Update Alerting Module,ci,ci-runner
 grafana,Analytics Events Report,ci,ci-runner
+grafana,Auto-milestone trigger,ci,ci-runner
 grafana,Auto-milestone,ci,ci-runner
 grafana,Backend Code Checks,ci,ci-runner
 grafana,Backend Unit Tests,ci,ci-runner
@@ -160,6 +199,7 @@ grafana,PR build Docker image,ci,ci-runner
 grafana,Bundle size,ci,ci-runner
 grafana,Check conventional commit pull request title,ci,ci-runner
 grafana,PR Checks,ci,ci-runner
+grafana,PR automation trigger,ci,ci-runner
 grafana,PR automation,ci,ci-runner
 grafana,Diagnostics e2e (on-prem),ci,ci-runner
 grafana,End-to-end tests,ci,ci-runner
@@ -199,6 +239,16 @@ grafana,Swagger generated code,ci,ci-runner
 grafana,Dispatch sync to mirror,ci,ci-runner
 grafana,Trufflehog,ci,ci-runner
 grafana,Update Schema Types,ci,ci-runner
+vaultwarden,Build,ci,ci-runner
+vaultwarden,Check templates,ci,ci-runner
+vaultwarden,Hadolint,ci,container-registry
+vaultwarden,Release dry run,ci,container-registry
+vaultwarden,Release,release,container-registry
+vaultwarden,Cleanup,ci,ci-runner
+vaultwarden,SDK live tests,ci,ci-runner
+vaultwarden,Trivy,ci,ci-runner
+vaultwarden,Code Spell Checking,ci,ci-runner
+vaultwarden,Security Analysis with zizmor,ci,ci-runner
 pocketbase,basebuild,ci,ci-runner
 gitea,cache-prune,ci,ci-runner
 gitea,cache-seeder,ci,ci-runner
@@ -229,13 +279,15 @@ joplin,Delete CodeRabbit PR Comments,ci,ci-runner
 joplin,Joplin Continuous Integration,ci,container-registry
 joplin,Publish npm packages,ci,ci-runner
 joplin,Joplin UI tests,ci,ci-runner
-Ghost,CI,npm-release,ci-runner
+Ghost,CI,${{ github.ref == 'refs/heads/main' && 'nx-cloud-main' || '' }},ci-runner
 Ghost,Cleanup GHCR Images,ci,container-registry
 Ghost,Copilot Setup Steps,ci,ci-runner
 Ghost,Create release branch,ci,ci-runner
 Ghost,Deploy to Staging,ci,container-registry
 Ghost,Nightly Docker Image,dockerhub,ci-runner
 Ghost,Publish E2E Runner Image,ci,container-registry
+Ghost,Scheduled E2E,ci,container-registry
+Ghost,E2E tests,ci,ci-runner
 Ghost,Embed renderer,ci,ci-runner
 Ghost,i18n Review Checks,ci,ci-runner
 Ghost,Koenig Demo,github-pages,github-pages
@@ -266,9 +318,6 @@ mastodon,CodeQL,ci,ci-runner
 mastodon,Crowdin / Download translations (stable branches),ci,container-registry
 mastodon,Crowdin / Download translations,ci,container-registry
 mastodon,Crowdin / Upload translations,ci,ci-runner
-mastodon,Check formatting,ci,ci-runner
-mastodon,CSS Linting,ci,ci-runner
-mastodon,Haml Linting,ci,ci-runner
 mastodon,JavaScript Linting,ci,ci-runner
 mastodon,Ruby Linting,ci,ci-runner
 mastodon,PR Needs Rebase,ci,ci-runner
@@ -377,7 +426,7 @@ mattermost,E2E Tests (pull request),ci,ci-runner
 mattermost,E2E Tests - Cypress Template (test system io dispatch),ci,ci-runner
 mattermost,E2E Tests - Cypress,ci,ci-runner
 mattermost,"E2E Tests - Lane Result (status, triage, webhook, gate)",ci,ci-runner
-mattermost,E2E Tests (master/release - merge),ci,ci-runner
+mattermost,E2E Tests (master/release - merge),ci,container-registry
 mattermost,E2E Tests (release cut),ci,ci-runner
 mattermost,E2E Tests - Override Status,ci,ci-runner
 mattermost,E2E Tests - Playwright Rolling Upgrades Template,ci,ci-runner
@@ -426,7 +475,6 @@ directus,Check,ci,ci-runner
 directus,e2e Tests,ci,ci-runner
 directus,Lock Threads,ci,ci-runner
 directus,Prepare Release,ci,ci-runner
-directus,Preview Deployment,ci,ci-runner
 directus,Release,ci,ci-runner
 directus,Close Stale Issues,ci,ci-runner
 directus,Sync Readme to Docker Hub,ci,container-registry
@@ -476,7 +524,6 @@ loki,Prepare Major Release PR,ci,ci-runner
 loki,Prepare Minor Release PR from Weekly,ci,ci-runner
 loki,Lint And Build Nix Flake,ci,ci-runner
 loki,Prepare Patch Release PR,ci,ci-runner
-loki,Publish loki-query-tee images,ci,container-registry
 loki,create release,ci,ci-runner
 loki,Relyance Compliance Inspection,ci,container-registry
 loki,SBOM on Release,ci,ci-runner
@@ -544,7 +591,7 @@ argo-workflows,PR Title Check,ci,ci-runner
 argo-workflows,Release,ci,container-registry
 argo-workflows,Renovate Config,ci,ci-runner
 argo-workflows,Detect and Trigger Retest,ci,ci-runner
-argo-workflows,SDKs,ci,ci-runner
+argo-workflows,SDKs,maven-central,ci-runner
 argo-workflows,Snyk,ci,ci-runner
 argo-workflows,Mark stale issues and pull requests,ci,ci-runner
 argo-workflows,Update gomod2nix,ci,ci-runner
@@ -619,11 +666,14 @@ operating-system,PR checks,ci,ci-runner
 operating-system,Release Drafter,ci,ci-runner
 operating-system,Stale,ci,ci-runner
 operating-system,Test HAOS image,ci,ci-runner
+docker,Images,ci,container-registry
+docker,update.sh,ci,ci-runner
 frontend,Lint workflow files,ci,ci-runner
 frontend,Verify actions lockfile,ci,ci-runner
 frontend,Cast deployment,Cast Development,ci-runner
 frontend,CI,ci,ci-runner
 frontend,CodeQL,ci,ci-runner
+frontend,Components Storybook,${{ github.event_name == 'pull_request' && 'Components Storybook preview' || 'Components Storybook dev' }},ci-runner
 frontend,Copilot Setup Steps,ci,ci-runner
 frontend,Demo deployment,Demo Development,ci-runner
 frontend,Dependency review,ci,ci-runner
@@ -661,28 +711,6 @@ mimir,ci,ci,ci-runner
 mimir,test-docs,ci,kubernetes-cluster
 mimir,Update vendored version in grafana/backend-enterprise,ci,ci-runner
 mimir,Update mimir-prometheus dependency,ci,ci-runner
-desktop,Auto-label bug reports,ci,ci-runner
-desktop,Clang Format,ci,ci-runner
-desktop,Commits,ci,ci-runner
-desktop,Linux Appimage Comment,ci,ci-runner
-desktop,Linux Appimage Package,ci,ci-runner
-desktop,Linux Clang compilation and tests,ci,ci-runner
-desktop,Linux Flatpak Comment,ci,ci-runner
-desktop,Linux Flatpak Package,ci,ci-runner
-desktop,Linux GCC compilation and tests,ci,ci-runner
-desktop,Mac Crafter,ci,ci-runner
-desktop,macOS Build and Test,ci,ci-runner
-desktop,macOS,ci,ci-runner
-desktop,Remove needsinfo labels,ci,ci-runner
-desktop,nextcloudcmd,ci,ci-runner
-desktop,Nextcloud File Provider Kit,ci,ci-runner
-desktop,Ask for feedback on PRs,ci,ci-runner
-desktop,QML,ci,ci-runner
-desktop,REUSE,ci,ci-runner
-desktop,SonarCloud,ci,ci-runner
-desktop,Close stale issues,ci,ci-runner
-desktop,Translations,ci,ci-runner
-desktop,Windows Build and Test,ci,ci-runner
 auth,Check pull requests,ci,ci-runner
 auth,Dogfooding Check,ci,ci-runner
 auth,Publish to Image Registry,ci,aws-cloud
@@ -765,7 +793,6 @@ harbor-helm,Publish Release,ci,kubernetes-cluster
 harbor-helm,Unit test,ci,kubernetes-cluster
 storage,Acceptance,${{ inputs.acceptance_environment }},ci-runner
 storage,CI,ci,ci-runner
-storage,Update Cli Repository,ci,ci-runner
 storage,Docs,github-pages,github-pages
 storage,Mirror Image,ci,aws-cloud
 storage,PR title,ci,ci-runner
@@ -907,6 +934,7 @@ android,Build Test Harness,ci,ci-runner
 android,Build,ci,ci-runner
 android,Cron / Stale Issue Cleanup,ci,azure-cloud
 android,Cron / Sync Google Privileged Browsers List,ci,ci-runner
+android,Cron / Update public suffix list,ci,ci-runner
 android,Cron / Crowdin Pull,ci,azure-cloud
 android,CI / Crowdin Push,ci,azure-cloud
 android,Create GitHub Release,ci,azure-cloud
@@ -936,7 +964,6 @@ core,Translation Sync,ci,ci-runner
 core,Zizmor,ci,ci-runner
 sentry-javascript,PR: Assign Junior PRs to requester,ci,ci-runner
 sentry-javascript,PR: Assign reviewers,ci,ci-runner
-sentry-javascript,Auto Fix Issue,ci-triage,ci-runner
 sentry-javascript,Gitflow: Auto prepare release,ci,ci-runner
 sentry-javascript,CI: Build & Test,ci,ci-runner
 sentry-javascript,CI: Canary Tests,ci,ci-runner
@@ -960,7 +987,6 @@ sentry-javascript,Automation: Add size info to release,ci,ci-runner
 sentry-javascript,Action: Prepare Release,ci,ci-runner
 sentry-javascript,CI: Size Check,ci,ci-runner
 sentry-javascript,PR: Team review gate,ci,ci-runner
-sentry-javascript,Track Framework Updates,ci-triage,ci-runner
 sentry-javascript,CI: Weekly flaky tests,ci,ci-runner
 supabase-js,Block WIP/Draft Merges,ci,ci-runner
 supabase-js,Core packages tests,ci,ci-runner
@@ -992,6 +1018,9 @@ android,Validate Android source strings,ci,ci-runner
 android,Zizmor,ci,ci-runner
 android,E2E failure triage,ci,ci-runner
 android,E2E,ui-test,container-registry
+android,Knowledge index append,ci,ci-runner
+android,Knowledge index,ci,ci-runner
+android,Knowledge triage,ci,ci-runner
 android,Bump our Calendar Version,ci,ci-runner
 android,On Push,ci,ci-runner
 android,PR Emulator.wtf,ui-test,ci-runner
@@ -1057,7 +1086,7 @@ alloy,Submit WinGet manifest on release publish,ci,ci-runner
 alloy,Release Semantics - Branch Versions,ci,ci-runner
 alloy,Runtime tests,ci,kubernetes-cluster
 alloy,Test (Full),ci,ci-runner
-alloy,Test Linux system packages,ci,container-registry
+alloy,Test Linux system packages,ci,ci-runner
 alloy,Test (Mac),ci,container-registry
 alloy,Test PR,ci,ci-runner
 alloy,Test Pyroscope PR,ci,ci-runner
@@ -1095,10 +1124,13 @@ mcp,Release,production,ci-runner
 mcp,Sync Management API Types,ci,ci-runner
 mcp,Tests,ci,ci-runner
 argo-events,Changelog,ci,ci-runner
+argo-events,Cherry Pick Single,ci,ci-runner
+argo-events,Cherry Pick,ci,ci-runner
 argo-events,test,ci,ci-runner
 argo-events,Approve and enable auto-merge for dependabot,ci,ci-runner
 argo-events,gh-pages,ci,ci-runner
 argo-events,release,ci,ci-runner
+argo-events,Renovate Config,ci,ci-runner
 argo-events,Detect and Trigger Retest,ci,ci-runner
 argo-events,Snyk,ci,ci-runner
 argo-events,Close stale issues and PRs,ci,ci-runner
@@ -1164,6 +1196,7 @@ apps,Repository updater,ci,ci-runner
 apps,Restrict task creation,ci,ci-runner
 apps,Stale,ci,ci-runner
 grafana-zabbix,Add issues & PRs to Grafana Data Source Plugins Squad project,ci,ci-runner
+grafana-zabbix,E2E tests (Zabbix versions),ci,container-registry
 grafana-zabbix,Integration tests,ci,container-registry
 grafana-zabbix,Compatibility check,ci,ci-runner
 grafana-zabbix,PR Title,ci,ci-runner
@@ -1277,11 +1310,11 @@ beyla,Publish inject-sdk-image,ci,ci-runner
 beyla,Pull request checks,ci,ci-runner
 beyla,Pull request Beyla integration tests,ci,ci-runner
 beyla,Check third-party licenses,ci,ci-runner
-beyla,Debian package tests,ci,ci-runner
 beyla,Pull request integration tests,ci,ci-runner
 beyla,Pull request integration tests ARM,ci,ci-runner
 beyla,Pull request K8s integration tests,ci,ci-runner
 beyla,PR OATS test,ci,ci-runner
+beyla,SDK artifacts build,ci,container-registry
 beyla,Test Docker build,ci,container-registry
 beyla,Release binaries,ci,ci-runner
 beyla,Release binaries,ci,ci-runner
@@ -1289,6 +1322,7 @@ beyla,Generate Release Notes,ci,ci-runner
 beyla,Read-only release reconciliation,ci,ci-runner
 beyla,Create release branches with binaries,ci,ci-runner
 beyla,Create GitHub prereleases and tags,ci,ci-runner
+beyla,SBOM on Release,ci,ci-runner
 beyla,CI Supervisor: Rerun flaky failures,ci,ci-runner
 beyla,Documentation CI,ci,ci-runner
 beyla,Pull request integration tests on VM,ci,ci-runner
@@ -1296,6 +1330,12 @@ mastodon-android,Build and deploy production,ci,ci-runner
 mastodon-android,Build and deploy beta,ci,ci-runner
 mastodon-android,Crowdin / Download translations,ci,ci-runner
 mastodon-android,Crowdin / Upload translations,ci,ci-runner
+sentry-php,Backward compatibility,ci,ci-runner
+sentry-php,CI,ci,ci-runner
+sentry-php,Decision model lint,ci,ci-runner
+sentry-php,PR classifiers,ci,ci-runner
+sentry-php,Prepare Release,ci,ci-runner
+sentry-php,Code style and static analysis,ci,ci-runner
 auron,Build amd64 Releases,ci,container-registry
 auron,Build arm Releases,ci,ci-runner
 auron,Build macOS Releases,ci,ci-runner
@@ -1352,6 +1392,7 @@ postgres,Mirror Image,ci,aws-cloud
 postgres,CI,ci,ci-runner
 postgres,Nix CI for one system,ci,ci-runner
 postgres,Nix Dependency Analysis,ci,ci-runner
+postgres,PG Release Reminder,ci,ci-runner
 postgres,public-integration-doorbell,ci,ci-runner
 postgres,Release Migrations - Prod,ci,aws-cloud
 postgres,Release Migrations - Staging,ci,aws-cloud
@@ -1377,6 +1418,7 @@ vm,Update Copyright Year,ci,ci-runner
 vm,Update Pinned Images,ci,container-registry
 sentry-java,Add Platform Label,ci,ci-runner
 sentry-java,AGP Matrix Compatibility,ci,ci-runner
+sentry-java,Android Integration Matrix,ci,ci-runner
 sentry-java,Build,ci,ci-runner
 sentry-java,Changes In High Risk Code,ci,ci-runner
 sentry-java,Check Tombstone Proto Schema,ci,ci-runner
@@ -1392,19 +1434,21 @@ sentry-java,PR classifiers,ci,ci-runner
 sentry-java,Build Release Artifacts,ci,ci-runner
 sentry-java,Automation: Notify issues for release,ci,ci-runner
 sentry-java,release,ci,ci-runner
-sentry-java,Session Replay Dependency Matrix,ci,ci-runner
 sentry-java,Samples,ci,ci-runner
 sentry-java,Spring Boot 2.x Matrix,ci,ci-runner
 sentry-java,Spring Boot 3.x Matrix,ci,ci-runner
 sentry-java,Spring Boot 4.x Matrix,ci,ci-runner
 sentry-java,Update Dependencies,ci,ci-runner
+sentry-java,Warden (non-default branches),ci,ci-runner
 sentry-laravel,CI,ci,ci-runner
 sentry-laravel,Code style and static analysis,ci,ci-runner
 sentry-laravel,PR classifiers,ci,ci-runner
 sentry-laravel,Prepare Release,ci,ci-runner
-n8n-nodes-starter,CI: CLA Check,ci,ci-runner
+n8n-nodes-starter,Auto-merge scaffold refresh,ci,ci-runner
 n8n-nodes-starter,CI,ci,ci-runner
+n8n-nodes-starter,Notify scaffold failure,ci,ci-runner
 n8n-nodes-starter,Publish,ci,ci-runner
+n8n-nodes-starter,Verify scaffold,ci,ci-runner
 sentry-go,CodeQL,ci,ci-runner
 sentry-go,Go vulnerability audit,ci,ci-runner
 sentry-go,Lint,ci,ci-runner
@@ -1462,7 +1506,7 @@ camel-k,native,ci,kubernetes-cluster
 camel-k,network-policy,ci,kubernetes-cluster
 camel-k,Nightly automatic updates,ci,ci-runner
 camel-k,Nightly OLM test,ci,kubernetes-cluster
-camel-k,Nightly check against ARM64 architecture and JDK21,ci,kubernetes-cluster
+camel-k,Nightly check against ARM64 architecture and JDK25,ci,kubernetes-cluster
 camel-k,Nightly release,ci,ci-runner
 camel-k,PR doc validation,ci,ci-runner
 camel-k,security,ci,ci-runner
@@ -1563,6 +1607,7 @@ supabase-csharp,Mutation,ci,ci-runner
 supabase-csharp,Publish NuGet Package,ci,ci-runner
 k8s-monitoring-helm,Integration Test,ci,ci-runner
 k8s-monitoring-helm,Lint,ci,ci-runner
+k8s-monitoring-helm,Platform Test Cleanup,ci,ci-runner
 k8s-monitoring-helm,Platform Test,ci,ci-runner
 k8s-monitoring-helm,Regenerate Files,ci,kubernetes-cluster
 k8s-monitoring-helm,Release Helm chart,ci,kubernetes-cluster
@@ -1587,6 +1632,7 @@ documentation,Build documentation,ci,ci-runner
 documentation,Squash gh-pages history,ci,ci-runner
 documentation,Update workflows,ci,ci-runner
 documentation,AutoMerge Transifex Pull Requests,ci,ci-runner
+documentation,Update OCP events,ci,ci-runner
 documentation,Checkout File from Master,ci,ci-runner
 logster,CI,ci,ci-runner
 spotlight,Build & Test,"${{ github.event_name == 'push' && (github.ref_name == 'main' || startsWith(github.ref_name, 'release/')) && 'Production' || 'Preview' }}",ci-runner
@@ -1681,6 +1727,7 @@ richdocuments,PHPUnit MySQL,ci,ci-runner
 richdocuments,PHPUnit OCI,ci,ci-runner
 richdocuments,PHPUnit PostgreSQL,ci,ci-runner
 richdocuments,PHPUnit SQLite,ci,ci-runner
+richdocuments,Playwright Tests,ci,ci-runner
 richdocuments,Ask for feedback on PRs,ci,ci-runner
 richdocuments,Static analysis,ci,ci-runner
 richdocuments,Notify release-relay on release,ci,ci-runner
@@ -1700,7 +1747,6 @@ symbolicator,Enforce License Compliance,ci,ci-runner
 symbolicator,image,ci,ci-runner
 symbolicator,pre-commit,ci,ci-runner
 symbolicator,Release,ci,ci-runner
-symbolicator,Update Dependencies,ci,ci-runner
 symbolicator,Validate Deployment Pipelines,ci,ci-runner
 symbolicator,Weekly CI,ci,ci-runner
 favicon,CI,ci,ci-runner
@@ -1764,6 +1810,7 @@ forms,Lint php-cs,ci,ci-runner
 forms,Lint php,ci,ci-runner
 forms,Lint stylelint,ci,ci-runner
 forms,Node tests,ci,ci-runner
+forms,Npm audit fix and compile,ci,ci-runner
 forms,OpenAPI,ci,ci-runner
 forms,PHPUnit MariaDB,ci,ci-runner
 forms,PHPUnit MySQL,ci,ci-runner
@@ -1808,6 +1855,7 @@ cayenne,verify and deploy 5.0,ci,ci-runner
 cayenne,verify PR 5.0,ci,ci-runner
 skills,Sync Halo skills,ci,ci-runner
 skills,Check GitHub Actions,ci,ci-runner
+notifications-engine,CI,ci,ci-runner
 twofactor_totp,Block merges during freezes,ci,ci-runner
 twofactor_totp,Compile Command,ci,ci-runner
 twofactor_totp,Block fixup and squash commits,ci,ci-runner
@@ -1842,7 +1890,7 @@ docker,Build base images,ci,ci-runner
 docker,hadolint,ci,ci-runner
 docker,Release Drafter,ci,ci-runner
 docker,Shellcheck,ci,ci-runner
-mcp-server,Build,ghcr-publish,container-registry
+mcp-server,Build,mcp-server-publish,container-registry
 mcp-server,Publish NPM,ci,ci-runner
 mcp-server,Publish,mcp-server-publish,ci-runner
 mcp-server,Release,mcp-server-release,ci-runner
@@ -1876,8 +1924,6 @@ grafana-foundation-sdk,Schema updates,ci,ci-runner
 ai-sdk,Build & Test,ci,ci-runner
 ai-sdk,Conventional commits,ci,ci-runner
 ai-sdk,OpenSpec,ci,ci-runner
-ai-sdk,Publish AI Gateway plugin (dev),ci,ci-runner
-ai-sdk,Publish AI Gateway plugin (ops),ci,ci-runner
 ai-sdk,Release,ci,ci-runner
 ai-sdk,Release readiness,ci,ci-runner
 ai-sdk,Release verification,ci,ci-runner
@@ -1926,9 +1972,10 @@ medusa-starter-default,Update Preview Dependencies (feat/ci),ci,ci-runner
 medusa-starter-default,Update Preview Dependencies (master),ci,ci-runner
 wizard,Build & Test,ci,ci-runner
 wizard,Notify Slack for wizard issues,ci,ci-runner
+wizard,hog archive,ci,ci-runner
 wizard,MCP Install,ci,ci-runner
 wizard,PR Conventional Commit Validation,ci,ci-runner
-wizard,Publish,ci,ci-runner
+wizard,Publish,npm,ci-runner
 wizard,release-please,ci,ci-runner
 wizard,Smoke Test,ci,ci-runner
 wizard,Wizard CI Trigger,ci,ci-runner
@@ -2021,7 +2068,7 @@ langfuse-js,Release JS/TS SDK,protected branches,ci-runner
 langfuse-js,Validate PR Title,ci,ci-runner
 langfuse-js,Check GitHub Actions,ci,ci-runner
 airflow-site,ASF Allowlist Check,ci,ci-runner
-airflow-site,Build docs,ci,aws-cloud
+airflow-site,Build docs,ci,ci-runner
 airflow-site,Reset staging to main,ci,ci-runner
 mastodon-api,Ruby Gem,ci,ci-runner
 apihero,🚀 Logs CI,ci,ci-runner
@@ -2145,7 +2192,6 @@ agento11y,Tag plugins/agento11y on merge,ci,ci-runner
 agento11y,Tag SDK and plugin releases on merge,ci,ci-runner
 Source,Test,ci,ci-runner
 ecto_ch,ci,ci,ci-runner
-viewer,Compile Command,ci,ci-runner
 viewer,Npm audit fix and compile,ci,ci-runner
 viewer,Update workflows,ci,ci-runner
 viewer,Update nextcloud/ocp,ci,ci-runner
@@ -2174,8 +2220,9 @@ richdocuments,Release,ci,ci-runner
 richdocuments,Security Scan,ci,ci-runner
 richdocuments,Translation Sync,ci,ci-runner
 richdocuments,Zizmor,ci,ci-runner
+sdk-internal,Fetch crates through Aikido,ci,ci-runner
 sdk-internal,Breaking change check (Fork PR),ci,ci-runner
-sdk-internal,Build access connector,ci,azure-cloud
+sdk-internal,Build access connector,ci,ci-runner
 sdk-internal,Build Android,ci,container-registry
 sdk-internal,Build Rust crates,ci,ci-runner
 sdk-internal,Build Swift Package,ci,ci-runner
@@ -2199,6 +2246,7 @@ sdk-internal,Rustdoc,github-pages,github-pages
 sdk-internal,Update Bindings,ci,azure-cloud
 sdk-internal,Verifpal,ci,ci-runner
 sdk-internal,Version Bump,ci,azure-cloud
+rails_failover,CI,ci,ci-runner
 mkdocs-techdocs-core,Close Stale Issues and PRs Automatically,ci,ci-runner
 mkdocs-techdocs-core,Lint using PSF's black linter,ci,ci-runner
 mkdocs-techdocs-core,manual-versioning,ci,ci-runner
@@ -2348,6 +2396,7 @@ context-mill,Wizard CI Trigger,ci,ci-runner
 mcp,CI,ci,ci-runner
 mcp,Production deployment,ci,container-registry
 mcp,Publish,ci,ci-runner
+mcp,Rust quality reports,ci,ci-runner
 mcp,Staging deployment,ci,container-registry
 mcp,Docs,ci,ci-runner
 playground-for-android,build,ci,ci-runner
@@ -2380,6 +2429,14 @@ langfuse-cli,Release,npm-publish,ci-runner
 langfuse-cli,Check GitHub Actions,ci,ci-runner
 mattermost-load-test-ng,ci,ci,ci-runner
 passwordless-client-js,Main,ci,ci-runner
+posthog-elixir,Call Feature Flags Project Workflow,ci,ci-runner
+posthog-elixir,CI,ci,ci-runner
+posthog-elixir,CodeQL Advanced,ci,ci-runner
+posthog-elixir,Lint PR,ci,ci-runner
+posthog-elixir,Release failure notification,ci,ci-runner
+posthog-elixir,Release,Release,ci-runner
+posthog-elixir,SDK Compliance Tests,ci,ci-runner
+posthog-elixir,Handle stale issues and PRs,ci,ci-runner
 unused,Go,ci,ci-runner
 unused,Publish,ci,container-registry
 rocketchat-compose,Generate AIO docker-file,ci,container-registry
@@ -2475,47 +2532,3 @@ services.home-assistant.io,Release Drafter,ci,ci-runner
 services.home-assistant.io,Test,ci,ci-runner
 nodecmsguide,CI,ci,ci-runner
 nodecmsguide,Smoke (real GitHub),ci,ci-runner
-atruss-code-atlas,Add to Master Project,ci,ci-runner
-atruss-code-atlas,Manual Full Corpus Benchmark,ci,ci-runner
-atruss-code-atlas,Scheduled Repo Exports & Portal Refresh (Daily + Weekly),ci,ci-runner
-atruss-code-atlas,Deploy Material UI to GitHub Pages,github-pages,github-pages
-atruss-code-atlas,CI Suite,ci,ci-runner
-eShop,Markdownlint,ci,ci-runner
-eShop,Playwright Tests for eShop,ci,ci-runner
-eShop,eShop Pull Request Validation - .NET MAUI,ci,ci-runner
-eShop,eShop Pull Request Validation,ci,ci-runner
-eShop,Verify,ci,ci-runner
-eShopOnWeb,eShopOnWeb Build and Test,ci,ci-runner
-eShopOnWeb,eShopOnWeb - Code Index,ci,ci-runner
-todo-nodejs-mongo-terraform,azure-dev.yml,ci,azure-cloud
-spring-petclinic,Deploy and Test Cluster,ci,kubernetes-cluster
-spring-petclinic,Java CI with Gradle,ci,ci-runner
-spring-petclinic,Java CI with Maven,ci,ci-runner
-notifications-engine,CI,ci,ci-runner
-vaultwarden,Build,ci,ci-runner
-vaultwarden,Check templates,ci,ci-runner
-vaultwarden,Hadolint,ci,container-registry
-vaultwarden,Release dry run,ci,container-registry
-vaultwarden,Release,release,container-registry
-vaultwarden,Cleanup,ci,ci-runner
-vaultwarden,SDK live tests,ci,ci-runner
-vaultwarden,Trivy,ci,ci-runner
-vaultwarden,Code Spell Checking,ci,ci-runner
-vaultwarden,Security Analysis with zizmor,ci,ci-runner
-rails_failover,CI,ci,ci-runner
-sentry-php,Backward compatibility,ci,ci-runner
-sentry-php,CI,ci,ci-runner
-sentry-php,Decision model lint,ci,ci-runner
-sentry-php,PR classifiers,ci,ci-runner
-sentry-php,Prepare Release,ci,ci-runner
-sentry-php,Code style and static analysis,ci,ci-runner
-posthog-elixir,Call Feature Flags Project Workflow,ci,ci-runner
-posthog-elixir,CI,ci,ci-runner
-posthog-elixir,CodeQL Advanced,ci,ci-runner
-posthog-elixir,Lint PR,ci,ci-runner
-posthog-elixir,Release failure notification,ci,ci-runner
-posthog-elixir,Release,Release,ci-runner
-posthog-elixir,SDK Compliance Tests,ci,ci-runner
-posthog-elixir,Handle stale issues and PRs,ci,ci-runner
-docker,Images,ci,container-registry
-docker,update.sh,ci,ci-runner

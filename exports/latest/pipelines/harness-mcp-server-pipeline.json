@@ -1,8 +1,8 @@
 {
   "org": "harness",
   "repository": "mcp-server",
-  "sha": "890e25a36ef024d85232cde5651aeff3e1056e9d",
-  "analyzed_at": "2026-12-06T16:10:35Z",
+  "sha": "0dfaa5ec0f66ce90a03b01e7879879624c787a2e",
+  "analyzed_at": "2026-12-13T22:37:46Z",
   "workflows": [
     {
       "id": "ci.yml",
@@ -30,6 +30,15 @@
           ]
         },
         {
+          "id": "pack-smoke-test",
+          "name": "pack-smoke-test",
+          "runner": "${{ matrix.os }}",
+          "steps_count": 6,
+          "needs": [
+            "build-and-test"
+          ]
+        },
+        {
           "id": "container-build",
           "name": "container-build",
           "runner": "ubuntu-latest",
@@ -38,8 +47,8 @@
         }
       ],
       "dag_metrics": {
-        "node_count": 3,
-        "edge_count": 1,
+        "node_count": 4,
+        "edge_count": 2,
         "is_valid_dag": true,
         "max_depth": 1
       },
@@ -48,26 +57,31 @@
         "betweenness_centrality": {
           "build-and-test": 0.0,
           "container-build": 0.0,
+          "pack-smoke-test": 0.0,
           "smoke-test": 0.0
         },
         "pagerank": {
-          "build-and-test": 0.25974,
-          "container-build": 0.25974,
-          "smoke-test": 0.48052
+          "build-and-test": 0.206186,
+          "container-build": 0.206186,
+          "pack-smoke-test": 0.293814,
+          "smoke-test": 0.293814
         },
         "downstream_impact": {
           "build-and-test": [
+            "pack-smoke-test",
             "smoke-test"
           ],
           "container-build": [],
+          "pack-smoke-test": [],
           "smoke-test": []
         },
         "critical_nodes": [
+          "pack-smoke-test",
           "smoke-test",
           "build-and-test",
           "container-build"
         ],
-        "max_blast_radius": 1
+        "max_blast_radius": 2
       },
       "anti_patterns": [
         {
@@ -77,8 +91,8 @@
           "message": "CRITICAL: Job 'container-build' performs deployment without upstream test gates ('needs:' block is empty).",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 68,
-          "end_line": 123,
+          "start_line": 90,
+          "end_line": 145,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -107,11 +121,22 @@
           "rule_id": "ATRUSS-PIPE-008",
           "type": "UNPINNED_ACTION",
           "severity": "HIGH",
+          "message": "Job 'pack-smoke-test' step 2 uses unpinned action 'pnpm/action-setup@v4'. Pin to a 40-character commit SHA.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 81,
+          "end_line": 81,
+          "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-008",
+          "type": "UNPINNED_ACTION",
+          "severity": "HIGH",
           "message": "Job 'container-build' step 2 uses unpinned action 'docker/setup-buildx-action@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 72,
-          "end_line": 72,
+          "start_line": 94,
+          "end_line": 94,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -121,8 +146,8 @@
           "message": "Job 'container-build' step 3 uses unpinned action 'docker/build-push-action@v7'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
-          "start_line": 74,
-          "end_line": 74,
+          "start_line": 96,
+          "end_line": 96,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -162,11 +187,22 @@
           "rule_id": "ATRUSS-PIPE-012",
           "type": "NO_TIMEOUT",
           "severity": "LOW",
-          "message": "Job 'container-build' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "message": "Job 'pack-smoke-test' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/ci.yml",
           "start_line": 68,
-          "end_line": 123,
+          "end_line": 88,
+          "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+        },
+        {
+          "rule_id": "ATRUSS-PIPE-012",
+          "type": "NO_TIMEOUT",
+          "severity": "LOW",
+          "message": "Job 'container-build' omits 'timeout-minutes', risking 360-minute hung runners.",
+          "entity_type": "PIPELINE",
+          "file_source": ".github/workflows/ci.yml",
+          "start_line": 90,
+          "end_line": 145,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]
@@ -184,7 +220,7 @@
           "id": "release",
           "name": "release",
           "runner": "ubuntu-latest",
-          "steps_count": 11,
+          "steps_count": 12,
           "needs": []
         },
         {
@@ -234,7 +270,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 19,
-          "end_line": 74,
+          "end_line": 77,
           "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
         },
         {
@@ -245,7 +281,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 19,
-          "end_line": 74,
+          "end_line": 77,
           "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
         },
         {
@@ -266,8 +302,8 @@
           "message": "Job 'mcpb' step 4 uses unpinned action 'pnpm/action-setup@v4'. Pin to a 40-character commit SHA.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 105,
-          "end_line": 105,
+          "start_line": 108,
+          "end_line": 108,
           "remediation": "Pin third-party actions to a full 40-character commit SHA (for example, uses: owner/action@<40-hex-sha> # v1.2.3)."
         },
         {
@@ -277,8 +313,8 @@
           "message": "Job 'mcpb' step 8 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 129,
-          "end_line": 134,
+          "start_line": 132,
+          "end_line": 137,
           "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
         },
         {
@@ -289,7 +325,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 19,
-          "end_line": 74,
+          "end_line": 77,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -299,8 +335,8 @@
           "message": "Job 'mcpb' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 75,
-          "end_line": 138,
+          "start_line": 78,
+          "end_line": 141,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ]

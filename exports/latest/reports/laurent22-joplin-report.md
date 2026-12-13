@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for laurent22/joplin
 # Repository Architecture Analysis: laurent22/joplin
 
 ## Metadata
-- **SHA**: `3e468da7f5002b54b799d905ade8dcb04db767bb`
+- **SHA**: `24c86e8e61fa6523e7a0c9872e7e97b9bb99794e`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for laurent22/joplin
 - **component_count**: 476
 - **dead_code_count**: 74
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 82.21
+- **duplication_pct**: 82.22
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 4072
+- **files_analyzed**: 4075
 - **fitness_passed**: False
 - **fitness_violation_count**: 247
 - **framework**: React (Vite)
 - **import_edges**: 100 entry(ies)
-- **loc**: 510569
+- **loc**: 511939
 - **max_cognitive_complexity**: 397
-- **max_cyclomatic_complexity**: 117
-- **sloc**: 366950
-- **test_file_count**: 2285
+- **max_cyclomatic_complexity**: 118
+- **sloc**: 368124
+- **test_file_count**: 2288
 
 # Architecture: laurent22/joplin
 
 ## Context
 - **Repository**: `laurent22/joplin`
-- **SHA**: `3e468da7f5002b54b799d905ade8dcb04db767bb`
+- **SHA**: `24c86e8e61fa6523e7a0c9872e7e97b9bb99794e`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: React (Vite)
 
@@ -148,15 +148,15 @@ Showing top 60 representative components out of 476 across 4 module group(s):
 
 - **Overall Grade**: `F` (30.69/100)
 - **Technical Debt Score**: 69.31
-- **Estimated Remediation Effort**: 5404.77h
+- **Estimated Remediation Effort**: 5500.77h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.48, max_cc=117, duplication=82.21%, dead_code=74 |
-| Dependency Health | `A` | 94.60 | 0.15 | dependencies=16173, outdated=0, vulnerable=1747, has_lockfile=True |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.48, max_cc=118, duplication=82.22%, dead_code=74 |
+| Dependency Health | `A` | 94.60 | 0.15 | dependencies=16172, outdated=0, vulnerable=1746, has_lockfile=True |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=2.51, max_cognitive=397, fitness_violations=247, oversized_files=15 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=11, operational_antipatterns=19, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=4682, secrets=0, pipeline_security_findings=13 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=4778, secrets=0, pipeline_security_findings=13 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -235,7 +235,7 @@ Showing top 60 representative components out of 476 across 4 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 16173 | **Vulnerabilities**: 4682 | **Secrets**: 0
+- **Dependencies Parsed**: 16172 | **Vulnerabilities**: 4778 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22p9-wv53-3rq4`** `linkify-it` `4.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
@@ -310,7 +310,7 @@ Showing top 60 representative components out of 476 across 4 module group(s):
 - `encoding_rs` `0.8.31` (cargo, `packages/onenote-converter/parser/Cargo.toml`)
 - `encoding_rs` `0.8.31` (cargo, `packages/onenote-converter/renderer/Cargo.toml`)
 - `enum-primitive-derive` `0.2.2` (cargo, `packages/onenote-converter/parser/Cargo.toml`)
-- ... (+16143 more dependencies)
+- ... (+16142 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -324,7 +324,7 @@ flowchart LR
     subgraph code_modules["Code Modules"]
         mod__oss_scanner[".oss-scanner"]:::atlasCategory
         mod_Assets_TinyMCE_JoplinLists_src_main_ts["Assets/TinyMCE/JoplinLists/src/main/ts"]:::atlasCategory
-        mod_c242ca66_8564_4a1d_b6e1_4d268a9d097b["c242ca66-8564-4a1d-b6e1-4d268a9d097b"]:::atlasCategory
+        mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e["e46b9a41-16e8-4526-8b62-e89cfbe6b44e"]:::atlasCategory
         mod_packages_app_cli["packages/app-cli"]:::atlasCategory
         mod_packages_app_desktop["packages/app-desktop"]:::atlasCategory
         mod_packages_app_mobile["packages/app-mobile"]:::atlasCategory
@@ -376,13 +376,13 @@ flowchart LR
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_docker_compose_server_dev_yml
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_docker_compose_server_yml
     mod_Assets_TinyMCE_JoplinLists_src_main_ts -->|PACKAGED_BY| art_docker_compose_transcribe_yml
-    mod_c242ca66_8564_4a1d_b6e1_4d268a9d097b -->|PACKAGED_BY| art_Dockerfile_server
-    mod_c242ca66_8564_4a1d_b6e1_4d268a9d097b -->|PACKAGED_BY| art_Dockerfile_transcribe
-    mod_c242ca66_8564_4a1d_b6e1_4d268a9d097b -->|PACKAGED_BY| art_Dockerfile_transcribe_gpu
-    mod_c242ca66_8564_4a1d_b6e1_4d268a9d097b -->|PACKAGED_BY| art_docker_compose_db_dev_yml
-    mod_c242ca66_8564_4a1d_b6e1_4d268a9d097b -->|PACKAGED_BY| art_docker_compose_server_dev_yml
-    mod_c242ca66_8564_4a1d_b6e1_4d268a9d097b -->|PACKAGED_BY| art_docker_compose_server_yml
-    mod_c242ca66_8564_4a1d_b6e1_4d268a9d097b -->|PACKAGED_BY| art_docker_compose_transcribe_yml
+    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_Dockerfile_server
+    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_Dockerfile_transcribe
+    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_Dockerfile_transcribe_gpu
+    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_docker_compose_db_dev_yml
+    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_docker_compose_server_dev_yml
+    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_docker_compose_server_yml
+    mod_e46b9a41_16e8_4526_8b62_e89cfbe6b44e -->|PACKAGED_BY| art_docker_compose_transcribe_yml
     mod_packages_app_cli -->|PACKAGED_BY| art__oss_scanner_Dockerfile
     mod_packages_app_cli -->|PACKAGED_BY| art_Dockerfile_server
     mod_packages_app_cli -->|PACKAGED_BY| art_Dockerfile_transcribe_gpu
@@ -450,13 +450,13 @@ flowchart LR
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `docker-compose.server-dev.yml` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `docker-compose.server.yml` (container)
 - `Assets/TinyMCE/JoplinLists/src/main/ts` (code_module) --[PACKAGED_BY]--> `docker-compose.transcribe.yml` (container)
-- `c242ca66-8564-4a1d-b6e1-4d268a9d097b` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
-- `c242ca66-8564-4a1d-b6e1-4d268a9d097b` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe` (container)
-- `c242ca66-8564-4a1d-b6e1-4d268a9d097b` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe.gpu` (container)
-- `c242ca66-8564-4a1d-b6e1-4d268a9d097b` (code_module) --[PACKAGED_BY]--> `docker-compose.db-dev.yml` (container)
-- `c242ca66-8564-4a1d-b6e1-4d268a9d097b` (code_module) --[PACKAGED_BY]--> `docker-compose.server-dev.yml` (container)
-- `c242ca66-8564-4a1d-b6e1-4d268a9d097b` (code_module) --[PACKAGED_BY]--> `docker-compose.server.yml` (container)
-- `c242ca66-8564-4a1d-b6e1-4d268a9d097b` (code_module) --[PACKAGED_BY]--> `docker-compose.transcribe.yml` (container)
+- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
+- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe` (container)
+- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe.gpu` (container)
+- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `docker-compose.db-dev.yml` (container)
+- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `docker-compose.server-dev.yml` (container)
+- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `docker-compose.server.yml` (container)
+- `e46b9a41-16e8-4526-8b62-e89cfbe6b44e` (code_module) --[PACKAGED_BY]--> `docker-compose.transcribe.yml` (container)
 - `packages/app-cli` (code_module) --[PACKAGED_BY]--> `.oss-scanner/Dockerfile` (container)
 - `packages/app-cli` (code_module) --[PACKAGED_BY]--> `Dockerfile.server` (container)
 - `packages/app-cli` (code_module) --[PACKAGED_BY]--> `Dockerfile.transcribe.gpu` (container)

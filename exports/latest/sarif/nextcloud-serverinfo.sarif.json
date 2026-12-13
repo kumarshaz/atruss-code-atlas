@@ -86,70 +86,6 @@
               }
             },
             {
-              "id": "GHSA-23c5-xmqv-rm74",
-              "name": "VULNERABILITY_GHSA-23c5-xmqv-rm74",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-23c5-xmqv-rm74 affecting minimatch."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-2g4f-4pwh-qvx6",
-              "name": "VULNERABILITY_GHSA-2g4f-4pwh-qvx6",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-2g4f-4pwh-qvx6 affecting ajv."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-3ppc-4f35-3m26",
-              "name": "VULNERABILITY_GHSA-3ppc-4f35-3m26",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-3ppc-4f35-3m26 affecting minimatch."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-7r86-cg39-jmmj",
-              "name": "VULNERABILITY_GHSA-7r86-cg39-jmmj",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-7r86-cg39-jmmj affecting minimatch."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-848j-6mx2-7j84",
               "name": "VULNERABILITY_GHSA-848j-6mx2-7j84",
               "shortDescription": {
@@ -198,38 +134,6 @@
               }
             },
             {
-              "id": "GHSA-cf2h-pxjq-68xw",
-              "name": "VULNERABILITY_GHSA-cf2h-pxjq-68xw",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-cf2h-pxjq-68xw affecting minimatch."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-f23m-r3pf-42rh",
-              "name": "VULNERABILITY_GHSA-f23m-r3pf-42rh",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-f23m-r3pf-42rh affecting lodash."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-g3hv-75wg-m249",
               "name": "VULNERABILITY_GHSA-g3hv-75wg-m249",
               "shortDescription": {
@@ -246,42 +150,10 @@
               }
             },
             {
-              "id": "GHSA-hqmv-qgp3-jx75",
-              "name": "VULNERABILITY_GHSA-hqmv-qgp3-jx75",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-hqmv-qgp3-jx75 affecting minimatch."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
               "id": "GHSA-qxr8-q827-836c",
               "name": "VULNERABILITY_GHSA-qxr8-q827-836c",
               "shortDescription": {
                 "text": "Known vulnerability GHSA-qxr8-q827-836c affecting glob."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-r5fr-rjxr-66jc",
-              "name": "VULNERABILITY_GHSA-r5fr-rjxr-66jc",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-r5fr-rjxr-66jc affecting lodash."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -447,7 +319,7 @@
                 },
                 "region": {
                   "startLine": 18,
-                  "endLine": 92
+                  "endLine": 88
                 }
               }
             }
@@ -463,7 +335,7 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'process' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'build' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -473,8 +345,89 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 94,
-                  "endLine": 232
+                  "startLine": 91,
+                  "endLine": 193
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/serverinfo",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-002",
+          "level": "warning",
+          "message": {
+            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/command-compile.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 176,
+                  "endLine": 179
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "pipeline",
+            "repository": "nextcloud/serverinfo",
+            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'push' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/command-compile.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 196,
+                  "endLine": 335
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "nextcloud/serverinfo",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'failure' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/command-compile.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 336,
+                  "endLine": 348
                 }
               }
             }
@@ -1230,7 +1183,7 @@
                 },
                 "region": {
                   "startLine": 61,
-                  "endLine": 197
+                  "endLine": 209
                 }
               }
             }
@@ -1256,8 +1209,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 98,
-                  "endLine": 101
+                  "startLine": 93,
+                  "endLine": 96
                 }
               }
             }
@@ -1283,8 +1236,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 198,
-                  "endLine": 210
+                  "startLine": 210,
+                  "endLine": 222
                 }
               }
             }
@@ -1675,188 +1628,6 @@
           }
         },
         {
-          "ruleId": "GHSA-f23m-r3pf-42rh",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-f23m-r3pf-42rh] lodash 4.17.23: Vulnerable package lodash"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1036,
-                  "endLine": 1036
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/serverinfo"
-          }
-        },
-        {
-          "ruleId": "GHSA-r5fr-rjxr-66jc",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-r5fr-rjxr-66jc] lodash 4.17.23: Vulnerable package lodash"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1036,
-                  "endLine": 1036
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/serverinfo"
-          }
-        },
-        {
-          "ruleId": "GHSA-23c5-xmqv-rm74",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-23c5-xmqv-rm74] minimatch 3.0.8: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1056,
-                  "endLine": 1056
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/serverinfo"
-          }
-        },
-        {
-          "ruleId": "GHSA-3ppc-4f35-3m26",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-3ppc-4f35-3m26] minimatch 3.0.8: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1056,
-                  "endLine": 1056
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/serverinfo"
-          }
-        },
-        {
-          "ruleId": "GHSA-7r86-cg39-jmmj",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-7r86-cg39-jmmj] minimatch 3.0.8: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1056,
-                  "endLine": 1056
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/serverinfo"
-          }
-        },
-        {
-          "ruleId": "GHSA-2g4f-4pwh-qvx6",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-2g4f-4pwh-qvx6] ajv 8.12.0: Vulnerable package ajv"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1119,
-                  "endLine": 1119
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/serverinfo"
-          }
-        },
-        {
-          "ruleId": "GHSA-2g4f-4pwh-qvx6",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-2g4f-4pwh-qvx6] ajv 8.13.0: Vulnerable package ajv"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 2275,
-                  "endLine": 2275
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/serverinfo"
-          }
-        },
-        {
           "ruleId": "GHSA-c859-jr93-m5j4",
           "level": "warning",
           "message": {
@@ -1870,8 +1641,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3120,
-                  "endLine": 3120
+                  "startLine": 3087,
+                  "endLine": 3087
                 }
               }
             }
@@ -1896,8 +1667,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 3120,
-                  "endLine": 3120
+                  "startLine": 3087,
+                  "endLine": 3087
                 }
               }
             }
@@ -1922,8 +1693,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 4736,
-                  "endLine": 4736
+                  "startLine": 4706,
+                  "endLine": 4706
                 }
               }
             }
@@ -1948,8 +1719,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5718,
-                  "endLine": 5718
+                  "startLine": 5688,
+                  "endLine": 5688
                 }
               }
             }
@@ -1974,8 +1745,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 5718,
-                  "endLine": 5718
+                  "startLine": 5688,
+                  "endLine": 5688
                 }
               }
             }
@@ -2000,8 +1771,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7403,
-                  "endLine": 7403
+                  "startLine": 7373,
+                  "endLine": 7373
                 }
               }
             }
@@ -2026,8 +1797,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 7403,
-                  "endLine": 7403
+                  "startLine": 7373,
+                  "endLine": 7373
                 }
               }
             }
@@ -2042,7 +1813,7 @@
           "ruleId": "GHSA-c859-jr93-m5j4",
           "level": "warning",
           "message": {
-            "text": "[GHSA-c859-jr93-m5j4] minimatch 11.0.3: Vulnerable package minimatch"
+            "text": "[GHSA-c859-jr93-m5j4] minimatch 9.0.9: Vulnerable package minimatch"
           },
           "locations": [
             {
@@ -2052,8 +1823,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10728,
-                  "endLine": 10728
+                  "startLine": 10711,
+                  "endLine": 10711
                 }
               }
             }
@@ -2065,10 +1836,10 @@
           }
         },
         {
-          "ruleId": "GHSA-cf2h-pxjq-68xw",
+          "ruleId": "GHSA-g3hv-75wg-m249",
           "level": "warning",
           "message": {
-            "text": "[GHSA-cf2h-pxjq-68xw] minimatch 11.0.3: Vulnerable package minimatch"
+            "text": "[GHSA-g3hv-75wg-m249] minimatch 9.0.9: Vulnerable package minimatch"
           },
           "locations": [
             {
@@ -2078,34 +1849,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10728,
-                  "endLine": 10728
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "nextcloud/serverinfo"
-          }
-        },
-        {
-          "ruleId": "GHSA-hqmv-qgp3-jx75",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-hqmv-qgp3-jx75] minimatch 11.0.3: Vulnerable package minimatch"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 10728,
-                  "endLine": 10728
+                  "startLine": 10711,
+                  "endLine": 10711
                 }
               }
             }

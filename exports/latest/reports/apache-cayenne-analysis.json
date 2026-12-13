@@ -1,19 +1,19 @@
 {
   "repository": "apache/cayenne",
-  "sha": "0773985cfb7ff39b8de22cea829159a0680e9635",
+  "sha": "0d7043e07146edff96a69983d09de23cc4f99668",
   "ecosystem": "Java",
   "metrics": {
-    "files_analyzed": 3500,
-    "loc": 421536,
-    "sloc": 260559,
+    "files_analyzed": 3501,
+    "loc": 421079,
+    "sloc": 260497,
     "component_count": 25,
     "avg_cyclomatic_complexity": 1.91,
     "max_cyclomatic_complexity": 516,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.42,
+    "avg_cognitive_complexity": 1.41,
     "max_cognitive_complexity": 1691,
-    "duplication_pct": 93.66,
-    "dead_code_count": 162,
+    "duplication_pct": 93.59,
+    "dead_code_count": 159,
     "dead_code_symbols": [
       {
         "name": "readResolve",
@@ -38,22 +38,7 @@
       {
         "name": "DataContextQueryAction",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/DataContextQueryAction.java",
-        "line": 37
-      },
-      {
-        "name": "getObjectFactory",
-        "file": "cayenne/src/main/java/org/apache/cayenne/access/DataDomain.java",
-        "line": 623
-      },
-      {
-        "name": "DataDomainIdQueryAction",
-        "file": "cayenne/src/main/java/org/apache/cayenne/access/DataDomainIdQueryAction.java",
-        "line": 40
-      },
-      {
-        "name": "DataDomainRelationshipAction",
-        "file": "cayenne/src/main/java/org/apache/cayenne/access/DataDomainRelationshipAction.java",
-        "line": 43
+        "line": 38
       },
       {
         "name": "DataRowUtils",
@@ -181,14 +166,14 @@
         "line": 50
       },
       {
-        "name": "DataDomainIndirectDiffBuilder",
-        "file": "cayenne/src/main/java/org/apache/cayenne/access/flush/DataDomainIndirectDiffBuilder.java",
-        "line": 39
-      },
-      {
         "name": "DbRowOpFactory",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/flush/DbRowOpFactory.java",
         "line": 46
+      },
+      {
+        "name": "IndirectDiffBuilder",
+        "file": "cayenne/src/main/java/org/apache/cayenne/access/flush/IndirectDiffBuilder.java",
+        "line": 39
       },
       {
         "name": "OptimisticLockQualifierBuilder",
@@ -264,6 +249,21 @@
         "name": "BaseColumnExtractor",
         "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/select/BaseColumnExtractor.java",
         "line": 31
+      },
+      {
+        "name": "ColumnDescriptorStage",
+        "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/select/ColumnDescriptorStage.java",
+        "line": 29
+      },
+      {
+        "name": "ColumnExtractor",
+        "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/select/ColumnExtractor.java",
+        "line": 27
+      },
+      {
+        "name": "ColumnExtractorStage",
+        "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/select/ColumnExtractorStage.java",
+        "line": 32
       }
     ],
     "file_complexities": [
@@ -280,13 +280,13 @@
         "cognitive": 2235
       },
       {
-        "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/sqltemplate/parser/SQLTemplateParserTokenManager.java",
+        "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/sql/parser/SQLTemplateParserTokenManager.java",
         "loc": 1607,
         "cyclomatic": 404,
         "cognitive": 906
       },
       {
-        "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/sqltemplate/parser/SQLTemplateParser.java",
+        "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/sql/parser/SQLTemplateParser.java",
         "loc": 876,
         "cyclomatic": 210,
         "cognitive": 280
@@ -311,27 +311,27 @@
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/map/DataMap.java",
-        "loc": 1059,
+        "loc": 1010,
         "cyclomatic": 89,
         "cognitive": 140
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/access/flush/operation/DefaultDbRowOpPlanner.java",
-        "loc": 743,
+        "loc": 733,
         "cyclomatic": 86,
         "cognitive": 140
+      },
+      {
+        "file": "cayenne/src/main/java/org/apache/cayenne/access/RuntimeQueryAction.java",
+        "loc": 714,
+        "cyclomatic": 86,
+        "cognitive": 136
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/map/compiled/SchemaCompiler.java",
         "loc": 553,
         "cyclomatic": 86,
         "cognitive": 133
-      },
-      {
-        "file": "cayenne/src/main/java/org/apache/cayenne/access/DataDomainQueryAction.java",
-        "loc": 666,
-        "cyclomatic": 81,
-        "cognitive": 129
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/access/translator/select/QualifierTranslator.java",
@@ -359,9 +359,9 @@
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/access/DataContext.java",
-        "loc": 1063,
-        "cyclomatic": 83,
-        "cognitive": 119
+        "loc": 1082,
+        "cyclomatic": 80,
+        "cognitive": 117
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/map/ObjEntity.java",
@@ -400,10 +400,10 @@
         "cognitive": 95
       },
       {
-        "file": "cayenne/src/main/java/org/apache/cayenne/access/DbGenerator.java",
-        "loc": 526,
-        "cyclomatic": 59,
-        "cognitive": 92
+        "file": "cayenne/src/main/java/org/apache/cayenne/project/upgrade/UpgradeHandler_V15.java",
+        "loc": 554,
+        "cyclomatic": 65,
+        "cognitive": 95
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/reflect/ConverterFactory.java",
@@ -413,7 +413,7 @@
       },
       {
         "file": "cayenne/src/main/java/org/apache/cayenne/query/resolved/ResolvedSelect.java",
-        "loc": 670,
+        "loc": 669,
         "cyclomatic": 74,
         "cognitive": 90
       }
@@ -551,6 +551,11 @@
       },
       {
         "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "create",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
         "target_symbol": "endsWith",
         "confidence": 0.8
       },
@@ -616,6 +621,11 @@
       },
       {
         "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
+        "target_symbol": "message",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
         "target_symbol": "name",
         "confidence": 0.8
       },
@@ -627,11 +637,6 @@
       {
         "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
         "target_symbol": "newInstance",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "ai-plugin/mcp/CayenneMcpLauncher.java",
-        "target_symbol": "nodes",
         "confidence": 0.8
       },
       {
@@ -913,14 +918,9 @@
         "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
         "target_symbol": "next",
         "confidence": 0.8
-      },
-      {
-        "source_file": "build-tools/cayenne-test-utilities/src/main/java/org/apache/cayenne/test/jdbc/DbHelper.java",
-        "target_symbol": "parameters",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 2137,
+    "test_file_count": 2063,
     "framework": "Spring Boot",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1902,14 +1902,14 @@
     "overall_score": 41.69,
     "overall_grade": "F",
     "technical_debt_score": 58.31,
-    "remediation_hours": 134.31,
+    "remediation_hours": 133.55,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=1.91, max_cc=516, duplication=93.66%, dead_code=162"
+        "details": "avg_cc=1.91, max_cc=516, duplication=93.59%, dead_code=159"
       },
       "security": {
         "name": "Security",
@@ -1923,7 +1923,7 @@
         "score": 37.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.42, max_cognitive=1691, fitness_violations=3, oversized_files=23"
+        "details": "avg_cognitive=1.41, max_cognitive=1691, fitness_violations=3, oversized_files=23"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -3825,10 +3825,10 @@
       "vulnerability_ids": []
     },
     {
-      "name": "org.testcontainers:testcontainers-oracle-xe",
+      "name": "org.testcontainers:testcontainers-oracle-free",
       "version": "2.0.5",
       "ecosystem": "Maven",
-      "purl": "pkg:maven/org.testcontainers/testcontainers-oracle-xe@2.0.5",
+      "purl": "pkg:maven/org.testcontainers/testcontainers-oracle-free@2.0.5",
       "manifest_file": "pom.xml",
       "line": 672,
       "is_direct": true,
@@ -4002,7 +4002,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (93.66) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (93.59) exceeds policy threshold (15.0).",
       "source_component": "cayenne/src/main/java/org/apache/cayenne/ql/QLParser.java",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

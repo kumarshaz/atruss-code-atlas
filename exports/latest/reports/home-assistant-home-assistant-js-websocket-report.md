@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for home-assistant/home-assistant-js-webs
 # Repository Architecture Analysis: home-assistant/home-assistant-js-websocket
 
 ## Metadata
-- **SHA**: `d3250918da19625de579591272d3fb8f55197dd0`
+- **SHA**: `f47d3ab22429abf6dd0436048a96036dcc918e9f`
 - **Primary Ecosystem**: JavaScript/TypeScript
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for home-assistant/home-assistant-js-webs
 
 ## Context
 - **Repository**: `home-assistant/home-assistant-js-websocket`
-- **SHA**: `d3250918da19625de579591272d3fb8f55197dd0`
+- **SHA**: `f47d3ab22429abf6dd0436048a96036dcc918e9f`
 - **Ecosystem**: JavaScript/TypeScript
 - **Framework**: TypeScript
 
@@ -105,7 +105,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_aa8074b4_44fb_4333_b9d0_57978a1824bd["aa8074b4-44fb-4333-b9d0-57978a1824bd"]:::atlasCategory
+        mod_42003c2c_44ea_49c7_ab31_55cacf021ae5["42003c2c-44ea-49c7-ab31-55cacf021ae5"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_ci_yml_build["ci.yml#build"]:::atlasJob
@@ -120,22 +120,22 @@ flowchart LR
     end
     job_publish_pages_yml_build -->|DEPLOYS_TO| env_github_pages
     job_publish_pages_yml_deploy -->|DEPLOYS_TO| env_github_pages
-    mod_aa8074b4_44fb_4333_b9d0_57978a1824bd -->|BUILT_BY| job_ci_yml_build
-    mod_aa8074b4_44fb_4333_b9d0_57978a1824bd -->|BUILT_BY| job_npmpublish_yml_build
-    mod_aa8074b4_44fb_4333_b9d0_57978a1824bd -->|BUILT_BY| job_publish_pages_yml_build
-    mod_aa8074b4_44fb_4333_b9d0_57978a1824bd -->|DEPLOYED_BY| job_npmpublish_yml_publish_npm
-    mod_aa8074b4_44fb_4333_b9d0_57978a1824bd -->|DEPLOYED_BY| job_publish_pages_yml_deploy
-    mod_aa8074b4_44fb_4333_b9d0_57978a1824bd -->|DEPLOYED_BY| job_release_drafter_yaml_update_release_draft
+    mod_42003c2c_44ea_49c7_ab31_55cacf021ae5 -->|BUILT_BY| job_ci_yml_build
+    mod_42003c2c_44ea_49c7_ab31_55cacf021ae5 -->|BUILT_BY| job_npmpublish_yml_build
+    mod_42003c2c_44ea_49c7_ab31_55cacf021ae5 -->|BUILT_BY| job_publish_pages_yml_build
+    mod_42003c2c_44ea_49c7_ab31_55cacf021ae5 -->|DEPLOYED_BY| job_npmpublish_yml_publish_npm
+    mod_42003c2c_44ea_49c7_ab31_55cacf021ae5 -->|DEPLOYED_BY| job_publish_pages_yml_deploy
+    mod_42003c2c_44ea_49c7_ab31_55cacf021ae5 -->|DEPLOYED_BY| job_release_drafter_yaml_update_release_draft
 ```
 
 - `publish-pages.yml#build` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
 - `publish-pages.yml#deploy` (ci_job) --[DEPLOYS_TO]--> `github-pages` (environment)
-- `aa8074b4-44fb-4333-b9d0-57978a1824bd` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
-- `aa8074b4-44fb-4333-b9d0-57978a1824bd` (code_module) --[BUILT_BY]--> `npmpublish.yml#build` (ci_job)
-- `aa8074b4-44fb-4333-b9d0-57978a1824bd` (code_module) --[BUILT_BY]--> `publish-pages.yml#build` (ci_job)
-- `aa8074b4-44fb-4333-b9d0-57978a1824bd` (code_module) --[DEPLOYED_BY]--> `npmpublish.yml#publish-npm` (ci_job)
-- `aa8074b4-44fb-4333-b9d0-57978a1824bd` (code_module) --[DEPLOYED_BY]--> `publish-pages.yml#deploy` (ci_job)
-- `aa8074b4-44fb-4333-b9d0-57978a1824bd` (code_module) --[DEPLOYED_BY]--> `release-drafter.yaml#update_release_draft` (ci_job)
+- `42003c2c-44ea-49c7-ab31-55cacf021ae5` (code_module) --[BUILT_BY]--> `ci.yml#build` (ci_job)
+- `42003c2c-44ea-49c7-ab31-55cacf021ae5` (code_module) --[BUILT_BY]--> `npmpublish.yml#build` (ci_job)
+- `42003c2c-44ea-49c7-ab31-55cacf021ae5` (code_module) --[BUILT_BY]--> `publish-pages.yml#build` (ci_job)
+- `42003c2c-44ea-49c7-ab31-55cacf021ae5` (code_module) --[DEPLOYED_BY]--> `npmpublish.yml#publish-npm` (ci_job)
+- `42003c2c-44ea-49c7-ab31-55cacf021ae5` (code_module) --[DEPLOYED_BY]--> `publish-pages.yml#deploy` (ci_job)
+- `42003c2c-44ea-49c7-ab31-55cacf021ae5` (code_module) --[DEPLOYED_BY]--> `release-drafter.yaml#update_release_draft` (ci_job)
 
 
 ## CI/CD Pipeline Topology

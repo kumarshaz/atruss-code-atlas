@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for supabase/supabase-py
 # Repository Architecture Analysis: supabase/supabase-py
 
 ## Metadata
-- **SHA**: `a93611027d5b4280af10bf87fde32ed03b271447`
+- **SHA**: `f84f0be1f1b7e8b432e3cbac048efd1298781cba`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.63
-- **avg_cyclomatic_complexity**: 1.52
-- **component_count**: 262
-- **dead_code_count**: 21
-- **dead_code_symbols**: 21 entry(ies)
-- **duplication_pct**: 87.46
+- **avg_cognitive_complexity**: 0.59
+- **avg_cyclomatic_complexity**: 1.49
+- **component_count**: 263
+- **dead_code_count**: 20
+- **dead_code_symbols**: 20 entry(ies)
+- **duplication_pct**: 88.02
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 347
+- **files_analyzed**: 391
 - **fitness_passed**: False
 - **fitness_violation_count**: 73
 - **framework**: FastAPI
 - **import_edges**: 100 entry(ies)
-- **loc**: 92683
+- **loc**: 101740
 - **max_cognitive_complexity**: 53
-- **max_cyclomatic_complexity**: 23
-- **sloc**: 75619
-- **test_file_count**: 237
+- **max_cyclomatic_complexity**: 25
+- **sloc**: 82856
+- **test_file_count**: 277
 
 # Architecture: supabase/supabase-py
 
 ## Context
 - **Repository**: `supabase/supabase-py`
-- **SHA**: `a93611027d5b4280af10bf87fde32ed03b271447`
+- **SHA**: `f84f0be1f1b7e8b432e3cbac048efd1298781cba`
 - **Ecosystem**: Python
 - **Framework**: FastAPI
 
@@ -49,11 +49,11 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["supabase/supabase-py (262 components)"]):::atlasRoot
-    subgraph sg_dir_0_src["src (233)"]
+    repo_root(["supabase/supabase-py (263 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (234)"]
       direction TB
-      dir_0_src["src (233)"]:::atlasCategory
-      sub_0_0_auth["auth (61)"]:::atlasWorkflow
+      dir_0_src["src (234)"]:::atlasCategory
+      sub_0_0_auth["auth (62)"]:::atlasWorkflow
       dir_0_src --> sub_0_0_auth
       sub_0_1_typegen["typegen (45)"]:::atlasWorkflow
       dir_0_src --> sub_0_1_typegen
@@ -76,9 +76,9 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 262 across 2 module group(s):
+Showing top 60 representative components out of 263 across 2 module group(s):
 
-- **Module `src`** (233 components — DATA_ACCESS_LAYER: 231, SERVICE: 2)
+- **Module `src`** (234 components — DATA_ACCESS_LAYER: 232, SERVICE: 2)
 - **Module `examples`** (29 components — DATA_ACCESS_LAYER: 19, API_ROUTE: 10)
 
 - **_PendingSecureEmailChange** (`src/auth/src/supabase_auth/helpers.py`): DATA_ACCESS_LAYER (deps: AuthOtpResponse, AuthResponse, GenerateLinkProperties, GenerateLinkResponse, JWK, JWKSet (+9 more))
@@ -144,17 +144,17 @@ Showing top 60 representative components out of 262 across 2 module group(s):
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (46.09/100)
-- **Technical Debt Score**: 53.91
-- **Estimated Remediation Effort**: 253.72h
+- **Overall Grade**: `F` (42.63/100)
+- **Technical Debt Score**: 57.37
+- **Estimated Remediation Effort**: 262.45h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 43.00 | 0.20 | avg_cc=1.52, max_cc=23, duplication=87.46%, dead_code=21 |
-| Dependency Health | `A` | 98.27 | 0.15 | dependencies=231, outdated=0, vulnerable=8, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.63, max_cognitive=53, fitness_violations=73, oversized_files=14 |
+| Code Quality | `F` | 40.00 | 0.20 | avg_cc=1.49, max_cc=25, duplication=88.02%, dead_code=20 |
+| Dependency Health | `A` | 97.85 | 0.15 | dependencies=233, outdated=0, vulnerable=10, has_lockfile=True |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.59, max_cognitive=53, fitness_violations=73, oversized_files=14 |
 | Pipeline Health | `D` | 63.00 | 0.15 | workflows=7, operational_antipatterns=13, parallel_branches=True |
-| Security | `F` | 14.00 | 0.20 | vulnerabilities=2, secrets=4, pipeline_security_findings=0 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=4, secrets=7, pipeline_security_findings=0 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -214,16 +214,21 @@ Showing top 60 representative components out of 262 across 2 module group(s):
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 231 | **Vulnerabilities**: 2 | **Secrets**: 4
+- **Dependencies Parsed**: 233 | **Vulnerabilities**: 4 | **Secrets**: 7
 
 ### Known Vulnerabilities (OSV)
+- **[MEDIUM] `GHSA-mf5v-w3w3-f6cg`** `opentelemetry-api` `1.27.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-mr82-8j83-vxmv`** `pydantic` `2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-xcq7-p3pf-p88h`** `opentelemetry-api` `1.27.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `PYSEC-2026-1812`** `pydantic` `2` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 
 ### Secret Findings (Redacted)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/functions/tests/_async/test_function_client.py:107` (`valid_token = "eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/functions/tests/_sync/test_function_client.py:103` (`valid_token = "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/functions/tests/integration.py:7` (`SERVICE_ROLE_KEY = "eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/functions/tests/integration.py:8` (`ANON_KEY = "eyJh***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/storage/tests/tests.env:2` (`SUPABASE_TEST_KEY="eyJh***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `src/supabase/tests/live_stack.py:16` (`PUBLISHABLE_KEY = "sb_p***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `src/supabase/tests/tests.env:1` (`SUPABASE_TEST_KEY="eyJh***REDACTED***"`)
 
 ### Inventory Sample
@@ -234,9 +239,10 @@ Showing top 60 representative components out of 262 across 2 module group(s):
 - `httpx` `0.28` (PyPI, `src/utils/pyproject.toml`)
 - `mypy` `2.4.1` (PyPI, `src/postgrest/pyproject.toml`)
 - `mypy` `2.4.1` (PyPI, `src/typegen/pyproject.toml`)
-- `postgrest` `3.0.0-a2` (PyPI, `src/realtime/pyproject.toml`)
-- `postgrest` `3.0.0-a2` (PyPI, `src/supabase/pyproject.toml`)
-- `postgrest` `3.0.0-a2` (PyPI, `src/typegen/pyproject.toml`)
+- `opentelemetry-api` `1.27.0` (PyPI, `src/supabase/pyproject.toml`)
+- `postgrest` `3.0.0-a3` (PyPI, `src/realtime/pyproject.toml`)
+- `postgrest` `3.0.0-a3` (PyPI, `src/supabase/pyproject.toml`)
+- `postgrest` `3.0.0-a3` (PyPI, `src/typegen/pyproject.toml`)
 - `pudb` `2025.1.5` (PyPI, `src/realtime/pyproject.toml`)
 - `pydantic` `2` (PyPI, `src/auth/pyproject.toml`)
 - `pydantic` `2.11.7` (PyPI, `src/realtime/pyproject.toml`)
@@ -256,8 +262,7 @@ Showing top 60 representative components out of 262 across 2 module group(s):
 - `pyjwt` `2.15.1` (PyPI, `src/functions/pyproject.toml`)
 - `pyotp` `2.9.0` (PyPI, `src/auth/pyproject.toml`)
 - `pyrefly` `1.4.0` (PyPI, `examples/taskboard/pyproject.toml`)
-- `pyrefly` `1.4.0` (PyPI, `src/auth/pyproject.toml`)
-- ... (+201 more dependencies)
+- ... (+203 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 

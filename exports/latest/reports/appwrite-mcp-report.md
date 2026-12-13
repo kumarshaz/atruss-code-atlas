@@ -6,36 +6,36 @@ description: Arc42 and Pipeline report for appwrite/mcp
 # Repository Architecture Analysis: appwrite/mcp
 
 ## Metadata
-- **SHA**: `36768c941f66b379af5d4b3a2421e896c3df18ab`
-- **Primary Ecosystem**: Python
+- **SHA**: `b585fe4a3ae369b057357d17c067c80902120f2b`
+- **Primary Ecosystem**: Rust
 
 ## Quality Metrics
-- **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.16
-- **avg_cyclomatic_complexity**: 2.63
-- **component_count**: 17
-- **dead_code_count**: 5
-- **dead_code_symbols**: 5 entry(ies)
-- **duplication_pct**: 72.05
-- **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 95
-- **fitness_passed**: False
-- **fitness_violation_count**: 3
-- **framework**: Unknown
-- **import_edges**: 100 entry(ies)
-- **loc**: 33408
-- **max_cognitive_complexity**: 136
-- **max_cyclomatic_complexity**: 100
-- **sloc**: 28238
-- **test_file_count**: 53
+- **ast_engine**: fallback
+- **avg_cognitive_complexity**: 0.0
+- **avg_cyclomatic_complexity**: 0.0
+- **component_count**: 28
+- **dead_code_count**: 0
+- **dead_code_symbols**: 0 entry(ies)
+- **duplication_pct**: 0.0
+- **file_complexities**: 0 entry(ies)
+- **files_analyzed**: 28
+- **fitness_passed**: True
+- **fitness_violation_count**: 0
+- **framework**: Axum / Actix / Rocket
+- **import_edges**: 0 entry(ies)
+- **loc**: 10132
+- **max_cognitive_complexity**: 0
+- **max_cyclomatic_complexity**: 0
+- **sloc**: 9799
+- **test_file_count**: 19
 
 # Architecture: appwrite/mcp
 
 ## Context
 - **Repository**: `appwrite/mcp`
-- **SHA**: `36768c941f66b379af5d4b3a2421e896c3df18ab`
-- **Ecosystem**: Python
-- **Framework**: Unknown
+- **SHA**: `b585fe4a3ae369b057357d17c067c80902120f2b`
+- **Ecosystem**: Rust
+- **Framework**: Axum / Actix / Rocket
 
 ## Building Block View
 
@@ -49,165 +49,151 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    Service["Service : SERVICE"]:::atlasJob
-    ToolManager["ToolManager : SERVICE"]:::atlasJob
-    Provider["Provider : DATA_ACCESS_LAYER"]:::atlasJob
-    Payload["Payload : DATA_ACCESS_LAYER"]:::atlasJob
-    FunctionsService["FunctionsService : SERVICE"]:::atlasJob
-    FailingSdkService["FailingSdkService : SERVICE"]:::atlasJob
-    SuccessfulSdkService["SuccessfulSdkService : SERVICE"]:::atlasJob
-    FailingService["FailingService : SERVICE"]:::atlasJob
-    SuccessfulService["SuccessfulService : SERVICE"]:::atlasJob
-    FirstService["FirstService : SERVICE"]:::atlasJob
-    SecondService["SecondService : SERVICE"]:::atlasJob
-    AvatarService["AvatarService : SERVICE"]:::atlasJob
-    StorageService["StorageService : SERVICE"]:::atlasJob
-    UsersService["UsersService : SERVICE"]:::atlasJob
-    ExampleService["ExampleService : SERVICE"]:::atlasJob
-    BinaryService["BinaryService : SERVICE"]:::atlasJob
-    QueryService["QueryService : SERVICE"]:::atlasJob
-    repo_root(["appwrite/mcp"]):::atlasRoot
-    repo_root --> Payload
-    repo_root --> Provider
-    AvatarService --> ToolManager
-    BinaryService --> Service
-    ExampleService --> Service
-    FailingSdkService --> ToolManager
-    FailingService --> ToolManager
-    FirstService --> ToolManager
-    FunctionsService --> ToolManager
-    QueryService --> Service
-    SecondService --> ToolManager
-    StorageService --> ToolManager
-    SuccessfulSdkService --> ToolManager
-    SuccessfulService --> ToolManager
-    ToolManager --> Service
-    UsersService --> ToolManager
+    repo_root(["appwrite/mcp (28 components)"]):::atlasRoot
+    subgraph sg_dir_0_src["src (19)"]
+      direction TB
+      dir_0_src["src (19)"]:::atlasCategory
+      sub_0_0__module_root_["(module root) (12)"]:::atlasWorkflow
+      dir_0_src --> sub_0_0__module_root_
+      sub_0_1_events["events (6)"]:::atlasWorkflow
+      dir_0_src --> sub_0_1_events
+      sub_0_2_views["views (1)"]:::atlasWorkflow
+      dir_0_src --> sub_0_2_views
+    end
+    repo_root --> dir_0_src
+    dir_1_tests["tests (7)"]:::atlasCategory
+    repo_root --> dir_1_tests
+    dir_2_generated["generated (1)"]:::atlasCategory
+    repo_root --> dir_2_generated
+    dir_3_scripts["scripts (1)"]:::atlasCategory
+    repo_root --> dir_3_scripts
 ```
 
 ## Component Details
-- **Service** (`src/mcp_server_appwrite/service.py`): SERVICE
-- **ToolManager** (`src/mcp_server_appwrite/tool_manager.py`): SERVICE (deps: Service)
-- **Provider** (`tests/unit/test_error_classification.py`): DATA_ACCESS_LAYER
-- **Payload** (`tests/unit/test_error_monitoring.py`): DATA_ACCESS_LAYER
-- **FunctionsService** (`tests/unit/test_server.py`): SERVICE (deps: ToolManager)
-- **FailingSdkService** (`tests/unit/test_server.py`): SERVICE (deps: ToolManager)
-- **SuccessfulSdkService** (`tests/unit/test_server.py`): SERVICE (deps: ToolManager)
-- **FailingService** (`tests/unit/test_server.py`): SERVICE (deps: ToolManager)
-- **SuccessfulService** (`tests/unit/test_server.py`): SERVICE (deps: ToolManager)
-- **FirstService** (`tests/unit/test_server.py`): SERVICE (deps: ToolManager)
-- **SecondService** (`tests/unit/test_server.py`): SERVICE (deps: ToolManager)
-- **AvatarService** (`tests/unit/test_server.py`): SERVICE (deps: ToolManager)
-- **StorageService** (`tests/unit/test_server.py`): SERVICE (deps: ToolManager)
-- **UsersService** (`tests/unit/test_server.py`): SERVICE (deps: ToolManager)
-- **ExampleService** (`tests/unit/test_service.py`): SERVICE (deps: Service)
-- **BinaryService** (`tests/unit/test_service.py`): SERVICE (deps: Service)
-- **QueryService** (`tests/unit/test_service.py`): SERVICE (deps: Service)
+- **models** (`generated/models.rs`): module
+- **index** (`scripts/index.rs`): module
+- **api** (`src/api.rs`): module
+- **auth** (`src/auth.rs`): module
+- **catalog** (`src/catalog.rs`): module
+- **context** (`src/context.rs`): module
+- **docs** (`src/docs.rs`): module
+- **main** (`src/main.rs`): module
+- **outbound** (`src/outbound.rs`): module
+- **ranking** (`src/ranking.rs`): module
+- **result** (`src/result.rs`): module
+- **telemetry** (`src/telemetry.rs`): module
+- **views** (`src/views.rs`): module
+- **zero** (`src/zero.rs`): module
+- **delivery** (`src/events/delivery.rs`): module
+- **envelope** (`src/events/envelope.rs`): module
+- **ingress** (`src/events/ingress.rs`): module
+- **mod** (`src/events/mod.rs`): module
+- **projection** (`src/events/projection.rs`): module
+- **subscriptions** (`src/events/subscriptions.rs`): module
+- **analytics** (`src/views/analytics.rs`): module
+- **console** (`tests/console.rs`): module
+- **hosted** (`tests/e2e/hosted.rs`): module
+- **main** (`tests/e2e/main.rs`): module
+- **stdio** (`tests/e2e/stdio.rs`): module
+- **events** (`tests/e2e/hosted/events.rs`): module
+- **fixture** (`tests/e2e/hosted/fixture.rs`): module
+- **storage** (`tests/integration/storage.rs`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (38.06/100)
-- **Technical Debt Score**: 61.94
-- **Estimated Remediation Effort**: 152.64h
+- **Overall Grade**: `D` (60.22/100)
+- **Technical Debt Score**: 39.78
+- **Estimated Remediation Effort**: 73.94h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 40.00 | 0.20 | avg_cc=2.63, max_cc=100, duplication=72.05%, dead_code=5 |
-| Dependency Health | `A` | 93.42 | 0.15 | dependencies=114, outdated=0, vulnerable=15, has_lockfile=True |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.16, max_cognitive=136, fitness_violations=3, oversized_files=13 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=5, operational_antipatterns=21, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=70, secrets=3, pipeline_security_findings=1 |
+| Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
+| Dependency Health | `A` | 98.11 | 0.15 | dependencies=371, outdated=0, vulnerable=14, has_lockfile=True |
+| Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=6, operational_antipatterns=20, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=38, secrets=2, pipeline_security_findings=3 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
-
-## Architecture Fitness & Workspace Boundaries
-
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (72.05) exceeds policy threshold (15.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (136.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (100.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 114 | **Vulnerabilities**: 70 | **Secrets**: 3
+- **Dependencies Parsed**: 371 | **Vulnerabilities**: 38 | **Secrets**: 2
 
 ### Known Vulnerabilities (OSV)
-- **[MEDIUM] `GHSA-2c2j-9gv5-cj73`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-2gx3-rcp4-g85q`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-42vr-xj54-vc7v`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-537c-gmf6-5ccf`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-5p39-cfhj-2xmp`** `anyio` `4.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-6q48-6c7w-9gw2`** `certifi` `2025.1.31` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-752w-5fwx-jx9f`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-79v4-65xg-pq4g`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-7f5h-v6xp-fcq8`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-82r6-8w77-94w6`** `anyio` `4.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-82w8-qh3p-5jfq`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-86qp-5c8j-p5mr`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-993g-76c3-p5m4`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-9v7f-9g4p-ffgj`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-ffc3-869f-jxw9`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-fhv5-28vv-h8m8`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-g6cj-pr64-35w5`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-g92j-qhmh-64v2`** `sentry-sdk` `2.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-hxm8-2xgr-2p9m`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-jp82-jpqv-5vv3`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-jq35-7prp-9v3f`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-jwrc-g2q2-pq5p`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-jwv3-5hgf-82ww`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-m959-cc7f-wv43`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-mf5v-w3w3-f6cg`** `opentelemetry-api` `1.28` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-mf9w-mj56-hr94`** `python-dotenv` `1.0.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-p4g4-x82p-q773`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-pxh4-856f-4h89`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-r6ph-v2qm-q3c2`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-w6j9-cwv2-h6wq`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-w7vc-732c-9m39`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-wqp7-x3pw-xc5r`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-x33g-cr3x-6449`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-x746-7m8f-x49c`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `GHSA-xcq7-p3pf-p88h`** `opentelemetry-api` `1.28` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-xgmm-8j9v-c9wx`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `PYSEC-2025-183`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `PYSEC-2026-120`** `pyjwt` `2.9.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `PYSEC-2026-1284`** `cryptography` `44.0.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
-- **[MEDIUM] `PYSEC-2026-161`** `starlette` `0.40.0` (fixed: `none`, REACHABLE_FROM_RUNTIME)
+- **[MEDIUM] `GHSA-2grh-hm3w-w7hv`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4p46-pwfr-66x6`** `ring` `0.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-4q83-7cq4-p6wg`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5r9g-j7jj-hw6c`** `futures-util` `0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8hxf-qr8p-62x4`** `zip` `4.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-8hxf-qr8p-62x4`** `zip` `4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-fg7r-2g4j-5cgr`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h395-gr6q-cpjc`** `jsonwebtoken` `9.3.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-h395-gr6q-cpjc`** `jsonwebtoken` `9` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m5pq-gvj9-9vr8`** `regex` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m665-v7pm-7grj`** `zip` `4.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-m665-v7pm-7grj`** `zip` `4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q7v9-x93c-xqv3`** `zip` `4.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-q7v9-x93c-xqv3`** `zip` `4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-rr8g-9fpq-6wmg`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2020-0062`** `futures-util` `0.3` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2020-0159`** `chrono` `0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2021-0072`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2021-0124`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2022-0013`** `regex` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2023-0005`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2025-0009`** `ring` `0.17` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2025-0023`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0367`** `zip` `4.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0367`** `zip` `4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0368`** `zip` `4.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0368`** `zip` `4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0369`** `zip` `4.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0369`** `zip` `4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0386`** `tokio` `1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0429`** `zip` `4.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0429`** `zip` `4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4.46` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0543`** `chrono` `0.4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0545`** `zip` `4.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0545`** `zip` `4` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0548`** `zip` `4.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `RUSTSEC-2026-0548`** `zip` `4` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
-- **[HIGH] `ATRUSS-SEC-005`** at `tests/e2e/support.py:2085` (`"password": "$arg***REDACTED***",`)
 - **[HIGH] `ATRUSS-SEC-005`** at `tests/unit/fixtures/jwe-v1.json:38` (`"secret": "whse***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `tests/unit/fixtures/jwe-v1.json:47` (`"token": "eyJh***REDACTED***"`)
 
 ### Inventory Sample
-- `anyio` `4.0.0` (PyPI, `pyproject.toml`)
-- `anyio` `4.14.2` (PyPI, `uv.lock`)
-- `appwrite-console` `0.20.0` (PyPI, `pyproject.toml`)
-- `appwrite-console` `0.20.0` (PyPI, `uv.lock`)
-- `argon2-cffi` `23.1.0` (PyPI, `pyproject.toml`)
-- `argon2-cffi` `25.1.0` (PyPI, `uv.lock`)
-- `bcrypt` `4.1.2` (PyPI, `pyproject.toml`)
-- `bcrypt` `5.0.0` (PyPI, `uv.lock`)
-- `black` `26.10.1` (PyPI, `pyproject.toml`)
-- `black` `26.10.1` (PyPI, `uv.lock`)
-- `cryptography` `44.0.0` (PyPI, `pyproject.toml`)
-- `cryptography` `50.0.2` (PyPI, `uv.lock`)
-- `docstring-parser` `0.16` (PyPI, `pyproject.toml`)
-- `docstring-parser` `0.16` (PyPI, `uv.lock`)
-- `httpcore` `1.0` (PyPI, `pyproject.toml`)
-- `httpcore` `1.0.9` (PyPI, `uv.lock`)
-- `httpx` `0.27.0` (PyPI, `pyproject.toml`)
-- `httpx` `0.28.1` (PyPI, `uv.lock`)
-- `jsonschema` `4.26` (PyPI, `pyproject.toml`)
-- `jsonschema` `4.26.0` (PyPI, `uv.lock`)
-- `mcp` `2.3` (PyPI, `pyproject.toml`)
-- `mcp` `2.3.0` (PyPI, `uv.lock`)
-- `mcp-event-subscriptions` `0.1.0a2` (PyPI, `pyproject.toml`)
-- `mcp-event-subscriptions` `0.1.0a2` (PyPI, `uv.lock`)
-- `numpy` `2.0` (PyPI, `pyproject.toml`)
-- `numpy` `2.5.0` (PyPI, `uv.lock`)
-- `openai` `1.40` (PyPI, `pyproject.toml`)
-- `openai` `2.43.0` (PyPI, `uv.lock`)
-- `opentelemetry-api` `1.28` (PyPI, `pyproject.toml`)
-- `opentelemetry-api` `1.45.2` (PyPI, `uv.lock`)
-- ... (+84 more dependencies)
+- `appwrite-console` `0.1.0` (cargo, `Cargo.toml`)
+- `async-stream` `0.3` (cargo, `Cargo.toml`)
+- `axum` `0.8` (cargo, `Cargo.toml`)
+- `base64` `0.22` (cargo, `Cargo.toml`)
+- `chrono` `0.4` (cargo, `Cargo.toml`)
+- `clap` `4` (cargo, `Cargo.toml`)
+- `dotenvy` `0.15` (cargo, `Cargo.toml`)
+- `futures-util` `0.3` (cargo, `Cargo.toml`)
+- `ipnet` `2` (cargo, `Cargo.toml`)
+- `jsonwebtoken` `9` (cargo, `Cargo.toml`)
+- `opentelemetry` `0.33` (cargo, `Cargo.toml`)
+- `opentelemetry-otlp` `0.33` (cargo, `Cargo.toml`)
+- `opentelemetry_sdk` `0.33` (cargo, `Cargo.toml`)
+- `percent-encoding` `2` (cargo, `Cargo.toml`)
+- `redis` `1.8` (cargo, `Cargo.toml`)
+- `regex` `1` (cargo, `Cargo.toml`)
+- `reqwest` `0.13` (cargo, `Cargo.toml`)
+- `ring` `0.17` (cargo, `Cargo.toml`)
+- `rmcp` `3.13.0` (cargo, `Cargo.toml`)
+- `sentry` `0.49.6` (cargo, `Cargo.toml`)
+- `serde` `1` (cargo, `Cargo.toml`)
+- `serde_json` `1` (cargo, `Cargo.toml`)
+- `sha2` `0.11` (cargo, `Cargo.toml`)
+- `strsim` `0.11` (cargo, `Cargo.toml`)
+- `sysinfo` `0.40` (cargo, `Cargo.toml`)
+- `tempfile` `3` (cargo, `Cargo.toml`)
+- `tokio` `1` (cargo, `Cargo.toml`)
+- `uuid` `1` (cargo, `Cargo.toml`)
+- `zip` `4` (cargo, `Cargo.toml`)
+- `aho-corasick` `1.1.5` (cargo, `Cargo.lock`)
+- ... (+341 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -219,38 +205,42 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81["7dd48440-1324-44c8-bfa7-ec1ace9ddf81"]:::atlasCategory
+        mod_02023824_bbaa_455a_90d0_e5976f0843df["02023824-bbaa-455a-90d0-e5976f0843df"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art_Dockerfile["Dockerfile"]:::atlasWorkflow
     end
     subgraph ci_jobs["CI/CD Jobs"]
+        job_ci_yml_coverage["ci.yml#coverage"]:::atlasJob
+        job_ci_yml_dependencies["ci.yml#dependencies"]:::atlasJob
         job_ci_yml_docker["ci.yml#docker"]:::atlasJob
-        job_ci_yml_e2e["ci.yml#e2e"]:::atlasJob
-        job_ci_yml_integration["ci.yml#integration"]:::atlasJob
-        job_ci_yml_lint["ci.yml#lint"]:::atlasJob
-        job_ci_yml_unit["ci.yml#unit"]:::atlasJob
+        job_ci_yml_tests["ci.yml#tests"]:::atlasJob
         job_production_yml_build["production.yml#build"]:::atlasJob
         job_production_yml_deploy["production.yml#deploy"]:::atlasJob
         job_publish_yml_publish["publish.yml#publish"]:::atlasJob
         job_publish_yml_publish_mcp_registry["publish.yml#publish-mcp-registry"]:::atlasJob
+        job_publish_yml_wheels["publish.yml#wheels"]:::atlasJob
+        job_rust_quality_yml_mutations["rust-quality.yml#mutations"]:::atlasJob
+        job_rust_quality_yml_size["rust-quality.yml#size"]:::atlasJob
         job_staging_yml_build["staging.yml#build"]:::atlasJob
         job_staging_yml_deploy["staging.yml#deploy"]:::atlasJob
         job_update_docs_index_yml_update["update-docs-index.yml#update"]:::atlasJob
     end
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_ci_yml_docker
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_ci_yml_e2e
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_ci_yml_integration
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_ci_yml_lint
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_ci_yml_unit
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_production_yml_build
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_staging_yml_build
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|BUILT_BY| job_update_docs_index_yml_update
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|DEPLOYED_BY| job_production_yml_deploy
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|DEPLOYED_BY| job_publish_yml_publish
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|DEPLOYED_BY| job_publish_yml_publish_mcp_registry
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|DEPLOYED_BY| job_staging_yml_deploy
-    mod_7dd48440_1324_44c8_bfa7_ec1ace9ddf81 -->|PACKAGED_BY| art_Dockerfile
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|BUILT_BY| job_ci_yml_coverage
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|BUILT_BY| job_ci_yml_dependencies
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|BUILT_BY| job_ci_yml_docker
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|BUILT_BY| job_ci_yml_tests
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|BUILT_BY| job_production_yml_build
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|BUILT_BY| job_publish_yml_wheels
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|BUILT_BY| job_rust_quality_yml_mutations
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|BUILT_BY| job_rust_quality_yml_size
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|BUILT_BY| job_staging_yml_build
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|BUILT_BY| job_update_docs_index_yml_update
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|DEPLOYED_BY| job_production_yml_deploy
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|DEPLOYED_BY| job_publish_yml_publish
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|DEPLOYED_BY| job_publish_yml_publish_mcp_registry
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|DEPLOYED_BY| job_staging_yml_deploy
+    mod_02023824_bbaa_455a_90d0_e5976f0843df -->|PACKAGED_BY| art_Dockerfile
     art_Dockerfile -->|BUILT_BY| job_production_yml_build
     art_Dockerfile -->|BUILT_BY| job_staging_yml_build
     art_Dockerfile -->|DEPLOYED_BY| job_production_yml_deploy
@@ -259,19 +249,21 @@ flowchart LR
     art_Dockerfile -->|DEPLOYED_BY| job_staging_yml_deploy
 ```
 
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `ci.yml#docker` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `ci.yml#e2e` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `ci.yml#integration` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `ci.yml#lint` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `ci.yml#unit` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `staging.yml#build` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[BUILT_BY]--> `update-docs-index.yml#update` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-mcp-registry` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
-- `7dd48440-1324-44c8-bfa7-ec1ace9ddf81` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[BUILT_BY]--> `ci.yml#coverage` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[BUILT_BY]--> `ci.yml#dependencies` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[BUILT_BY]--> `ci.yml#docker` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[BUILT_BY]--> `ci.yml#tests` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[BUILT_BY]--> `production.yml#build` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[BUILT_BY]--> `publish.yml#wheels` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[BUILT_BY]--> `rust-quality.yml#mutations` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[BUILT_BY]--> `rust-quality.yml#size` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[BUILT_BY]--> `staging.yml#build` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[BUILT_BY]--> `update-docs-index.yml#update` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[DEPLOYED_BY]--> `publish.yml#publish-mcp-registry` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[DEPLOYED_BY]--> `staging.yml#deploy` (ci_job)
+- `02023824-bbaa-455a-90d0-e5976f0843df` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
 - `Dockerfile` (container) --[BUILT_BY]--> `production.yml#build` (ci_job)
 - `Dockerfile` (container) --[BUILT_BY]--> `staging.yml#build` (ci_job)
 - `Dockerfile` (container) --[DEPLOYED_BY]--> `production.yml#deploy` (ci_job)
@@ -292,8 +284,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["appwrite/mcp (5 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Release___Deploy["Release & Deploy (3 workflows · 6 jobs)"]
+  pipeline_root(["appwrite/mcp (6 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Release___Deploy["Release & Deploy (3 workflows · 7 jobs)"]
     direction TB
     subgraph sg_wf_1_Production_deployment["Production deployment (2 jobs)"]
       direction TB
@@ -304,47 +296,58 @@ graph TD;
       job_1_build --> job_1_deploy
     end
     pipeline_root --> wf_1_Production_deployment
-    subgraph sg_wf_2_Publish["Publish (2 jobs)"]
+    subgraph sg_wf_2_Publish["Publish (3 jobs)"]
       direction TB
       wf_2_Publish(["Trigger: Publish"]):::atlasWorkflow
+      job_2_wheels["wheels"]:::atlasJob
       job_2_publish["publish"]:::atlasJob
       job_2_publish_mcp_registry["publish-mcp-registry"]:::atlasJob
-      wf_2_Publish --> job_2_publish
+      wf_2_Publish --> job_2_wheels
+      job_2_wheels --> job_2_publish
       job_2_publish --> job_2_publish_mcp_registry
     end
     pipeline_root --> wf_2_Publish
-    subgraph sg_wf_3_Staging_deployment["Staging deployment (2 jobs)"]
+    subgraph sg_wf_4_Staging_deployment["Staging deployment (2 jobs)"]
       direction TB
-      wf_3_Staging_deployment(["Trigger: Staging deployment"]):::atlasWorkflow
-      job_3_build["build"]:::atlasJob
-      job_3_deploy["deploy"]:::atlasJob
-      wf_3_Staging_deployment --> job_3_build
-      job_3_build --> job_3_deploy
+      wf_4_Staging_deployment(["Trigger: Staging deployment"]):::atlasWorkflow
+      job_4_build["build"]:::atlasJob
+      job_4_deploy["deploy"]:::atlasJob
+      wf_4_Staging_deployment --> job_4_build
+      job_4_build --> job_4_deploy
     end
-    pipeline_root --> wf_3_Staging_deployment
+    pipeline_root --> wf_4_Staging_deployment
   end
-  subgraph sg_grp_1_CI___Verification["CI & Verification (1 workflows · 5 jobs)"]
+  subgraph sg_grp_1_Scheduled___Manual["Scheduled & Manual (2 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_0_CI["CI (5 jobs)"]
+    subgraph sg_wf_3_Rust_quality_reports["Rust quality reports (2 jobs)"]
+      direction TB
+      wf_3_Rust_quality_reports(["Trigger: Rust quality reports"]):::atlasWorkflow
+      job_3_size["size"]:::atlasJob
+      job_3_mutations["mutations"]:::atlasJob
+      wf_3_Rust_quality_reports --> job_3_size
+      wf_3_Rust_quality_reports --> job_3_mutations
+    end
+    pipeline_root --> wf_3_Rust_quality_reports
+    subgraph sg_wf_5_Docs["Docs (1 jobs)"]
+      direction TB
+      wf_5_Docs(["Trigger: Docs"]):::atlasWorkflow
+      job_5_update["update"]:::atlasJob
+      wf_5_Docs --> job_5_update
+    end
+    pipeline_root --> wf_5_Docs
+  end
+  subgraph sg_grp_2_CI___Verification["CI & Verification (1 workflows · 4 jobs)"]
+    direction TB
+    subgraph sg_wf_0_CI["CI (4 jobs)"]
       direction TB
       wf_0_CI(["Trigger: CI"]):::atlasWorkflow
-      job_0_lint["lint"]:::atlasJob
-      job_0_unit["unit"]:::atlasJob
-      job_0_e2e["e2e"]:::atlasJob
-      wf_0_CI --> job_0_lint
-      wf_0_CI --> job_0_unit
-      wf_0_CI --> job_0_e2e
+      job_0_tests["tests"]:::atlasJob
+      job_0_dependencies["dependencies"]:::atlasJob
+      job_0_coverage["coverage"]:::atlasJob
+      wf_0_CI --> job_0_tests
+      wf_0_CI --> job_0_dependencies
+      wf_0_CI --> job_0_coverage
     end
     pipeline_root --> wf_0_CI
-  end
-  subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
-    direction TB
-    subgraph sg_wf_4_Docs["Docs (1 jobs)"]
-      direction TB
-      wf_4_Docs(["Trigger: Docs"]):::atlasWorkflow
-      job_4_update["update"]:::atlasJob
-      wf_4_Docs --> job_4_update
-    end
-    pipeline_root --> wf_4_Docs
   end
 ```

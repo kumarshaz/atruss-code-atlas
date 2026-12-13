@@ -1,18 +1,18 @@
 {
   "repository": "keycloak/keycloak-js",
-  "sha": "be42d6adf8477153e9170dcdb98ec198f2c27a54",
+  "sha": "45eacb4f87c4a6b30d543dcff2dfe4933bdbb450",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
     "files_analyzed": 30,
-    "loc": 6545,
-    "sloc": 4204,
+    "loc": 6686,
+    "sloc": 4310,
     "component_count": 3,
-    "avg_cyclomatic_complexity": 3.53,
+    "avg_cyclomatic_complexity": 3.5,
     "max_cyclomatic_complexity": 41,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 4.61,
+    "avg_cognitive_complexity": 4.55,
     "max_cognitive_complexity": 142,
-    "duplication_pct": 63.1,
+    "duplication_pct": 63.93,
     "dead_code_count": 10,
     "dead_code_symbols": [
       {
@@ -28,50 +28,50 @@
       {
         "name": "constructor",
         "file": "lib/keycloak.js",
-        "line": 2081
+        "line": 2094
       },
       {
         "name": "#clearInvalidValues",
         "file": "lib/keycloak.js",
-        "line": 2133
+        "line": 2146
       },
       {
         "name": "#clearAllValues",
         "file": "lib/keycloak.js",
-        "line": 2150
+        "line": 2163
       },
       {
         "name": "#getStoredEntries",
         "file": "lib/keycloak.js",
-        "line": 2160
+        "line": 2173
       },
       {
         "name": "#parseExpiry",
         "file": "lib/keycloak.js",
-        "line": 2169
+        "line": 2182
       },
       {
         "name": "#getCookie",
         "file": "lib/keycloak.js",
-        "line": 2221
+        "line": 2234
       },
       {
         "name": "#setCookie",
         "file": "lib/keycloak.js",
-        "line": 2241
+        "line": 2254
       },
       {
         "name": "#cookieExpiration",
         "file": "lib/keycloak.js",
-        "line": 2251
+        "line": 2264
       }
     ],
     "file_complexities": [
       {
         "file": "lib/keycloak.js",
-        "loc": 2461,
-        "cyclomatic": 317,
-        "cognitive": 503
+        "loc": 2474,
+        "cyclomatic": 318,
+        "cognitive": 504
       },
       {
         "file": "lib/keycloak-authz.js",
@@ -99,7 +99,7 @@
       },
       {
         "file": "test/support/test-executor.ts",
-        "loc": 296,
+        "loc": 310,
         "cyclomatic": 16,
         "cognitive": 20
       },
@@ -122,6 +122,12 @@
         "cognitive": 4
       },
       {
+        "file": "test/tests/token.spec.ts",
+        "loc": 146,
+        "cyclomatic": 3,
+        "cognitive": 2
+      },
+      {
         "file": "test/support/admin-client.ts",
         "loc": 16,
         "cyclomatic": 2,
@@ -129,7 +135,7 @@
       },
       {
         "file": "lib/keycloak.d.ts",
-        "loc": 741,
+        "loc": 757,
         "cyclomatic": 1,
         "cognitive": 0
       },
@@ -196,12 +202,6 @@
       {
         "file": "test/playwright.config.ts",
         "loc": 55,
-        "cyclomatic": 1,
-        "cognitive": 0
-      },
-      {
-        "file": "test/tests/token.spec.ts",
-        "loc": 48,
         "cyclomatic": 1,
         "cognitive": 0
       },
@@ -287,6 +287,11 @@
       {
         "source_file": "lib/keycloak-authz.js",
         "target_symbol": "init",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "lib/keycloak-authz.js",
+        "target_symbol": "token",
         "confidence": 0.8
       },
       {
@@ -386,6 +391,11 @@
       },
       {
         "source_file": "lib/keycloak.d.ts",
+        "target_symbol": "getToken",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "lib/keycloak.d.ts",
         "target_symbol": "hasRealmRole",
         "confidence": 0.8
       },
@@ -432,6 +442,11 @@
       {
         "source_file": "lib/keycloak.d.ts",
         "target_symbol": "register",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "lib/keycloak.d.ts",
+        "target_symbol": "token",
         "confidence": 0.8
       },
       {
@@ -552,6 +567,11 @@
       {
         "source_file": "lib/keycloak.js",
         "target_symbol": "sha256Digest",
+        "confidence": 0.8
+      },
+      {
+        "source_file": "lib/keycloak.js",
+        "target_symbol": "token",
         "confidence": 0.8
       },
       {
@@ -698,26 +718,6 @@
         "source_file": "test/support/dpop-helpers.ts",
         "target_symbol": "isAuthenticated",
         "confidence": 0.8
-      },
-      {
-        "source_file": "test/support/dpop-helpers.ts",
-        "target_symbol": "login",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "test/support/dpop-helpers.ts",
-        "target_symbol": "navigateToApp",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "test/support/dpop-helpers.ts",
-        "target_symbol": "submitLoginForm",
-        "confidence": 0.8
-      },
-      {
-        "source_file": "test/support/test-executor.ts",
-        "target_symbol": "AUTHORIZED_PASSWORD",
-        "confidence": 1.0
       }
     ],
     "test_file_count": 27,
@@ -1244,17 +1244,17 @@
     }
   ],
   "scorecard": {
-    "overall_score": 46.48,
+    "overall_score": 46.51,
     "overall_grade": "F",
-    "technical_debt_score": 53.52,
-    "remediation_hours": 56.0,
+    "technical_debt_score": 53.49,
+    "remediation_hours": 56.16,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
-        "score": 27.88,
+        "score": 28.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=3.53, max_cc=41, duplication=63.10%, dead_code=10"
+        "details": "avg_cc=3.50, max_cc=41, duplication=63.93%, dead_code=10"
       },
       "security": {
         "name": "Security",
@@ -1268,7 +1268,7 @@
         "score": 42.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=4.61, max_cognitive=142, fitness_violations=3, oversized_files=3"
+        "details": "avg_cognitive=4.55, max_cognitive=142, fitness_violations=3, oversized_files=3"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1478,9 +1478,9 @@
     },
     {
       "name": "@playwright/test",
-      "version": "1.64.0",
+      "version": "1.65.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40playwright/test@1.64.0",
+      "purl": "pkg:npm/%40playwright/test@1.65.2",
       "manifest_file": "package-lock.json",
       "line": 159,
       "is_direct": false,
@@ -2341,9 +2341,9 @@
     },
     {
       "name": "playwright",
-      "version": "1.64.0",
+      "version": "1.65.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/playwright@1.64.0",
+      "purl": "pkg:npm/playwright@1.65.2",
       "manifest_file": "package-lock.json",
       "line": 956,
       "is_direct": false,
@@ -2354,9 +2354,9 @@
     },
     {
       "name": "playwright-core",
-      "version": "1.64.0",
+      "version": "1.65.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/playwright-core@1.64.0",
+      "purl": "pkg:npm/playwright-core@1.65.2",
       "manifest_file": "package-lock.json",
       "line": 972,
       "is_direct": false,
@@ -2772,9 +2772,9 @@
     },
     {
       "name": "@playwright/test",
-      "version": "1.64.0",
+      "version": "1.65.2",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40playwright/test@1.64.0",
+      "purl": "pkg:npm/%40playwright/test@1.65.2",
       "manifest_file": "test/package.json",
       "line": 11,
       "is_direct": true,
@@ -2883,7 +2883,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (63.1) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (63.93) exceeds policy threshold (15.0).",
       "source_component": "lib/keycloak.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",

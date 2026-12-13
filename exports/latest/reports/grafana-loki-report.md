@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for grafana/loki
 # Repository Architecture Analysis: grafana/loki
 
 ## Metadata
-- **SHA**: `9e3d262576e700b66a4e4c9147b68c81834c176c`
+- **SHA**: `5e75c5df94590a76c33a282cc2930fd051741c51`
 - **Primary Ecosystem**: Go
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for grafana/loki
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 2681
+- **files_analyzed**: 2725
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Go Service
 - **import_edges**: 0 entry(ies)
-- **loc**: 839729
+- **loc**: 856499
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 685467
-- **test_file_count**: 1141
+- **sloc**: 699367
+- **test_file_count**: 1167
 
 # Architecture: grafana/loki
 
 ## Context
 - **Repository**: `grafana/loki`
-- **SHA**: `9e3d262576e700b66a4e4c9147b68c81834c176c`
+- **SHA**: `5e75c5df94590a76c33a282cc2930fd051741c51`
 - **Ecosystem**: Go
 - **Framework**: Go Service
 
@@ -174,20 +174,20 @@ Showing top 60 representative components out of 270 across 4 module group(s):
 
 - **Overall Grade**: `F` (58.21/100)
 - **Technical Debt Score**: 41.79
-- **Estimated Remediation Effort**: 91.95h
+- **Estimated Remediation Effort**: 88.95h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `B` | 84.75 | 0.15 | dependencies=397, outdated=0, vulnerable=2, has_lockfile=False |
+| Dependency Health | `B` | 84.75 | 0.15 | dependencies=396, outdated=0, vulnerable=2, has_lockfile=False |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=91, parallel_branches=True |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=25, operational_antipatterns=88, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=7, secrets=4, pipeline_security_findings=1 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 397 | **Vulnerabilities**: 7 | **Secrets**: 4
+- **Dependencies Parsed**: 396 | **Vulnerabilities**: 7 | **Secrets**: 4
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-3gg4-6hqg-2vjx`** `logstash-core` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -214,7 +214,7 @@ Showing top 60 representative components out of 270 across 4 module group(s):
 - `webmock` `4.0` (gem, `clients/cmd/logstash/Gemfile`)
 - `cloud.google.com/go/storage` `1.71.1` (golang, `go.mod`)
 - `dario.cat/mergo` `1.0.2` (golang, `go.mod`)
-- `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.24.0` (golang, `go.mod`)
+- `github.com/Azure/azure-sdk-for-go/sdk/azcore` `1.24.1` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/azidentity` `1.15.0` (golang, `go.mod`)
 - `github.com/Azure/azure-sdk-for-go/sdk/storage/azblob` `1.8.2` (golang, `go.mod`)
 - `github.com/DataDog/sketches-go` `1.4.8` (golang, `go.mod`)
@@ -232,10 +232,10 @@ Showing top 60 representative components out of 270 across 4 module group(s):
 - `github.com/aliyun/credentials-go` `1.4.14` (golang, `go.mod`)
 - `github.com/apache/arrow-go/v18` `18.9.0` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2` `1.49.0` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/config` `1.33.25` (golang, `go.mod`)
-- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.7` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/config` `1.33.27` (golang, `go.mod`)
+- `github.com/aws/aws-sdk-go-v2/credentials` `1.21.8` (golang, `go.mod`)
 - `github.com/aws/aws-sdk-go-v2/service/s3` `1.117.1` (golang, `go.mod`)
-- ... (+367 more dependencies)
+- ... (+366 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -247,7 +247,6 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_8640e5ec_dbea_4608_89f8_0824ef596bb8["8640e5ec-dbea-4608-89f8-0824ef596bb8"]:::atlasCategory
         mod_clients_cmd_docker_driver["clients/cmd/docker-driver"]:::atlasCategory
         mod_clients_cmd_fluent_bit["clients/cmd/fluent-bit"]:::atlasCategory
         mod_clients_cmd_fluentd["clients/cmd/fluentd"]:::atlasCategory
@@ -261,6 +260,7 @@ flowchart LR
         mod_cmd_migrate["cmd/migrate"]:::atlasCategory
         mod_cmd_querytee["cmd/querytee"]:::atlasCategory
         mod_debug["debug"]:::atlasCategory
+        mod_dfc2c16d_89b5_41be_ae63_660e07b8dac4["dfc2c16d-89b5-41be-ae63-660e07b8dac4"]:::atlasCategory
         mod_examples_getting_started["examples/getting-started"]:::atlasCategory
         mod_examples_ha_monolithic["examples/ha-monolithic"]:::atlasCategory
         mod_loki_build_image["loki-build-image"]:::atlasCategory
@@ -319,7 +319,6 @@ flowchart LR
         job_helm_ci_yml_run_integration_tests["helm-ci.yml#run-integration-tests"]:::atlasJob
         job_helm_diff_ci_yml_helm_diff["helm-diff-ci.yml#helm-diff"]:::atlasJob
         job_helm_diff_ci_yml_summary_diff_outputs["helm-diff-ci.yml#summary-diff-outputs"]:::atlasJob
-        job_querytee_images_yml_loki_query_tee_image["querytee-images.yml#loki-query-tee-image"]:::atlasJob
     end
     subgraph runtime_envs["Runtime Environments"]
         env_azure["azure"]:::atlasTarget
@@ -332,8 +331,6 @@ flowchart LR
     job_helm_diff_ci_yml_helm_diff -->|DEPLOYS_TO| env_azure
     job_helm_diff_ci_yml_helm_diff -->|DEPLOYS_TO| env_kubernetes
     job_helm_diff_ci_yml_summary_diff_outputs -->|DEPLOYS_TO| env_kubernetes
-    mod_8640e5ec_dbea_4608_89f8_0824ef596bb8 -->|BUILT_BY| job_querytee_images_yml_loki_query_tee_image
-    mod_8640e5ec_dbea_4608_89f8_0824ef596bb8 -->|PACKAGED_BY| art_tools_dev_loki_tsdb_storage_s3_docker_compose_yml
     mod_clients_cmd_docker_driver -->|PACKAGED_BY| art_clients_cmd_docker_driver_Dockerfile
     mod_clients_cmd_docker_driver -->|PACKAGED_BY| art_clients_cmd_docker_driver_docker_compose_yaml
     mod_clients_cmd_fluent_bit -->|PACKAGED_BY| art_clients_cmd_fluent_bit_Dockerfile
@@ -414,6 +411,7 @@ flowchart LR
     mod_debug -->|PACKAGED_BY| art_tools_dev_loki_tsdb_storage_s3_docker_compose_yml
     mod_debug -->|PACKAGED_BY| art_tools_stream_generator_Dockerfile
     mod_debug -->|PACKAGED_BY| art_tools_stream_generator_docker_compose_yaml
+    mod_dfc2c16d_89b5_41be_ae63_660e07b8dac4 -->|PACKAGED_BY| art_tools_dev_loki_tsdb_storage_s3_docker_compose_yml
     mod_examples_getting_started -->|PACKAGED_BY| art_examples_getting_started_docker_compose_yaml
     mod_examples_ha_monolithic -->|PACKAGED_BY| art_examples_ha_monolithic_docker_compose_yaml
     mod_loki_build_image -->|PACKAGED_BY| art_loki_build_image_Dockerfile
@@ -500,7 +498,6 @@ flowchart LR
     art_cmd_loki_Dockerfile_debug -->|PACKAGED_BY| art_production_terraform_modules_s3_main_tf
     art_cmd_loki_Dockerfile_debug -->|PACKAGED_BY| art_production_terraform_modules_s3_outputs_tf
     art_cmd_loki_Dockerfile_debug -->|PACKAGED_BY| art_production_terraform_modules_s3_variables_tf
-    art_cmd_querytee_Dockerfile -->|BUILT_BY| job_querytee_images_yml_loki_query_tee_image
 ```
 
 - `helm-ci.yml#call-test` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
@@ -510,8 +507,6 @@ flowchart LR
 - `helm-diff-ci.yml#helm-diff` (ci_job) --[DEPLOYS_TO]--> `azure` (environment)
 - `helm-diff-ci.yml#helm-diff` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `helm-diff-ci.yml#summary-diff-outputs` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
-- `8640e5ec-dbea-4608-89f8-0824ef596bb8` (code_module) --[BUILT_BY]--> `querytee-images.yml#loki-query-tee-image` (ci_job)
-- `8640e5ec-dbea-4608-89f8-0824ef596bb8` (code_module) --[PACKAGED_BY]--> `tools/dev/loki-tsdb-storage-s3/docker-compose.yml` (container)
 - `clients/cmd/docker-driver` (code_module) --[PACKAGED_BY]--> `clients/cmd/docker-driver/Dockerfile` (container)
 - `clients/cmd/docker-driver` (code_module) --[PACKAGED_BY]--> `clients/cmd/docker-driver/docker-compose.yaml` (container)
 - `clients/cmd/fluent-bit` (code_module) --[PACKAGED_BY]--> `clients/cmd/fluent-bit/Dockerfile` (container)
@@ -543,6 +538,8 @@ flowchart LR
 - `cmd/loki` (code_module) --[PACKAGED_BY]--> `clients/cmd/docker-driver/Dockerfile` (container)
 - `cmd/loki` (code_module) --[PACKAGED_BY]--> `clients/cmd/docker-driver/docker-compose.yaml` (container)
 - `cmd/loki` (code_module) --[PACKAGED_BY]--> `clients/cmd/fluent-bit/Dockerfile` (container)
+- `cmd/loki` (code_module) --[PACKAGED_BY]--> `clients/cmd/fluentd/Dockerfile` (container)
+- `cmd/loki` (code_module) --[PACKAGED_BY]--> `clients/cmd/fluentd/docker/docker-compose.yml` (container)
 
 
 ## CI/CD Pipeline Topology
@@ -557,7 +554,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["grafana/loki (26 workflows)"]):::atlasRoot
+  pipeline_root(["grafana/loki (25 workflows)"]):::atlasRoot
   subgraph sg_grp_0_CI___Verification["CI & Verification (13 workflows · 17 jobs)"]
     direction TB
     subgraph sg_wf_0_Backport_PR_Creator["Backport PR Creator (1 jobs)"]
@@ -597,7 +594,7 @@ graph TD;
     end
     pipeline_root --> wf_18_Lint_And_Build_Nix_Flake
   end
-  subgraph sg_grp_1_Release___Deploy["Release & Deploy (11 workflows · 65 jobs)"]
+  subgraph sg_grp_1_Release___Deploy["Release & Deploy (10 workflows · 63 jobs)"]
     direction TB
     subgraph sg_wf_13_Publish_images["Publish images (11 jobs)"]
       direction TB
@@ -635,14 +632,14 @@ graph TD;
   end
   subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (1 workflows · 1 jobs)"]
     direction TB
-    wf_22_Relyance_Compliance_Inspection["Relyance Compliance Inspection (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_22_Relyance_Compliance_Inspection
+    wf_21_Relyance_Compliance_Inspection["Relyance Compliance Inspection (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_21_Relyance_Compliance_Inspection
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    wf_24_TruffleHog_Secrets_Scan["TruffleHog Secrets Scan (1 jobs)"]:::atlasWorkflow
-    pipeline_root --> wf_24_TruffleHog_Secrets_Scan
+    wf_23_TruffleHog_Secrets_Scan["TruffleHog Secrets Scan (1 jobs)"]:::atlasWorkflow
+    pipeline_root --> wf_23_TruffleHog_Secrets_Scan
   end
-  wf_more["+16 more workflows"]:::atlasMore
+  wf_more["+15 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

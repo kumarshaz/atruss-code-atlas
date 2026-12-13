@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for plausible/wordpress
 # Repository Architecture Analysis: plausible/wordpress
 
 ## Metadata
-- **SHA**: `1cffe40b780e9e0304b8c96d902bf01fa94b0476`
+- **SHA**: `fdae8dc55a5eda3d101bfcb609f5fea3157a5f27`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 231
+- **component_count**: 232
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 231
+- **files_analyzed**: 232
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: PHP Composer
 - **import_edges**: 0 entry(ies)
-- **loc**: 61419
+- **loc**: 61760
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 29580
-- **test_file_count**: 27
+- **sloc**: 29772
+- **test_file_count**: 28
 
 # Architecture: plausible/wordpress
 
 ## Context
 - **Repository**: `plausible/wordpress`
-- **SHA**: `1cffe40b780e9e0304b8c96d902bf01fa94b0476`
+- **SHA**: `fdae8dc55a5eda3d101bfcb609f5fea3157a5f27`
 - **Ecosystem**: PHP
 - **Framework**: PHP Composer
 
@@ -49,7 +49,7 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["plausible/wordpress (231 components)"]):::atlasRoot
+    repo_root(["plausible/wordpress (232 components)"]):::atlasRoot
     subgraph sg_dir_0_src["src (201)"]
       direction TB
       dir_0_src["src (201)"]:::atlasCategory
@@ -63,10 +63,10 @@ graph TD;
       dir_0_src --> sub_0_more
     end
     repo_root --> dir_0_src
-    subgraph sg_dir_1_tests["tests (27)"]
+    subgraph sg_dir_1_tests["tests (28)"]
       direction TB
-      dir_1_tests["tests (27)"]:::atlasCategory
-      sub_1_0_integration["integration (24)"]:::atlasWorkflow
+      dir_1_tests["tests (28)"]:::atlasCategory
+      sub_1_0_integration["integration (25)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_integration
       sub_1_1__module_root_["(module root) (3)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1__module_root_
@@ -80,10 +80,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 231 across 4 module group(s):
+Showing top 60 representative components out of 232 across 4 module group(s):
 
 - **Module `src`** (201 components — module: 201)
-- **Module `tests`** (27 components — module: 27)
+- **Module `tests`** (28 components — module: 28)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `mu-plugin`** (1 components — module: 1)
 
@@ -128,6 +128,7 @@ Showing top 60 representative components out of 231 across 4 module group(s):
 - **Coroutine** (`src/Client/lib/Lib/GuzzleHttp/Promise/Coroutine.php`): module
 - **Create** (`src/Client/lib/Lib/GuzzleHttp/Promise/Create.php`): module
 - **Cron** (`src/Cron.php`): module
+- **CronTest** (`tests/integration/CronTest.php`): module
 - **CurlFactory** (`src/Client/lib/Lib/GuzzleHttp/Handler/CurlFactory.php`): module
 - **CurlFactoryInterface** (`src/Client/lib/Lib/GuzzleHttp/Handler/CurlFactoryInterface.php`): module
 - **CurlHandler** (`src/Client/lib/Lib/GuzzleHttp/Handler/CurlHandler.php`): module
@@ -146,7 +147,6 @@ Showing top 60 representative components out of 231 across 4 module group(s):
 - **EDDTest** (`tests/integration/Integrations/EDDTest.php`): module
 - **Each** (`src/Client/lib/Lib/GuzzleHttp/Promise/Each.php`): module
 - **EachPromise** (`src/Client/lib/Lib/GuzzleHttp/Promise/EachPromise.php`): module
-- **EasyHandle** (`src/Client/lib/Lib/GuzzleHttp/Handler/EasyHandle.php`): module
 
 ## 6-Dimension Repository Scorecard
 
@@ -243,15 +243,15 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_e552134d_3efe_4407_a362_c5e3bd1859cd["e552134d-3efe-4407-a362-c5e3bd1859cd"]:::atlasCategory
+        mod_d9d7ead3_a14c_4aba_bcee_288b3eb4c94b["d9d7ead3-a14c-4aba-bcee-288b3eb4c94b"]:::atlasCategory
     end
     subgraph ci_jobs["CI/CD Jobs"]
         job_push_yml_integration["push.yml#integration"]:::atlasJob
     end
-    mod_e552134d_3efe_4407_a362_c5e3bd1859cd -->|BUILT_BY| job_push_yml_integration
+    mod_d9d7ead3_a14c_4aba_bcee_288b3eb4c94b -->|BUILT_BY| job_push_yml_integration
 ```
 
-- `e552134d-3efe-4407-a362-c5e3bd1859cd` (code_module) --[BUILT_BY]--> `push.yml#integration` (ci_job)
+- `d9d7ead3-a14c-4aba-bcee-288b3eb4c94b` (code_module) --[BUILT_BY]--> `push.yml#integration` (ci_job)
 
 
 ## CI/CD Pipeline Topology

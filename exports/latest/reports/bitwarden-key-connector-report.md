@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for bitwarden/key-connector
 # Repository Architecture Analysis: bitwarden/key-connector
 
 ## Metadata
-- **SHA**: `1bda04b7aac31db9e770756e0f87c631454437e5`
+- **SHA**: `951a999b8c6dd9f25702cd306420c7dbe058780a`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for bitwarden/key-connector
 
 ## Context
 - **Repository**: `bitwarden/key-connector`
-- **SHA**: `1bda04b7aac31db9e770756e0f87c631454437e5`
+- **SHA**: `951a999b8c6dd9f25702cd306420c7dbe058780a`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 

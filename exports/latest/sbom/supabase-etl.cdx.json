@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:f92312d7-c785-423a-aa71-3ecabee45e87",
+  "serialNumber": "urn:uuid:eeab322a-81bf-4611-995f-0b091ccf9715",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/etl@76782a9399ee4345783a4cc60dc390ce1d1dee28",
+      "bom-ref": "pkg:github/supabase/etl@16aa5703754bc78b303d04dffd2289c7382cb9c3",
       "name": "supabase/etl",
-      "version": "76782a9399ee4345783a4cc60dc390ce1d1dee28"
+      "version": "16aa5703754bc78b303d04dffd2289c7382cb9c3"
     }
   },
   "components": [
@@ -7814,7 +7814,7 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "crates/etl-destinations/Cargo.toml"
+          "value": "crates/etl-config/Cargo.toml,crates/etl-destinations/Cargo.toml"
         }
       ]
     },
@@ -10708,10 +10708,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/serde_json@1.0.154",
+      "bom-ref": "pkg:cargo/serde_json@1.0.157",
       "name": "serde_json",
-      "version": "1.0.154",
-      "purl": "pkg:cargo/serde_json@1.0.154",
+      "version": "1.0.157",
+      "purl": "pkg:cargo/serde_json@1.0.157",
       "scope": "optional",
       "properties": [
         {
@@ -38775,7 +38775,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/etl@76782a9399ee4345783a4cc60dc390ce1d1dee28",
+      "ref": "pkg:github/supabase/etl@16aa5703754bc78b303d04dffd2289c7382cb9c3",
       "dependsOn": [
         "pkg:cargo/anyhow",
         "pkg:cargo/async-trait",
@@ -40842,7 +40842,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/serde_json@1.0.154",
+      "ref": "pkg:cargo/serde_json@1.0.157",
       "dependsOn": []
     },
     {
@@ -46887,6 +46887,87 @@
         {
           "name": "atruss:reachability",
           "value": "REACHABLE_FROM_CI"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/etl-benchmarks/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0649"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/etl-benchmarks/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0650"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "crates/etl-benchmarks/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0659"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
         },
         {
           "name": "atruss:manifest_file",

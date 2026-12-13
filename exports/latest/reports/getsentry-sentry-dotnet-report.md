@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-dotnet
 # Repository Architecture Analysis: getsentry/sentry-dotnet
 
 ## Metadata
-- **SHA**: `b30a1993ee33cdb70eca6f6fd60eac03bd6325c5`
+- **SHA**: `5b695d8d4fc007cc993d977af024cf77b0c3caa2`
 - **Primary Ecosystem**: .NET
 
 ## Quality Metrics
@@ -14,26 +14,26 @@ description: Arc42 and Pipeline report for getsentry/sentry-dotnet
 - **avg_cognitive_complexity**: 0.66
 - **avg_cyclomatic_complexity**: 1.63
 - **component_count**: 157
-- **dead_code_count**: 516
+- **dead_code_count**: 519
 - **dead_code_symbols**: 50 entry(ies)
 - **duplication_pct**: 88.79
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 1420
+- **files_analyzed**: 1425
 - **fitness_passed**: False
 - **fitness_violation_count**: 5
 - **framework**: ASP.NET Core
 - **import_edges**: 100 entry(ies)
-- **loc**: 166304
+- **loc**: 167315
 - **max_cognitive_complexity**: 41
-- **max_cyclomatic_complexity**: 53
-- **sloc**: 121465
-- **test_file_count**: 854
+- **max_cyclomatic_complexity**: 54
+- **sloc**: 122244
+- **test_file_count**: 857
 
 # Architecture: getsentry/sentry-dotnet
 
 ## Context
 - **Repository**: `getsentry/sentry-dotnet`
-- **SHA**: `b30a1993ee33cdb70eca6f6fd60eac03bd6325c5`
+- **SHA**: `5b695d8d4fc007cc993d977af024cf77b0c3caa2`
 - **Ecosystem**: .NET
 - **Framework**: ASP.NET Core
 
@@ -182,13 +182,13 @@ Showing top 60 representative components out of 157 across 5 module group(s):
 
 - **Overall Grade**: `F` (30.87/100)
 - **Technical Debt Score**: 69.13
-- **Estimated Remediation Effort**: 258.54h
+- **Estimated Remediation Effort**: 257.79h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.63, max_cc=53, duplication=88.79%, dead_code=516 |
+| Code Quality | `F` | 30.00 | 0.20 | avg_cc=1.63, max_cc=54, duplication=88.79%, dead_code=519 |
 | Dependency Health | `B` | 82.83 | 0.15 | dependencies=253, outdated=0, vulnerable=11, has_lockfile=False |
-| Maintainability | `F` | 13.00 | 0.15 | avg_cognitive=0.66, max_cognitive=41, fitness_violations=5, oversized_files=14 |
+| Maintainability | `F` | 13.00 | 0.15 | avg_cognitive=0.66, max_cognitive=41, fitness_violations=5, oversized_files=13 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=19, operational_antipatterns=34, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=3, secrets=6, pipeline_security_findings=20 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
@@ -199,7 +199,7 @@ Showing top 60 representative components out of 157 across 5 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (TransactionController -> VersionController -> TransactionController)
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (88.79) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (41.0) exceeds policy threshold (25.0).
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (53.0) exceeds policy threshold (20.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (54.0) exceeds policy threshold (20.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 

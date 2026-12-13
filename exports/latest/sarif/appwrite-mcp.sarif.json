@@ -10,22 +10,6 @@
           "informationUri": "https://github.com/kumarshaz/atruss-code-atlas",
           "rules": [
             {
-              "id": "ATRUSS-ARCH-005",
-              "name": "COMPLEXITY_THRESHOLD",
-              "shortDescription": {
-                "text": "Code quality metric exceeds configured architectural threshold."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "architecture"
-                ]
-              }
-            },
-            {
               "id": "ATRUSS-PIPE-001",
               "name": "NO_TEST_GATE",
               "shortDescription": {
@@ -64,13 +48,13 @@
               }
             },
             {
-              "id": "ATRUSS-PIPE-003",
-              "name": "NO_ARTIFACT_HANDOFF",
+              "id": "ATRUSS-PIPE-005",
+              "name": "SEQUENTIAL_ONLY",
               "shortDescription": {
-                "text": "Multi-job build and deploy workflow lacks artifact handoff."
+                "text": "Workflow chains jobs strictly sequentially with no parallel branches."
               },
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "note"
               },
               "properties": {
                 "tags": [
@@ -79,7 +63,26 @@
                 ]
               },
               "help": {
-                "text": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+                "text": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
+              }
+            },
+            {
+              "id": "ATRUSS-PIPE-009",
+              "name": "TEMPLATE_INJECTION",
+              "shortDescription": {
+                "text": "Workflow run block interpolates untrusted event context or writes to GITHUB_ENV/PATH."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
               }
             },
             {
@@ -121,6 +124,25 @@
               }
             },
             {
+              "id": "ATRUSS-PIPE-013",
+              "name": "ARTIFACT_CREDENTIAL_PERSISTENCE",
+              "shortDescription": {
+                "text": "actions/checkout persists git credentials in job that uploads artifacts."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "atruss",
+                  "pipeline"
+                ]
+              },
+              "help": {
+                "text": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+              }
+            },
+            {
               "id": "ATRUSS-SEC-005",
               "name": "HIGH_ENTROPY_SECRET",
               "shortDescription": {
@@ -140,10 +162,10 @@
               }
             },
             {
-              "id": "GHSA-2c2j-9gv5-cj73",
-              "name": "VULNERABILITY_GHSA-2c2j-9gv5-cj73",
+              "id": "GHSA-2grh-hm3w-w7hv",
+              "name": "VULNERABILITY_GHSA-2grh-hm3w-w7hv",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-2c2j-9gv5-cj73 affecting starlette."
+                "text": "Known vulnerability GHSA-2grh-hm3w-w7hv affecting tokio."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -156,10 +178,10 @@
               }
             },
             {
-              "id": "GHSA-2gx3-rcp4-g85q",
-              "name": "VULNERABILITY_GHSA-2gx3-rcp4-g85q",
+              "id": "GHSA-4p46-pwfr-66x6",
+              "name": "VULNERABILITY_GHSA-4p46-pwfr-66x6",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-2gx3-rcp4-g85q affecting pyjwt."
+                "text": "Known vulnerability GHSA-4p46-pwfr-66x6 affecting ring."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -172,10 +194,10 @@
               }
             },
             {
-              "id": "GHSA-42vr-xj54-vc7v",
-              "name": "VULNERABILITY_GHSA-42vr-xj54-vc7v",
+              "id": "GHSA-4q83-7cq4-p6wg",
+              "name": "VULNERABILITY_GHSA-4q83-7cq4-p6wg",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-42vr-xj54-vc7v affecting pyjwt."
+                "text": "Known vulnerability GHSA-4q83-7cq4-p6wg affecting tokio."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -188,10 +210,10 @@
               }
             },
             {
-              "id": "GHSA-537c-gmf6-5ccf",
-              "name": "VULNERABILITY_GHSA-537c-gmf6-5ccf",
+              "id": "GHSA-5r9g-j7jj-hw6c",
+              "name": "VULNERABILITY_GHSA-5r9g-j7jj-hw6c",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-537c-gmf6-5ccf affecting cryptography."
+                "text": "Known vulnerability GHSA-5r9g-j7jj-hw6c affecting futures-util."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -204,10 +226,10 @@
               }
             },
             {
-              "id": "GHSA-5p39-cfhj-2xmp",
-              "name": "VULNERABILITY_GHSA-5p39-cfhj-2xmp",
+              "id": "GHSA-8hxf-qr8p-62x4",
+              "name": "VULNERABILITY_GHSA-8hxf-qr8p-62x4",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-5p39-cfhj-2xmp affecting anyio."
+                "text": "Known vulnerability GHSA-8hxf-qr8p-62x4 affecting zip."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -220,10 +242,10 @@
               }
             },
             {
-              "id": "GHSA-6q48-6c7w-9gw2",
-              "name": "VULNERABILITY_GHSA-6q48-6c7w-9gw2",
+              "id": "GHSA-fg7r-2g4j-5cgr",
+              "name": "VULNERABILITY_GHSA-fg7r-2g4j-5cgr",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-6q48-6c7w-9gw2 affecting certifi."
+                "text": "Known vulnerability GHSA-fg7r-2g4j-5cgr affecting tokio."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -236,10 +258,10 @@
               }
             },
             {
-              "id": "GHSA-752w-5fwx-jx9f",
-              "name": "VULNERABILITY_GHSA-752w-5fwx-jx9f",
+              "id": "GHSA-h395-gr6q-cpjc",
+              "name": "VULNERABILITY_GHSA-h395-gr6q-cpjc",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-752w-5fwx-jx9f affecting pyjwt."
+                "text": "Known vulnerability GHSA-h395-gr6q-cpjc affecting jsonwebtoken."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -252,10 +274,10 @@
               }
             },
             {
-              "id": "GHSA-79v4-65xg-pq4g",
-              "name": "VULNERABILITY_GHSA-79v4-65xg-pq4g",
+              "id": "GHSA-m5pq-gvj9-9vr8",
+              "name": "VULNERABILITY_GHSA-m5pq-gvj9-9vr8",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-79v4-65xg-pq4g affecting cryptography."
+                "text": "Known vulnerability GHSA-m5pq-gvj9-9vr8 affecting regex."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -268,10 +290,10 @@
               }
             },
             {
-              "id": "GHSA-7f5h-v6xp-fcq8",
-              "name": "VULNERABILITY_GHSA-7f5h-v6xp-fcq8",
+              "id": "GHSA-m665-v7pm-7grj",
+              "name": "VULNERABILITY_GHSA-m665-v7pm-7grj",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-7f5h-v6xp-fcq8 affecting starlette."
+                "text": "Known vulnerability GHSA-m665-v7pm-7grj affecting zip."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -284,10 +306,10 @@
               }
             },
             {
-              "id": "GHSA-82r6-8w77-94w6",
-              "name": "VULNERABILITY_GHSA-82r6-8w77-94w6",
+              "id": "GHSA-q7v9-x93c-xqv3",
+              "name": "VULNERABILITY_GHSA-q7v9-x93c-xqv3",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-82r6-8w77-94w6 affecting anyio."
+                "text": "Known vulnerability GHSA-q7v9-x93c-xqv3 affecting zip."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -300,10 +322,10 @@
               }
             },
             {
-              "id": "GHSA-82w8-qh3p-5jfq",
-              "name": "VULNERABILITY_GHSA-82w8-qh3p-5jfq",
+              "id": "GHSA-rr8g-9fpq-6wmg",
+              "name": "VULNERABILITY_GHSA-rr8g-9fpq-6wmg",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-82w8-qh3p-5jfq affecting starlette."
+                "text": "Known vulnerability GHSA-rr8g-9fpq-6wmg affecting tokio."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -316,10 +338,10 @@
               }
             },
             {
-              "id": "GHSA-86qp-5c8j-p5mr",
-              "name": "VULNERABILITY_GHSA-86qp-5c8j-p5mr",
+              "id": "RUSTSEC-2020-0062",
+              "name": "VULNERABILITY_RUSTSEC-2020-0062",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-86qp-5c8j-p5mr affecting starlette."
+                "text": "Known vulnerability RUSTSEC-2020-0062 affecting futures-util."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -332,10 +354,10 @@
               }
             },
             {
-              "id": "GHSA-993g-76c3-p5m4",
-              "name": "VULNERABILITY_GHSA-993g-76c3-p5m4",
+              "id": "RUSTSEC-2020-0159",
+              "name": "VULNERABILITY_RUSTSEC-2020-0159",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-993g-76c3-p5m4 affecting pyjwt."
+                "text": "Known vulnerability RUSTSEC-2020-0159 affecting chrono."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -348,10 +370,10 @@
               }
             },
             {
-              "id": "GHSA-9v7f-9g4p-ffgj",
-              "name": "VULNERABILITY_GHSA-9v7f-9g4p-ffgj",
+              "id": "RUSTSEC-2021-0072",
+              "name": "VULNERABILITY_RUSTSEC-2021-0072",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-9v7f-9g4p-ffgj affecting pyjwt."
+                "text": "Known vulnerability RUSTSEC-2021-0072 affecting tokio."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -364,10 +386,10 @@
               }
             },
             {
-              "id": "GHSA-ffc3-869f-jxw9",
-              "name": "VULNERABILITY_GHSA-ffc3-869f-jxw9",
+              "id": "RUSTSEC-2021-0124",
+              "name": "VULNERABILITY_RUSTSEC-2021-0124",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-ffc3-869f-jxw9 affecting pyjwt."
+                "text": "Known vulnerability RUSTSEC-2021-0124 affecting tokio."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -380,10 +402,10 @@
               }
             },
             {
-              "id": "GHSA-fhv5-28vv-h8m8",
-              "name": "VULNERABILITY_GHSA-fhv5-28vv-h8m8",
+              "id": "RUSTSEC-2022-0013",
+              "name": "VULNERABILITY_RUSTSEC-2022-0013",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-fhv5-28vv-h8m8 affecting pyjwt."
+                "text": "Known vulnerability RUSTSEC-2022-0013 affecting regex."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -396,10 +418,10 @@
               }
             },
             {
-              "id": "GHSA-g6cj-pr64-35w5",
-              "name": "VULNERABILITY_GHSA-g6cj-pr64-35w5",
+              "id": "RUSTSEC-2023-0005",
+              "name": "VULNERABILITY_RUSTSEC-2023-0005",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-g6cj-pr64-35w5 affecting cryptography."
+                "text": "Known vulnerability RUSTSEC-2023-0005 affecting tokio."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -412,10 +434,10 @@
               }
             },
             {
-              "id": "GHSA-g92j-qhmh-64v2",
-              "name": "VULNERABILITY_GHSA-g92j-qhmh-64v2",
+              "id": "RUSTSEC-2025-0009",
+              "name": "VULNERABILITY_RUSTSEC-2025-0009",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-g92j-qhmh-64v2 affecting sentry-sdk."
+                "text": "Known vulnerability RUSTSEC-2025-0009 affecting ring."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -428,10 +450,10 @@
               }
             },
             {
-              "id": "GHSA-hxm8-2xgr-2p9m",
-              "name": "VULNERABILITY_GHSA-hxm8-2xgr-2p9m",
+              "id": "RUSTSEC-2025-0023",
+              "name": "VULNERABILITY_RUSTSEC-2025-0023",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-hxm8-2xgr-2p9m affecting pyjwt."
+                "text": "Known vulnerability RUSTSEC-2025-0023 affecting tokio."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -444,10 +466,10 @@
               }
             },
             {
-              "id": "GHSA-jp82-jpqv-5vv3",
-              "name": "VULNERABILITY_GHSA-jp82-jpqv-5vv3",
+              "id": "RUSTSEC-2026-0367",
+              "name": "VULNERABILITY_RUSTSEC-2026-0367",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-jp82-jpqv-5vv3 affecting starlette."
+                "text": "Known vulnerability RUSTSEC-2026-0367 affecting zip."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -460,10 +482,10 @@
               }
             },
             {
-              "id": "GHSA-jq35-7prp-9v3f",
-              "name": "VULNERABILITY_GHSA-jq35-7prp-9v3f",
+              "id": "RUSTSEC-2026-0368",
+              "name": "VULNERABILITY_RUSTSEC-2026-0368",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-jq35-7prp-9v3f affecting pyjwt."
+                "text": "Known vulnerability RUSTSEC-2026-0368 affecting zip."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -476,10 +498,10 @@
               }
             },
             {
-              "id": "GHSA-jwrc-g2q2-pq5p",
-              "name": "VULNERABILITY_GHSA-jwrc-g2q2-pq5p",
+              "id": "RUSTSEC-2026-0369",
+              "name": "VULNERABILITY_RUSTSEC-2026-0369",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-jwrc-g2q2-pq5p affecting pyjwt."
+                "text": "Known vulnerability RUSTSEC-2026-0369 affecting zip."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -492,10 +514,10 @@
               }
             },
             {
-              "id": "GHSA-jwv3-5hgf-82ww",
-              "name": "VULNERABILITY_GHSA-jwv3-5hgf-82ww",
+              "id": "RUSTSEC-2026-0386",
+              "name": "VULNERABILITY_RUSTSEC-2026-0386",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-jwv3-5hgf-82ww affecting cryptography."
+                "text": "Known vulnerability RUSTSEC-2026-0386 affecting tokio."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -508,10 +530,10 @@
               }
             },
             {
-              "id": "GHSA-m959-cc7f-wv43",
-              "name": "VULNERABILITY_GHSA-m959-cc7f-wv43",
+              "id": "RUSTSEC-2026-0429",
+              "name": "VULNERABILITY_RUSTSEC-2026-0429",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-m959-cc7f-wv43 affecting cryptography."
+                "text": "Known vulnerability RUSTSEC-2026-0429 affecting zip."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -524,10 +546,10 @@
               }
             },
             {
-              "id": "GHSA-mf5v-w3w3-f6cg",
-              "name": "VULNERABILITY_GHSA-mf5v-w3w3-f6cg",
+              "id": "RUSTSEC-2026-0543",
+              "name": "VULNERABILITY_RUSTSEC-2026-0543",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-mf5v-w3w3-f6cg affecting opentelemetry-api."
+                "text": "Known vulnerability RUSTSEC-2026-0543 affecting chrono."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -540,10 +562,10 @@
               }
             },
             {
-              "id": "GHSA-mf9w-mj56-hr94",
-              "name": "VULNERABILITY_GHSA-mf9w-mj56-hr94",
+              "id": "RUSTSEC-2026-0545",
+              "name": "VULNERABILITY_RUSTSEC-2026-0545",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-mf9w-mj56-hr94 affecting python-dotenv."
+                "text": "Known vulnerability RUSTSEC-2026-0545 affecting zip."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -556,698 +578,10 @@
               }
             },
             {
-              "id": "GHSA-p4g4-x82p-q773",
-              "name": "VULNERABILITY_GHSA-p4g4-x82p-q773",
+              "id": "RUSTSEC-2026-0548",
+              "name": "VULNERABILITY_RUSTSEC-2026-0548",
               "shortDescription": {
-                "text": "Known vulnerability GHSA-p4g4-x82p-q773 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-pxh4-856f-4h89",
-              "name": "VULNERABILITY_GHSA-pxh4-856f-4h89",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-pxh4-856f-4h89 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-r6ph-v2qm-q3c2",
-              "name": "VULNERABILITY_GHSA-r6ph-v2qm-q3c2",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-r6ph-v2qm-q3c2 affecting cryptography."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-w6j9-cwv2-h6wq",
-              "name": "VULNERABILITY_GHSA-w6j9-cwv2-h6wq",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-w6j9-cwv2-h6wq affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-w7vc-732c-9m39",
-              "name": "VULNERABILITY_GHSA-w7vc-732c-9m39",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-w7vc-732c-9m39 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-wqp7-x3pw-xc5r",
-              "name": "VULNERABILITY_GHSA-wqp7-x3pw-xc5r",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-wqp7-x3pw-xc5r affecting starlette."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-x33g-cr3x-6449",
-              "name": "VULNERABILITY_GHSA-x33g-cr3x-6449",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-x33g-cr3x-6449 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-x746-7m8f-x49c",
-              "name": "VULNERABILITY_GHSA-x746-7m8f-x49c",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-x746-7m8f-x49c affecting starlette."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-xcq7-p3pf-p88h",
-              "name": "VULNERABILITY_GHSA-xcq7-p3pf-p88h",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-xcq7-p3pf-p88h affecting opentelemetry-api."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "GHSA-xgmm-8j9v-c9wx",
-              "name": "VULNERABILITY_GHSA-xgmm-8j9v-c9wx",
-              "shortDescription": {
-                "text": "Known vulnerability GHSA-xgmm-8j9v-c9wx affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2025-183",
-              "name": "VULNERABILITY_PYSEC-2025-183",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2025-183 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-120",
-              "name": "VULNERABILITY_PYSEC-2026-120",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-120 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-1284",
-              "name": "VULNERABILITY_PYSEC-2026-1284",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-1284 affecting cryptography."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-161",
-              "name": "VULNERABILITY_PYSEC-2026-161",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-161 affecting starlette."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-175",
-              "name": "VULNERABILITY_PYSEC-2026-175",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-175 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-176",
-              "name": "VULNERABILITY_PYSEC-2026-176",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-176 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-177",
-              "name": "VULNERABILITY_PYSEC-2026-177",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-177 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-178",
-              "name": "VULNERABILITY_PYSEC-2026-178",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-178 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-179",
-              "name": "VULNERABILITY_PYSEC-2026-179",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-179 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-1917",
-              "name": "VULNERABILITY_PYSEC-2026-1917",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-1917 affecting sentry-sdk."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-1941",
-              "name": "VULNERABILITY_PYSEC-2026-1941",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-1941 affecting starlette."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-1942",
-              "name": "VULNERABILITY_PYSEC-2026-1942",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-1942 affecting starlette."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-2141",
-              "name": "VULNERABILITY_PYSEC-2026-2141",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-2141 affecting cryptography."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-2270",
-              "name": "VULNERABILITY_PYSEC-2026-2270",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-2270 affecting python-dotenv."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-2280",
-              "name": "VULNERABILITY_PYSEC-2026-2280",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-2280 affecting starlette."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-2281",
-              "name": "VULNERABILITY_PYSEC-2026-2281",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-2281 affecting starlette."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-248",
-              "name": "VULNERABILITY_PYSEC-2026-248",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-248 affecting starlette."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-249",
-              "name": "VULNERABILITY_PYSEC-2026-249",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-249 affecting starlette."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-35",
-              "name": "VULNERABILITY_PYSEC-2026-35",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-35 affecting cryptography."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-3552",
-              "name": "VULNERABILITY_PYSEC-2026-3552",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-3552 affecting cryptography."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-3553",
-              "name": "VULNERABILITY_PYSEC-2026-3553",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-3553 affecting cryptography."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-3554",
-              "name": "VULNERABILITY_PYSEC-2026-3554",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-3554 affecting cryptography."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4024",
-              "name": "VULNERABILITY_PYSEC-2026-4024",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4024 affecting anyio."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4025",
-              "name": "VULNERABILITY_PYSEC-2026-4025",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4025 affecting anyio."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4140",
-              "name": "VULNERABILITY_PYSEC-2026-4140",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4140 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4141",
-              "name": "VULNERABILITY_PYSEC-2026-4141",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4141 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4144",
-              "name": "VULNERABILITY_PYSEC-2026-4144",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4144 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4145",
-              "name": "VULNERABILITY_PYSEC-2026-4145",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4145 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4147",
-              "name": "VULNERABILITY_PYSEC-2026-4147",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4147 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4148",
-              "name": "VULNERABILITY_PYSEC-2026-4148",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4148 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4149",
-              "name": "VULNERABILITY_PYSEC-2026-4149",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4149 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4152",
-              "name": "VULNERABILITY_PYSEC-2026-4152",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4152 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4183",
-              "name": "VULNERABILITY_PYSEC-2026-4183",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4183 affecting pyjwt."
-              },
-              "defaultConfiguration": {
-                "level": "warning"
-              },
-              "properties": {
-                "tags": [
-                  "atruss",
-                  "vulnerability"
-                ]
-              }
-            },
-            {
-              "id": "PYSEC-2026-4320",
-              "name": "VULNERABILITY_PYSEC-2026-4320",
-              "shortDescription": {
-                "text": "Known vulnerability PYSEC-2026-4320 affecting certifi."
+                "text": "Known vulnerability RUSTSEC-2026-0548 affecting zip."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -1264,37 +598,10 @@
       },
       "results": [
         {
-          "ruleId": "ATRUSS-PIPE-011",
-          "level": "error",
-          "message": {
-            "text": "Workflow omits explicit 'permissions:' block, inheriting default GITHUB_TOKEN permissions."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 3,
-                  "endLine": 7
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "pipeline",
-            "repository": "appwrite/mcp",
-            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
-          }
-        },
-        {
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'lint' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'tests' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -1304,62 +611,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 10,
-                  "endLine": 37
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "appwrite/mcp",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-002",
-          "level": "warning",
-          "message": {
-            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 28,
-                  "endLine": 28
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "appwrite/mcp",
-            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'unit' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 39,
-                  "endLine": 60
+                  "startLine": 9,
+                  "endLine": 45
                 }
               }
             }
@@ -1375,7 +628,7 @@
           "ruleId": "ATRUSS-PIPE-012",
           "level": "note",
           "message": {
-            "text": "Job 'e2e' omits 'timeout-minutes', risking 360-minute hung runners."
+            "text": "Job 'dependencies' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -1385,8 +638,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 62,
-                  "endLine": 97
+                  "startLine": 46,
+                  "endLine": 55
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "appwrite/mcp",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'coverage' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "endLine": 74
                 }
               }
             }
@@ -1412,35 +692,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 99,
-                  "endLine": 107
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "LOW",
-            "category": "pipeline",
-            "repository": "appwrite/mcp",
-            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
-          }
-        },
-        {
-          "ruleId": "ATRUSS-PIPE-012",
-          "level": "note",
-          "message": {
-            "text": "Job 'integration' omits 'timeout-minutes', risking 360-minute hung runners."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": ".github/workflows/ci.yml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 109,
-                  "endLine": 135
+                  "startLine": 75,
+                  "endLine": 80
                 }
               }
             }
@@ -1561,10 +814,10 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-001",
-          "level": "error",
+          "ruleId": "ATRUSS-PIPE-005",
+          "level": "note",
           "message": {
-            "text": "CRITICAL: Job 'publish' performs deployment without upstream test gates ('needs:' block is empty)."
+            "text": "Workflow executes 3 jobs strictly sequentially with zero parallel branches."
           },
           "locations": [
             {
@@ -1574,24 +827,24 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17,
-                  "endLine": 56
+                  "startLine": 16,
+                  "endLine": 136
                 }
               }
             }
           ],
           "properties": {
-            "severity": "CRITICAL",
+            "severity": "LOW",
             "category": "pipeline",
             "repository": "appwrite/mcp",
-            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+            "remediation": "Parallelize independent jobs such as linting, unit testing, and security scanning to reduce pipeline cycle time."
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-003",
-          "level": "warning",
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
           "message": {
-            "text": "Workflow has build and deploy stages without artifact handoff (upload-artifact / container push)."
+            "text": "Job 'wheels' omits 'timeout-minutes', risking 360-minute hung runners."
           },
           "locations": [
             {
@@ -1602,7 +855,34 @@
                 },
                 "region": {
                   "startLine": 17,
-                  "endLine": 56
+                  "endLine": 77
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "appwrite/mcp",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-013",
+          "level": "warning",
+          "message": {
+            "text": "Job 'wheels' runs actions/checkout without 'persist-credentials: false' and uploads build artifacts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "endLine": 39
                 }
               }
             }
@@ -1611,7 +891,88 @@
             "severity": "MEDIUM",
             "category": "pipeline",
             "repository": "appwrite/mcp",
-            "remediation": "Publish immutable build outputs with actions/upload-artifact or push signed container images before deploying."
+            "remediation": "Set 'with: persist-credentials: false' on actions/checkout steps in jobs that upload artifacts."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-009",
+          "level": "error",
+          "message": {
+            "text": "Job 'wheels' step 3 interpolates untrusted event context or writes untrusted data to $GITHUB_ENV/$GITHUB_PATH."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 55,
+                  "endLine": 62
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "CRITICAL",
+            "category": "pipeline",
+            "repository": "appwrite/mcp",
+            "remediation": "Pass untrusted GitHub context values through intermediate step 'env:' variables, quote shell expansions, and avoid writing untrusted data to $GITHUB_ENV or $GITHUB_PATH."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-001",
+          "level": "error",
+          "message": {
+            "text": "HIGH: Job 'publish' performs deployment without an upstream test job in its 'needs:' chain."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 78,
+                  "endLine": 97
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "appwrite/mcp",
+            "remediation": "Add a 'needs:' dependency on a test or verification job before executing deployment steps."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-011",
+          "level": "error",
+          "message": {
+            "text": "Job 'publish' omits least-privilege 'permissions:' or sets write-all."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/publish.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 78,
+                  "endLine": 97
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "HIGH",
+            "category": "pipeline",
+            "repository": "appwrite/mcp",
+            "remediation": "Declare explicit least-privilege 'permissions:' (for example, contents: read) at the workflow or job level."
           }
         },
         {
@@ -1628,8 +989,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 17,
-                  "endLine": 56
+                  "startLine": 78,
+                  "endLine": 97
                 }
               }
             }
@@ -1655,8 +1016,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 34,
-                  "endLine": 37
+                  "startLine": 87,
+                  "endLine": 87
                 }
               }
             }
@@ -1682,8 +1043,8 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 58,
-                  "endLine": 98
+                  "startLine": 99,
+                  "endLine": 136
                 }
               }
             }
@@ -1709,8 +1070,35 @@
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 58,
-                  "endLine": 98
+                  "startLine": 99,
+                  "endLine": 136
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "LOW",
+            "category": "pipeline",
+            "repository": "appwrite/mcp",
+            "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
+          }
+        },
+        {
+          "ruleId": "ATRUSS-PIPE-012",
+          "level": "note",
+          "message": {
+            "text": "Job 'size' omits 'timeout-minutes', risking 360-minute hung runners."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/rust-quality.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "endLine": 22
                 }
               }
             }
@@ -1831,48 +1219,21 @@
           }
         },
         {
-          "ruleId": "ATRUSS-PIPE-002",
+          "ruleId": "RUSTSEC-2026-0543",
           "level": "warning",
           "message": {
-            "text": "MEDIUM: Workflow installs dependencies without 'actions/cache' or setup action caching."
+            "text": "[RUSTSEC-2026-0543] chrono 0.4.46: Vulnerable package chrono"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": ".github/workflows/update-docs-index.yml",
+                  "uri": "Cargo.lock",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 39,
-                  "endLine": 39
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "pipeline",
-            "repository": "appwrite/mcp",
-            "remediation": "Enable built-in caching on setup-* actions (e.g., cache: 'pip' or 'npm') or add an explicit actions/cache step."
-          }
-        },
-        {
-          "ruleId": "GHSA-5p39-cfhj-2xmp",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-5p39-cfhj-2xmp] anyio 4.0.0: Vulnerable package anyio"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 8,
-                  "endLine": 8
+                  "startLine": 34,
+                  "endLine": 34
                 }
               }
             }
@@ -1884,21 +1245,21 @@
           }
         },
         {
-          "ruleId": "GHSA-82r6-8w77-94w6",
+          "ruleId": "GHSA-h395-gr6q-cpjc",
           "level": "warning",
           "message": {
-            "text": "[GHSA-82r6-8w77-94w6] anyio 4.0.0: Vulnerable package anyio"
+            "text": "[GHSA-h395-gr6q-cpjc] jsonwebtoken 9.3.1: Vulnerable package jsonwebtoken"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.lock",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8,
-                  "endLine": 8
+                  "startLine": 122,
+                  "endLine": 122
                 }
               }
             }
@@ -1910,21 +1271,21 @@
           }
         },
         {
-          "ruleId": "PYSEC-2026-4024",
+          "ruleId": "GHSA-8hxf-qr8p-62x4",
           "level": "warning",
           "message": {
-            "text": "[PYSEC-2026-4024] anyio 4.0.0: Vulnerable package anyio"
+            "text": "[GHSA-8hxf-qr8p-62x4] zip 4.6.1: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.lock",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8,
-                  "endLine": 8
+                  "startLine": 337,
+                  "endLine": 337
                 }
               }
             }
@@ -1936,21 +1297,21 @@
           }
         },
         {
-          "ruleId": "PYSEC-2026-4025",
+          "ruleId": "GHSA-m665-v7pm-7grj",
           "level": "warning",
           "message": {
-            "text": "[PYSEC-2026-4025] anyio 4.0.0: Vulnerable package anyio"
+            "text": "[GHSA-m665-v7pm-7grj] zip 4.6.1: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.lock",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 8,
-                  "endLine": 8
+                  "startLine": 337,
+                  "endLine": 337
                 }
               }
             }
@@ -1962,21 +1323,21 @@
           }
         },
         {
-          "ruleId": "GHSA-mf9w-mj56-hr94",
+          "ruleId": "GHSA-q7v9-x93c-xqv3",
           "level": "warning",
           "message": {
-            "text": "[GHSA-mf9w-mj56-hr94] python-dotenv 1.0.1: Vulnerable package python-dotenv"
+            "text": "[GHSA-q7v9-x93c-xqv3] zip 4.6.1: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.lock",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12,
-                  "endLine": 12
+                  "startLine": 337,
+                  "endLine": 337
                 }
               }
             }
@@ -1988,21 +1349,21 @@
           }
         },
         {
-          "ruleId": "PYSEC-2026-2270",
+          "ruleId": "RUSTSEC-2026-0367",
           "level": "warning",
           "message": {
-            "text": "[PYSEC-2026-2270] python-dotenv 1.0.1: Vulnerable package python-dotenv"
+            "text": "[RUSTSEC-2026-0367] zip 4.6.1: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.lock",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 12,
-                  "endLine": 12
+                  "startLine": 337,
+                  "endLine": 337
                 }
               }
             }
@@ -2014,16 +1375,146 @@
           }
         },
         {
-          "ruleId": "GHSA-2c2j-9gv5-cj73",
+          "ruleId": "RUSTSEC-2026-0368",
           "level": "warning",
           "message": {
-            "text": "[GHSA-2c2j-9gv5-cj73] starlette 0.40.0: Vulnerable package starlette"
+            "text": "[RUSTSEC-2026-0368] zip 4.6.1: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 337,
+                  "endLine": 337
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "appwrite/mcp"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0369",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0369] zip 4.6.1: Vulnerable package zip"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 337,
+                  "endLine": 337
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "appwrite/mcp"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0429",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0429] zip 4.6.1: Vulnerable package zip"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 337,
+                  "endLine": 337
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "appwrite/mcp"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0545",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0545] zip 4.6.1: Vulnerable package zip"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 337,
+                  "endLine": 337
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "appwrite/mcp"
+          }
+        },
+        {
+          "ruleId": "RUSTSEC-2026-0548",
+          "level": "warning",
+          "message": {
+            "text": "[RUSTSEC-2026-0548] zip 4.6.1: Vulnerable package zip"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.lock",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 337,
+                  "endLine": 337
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "MEDIUM",
+            "category": "vulnerability",
+            "repository": "appwrite/mcp"
+          }
+        },
+        {
+          "ruleId": "GHSA-4p46-pwfr-66x6",
+          "level": "warning",
+          "message": {
+            "text": "[GHSA-4p46-pwfr-66x6] ring 0.17: Vulnerable package ring"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -2040,16 +1531,16 @@
           }
         },
         {
-          "ruleId": "GHSA-7f5h-v6xp-fcq8",
+          "ruleId": "RUSTSEC-2025-0009",
           "level": "warning",
           "message": {
-            "text": "[GHSA-7f5h-v6xp-fcq8] starlette 0.40.0: Vulnerable package starlette"
+            "text": "[RUSTSEC-2025-0009] ring 0.17: Vulnerable package ring"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -2066,328 +1557,16 @@
           }
         },
         {
-          "ruleId": "GHSA-82w8-qh3p-5jfq",
+          "ruleId": "GHSA-5r9g-j7jj-hw6c",
           "level": "warning",
           "message": {
-            "text": "[GHSA-82w8-qh3p-5jfq] starlette 0.40.0: Vulnerable package starlette"
+            "text": "[GHSA-5r9g-j7jj-hw6c] futures-util 0.3: Vulnerable package futures-util"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-86qp-5c8j-p5mr",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-86qp-5c8j-p5mr] starlette 0.40.0: Vulnerable package starlette"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-jp82-jpqv-5vv3",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-jp82-jpqv-5vv3] starlette 0.40.0: Vulnerable package starlette"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-wqp7-x3pw-xc5r",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-wqp7-x3pw-xc5r] starlette 0.40.0: Vulnerable package starlette"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-x746-7m8f-x49c",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-x746-7m8f-x49c] starlette 0.40.0: Vulnerable package starlette"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-161",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-161] starlette 0.40.0: Vulnerable package starlette"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-1941",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-1941] starlette 0.40.0: Vulnerable package starlette"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-1942",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-1942] starlette 0.40.0: Vulnerable package starlette"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-2280",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-2280] starlette 0.40.0: Vulnerable package starlette"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-2281",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-2281] starlette 0.40.0: Vulnerable package starlette"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-248",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-248] starlette 0.40.0: Vulnerable package starlette"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-249",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-249] starlette 0.40.0: Vulnerable package starlette"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 13,
-                  "endLine": 13
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-537c-gmf6-5ccf",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-537c-gmf6-5ccf] cryptography 44.0.0: Vulnerable package cryptography"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -2404,16 +1583,16 @@
           }
         },
         {
-          "ruleId": "GHSA-79v4-65xg-pq4g",
+          "ruleId": "RUSTSEC-2020-0062",
           "level": "warning",
           "message": {
-            "text": "[GHSA-79v4-65xg-pq4g] cryptography 44.0.0: Vulnerable package cryptography"
+            "text": "[RUSTSEC-2020-0062] futures-util 0.3: Vulnerable package futures-util"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
@@ -2430,21 +1609,21 @@
           }
         },
         {
-          "ruleId": "GHSA-g6cj-pr64-35w5",
+          "ruleId": "RUSTSEC-2020-0159",
           "level": "warning",
           "message": {
-            "text": "[GHSA-g6cj-pr64-35w5] cryptography 44.0.0: Vulnerable package cryptography"
+            "text": "[RUSTSEC-2020-0159] chrono 0.4: Vulnerable package chrono"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 16
+                  "startLine": 22,
+                  "endLine": 22
                 }
               }
             }
@@ -2456,21 +1635,21 @@
           }
         },
         {
-          "ruleId": "GHSA-jwv3-5hgf-82ww",
+          "ruleId": "RUSTSEC-2026-0543",
           "level": "warning",
           "message": {
-            "text": "[GHSA-jwv3-5hgf-82ww] cryptography 44.0.0: Vulnerable package cryptography"
+            "text": "[RUSTSEC-2026-0543] chrono 0.4: Vulnerable package chrono"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 16
+                  "startLine": 22,
+                  "endLine": 22
                 }
               }
             }
@@ -2482,21 +1661,21 @@
           }
         },
         {
-          "ruleId": "GHSA-m959-cc7f-wv43",
+          "ruleId": "GHSA-m5pq-gvj9-9vr8",
           "level": "warning",
           "message": {
-            "text": "[GHSA-m959-cc7f-wv43] cryptography 44.0.0: Vulnerable package cryptography"
+            "text": "[GHSA-m5pq-gvj9-9vr8] regex 1: Vulnerable package regex"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 16
+                  "startLine": 28,
+                  "endLine": 28
                 }
               }
             }
@@ -2508,21 +1687,21 @@
           }
         },
         {
-          "ruleId": "GHSA-r6ph-v2qm-q3c2",
+          "ruleId": "RUSTSEC-2022-0013",
           "level": "warning",
           "message": {
-            "text": "[GHSA-r6ph-v2qm-q3c2] cryptography 44.0.0: Vulnerable package cryptography"
+            "text": "[RUSTSEC-2022-0013] regex 1: Vulnerable package regex"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 16
+                  "startLine": 28,
+                  "endLine": 28
                 }
               }
             }
@@ -2534,21 +1713,21 @@
           }
         },
         {
-          "ruleId": "PYSEC-2026-1284",
+          "ruleId": "GHSA-h395-gr6q-cpjc",
           "level": "warning",
           "message": {
-            "text": "[PYSEC-2026-1284] cryptography 44.0.0: Vulnerable package cryptography"
+            "text": "[GHSA-h395-gr6q-cpjc] jsonwebtoken 9: Vulnerable package jsonwebtoken"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 16
+                  "startLine": 29,
+                  "endLine": 29
                 }
               }
             }
@@ -2560,21 +1739,21 @@
           }
         },
         {
-          "ruleId": "PYSEC-2026-2141",
+          "ruleId": "GHSA-8hxf-qr8p-62x4",
           "level": "warning",
           "message": {
-            "text": "[PYSEC-2026-2141] cryptography 44.0.0: Vulnerable package cryptography"
+            "text": "[GHSA-8hxf-qr8p-62x4] zip 4: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 16
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -2586,21 +1765,21 @@
           }
         },
         {
-          "ruleId": "PYSEC-2026-35",
+          "ruleId": "GHSA-m665-v7pm-7grj",
           "level": "warning",
           "message": {
-            "text": "[PYSEC-2026-35] cryptography 44.0.0: Vulnerable package cryptography"
+            "text": "[GHSA-m665-v7pm-7grj] zip 4: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 16
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -2612,21 +1791,21 @@
           }
         },
         {
-          "ruleId": "PYSEC-2026-3552",
+          "ruleId": "GHSA-q7v9-x93c-xqv3",
           "level": "warning",
           "message": {
-            "text": "[PYSEC-2026-3552] cryptography 44.0.0: Vulnerable package cryptography"
+            "text": "[GHSA-q7v9-x93c-xqv3] zip 4: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 16
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -2638,21 +1817,21 @@
           }
         },
         {
-          "ruleId": "PYSEC-2026-3553",
+          "ruleId": "RUSTSEC-2026-0367",
           "level": "warning",
           "message": {
-            "text": "[PYSEC-2026-3553] cryptography 44.0.0: Vulnerable package cryptography"
+            "text": "[RUSTSEC-2026-0367] zip 4: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 16
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -2664,21 +1843,21 @@
           }
         },
         {
-          "ruleId": "PYSEC-2026-3554",
+          "ruleId": "RUSTSEC-2026-0368",
           "level": "warning",
           "message": {
-            "text": "[PYSEC-2026-3554] cryptography 44.0.0: Vulnerable package cryptography"
+            "text": "[RUSTSEC-2026-0368] zip 4: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 16,
-                  "endLine": 16
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -2690,21 +1869,21 @@
           }
         },
         {
-          "ruleId": "GHSA-2gx3-rcp4-g85q",
+          "ruleId": "RUSTSEC-2026-0369",
           "level": "warning",
           "message": {
-            "text": "[GHSA-2gx3-rcp4-g85q] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[RUSTSEC-2026-0369] zip 4: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -2716,21 +1895,21 @@
           }
         },
         {
-          "ruleId": "GHSA-42vr-xj54-vc7v",
+          "ruleId": "RUSTSEC-2026-0429",
           "level": "warning",
           "message": {
-            "text": "[GHSA-42vr-xj54-vc7v] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[RUSTSEC-2026-0429] zip 4: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -2742,21 +1921,21 @@
           }
         },
         {
-          "ruleId": "GHSA-752w-5fwx-jx9f",
+          "ruleId": "RUSTSEC-2026-0545",
           "level": "warning",
           "message": {
-            "text": "[GHSA-752w-5fwx-jx9f] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[RUSTSEC-2026-0545] zip 4: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -2768,21 +1947,21 @@
           }
         },
         {
-          "ruleId": "GHSA-993g-76c3-p5m4",
+          "ruleId": "RUSTSEC-2026-0548",
           "level": "warning",
           "message": {
-            "text": "[GHSA-993g-76c3-p5m4] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[RUSTSEC-2026-0548] zip 4: Vulnerable package zip"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 30,
+                  "endLine": 30
                 }
               }
             }
@@ -2794,21 +1973,21 @@
           }
         },
         {
-          "ruleId": "GHSA-9v7f-9g4p-ffgj",
+          "ruleId": "GHSA-2grh-hm3w-w7hv",
           "level": "warning",
           "message": {
-            "text": "[GHSA-9v7f-9g4p-ffgj] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[GHSA-2grh-hm3w-w7hv] tokio 1: Vulnerable package tokio"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -2820,21 +1999,21 @@
           }
         },
         {
-          "ruleId": "GHSA-ffc3-869f-jxw9",
+          "ruleId": "GHSA-4q83-7cq4-p6wg",
           "level": "warning",
           "message": {
-            "text": "[GHSA-ffc3-869f-jxw9] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[GHSA-4q83-7cq4-p6wg] tokio 1: Vulnerable package tokio"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -2846,21 +2025,21 @@
           }
         },
         {
-          "ruleId": "GHSA-fhv5-28vv-h8m8",
+          "ruleId": "GHSA-fg7r-2g4j-5cgr",
           "level": "warning",
           "message": {
-            "text": "[GHSA-fhv5-28vv-h8m8] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[GHSA-fg7r-2g4j-5cgr] tokio 1: Vulnerable package tokio"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -2872,21 +2051,21 @@
           }
         },
         {
-          "ruleId": "GHSA-hxm8-2xgr-2p9m",
+          "ruleId": "GHSA-rr8g-9fpq-6wmg",
           "level": "warning",
           "message": {
-            "text": "[GHSA-hxm8-2xgr-2p9m] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[GHSA-rr8g-9fpq-6wmg] tokio 1: Vulnerable package tokio"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -2898,21 +2077,21 @@
           }
         },
         {
-          "ruleId": "GHSA-jq35-7prp-9v3f",
+          "ruleId": "RUSTSEC-2021-0072",
           "level": "warning",
           "message": {
-            "text": "[GHSA-jq35-7prp-9v3f] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[RUSTSEC-2021-0072] tokio 1: Vulnerable package tokio"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -2924,21 +2103,21 @@
           }
         },
         {
-          "ruleId": "GHSA-jwrc-g2q2-pq5p",
+          "ruleId": "RUSTSEC-2021-0124",
           "level": "warning",
           "message": {
-            "text": "[GHSA-jwrc-g2q2-pq5p] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[RUSTSEC-2021-0124] tokio 1: Vulnerable package tokio"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -2950,21 +2129,21 @@
           }
         },
         {
-          "ruleId": "GHSA-p4g4-x82p-q773",
+          "ruleId": "RUSTSEC-2023-0005",
           "level": "warning",
           "message": {
-            "text": "[GHSA-p4g4-x82p-q773] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[RUSTSEC-2023-0005] tokio 1: Vulnerable package tokio"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -2976,21 +2155,21 @@
           }
         },
         {
-          "ruleId": "GHSA-pxh4-856f-4h89",
+          "ruleId": "RUSTSEC-2025-0023",
           "level": "warning",
           "message": {
-            "text": "[GHSA-pxh4-856f-4h89] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[RUSTSEC-2025-0023] tokio 1: Vulnerable package tokio"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -3002,21 +2181,21 @@
           }
         },
         {
-          "ruleId": "GHSA-w6j9-cwv2-h6wq",
+          "ruleId": "RUSTSEC-2026-0386",
           "level": "warning",
           "message": {
-            "text": "[GHSA-w6j9-cwv2-h6wq] pyjwt 2.9.0: Vulnerable package pyjwt"
+            "text": "[RUSTSEC-2026-0386] tokio 1: Vulnerable package tokio"
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "pyproject.toml",
+                  "uri": "Cargo.toml",
                   "uriBaseId": "%SRCROOT%"
                 },
                 "region": {
-                  "startLine": 19,
-                  "endLine": 19
+                  "startLine": 33,
+                  "endLine": 33
                 }
               }
             }
@@ -3025,709 +2204,6 @@
             "severity": "MEDIUM",
             "category": "vulnerability",
             "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-w7vc-732c-9m39",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-w7vc-732c-9m39] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-x33g-cr3x-6449",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-x33g-cr3x-6449] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-xgmm-8j9v-c9wx",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-xgmm-8j9v-c9wx] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2025-183",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2025-183] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-120",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-120] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-175",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-175] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-176",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-176] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-177",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-177] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-178",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-178] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-179",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-179] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-4140",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-4140] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-4141",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-4141] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-4144",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-4144] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-4145",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-4145] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-4147",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-4147] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-4148",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-4148] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-4149",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-4149] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-4152",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-4152] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-4183",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-4183] pyjwt 2.9.0: Vulnerable package pyjwt"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 19,
-                  "endLine": 19
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-mf5v-w3w3-f6cg",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-mf5v-w3w3-f6cg] opentelemetry-api 1.28: Vulnerable package opentelemetry-api"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 23,
-                  "endLine": 23
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-xcq7-p3pf-p88h",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-xcq7-p3pf-p88h] opentelemetry-api 1.28: Vulnerable package opentelemetry-api"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 23,
-                  "endLine": 23
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "GHSA-g92j-qhmh-64v2",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-g92j-qhmh-64v2] sentry-sdk 2.0: Vulnerable package sentry-sdk"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 26,
-                  "endLine": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-1917",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-1917] sentry-sdk 2.0: Vulnerable package sentry-sdk"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "pyproject.toml",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 26,
-                  "endLine": 26
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "ATRUSS-ARCH-005",
-          "level": "warning",
-          "message": {
-            "text": "Repository duplication_pct (72.05) exceeds policy threshold (15.0)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "tests/e2e/support.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 1
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "architecture",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "ATRUSS-ARCH-005",
-          "level": "warning",
-          "message": {
-            "text": "Repository max_cognitive_complexity (136.0) exceeds policy threshold (25.0)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "tests/e2e/support.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 1
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "architecture",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "ATRUSS-ARCH-005",
-          "level": "warning",
-          "message": {
-            "text": "Repository max_cyclomatic_complexity (100.0) exceeds policy threshold (20.0)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "tests/e2e/support.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 1,
-                  "endLine": 1
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "architecture",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "ATRUSS-SEC-005",
-          "level": "error",
-          "message": {
-            "text": "High-entropy credential candidate (H=4.52 > 4.5) detected. Snippet: \"password\": \"$arg***REDACTED***\","
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "tests/e2e/support.py",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 2085,
-                  "endLine": 2085
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "HIGH",
-            "category": "secret",
-            "repository": "appwrite/mcp",
-            "remediation": "Remove hardcoded credential and use secret management."
           }
         },
         {
@@ -3782,58 +2258,6 @@
             "category": "secret",
             "repository": "appwrite/mcp",
             "remediation": "Remove hardcoded credential and use secret management."
-          }
-        },
-        {
-          "ruleId": "GHSA-6q48-6c7w-9gw2",
-          "level": "warning",
-          "message": {
-            "text": "[GHSA-6q48-6c7w-9gw2] certifi 2025.1.31: Vulnerable package certifi"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 205,
-                  "endLine": 205
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
-          }
-        },
-        {
-          "ruleId": "PYSEC-2026-4320",
-          "level": "warning",
-          "message": {
-            "text": "[PYSEC-2026-4320] certifi 2025.1.31: Vulnerable package certifi"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "uv.lock",
-                  "uriBaseId": "%SRCROOT%"
-                },
-                "region": {
-                  "startLine": 205,
-                  "endLine": 205
-                }
-              }
-            }
-          ],
-          "properties": {
-            "severity": "MEDIUM",
-            "category": "vulnerability",
-            "repository": "appwrite/mcp"
           }
         }
       ]

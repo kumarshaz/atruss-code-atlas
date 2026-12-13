@@ -93,7 +93,7 @@ graph TD;
 
 - **Overall Grade**: `F` (39.35/100)
 - **Technical Debt Score**: 60.65
-- **Estimated Remediation Effort**: 294.58h
+- **Estimated Remediation Effort**: 300.58h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
@@ -101,7 +101,7 @@ graph TD;
 | Dependency Health | `A` | 96.66 | 0.15 | dependencies=539, outdated=0, vulnerable=36, has_lockfile=True |
 | Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=0.64, max_cognitive=52, fitness_violations=3, oversized_files=17 |
 | Pipeline Health | `F` | 0.00 | 0.15 | workflows=8, operational_antipatterns=24, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=197, secrets=0, pipeline_security_findings=6 |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=203, secrets=0, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -112,7 +112,7 @@ graph TD;
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 539 | **Vulnerabilities**: 197 | **Secrets**: 0
+- **Dependencies Parsed**: 539 | **Vulnerabilities**: 203 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-23c5-xmqv-rm74`** `minimatch` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -120,6 +120,7 @@ graph TD;
 - **[MEDIUM] `GHSA-2883-xcg3-v3hh`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2pr8-phx7-x9h3`** `protobufjs` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-2v4p-qf9q-27wj`** `google.golang.org/grpc` `1.63.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-343g-5v7x-x325`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-389r-gv7p-r3rp`** `github.com/go-git/go-git/v5` `5.16.5` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3g3m-2fjr-6pw4`** `glob` `13.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-3jxr-9vmj-r5cp`** `brace-expansion` `5.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -145,6 +146,7 @@ graph TD;
 - **[MEDIUM] `GHSA-5jmj-h7xm-6q6v`** `com.fasterxml.jackson.core:jackson-databind` `2.19.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5jmj-h7xm-6q6v`** `com.fasterxml.jackson.core:jackson-databind` `2.19.1` (fixed: `none`, REACHABLE_FROM_RUNTIME)
 - **[MEDIUM] `GHSA-5p4m-2wfm-xmqj`** `js-yaml` `3.14.2` (fixed: `none`, UNREACHABLE_DORMANT)
+- **[MEDIUM] `GHSA-5qxq-cgm8-6j7r`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-66ff-xgx4-vchm`** `protobufjs` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-685m-2w69-288q`** `protobufjs` `7.3.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-6j4f-fj2g-mc7p`** `brace-expansion` `5.0.2` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -153,8 +155,6 @@ graph TD;
 - **[MEDIUM] `GHSA-7c32-79xj-j3jp`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7r86-cg39-jmmj`** `minimatch` `10.2.0` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-7v5v-9h63-cj86`** `@grpc/grpc-js` `1.10.8` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-83g3-92jg-28cx`** `tar` `7.5.7` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-8988-4f7v-96qf`** `@opentelemetry/core` `1.30.1` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Inventory Sample
 - `com.fasterxml.jackson.core:jackson-databind` `2.19.1` (Maven, `.cog/templates/java/extra/build.gradle`)

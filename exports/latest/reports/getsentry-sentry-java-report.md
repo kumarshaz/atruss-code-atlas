@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for getsentry/sentry-java
 # Repository Architecture Analysis: getsentry/sentry-java
 
 ## Metadata
-- **SHA**: `8468266f9f6be38669fb18cf4a2686c657a62d0c`
+- **SHA**: `b0e637b43fb19f914cc102d3815e7e01f79902d1`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -18,22 +18,22 @@ description: Arc42 and Pipeline report for getsentry/sentry-java
 - **dead_code_symbols**: 50 entry(ies)
 - **duplication_pct**: 90.96
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2388
+- **files_analyzed**: 2395
 - **fitness_passed**: False
 - **fitness_violation_count**: 53
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 383031
+- **loc**: 385518
 - **max_cognitive_complexity**: 167
 - **max_cyclomatic_complexity**: 256
-- **sloc**: 303551
-- **test_file_count**: 847
+- **sloc**: 305453
+- **test_file_count**: 848
 
 # Architecture: getsentry/sentry-java
 
 ## Context
 - **Repository**: `getsentry/sentry-java`
-- **SHA**: `8468266f9f6be38669fb18cf4a2686c657a62d0c`
+- **SHA**: `b0e637b43fb19f914cc102d3815e7e01f79902d1`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -193,15 +193,15 @@ Showing top 60 representative components out of 344 across 7 module group(s):
 
 - **Overall Grade**: `F` (28.74/100)
 - **Technical Debt Score**: 71.26
-- **Estimated Remediation Effort**: 403.76h
+- **Estimated Remediation Effort**: 401.76h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `F` | 30.00 | 0.20 | avg_cc=2.98, max_cc=256, duplication=90.96%, dead_code=79 |
 | Dependency Health | `B` | 81.57 | 0.15 | dependencies=175, outdated=0, vulnerable=12, has_lockfile=False |
 | Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=1.78, max_cognitive=167, fitness_violations=53, oversized_files=21 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=23, operational_antipatterns=33, parallel_branches=False |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=120, secrets=0, pipeline_security_findings=29 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=24, operational_antipatterns=34, parallel_branches=False |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=120, secrets=0, pipeline_security_findings=27 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
@@ -355,7 +355,6 @@ flowchart LR
         job_build_yml_build["build.yml#build"]:::atlasJob
         job_integration_tests_size_yml_build["integration-tests-size.yml#build"]:::atlasJob
         job_integration_tests_yml_integration_tests["integration-tests.yml#integration-tests"]:::atlasJob
-        job_replay_dependency_matrix_yml_replay_dependency_matrix["replay-dependency-matrix.yml#replay-dependency-matrix"]:::atlasJob
         job_spring_boot_2_matrix_yml_spring_boot_2_matrix["spring-boot-2-matrix.yml#spring-boot-2-matrix"]:::atlasJob
         job_spring_boot_3_matrix_yml_spring_boot_3_matrix["spring-boot-3-matrix.yml#spring-boot-3-matrix"]:::atlasJob
         job_spring_boot_4_matrix_yml_spring_boot_4_matrix["spring-boot-4-matrix.yml#spring-boot-4-matrix"]:::atlasJob
@@ -363,18 +362,15 @@ flowchart LR
     mod_sentry -->|BUILT_BY| job_build_yml_build
     mod_sentry -->|BUILT_BY| job_integration_tests_size_yml_build
     mod_sentry -->|BUILT_BY| job_integration_tests_yml_integration_tests
-    mod_sentry -->|BUILT_BY| job_replay_dependency_matrix_yml_replay_dependency_matrix
     mod_sentry -->|BUILT_BY| job_spring_boot_2_matrix_yml_spring_boot_2_matrix
     mod_sentry -->|BUILT_BY| job_spring_boot_3_matrix_yml_spring_boot_3_matrix
     mod_sentry -->|BUILT_BY| job_spring_boot_4_matrix_yml_spring_boot_4_matrix
     mod_sentry -->|DEPLOYED_BY| job_agp_matrix_yml_agp_matrix_compatibility
     mod_sentry_android -->|BUILT_BY| job_build_yml_build
     mod_sentry_android -->|BUILT_BY| job_integration_tests_size_yml_build
-    mod_sentry_android -->|BUILT_BY| job_replay_dependency_matrix_yml_replay_dependency_matrix
     mod_sentry_android -->|DEPLOYED_BY| job_agp_matrix_yml_agp_matrix_compatibility
     mod_sentry_android_core -->|BUILT_BY| job_build_yml_build
     mod_sentry_android_integration_tests -->|BUILT_BY| job_integration_tests_size_yml_build
-    mod_sentry_android_replay -->|BUILT_BY| job_replay_dependency_matrix_yml_replay_dependency_matrix
     mod_sentry_android_replay -->|DEPLOYED_BY| job_agp_matrix_yml_agp_matrix_compatibility
     mod_sentry_servlet -->|BUILT_BY| job_integration_tests_yml_integration_tests
     mod_sentry_spring -->|BUILT_BY| job_spring_boot_2_matrix_yml_spring_boot_2_matrix
@@ -392,18 +388,15 @@ flowchart LR
 - `sentry` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
 - `sentry` (code_module) --[BUILT_BY]--> `integration-tests-size.yml#build` (ci_job)
 - `sentry` (code_module) --[BUILT_BY]--> `integration-tests.yml#integration-tests` (ci_job)
-- `sentry` (code_module) --[BUILT_BY]--> `replay-dependency-matrix.yml#replay-dependency-matrix` (ci_job)
 - `sentry` (code_module) --[BUILT_BY]--> `spring-boot-2-matrix.yml#spring-boot-2-matrix` (ci_job)
 - `sentry` (code_module) --[BUILT_BY]--> `spring-boot-3-matrix.yml#spring-boot-3-matrix` (ci_job)
 - `sentry` (code_module) --[BUILT_BY]--> `spring-boot-4-matrix.yml#spring-boot-4-matrix` (ci_job)
 - `sentry` (code_module) --[DEPLOYED_BY]--> `agp-matrix.yml#agp-matrix-compatibility` (ci_job)
 - `sentry-android` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
 - `sentry-android` (code_module) --[BUILT_BY]--> `integration-tests-size.yml#build` (ci_job)
-- `sentry-android` (code_module) --[BUILT_BY]--> `replay-dependency-matrix.yml#replay-dependency-matrix` (ci_job)
 - `sentry-android` (code_module) --[DEPLOYED_BY]--> `agp-matrix.yml#agp-matrix-compatibility` (ci_job)
 - `sentry-android-core` (code_module) --[BUILT_BY]--> `build.yml#build` (ci_job)
 - `sentry-android-integration-tests` (code_module) --[BUILT_BY]--> `integration-tests-size.yml#build` (ci_job)
-- `sentry-android-replay` (code_module) --[BUILT_BY]--> `replay-dependency-matrix.yml#replay-dependency-matrix` (ci_job)
 - `sentry-android-replay` (code_module) --[DEPLOYED_BY]--> `agp-matrix.yml#agp-matrix-compatibility` (ci_job)
 - `sentry-servlet` (code_module) --[BUILT_BY]--> `integration-tests.yml#integration-tests` (ci_job)
 - `sentry-spring` (code_module) --[BUILT_BY]--> `spring-boot-2-matrix.yml#spring-boot-2-matrix` (ci_job)
@@ -430,8 +423,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["getsentry/sentry-java (23 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_CI___Verification["CI & Verification (16 workflows · 18 jobs)"]
+  pipeline_root(["getsentry/sentry-java (24 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_CI___Verification["CI & Verification (17 workflows · 19 jobs)"]
     direction TB
     subgraph sg_wf_0_Add_Platform_Label["Add Platform Label (1 jobs)"]
       direction TB
@@ -447,58 +440,58 @@ graph TD;
       wf_1_AGP_Matrix_Compatibility --> job_1_agp_matrix_compatibility
     end
     pipeline_root --> wf_1_AGP_Matrix_Compatibility
-    subgraph sg_wf_3_Changes_In_High_Risk_Code["Changes In High Risk Code (2 jobs)"]
+    subgraph sg_wf_4_Changes_In_High_Risk_Code["Changes In High Risk Code (2 jobs)"]
       direction TB
-      wf_3_Changes_In_High_Risk_Code(["Trigger: Changes In High Risk Code"]):::atlasWorkflow
-      job_3_files_changed["files-changed"]:::atlasJob
-      job_3_validate_high_risk_code["validate-high-risk-code"]:::atlasJob
-      wf_3_Changes_In_High_Risk_Code --> job_3_files_changed
-      job_3_files_changed --> job_3_validate_high_risk_code
+      wf_4_Changes_In_High_Risk_Code(["Trigger: Changes In High Risk Code"]):::atlasWorkflow
+      job_4_files_changed["files-changed"]:::atlasJob
+      job_4_validate_high_risk_code["validate-high-risk-code"]:::atlasJob
+      wf_4_Changes_In_High_Risk_Code --> job_4_files_changed
+      job_4_files_changed --> job_4_validate_high_risk_code
     end
-    pipeline_root --> wf_3_Changes_In_High_Risk_Code
-    subgraph sg_wf_11_UI_Tests_Critical["UI Tests Critical (2 jobs)"]
+    pipeline_root --> wf_4_Changes_In_High_Risk_Code
+    subgraph sg_wf_12_UI_Tests_Critical["UI Tests Critical (2 jobs)"]
       direction TB
-      wf_11_UI_Tests_Critical(["Trigger: UI Tests Critical"]):::atlasWorkflow
-      job_11_build["build"]:::atlasJob
-      job_11_run_maestro_tests["run-maestro-tests"]:::atlasJob
-      wf_11_UI_Tests_Critical --> job_11_build
-      job_11_build --> job_11_run_maestro_tests
+      wf_12_UI_Tests_Critical(["Trigger: UI Tests Critical"]):::atlasWorkflow
+      job_12_build["build"]:::atlasJob
+      job_12_run_maestro_tests["run-maestro-tests"]:::atlasJob
+      wf_12_UI_Tests_Critical --> job_12_build
+      job_12_build --> job_12_run_maestro_tests
     end
-    pipeline_root --> wf_11_UI_Tests_Critical
+    pipeline_root --> wf_12_UI_Tests_Critical
   end
   subgraph sg_grp_1_Release___Deploy["Release & Deploy (4 workflows · 4 jobs)"]
     direction TB
-    subgraph sg_wf_9_Generate_Javadocs["Generate Javadocs (1 jobs)"]
+    subgraph sg_wf_10_Generate_Javadocs["Generate Javadocs (1 jobs)"]
       direction TB
-      wf_9_Generate_Javadocs(["Trigger: Generate Javadocs"]):::atlasWorkflow
-      job_9_build_and_deploy_javadocs["build-and-deploy-javadocs"]:::atlasJob
-      wf_9_Generate_Javadocs --> job_9_build_and_deploy_javadocs
+      wf_10_Generate_Javadocs(["Trigger: Generate Javadocs"]):::atlasWorkflow
+      job_10_build_and_deploy_javadocs["build-and-deploy-javadocs"]:::atlasJob
+      wf_10_Generate_Javadocs --> job_10_build_and_deploy_javadocs
     end
-    pipeline_root --> wf_9_Generate_Javadocs
-    subgraph sg_wf_14_Build_Release_Artifacts["Build Release Artifacts (1 jobs)"]
+    pipeline_root --> wf_10_Generate_Javadocs
+    subgraph sg_wf_15_Build_Release_Artifacts["Build Release Artifacts (1 jobs)"]
       direction TB
-      wf_14_Build_Release_Artifacts(["Trigger: Build Release Artifacts"]):::atlasWorkflow
-      job_14_release["release"]:::atlasJob
-      wf_14_Build_Release_Artifacts --> job_14_release
+      wf_15_Build_Release_Artifacts(["Trigger: Build Release Artifacts"]):::atlasWorkflow
+      job_15_release["release"]:::atlasJob
+      wf_15_Build_Release_Artifacts --> job_15_release
     end
-    pipeline_root --> wf_14_Build_Release_Artifacts
-    subgraph sg_wf_15_Automation__Notify_issues_for_release["Automation: Notify issues for release (1 jobs)"]
+    pipeline_root --> wf_15_Build_Release_Artifacts
+    subgraph sg_wf_16_Automation__Notify_issues_for_release["Automation: Notify issues for release (1 jobs)"]
       direction TB
-      wf_15_Automation__Notify_issues_for_release(["Trigger: Automation: Notify issues for release"]):::atlasWorkflow
-      job_15_release_comment_issues["release-comment-issues"]:::atlasJob
-      wf_15_Automation__Notify_issues_for_release --> job_15_release_comment_issues
+      wf_16_Automation__Notify_issues_for_release(["Trigger: Automation: Notify issues for release"]):::atlasWorkflow
+      job_16_release_comment_issues["release-comment-issues"]:::atlasJob
+      wf_16_Automation__Notify_issues_for_release --> job_16_release_comment_issues
     end
-    pipeline_root --> wf_15_Automation__Notify_issues_for_release
+    pipeline_root --> wf_16_Automation__Notify_issues_for_release
   end
   subgraph sg_grp_2_Scheduled___Manual["Scheduled & Manual (2 workflows · 2 jobs)"]
     direction TB
-    subgraph sg_wf_4_Check_Tombstone_Proto_Schema["Check Tombstone Proto Schema (1 jobs)"]
+    subgraph sg_wf_5_Check_Tombstone_Proto_Schema["Check Tombstone Proto Schema (1 jobs)"]
       direction TB
-      wf_4_Check_Tombstone_Proto_Schema(["Trigger: Check Tombstone Proto Schema"]):::atlasWorkflow
-      job_4_check["check"]:::atlasJob
-      wf_4_Check_Tombstone_Proto_Schema --> job_4_check
+      wf_5_Check_Tombstone_Proto_Schema(["Trigger: Check Tombstone Proto Schema"]):::atlasWorkflow
+      job_5_check["check"]:::atlasJob
+      wf_5_Check_Tombstone_Proto_Schema --> job_5_check
     end
-    pipeline_root --> wf_4_Check_Tombstone_Proto_Schema
+    pipeline_root --> wf_5_Check_Tombstone_Proto_Schema
     subgraph sg_wf_22_Update_Dependencies["Update Dependencies (1 jobs)"]
       direction TB
       wf_22_Update_Dependencies(["Trigger: Update Dependencies"]):::atlasWorkflow
@@ -509,14 +502,14 @@ graph TD;
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
-    subgraph sg_wf_5_CodeQL["CodeQL (1 jobs)"]
+    subgraph sg_wf_6_CodeQL["CodeQL (1 jobs)"]
       direction TB
-      wf_5_CodeQL(["Trigger: CodeQL"]):::atlasWorkflow
-      job_5_analyze["analyze"]:::atlasJob
-      wf_5_CodeQL --> job_5_analyze
+      wf_6_CodeQL(["Trigger: CodeQL"]):::atlasWorkflow
+      job_6_analyze["analyze"]:::atlasJob
+      wf_6_CodeQL --> job_6_analyze
     end
-    pipeline_root --> wf_5_CodeQL
+    pipeline_root --> wf_6_CodeQL
   end
-  wf_more["+13 more workflows"]:::atlasMore
+  wf_more["+14 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

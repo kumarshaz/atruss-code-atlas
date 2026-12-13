@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for bitwarden/android
 # Repository Architecture Analysis: bitwarden/android
 
 ## Metadata
-- **SHA**: `1862658f0766728c3ff9fae66ab022beb80b764d`
+- **SHA**: `de421f91faa241fb729447485f7612a4a7366284`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 2.46
-- **avg_cyclomatic_complexity**: 6.54
+- **avg_cognitive_complexity**: 2.49
+- **avg_cyclomatic_complexity**: 6.61
 - **component_count**: 1
 - **dead_code_count**: 6
 - **dead_code_symbols**: 6 entry(ies)
-- **duplication_pct**: 95.59
+- **duplication_pct**: 95.34
 - **file_complexities**: 25 entry(ies)
-- **files_analyzed**: 2671
+- **files_analyzed**: 2696
 - **fitness_passed**: False
 - **fitness_violation_count**: 3
 - **framework**: Unknown
 - **import_edges**: 100 entry(ies)
-- **loc**: 473958
+- **loc**: 479870
 - **max_cognitive_complexity**: 106
 - **max_cyclomatic_complexity**: 340
-- **sloc**: 387007
-- **test_file_count**: 671
+- **sloc**: 391724
+- **test_file_count**: 680
 
 # Architecture: bitwarden/android
 
 ## Context
 - **Repository**: `bitwarden/android`
-- **SHA**: `1862658f0766728c3ff9fae66ab022beb80b764d`
+- **SHA**: `de421f91faa241fb729447485f7612a4a7366284`
 - **Ecosystem**: Java
 - **Framework**: Unknown
 
@@ -57,22 +57,22 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (31.42/100)
-- **Technical Debt Score**: 68.58
-- **Estimated Remediation Effort**: 186.76h
+- **Overall Grade**: `F` (31.37/100)
+- **Technical Debt Score**: 68.63
+- **Estimated Remediation Effort**: 187.23h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 23.84 | 0.20 | avg_cc=6.54, max_cc=340, duplication=95.59%, dead_code=6 |
+| Code Quality | `F` | 23.56 | 0.20 | avg_cc=6.61, max_cc=340, duplication=95.34%, dead_code=6 |
 | Dependency Health | `C` | 70.71 | 0.15 | dependencies=14, outdated=0, vulnerable=4, has_lockfile=False |
-| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.46, max_cognitive=106, fitness_violations=3, oversized_files=19 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=21, operational_antipatterns=30, parallel_branches=True |
+| Maintainability | `F` | 37.00 | 0.15 | avg_cognitive=2.49, max_cognitive=106, fitness_violations=3, oversized_files=19 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=22, operational_antipatterns=31, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=17, secrets=7, pipeline_security_findings=41 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (95.59) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (95.34) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (106.0) exceeds policy threshold (25.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cyclomatic_complexity (340.0) exceeds policy threshold (20.0).
 
@@ -148,6 +148,7 @@ flowchart LR
         job_build_yml_publish_playstore["build.yml#publish_playstore"]:::atlasJob
         job_cron_stale_issue_cleanup_yml_stale_issue_cleanup["cron-stale-issue-cleanup.yml#stale-issue-cleanup"]:::atlasJob
         job_cron_sync_google_priviledged_browsers_yml_sync_privileged_browsers["cron-sync-google-priviledged-browsers.yml#sync-privileged-browsers"]:::atlasJob
+        job_cron_update_public_suffix_list_yml_update_psl["cron-update-public-suffix-list.yml#update-psl"]:::atlasJob
         job_github_release_yml_create_release["github-release.yml#create-release"]:::atlasJob
         job_release_branch_yml_create_release_branch["release-branch.yml#create-release-branch"]:::atlasJob
         job_sdlc_label_pr_yml_label_pr["sdlc-label-pr.yml#label-pr"]:::atlasJob
@@ -173,13 +174,15 @@ flowchart LR
     mod_authenticator -->|DEPLOYED_BY| job_github_release_yml_create_release
     mod_authenticator -->|DEPLOYED_BY| job_release_branch_yml_create_release_branch
     mod_data -->|BUILT_BY| job_cron_sync_google_priviledged_browsers_yml_sync_privileged_browsers
+    mod_data -->|BUILT_BY| job_cron_update_public_suffix_list_yml_update_psl
     mod_data -->|BUILT_BY| job_sdlc_label_pr_yml_label_pr
     mod_data -->|DEPLOYED_BY| job_github_release_yml_create_release
     mod_testharness -->|BUILT_BY| job_build_testharness_yml_build
+    mod_testharness -->|BUILT_BY| job_test_device_yml_test
     mod_ui -->|BUILT_BY| job_build_testharness_yml_build
     mod_ui -->|BUILT_BY| job_cron_sync_google_priviledged_browsers_yml_sync_privileged_browsers
+    mod_ui -->|BUILT_BY| job_cron_update_public_suffix_list_yml_update_psl
     mod_ui -->|BUILT_BY| job_sdlc_sdk_update_evaluate_yml_evaluate
-    mod_ui -->|BUILT_BY| job_test_device_yml_test
     mod_ui -->|BUILT_BY| job_test_yml_test_sharded
     mod_ui -->|DEPLOYED_BY| job_build_authenticator_yml_publish_playstore
     mod_ui -->|DEPLOYED_BY| job_build_yml_publish_fdroid
@@ -206,13 +209,15 @@ flowchart LR
 - `authenticator` (code_module) --[DEPLOYED_BY]--> `github-release.yml#create-release` (ci_job)
 - `authenticator` (code_module) --[DEPLOYED_BY]--> `release-branch.yml#create-release-branch` (ci_job)
 - `data` (code_module) --[BUILT_BY]--> `cron-sync-google-priviledged-browsers.yml#sync-privileged-browsers` (ci_job)
+- `data` (code_module) --[BUILT_BY]--> `cron-update-public-suffix-list.yml#update-psl` (ci_job)
 - `data` (code_module) --[BUILT_BY]--> `sdlc-label-pr.yml#label-pr` (ci_job)
 - `data` (code_module) --[DEPLOYED_BY]--> `github-release.yml#create-release` (ci_job)
 - `testharness` (code_module) --[BUILT_BY]--> `build-testharness.yml#build` (ci_job)
+- `testharness` (code_module) --[BUILT_BY]--> `test-device.yml#test` (ci_job)
 - `ui` (code_module) --[BUILT_BY]--> `build-testharness.yml#build` (ci_job)
 - `ui` (code_module) --[BUILT_BY]--> `cron-sync-google-priviledged-browsers.yml#sync-privileged-browsers` (ci_job)
+- `ui` (code_module) --[BUILT_BY]--> `cron-update-public-suffix-list.yml#update-psl` (ci_job)
 - `ui` (code_module) --[BUILT_BY]--> `sdlc-sdk-update-evaluate.yml#evaluate` (ci_job)
-- `ui` (code_module) --[BUILT_BY]--> `test-device.yml#test` (ci_job)
 - `ui` (code_module) --[BUILT_BY]--> `test.yml#test-sharded` (ci_job)
 - `ui` (code_module) --[DEPLOYED_BY]--> `build-authenticator.yml#publish_playstore` (ci_job)
 - `ui` (code_module) --[DEPLOYED_BY]--> `build.yml#publish_fdroid` (ci_job)
@@ -233,8 +238,8 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-  pipeline_root(["bitwarden/android (21 workflows)"]):::atlasRoot
-  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (13 workflows · 21 jobs)"]
+  pipeline_root(["bitwarden/android (22 workflows)"]):::atlasRoot
+  subgraph sg_grp_0_Scheduled___Manual["Scheduled & Manual (14 workflows · 22 jobs)"]
     direction TB
     subgraph sg_wf_1_Build_Authenticator["Build Authenticator (2 jobs)"]
       direction TB
@@ -256,65 +261,65 @@ graph TD;
       job_3_version --> job_3_publish_fdroid
     end
     pipeline_root --> wf_3_Build
-    subgraph sg_wf_19_Test["Test (3 jobs)"]
+    subgraph sg_wf_20_Test["Test (3 jobs)"]
       direction TB
-      wf_19_Test(["Trigger: Test"]):::atlasWorkflow
-      job_19_test_sharded["test-sharded"]:::atlasJob
-      job_19_coverage_notify["coverage-notify"]:::atlasJob
-      job_19_test["test"]:::atlasJob
-      wf_19_Test --> job_19_test_sharded
-      job_19_test_sharded --> job_19_coverage_notify
-      job_19_test_sharded --> job_19_test
+      wf_20_Test(["Trigger: Test"]):::atlasWorkflow
+      job_20_test_sharded["test-sharded"]:::atlasJob
+      job_20_coverage_notify["coverage-notify"]:::atlasJob
+      job_20_test["test"]:::atlasJob
+      wf_20_Test --> job_20_test_sharded
+      job_20_test_sharded --> job_20_coverage_notify
+      job_20_test_sharded --> job_20_test
     end
-    pipeline_root --> wf_19_Test
+    pipeline_root --> wf_20_Test
   end
   subgraph sg_grp_1_CI___Verification["CI & Verification (4 workflows · 4 jobs)"]
     direction TB
-    subgraph sg_wf_10_Respond["Respond (1 jobs)"]
+    subgraph sg_wf_11_Respond["Respond (1 jobs)"]
       direction TB
-      wf_10_Respond(["Trigger: Respond"]):::atlasWorkflow
-      job_10_respond["respond"]:::atlasJob
-      wf_10_Respond --> job_10_respond
+      wf_11_Respond(["Trigger: Respond"]):::atlasWorkflow
+      job_11_respond["respond"]:::atlasJob
+      wf_11_Respond --> job_11_respond
     end
-    pipeline_root --> wf_10_Respond
-    subgraph sg_wf_11_Code_Review["Code Review (1 jobs)"]
+    pipeline_root --> wf_11_Respond
+    subgraph sg_wf_12_Code_Review["Code Review (1 jobs)"]
       direction TB
-      wf_11_Code_Review(["Trigger: Code Review"]):::atlasWorkflow
-      job_11_review["review"]:::atlasJob
-      wf_11_Code_Review --> job_11_review
+      wf_12_Code_Review(["Trigger: Code Review"]):::atlasWorkflow
+      job_12_review["review"]:::atlasJob
+      wf_12_Code_Review --> job_12_review
     end
-    pipeline_root --> wf_11_Code_Review
-    subgraph sg_wf_12_SDLC___Enforce_PR_labels["SDLC / Enforce PR labels (1 jobs)"]
+    pipeline_root --> wf_12_Code_Review
+    subgraph sg_wf_13_SDLC___Enforce_PR_labels["SDLC / Enforce PR labels (1 jobs)"]
       direction TB
-      wf_12_SDLC___Enforce_PR_labels(["Trigger: SDLC / Enforce PR labels"]):::atlasWorkflow
-      job_12_enforce_label["enforce-label"]:::atlasJob
-      wf_12_SDLC___Enforce_PR_labels --> job_12_enforce_label
+      wf_13_SDLC___Enforce_PR_labels(["Trigger: SDLC / Enforce PR labels"]):::atlasWorkflow
+      job_13_enforce_label["enforce-label"]:::atlasJob
+      wf_13_SDLC___Enforce_PR_labels --> job_13_enforce_label
     end
-    pipeline_root --> wf_12_SDLC___Enforce_PR_labels
+    pipeline_root --> wf_13_SDLC___Enforce_PR_labels
   end
   subgraph sg_grp_2_Release___Deploy["Release & Deploy (3 workflows · 3 jobs)"]
     direction TB
-    subgraph sg_wf_8_Create_GitHub_Release["Create GitHub Release (1 jobs)"]
+    subgraph sg_wf_9_Create_GitHub_Release["Create GitHub Release (1 jobs)"]
       direction TB
-      wf_8_Create_GitHub_Release(["Trigger: Create GitHub Release"]):::atlasWorkflow
-      job_8_create_release["create-release"]:::atlasJob
-      wf_8_Create_GitHub_Release --> job_8_create_release
+      wf_9_Create_GitHub_Release(["Trigger: Create GitHub Release"]):::atlasWorkflow
+      job_9_create_release["create-release"]:::atlasJob
+      wf_9_Create_GitHub_Release --> job_9_create_release
     end
-    pipeline_root --> wf_8_Create_GitHub_Release
-    subgraph sg_wf_9_Cut_Release_Branch["Cut Release Branch (1 jobs)"]
+    pipeline_root --> wf_9_Create_GitHub_Release
+    subgraph sg_wf_10_Cut_Release_Branch["Cut Release Branch (1 jobs)"]
       direction TB
-      wf_9_Cut_Release_Branch(["Trigger: Cut Release Branch"]):::atlasWorkflow
-      job_9_create_release_branch["create-release-branch"]:::atlasJob
-      wf_9_Cut_Release_Branch --> job_9_create_release_branch
+      wf_10_Cut_Release_Branch(["Trigger: Cut Release Branch"]):::atlasWorkflow
+      job_10_create_release_branch["create-release-branch"]:::atlasJob
+      wf_10_Cut_Release_Branch --> job_10_create_release_branch
     end
-    pipeline_root --> wf_9_Cut_Release_Branch
-    subgraph sg_wf_13_SDLC___Update_Linked_Issues_on_Release["SDLC / Update Linked Issues on Release (1 jobs)"]
+    pipeline_root --> wf_10_Cut_Release_Branch
+    subgraph sg_wf_14_SDLC___Update_Linked_Issues_on_Release["SDLC / Update Linked Issues on Release (1 jobs)"]
       direction TB
-      wf_13_SDLC___Update_Linked_Issues_on_Release(["Trigger: SDLC / Update Linked Issues on Release"]):::atlasWorkflow
-      job_13_update_linked_issues["update-linked-issues"]:::atlasJob
-      wf_13_SDLC___Update_Linked_Issues_on_Release --> job_13_update_linked_issues
+      wf_14_SDLC___Update_Linked_Issues_on_Release(["Trigger: SDLC / Update Linked Issues on Release"]):::atlasWorkflow
+      job_14_update_linked_issues["update-linked-issues"]:::atlasJob
+      wf_14_SDLC___Update_Linked_Issues_on_Release --> job_14_update_linked_issues
     end
-    pipeline_root --> wf_13_SDLC___Update_Linked_Issues_on_Release
+    pipeline_root --> wf_14_SDLC___Update_Linked_Issues_on_Release
   end
   subgraph sg_grp_3_Security___Governance["Security & Governance (1 workflows · 1 jobs)"]
     direction TB
@@ -326,6 +331,6 @@ graph TD;
     end
     pipeline_root --> wf_4_Cron___Stale_Issue_Cleanup
   end
-  wf_more["+11 more workflows"]:::atlasMore
+  wf_more["+12 more workflows"]:::atlasMore
   pipeline_root --> wf_more
 ```

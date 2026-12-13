@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:e98464e4-cb91-4de3-9ca0-fa6c536c5fab",
+  "serialNumber": "urn:uuid:db848aaa-f7c6-4a57-9316-5cb50dfc6d27",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/supabase/supavisor@cfda85426408f8e4ce99fcd60fb9a3aa3d51e658",
+      "bom-ref": "pkg:github/supabase/supavisor@edeeeab43b658b120e37619ca30874c792513bf1",
       "name": "supabase/supavisor",
-      "version": "cfda85426408f8e4ce99fcd60fb9a3aa3d51e658"
+      "version": "edeeeab43b658b120e37619ca30874c792513bf1"
     }
   },
   "components": [
@@ -1960,6 +1960,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:hex/logger_backends@1.0",
+      "name": "logger_backends",
+      "version": "1.0",
+      "purl": "pkg:hex/logger_backends@1.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "hex"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:hex/meck@1.0",
       "name": "meck",
       "version": "1.0",
@@ -2114,10 +2136,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/phoenix@1.7.2",
+      "bom-ref": "pkg:hex/phoenix@1.7.25",
       "name": "phoenix",
-      "version": "1.7.2",
-      "purl": "pkg:hex/phoenix@1.7.2",
+      "version": "1.7.25",
+      "purl": "pkg:hex/phoenix@1.7.25",
       "scope": "required",
       "properties": [
         {
@@ -2224,10 +2246,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/plug_cowboy@2.5",
+      "bom-ref": "pkg:hex/plug_cowboy@2.9",
       "name": "plug_cowboy",
-      "version": "2.5",
-      "purl": "pkg:hex/plug_cowboy@2.5",
+      "version": "2.9",
+      "purl": "pkg:hex/plug_cowboy@2.9",
       "scope": "required",
       "properties": [
         {
@@ -2250,6 +2272,28 @@
       "name": "poolboy",
       "version": "1.5.2",
       "purl": "pkg:hex/poolboy@1.5.2",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "hex"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:hex/postgrex@0.22.1",
+      "name": "postgrex",
+      "version": "0.22.1",
+      "purl": "pkg:hex/postgrex@0.22.1",
       "scope": "required",
       "properties": [
         {
@@ -2488,10 +2532,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:hex/tidewave@0.9.1",
+      "bom-ref": "pkg:hex/tidewave@0.9.2",
       "name": "tidewave",
-      "version": "0.9.1",
-      "purl": "pkg:hex/tidewave@0.9.1",
+      "version": "0.9.2",
+      "purl": "pkg:hex/tidewave@0.9.2",
       "scope": "required",
       "properties": [
         {
@@ -3039,7 +3083,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/supabase/supavisor@cfda85426408f8e4ce99fcd60fb9a3aa3d51e658",
+      "ref": "pkg:github/supabase/supavisor@edeeeab43b658b120e37619ca30874c792513bf1",
       "dependsOn": [
         "pkg:cargo/pg_query@6.2",
         "pkg:cargo/rustler@0.36.1",
@@ -3056,6 +3100,7 @@
         "pkg:hex/joken@2.7.0",
         "pkg:hex/joken_jwks@1.8",
         "pkg:hex/libcluster@3.5",
+        "pkg:hex/logger_backends@1.0",
         "pkg:hex/meck@1.0",
         "pkg:hex/mint@1.9.3",
         "pkg:hex/mix_audit@2.1",
@@ -3063,13 +3108,14 @@
         "pkg:hex/open_api_spex@3.16",
         "pkg:hex/peep@4.4.0",
         "pkg:hex/pgo@0.13",
-        "pkg:hex/phoenix@1.7.2",
+        "pkg:hex/phoenix@1.7.25",
         "pkg:hex/phoenix_ecto@4.4",
         "pkg:hex/phoenix_live_dashboard@0.7",
         "pkg:hex/phoenix_live_view@1.0",
         "pkg:hex/phoenix_view@2.0.2",
-        "pkg:hex/plug_cowboy@2.5",
+        "pkg:hex/plug_cowboy@2.9",
         "pkg:hex/poolboy@1.5.2",
+        "pkg:hex/postgrex@0.22.1",
         "pkg:hex/prom_ex@1.10",
         "pkg:hex/ranch@2.0",
         "pkg:hex/recon@2.5",
@@ -3080,7 +3126,7 @@
         "pkg:hex/syn@3.3",
         "pkg:hex/telemetry_poller@1.0",
         "pkg:hex/tesla@1.21",
-        "pkg:hex/tidewave@0.9.1",
+        "pkg:hex/tidewave@0.9.2",
         "pkg:npm/%40neondatabase/serverless@1.0.1",
         "pkg:npm/%40prisma/client@5.22.0",
         "pkg:npm/%40prisma/client@5.7.0",
@@ -3443,6 +3489,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:hex/logger_backends@1.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:hex/meck@1.0",
       "dependsOn": []
     },
@@ -3471,7 +3521,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:hex/phoenix@1.7.2",
+      "ref": "pkg:hex/phoenix@1.7.25",
       "dependsOn": []
     },
     {
@@ -3491,11 +3541,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:hex/plug_cowboy@2.5",
+      "ref": "pkg:hex/plug_cowboy@2.9",
       "dependsOn": []
     },
     {
       "ref": "pkg:hex/poolboy@1.5.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:hex/postgrex@0.22.1",
       "dependsOn": []
     },
     {
@@ -3539,7 +3593,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:hex/tidewave@0.9.1",
+      "ref": "pkg:hex/tidewave@0.9.2",
       "dependsOn": []
     },
     {
@@ -3641,10 +3695,10 @@
   ],
   "vulnerabilities": [
     {
-      "id": "EEF-CVE-2026-109823",
+      "id": "EEF-CVE-2026-121807",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-109823"
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-121807"
       },
       "ratings": [
         {
@@ -3653,10 +3707,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:hex/tidewave@0.9.1",
+          "ref": "pkg:hex/phoenix@1.7.25",
           "versions": [
             {
-              "version": "0.9.1",
+              "version": "1.7.25",
               "status": "affected"
             }
           ]
@@ -3707,10 +3761,10 @@
       ]
     },
     {
-      "id": "EEF-CVE-2026-128361",
+      "id": "EEF-CVE-2026-134902",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-128361"
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-134902"
       },
       "ratings": [
         {
@@ -3719,10 +3773,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:hex/phoenix@1.7.2",
+          "ref": "pkg:hex/mint@1.9.3",
           "versions": [
             {
-              "version": "1.7.2",
+              "version": "1.9.3",
               "status": "affected"
             }
           ]
@@ -3740,10 +3794,10 @@
       ]
     },
     {
-      "id": "EEF-CVE-2026-129344",
+      "id": "EEF-CVE-2026-140329",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-129344"
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-140329"
       },
       "ratings": [
         {
@@ -3752,10 +3806,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:hex/phoenix@1.7.2",
+          "ref": "pkg:hex/mint@1.9.3",
           "versions": [
             {
-              "version": "1.7.2",
+              "version": "1.9.3",
               "status": "affected"
             }
           ]
@@ -3773,10 +3827,10 @@
       ]
     },
     {
-      "id": "EEF-CVE-2026-32688",
+      "id": "EEF-CVE-2026-143856",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-32688"
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-143856"
       },
       "ratings": [
         {
@@ -3785,10 +3839,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:hex/plug_cowboy@2.5",
+          "ref": "pkg:hex/mint@1.9.3",
           "versions": [
             {
-              "version": "2.5",
+              "version": "1.9.3",
               "status": "affected"
             }
           ]
@@ -3806,10 +3860,10 @@
       ]
     },
     {
-      "id": "EEF-CVE-2026-32689",
+      "id": "EEF-CVE-2026-144442",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-32689"
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-144442"
       },
       "ratings": [
         {
@@ -3818,10 +3872,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:hex/phoenix@1.7.2",
+          "ref": "pkg:hex/phoenix_live_view@1.0",
           "versions": [
             {
-              "version": "1.7.2",
+              "version": "1.0",
               "status": "affected"
             }
           ]
@@ -3839,10 +3893,10 @@
       ]
     },
     {
-      "id": "EEF-CVE-2026-56811",
+      "id": "EEF-CVE-2026-144881",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-56811"
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-144881"
       },
       "ratings": [
         {
@@ -3851,10 +3905,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:hex/phoenix@1.7.2",
+          "ref": "pkg:hex/mint@1.9.3",
           "versions": [
             {
-              "version": "1.7.2",
+              "version": "1.9.3",
               "status": "affected"
             }
           ]
@@ -3872,10 +3926,10 @@
       ]
     },
     {
-      "id": "EEF-CVE-2026-56812",
+      "id": "EEF-CVE-2026-144982",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-56812"
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-144982"
       },
       "ratings": [
         {
@@ -3884,10 +3938,76 @@
       ],
       "affects": [
         {
-          "ref": "pkg:hex/phoenix@1.7.2",
+          "ref": "pkg:hex/mint@1.9.3",
           "versions": [
             {
-              "version": "1.7.2",
+              "version": "1.9.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-32687",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-32687"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/postgrex@0.22.1",
+          "versions": [
+            {
+              "version": "0.22.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-58225",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-58225"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/postgrex@0.22.1",
+          "versions": [
+            {
+              "version": "0.22.1",
               "status": "affected"
             }
           ]
@@ -3921,6 +4041,39 @@
           "versions": [
             {
               "version": "1.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "mix.exs"
+        }
+      ]
+    },
+    {
+      "id": "EEF-CVE-2026-66838",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/EEF-CVE-2026-66838"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:hex/postgrex@0.22.1",
+          "versions": [
+            {
+              "version": "0.22.1",
               "status": "affected"
             }
           ]
@@ -4268,105 +4421,6 @@
       ]
     },
     {
-      "id": "GHSA-628h-q48j-jr6q",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-628h-q48j-jr6q"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:hex/phoenix@1.7.2",
-          "versions": [
-            {
-              "version": "1.7.2",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "mix.exs"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-63mc-hw7g-86rr",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-63mc-hw7g-86rr"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:hex/phoenix@1.7.2",
-          "versions": [
-            {
-              "version": "1.7.2",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "mix.exs"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-6983-jfq8-485w",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-6983-jfq8-485w"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:hex/phoenix@1.7.2",
-          "versions": [
-            {
-              "version": "1.7.2",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "mix.exs"
-        }
-      ]
-    },
-    {
       "id": "GHSA-96hv-2xvq-fx4p",
       "source": {
         "name": "OSV",
@@ -4400,10 +4454,10 @@
       ]
     },
     {
-      "id": "GHSA-q8x4-x7mp-5vg2",
+      "id": "GHSA-r73h-97w8-m54h",
       "source": {
         "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-q8x4-x7mp-5vg2"
+        "url": "https://osv.dev/vulnerability/GHSA-r73h-97w8-m54h"
       },
       "ratings": [
         {
@@ -4412,10 +4466,10 @@
       ],
       "affects": [
         {
-          "ref": "pkg:hex/plug_cowboy@2.5",
+          "ref": "pkg:hex/postgrex@0.22.1",
           "versions": [
             {
-              "version": "2.5",
+              "version": "0.22.1",
               "status": "affected"
             }
           ]
@@ -4482,6 +4536,72 @@
           "versions": [
             {
               "version": "1.0.86",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0650"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.122",
+          "versions": [
+            {
+              "version": "1.0.122",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "atruss:reachability",
+          "value": "UNREACHABLE_DORMANT"
+        },
+        {
+          "name": "atruss:manifest_file",
+          "value": "native/Cargo.lock"
+        }
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "source": {
+        "name": "OSV",
+        "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0659"
+      },
+      "ratings": [
+        {
+          "severity": "medium"
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:cargo/serde_json@1.0.122",
+          "versions": [
+            {
+              "version": "1.0.122",
               "status": "affected"
             }
           ]

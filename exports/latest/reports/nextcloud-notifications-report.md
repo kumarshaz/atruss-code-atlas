@@ -6,34 +6,34 @@ description: Arc42 and Pipeline report for nextcloud/notifications
 # Repository Architecture Analysis: nextcloud/notifications
 
 ## Metadata
-- **SHA**: `b4fb73262b5e8ded6728bf2888bce55ccd85c14d`
+- **SHA**: `a108a2f5f66afb943e4324df1b637e27d188d245`
 - **Primary Ecosystem**: PHP
 
 ## Quality Metrics
 - **ast_engine**: fallback
 - **avg_cognitive_complexity**: 0.0
 - **avg_cyclomatic_complexity**: 0.0
-- **component_count**: 84
+- **component_count**: 87
 - **dead_code_count**: 0
 - **dead_code_symbols**: 0 entry(ies)
 - **duplication_pct**: 0.0
 - **file_complexities**: 0 entry(ies)
-- **files_analyzed**: 84
+- **files_analyzed**: 87
 - **fitness_passed**: True
 - **fitness_violation_count**: 0
 - **framework**: Symfony
 - **import_edges**: 0 entry(ies)
-- **loc**: 12878
+- **loc**: 13039
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 9476
-- **test_file_count**: 48
+- **sloc**: 9594
+- **test_file_count**: 50
 
 # Architecture: nextcloud/notifications
 
 ## Context
 - **Repository**: `nextcloud/notifications`
-- **SHA**: `b4fb73262b5e8ded6728bf2888bce55ccd85c14d`
+- **SHA**: `a108a2f5f66afb943e4324df1b637e27d188d245`
 - **Ecosystem**: PHP
 - **Framework**: Symfony
 
@@ -49,24 +49,24 @@ graph TD;
   classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
   classDef atlasAlert fill:#93000a,stroke:#ffb4ab,stroke-width:1.5px,color:#ffdad6
   classDef atlasMore fill:#252a31,stroke:#8d9199,stroke-dasharray:4 4,color:#c3c6cf
-    repo_root(["nextcloud/notifications (84 components)"]):::atlasRoot
-    subgraph sg_dir_0_lib["lib (51)"]
+    repo_root(["nextcloud/notifications (87 components)"]):::atlasRoot
+    subgraph sg_dir_0_lib["lib (52)"]
       direction TB
-      dir_0_lib["lib (51)"]:::atlasCategory
+      dir_0_lib["lib (52)"]:::atlasCategory
       sub_0_0__module_root_["(module root) (8)"]:::atlasWorkflow
       dir_0_lib --> sub_0_0__module_root_
       sub_0_1_Migration["Migration (7)"]:::atlasWorkflow
       dir_0_lib --> sub_0_1_Migration
       sub_0_2_Controller["Controller (6)"]:::atlasWorkflow
       dir_0_lib --> sub_0_2_Controller
-      sub_0_more["+10 more submodules (30)"]:::atlasMore
+      sub_0_more["+11 more submodules (31)"]:::atlasMore
       dir_0_lib --> sub_0_more
     end
     repo_root --> dir_0_lib
-    subgraph sg_dir_1_tests["tests (28)"]
+    subgraph sg_dir_1_tests["tests (30)"]
       direction TB
-      dir_1_tests["tests (28)"]:::atlasCategory
-      sub_1_0_Unit["Unit (20)"]:::atlasWorkflow
+      dir_1_tests["tests (30)"]:::atlasCategory
+      sub_1_0_Unit["Unit (22)"]:::atlasWorkflow
       dir_1_tests --> sub_1_0_Unit
       sub_1_1_Integration["Integration (6)"]:::atlasWorkflow
       dir_1_tests --> sub_1_1_Integration
@@ -84,10 +84,10 @@ graph TD;
 
 ## Component Details
 
-Showing top 60 representative components out of 84 across 5 module group(s):
+Showing top 60 representative components out of 87 across 5 module group(s):
 
-- **Module `lib`** (51 components — module: 51)
-- **Module `tests`** (28 components — module: 28)
+- **Module `lib`** (52 components — module: 52)
+- **Module `tests`** (30 components — module: 30)
 - **Module `(root)`** (2 components — module: 2)
 - **Module `templates`** (2 components — module: 2)
 - **Module `composer`** (1 components — module: 1)
@@ -135,6 +135,8 @@ Showing top 60 representative components out of 84 across 5 module group(s):
 - **NotificationNotFoundException** (`lib/Exceptions/NotificationNotFoundException.php`): module
 - **Notifier** (`tests/Integration/app/lib/Notifier.php`): module
 - **NotifierTest** (`tests/Unit/Notifier/NotifierTest.php`): module
+- **Operation** (`lib/AuditLog/Operation.php`): module
+- **OperationTest** (`tests/Unit/AuditLog/OperationTest.php`): module
 - **Personal** (`lib/Settings/Personal.php`): module
 - **PersonalSection** (`lib/Settings/PersonalSection.php`): module
 - **PromiseAdapter** (`lib/WebPush/PromiseAdapter.php`): module
@@ -147,41 +149,34 @@ Showing top 60 representative components out of 84 across 5 module group(s):
 - **SendNotificationMails** (`lib/BackgroundJob/SendNotificationMails.php`): module
 - **Settings** (`lib/Model/Settings.php`): module
 - **SettingsController** (`lib/Controller/SettingsController.php`): module
+- **SettingsControllerTest** (`tests/Unit/Controller/SettingsControllerTest.php`): module
 - **SettingsMapper** (`lib/Model/SettingsMapper.php`): module
 - **SetupWarningOnRateLimitReached** (`lib/Settings/SetupWarningOnRateLimitReached.php`): module
-- **TestPush** (`lib/Command/TestPush.php`): module
-- **TokenScopeTest** (`tests/Unit/Controller/TokenScopeTest.php`): module
-- **TokenScopes** (`lib/TokenScopes.php`): module
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `D` (60.43/100)
-- **Technical Debt Score**: 39.57
-- **Estimated Remediation Effort**: 66.39h
+- **Overall Grade**: `D` (60.44/100)
+- **Technical Debt Score**: 39.56
+- **Estimated Remediation Effort**: 63.39h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
 | Code Quality | `A` | 100.00 | 0.20 | avg_cc=0.00, max_cc=0, duplication=0.00%, dead_code=0 |
-| Dependency Health | `A` | 99.52 | 0.15 | dependencies=929, outdated=0, vulnerable=9, has_lockfile=True |
+| Dependency Health | `A` | 99.57 | 0.15 | dependencies=927, outdated=0, vulnerable=8, has_lockfile=True |
 | Maintainability | `A` | 100.00 | 0.15 | avg_cognitive=0.00, max_cognitive=0, fitness_violations=0, oversized_files=0 |
-| Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=50, parallel_branches=True |
-| Security | `F` | 0.00 | 0.20 | vulnerabilities=9, secrets=4, pipeline_security_findings=6 |
+| Pipeline Health | `F` | 0.00 | 0.15 | workflows=26, operational_antipatterns=53, parallel_branches=True |
+| Security | `F` | 0.00 | 0.20 | vulnerabilities=4, secrets=4, pipeline_security_findings=6 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 929 | **Vulnerabilities**: 9 | **Secrets**: 4
+- **Dependencies Parsed**: 927 | **Vulnerabilities**: 4 | **Secrets**: 4
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-848j-6mx2-7j84`** `elliptic` `6.6.1` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c6wh-w8c3-cv3g`** `glob` `7.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-c859-jr93-m5j4`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-cf2h-pxjq-68xw`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `10.2.3` (fixed: `none`, UNREACHABLE_DORMANT)
 - **[MEDIUM] `GHSA-g3hv-75wg-m249`** `minimatch` `9.0.9` (fixed: `none`, UNREACHABLE_DORMANT)
-- **[MEDIUM] `GHSA-hqmv-qgp3-jx75`** `minimatch` `11.0.3` (fixed: `none`, UNREACHABLE_DORMANT)
 
 ### Secret Findings (Redacted)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `tests/Unit/Controller/PushControllerTest.php:51` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
@@ -220,7 +215,7 @@ Showing top 60 representative components out of 84 across 5 module group(s):
 - `@nextcloud/router` `3.2.0` (npm, `package-lock.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package-lock.json`)
 - `@nextcloud/stylelint-config` `3.2.2` (npm, `package.json`)
-- ... (+899 more dependencies)
+- ... (+897 more dependencies)
 
 
 ## CI/CD Pipeline Topology
@@ -315,15 +310,15 @@ graph TD;
     end
     pipeline_root --> wf_24_Update_nextcloud_ocp
   end
-  subgraph sg_grp_3_Automation___Other["Automation & Other (2 workflows · 4 jobs)"]
+  subgraph sg_grp_3_Automation___Other["Automation & Other (2 workflows · 6 jobs)"]
     direction TB
-    subgraph sg_wf_3_Compile_Command["Compile Command (2 jobs)"]
+    subgraph sg_wf_3_Compile_Command["Compile Command (4 jobs)"]
       direction TB
       wf_3_Compile_Command(["Trigger: Compile Command"]):::atlasWorkflow
       job_3_init["init"]:::atlasJob
-      job_3_process["process"]:::atlasJob
+      job_3_build["build"]:::atlasJob
       wf_3_Compile_Command --> job_3_init
-      job_3_init --> job_3_process
+      job_3_init --> job_3_build
     end
     pipeline_root --> wf_3_Compile_Command
     wf_4_OpenAPI_Command["OpenAPI Command (2 jobs)"]:::atlasWorkflow

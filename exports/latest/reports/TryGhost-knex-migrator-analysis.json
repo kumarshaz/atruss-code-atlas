@@ -1,18 +1,18 @@
 {
   "repository": "TryGhost/knex-migrator",
-  "sha": "e498bef12378fbcda178529203c9b856bbac9322",
+  "sha": "f26ef03532d5c3f89bfb2977b0561e49168b74b0",
   "ecosystem": "JavaScript/TypeScript",
   "metrics": {
-    "files_analyzed": 80,
-    "loc": 8107,
-    "sloc": 6376,
+    "files_analyzed": 84,
+    "loc": 9097,
+    "sloc": 7143,
     "component_count": 1,
-    "avg_cyclomatic_complexity": 2.41,
+    "avg_cyclomatic_complexity": 2.3,
     "max_cyclomatic_complexity": 33,
     "ast_engine": "tree-sitter",
-    "avg_cognitive_complexity": 1.75,
+    "avg_cognitive_complexity": 1.6,
     "max_cognitive_complexity": 39,
-    "duplication_pct": 85.03,
+    "duplication_pct": 85.54,
     "dead_code_count": 11,
     "dead_code_symbols": [
       {
@@ -63,12 +63,12 @@
       {
         "name": "Migration",
         "file": "lib/index.d.ts",
-        "line": 109
+        "line": 114
       },
       {
         "name": "Hooks",
         "file": "lib/index.d.ts",
-        "line": 124
+        "line": 129
       }
     ],
     "file_complexities": [
@@ -85,16 +85,16 @@
         "cognitive": 23
       },
       {
-        "file": "scripts/ghost-consumer-smoke.js",
-        "loc": 231,
-        "cyclomatic": 21,
-        "cognitive": 17
+        "file": "lib/index.js",
+        "loc": 1337,
+        "cyclomatic": 166,
+        "cognitive": 19
       },
       {
-        "file": "lib/index.js",
-        "loc": 1220,
-        "cyclomatic": 146,
-        "cognitive": 14
+        "file": "scripts/ghost-consumer-smoke.js",
+        "loc": 226,
+        "cyclomatic": 21,
+        "cognitive": 16
       },
       {
         "file": "lib/utils.js",
@@ -151,14 +151,14 @@
         "cognitive": 7
       },
       {
-        "file": "test/unit/utils_spec.js",
-        "loc": 451,
-        "cyclomatic": 5,
-        "cognitive": 4
+        "file": "test/utils.js",
+        "loc": 64,
+        "cyclomatic": 7,
+        "cognitive": 6
       },
       {
-        "file": "test/utils.js",
-        "loc": 54,
+        "file": "test/unit/utils_spec.js",
+        "loc": 451,
         "cyclomatic": 5,
         "cognitive": 4
       },
@@ -328,6 +328,11 @@
         "source_file": "lib/index.js",
         "target_symbol": "errors",
         "confidence": 1.0
+      },
+      {
+        "source_file": "lib/index.js",
+        "target_symbol": "fs",
+        "confidence": 0.5
       },
       {
         "source_file": "lib/index.js",
@@ -718,14 +723,9 @@
         "source_file": "test/assets/migrations_5/init/1-create-tables.js",
         "target_symbol": "up",
         "confidence": 0.8
-      },
-      {
-        "source_file": "test/assets/migrations_5/init/2-seed.js",
-        "target_symbol": "up",
-        "confidence": 0.8
       }
     ],
-    "test_file_count": 81,
+    "test_file_count": 85,
     "framework": "TypeScript",
     "fitness_passed": false,
     "fitness_violation_count": 3
@@ -1231,14 +1231,14 @@
     "overall_score": 60.25,
     "overall_grade": "D",
     "technical_debt_score": 39.75,
-    "remediation_hours": 47.19,
+    "remediation_hours": 47.3,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
         "score": 30.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "avg_cc=2.41, max_cc=33, duplication=85.03%, dead_code=11"
+        "details": "avg_cc=2.30, max_cc=33, duplication=85.54%, dead_code=11"
       },
       "security": {
         "name": "Security",
@@ -1252,7 +1252,7 @@
         "score": 42.0,
         "grade": "F",
         "weight": 0.15,
-        "details": "avg_cognitive=1.75, max_cognitive=39, fitness_violations=3, oversized_files=3"
+        "details": "avg_cognitive=1.60, max_cognitive=39, fitness_violations=3, oversized_files=3"
       },
       "test_coverage": {
         "name": "Test Coverage",
@@ -1306,9 +1306,9 @@
     },
     {
       "name": "@tryghost/logging",
-      "version": "6.1.0",
+      "version": "6.2.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/logging@6.1.0",
+      "purl": "pkg:npm/%40tryghost/logging@6.2.0",
       "manifest_file": "package.json",
       "line": 59,
       "is_direct": true,
@@ -1345,9 +1345,9 @@
     },
     {
       "name": "mysql2",
-      "version": "3.26.1",
+      "version": "3.26.5",
       "ecosystem": "npm",
-      "purl": "pkg:npm/mysql2@3.26.1",
+      "purl": "pkg:npm/mysql2@3.26.5",
       "manifest_file": "package.json",
       "line": 62,
       "is_direct": true,
@@ -1371,9 +1371,9 @@
     },
     {
       "name": "@tryghost/pro-ship",
-      "version": "2.0.4",
+      "version": "2.0.5",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40tryghost/pro-ship@2.0.4",
+      "purl": "pkg:npm/%40tryghost/pro-ship@2.0.5",
       "manifest_file": "package.json",
       "line": 75,
       "is_direct": true,
@@ -1384,9 +1384,9 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.11",
+      "version": "26.6.12",
       "ecosystem": "npm",
-      "purl": "pkg:npm/%40types/node@26.6.11",
+      "purl": "pkg:npm/%40types/node@26.6.12",
       "manifest_file": "package.json",
       "line": 76,
       "is_direct": true,
@@ -1449,9 +1449,9 @@
     },
     {
       "name": "oxfmt",
-      "version": "0.81.0",
+      "version": "0.82.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxfmt@0.81.0",
+      "purl": "pkg:npm/oxfmt@0.82.0",
       "manifest_file": "package.json",
       "line": 81,
       "is_direct": true,
@@ -1462,9 +1462,9 @@
     },
     {
       "name": "oxlint",
-      "version": "1.96.0",
+      "version": "1.97.0",
       "ecosystem": "npm",
-      "purl": "pkg:npm/oxlint@1.96.0",
+      "purl": "pkg:npm/oxlint@1.97.0",
       "manifest_file": "package.json",
       "line": 82,
       "is_direct": true,
@@ -1533,7 +1533,7 @@
       "rule_id": "ATRUSS-ARCH-005",
       "type": "COMPLEXITY_THRESHOLD",
       "severity": "MEDIUM",
-      "message": "Repository duplication_pct (85.03) exceeds policy threshold (15.0).",
+      "message": "Repository duplication_pct (85.54) exceeds policy threshold (15.0).",
       "source_component": "test/functional/functional_spec.js",
       "target_component": "duplication_pct",
       "source_layer": "REPOSITORY",
