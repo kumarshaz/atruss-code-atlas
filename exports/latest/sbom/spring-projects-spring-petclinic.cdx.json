@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:7512099f-0295-4c25-b66f-0b68250749c4",
+  "serialNumber": "urn:uuid:3c781048-cb73-44b6-b109-b5332529ea84",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/spring-projects/spring-petclinic@1a87d2987d2cb7bd4247859db286b068cad1c40c",
+      "bom-ref": "pkg:github/spring-projects/spring-petclinic@3be767b4d6ebde5e331302c546d31a3e6884737c",
       "name": "spring-projects/spring-petclinic",
-      "version": "1a87d2987d2cb7bd4247859db286b068cad1c40c"
+      "version": "3be767b4d6ebde5e331302c546d31a3e6884737c"
     }
   },
   "components": [
@@ -90,27 +90,6 @@
       "bom-ref": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api",
       "name": "jakarta.xml.bind:jakarta.xml.bind-api",
       "purl": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "Maven"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "build.gradle,pom.xml"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:maven/javax.cache/cache-api",
-      "name": "javax.cache:cache-api",
-      "purl": "pkg:maven/javax.cache/cache-api",
       "scope": "required",
       "properties": [
         {
@@ -531,13 +510,12 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/spring-projects/spring-petclinic@1a87d2987d2cb7bd4247859db286b068cad1c40c",
+      "ref": "pkg:github/spring-projects/spring-petclinic@3be767b4d6ebde5e331302c546d31a3e6884737c",
       "dependsOn": [
         "pkg:maven/com.github.ben-manes.caffeine/caffeine",
         "pkg:maven/com.h2database/h2",
         "pkg:maven/com.mysql/mysql-connector-j",
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api",
-        "pkg:maven/javax.cache/cache-api",
         "pkg:maven/org.postgresql/postgresql",
         "pkg:maven/org.springframework.boot/spring-boot-devtools",
         "pkg:maven/org.springframework.boot/spring-boot-docker-compose",
@@ -573,10 +551,6 @@
     },
     {
       "ref": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:maven/javax.cache/cache-api",
       "dependsOn": []
     },
     {

@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for spring-projects/spring-petclinic
 # Repository Architecture Analysis: spring-projects/spring-petclinic
 
 ## Metadata
-- **SHA**: `1a87d2987d2cb7bd4247859db286b068cad1c40c`
+- **SHA**: `3be767b4d6ebde5e331302c546d31a3e6884737c`
 - **Primary Ecosystem**: Java
 
 ## Quality Metrics
@@ -16,24 +16,24 @@ description: Arc42 and Pipeline report for spring-projects/spring-petclinic
 - **component_count**: 17
 - **dead_code_count**: 8
 - **dead_code_symbols**: 8 entry(ies)
-- **duplication_pct**: 78.98
+- **duplication_pct**: 79.21
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 50
 - **fitness_passed**: False
 - **fitness_violation_count**: 2
 - **framework**: Spring Boot
 - **import_edges**: 100 entry(ies)
-- **loc**: 4323
+- **loc**: 4324
 - **max_cognitive_complexity**: 17
 - **max_cyclomatic_complexity**: 14
-- **sloc**: 2561
+- **sloc**: 2568
 - **test_file_count**: 21
 
 # Architecture: spring-projects/spring-petclinic
 
 ## Context
 - **Repository**: `spring-projects/spring-petclinic`
-- **SHA**: `1a87d2987d2cb7bd4247859db286b068cad1c40c`
+- **SHA**: `3be767b4d6ebde5e331302c546d31a3e6884737c`
 - **Ecosystem**: Java
 - **Framework**: Spring Boot
 
@@ -111,14 +111,14 @@ graph TD;
 
 ## 6-Dimension Repository Scorecard
 
-- **Overall Grade**: `F` (56.43/100)
-- **Technical Debt Score**: 43.57
-- **Estimated Remediation Effort**: 80.69h
+- **Overall Grade**: `F` (56.35/100)
+- **Technical Debt Score**: 43.65
+- **Estimated Remediation Effort**: 80.75h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 59.00 | 0.20 | avg_cc=1.49, max_cc=14, duplication=78.98%, dead_code=8 |
-| Dependency Health | `C` | 74.53 | 0.15 | dependencies=43, outdated=0, vulnerable=9, has_lockfile=False |
+| Code Quality | `F` | 59.00 | 0.20 | avg_cc=1.49, max_cc=14, duplication=79.21%, dead_code=8 |
+| Dependency Health | `C` | 74.02 | 0.15 | dependencies=41, outdated=0, vulnerable=9, has_lockfile=False |
 | Maintainability | `B` | 82.00 | 0.15 | avg_cognitive=0.63, max_cognitive=17, fitness_violations=2, oversized_files=0 |
 | Pipeline Health | `C` | 71.00 | 0.15 | workflows=3, operational_antipatterns=4, parallel_branches=False |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=37, secrets=0, pipeline_security_findings=5 |
@@ -127,11 +127,11 @@ graph TD;
 ## Architecture Fitness & Workspace Boundaries
 
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (Specialty -> Vet -> Specialty)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (78.98) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (79.21) exceeds policy threshold (15.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
-- **Dependencies Parsed**: 43 | **Vulnerabilities**: 37 | **Secrets**: 0
+- **Dependencies Parsed**: 41 | **Vulnerabilities**: 37 | **Secrets**: 0
 
 ### Known Vulnerabilities (OSV)
 - **[MEDIUM] `GHSA-22wj-vf5f-wrvj`** `com.h2database:h2` `` (fixed: `none`, UNREACHABLE_DORMANT)
@@ -181,8 +181,6 @@ graph TD;
 - `com.mysql:mysql-connector-j` `*` (Maven, `pom.xml`)
 - `jakarta.xml.bind:jakarta.xml.bind-api` `*` (Maven, `build.gradle`)
 - `jakarta.xml.bind:jakarta.xml.bind-api` `*` (Maven, `pom.xml`)
-- `javax.cache:cache-api` `*` (Maven, `build.gradle`)
-- `javax.cache:cache-api` `*` (Maven, `pom.xml`)
 - `org.postgresql:postgresql` `*` (Maven, `build.gradle`)
 - `org.postgresql:postgresql` `*` (Maven, `pom.xml`)
 - `org.springframework.boot:spring-boot-devtools` `*` (Maven, `pom.xml`)
@@ -203,7 +201,9 @@ graph TD;
 - `org.springframework.boot:spring-boot-starter-webmvc` `*` (Maven, `build.gradle`)
 - `org.springframework.boot:spring-boot-starter-webmvc` `*` (Maven, `pom.xml`)
 - `org.springframework.boot:spring-boot-starter-webmvc-test` `*` (Maven, `build.gradle`)
-- ... (+13 more dependencies)
+- `org.springframework.boot:spring-boot-starter-webmvc-test` `*` (Maven, `pom.xml`)
+- `org.springframework.boot:spring-boot-testcontainers` `*` (Maven, `build.gradle`)
+- ... (+11 more dependencies)
 
 ## Section 7: Code-to-Cloud Deployment Traceability
 
@@ -216,7 +216,7 @@ flowchart LR
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
         mod__devcontainer[".devcontainer"]:::atlasCategory
-        mod_0adaea18_0e54_4b3a_af54_a4189baab144["0adaea18-0e54-4b3a-af54-a4189baab144"]:::atlasCategory
+        mod_c3669299_be28_4178_87b2_206eedb41fad["c3669299-be28-4178-87b2-206eedb41fad"]:::atlasCategory
     end
     subgraph build_artifacts["Build Artifacts / Containers"]
         art__devcontainer_Dockerfile[".devcontainer/Dockerfile"]:::atlasWorkflow
@@ -232,14 +232,14 @@ flowchart LR
     end
     job_deploy_and_test_cluster_yml_deploy_and_test_cluster -->|DEPLOYS_TO| env_kubernetes
     mod__devcontainer -->|PACKAGED_BY| art__devcontainer_Dockerfile
-    mod_0adaea18_0e54_4b3a_af54_a4189baab144 -->|PACKAGED_BY| art_docker_compose_yml
+    mod_c3669299_be28_4178_87b2_206eedb41fad -->|PACKAGED_BY| art_docker_compose_yml
     art_k8s_db_yml -->|DEPLOYED_BY| job_deploy_and_test_cluster_yml_deploy_and_test_cluster
     art_k8s_petclinic_yml -->|DEPLOYED_BY| job_deploy_and_test_cluster_yml_deploy_and_test_cluster
 ```
 
 - `deploy-and-test-cluster.yml#deploy-and-test-cluster` (ci_job) --[DEPLOYS_TO]--> `kubernetes` (environment)
 - `.devcontainer` (code_module) --[PACKAGED_BY]--> `.devcontainer/Dockerfile` (container)
-- `0adaea18-0e54-4b3a-af54-a4189baab144` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `c3669299-be28-4178-87b2-206eedb41fad` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `k8s/db.yml` (iac) --[DEPLOYED_BY]--> `deploy-and-test-cluster.yml#deploy-and-test-cluster` (ci_job)
 - `k8s/petclinic.yml` (iac) --[DEPLOYED_BY]--> `deploy-and-test-cluster.yml#deploy-and-test-cluster` (ci_job)
 

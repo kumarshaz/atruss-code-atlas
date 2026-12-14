@@ -3,279 +3,58 @@
 - **Gate Status**: `REGRESSION DETECTED`
 - **Baseline**: `exports/latest (previous)`
 - **Target**: `exports/latest`
-- **Regressions Count**: 214
+- **Regressions Count**: 10
 
 ## Summary Counts
 
 | Dimension | Added / New | Removed / Resolved |
 | :--- | :---: | :---: |
 | Repositories | 0 | 0 |
-| Architecture Components | 429 | 274 |
-| Pipeline Jobs | 88 | 36 |
-| Pipeline Anti-Patterns | 156 | 157 |
-| Fitness Violations | 13 | 8 |
-| Vulnerabilities | 781 | 843 |
-| Secrets | 107 | 89 |
+| Architecture Components | 0 | 0 |
+| Pipeline Jobs | 0 | 0 |
+| Pipeline Anti-Patterns | 0 | 0 |
+| Fitness Violations | 0 | 0 |
+| Vulnerabilities | 0 | 0 |
+| Secrets | 10 | 10 |
 
 ## Regressions
 
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/kotlin/com/posthog/hoglake/auth/ContractVectors.kt.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/hoglake` (secret): New HIGH secret ATRUSS-SEC-005 in server/src/test/resources/oauth/contract-vectors.json.
-- **[HIGH]** `PostHog/posthog-android` (secret): New HIGH secret ATRUSS-SEC-005 in posthog/src/test/resources/json/remote-config-v2-trigger-groups-flag-leg.json.
-- **[HIGH]** `PostHog/posthog-go` (secret): New HIGH secret ATRUSS-SEC-005 in posthogmcp/input_required_test.go.
-- **[HIGH]** `PostHog/posthog-go` (secret): New HIGH secret ATRUSS-SEC-005 in posthogmcp/input_required_test.go.
-- **[CRITICAL]** `PostHog/posthog-python` (secret): New CRITICAL secret ATRUSS-SEC-004 in posthog/test/mcp/test_pipeline.py.
-- **[CRITICAL]** `PostHog/posthog-python` (secret): New CRITICAL secret ATRUSS-SEC-004 in posthog/test/mcp/test_pipeline.py.
-- **[HIGH]** `PostHog/posthog-python` (secret): New HIGH secret ATRUSS-SEC-005 in posthog/test/test_code_variables.py.
-- **[CRITICAL]** `PostHog/posthog-rs` (secret): New CRITICAL secret ATRUSS-SEC-001 in src/mcp/privacy/secrets.rs.
-- **[CRITICAL]** `PostHog/posthog-rs` (secret): New CRITICAL secret ATRUSS-SEC-002 in src/mcp/capture/input_required.rs.
-- **[CRITICAL]** `PostHog/posthog-rs` (secret): New CRITICAL secret ATRUSS-SEC-002 in src/mcp/privacy/secrets.rs.
-- **[CRITICAL]** `PostHog/posthog-rs` (secret): New CRITICAL secret ATRUSS-SEC-002 in src/mcp/privacy/secrets.rs.
-- **[CRITICAL]** `PostHog/posthog-rs` (secret): New CRITICAL secret ATRUSS-SEC-002 in src/mcp/privacy/secrets.rs.
-- **[CRITICAL]** `PostHog/posthog-rs` (secret): New CRITICAL secret ATRUSS-SEC-003 in src/mcp/capture/input_required.rs.
-- **[CRITICAL]** `PostHog/posthog-rs` (secret): New CRITICAL secret ATRUSS-SEC-003 in src/mcp/capture/input_required.rs.
-- **[CRITICAL]** `PostHog/posthog-rs` (secret): New CRITICAL secret ATRUSS-SEC-003 in src/mcp/privacy/secrets.rs.
-- **[CRITICAL]** `PostHog/wizard` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in hog-archive.yml.
-- **[CRITICAL]** `PostHog/wizard` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in release-please.yml.
-- **[HIGH]** `PostHog/wizard` (scorecard_dimension): Scorecard dimension 'pipeline_health' dropped from C to D (-12.00).
-- **[CRITICAL]** `PostHog/wizard` (secret): New CRITICAL secret ATRUSS-SEC-002 in src/shared/mcp-clients/__tests__/results.test.ts.
-- **[CRITICAL]** `PostHog/wizard` (secret): New CRITICAL secret ATRUSS-SEC-002 in src/shared/mcp-clients/__tests__/results.test.ts.
-- **[CRITICAL]** `PostHog/wizard` (secret): New CRITICAL secret ATRUSS-SEC-003 in src/shared/mcp-clients/__tests__/results.test.ts.
-- **[CRITICAL]** `PostHog/wizard` (secret): New CRITICAL secret ATRUSS-SEC-003 in src/shared/mcp-clients/__tests__/results.test.ts.
-- **[CRITICAL]** `PostHog/wizard` (secret): New CRITICAL secret ATRUSS-SEC-004 in src/shared/utils/__tests__/env-scan.test.ts.
-- **[HIGH]** `PostHog/wizard` (secret): New HIGH secret ATRUSS-SEC-005 in README.md.
-- **[CRITICAL]** `RocketChat/Rocket.Chat.Electron` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in pull-request-build.yml.
-- **[CRITICAL]** `RocketChat/Rocket.Chat.Electron` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in pull-request-build.yml.
-- **[CRITICAL]** `RocketChat/Rocket.Chat.Electron` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in pull-request-build.yml.
-- **[HIGH]** `RocketChat/Rocket.Chat.Electron` (pipeline_antipattern): New HIGH pipeline anti-pattern STATIC_CLOUD_CREDENTIALS in pull-request-build.yml.
-- **[CRITICAL]** `TryGhost/Ghost` (pipeline_antipattern): New CRITICAL pipeline anti-pattern NO_TEST_GATE in ci.yml.
-- **[CRITICAL]** `TryGhost/Ghost` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in e2e-scheduled.yml.
-- **[CRITICAL]** `TryGhost/Ghost` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in e2e-tests.yml.
-- **[HIGH]** `TryGhost/Ghost` (pipeline_antipattern): New HIGH pipeline anti-pattern NO_TEST_GATE in ci.yml.
-- **[HIGH]** `TryGhost/Ghost` (pipeline_antipattern): New HIGH pipeline anti-pattern NO_TEST_GATE in ci.yml.
-- **[HIGH]** `apache/airflow-site` (pipeline_antipattern): New HIGH pipeline anti-pattern NO_TEST_GATE in build.yml.
-- **[CRITICAL]** `appwrite/mcp` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in publish.yml.
-- **[HIGH]** `appwrite/mcp` (pipeline_antipattern): New HIGH pipeline anti-pattern EXCESSIVE_PERMISSIONS in publish.yml.
-- **[HIGH]** `appwrite/mcp` (pipeline_antipattern): New HIGH pipeline anti-pattern NO_TEST_GATE in publish.yml.
-- **[CRITICAL]** `argoproj/argo-cd` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in release.yaml.
-- **[HIGH]** `bitwarden/mcp-server` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in _fetch-crates.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-access-connector.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-access-connector.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-access-connector.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-access-connector.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-access-connector.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-access-connector.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-android.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-android.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-android.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-rust-crates.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-swift.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-wasm-internal.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-wasm-internal.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in build-wasm-internal.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in direct-maximum-versions.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in lint.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in lint.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in memory-testing.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in minimum-rust-version.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in rust-test.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in rust-test.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in rust-test.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in rustdoc.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in update-api-bindings.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in verifpal.yml.
-- **[HIGH]** `bitwarden/sdk-internal` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in version-bump.yml.
-- **[CRITICAL]** `bitwarden/sdk-internal` (secret): New CRITICAL secret ATRUSS-SEC-004 in crates/bitwarden-ssh/resources/generator/mldsa44_ed25519_key.
-- **[CRITICAL]** `bitwarden/sdk-internal` (secret): New CRITICAL secret ATRUSS-SEC-004 in crates/bitwarden-ssh/resources/generator/mldsa87_p384_key.
-- **[CRITICAL]** `bitwarden/sdk-internal` (secret): New CRITICAL secret ATRUSS-SEC-004 in crates/bitwarden-ssh/resources/import/ecdsa_p256_openssh_encrypted.
-- **[CRITICAL]** `bitwarden/sdk-internal` (secret): New CRITICAL secret ATRUSS-SEC-004 in crates/bitwarden-ssh/resources/import/ecdsa_p256_short_scalar_openssh_unencrypted.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/auth/auth_request.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/auth/auth_request.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/auth/auth_request.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/auth/auth_request.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/auth/auth_request.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/auth/auth_request.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/auth/auth_request.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/auth/auth_request.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/key_management/crypto.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/key_management/crypto.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/key_management/crypto.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/key_management/crypto.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/key_management/crypto.rs.
-- **[HIGH]** `bitwarden/sdk-internal` (secret): New HIGH secret ATRUSS-SEC-005 in crates/bitwarden-core/src/key_management/crypto.rs.
-- **[CRITICAL]** `getsentry/sentry-javascript` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in build.yml.
-- **[HIGH]** `getsentry/sentry-javascript` (pipeline_antipattern): New HIGH pipeline anti-pattern EXCESSIVE_PERMISSIONS in build.yml.
-- **[HIGH]** `getsentry/sentry-react-native` (fitness_violation): New HIGH fitness violation ATRUSS-ARCH-004: SENTRY_DISCARD_REASON_ATTRIBUTE -> SPAN_THREAD_ID.
-- **[HIGH]** `getsentry/sentry-symfony` (scorecard_dimension): Scorecard dimension 'pipeline_health' dropped from D to F (-3.00).
-- **[CRITICAL]** `grafana/agento11y` (secret): New CRITICAL secret ATRUSS-SEC-002 in plugins/agento11y/internal/agents/claudecode/hook_test.go.
-- **[CRITICAL]** `grafana/agento11y` (secret): New CRITICAL secret ATRUSS-SEC-002 in plugins/agento11y/internal/guardeval/transform_test.go.
-- **[CRITICAL]** `grafana/agento11y` (secret): New CRITICAL secret ATRUSS-SEC-002 in plugins/agento11y/internal/guardeval/transform_test.go.
-- **[CRITICAL]** `grafana/agento11y` (secret): New CRITICAL secret ATRUSS-SEC-002 in plugins/agento11y/internal/history/export_test.go.
-- **[CRITICAL]** `grafana/agento11y` (secret): New CRITICAL secret ATRUSS-SEC-002 in plugins/agento11y/internal/local/guardlog_test.go.
-- **[CRITICAL]** `grafana/agento11y` (secret): New CRITICAL secret ATRUSS-SEC-002 in plugins/agento11y/internal/local/server_test.go.
-- **[CRITICAL]** `grafana/agento11y` (secret): New CRITICAL secret ATRUSS-SEC-002 in plugins/agento11y/internal/local/server_test.go.
-- **[CRITICAL]** `grafana/agento11y` (secret): New CRITICAL secret ATRUSS-SEC-004 in plugins/agento11y/internal/entry/golden_integration_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/agents/claudecode/hook_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/agents/claudecode/mapper/mapper_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/agents/codex/hook/handlers_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/agents/codex/hook/handlers_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/agents/copilot/hook/handlers_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/agents/copilot/hook/handlers_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/agents/copilot/hook/handlers_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/agents/cursor/hook/emit_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/agents/cursor/hook/emit_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/agents/vibe/hook/handlers_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/entry/golden_integration_test.go.
-- **[HIGH]** `grafana/agento11y` (secret): New HIGH secret ATRUSS-SEC-005 in plugins/agento11y/internal/entry/testdata/golden/cursor-basic/scenario.json.
-- **[CRITICAL]** `grafana/ai-sdk` (secret): New CRITICAL secret ATRUSS-SEC-004 in ai-gateway/src/pages/CatalogPage.test.tsx.
-- **[CRITICAL]** `grafana/ai-sdk` (secret): New CRITICAL secret ATRUSS-SEC-004 in ai-gateway/src/pages/NewCatalog.test.tsx.
-- **[CRITICAL]** `grafana/ai-sdk` (secret): New CRITICAL secret ATRUSS-SEC-004 in ai-gateway/test/providerwire-v4/native-provider-proxy.ts.
-- **[CRITICAL]** `grafana/beyla` (pipeline_antipattern): New CRITICAL pipeline anti-pattern NO_TEST_GATE in helm-test.yml.
-- **[CRITICAL]** `grafana/beyla` (pipeline_antipattern): New CRITICAL pipeline anti-pattern NO_TEST_GATE in sbom-on-release.yml.
-- **[CRITICAL]** `grafana/beyla` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in pull_request.yml.
-- **[HIGH]** `grafana/cog` (scorecard_overall): Overall scorecard grade dropped from C to D (-5.81).
-- **[HIGH]** `grafana/cog` (technical_debt): Technical debt score increased by 5.81 (26.85 -> 32.66).
-- **[HIGH]** `grafana/gcx` (scorecard_dimension): Scorecard dimension 'security' dropped from A to F (-94.00).
-- **[HIGH]** `grafana/gcx` (scorecard_overall): Overall scorecard grade dropped from C to F (-19.02).
-- **[HIGH]** `grafana/gcx` (technical_debt): Technical debt score increased by 19.02 (22.95 -> 41.97).
-- **[CRITICAL]** `grafana/grafana` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in run-compat-tests.yml.
-- **[HIGH]** `grafana/grafana` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in pr-commands.yml.
-- **[CRITICAL]** `grafana/k8s-monitoring-helm` (pipeline_antipattern): New CRITICAL pipeline anti-pattern NO_TEST_GATE in platform-test-cleanup.yml.
-- **[CRITICAL]** `grafana/k8s-monitoring-helm` (pipeline_antipattern): New CRITICAL pipeline anti-pattern NO_TEST_GATE in platform-test-cleanup.yml.
-- **[HIGH]** `grafana/k8s-monitoring-helm` (pipeline_antipattern): New HIGH pipeline anti-pattern STATIC_CLOUD_CREDENTIALS in platform-test-cleanup.yml.
-- **[HIGH]** `grafana/k8s-monitoring-helm` (pipeline_antipattern): New HIGH pipeline anti-pattern STATIC_CLOUD_CREDENTIALS in platform-test-cleanup.yml.
-- **[HIGH]** `grafana/k8s-monitoring-helm` (pipeline_antipattern): New HIGH pipeline anti-pattern STATIC_CLOUD_CREDENTIALS in platform-test-cleanup.yml.
-- **[HIGH]** `grafana/k8s-monitoring-helm` (scorecard_overall): Overall scorecard grade dropped from D to F (-1.20).
-- **[HIGH]** `grafana/unused` (scorecard_dimension): Scorecard dimension 'security' dropped from A to B (-14.00).
-- **[HIGH]** `harness/mcp-server` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in ci.yml.
-- **[HIGH]** `home-assistant/frontend` (fitness_violation): New HIGH fitness violation ATRUSS-ARCH-002: DEFAULT_ASPECT_RATIO -> DialogToolsStateEntity.
-- **[HIGH]** `home-assistant/frontend` (fitness_violation): New HIGH fitness violation ATRUSS-ARCH-002: DEVICE_CLASSES -> DialogToolsStateEntity.
-- **[HIGH]** `home-assistant/frontend` (fitness_violation): New HIGH fitness violation ATRUSS-ARCH-002: DOMAIN_OPTIONS_ATTRIBUTES -> DialogToolsStateEntity.
-- **[HIGH]** `home-assistant/frontend` (fitness_violation): New HIGH fitness violation ATRUSS-ARCH-002: FIXED_DOMAIN_STATES -> DialogToolsStateEntity.
-- **[HIGH]** `home-assistant/frontend` (fitness_violation): New HIGH fitness violation ATRUSS-ARCH-002: MAP_CARD_MARKER_LABEL_MODES -> DialogToolsStateEntity.
-- **[HIGH]** `home-assistant/frontend` (fitness_violation): New HIGH fitness violation ATRUSS-ARCH-002: SENSOR_ATTRIBUTE_SOURCES -> DialogToolsStateEntity.
-- **[HIGH]** `home-assistant/frontend` (fitness_violation): New HIGH fitness violation ATRUSS-ARCH-002: SUM_DEVICE_CLASSES -> DialogToolsStateEntity.
-- **[HIGH]** `home-assistant/frontend` (pipeline_antipattern): New HIGH pipeline anti-pattern NO_TEST_GATE in components_storybook.yaml.
-- **[HIGH]** `home-assistant/frontend` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in components_storybook.yaml.
-- **[HIGH]** `home-assistant/frontend` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in components_storybook.yaml.
-- **[CRITICAL]** `langfuse/langfuse-k8s` (secret): New CRITICAL secret ATRUSS-SEC-004 in README.md.
-- **[HIGH]** `mastodon/mastodon` (secret): New HIGH secret ATRUSS-SEC-005 in app/javascript/mastodon/locales/th.json.
-- **[CRITICAL]** `mattermost/mattermost` (secret): New CRITICAL secret ATRUSS-SEC-004 in docs/main/administration-guide/configure/authentication-configuration-settings.mdx.
-- **[HIGH]** `mattermost/mattermost-plugin-gitlab` (scorecard_dimension): Scorecard dimension 'maintainability' dropped from D to F (-5.50).
-- **[HIGH]** `nextcloud/all-in-one` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in lint-yaml.yml.
-- **[HIGH]** `nextcloud/forms` (secret): New HIGH secret ATRUSS-SEC-005 in docs/API_v3.md.
-- **[HIGH]** `nextcloud/forms` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/zh_CN.js.
-- **[HIGH]** `nextcloud/forms` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/zh_CN.json.
-- **[HIGH]** `nextcloud/forms` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/zh_HK.js.
-- **[HIGH]** `nextcloud/forms` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/zh_HK.json.
-- **[HIGH]** `nextcloud/forms` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/zh_TW.js.
-- **[HIGH]** `nextcloud/forms` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/zh_TW.json.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/ja.js.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/ja.js.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/ja.js.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/ja.js.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/ja.json.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/ja.json.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/ja.json.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/ja.json.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/zh_CN.js.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/zh_CN.json.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/zh_HK.js.
-- **[HIGH]** `nextcloud/mail` (secret): New HIGH secret ATRUSS-SEC-005 in l10n/zh_HK.json.
-- **[HIGH]** `nextcloud/spreed` (secret): New HIGH secret ATRUSS-SEC-005 in tests/php/Matrix/Service/CryptoServiceTest.php.
-- **[CRITICAL]** `nextcloud/user_oidc` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in sync-workflow-templates.yml.
-- **[HIGH]** `nextcloud/vm` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in reviewdog.yml.
-- **[HIGH]** `plausible/ch` (scorecard_overall): Overall scorecard grade dropped from B to C (-8.98).
-- **[HIGH]** `plausible/ch` (technical_debt): Technical debt score increased by 8.98 (16.62 -> 25.60).
-- **[HIGH]** `plausible/website` (pipeline_antipattern): New HIGH pipeline anti-pattern NO_TEST_GATE in jekyll.yml.
-- **[CRITICAL]** `supabase/etl` (secret): New CRITICAL secret ATRUSS-SEC-004 in crates/etl-destinations/src/snowflake/auth.rs.
-- **[CRITICAL]** `supabase/postgres` (pipeline_antipattern): New CRITICAL pipeline anti-pattern NO_TEST_GATE in pg-minor-release-coming.yml.
-- **[CRITICAL]** `supabase/postgres` (pipeline_antipattern): New CRITICAL pipeline anti-pattern TEMPLATE_INJECTION in ami-release-nix.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in ami-release-nix.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in ami-release-nix.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in ami-release-nix.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in ami-release-nix.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in ami-release-nix.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in ami-release-nix.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in ami-release-nix.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in cleanup-stale-ec2.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in mirror.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in pg-minor-release-coming.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in publish-migrations-prod.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in publish-migrations-staging.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in publish-nix-pgupgrade-bin-flake-version.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in publish-nix-pgupgrade-bin-flake-version.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in publish-nix-pgupgrade-scripts.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in publish-nix-pgupgrade-scripts.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in qemu-image-build.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in qemu-image-release.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in qemu-image-release.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in testinfra-ami-build.yml.
-- **[HIGH]** `supabase/postgres` (pipeline_antipattern): New HIGH pipeline anti-pattern UNPINNED_ACTION in testinfra-ami-build.yml.
-- **[HIGH]** `supabase/supabase-csharp` (secret): New HIGH secret ATRUSS-SEC-005 in packages/Supabase/Supabase.Tests/QueryTableByName/NamedTableChangesTests.cs.
-- **[HIGH]** `supabase/supabase-py` (secret): New HIGH secret ATRUSS-SEC-005 in src/functions/tests/integration.py.
-- **[HIGH]** `supabase/supabase-py` (secret): New HIGH secret ATRUSS-SEC-005 in src/functions/tests/integration.py.
-- **[HIGH]** `supabase/supabase-py` (secret): New HIGH secret ATRUSS-SEC-005 in src/supabase/tests/live_stack.py.
-- **[CRITICAL]** `supabase/wrappers` (secret): New CRITICAL secret ATRUSS-SEC-004 in wrappers/src/fdw/bigquery_fdw/bigquery_fdw.rs.
-- **[CRITICAL]** `supabase/wrappers` (secret): New CRITICAL secret ATRUSS-SEC-004 in wrappers/src/fdw/wasm_fdw/tests.rs.
+- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/getsentry-symbolicator-analysis.json.
+- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-agento11y-analysis.json.
+- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-alloy-analysis.json.
+- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json.
+- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json.
+- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json.
+- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json.
+- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-gcx-analysis.json.
+- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-gcx-analysis.json.
+- **[HIGH]** `kumarshaz/atruss-code-atlas` (secret): New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/nextcloud-groupfolders-analysis.json.
 
 ## Scorecard Transitions
 
 - **Azure-Samples/todo-nodejs-mongo-terraform**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/ai-plugin**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/charts-clickhouse**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **PostHog/context-mill**: Overall `F` -> `F` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.06`)
-- **PostHog/duckgres**: Overall `F` -> `F` (score delta `+0.03`, debt delta `-0.03`)
-  - `code_quality`: `D` -> `D` (`+0.14`)
-- **PostHog/hoglake**: Overall `F` -> `F` (score delta `-0.20`, debt delta `+0.20`)
-  - `code_quality`: `F` -> `F` (`-0.48`)
-  - `dependency_health`: `A` -> `A` (`-0.37`)
-  - `maintainability`: `F` -> `F` (`-0.36`)
-- **PostHog/posthog-android**: Overall `F` -> `F` (score delta `-0.89`, debt delta `+0.89`)
-  - `code_quality`: `F` -> `F` (`-8.00`)
-  - `dependency_health`: `A` -> `A` (`+0.66`)
-  - `maintainability`: `F` -> `F` (`+4.09`)
+- **PostHog/context-mill**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **PostHog/duckgres**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **PostHog/hoglake**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **PostHog/posthog-android**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/posthog-elixir**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
-- **PostHog/posthog-go**: Overall `D` -> `D` (score delta `+0.49`, debt delta `-0.49`)
-  - `dependency_health`: `A` -> `A` (`+3.27`)
-- **PostHog/posthog-python**: Overall `F` -> `F` (score delta `+0.02`, debt delta `-0.02`)
-  - `dependency_health`: `A` -> `A` (`+0.12`)
-- **PostHog/posthog-rs**: Overall `D` -> `D` (score delta `-0.07`, debt delta `+0.07`)
-  - `dependency_health`: `A` -> `A` (`-0.48`)
+- **PostHog/posthog-go**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **PostHog/posthog-python**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **PostHog/posthog-rs**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/skills**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **PostHog/wizard**: Overall `F` -> `F` (score delta `-2.17`, debt delta `+2.17`)
-  - `code_quality`: `F` -> `F` (`-1.92`)
-  - `dependency_health`: `A` -> `A` (`+0.04`)
-  - `pipeline_health`: `C` -> `D` (`-12.00`)
+- **PostHog/wizard**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **RocketChat/Docker.Official.Image**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **RocketChat/EmbeddedChat**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **RocketChat/Rocket.Chat.Electron**: Overall `F` -> `F` (score delta `+0.24`, debt delta `-0.24`)
-  - `dependency_health`: `B` -> `B` (`+1.61`)
+- **RocketChat/Rocket.Chat.Electron**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **RocketChat/Rocket.Chat.js.SDK**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **RocketChat/helm-charts**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **RocketChat/rocketchat-compose**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/ActivityPub**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/Casper**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/Edition**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **TryGhost/Ghost**: Overall `F` -> `F` (score delta `-0.03`, debt delta `+0.03`)
-  - `code_quality`: `F` -> `F` (`-0.08`)
-  - `dependency_health`: `A` -> `A` (`-0.10`)
+- **TryGhost/Ghost**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/Ghost-CLI**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/SDK**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/Source**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
@@ -283,51 +62,32 @@
 - **TryGhost/action-deploy-theme**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/docker-library-ghost**: Overall `A` -> `A` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/express-hbs**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **TryGhost/gctools**: Overall `C` -> `C` (score delta `-0.02`, debt delta `+0.02`)
-  - `code_quality`: `F` -> `F` (`-0.04`)
-  - `maintainability`: `F` -> `F` (`-0.06`)
+- **TryGhost/gctools**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/ghost-docker**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
-- **TryGhost/gscan**: Overall `D` -> `D` (score delta `+0.01`, debt delta `-0.01`)
-  - `code_quality`: `F` -> `F` (`+0.08`)
+- **TryGhost/gscan**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/knex-migrator**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/migrate**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **TryGhost/nodecmsguide**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **apache/activemq**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `D` -> `D` (`+0.02`)
-- **apache/airflow-site**: Overall `F` -> `F` (score delta `+0.75`, debt delta `-0.75`)
-  - `dependency_health`: `A` -> `A` (`-0.05`)
-  - `pipeline_health`: `D` -> `C` (`+5.00`)
-- **apache/auron**: Overall `F` -> `F` (score delta `-0.02`, debt delta `+0.02`)
-  - `dependency_health`: `A` -> `A` (`-0.11`)
-- **apache/camel-k**: Overall `F` -> `F` (score delta `+0.06`, debt delta `-0.06`)
-  - `dependency_health`: `B` -> `B` (`+0.40`)
+- **apache/airflow-site**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **apache/auron**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **apache/camel-k**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **apache/cayenne**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **apache/fluss**: Overall `F` -> `F` (score delta `-0.03`, debt delta `+0.03`)
-  - `dependency_health`: `A` -> `A` (`-0.21`)
-- **apache/parquet-java**: Overall `F` -> `F` (score delta `-0.02`, debt delta `+0.02`)
-  - `dependency_health`: `C` -> `C` (`-0.09`)
-- **apache/wicket**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `dependency_health`: `A` -> `A` (`+0.01`)
+- **apache/fluss**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **apache/parquet-java**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **apache/wicket**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **appwrite/console**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **appwrite/mcp**: Overall `F` -> `D` (score delta `+22.16`, debt delta `-22.16`)
-  - `code_quality`: `F` -> `A` (`+60.00`)
-  - `dependency_health`: `A` -> `A` (`+4.69`)
-  - `maintainability`: `F` -> `A` (`+63.00`)
+- **appwrite/mcp**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **appwrite/playground-for-android**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **appwrite/playground-for-python**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **appwrite/sdk-for-cli**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **appwrite/sdk-for-go**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
-- **appwrite/templates**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `dependency_health`: `A` -> `A` (`+0.10`)
-- **argoproj/argo-cd**: Overall `D` -> `D` (score delta `+0.01`, debt delta `-0.01`)
-  - `dependency_health`: `A` -> `A` (`+0.10`)
-- **argoproj/argo-events**: Overall `D` -> `D` (score delta `-1.27`, debt delta `+1.27`)
-  - `dependency_health`: `B` -> `B` (`+0.53`)
-  - `pipeline_health`: `F` -> `F` (`-9.00`)
+- **appwrite/templates**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **argoproj/argo-cd**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **argoproj/argo-events**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **argoproj/argo-helm**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **argoproj/argo-rollouts**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **argoproj/argo-ui**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`-0.05`)
 - **argoproj/argo-workflows**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **argoproj/argocd-example-apps**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **argoproj/argoproj**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
@@ -341,158 +101,95 @@
 - **backstage/mkdocs-monorepo-plugin**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **backstage/mkdocs-techdocs-core**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **backstage/software-templates**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
-- **benchmark-action/github-action-benchmark**: Overall `F` -> `F` (score delta `-0.02`, debt delta `+0.02`)
-  - `dependency_health`: `A` -> `A` (`-0.09`)
-- **bitwarden/agent-access**: Overall `D` -> `D` (score delta `-0.06`, debt delta `+0.06`)
-  - `dependency_health`: `A` -> `A` (`-0.45`)
+- **benchmark-action/github-action-benchmark**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **bitwarden/agent-access**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **bitwarden/ai-plugins**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **bitwarden/android**: Overall `F` -> `F` (score delta `-0.05`, debt delta `+0.05`)
-  - `code_quality`: `F` -> `F` (`-0.28`)
-- **bitwarden/directory-connector**: Overall `F` -> `F` (score delta `+0.04`, debt delta `-0.04`)
-  - `dependency_health`: `A` -> `A` (`+0.22`)
+- **bitwarden/android**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **bitwarden/directory-connector**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **bitwarden/helm-charts**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **bitwarden/key-connector**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **bitwarden/mcp-server**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **bitwarden/passkeys-index**: Overall `D` -> `D` (score delta `-4.21`, debt delta `+4.21`)
-  - `dependency_health`: `A` -> `A` (`-0.08`)
-  - `security`: `F` -> `F` (`-21.00`)
+- **bitwarden/passkeys-index**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **bitwarden/passwordless-client-js**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **bitwarden/passwordless-dotnet**: Overall `D` -> `D` (score delta `-1.57`, debt delta `+1.57`)
-  - `dependency_health`: `B` -> `B` (`-1.16`)
-  - `security`: `F` -> `F` (`-7.00`)
+- **bitwarden/passwordless-dotnet**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **bitwarden/passwordless-server**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **bitwarden/sdk-internal**: Overall `F` -> `F` (score delta `-0.25`, debt delta `+0.25`)
-  - `code_quality`: `D` -> `D` (`-0.59`)
-  - `dependency_health`: `A` -> `A` (`-0.87`)
-- **bitwarden/sdk-sm**: Overall `F` -> `F` (score delta `-0.07`, debt delta `+0.07`)
-  - `dependency_health`: `A` -> `A` (`-0.41`)
+- **bitwarden/sdk-internal**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **bitwarden/sdk-sm**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **bitwarden/self-host**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
-- **bitwarden/sm-action**: Overall `C` -> `C` (score delta `+0.02`, debt delta `-0.02`)
-  - `dependency_health`: `A` -> `A` (`+0.13`)
+- **bitwarden/sm-action**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **calcom/cal.diy**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **calcom/sans**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **calcom/sans-ui**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/ai-agents**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/charts**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **chatwoot/chatwoot**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`-0.02`)
 - **chatwoot/chatwoot-react-native-widget**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **dani-garcia/vaultwarden**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/directus**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/mcp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **directus/rstore**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`-0.03`)
 - **directus/vue-split-panel**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`-0.04`)
 - **discourse/discourse-activity-pub**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
-- **discourse/discourse-mcp**: Overall `F` -> `F` (score delta `+0.04`, debt delta `-0.04`)
-  - `dependency_health`: `A` -> `A` (`+0.25`)
+- **discourse/discourse-mcp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **discourse/discourse_docker**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **discourse/logster**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **discourse/rails_failover**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **discourse/wp-discourse**: Overall `D` -> `D` (score delta `+0.01`, debt delta `-0.01`)
-  - `code_quality`: `C` -> `C` (`+0.08`)
-  - `dependency_health`: `A` -> `A` (`-0.04`)
+- **discourse/wp-discourse**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **dotnet-architecture/eShopOnWeb**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **dotnet/eShop**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **drone-runners/drone-runner-docker**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **drone-runners/drone-runner-kube**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/self-hosted**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/sentry-dotnet**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **getsentry/sentry-go**: Overall `D` -> `D` (score delta `+0.02`, debt delta `-0.02`)
-  - `dependency_health`: `B` -> `B` (`+0.15`)
+- **getsentry/sentry-go**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/sentry-java**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **getsentry/sentry-javascript**: Overall `F` -> `F` (score delta `-0.20`, debt delta `+0.20`)
-  - `code_quality`: `F` -> `F` (`-1.00`)
+- **getsentry/sentry-javascript**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/sentry-laravel**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/sentry-php**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **getsentry/sentry-python**: Overall `F` -> `F` (score delta `-0.02`, debt delta `+0.02`)
-  - `dependency_health`: `A` -> `A` (`-0.14`)
-- **getsentry/sentry-react-native**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `dependency_health`: `B` -> `B` (`+0.01`)
-- **getsentry/sentry-symfony**: Overall `D` -> `D` (score delta `-0.32`, debt delta `+0.32`)
-  - `dependency_health`: `B` -> `B` (`+0.82`)
-  - `pipeline_health`: `D` -> `F` (`-3.00`)
-- **getsentry/skills**: Overall `D` -> `D` (score delta `-0.12`, debt delta `+0.12`)
-  - `code_quality`: `F` -> `F` (`-0.36`)
-  - `maintainability`: `F` -> `F` (`-0.36`)
-- **getsentry/snuba**: Overall `F` -> `F` (score delta `-0.02`, debt delta `+0.02`)
-  - `dependency_health`: `A` -> `A` (`-0.11`)
+- **getsentry/sentry-python**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **getsentry/sentry-react-native**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **getsentry/sentry-symfony**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **getsentry/skills**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **getsentry/snuba**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/spotlight**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`-0.03`)
-- **getsentry/symbolic**: Overall `F` -> `F` (score delta `-0.05`, debt delta `+0.05`)
-  - `dependency_health`: `A` -> `A` (`-0.36`)
-- **getsentry/symbolicator**: Overall `F` -> `F` (score delta `-0.10`, debt delta `+0.10`)
-  - `dependency_health`: `A` -> `A` (`-0.68`)
-- **getsentry/warden**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `code_quality`: `F` -> `F` (`+0.04`)
-  - `dependency_health`: `A` -> `A` (`-0.03`)
+- **getsentry/symbolic**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **getsentry/symbolicator**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **getsentry/warden**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **github-samples/pets-workshop**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **go-gitea/gitea**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/acceleration-service**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/community**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/go-client**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **goharbor/harbor**: Overall `F` -> `F` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.04`)
-- **goharbor/harbor-cli**: Overall `C` -> `C` (score delta `-0.72`, debt delta `+0.72`)
-  - `dependency_health`: `B` -> `B` (`-0.80`)
-  - `security`: `F` -> `F` (`-3.00`)
+- **goharbor/harbor**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **goharbor/harbor-cli**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/harbor-helm**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/harbor-operator**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **goharbor/terraform-provider-harbor**: Overall `D` -> `D` (score delta `-0.94`, debt delta `+0.94`)
-  - `dependency_health`: `B` -> `B` (`-0.96`)
-  - `security`: `F` -> `F` (`-4.00`)
-- **grafana/agento11y**: Overall `F` -> `F` (score delta `+0.07`, debt delta `-0.07`)
-  - `code_quality`: `F` -> `F` (`+0.55`)
-  - `dependency_health`: `A` -> `A` (`-0.25`)
-- **grafana/ai-sdk**: Overall `F` -> `F` (score delta `+2.72`, debt delta `-2.72`)
-  - `code_quality`: `F` -> `D` (`+27.85`)
-  - `dependency_health`: `A` -> `A` (`+0.01`)
-  - `maintainability`: `F` -> `F` (`+25.00`)
-  - `security`: `F` -> `F` (`-33.00`)
+- **goharbor/terraform-provider-harbor**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **grafana/agento11y**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **grafana/ai-sdk**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **grafana/alloy**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`+0.02`)
 - **grafana/alloy-modules**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **grafana/alloy-scenarios**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **grafana/beyla**: Overall `D` -> `D` (score delta `+0.04`, debt delta `-0.04`)
-  - `dependency_health`: `A` -> `A` (`+0.29`)
-- **grafana/cog**: Overall `C` -> `D` (score delta `-5.81`, debt delta `+5.81`)
-  - `dependency_health`: `B` -> `B` (`-1.41`)
-  - `security`: `F` -> `F` (`-28.00`)
-- **grafana/gcx**: Overall `C` -> `F` (score delta `-19.02`, debt delta `+19.02`)
-  - `dependency_health`: `B` -> `B` (`-1.48`)
-  - `security`: `A` -> `F` (`-94.00`)
-- **grafana/grafana**: Overall `F` -> `F` (score delta `-0.05`, debt delta `+0.05`)
-  - `dependency_health`: `B` -> `B` (`-0.39`)
+- **grafana/beyla**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **grafana/cog**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **grafana/gcx**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **grafana/grafana**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **grafana/grafana-ansible-collection**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **grafana/grafana-csv-datasource**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`+0.05`)
 - **grafana/grafana-foundation-sdk**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **grafana/grafana-kiosk**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **grafana/grafana-plugin-sdk-rust**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
-- **grafana/grafana-zabbix**: Overall `D` -> `D` (score delta `+0.11`, debt delta `-0.11`)
-  - `code_quality`: `A` -> `A` (`+0.56`)
-  - `dependency_health`: `A` -> `A` (`+0.01`)
+- **grafana/grafana-zabbix**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **grafana/helm-charts**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **grafana/k8s-monitoring-helm**: Overall `D` -> `F` (score delta `-1.20`, debt delta `+1.20`)
-  - `security`: `F` -> `F` (`-6.00`)
+- **grafana/k8s-monitoring-helm**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **grafana/loki**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **grafana/mimir**: Overall `D` -> `D` (score delta `-0.03`, debt delta `+0.03`)
-  - `dependency_health`: `A` -> `A` (`-0.20`)
-- **grafana/tempo-operator**: Overall `F` -> `F` (score delta `-0.05`, debt delta `+0.05`)
-  - `dependency_health`: `B` -> `B` (`-0.36`)
-- **grafana/traces-drilldown**: Overall `F` -> `F` (score delta `+9.23`, debt delta `-9.23`)
-  - `dependency_health`: `A` -> `A` (`+0.19`)
-  - `security`: `F` -> `F` (`+46.00`)
-- **grafana/unused**: Overall `B` -> `B` (score delta `-2.90`, debt delta `+2.90`)
-  - `dependency_health`: `B` -> `B` (`-0.65`)
-  - `security`: `A` -> `B` (`-14.00`)
+- **grafana/mimir**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **grafana/tempo-operator**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **grafana/traces-drilldown**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **grafana/unused**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **hamvocke/spring-testing**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **harness/harness-skills**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **harness/mcp-server**: Overall `F` -> `F` (score delta `-0.79`, debt delta `+0.79`)
-  - `code_quality`: `F` -> `F` (`-0.80`)
-  - `maintainability`: `F` -> `F` (`-1.20`)
-  - `pipeline_health`: `F` -> `F` (`-3.00`)
+- **harness/mcp-server**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **home-assistant/android**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **home-assistant/apps**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **home-assistant/builder**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
@@ -500,11 +197,8 @@
 - **home-assistant/companion.home-assistant**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **home-assistant/docker**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **home-assistant/frontend**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `code_quality`: `F` -> `F` (`-0.04`)
 - **home-assistant/home-assistant-js-websocket**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **home-assistant/operating-system**: Overall `F` -> `F` (score delta `+0.03`, debt delta `-0.03`)
-  - `code_quality`: `F` -> `F` (`+0.08`)
-  - `maintainability`: `F` -> `F` (`+0.09`)
+- **home-assistant/operating-system**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **home-assistant/services.home-assistant.io**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **home-assistant/supervisor**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **home-assistant/version**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
@@ -515,23 +209,18 @@
 - **keycloak/keycloak-client**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/keycloak-community**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/keycloak-containers**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
-- **keycloak/keycloak-js**: Overall `F` -> `F` (score delta `+0.03`, debt delta `-0.03`)
-  - `code_quality`: `F` -> `F` (`+0.12`)
+- **keycloak/keycloak-js**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/keycloak-k8s-resources**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/keycloak-nodejs-connect**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/keycloak-oauth-sig**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/keycloak-quickstarts**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **keycloak/terraform-provider-keycloak**: Overall `D` -> `D` (score delta `-0.13`, debt delta `+0.13`)
-  - `dependency_health`: `B` -> `B` (`-0.88`)
+- **keycloak/terraform-provider-keycloak**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **kumarshaz/atruss-code-atlas**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **langfuse/langfuse-cli**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `maintainability`: `F` -> `F` (`+0.06`)
+- **langfuse/langfuse-cli**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-java**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **langfuse/langfuse-js**: Overall `F` -> `F` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.05`)
+- **langfuse/langfuse-js**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-k8s**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
-- **langfuse/langfuse-python**: Overall `F` -> `F` (score delta `-0.06`, debt delta `+0.06`)
-  - `dependency_health`: `A` -> `A` (`-0.41`)
+- **langfuse/langfuse-python**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-terraform-aws**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-workshop**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/mcp-server-langfuse**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
@@ -545,50 +234,27 @@
 - **mastodon/mastodon**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **mastodon/mastodon-android**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **mastodon/mastodon-api**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
-- **mattermost/desktop**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `code_quality`: `F` -> `F` (`-0.04`)
-  - `dependency_health`: `A` -> `A` (`+0.12`)
-- **mattermost/docker**: Overall `B` -> `B` (score delta `+2.40`, debt delta `-2.40`)
-  - `security`: `D` -> `C` (`+12.00`)
+- **mattermost/desktop**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **mattermost/docker**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **mattermost/mattermost**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **mattermost/mattermost-helm**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **mattermost/mattermost-load-test-ng**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
-- **mattermost/mattermost-operator**: Overall `C` -> `C` (score delta `-2.88`, debt delta `+2.88`)
-  - `dependency_health`: `B` -> `B` (`-0.56`)
-  - `security`: `F` -> `F` (`-14.00`)
+- **mattermost/mattermost-operator**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **mattermost/mattermost-plugin-agents**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`-0.03`)
 - **mattermost/mattermost-plugin-boards**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`-0.02`)
-- **mattermost/mattermost-plugin-calls**: Overall `F` -> `F` (score delta `-0.03`, debt delta `+0.03`)
-  - `code_quality`: `F` -> `F` (`+0.04`)
-  - `dependency_health`: `A` -> `A` (`-0.25`)
+- **mattermost/mattermost-plugin-calls**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **mattermost/mattermost-plugin-demo**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`+0.04`)
-- **mattermost/mattermost-plugin-github**: Overall `F` -> `F` (score delta `+0.10`, debt delta `-0.10`)
-  - `code_quality`: `F` -> `F` (`+0.04`)
-  - `dependency_health`: `A` -> `A` (`+0.65`)
-- **mattermost/mattermost-plugin-gitlab**: Overall `F` -> `F` (score delta `-0.81`, debt delta `+0.81`)
-  - `dependency_health`: `A` -> `A` (`+0.08`)
-  - `maintainability`: `D` -> `F` (`-5.50`)
-- **mattermost/mattermost-plugin-google-calendar**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `code_quality`: `F` -> `F` (`-0.04`)
-  - `dependency_health`: `A` -> `A` (`+0.12`)
-- **mattermost/mattermost-plugin-jira**: Overall `F` -> `F` (score delta `+0.04`, debt delta `-0.04`)
-  - `dependency_health`: `A` -> `A` (`+0.27`)
-- **mattermost/mattermost-plugin-playbooks**: Overall `F` -> `F` (score delta `-0.02`, debt delta `+0.02`)
-  - `code_quality`: `F` -> `F` (`-0.20`)
-  - `dependency_health`: `A` -> `A` (`+0.15`)
-- **mattermost/mattermost-plugin-starter-template**: Overall `D` -> `D` (score delta `+0.02`, debt delta `-0.02`)
-  - `dependency_health`: `A` -> `A` (`+0.14`)
+- **mattermost/mattermost-plugin-github**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **mattermost/mattermost-plugin-gitlab**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **mattermost/mattermost-plugin-google-calendar**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **mattermost/mattermost-plugin-jira**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **mattermost/mattermost-plugin-playbooks**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **mattermost/mattermost-plugin-starter-template**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **mattermost/mattermost-plugin-wrangler**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **mattermost/mattermost-plugin-zoom**: Overall `D` -> `D` (score delta `+0.07`, debt delta `-0.07`)
-  - `dependency_health`: `A` -> `A` (`+0.43`)
-- **medusajs/b2b-starter**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `dependency_health`: `A` -> `A` (`+0.09`)
+- **mattermost/mattermost-plugin-zoom**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **medusajs/b2b-starter**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **medusajs/docker-medusa**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
-- **medusajs/dtc-starter**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `dependency_health`: `A` -> `A` (`+0.04`)
+- **medusajs/dtc-starter**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **medusajs/examples**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **medusajs/gatsby-starter-medusa**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **medusajs/medusa-agent-skills**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
@@ -601,142 +267,87 @@
 - **n8n-io/n8n-docker-caddy**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **n8n-io/n8n-heroku**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **n8n-io/n8n-hosting**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **n8n-io/n8n-nodes-starter**: Overall `D` -> `D` (score delta `+0.85`, debt delta `-0.85`)
-  - `dependency_health`: `A` -> `A` (`+0.64`)
-  - `pipeline_health`: `C` -> `C` (`+5.00`)
+- **n8n-io/n8n-nodes-starter**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **n8n-io/self-hosted-ai-starter-kit**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **n8n-io/skills**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
-- **n8n-io/task-runner-launcher**: Overall `C` -> `B` (score delta `+2.15`, debt delta `-2.15`)
-  - `dependency_health`: `B` -> `B` (`+5.00`)
-  - `security`: `F` -> `D` (`+7.00`)
+- **n8n-io/task-runner-launcher**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **nextcloud/activity**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **nextcloud/all-in-one**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **nextcloud/desktop**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **nextcloud/docker**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **nextcloud/documentation**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **nextcloud/files_mindmap**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`-0.01`)
-- **nextcloud/forms**: Overall `D` -> `D` (score delta `+0.04`, debt delta `-0.04`)
-  - `dependency_health`: `A` -> `A` (`+0.28`)
-- **nextcloud/groupfolders**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `code_quality`: `A` -> `A` (`+0.06`)
-- **nextcloud/mail**: Overall `D` -> `D` (score delta `+0.03`, debt delta `-0.03`)
-  - `dependency_health`: `A` -> `A` (`+0.18`)
-- **nextcloud/notifications**: Overall `D` -> `D` (score delta `+0.01`, debt delta `-0.01`)
-  - `dependency_health`: `A` -> `A` (`+0.05`)
-- **nextcloud/photos**: Overall `F` -> `F` (score delta `-0.15`, debt delta `+0.15`)
-  - `code_quality`: `F` -> `F` (`-0.12`)
-  - `dependency_health`: `A` -> `A` (`+0.16`)
-  - `maintainability`: `F` -> `F` (`-1.05`)
-- **nextcloud/richdocuments**: Overall `D` -> `D` (score delta `+0.02`, debt delta `-0.02`)
-  - `dependency_health`: `A` -> `A` (`+0.14`)
-- **nextcloud/serverinfo**: Overall `D` -> `D` (score delta `+0.06`, debt delta `-0.06`)
-  - `dependency_health`: `A` -> `A` (`+0.37`)
+- **nextcloud/forms**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **nextcloud/groupfolders**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **nextcloud/mail**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **nextcloud/notifications**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **nextcloud/photos**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **nextcloud/richdocuments**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **nextcloud/serverinfo**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **nextcloud/spreed**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **nextcloud/twofactor_gateway**: Overall `D` -> `D` (score delta `-0.05`, debt delta `+0.05`)
-  - `dependency_health`: `A` -> `A` (`-0.30`)
-- **nextcloud/twofactor_totp**: Overall `F` -> `F` (score delta `+0.02`, debt delta `-0.02`)
-  - `code_quality`: `F` -> `F` (`+0.08`)
-  - `maintainability`: `F` -> `F` (`+0.03`)
+- **nextcloud/twofactor_gateway**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **nextcloud/twofactor_totp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **nextcloud/unsplash**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **nextcloud/user_oidc**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **nextcloud/user_saml**: Overall `D` -> `D` (score delta `+0.01`, debt delta `-0.01`)
-  - `dependency_health`: `A` -> `A` (`+0.06`)
-- **nextcloud/viewer**: Overall `B` -> `B` (score delta `+0.90`, debt delta `-0.90`)
-  - `pipeline_health`: `C` -> `B` (`+6.00`)
+- **nextcloud/user_saml**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **nextcloud/viewer**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **nextcloud/vm**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
-- **open-runtimes/open-runtimes**: Overall `F` -> `F` (score delta `-0.21`, debt delta `+0.21`)
-  - `code_quality`: `F` -> `F` (`-0.56`)
-  - `dependency_health`: `A` -> `A` (`-0.09`)
-  - `maintainability`: `F` -> `F` (`-0.60`)
-- **owncloud/android**: Overall `D` -> `D` (score delta `-0.02`, debt delta `+0.02`)
-  - `code_quality`: `F` -> `F` (`-0.08`)
+- **open-runtimes/open-runtimes**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **owncloud/android**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **owncloud/core**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **owncloud/ocis**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`-0.03`)
 - **owncloud/ocis-charts**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **owncloud/richdocuments**: Overall `C` -> `C` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.01`)
+- **owncloud/richdocuments**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **owncloud/web**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **plausible/analytics**: Overall `F` -> `F` (score delta `+0.02`, debt delta `-0.02`)
-  - `code_quality`: `F` -> `F` (`+0.13`)
-  - `dependency_health`: `A` -> `A` (`-0.04`)
-- **plausible/ch**: Overall `B` -> `C` (score delta `-8.98`, debt delta `+8.98`)
-  - `dependency_health`: `B` -> `B` (`-3.89`)
-  - `security`: `F` -> `F` (`-42.00`)
+- **plausible/analytics**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **plausible/ch**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **plausible/community-edition**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **plausible/ecto_ch**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
-- **plausible/website**: Overall `D` -> `D` (score delta `-1.05`, debt delta `+1.05`)
-  - `pipeline_health`: `B` -> `B` (`-7.00`)
+- **plausible/website**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **plausible/wordpress**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **pocketbase/dart-sdk**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **pocketbase/js-sdk**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **pocketbase/pocketbase**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **saleor/app-sdk**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **saleor/cli**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **saleor/saleor**: Overall `F` -> `F` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.09`)
-- **saleor/saleor-app-template**: Overall `D` -> `D` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.04`)
-- **saleor/saleor-dashboard**: Overall `F` -> `F` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.02`)
+- **saleor/saleor**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **saleor/saleor-app-template**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **saleor/saleor-dashboard**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **saleor/saleor-platform**: Overall `A` -> `A` (score delta `+0.00`, debt delta `+0.00`)
 - **saleor/storefront**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **spring-projects/spring-petclinic**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **spring-projects/spring-petclinic**: Overall `F` -> `F` (score delta `-0.08`, debt delta `+0.08`)
+  - `dependency_health`: `C` -> `C` (`-0.51`)
 - **supabase/agent-skills**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **supabase/auth**: Overall `D` -> `D` (score delta `+0.06`, debt delta `-0.06`)
-  - `dependency_health`: `B` -> `B` (`+0.40`)
-- **supabase/dbdev**: Overall `F` -> `F` (score delta `-0.02`, debt delta `+0.02`)
-  - `dependency_health`: `A` -> `A` (`-0.07`)
-- **supabase/edge-runtime**: Overall `F` -> `F` (score delta `-0.02`, debt delta `+0.02`)
-  - `dependency_health`: `A` -> `A` (`-0.10`)
-- **supabase/etl**: Overall `F` -> `F` (score delta `-0.05`, debt delta `+0.05`)
-  - `dependency_health`: `A` -> `A` (`-0.30`)
-- **supabase/mcp**: Overall `F` -> `F` (score delta `+0.02`, debt delta `-0.02`)
-  - `code_quality`: `F` -> `F` (`+0.12`)
+- **supabase/auth**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
+- **supabase/dbdev**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **supabase/edge-runtime**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **supabase/etl**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **supabase/mcp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **supabase/pg_net**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **supabase/postgres**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **supabase/realtime**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `code_quality`: `F` -> `F` (`+0.04`)
-  - `dependency_health`: `A` -> `A` (`+0.03`)
-- **supabase/storage**: Overall `F` -> `F` (score delta `+0.10`, debt delta `-0.10`)
-  - `code_quality`: `F` -> `F` (`-0.04`)
-  - `dependency_health`: `A` -> `A` (`+0.74`)
-- **supabase/supabase-csharp**: Overall `F` -> `F` (score delta `+0.07`, debt delta `-0.07`)
-  - `dependency_health`: `B` -> `B` (`+0.42`)
+- **supabase/realtime**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **supabase/storage**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **supabase/supabase-csharp**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **supabase/supabase-grafana**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
-- **supabase/supabase-js**: Overall `F` -> `F` (score delta `+0.01`, debt delta `-0.01`)
-  - `code_quality`: `F` -> `F` (`+0.04`)
+- **supabase/supabase-js**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **supabase/supabase-kt**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `code_quality`: `F` -> `F` (`-0.04`)
-- **supabase/supabase-py**: Overall `F` -> `F` (score delta `-3.46`, debt delta `+3.46`)
-  - `code_quality`: `F` -> `F` (`-3.00`)
-  - `dependency_health`: `A` -> `A` (`-0.42`)
-  - `security`: `F` -> `F` (`-14.00`)
-- **supabase/supavisor**: Overall `F` -> `F` (score delta `+0.04`, debt delta `-0.04`)
-  - `code_quality`: `A` -> `A` (`+0.17`)
-  - `dependency_health`: `A` -> `A` (`+0.05`)
-- **supabase/wrappers**: Overall `F` -> `F` (score delta `-0.09`, debt delta `+0.09`)
-  - `dependency_health`: `A` -> `A` (`-0.60`)
+- **supabase/supabase-py**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **supabase/supavisor**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
+- **supabase/wrappers**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **triggerdotdev/apihero**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **triggerdotdev/docker**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **triggerdotdev/examples**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`-0.01`)
 - **triggerdotdev/jsonhero-web**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **triggerdotdev/schema-infer**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **twentyhq/favicon**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
 - **umami-software/umami**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-  - `dependency_health`: `A` -> `A` (`-0.04`)
-- **umami-software/zen**: Overall `F` -> `F` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.05`)
+- **umami-software/zen**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **woodpecker-ci/autoscaler**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **woodpecker-ci/helm**: Overall `B` -> `B` (score delta `+0.00`, debt delta `+0.00`)
-- **woodpecker-ci/woodpecker**: Overall `F` -> `F` (score delta `-0.03`, debt delta `+0.03`)
-  - `code_quality`: `D` -> `D` (`-0.14`)
+- **woodpecker-ci/woodpecker**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **zulip/docker-zulip**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **zulip/python-zulip-api**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **zulip/zulip**: Overall `F` -> `F` (score delta `+0.03`, debt delta `-0.03`)
-  - `dependency_health`: `A` -> `A` (`+0.16`)
+- **zulip/zulip**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **zulip/zulip-archive**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **zulip/zulip-desktop**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **zulip/zulip-js**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)

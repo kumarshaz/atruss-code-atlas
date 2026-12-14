@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 # Repository Architecture Analysis: kumarshaz/atruss-code-atlas
 
 ## Metadata
-- **SHA**: `f617ece5296ca0ed80d843077babbc381c292b9a`
+- **SHA**: `86aaacf1af92ef728b515f738da0bbe465587b89`
 - **Primary Ecosystem**: Python
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for kumarshaz/atruss-code-atlas
 
 ## Context
 - **Repository**: `kumarshaz/atruss-code-atlas`
-- **SHA**: `f617ece5296ca0ed80d843077babbc381c292b9a`
+- **SHA**: `86aaacf1af92ef728b515f738da0bbe465587b89`
 - **Ecosystem**: Python
 - **Framework**: Unknown
 
@@ -189,18 +189,18 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-snuba-analysis.json:3670` (`"id_token_audience": "6105***REDACTED***",`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/getsentry-spotlight-analysis.json:754` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/getsentry-spotlight-analysis.json:1122` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-symbolicator-analysis.json:1958` (`"id_token_audience": "6105***REDACTED***",`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-analysis.json:2318` (`"repo_secrets": "CENT***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/getsentry-symbolicator-analysis.json:1789` (`"id_token_audience": "6105***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-analysis.json:2322` (`"repo_secrets": "CENT***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-report.md:295` (`..."token":"glc_***REDACTED***","api_key":"kR7f***REDACTED***"}`)},`)`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-agento11y-report.md:296` (`...ecret", raw: json.RawMessage(`{"token":"glc_***REDACTED***","api_key":"kR7f***REDACTED***"}`)},`)`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-alloy-analysis.json:699` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-alloy-analysis.json:5850` (`"repo_secrets": "SLAC***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:232` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:315` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:413` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:2675` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-gcx-analysis.json:431` (`"repo_secrets": "ANTH***REDACTED***"`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-gcx-analysis.json:567` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-alloy-analysis.json:5866` (`"repo_secrets": "SLAC***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:233` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:318` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:418` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-beyla-analysis.json:2731` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-gcx-analysis.json:432` (`"repo_secrets": "ANTH***REDACTED***"`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-gcx-analysis.json:602` (`"repo_secrets": "ANTH***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:534` (`"repo_secrets": "ANSI***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1054` (`"repo_secrets": "ANSI***REDACTED***"`)
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-grafana-ansible-collection-analysis.json:1386` (`"repo_secrets": "ANSI***REDACTED***"`)
@@ -216,7 +216,7 @@ graph TD;
 - **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/grafana-traces-drilldown-analysis.json:1299` (`"repo_secrets": "CROW***REDACTED***"`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/home-assistant-operating-system-analysis.json:900` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
 - **[CRITICAL] `ATRUSS-SEC-004`** at `exports/latest/reports/keycloak-terraform-provider-keycloak-analysis.json:802` (`-----BEGIN ... PRIVATE KEY----- [REDACTED]`)
-- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/nextcloud-groupfolders-analysis.json:4009` (`"MINIO_ROOT_PASSWORD": "bWlu***REDACTED***",`)
+- **[HIGH] `ATRUSS-SEC-005`** at `exports/latest/reports/nextcloud-groupfolders-analysis.json:4022` (`"MINIO_ROOT_PASSWORD": "bWlu***REDACTED***",`)
 
 ### Inventory Sample
 - `bandit` `1.7.8` (PyPI, `pyproject.toml`)

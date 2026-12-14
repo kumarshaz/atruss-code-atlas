@@ -1,11 +1,11 @@
 {
   "repository": "PostHog/posthog-elixir",
-  "sha": "e9be010c4f5f39e83df511cb5d447ab4f4e07872",
+  "sha": "055e4d6d31e9cfc822d0a2323a4148af7a893f50",
   "ecosystem": "Elixir",
   "metrics": {
     "files_analyzed": 99,
-    "loc": 36517,
-    "sloc": 29768,
+    "loc": 36559,
+    "sloc": 29805,
     "component_count": 99,
     "avg_cyclomatic_complexity": 0.0,
     "max_cyclomatic_complexity": 0,
@@ -797,7 +797,8 @@
           "if": "always() && needs.check-changesets.outputs.has-changesets == 'true'",
           "environment": "Release",
           "permissions": {
-            "contents": "write"
+            "contents": "write",
+            "id-token": "write"
           },
           "steps": [
             {
@@ -810,16 +811,6 @@
                 "thread_ts": "${{ needs.notify-approval-needed.outputs.slack_ts }}",
                 "message": "✅ Release approved! Version bump in progress...",
                 "emoji_reaction": "white_check_mark"
-              }
-            },
-            {
-              "name": "Get GitHub App token",
-              "id": "releaser",
-              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
-              "with": {
-                "client-id": "${{ secrets.GH_APP_POSTHOG_ELIXIR_RELEASER_APP_ID }}",
-                "private-key": "${{ secrets.GH_APP_POSTHOG_ELIXIR_RELEASER_PRIVATE_KEY }}",
-                "permission-contents": "write"
               }
             },
             {
@@ -863,7 +854,7 @@
             },
             {
               "name": "Install Hex dependencies",
-              "run": "mix local.hex --force\nmix local.rebar --force\nmix deps.get\n"
+              "run": "mix local.hex 2.8.0 --force\nmix local.rebar --force\nmix deps.get --check-locked\n"
             },
             {
               "name": "Configure Git",
@@ -881,6 +872,16 @@
               "name": "Check for release changes",
               "id": "check-changes",
               "run": "if [ -z \"$(git status --porcelain)\" ]; then\n  echo \"No changes to commit\"\n  echo \"committed=false\" >> \"$GITHUB_OUTPUT\"\nelse\n  echo \"committed=true\" >> \"$GITHUB_OUTPUT\"\nfi\n"
+            },
+            {
+              "name": "Get GitHub App token",
+              "id": "releaser",
+              "uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
+              "with": {
+                "client-id": "${{ secrets.GH_APP_POSTHOG_ELIXIR_RELEASER_APP_ID }}",
+                "private-key": "${{ secrets.GH_APP_POSTHOG_ELIXIR_RELEASER_PRIVATE_KEY }}",
+                "permission-contents": "write"
+              }
             },
             {
               "name": "Commit release changes",
@@ -907,9 +908,6 @@
             {
               "name": "Publish with Sampo",
               "if": "steps.commit-release.outputs.commit-hash != ''",
-              "env": {
-                "HEX_API_KEY": "${{ secrets.HEX_API_KEY }}"
-              },
               "run": "sampo publish -- --yes"
             },
             {
@@ -1054,7 +1052,7 @@
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
           "start_line": 76,
-          "end_line": 226,
+          "end_line": 225,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         },
         {
@@ -1064,8 +1062,8 @@
           "message": "Job 'notify-released' omits 'timeout-minutes', risking 360-minute hung runners.",
           "entity_type": "PIPELINE",
           "file_source": ".github/workflows/release.yml",
-          "start_line": 227,
-          "end_line": 243,
+          "start_line": 226,
+          "end_line": 242,
           "remediation": "Set an explicit 'timeout-minutes:' value on every job (for example, timeout-minutes: 15)."
         }
       ],
