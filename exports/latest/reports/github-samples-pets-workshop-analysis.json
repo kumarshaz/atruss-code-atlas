@@ -545,10 +545,10 @@
     }
   ],
   "scorecard": {
-    "overall_score": 60.25,
+    "overall_score": 60.23,
     "overall_grade": "D",
-    "technical_debt_score": 39.75,
-    "remediation_hours": 116.21,
+    "technical_debt_score": 39.77,
+    "remediation_hours": 117.22,
     "dimensions": {
       "code_quality": {
         "name": "Code Quality",
@@ -562,7 +562,7 @@
         "score": 0.0,
         "grade": "F",
         "weight": 0.2,
-        "details": "vulnerabilities=91, secrets=0, pipeline_security_findings=0"
+        "details": "vulnerabilities=92, secrets=0, pipeline_security_findings=0"
       },
       "maintainability": {
         "name": "Maintainability",
@@ -580,10 +580,10 @@
       },
       "dependency_health": {
         "name": "Dependency Health",
-        "score": 97.67,
+        "score": 97.54,
         "grade": "A",
         "weight": 0.15,
-        "details": "dependencies=407, outdated=0, vulnerable=19, has_lockfile=True"
+        "details": "dependencies=407, outdated=0, vulnerable=20, has_lockfile=True"
       },
       "pipeline_health": {
         "name": "Pipeline Health",
@@ -5064,7 +5064,9 @@
       "license": "ISC",
       "is_outdated": false,
       "latest_version": null,
-      "vulnerability_ids": []
+      "vulnerability_ids": [
+        "GHSA-rfgr-cjwv-66j6"
+      ]
     },
     {
       "name": "send",
@@ -6543,6 +6545,19 @@
       "reachability": "UNREACHABLE_DORMANT",
       "manifest_file": "app/client/package-lock.json",
       "line": 4592
+    },
+    {
+      "id": "GHSA-rfgr-cjwv-66j6",
+      "package": "semver",
+      "purl": "pkg:npm/semver@7.7.4",
+      "installed_version": "7.7.4",
+      "fixed_version": null,
+      "severity": "MEDIUM",
+      "cvss_score": null,
+      "summary": "",
+      "reachability": "UNREACHABLE_DORMANT",
+      "manifest_file": "app/client/package-lock.json",
+      "line": 4947
     },
     {
       "id": "GHSA-f88m-g3jw-g9cj",

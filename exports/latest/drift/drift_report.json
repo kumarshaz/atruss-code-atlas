@@ -1,5 +1,5 @@
 {
-  "has_regression": true,
+  "has_regression": false,
   "summary": {
     "baseline_dir": "exports/latest (previous)",
     "target_dir": "exports/latest",
@@ -14,74 +14,13 @@
     "resolved_antipatterns_count": 0,
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
-    "new_vulnerabilities_count": 0,
+    "new_vulnerabilities_count": 6,
     "resolved_vulnerabilities_count": 0,
-    "new_secrets_count": 10,
-    "resolved_secrets_count": 10,
-    "regressions_count": 10
+    "new_secrets_count": 0,
+    "resolved_secrets_count": 0,
+    "regressions_count": 0
   },
-  "regressions": [
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/getsentry-symbolicator-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-agento11y-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-alloy-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-beyla-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-gcx-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/grafana-gcx-analysis.json."
-    },
-    {
-      "repository": "kumarshaz/atruss-code-atlas",
-      "category": "secret",
-      "severity": "HIGH",
-      "message": "New HIGH secret ATRUSS-SEC-005 in exports/latest/reports/nextcloud-groupfolders-analysis.json."
-    }
-  ],
+  "regressions": [],
   "inventory": {
     "added": [],
     "removed": [],
@@ -98,232 +37,70 @@
     "removed_components": [],
     "new_fitness_violations": [],
     "resolved_fitness_violations": [],
-    "new_vulnerabilities": [],
+    "new_vulnerabilities": [
+      {
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-rfgr-cjwv-66j6",
+        "package": "semver",
+        "purl": "pkg:npm/semver@5.7.2",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-rfgr-cjwv-66j6",
+        "package": "semver",
+        "purl": "pkg:npm/semver@6.3.1",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-rfgr-cjwv-66j6",
+        "package": "semver",
+        "purl": "pkg:npm/semver@7.6.0",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "Azure-Samples/todo-nodejs-mongo-terraform",
+        "id": "GHSA-rfgr-cjwv-66j6",
+        "package": "semver",
+        "purl": "pkg:npm/semver@7.6.2",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "github-samples/pets-workshop",
+        "id": "GHSA-rfgr-cjwv-66j6",
+        "package": "semver",
+        "purl": "pkg:npm/semver@7.7.4",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "kumarshaz/atruss-code-atlas",
+        "id": "GHSA-rfgr-cjwv-66j6",
+        "package": "semver",
+        "purl": "pkg:npm/semver@7.7.4",
+        "severity": "MEDIUM",
+        "summary": ""
+      }
+    ],
     "resolved_vulnerabilities": [],
-    "new_secrets": [
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/getsentry-symbolicator-analysis.json",
-        "start_line": 1789,
-        "message": "High-entropy credential candidate (H=4.67 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-agento11y-analysis.json",
-        "start_line": 2322,
-        "message": "High-entropy credential candidate (H=5.02 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-alloy-analysis.json",
-        "start_line": 5866,
-        "message": "High-entropy credential candidate (H=4.54 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-beyla-analysis.json",
-        "start_line": 233,
-        "message": "High-entropy credential candidate (H=4.64 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-beyla-analysis.json",
-        "start_line": 318,
-        "message": "High-entropy credential candidate (H=4.64 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-beyla-analysis.json",
-        "start_line": 418,
-        "message": "High-entropy credential candidate (H=4.64 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-beyla-analysis.json",
-        "start_line": 2731,
-        "message": "High-entropy credential candidate (H=4.64 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-gcx-analysis.json",
-        "start_line": 432,
-        "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-gcx-analysis.json",
-        "start_line": 602,
-        "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/nextcloud-groupfolders-analysis.json",
-        "start_line": 4022,
-        "message": "High-entropy credential candidate (H=4.56 > 4.5) detected."
-      }
-    ],
-    "resolved_secrets": [
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/getsentry-symbolicator-analysis.json",
-        "start_line": 1958,
-        "message": "High-entropy credential candidate (H=4.67 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-agento11y-analysis.json",
-        "start_line": 2318,
-        "message": "High-entropy credential candidate (H=5.02 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-alloy-analysis.json",
-        "start_line": 5850,
-        "message": "High-entropy credential candidate (H=4.54 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-beyla-analysis.json",
-        "start_line": 232,
-        "message": "High-entropy credential candidate (H=4.64 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-beyla-analysis.json",
-        "start_line": 315,
-        "message": "High-entropy credential candidate (H=4.64 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-beyla-analysis.json",
-        "start_line": 413,
-        "message": "High-entropy credential candidate (H=4.64 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-beyla-analysis.json",
-        "start_line": 2675,
-        "message": "High-entropy credential candidate (H=4.64 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-gcx-analysis.json",
-        "start_line": 431,
-        "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/grafana-gcx-analysis.json",
-        "start_line": 567,
-        "message": "High-entropy credential candidate (H=4.71 > 4.5) detected."
-      },
-      {
-        "repository": "kumarshaz/atruss-code-atlas",
-        "rule_id": "ATRUSS-SEC-005",
-        "type": "HIGH_ENTROPY_SECRET",
-        "severity": "HIGH",
-        "file_source": "exports/latest/reports/nextcloud-groupfolders-analysis.json",
-        "start_line": 4009,
-        "message": "High-entropy credential candidate (H=4.56 > 4.5) detected."
-      }
-    ],
+    "new_secrets": [],
+    "resolved_secrets": [],
     "metric_deltas": {
       "PostHog/posthog-elixir": {
         "loc": {
-          "from": 36517.0,
-          "to": 36559.0,
-          "delta": 42.0
+          "from": 36559.0,
+          "to": 36613.0,
+          "delta": 54.0
         },
         "sloc": {
-          "from": 29768.0,
-          "to": 29805.0,
-          "delta": 37.0
-        }
-      },
-      "getsentry/sentry-php": {
-        "loc": {
-          "from": 59710.0,
-          "to": 59716.0,
-          "delta": 6.0
-        },
-        "sloc": {
-          "from": 40389.0,
-          "to": 40390.0,
-          "delta": 1.0
-        }
-      },
-      "spring-projects/spring-petclinic": {
-        "loc": {
-          "from": 4323.0,
-          "to": 4324.0,
-          "delta": 1.0
-        },
-        "sloc": {
-          "from": 2561.0,
-          "to": 2568.0,
-          "delta": 7.0
-        },
-        "duplication_pct": {
-          "from": 78.98,
-          "to": 79.21,
-          "delta": 0.23
+          "from": 29805.0,
+          "to": 29852.0,
+          "delta": 47.0
         }
       }
     }
@@ -334,15 +111,23 @@
         "from": "F",
         "to": "F",
         "from_score": 57.01,
-        "to_score": 57.01,
-        "delta": 0.0
+        "to_score": 56.92,
+        "delta": -0.09
       },
       "technical_debt": {
         "from": 42.99,
-        "to": 42.99,
-        "delta": 0.0
+        "to": 43.08,
+        "delta": 0.09
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 97.23,
+          "to_score": 96.61,
+          "delta": -0.62
+        }
+      }
     },
     "PostHog/ai-plugin": {
       "overall": {
@@ -2179,15 +1964,23 @@
         "from": "D",
         "to": "D",
         "from_score": 60.25,
-        "to_score": 60.25,
-        "delta": 0.0
+        "to_score": 60.23,
+        "delta": -0.02
       },
       "technical_debt": {
         "from": 39.75,
-        "to": 39.75,
-        "delta": 0.0
+        "to": 39.77,
+        "delta": 0.02
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 97.67,
+          "to_score": 97.54,
+          "delta": -0.13
+        }
+      }
     },
     "go-gitea/gitea": {
       "overall": {
@@ -3079,15 +2872,23 @@
         "from": "F",
         "to": "F",
         "from_score": 47.92,
-        "to_score": 47.92,
-        "delta": 0.0
+        "to_score": 47.91,
+        "delta": -0.01
       },
       "technical_debt": {
         "from": 52.08,
-        "to": 52.08,
-        "delta": 0.0
+        "to": 52.09,
+        "delta": 0.01
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 97.98,
+          "to_score": 97.9,
+          "delta": -0.08
+        }
+      }
     },
     "langfuse/langfuse-cli": {
       "overall": {
@@ -4578,24 +4379,16 @@
       "overall": {
         "from": "F",
         "to": "F",
-        "from_score": 56.43,
+        "from_score": 56.35,
         "to_score": 56.35,
-        "delta": -0.08
+        "delta": 0.0
       },
       "technical_debt": {
-        "from": 43.57,
+        "from": 43.65,
         "to": 43.65,
-        "delta": 0.08
+        "delta": 0.0
       },
-      "dimensions": {
-        "dependency_health": {
-          "from": "C",
-          "to": "C",
-          "from_score": 74.53,
-          "to_score": 74.02,
-          "delta": -0.51
-        }
-      }
+      "dimensions": {}
     },
     "supabase/agent-skills": {
       "overall": {
