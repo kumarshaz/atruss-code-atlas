@@ -16,7 +16,7 @@ description: Arc42 and Pipeline report for dotnet-architecture/eShopOnWeb
 - **component_count**: 38
 - **dead_code_count**: 17
 - **dead_code_symbols**: 17 entry(ies)
-- **duplication_pct**: 85.03
+- **duplication_pct**: 84.99
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 254
 - **fitness_passed**: False
@@ -120,11 +120,11 @@ graph TD;
 
 - **Overall Grade**: `F` (58.63/100)
 - **Technical Debt Score**: 41.37
-- **Estimated Remediation Effort**: 63.10h
+- **Estimated Remediation Effort**: 63.09h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 55.00 | 0.20 | avg_cc=1.43, max_cc=10, duplication=85.03%, dead_code=17 |
+| Code Quality | `F` | 55.00 | 0.20 | avg_cc=1.43, max_cc=10, duplication=84.99%, dead_code=17 |
 | Dependency Health | `C` | 76.56 | 0.15 | dependencies=77, outdated=0, vulnerable=13, has_lockfile=False |
 | Maintainability | `B` | 89.00 | 0.15 | avg_cognitive=0.45, max_cognitive=9, fitness_violations=1, oversized_files=1 |
 | Pipeline Health | `B` | 82.00 | 0.15 | workflows=2, operational_antipatterns=4, parallel_branches=False |
@@ -133,7 +133,7 @@ graph TD;
 
 ## Architecture Fitness & Workspace Boundaries
 
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (85.03) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (84.99) exceeds policy threshold (15.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
 
@@ -205,7 +205,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_4e77df62_0f30_4743_9500_dfb8589dc58a["4e77df62-0f30-4743-9500-dfb8589dc58a"]:::atlasCategory
+        mod_3665d2aa_d286_4d8a_b2b9_2e0d7b95edf7["3665d2aa-d286-4d8a-b2b9-2e0d7b95edf7"]:::atlasCategory
         mod_src_PublicApi["src/PublicApi"]:::atlasCategory
         mod_src_Web["src/Web"]:::atlasCategory
     end
@@ -218,8 +218,8 @@ flowchart LR
         art_src_PublicApi_Dockerfile["src/PublicApi/Dockerfile"]:::atlasWorkflow
         art_src_Web_Dockerfile["src/Web/Dockerfile"]:::atlasWorkflow
     end
-    mod_4e77df62_0f30_4743_9500_dfb8589dc58a -->|PACKAGED_BY| art_docker_compose_override_yml
-    mod_4e77df62_0f30_4743_9500_dfb8589dc58a -->|PACKAGED_BY| art_docker_compose_yml
+    mod_3665d2aa_d286_4d8a_b2b9_2e0d7b95edf7 -->|PACKAGED_BY| art_docker_compose_override_yml
+    mod_3665d2aa_d286_4d8a_b2b9_2e0d7b95edf7 -->|PACKAGED_BY| art_docker_compose_yml
     mod_src_PublicApi -->|PACKAGED_BY| art_docker_compose_yml
     mod_src_PublicApi -->|PACKAGED_BY| art_src_PublicApi_Dockerfile
     mod_src_Web -->|PACKAGED_BY| art_docker_compose_yml
@@ -232,8 +232,8 @@ flowchart LR
     art_src_Web_Dockerfile -->|PACKAGED_BY| art_infra_main_bicep
 ```
 
-- `4e77df62-0f30-4743-9500-dfb8589dc58a` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
-- `4e77df62-0f30-4743-9500-dfb8589dc58a` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
+- `3665d2aa-d286-4d8a-b2b9-2e0d7b95edf7` (code_module) --[PACKAGED_BY]--> `docker-compose.override.yml` (container)
+- `3665d2aa-d286-4d8a-b2b9-2e0d7b95edf7` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `src/PublicApi` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)
 - `src/PublicApi` (code_module) --[PACKAGED_BY]--> `src/PublicApi/Dockerfile` (container)
 - `src/Web` (code_module) --[PACKAGED_BY]--> `docker-compose.yml` (container)

@@ -14,7 +14,7 @@
 | Pipeline Jobs | 0 | 0 |
 | Pipeline Anti-Patterns | 0 | 0 |
 | Fitness Violations | 0 | 0 |
-| Vulnerabilities | 6 | 0 |
+| Vulnerabilities | 0 | 0 |
 | Secrets | 0 | 0 |
 
 ## Regressions
@@ -23,8 +23,7 @@
 
 ## Scorecard Transitions
 
-- **Azure-Samples/todo-nodejs-mongo-terraform**: Overall `F` -> `F` (score delta `-0.09`, debt delta `+0.09`)
-  - `dependency_health`: `A` -> `A` (`-0.62`)
+- **Azure-Samples/todo-nodejs-mongo-terraform**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/ai-plugin**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/charts-clickhouse**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **PostHog/context-mill**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
@@ -147,8 +146,7 @@
 - **getsentry/symbolic**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/symbolicator**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **getsentry/warden**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
-- **github-samples/pets-workshop**: Overall `D` -> `D` (score delta `-0.02`, debt delta `+0.02`)
-  - `dependency_health`: `A` -> `A` (`-0.13`)
+- **github-samples/pets-workshop**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **go-gitea/gitea**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/acceleration-service**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **goharbor/community**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
@@ -208,8 +206,7 @@
 - **keycloak/keycloak-oauth-sig**: Overall `C` -> `C` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/keycloak-quickstarts**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
 - **keycloak/terraform-provider-keycloak**: Overall `D` -> `D` (score delta `+0.00`, debt delta `+0.00`)
-- **kumarshaz/atruss-code-atlas**: Overall `F` -> `F` (score delta `-0.01`, debt delta `+0.01`)
-  - `dependency_health`: `A` -> `A` (`-0.08`)
+- **kumarshaz/atruss-code-atlas**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-cli**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-java**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)
 - **langfuse/langfuse-js**: Overall `F` -> `F` (score delta `+0.00`, debt delta `+0.00`)

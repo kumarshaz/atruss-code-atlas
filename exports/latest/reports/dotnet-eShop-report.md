@@ -11,12 +11,12 @@ description: Arc42 and Pipeline report for dotnet/eShop
 
 ## Quality Metrics
 - **ast_engine**: tree-sitter
-- **avg_cognitive_complexity**: 0.74
-- **avg_cyclomatic_complexity**: 1.64
+- **avg_cognitive_complexity**: 0.71
+- **avg_cyclomatic_complexity**: 1.62
 - **component_count**: 124
 - **dead_code_count**: 85
 - **dead_code_symbols**: 50 entry(ies)
-- **duplication_pct**: 83.72
+- **duplication_pct**: 83.51
 - **file_complexities**: 25 entry(ies)
 - **files_analyzed**: 547
 - **fitness_passed**: False
@@ -160,13 +160,13 @@ Showing top 60 representative components out of 124 across 2 module group(s):
 
 - **Overall Grade**: `F` (45.87/100)
 - **Technical Debt Score**: 54.13
-- **Estimated Remediation Effort**: 100.53h
+- **Estimated Remediation Effort**: 100.48h
 
 | Dimension | Grade | Score | Weight | Details |
 | :--- | :---: | :---: | :---: | :--- |
-| Code Quality | `F` | 52.00 | 0.20 | avg_cc=1.64, max_cc=17, duplication=83.72%, dead_code=85 |
+| Code Quality | `F` | 52.00 | 0.20 | avg_cc=1.62, max_cc=17, duplication=83.51%, dead_code=85 |
 | Dependency Health | `A` | 94.49 | 0.15 | dependencies=127, outdated=0, vulnerable=14, has_lockfile=True |
-| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.74, max_cognitive=28, fitness_violations=10, oversized_files=1 |
+| Maintainability | `F` | 0.00 | 0.15 | avg_cognitive=0.71, max_cognitive=28, fitness_violations=10, oversized_files=1 |
 | Pipeline Health | `C` | 72.00 | 0.15 | workflows=5, operational_antipatterns=8, parallel_branches=True |
 | Security | `F` | 0.00 | 0.20 | vulnerabilities=16, secrets=0, pipeline_security_findings=2 |
 | Test Coverage | `C` | 70.00 | 0.15 | coverage=unavailable, ci_test_job=True, test_files_detected=True |
@@ -181,7 +181,7 @@ Showing top 60 representative components out of 124 across 2 module group(s):
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SetStockConfirmedOrderStatusCommandHandler -> SetStockConfirmedOrderStatusIdentifiedCommandHandler -> SetStockConfirmedOrderStatusCommandHandler)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (SetStockRejectedOrderStatusCommandHandler -> SetStockRejectedOrderStatusIdentifiedCommandHandler -> SetStockRejectedOrderStatusCommandHandler)
 - **[HIGH] `ATRUSS-ARCH-004` (CIRCULAR_DEPENDENCY)**: Circular dependency detected between architectural components. (ShipOrderCommandHandler -> ShipOrderIdentifiedCommandHandler -> ShipOrderCommandHandler)
-- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.72) exceeds policy threshold (15.0).
+- **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository duplication_pct (83.51) exceeds policy threshold (15.0).
 - **[MEDIUM] `ATRUSS-ARCH-005` (COMPLEXITY_THRESHOLD)**: Repository max_cognitive_complexity (28.0) exceeds policy threshold (25.0).
 
 ## Supply Chain Dependencies, Vulnerabilities & Secrets
