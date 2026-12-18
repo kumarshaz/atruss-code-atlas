@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for PostHog/posthog-elixir
 # Repository Architecture Analysis: PostHog/posthog-elixir
 
 ## Metadata
-- **SHA**: `148ac0663537fda069756f88530fbe7afcc47bf5`
+- **SHA**: `631bfc17d8aef1a91ae85cddb09f1ca6cae93f3a`
 - **Primary Ecosystem**: Elixir
 
 ## Quality Metrics
@@ -23,17 +23,17 @@ description: Arc42 and Pipeline report for PostHog/posthog-elixir
 - **fitness_violation_count**: 0
 - **framework**: Elixir Mix
 - **import_edges**: 0 entry(ies)
-- **loc**: 36613
+- **loc**: 37317
 - **max_cognitive_complexity**: 0
 - **max_cyclomatic_complexity**: 0
-- **sloc**: 29852
+- **sloc**: 30398
 - **test_file_count**: 52
 
 # Architecture: PostHog/posthog-elixir
 
 ## Context
 - **Repository**: `PostHog/posthog-elixir`
-- **SHA**: `148ac0663537fda069756f88530fbe7afcc47bf5`
+- **SHA**: `631bfc17d8aef1a91ae85cddb09f1ca6cae93f3a`
 - **Ecosystem**: Elixir
 - **Framework**: Elixir Mix
 

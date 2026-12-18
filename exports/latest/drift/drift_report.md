@@ -14,7 +14,7 @@
 | Pipeline Jobs | 0 | 0 |
 | Pipeline Anti-Patterns | 0 | 0 |
 | Fitness Violations | 0 | 0 |
-| Vulnerabilities | 3 | 0 |
+| Vulnerabilities | 0 | 0 |
 | Secrets | 0 | 0 |
 
 ## Regressions
