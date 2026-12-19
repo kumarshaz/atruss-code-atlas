@@ -6,7 +6,7 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 # Repository Architecture Analysis: dani-garcia/vaultwarden
 
 ## Metadata
-- **SHA**: `d181d2a2c5dcf0cb705194266463c32cd6fd56ee`
+- **SHA**: `fdf3f9d3ecb366e550b68f906ead907452529a84`
 - **Primary Ecosystem**: Rust
 
 ## Quality Metrics
@@ -33,7 +33,7 @@ description: Arc42 and Pipeline report for dani-garcia/vaultwarden
 
 ## Context
 - **Repository**: `dani-garcia/vaultwarden`
-- **SHA**: `d181d2a2c5dcf0cb705194266463c32cd6fd56ee`
+- **SHA**: `fdf3f9d3ecb366e550b68f906ead907452529a84`
 - **Ecosystem**: Rust
 - **Framework**: Axum / Actix / Rocket
 
@@ -236,7 +236,7 @@ flowchart LR
     classDef atlasJob fill:#171c22,stroke:#8d9199,stroke-width:1px,color:#dfe3eb
     classDef atlasTarget fill:#005227,stroke:#8bd99b,stroke-width:1.5px,color:#a7f6b6
     subgraph code_modules["Code Modules"]
-        mod_2bfbc0fb_cd77_4b50_a0ab_de1d3c3d2d5c["2bfbc0fb-cd77-4b50-a0ab-de1d3c3d2d5c"]:::atlasCategory
+        mod_3766b636_2949_4555_bc77_3ceaeaf90ae8["3766b636-2949-4555-bc77-3ceaeaf90ae8"]:::atlasCategory
         mod_docker["docker"]:::atlasCategory
         mod_macros["macros"]:::atlasCategory
         mod_playwright["playwright"]:::atlasCategory
@@ -266,9 +266,9 @@ flowchart LR
     end
     job_release_yml_docker_build -->|DEPLOYS_TO| env_release
     job_release_yml_merge_manifests -->|DEPLOYS_TO| env_release
-    mod_2bfbc0fb_cd77_4b50_a0ab_de1d3c3d2d5c -->|BUILT_BY| job_hadolint_yml_hadolint
-    mod_2bfbc0fb_cd77_4b50_a0ab_de1d3c3d2d5c -->|PACKAGED_BY| art_Dockerfile
-    mod_2bfbc0fb_cd77_4b50_a0ab_de1d3c3d2d5c -->|PACKAGED_BY| art_playwright_docker_compose_yml
+    mod_3766b636_2949_4555_bc77_3ceaeaf90ae8 -->|BUILT_BY| job_hadolint_yml_hadolint
+    mod_3766b636_2949_4555_bc77_3ceaeaf90ae8 -->|PACKAGED_BY| art_Dockerfile
+    mod_3766b636_2949_4555_bc77_3ceaeaf90ae8 -->|PACKAGED_BY| art_playwright_docker_compose_yml
     mod_docker -->|BUILT_BY| job_check_templates_yml_docker_templates
     mod_docker -->|BUILT_BY| job_hadolint_yml_hadolint
     mod_docker -->|BUILT_BY| job_release_dryrun_yml_docker_build
@@ -310,9 +310,9 @@ flowchart LR
 
 - `release.yml#docker-build` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
 - `release.yml#merge-manifests` (ci_job) --[DEPLOYS_TO]--> `release` (environment)
-- `2bfbc0fb-cd77-4b50-a0ab-de1d3c3d2d5c` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
-- `2bfbc0fb-cd77-4b50-a0ab-de1d3c3d2d5c` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
-- `2bfbc0fb-cd77-4b50-a0ab-de1d3c3d2d5c` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
+- `3766b636-2949-4555-bc77-3ceaeaf90ae8` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
+- `3766b636-2949-4555-bc77-3ceaeaf90ae8` (code_module) --[PACKAGED_BY]--> `Dockerfile` (container)
+- `3766b636-2949-4555-bc77-3ceaeaf90ae8` (code_module) --[PACKAGED_BY]--> `playwright/docker-compose.yml` (container)
 - `docker` (code_module) --[BUILT_BY]--> `check-templates.yml#docker-templates` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `hadolint.yml#hadolint` (ci_job)
 - `docker` (code_module) --[BUILT_BY]--> `release-dryrun.yml#docker-build` (ci_job)
