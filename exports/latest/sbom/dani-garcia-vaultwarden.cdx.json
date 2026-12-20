@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:eb74ffb7-890a-4af9-8820-bce020d2e89a",
+  "serialNumber": "urn:uuid:11861acc-4bd5-4c05-ba03-fc2886f648a4",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,9 +16,9 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/dani-garcia/vaultwarden@fdf3f9d3ecb366e550b68f906ead907452529a84",
+      "bom-ref": "pkg:github/dani-garcia/vaultwarden@f92e253b8530dd7cc94081007ba5d12f6ddff593",
       "name": "dani-garcia/vaultwarden",
-      "version": "fdf3f9d3ecb366e550b68f906ead907452529a84"
+      "version": "f92e253b8530dd7cc94081007ba5d12f6ddff593"
     }
   },
   "components": [
@@ -28,6 +28,94 @@
       "name": "adler2",
       "version": "2.0.1",
       "purl": "pkg:cargo/adler2@2.0.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/aead@0.6.1",
+      "name": "aead",
+      "version": "0.6.1",
+      "purl": "pkg:cargo/aead@0.6.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/aes-gcm@0.11.1",
+      "name": "aes-gcm",
+      "version": "0.11.1",
+      "purl": "pkg:cargo/aes-gcm@0.11.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/aes-kw@0.3.1",
+      "name": "aes-kw",
+      "version": "0.3.1",
+      "purl": "pkg:cargo/aes-kw@0.3.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/aes@0.9.4",
+      "name": "aes",
+      "version": "0.9.4",
+      "purl": "pkg:cargo/aes@0.9.4",
       "scope": "optional",
       "properties": [
         {
@@ -266,10 +354,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/asn1-rs-derive@0.5.1",
+      "bom-ref": "pkg:cargo/asn1-rs-derive@0.6.0",
       "name": "asn1-rs-derive",
-      "version": "0.5.1",
-      "purl": "pkg:cargo/asn1-rs-derive@0.5.1",
+      "version": "0.6.0",
+      "purl": "pkg:cargo/asn1-rs-derive@0.6.0",
       "scope": "optional",
       "properties": [
         {
@@ -310,10 +398,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/asn1-rs@0.6.2",
+      "bom-ref": "pkg:cargo/asn1-rs@0.7.2",
       "name": "asn1-rs",
-      "version": "0.6.2",
-      "purl": "pkg:cargo/asn1-rs@0.6.2",
+      "version": "0.7.2",
+      "purl": "pkg:cargo/asn1-rs@0.7.2",
       "scope": "optional",
       "properties": [
         {
@@ -789,6 +877,72 @@
         {
           "name": "atruss:manifest_files",
           "value": "Cargo.lock,Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/aws-lc-rs@1.19.0",
+      "name": "aws-lc-rs",
+      "version": "1.19.0",
+      "purl": "pkg:cargo/aws-lc-rs@1.19.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "true"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/aws-lc-rs@1.20.0",
+      "name": "aws-lc-rs",
+      "version": "1.20.0",
+      "purl": "pkg:cargo/aws-lc-rs@1.20.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/aws-lc-sys@0.48.0",
+      "name": "aws-lc-sys",
+      "version": "0.48.0",
+      "purl": "pkg:cargo/aws-lc-sys@0.48.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
         }
       ]
     },
@@ -1300,28 +1454,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/base64urlsafedata@0.5.5",
-      "name": "base64urlsafedata",
-      "version": "0.5.5",
-      "purl": "pkg:cargo/base64urlsafedata@0.5.5",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/bigdecimal@0.4.11",
       "name": "bigdecimal",
       "version": "0.4.11",
@@ -1436,6 +1568,28 @@
       "name": "block-buffer",
       "version": "0.12.2",
       "purl": "pkg:cargo/block-buffer@0.12.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/block-padding@0.4.2",
+      "name": "block-padding",
+      "version": "0.4.2",
+      "purl": "pkg:cargo/block-padding@0.4.2",
       "scope": "optional",
       "properties": [
         {
@@ -1652,6 +1806,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/cbc@0.2.1",
+      "name": "cbc",
+      "version": "0.2.1",
+      "purl": "pkg:cargo/cbc@0.2.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/cc@1.14.0",
       "name": "cc",
       "version": "1.14.0",
@@ -1757,6 +1933,50 @@
         {
           "name": "atruss:manifest_files",
           "value": "Cargo.lock,Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/cipher@0.5.2",
+      "name": "cipher",
+      "version": "0.5.2",
+      "purl": "pkg:cargo/cipher@0.5.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/cmake@0.1.58",
+      "name": "cmake",
+      "version": "0.1.58",
+      "purl": "pkg:cargo/cmake@0.1.58",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
         }
       ]
     },
@@ -1876,28 +2096,6 @@
       "name": "const-oid",
       "version": "0.10.3",
       "purl": "pkg:cargo/const-oid@0.10.3",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/const-oid@0.9.6",
-      "name": "const-oid",
-      "version": "0.9.6",
-      "purl": "pkg:cargo/const-oid@0.9.6",
       "scope": "optional",
       "properties": [
         {
@@ -2400,10 +2598,76 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/crypto-glue@0.2.3",
+      "name": "crypto-glue",
+      "version": "0.2.3",
+      "purl": "pkg:cargo/crypto-glue@0.2.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/crypto-primes@0.7.2",
       "name": "crypto-primes",
       "version": "0.7.2",
       "purl": "pkg:cargo/crypto-primes@0.7.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/ctr@0.10.1",
+      "name": "ctr",
+      "version": "0.10.1",
+      "purl": "pkg:cargo/ctr@0.10.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/cts@0.7.0",
+      "name": "cts",
+      "version": "0.7.0",
+      "purl": "pkg:cargo/cts@0.7.0",
       "scope": "optional",
       "properties": [
         {
@@ -2686,32 +2950,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/der-parser@9.0.0",
+      "bom-ref": "pkg:cargo/der-parser@10.0.0",
       "name": "der-parser",
-      "version": "9.0.0",
-      "purl": "pkg:cargo/der-parser@9.0.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/der@0.7.10",
-      "name": "der",
-      "version": "0.7.10",
-      "purl": "pkg:cargo/der@0.7.10",
+      "version": "10.0.0",
+      "purl": "pkg:cargo/der-parser@10.0.0",
       "scope": "optional",
       "properties": [
         {
@@ -2734,6 +2976,28 @@
       "name": "der",
       "version": "0.8.3",
       "purl": "pkg:cargo/der@0.8.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/der_derive@0.8.0",
+      "name": "der_derive",
+      "version": "0.8.0",
+      "purl": "pkg:cargo/der_derive@0.8.0",
       "scope": "optional",
       "properties": [
         {
@@ -3258,6 +3522,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/dunce@1.0.5",
+      "name": "dunce",
+      "version": "1.0.5",
+      "purl": "pkg:cargo/dunce@1.0.5",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/dyn-clone@1.0.20",
       "name": "dyn-clone",
       "version": "1.0.20",
@@ -3698,6 +3984,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/flagset@0.4.7",
+      "name": "flagset",
+      "version": "0.4.7",
+      "purl": "pkg:cargo/flagset@0.4.7",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/flate2@1.1.11",
       "name": "flate2",
       "version": "1.1.11",
@@ -3746,50 +4054,6 @@
       "name": "foldhash",
       "version": "0.2.0",
       "purl": "pkg:cargo/foldhash@0.2.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/foreign-types-shared@0.1.1",
-      "name": "foreign-types-shared",
-      "version": "0.1.1",
-      "purl": "pkg:cargo/foreign-types-shared@0.1.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/foreign-types@0.3.2",
-      "name": "foreign-types",
-      "version": "0.3.2",
-      "purl": "pkg:cargo/foreign-types@0.3.2",
       "scope": "optional",
       "properties": [
         {
@@ -4138,10 +4402,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/getrandom@0.3.4",
+      "bom-ref": "pkg:cargo/getrandom@0.4.4",
       "name": "getrandom",
-      "version": "0.3.4",
-      "purl": "pkg:cargo/getrandom@0.3.4",
+      "version": "0.4.4",
+      "purl": "pkg:cargo/getrandom@0.4.4",
       "scope": "optional",
       "properties": [
         {
@@ -4160,10 +4424,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/getrandom@0.4.4",
-      "name": "getrandom",
-      "version": "0.4.4",
-      "purl": "pkg:cargo/getrandom@0.4.4",
+      "bom-ref": "pkg:cargo/ghash@0.6.0",
+      "name": "ghash",
+      "version": "0.6.0",
+      "purl": "pkg:cargo/ghash@0.6.0",
       "scope": "optional",
       "properties": [
         {
@@ -4578,10 +4842,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/hmac@0.12.1",
-      "name": "hmac",
-      "version": "0.12.1",
-      "purl": "pkg:cargo/hmac@0.12.1",
+      "bom-ref": "pkg:cargo/hkdf@0.13.0",
+      "name": "hkdf",
+      "version": "0.13.0",
+      "purl": "pkg:cargo/hkdf@0.13.0",
       "scope": "optional",
       "properties": [
         {
@@ -5172,10 +5436,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/indexmap@2.14.2",
+      "bom-ref": "pkg:cargo/indexmap@2.15.0",
       "name": "indexmap",
-      "version": "2.14.2",
-      "purl": "pkg:cargo/indexmap@2.14.2",
+      "version": "2.15.0",
+      "purl": "pkg:cargo/indexmap@2.15.0",
       "scope": "optional",
       "properties": [
         {
@@ -5198,6 +5462,28 @@
       "name": "inlinable_string",
       "version": "0.1.15",
       "purl": "pkg:cargo/inlinable_string@0.1.15",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/inout@0.2.6",
+      "name": "inout",
+      "version": "0.2.6",
+      "purl": "pkg:cargo/inout@0.2.6",
       "scope": "optional",
       "properties": [
         {
@@ -5722,6 +6008,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/kbkdf@0.1.0-rc.1",
+      "name": "kbkdf",
+      "version": "0.1.0-rc.1",
+      "purl": "pkg:cargo/kbkdf@0.1.0-rc.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/kv-log-macro@1.0.7",
       "name": "kv-log-macro",
       "version": "1.0.7",
@@ -6077,6 +6385,28 @@
       "name": "md-5",
       "version": "0.11.0",
       "purl": "pkg:cargo/md-5@0.11.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/md5@0.8.1",
+      "name": "md5",
+      "version": "0.8.1",
+      "purl": "pkg:cargo/md5@0.8.1",
       "scope": "optional",
       "properties": [
         {
@@ -6512,28 +6842,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/num-bigint-dig@0.8.6",
-      "name": "num-bigint-dig",
-      "version": "0.8.6",
-      "purl": "pkg:cargo/num-bigint-dig@0.8.6",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/num-bigint@0.4.8",
       "name": "num-bigint",
       "version": "0.4.8",
@@ -6604,28 +6912,6 @@
       "name": "num-integer",
       "version": "0.1.47",
       "purl": "pkg:cargo/num-integer@0.1.47",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/num-iter@0.1.46",
-      "name": "num-iter",
-      "version": "0.1.46",
-      "purl": "pkg:cargo/num-iter@0.1.46",
       "scope": "optional",
       "properties": [
         {
@@ -6798,28 +7084,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/oid-registry@0.7.1",
-      "name": "oid-registry",
-      "version": "0.7.1",
-      "purl": "pkg:cargo/oid-registry@0.7.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/once_cell@1.21.4",
       "name": "once_cell",
       "version": "1.21.4",
@@ -6952,10 +7216,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/openidconnect@4.1.0",
+      "bom-ref": "pkg:cargo/openidconnect",
       "name": "openidconnect",
-      "version": "4.1.0",
-      "purl": "pkg:cargo/openidconnect@4.1.0",
+      "purl": "pkg:cargo/openidconnect",
       "scope": "required",
       "properties": [
         {
@@ -6968,16 +7231,16 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,Cargo.toml"
+          "value": "Cargo.toml"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/openssl-macros@0.1.1",
-      "name": "openssl-macros",
-      "version": "0.1.1",
-      "purl": "pkg:cargo/openssl-macros@0.1.1",
+      "bom-ref": "pkg:cargo/openidconnect@4.1.0",
+      "name": "openidconnect",
+      "version": "4.1.0",
+      "purl": "pkg:cargo/openidconnect@4.1.0",
       "scope": "optional",
       "properties": [
         {
@@ -7013,72 +7276,6 @@
         {
           "name": "atruss:manifest_files",
           "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/openssl-src@300.6.1+3.6.3",
-      "name": "openssl-src",
-      "version": "300.6.1+3.6.3",
-      "purl": "pkg:cargo/openssl-src@300.6.1+3.6.3",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/openssl-sys@0.9.118",
-      "name": "openssl-sys",
-      "version": "0.9.118",
-      "purl": "pkg:cargo/openssl-sys@0.9.118",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/openssl@0.10.82",
-      "name": "openssl",
-      "version": "0.10.82",
-      "purl": "pkg:cargo/openssl@0.10.82",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "true"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock,Cargo.toml"
         }
       ]
     },
@@ -7176,6 +7373,28 @@
       "name": "p384",
       "version": "0.14.0",
       "purl": "pkg:cargo/p384@0.14.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/p521@0.14.1",
+      "name": "p521",
+      "version": "0.14.1",
+      "purl": "pkg:cargo/p521@0.14.1",
       "scope": "optional",
       "properties": [
         {
@@ -7326,28 +7545,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/pastey@0.1.1",
-      "name": "pastey",
-      "version": "0.1.1",
-      "purl": "pkg:cargo/pastey@0.1.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/pastey@0.2.3",
       "name": "pastey",
       "version": "0.2.3",
@@ -7365,6 +7562,28 @@
         {
           "name": "atruss:manifest_files",
           "value": "Cargo.lock,Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/pbkdf2@0.13.0",
+      "name": "pbkdf2",
+      "version": "0.13.0",
+      "purl": "pkg:cargo/pbkdf2@0.13.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
         }
       ]
     },
@@ -7440,28 +7659,6 @@
       "name": "pear_codegen",
       "version": "0.3.0",
       "purl": "pkg:cargo/pear_codegen@0.3.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/pem-rfc7468@0.7.0",
-      "name": "pem-rfc7468",
-      "version": "0.7.0",
-      "purl": "pkg:cargo/pem-rfc7468@0.7.0",
       "scope": "optional",
       "properties": [
         {
@@ -7876,28 +8073,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/pkcs1@0.7.5",
-      "name": "pkcs1",
-      "version": "0.7.5",
-      "purl": "pkg:cargo/pkcs1@0.7.5",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/pkcs1@0.8.0",
       "name": "pkcs1",
       "version": "0.8.0",
@@ -7920,10 +8095,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/pkcs8@0.10.2",
-      "name": "pkcs8",
-      "version": "0.10.2",
-      "purl": "pkg:cargo/pkcs8@0.10.2",
+      "bom-ref": "pkg:cargo/pkcs5@0.8.1",
+      "name": "pkcs5",
+      "version": "0.8.1",
+      "purl": "pkg:cargo/pkcs5@0.8.1",
       "scope": "optional",
       "properties": [
         {
@@ -7990,6 +8165,28 @@
       "name": "polling",
       "version": "3.12.0",
       "purl": "pkg:cargo/polling@3.12.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/polyval@0.7.3",
+      "name": "polyval",
+      "version": "0.7.3",
+      "purl": "pkg:cargo/polyval@0.7.3",
       "scope": "optional",
       "properties": [
         {
@@ -8338,28 +8535,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/quanta@0.12.6",
-      "name": "quanta",
-      "version": "0.12.6",
-      "purl": "pkg:cargo/quanta@0.12.6",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/quick-error@2.0.1",
       "name": "quick-error",
       "version": "2.0.1",
@@ -8430,28 +8605,6 @@
       "name": "quoted_printable",
       "version": "0.5.2",
       "purl": "pkg:cargo/quoted_printable@0.5.2",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/r-efi@5.3.0",
-      "name": "r-efi",
-      "version": "5.3.0",
-      "purl": "pkg:cargo/r-efi@5.3.0",
       "scope": "optional",
       "properties": [
         {
@@ -8558,10 +8711,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/rand@0.9.5",
-      "name": "rand",
-      "version": "0.9.5",
-      "purl": "pkg:cargo/rand@0.9.5",
+      "bom-ref": "pkg:cargo/rand_chacha@0.10.0",
+      "name": "rand_chacha",
+      "version": "0.10.0",
+      "purl": "pkg:cargo/rand_chacha@0.10.0",
       "scope": "optional",
       "properties": [
         {
@@ -8584,28 +8737,6 @@
       "name": "rand_chacha",
       "version": "0.3.1",
       "purl": "pkg:cargo/rand_chacha@0.3.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/rand_chacha@0.9.0",
-      "name": "rand_chacha",
-      "version": "0.9.0",
-      "purl": "pkg:cargo/rand_chacha@0.9.0",
       "scope": "optional",
       "properties": [
         {
@@ -8650,50 +8781,6 @@
       "name": "rand_core",
       "version": "0.6.4",
       "purl": "pkg:cargo/rand_core@0.6.4",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/rand_core@0.9.5",
-      "name": "rand_core",
-      "version": "0.9.5",
-      "purl": "pkg:cargo/rand_core@0.9.5",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/raw-cpuid@11.6.0",
-      "name": "raw-cpuid",
-      "version": "11.6.0",
-      "purl": "pkg:cargo/raw-cpuid@11.6.0",
       "scope": "optional",
       "properties": [
         {
@@ -9068,7 +9155,7 @@
       "name": "ring",
       "version": "0.17.14",
       "purl": "pkg:cargo/ring@0.17.14",
-      "scope": "required",
+      "scope": "optional",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -9076,11 +9163,11 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "true"
+          "value": "false"
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,Cargo.toml"
+          "value": "Cargo.lock"
         }
       ]
     },
@@ -9244,7 +9331,7 @@
       "name": "rsa",
       "version": "0.10.0",
       "purl": "pkg:cargo/rsa@0.10.0",
-      "scope": "optional",
+      "scope": "required",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -9252,33 +9339,11 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "false"
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/rsa@0.9.10",
-      "name": "rsa",
-      "version": "0.9.10",
-      "purl": "pkg:cargo/rsa@0.9.10",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
+          "value": "Cargo.lock,Cargo.toml"
         }
       ]
     },
@@ -9526,10 +9591,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/rustls@0.23.46",
+      "bom-ref": "pkg:cargo/rustls@0.23.48",
       "name": "rustls",
-      "version": "0.23.46",
-      "purl": "pkg:cargo/rustls@0.23.46",
+      "version": "0.23.48",
+      "purl": "pkg:cargo/rustls@0.23.48",
       "scope": "required",
       "properties": [
         {
@@ -9542,7 +9607,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,Cargo.toml"
+          "value": "Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/rustls@0.23.49",
+      "name": "rustls",
+      "version": "0.23.49",
+      "purl": "pkg:cargo/rustls@0.23.49",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
         }
       ]
     },
@@ -9574,6 +9661,28 @@
       "name": "ryu",
       "version": "1.0.23",
       "purl": "pkg:cargo/ryu@1.0.23",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/salsa20@0.11.0",
+      "name": "salsa20",
+      "version": "0.11.0",
+      "purl": "pkg:cargo/salsa20@0.11.0",
       "scope": "optional",
       "properties": [
         {
@@ -9750,6 +9859,28 @@
       "name": "scopeguard",
       "version": "1.2.0",
       "purl": "pkg:cargo/scopeguard@1.2.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/scrypt@0.12.0",
+      "name": "scrypt",
+      "version": "0.12.0",
+      "purl": "pkg:cargo/scrypt@0.12.0",
       "scope": "optional",
       "properties": [
         {
@@ -10212,7 +10343,7 @@
       "name": "serde_with",
       "version": "3.25.0",
       "purl": "pkg:cargo/serde_with@3.25.0",
-      "scope": "optional",
+      "scope": "required",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -10220,11 +10351,11 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "false"
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
+          "value": "Cargo.lock,Cargo.toml"
         }
       ]
     },
@@ -10450,28 +10581,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/signature@2.2.0",
-      "name": "signature",
-      "version": "2.2.0",
-      "purl": "pkg:cargo/signature@2.2.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/signature@3.0.0",
       "name": "signature",
       "version": "3.0.0",
@@ -10626,10 +10735,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/socket2@0.6.6",
+      "bom-ref": "pkg:cargo/socket2@0.6.7",
       "name": "socket2",
-      "version": "0.6.6",
-      "purl": "pkg:cargo/socket2@0.6.6",
+      "version": "0.6.7",
+      "purl": "pkg:cargo/socket2@0.6.7",
       "scope": "optional",
       "properties": [
         {
@@ -10714,33 +10823,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/spki@0.7.3",
-      "name": "spki",
-      "version": "0.7.3",
-      "purl": "pkg:cargo/spki@0.7.3",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/spki@0.8.1",
       "name": "spki",
       "version": "0.8.1",
       "purl": "pkg:cargo/spki@0.8.1",
-      "scope": "optional",
+      "scope": "required",
       "properties": [
         {
           "name": "atruss:ecosystem",
@@ -10748,11 +10835,11 @@
         },
         {
           "name": "atruss:is_direct",
-          "value": "false"
+          "value": "true"
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
+          "value": "Cargo.lock,Cargo.toml"
         }
       ]
     },
@@ -11418,6 +11505,50 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/tls_codec@0.4.2",
+      "name": "tls_codec",
+      "version": "0.4.2",
+      "purl": "pkg:cargo/tls_codec@0.4.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/tls_codec_derive@0.4.2",
+      "name": "tls_codec_derive",
+      "version": "0.4.2",
+      "purl": "pkg:cargo/tls_codec_derive@0.4.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/tokio-macros@2.7.2",
       "name": "tokio-macros",
       "version": "2.7.2",
@@ -11544,7 +11675,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,Cargo.toml"
+          "value": "Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/tokio@1.54.2",
+      "name": "tokio",
+      "version": "1.54.2",
+      "purl": "pkg:cargo/tokio@1.54.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
         }
       ]
     },
@@ -12144,6 +12297,50 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:cargo/universal-hash@0.6.1",
+      "name": "universal-hash",
+      "version": "0.6.1",
+      "purl": "pkg:cargo/universal-hash@0.6.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/untrusted@0.7.1",
+      "name": "untrusted",
+      "version": "0.7.1",
+      "purl": "pkg:cargo/untrusted@0.7.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:cargo/untrusted@0.9.0",
       "name": "untrusted",
       "version": "0.9.0",
@@ -12474,28 +12671,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/wasip2@1.0.4+wasi-0.2.12",
-      "name": "wasip2",
-      "version": "1.0.4+wasi-0.2.12",
-      "purl": "pkg:cargo/wasip2@1.0.4+wasi-0.2.12",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/wasm-bindgen-futures@0.4.80",
       "name": "wasm-bindgen-futures",
       "version": "0.4.80",
@@ -12672,10 +12847,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/webauthn-attestation-ca@0.5.5",
+      "bom-ref": "pkg:cargo/webauthn-attestation-ca@0.6.3",
       "name": "webauthn-attestation-ca",
-      "version": "0.5.5",
-      "purl": "pkg:cargo/webauthn-attestation-ca@0.5.5",
+      "version": "0.6.3",
+      "purl": "pkg:cargo/webauthn-attestation-ca@0.6.3",
       "scope": "optional",
       "properties": [
         {
@@ -12694,10 +12869,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/webauthn-rs-core@0.5.5",
+      "bom-ref": "pkg:cargo/webauthn-rs-core@0.6.2",
       "name": "webauthn-rs-core",
-      "version": "0.5.5",
-      "purl": "pkg:cargo/webauthn-rs-core@0.5.5",
+      "version": "0.6.2",
+      "purl": "pkg:cargo/webauthn-rs-core@0.6.2",
       "scope": "required",
       "properties": [
         {
@@ -12710,16 +12885,38 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,Cargo.toml"
+          "value": "Cargo.toml"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/webauthn-rs-proto@0.5.5",
+      "bom-ref": "pkg:cargo/webauthn-rs-core@0.6.3",
+      "name": "webauthn-rs-core",
+      "version": "0.6.3",
+      "purl": "pkg:cargo/webauthn-rs-core@0.6.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/webauthn-rs-proto@0.6.2",
       "name": "webauthn-rs-proto",
-      "version": "0.5.5",
-      "purl": "pkg:cargo/webauthn-rs-proto@0.5.5",
+      "version": "0.6.2",
+      "purl": "pkg:cargo/webauthn-rs-proto@0.6.2",
       "scope": "required",
       "properties": [
         {
@@ -12732,16 +12929,38 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,Cargo.toml"
+          "value": "Cargo.toml"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/webauthn-rs@0.5.5",
+      "bom-ref": "pkg:cargo/webauthn-rs-proto@0.6.3",
+      "name": "webauthn-rs-proto",
+      "version": "0.6.3",
+      "purl": "pkg:cargo/webauthn-rs-proto@0.6.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/webauthn-rs@0.6.2",
       "name": "webauthn-rs",
-      "version": "0.5.5",
-      "purl": "pkg:cargo/webauthn-rs@0.5.5",
+      "version": "0.6.2",
+      "purl": "pkg:cargo/webauthn-rs@0.6.2",
       "scope": "required",
       "properties": [
         {
@@ -12754,7 +12973,29 @@
         },
         {
           "name": "atruss:manifest_files",
-          "value": "Cargo.lock,Cargo.toml"
+          "value": "Cargo.toml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/webauthn-rs@0.6.3",
+      "name": "webauthn-rs",
+      "version": "0.6.3",
+      "purl": "pkg:cargo/webauthn-rs@0.6.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "atruss:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "atruss:is_direct",
+          "value": "false"
+        },
+        {
+          "name": "atruss:manifest_files",
+          "value": "Cargo.lock"
         }
       ]
     },
@@ -12826,76 +13067,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/winapi-i686-pc-windows-gnu@0.4.0",
-      "name": "winapi-i686-pc-windows-gnu",
-      "version": "0.4.0",
-      "purl": "pkg:cargo/winapi-i686-pc-windows-gnu@0.4.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/winapi-util@0.1.11",
       "name": "winapi-util",
       "version": "0.1.11",
       "purl": "pkg:cargo/winapi-util@0.1.11",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/winapi-x86_64-pc-windows-gnu@0.4.0",
-      "name": "winapi-x86_64-pc-windows-gnu",
-      "version": "0.4.0",
-      "purl": "pkg:cargo/winapi-x86_64-pc-windows-gnu@0.4.0",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:cargo/winapi@0.3.9",
-      "name": "winapi",
-      "version": "0.3.9",
-      "purl": "pkg:cargo/winapi@0.3.9",
       "scope": "optional",
       "properties": [
         {
@@ -13640,28 +13815,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/wit-bindgen@0.57.1",
-      "name": "wit-bindgen",
-      "version": "0.57.1",
-      "purl": "pkg:cargo/wit-bindgen@0.57.1",
-      "scope": "optional",
-      "properties": [
-        {
-          "name": "atruss:ecosystem",
-          "value": "cargo"
-        },
-        {
-          "name": "atruss:is_direct",
-          "value": "false"
-        },
-        {
-          "name": "atruss:manifest_files",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:cargo/wnaf@0.14.1",
       "name": "wnaf",
       "version": "0.14.1",
@@ -13706,10 +13859,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/x509-parser@0.16.0",
-      "name": "x509-parser",
-      "version": "0.16.0",
-      "purl": "pkg:cargo/x509-parser@0.16.0",
+      "bom-ref": "pkg:cargo/x509-cert@0.3.1",
+      "name": "x509-cert",
+      "version": "0.3.1",
+      "purl": "pkg:cargo/x509-cert@0.3.1",
       "scope": "optional",
       "properties": [
         {
@@ -19439,11 +19592,12 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/dani-garcia/vaultwarden@fdf3f9d3ecb366e550b68f906ead907452529a84",
+      "ref": "pkg:github/dani-garcia/vaultwarden@f92e253b8530dd7cc94081007ba5d12f6ddff593",
       "dependsOn": [
         "pkg:cargo/argon2@0.6.0",
         "pkg:cargo/aws-config@1.14.0",
         "pkg:cargo/aws-credential-types@1.3.2",
+        "pkg:cargo/aws-lc-rs@1.19.0",
         "pkg:cargo/aws-smithy-runtime-api@1.23.0",
         "pkg:cargo/bigdecimal@0.4.11",
         "pkg:cargo/bytes@1.12.2",
@@ -19479,8 +19633,7 @@
         "pkg:cargo/num-traits@0.2.19",
         "pkg:cargo/opendal-http-transport-reqwest@0.59.5",
         "pkg:cargo/opendal@0.59.5",
-        "pkg:cargo/openidconnect@4.1.0",
-        "pkg:cargo/openssl@0.10.82",
+        "pkg:cargo/openidconnect",
         "pkg:cargo/pastey@0.2.3",
         "pkg:cargo/percent-encoding@2.3.2",
         "pkg:cargo/pico-args@0.5.0",
@@ -19490,12 +19643,12 @@
         "pkg:cargo/reqsign-aws-v4@3.5.0",
         "pkg:cargo/reqsign-core@3.3.4",
         "pkg:cargo/reqwest@0.13.5",
-        "pkg:cargo/ring@0.17.14",
         "pkg:cargo/rmpv@1.3.1",
         "pkg:cargo/rocket@0.5.4",
         "pkg:cargo/rocket_ws@0.2.0",
         "pkg:cargo/rpassword@7.5.5",
-        "pkg:cargo/rustls@0.23.46",
+        "pkg:cargo/rsa@0.10.0",
+        "pkg:cargo/rustls@0.23.48",
         "pkg:cargo/sasso-core@0.22.3",
         "pkg:cargo/semver@1.0.28",
         "pkg:cargo/serde@1.0.230",
@@ -19503,6 +19656,8 @@
         "pkg:cargo/serde_json@1.0.157",
         "pkg:cargo/serde_repr@0.1.21",
         "pkg:cargo/serde_valid@3.2.0",
+        "pkg:cargo/serde_with@3.25.0",
+        "pkg:cargo/spki@0.8.1",
         "pkg:cargo/subtle@2.6.1",
         "pkg:cargo/svg-hush@0.9.7",
         "pkg:cargo/syn@3.0.10",
@@ -19512,9 +19667,9 @@
         "pkg:cargo/tracing@0.1.44",
         "pkg:cargo/url@2.5.9",
         "pkg:cargo/uuid@1.29.3",
-        "pkg:cargo/webauthn-rs-core@0.5.5",
-        "pkg:cargo/webauthn-rs-proto@0.5.5",
-        "pkg:cargo/webauthn-rs@0.5.5",
+        "pkg:cargo/webauthn-rs-core@0.6.2",
+        "pkg:cargo/webauthn-rs-proto@0.6.2",
+        "pkg:cargo/webauthn-rs@0.6.2",
         "pkg:cargo/which@8.0.7",
         "pkg:cargo/yubico_ng@1.0.0",
         "pkg:npm/%40playwright/test@1.65.1",
@@ -19530,6 +19685,22 @@
     },
     {
       "ref": "pkg:cargo/adler2@2.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/aead@0.6.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/aes-gcm@0.11.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/aes-kw@0.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/aes@0.9.4",
       "dependsOn": []
     },
     {
@@ -19573,7 +19744,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/asn1-rs-derive@0.5.1",
+      "ref": "pkg:cargo/asn1-rs-derive@0.6.0",
       "dependsOn": []
     },
     {
@@ -19581,7 +19752,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/asn1-rs@0.6.2",
+      "ref": "pkg:cargo/asn1-rs@0.7.2",
       "dependsOn": []
     },
     {
@@ -19666,6 +19837,18 @@
     },
     {
       "ref": "pkg:cargo/aws-credential-types@1.3.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/aws-lc-rs@1.19.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/aws-lc-rs@1.20.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/aws-lc-sys@0.48.0",
       "dependsOn": []
     },
     {
@@ -19761,10 +19944,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/base64urlsafedata@0.5.5",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/bigdecimal@0.4.11",
       "dependsOn": []
     },
@@ -19786,6 +19965,10 @@
     },
     {
       "ref": "pkg:cargo/block-buffer@0.12.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/block-padding@0.4.2",
       "dependsOn": []
     },
     {
@@ -19825,6 +20008,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/cbc@0.2.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/cc@1.14.0",
       "dependsOn": []
     },
@@ -19842,6 +20029,14 @@
     },
     {
       "ref": "pkg:cargo/chrono@0.4.46",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/cipher@0.5.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/cmake@0.1.58",
       "dependsOn": []
     },
     {
@@ -19866,10 +20061,6 @@
     },
     {
       "ref": "pkg:cargo/const-oid@0.10.3",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/const-oid@0.9.6",
       "dependsOn": []
     },
     {
@@ -19961,7 +20152,19 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/crypto-glue@0.2.3",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/crypto-primes@0.7.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/ctr@0.10.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/cts@0.7.0",
       "dependsOn": []
     },
     {
@@ -20013,15 +20216,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/der-parser@9.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/der@0.7.10",
+      "ref": "pkg:cargo/der-parser@10.0.0",
       "dependsOn": []
     },
     {
       "ref": "pkg:cargo/der@0.8.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/der_derive@0.8.0",
       "dependsOn": []
     },
     {
@@ -20117,6 +20320,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/dunce@1.0.5",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/dyn-clone@1.0.20",
       "dependsOn": []
     },
@@ -20197,6 +20404,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/flagset@0.4.7",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/flate2@1.1.11",
       "dependsOn": []
     },
@@ -20206,14 +20417,6 @@
     },
     {
       "ref": "pkg:cargo/foldhash@0.2.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/foreign-types-shared@0.1.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/foreign-types@0.3.2",
       "dependsOn": []
     },
     {
@@ -20277,11 +20480,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/getrandom@0.3.4",
+      "ref": "pkg:cargo/getrandom@0.4.4",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/getrandom@0.4.4",
+      "ref": "pkg:cargo/ghash@0.6.0",
       "dependsOn": []
     },
     {
@@ -20357,7 +20560,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/hmac@0.12.1",
+      "ref": "pkg:cargo/hkdf@0.13.0",
       "dependsOn": []
     },
     {
@@ -20465,11 +20668,15 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/indexmap@2.14.2",
+      "ref": "pkg:cargo/indexmap@2.15.0",
       "dependsOn": []
     },
     {
       "ref": "pkg:cargo/inlinable_string@0.1.15",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/inout@0.2.6",
       "dependsOn": []
     },
     {
@@ -20565,6 +20772,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/kbkdf@0.1.0-rc.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/kv-log-macro@1.0.7",
       "dependsOn": []
     },
@@ -20630,6 +20841,10 @@
     },
     {
       "ref": "pkg:cargo/md-5@0.11.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/md5@0.8.1",
       "dependsOn": []
     },
     {
@@ -20709,10 +20924,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/num-bigint-dig@0.8.6",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/num-bigint@0.4.8",
       "dependsOn": []
     },
@@ -20726,10 +20937,6 @@
     },
     {
       "ref": "pkg:cargo/num-integer@0.1.47",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/num-iter@0.1.46",
       "dependsOn": []
     },
     {
@@ -20761,10 +20968,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/oid-registry@0.7.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/once_cell@1.21.4",
       "dependsOn": []
     },
@@ -20789,27 +20992,15 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/openidconnect",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/openidconnect@4.1.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/openssl-macros@0.1.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/openssl-probe@0.2.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/openssl-src@300.6.1+3.6.3",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/openssl-sys@0.9.118",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/openssl@0.10.82",
       "dependsOn": []
     },
     {
@@ -20830,6 +21021,10 @@
     },
     {
       "ref": "pkg:cargo/p384@0.14.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/p521@0.14.1",
       "dependsOn": []
     },
     {
@@ -20857,11 +21052,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/pastey@0.1.1",
+      "ref": "pkg:cargo/pastey@0.2.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/pastey@0.2.3",
+      "ref": "pkg:cargo/pbkdf2@0.13.0",
       "dependsOn": []
     },
     {
@@ -20878,10 +21073,6 @@
     },
     {
       "ref": "pkg:cargo/pear_codegen@0.3.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/pem-rfc7468@0.7.0",
       "dependsOn": []
     },
     {
@@ -20957,15 +21148,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/pkcs1@0.7.5",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/pkcs1@0.8.0",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/pkcs8@0.10.2",
+      "ref": "pkg:cargo/pkcs5@0.8.1",
       "dependsOn": []
     },
     {
@@ -20978,6 +21165,10 @@
     },
     {
       "ref": "pkg:cargo/polling@3.12.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/polyval@0.7.3",
       "dependsOn": []
     },
     {
@@ -21041,10 +21232,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/quanta@0.12.6",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/quick-error@2.0.1",
       "dependsOn": []
     },
@@ -21058,10 +21245,6 @@
     },
     {
       "ref": "pkg:cargo/quoted_printable@0.5.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/r-efi@5.3.0",
       "dependsOn": []
     },
     {
@@ -21081,15 +21264,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/rand@0.9.5",
+      "ref": "pkg:cargo/rand_chacha@0.10.0",
       "dependsOn": []
     },
     {
       "ref": "pkg:cargo/rand_chacha@0.3.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/rand_chacha@0.9.0",
       "dependsOn": []
     },
     {
@@ -21098,14 +21277,6 @@
     },
     {
       "ref": "pkg:cargo/rand_core@0.6.4",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/rand_core@0.9.5",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/raw-cpuid@11.6.0",
       "dependsOn": []
     },
     {
@@ -21209,10 +21380,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/rsa@0.9.10",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/rsqlite-vfs@0.2.0",
       "dependsOn": []
     },
@@ -21257,7 +21424,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/rustls@0.23.46",
+      "ref": "pkg:cargo/rustls@0.23.48",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/rustls@0.23.49",
       "dependsOn": []
     },
     {
@@ -21266,6 +21437,10 @@
     },
     {
       "ref": "pkg:cargo/ryu@1.0.23",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/salsa20@0.11.0",
       "dependsOn": []
     },
     {
@@ -21298,6 +21473,10 @@
     },
     {
       "ref": "pkg:cargo/scopeguard@1.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/scrypt@0.12.0",
       "dependsOn": []
     },
     {
@@ -21425,10 +21604,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/signature@2.2.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/signature@3.0.0",
       "dependsOn": []
     },
@@ -21457,7 +21632,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/socket2@0.6.6",
+      "ref": "pkg:cargo/socket2@0.6.7",
       "dependsOn": []
     },
     {
@@ -21470,10 +21645,6 @@
     },
     {
       "ref": "pkg:cargo/spinning_top@0.3.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/spki@0.7.3",
       "dependsOn": []
     },
     {
@@ -21601,6 +21772,14 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/tls_codec@0.4.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/tls_codec_derive@0.4.2",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/tokio-macros@2.7.2",
       "dependsOn": []
     },
@@ -21622,6 +21801,10 @@
     },
     {
       "ref": "pkg:cargo/tokio@1.54.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/tokio@1.54.2",
       "dependsOn": []
     },
     {
@@ -21733,6 +21916,14 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:cargo/universal-hash@0.6.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/untrusted@0.7.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:cargo/untrusted@0.9.0",
       "dependsOn": []
     },
@@ -21793,10 +21984,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/wasip2@1.0.4+wasi-0.2.12",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/wasm-bindgen-futures@0.4.80",
       "dependsOn": []
     },
@@ -21829,19 +22016,31 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/webauthn-attestation-ca@0.5.5",
+      "ref": "pkg:cargo/webauthn-attestation-ca@0.6.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/webauthn-rs-core@0.5.5",
+      "ref": "pkg:cargo/webauthn-rs-core@0.6.2",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/webauthn-rs-proto@0.5.5",
+      "ref": "pkg:cargo/webauthn-rs-core@0.6.3",
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/webauthn-rs@0.5.5",
+      "ref": "pkg:cargo/webauthn-rs-proto@0.6.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/webauthn-rs-proto@0.6.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/webauthn-rs@0.6.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/webauthn-rs@0.6.3",
       "dependsOn": []
     },
     {
@@ -21857,19 +22056,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/winapi-i686-pc-windows-gnu@0.4.0",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/winapi-util@0.1.11",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/winapi-x86_64-pc-windows-gnu@0.4.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:cargo/winapi@0.3.9",
       "dependsOn": []
     },
     {
@@ -22005,10 +22192,6 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/wit-bindgen@0.57.1",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:cargo/wnaf@0.14.1",
       "dependsOn": []
     },
@@ -22017,7 +22200,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:cargo/x509-parser@0.16.0",
+      "ref": "pkg:cargo/x509-cert@0.3.1",
       "dependsOn": []
     },
     {
@@ -22888,39 +23071,6 @@
       ]
     },
     {
-      "id": "GHSA-c38w-74pg-36hr",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/GHSA-c38w-74pg-36hr"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:cargo/rsa@0.9.10",
-          "versions": [
-            {
-              "version": "0.9.10",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "Cargo.lock"
-        }
-      ]
-    },
-    {
       "id": "GHSA-c8pq-854x-25q2",
       "source": {
         "name": "OSV",
@@ -23334,39 +23484,6 @@
         {
           "name": "atruss:manifest_file",
           "value": "Cargo.toml"
-        }
-      ]
-    },
-    {
-      "id": "RUSTSEC-2023-0071",
-      "source": {
-        "name": "OSV",
-        "url": "https://osv.dev/vulnerability/RUSTSEC-2023-0071"
-      },
-      "ratings": [
-        {
-          "severity": "medium"
-        }
-      ],
-      "affects": [
-        {
-          "ref": "pkg:cargo/rsa@0.9.10",
-          "versions": [
-            {
-              "version": "0.9.10",
-              "status": "affected"
-            }
-          ]
-        }
-      ],
-      "properties": [
-        {
-          "name": "atruss:reachability",
-          "value": "UNREACHABLE_DORMANT"
-        },
-        {
-          "name": "atruss:manifest_file",
-          "value": "Cargo.lock"
         }
       ]
     },

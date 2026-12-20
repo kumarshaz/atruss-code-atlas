@@ -15,7 +15,7 @@
     "new_fitness_violations_count": 0,
     "resolved_fitness_violations_count": 0,
     "new_vulnerabilities_count": 0,
-    "resolved_vulnerabilities_count": 0,
+    "resolved_vulnerabilities_count": 2,
     "new_secrets_count": 0,
     "resolved_secrets_count": 0,
     "regressions_count": 0
@@ -38,10 +38,40 @@
     "new_fitness_violations": [],
     "resolved_fitness_violations": [],
     "new_vulnerabilities": [],
-    "resolved_vulnerabilities": [],
+    "resolved_vulnerabilities": [
+      {
+        "repository": "dani-garcia/vaultwarden",
+        "id": "GHSA-c38w-74pg-36hr",
+        "package": "rsa",
+        "purl": "pkg:cargo/rsa@0.9.10",
+        "severity": "MEDIUM",
+        "summary": ""
+      },
+      {
+        "repository": "dani-garcia/vaultwarden",
+        "id": "RUSTSEC-2023-0071",
+        "package": "rsa",
+        "purl": "pkg:cargo/rsa@0.9.10",
+        "severity": "MEDIUM",
+        "summary": ""
+      }
+    ],
     "new_secrets": [],
     "resolved_secrets": [],
-    "metric_deltas": {}
+    "metric_deltas": {
+      "dani-garcia/vaultwarden": {
+        "loc": {
+          "from": 46763.0,
+          "to": 46839.0,
+          "delta": 76.0
+        },
+        "sloc": {
+          "from": 36519.0,
+          "to": 36567.0,
+          "delta": 48.0
+        }
+      }
+    }
   },
   "scorecard_transitions": {
     "Azure-Samples/todo-nodejs-mongo-terraform": {
@@ -1429,15 +1459,23 @@
         "from": "D",
         "to": "D",
         "from_score": 65.28,
-        "to_score": 65.28,
-        "delta": 0.0
+        "to_score": 65.3,
+        "delta": 0.02
       },
       "technical_debt": {
         "from": 34.72,
-        "to": 34.72,
-        "delta": 0.0
+        "to": 34.7,
+        "delta": -0.02
       },
-      "dimensions": {}
+      "dimensions": {
+        "dependency_health": {
+          "from": "A",
+          "to": "A",
+          "from_score": 99.25,
+          "to_score": 99.36,
+          "delta": 0.11
+        }
+      }
     },
     "directus/directus": {
       "overall": {

@@ -20649,9 +20649,9 @@ Total Indexed Repositories: 320
 - ... (2 more components)
 
 ### Code-to-Cloud Traceability
-- c67a2272-98f6-48e5-b6f0-3a4831c13cc8 (code_module) --[BUILT_BY]--> ci.yaml#lint-go (ci_job)
-- c67a2272-98f6-48e5-b6f0-3a4831c13cc8 (code_module) --[BUILT_BY]--> ci.yaml#test (ci_job)
-- c67a2272-98f6-48e5-b6f0-3a4831c13cc8 (code_module) --[PACKAGED_BY]--> coverage.out (container)
+- a9a23e45-0532-414e-bf95-34a36644df67 (code_module) --[BUILT_BY]--> ci.yaml#lint-go (ci_job)
+- a9a23e45-0532-414e-bf95-34a36644df67 (code_module) --[BUILT_BY]--> ci.yaml#test (ci_job)
+- a9a23e45-0532-414e-bf95-34a36644df67 (code_module) --[PACKAGED_BY]--> coverage.out (container)
 
 ### CI/CD Workflows
 - Workflow `CI` (triggers: push, pull_request, anti-patterns: 4)
@@ -27348,15 +27348,15 @@ Total Indexed Repositories: 320
 ## Repository: dani-garcia/vaultwarden
 - Ecosystem: Rust
 - Framework: Axum / Actix / Rocket
-- SHA: `fdf3f9d3ecb366e550b68f906ead907452529a84`
+- SHA: `f92e253b8530dd7cc94081007ba5d12f6ddff593`
 
 ### 6-Dimension Scorecard
-- Overall: D (65.28/100), Technical Debt: 34.72, Remediation Hours: 68.12h
+- Overall: D (65.3/100), Technical Debt: 34.7, Remediation Hours: 66.11h
 - Code Quality: A (92.97) — avg_cc=1.90, max_cc=10, duplication=4.69%, dead_code=0
-- Dependency Health: A (99.25) — dependencies=934, outdated=0, vulnerable=14, has_lockfile=True
+- Dependency Health: A (99.36) — dependencies=936, outdated=0, vulnerable=12, has_lockfile=True
 - Maintainability: A (100.0) — avg_cognitive=1.07, max_cognitive=11, fitness_violations=0, oversized_files=0
 - Pipeline Health: F (42.0) — workflows=10, operational_antipatterns=5, parallel_branches=False
-- Security: F (0.0) — vulnerabilities=22, secrets=2, pipeline_security_findings=13
+- Security: F (0.0) — vulnerabilities=20, secrets=2, pipeline_security_findings=13
 - Test Coverage: C (70.0) — coverage=unavailable, ci_test_job=True, test_files_detected=True
 
 ### Architecture Components
@@ -27434,9 +27434,9 @@ Total Indexed Repositories: 320
 ### Code-to-Cloud Traceability
 - release.yml#docker-build (ci_job) --[DEPLOYS_TO]--> release (environment)
 - release.yml#merge-manifests (ci_job) --[DEPLOYS_TO]--> release (environment)
-- 3766b636-2949-4555-bc77-3ceaeaf90ae8 (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
-- 3766b636-2949-4555-bc77-3ceaeaf90ae8 (code_module) --[PACKAGED_BY]--> Dockerfile (container)
-- 3766b636-2949-4555-bc77-3ceaeaf90ae8 (code_module) --[PACKAGED_BY]--> playwright/docker-compose.yml (container)
+- bee7269b-7c33-4af3-9faa-1cde320a98fa (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
+- bee7269b-7c33-4af3-9faa-1cde320a98fa (code_module) --[PACKAGED_BY]--> Dockerfile (container)
+- bee7269b-7c33-4af3-9faa-1cde320a98fa (code_module) --[PACKAGED_BY]--> playwright/docker-compose.yml (container)
 - docker (code_module) --[BUILT_BY]--> check-templates.yml#docker-templates (ci_job)
 - docker (code_module) --[BUILT_BY]--> hadolint.yml#hadolint (ci_job)
 - docker (code_module) --[BUILT_BY]--> release-dryrun.yml#docker-build (ci_job)
@@ -27517,9 +27517,8 @@ Total Indexed Repositories: 320
   - Finding [LOW] NO_TIMEOUT: Job 'zizmor' omits 'timeout-minutes', risking 360-minute hung runners.
 
 ### Dependencies & Security
-- Dependencies: 934, Vulnerabilities: 22, Secrets: 2
+- Dependencies: 936, Vulnerabilities: 20, Secrets: 2
   - [MEDIUM] GHSA-37g9-w4hg-h9qr in ws 8.21.3 (fixed: none)
-  - [MEDIUM] GHSA-c38w-74pg-36hr in rsa 0.9.10 (fixed: none)
   - [MEDIUM] GHSA-c8pq-854x-25q2 in engine.io 6.6.11 (fixed: none)
   - [MEDIUM] GHSA-g23h-7vf9-xc25 in mimalloc  (fixed: none)
   - [MEDIUM] GHSA-g5x8-v2ch-gj2g in vaultwarden 1.0.0 (fixed: none)
@@ -27533,7 +27532,6 @@ Total Indexed Repositories: 320
   - [MEDIUM] GHSA-w9f8-m526-h7fh in vaultwarden 1.0.0 (fixed: none)
   - [MEDIUM] GHSA-x7m9-mv49-fv73 in vaultwarden 1.0.0 (fixed: none)
   - [MEDIUM] RUSTSEC-2022-0094 in mimalloc  (fixed: none)
-  - [MEDIUM] RUSTSEC-2023-0071 in rsa 0.9.10 (fixed: none)
   - [MEDIUM] RUSTSEC-2025-0052 in async-std 1.13.2 (fixed: none)
   - [MEDIUM] RUSTSEC-2026-0441 in pin-utils 0.1.1 (fixed: none)
   - [MEDIUM] RUSTSEC-2026-0543 in chrono 0.4.46 (fixed: none)
@@ -31168,8 +31166,8 @@ Total Indexed Repositories: 320
 - [MEDIUM] ATRUSS-ARCH-005: Repository duplication_pct (84.99) exceeds policy threshold (15.0).
 
 ### Code-to-Cloud Traceability
-- d0c31f8d-7500-4c17-86c1-673194bd6dd7 (code_module) --[PACKAGED_BY]--> docker-compose.override.yml (container)
-- d0c31f8d-7500-4c17-86c1-673194bd6dd7 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
+- d03c9f04-9156-471d-8c96-b541bd72c330 (code_module) --[PACKAGED_BY]--> docker-compose.override.yml (container)
+- d03c9f04-9156-471d-8c96-b541bd72c330 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - src/PublicApi (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - src/PublicApi (code_module) --[PACKAGED_BY]--> src/PublicApi/Dockerfile (container)
 - src/Web (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
@@ -51755,7 +51753,7 @@ Total Indexed Repositories: 320
 - [MEDIUM] ATRUSS-ARCH-005: Repository duplication_pct (64.11) exceeds policy threshold (15.0).
 
 ### Code-to-Cloud Traceability
-- cff8a08e-7f08-443e-b757-d82f20d063cb (code_module) --[PACKAGED_BY]--> Dockerfile (container)
+- 060fdea8-91c3-4495-9e20-7c3a02ec621d (code_module) --[PACKAGED_BY]--> Dockerfile (container)
 
 ### Dependencies & Security
 - Dependencies: 11, Vulnerabilities: 16, Secrets: 0
@@ -57306,7 +57304,7 @@ Total Indexed Repositories: 320
 ## Repository: kumarshaz/atruss-code-atlas
 - Ecosystem: Python
 - Framework: Unknown
-- SHA: `029aef425b88252af7a8d1cebb8fb13175e58e53`
+- SHA: `162ee8245988ff891431a5718504c679bfc93bf7`
 
 ### 6-Dimension Scorecard
 - Overall: F (47.91/100), Technical Debt: 52.09, Remediation Hours: 221.01h
@@ -86620,7 +86618,7 @@ Total Indexed Repositories: 320
 ### Code-to-Cloud Traceability
 - deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job) --[DEPLOYS_TO]--> kubernetes (environment)
 - .devcontainer (code_module) --[PACKAGED_BY]--> .devcontainer/Dockerfile (container)
-- f17432a9-6dc8-4fef-904b-ad606a8a6c71 (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
+- d006af92-2b91-4235-a520-12965cacf3ee (code_module) --[PACKAGED_BY]--> docker-compose.yml (container)
 - k8s/db.yml (iac) --[DEPLOYED_BY]--> deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job)
 - k8s/petclinic.yml (iac) --[DEPLOYED_BY]--> deploy-and-test-cluster.yml#deploy-and-test-cluster (ci_job)
 
